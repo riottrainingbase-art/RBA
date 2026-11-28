@@ -303,15 +303,15 @@ export async function PublicJournalArticle({locale,slug}:{locale:Locale;slug:str
       </div>
     </section>:post.category==="coaching"?<section className="article-learning-bridge section-pad">
       <div>
-        <p className="section-index inverse">ARTICLE → LIVE LEARNING</p>
-        <h2>読むだけで終わらせず、<br/>次の練習へ。</h2>
-        <p>11月25日のTorsten Loibl Online Clinicでは、「現代バスケットボールにおけるシューターの育成と活用」をテーマに、技術・練習設計・ゲーム戦略を90分でつなぎます。</p>
+        <p className="section-index inverse">D-HUB COACH LAB</p>
+        <h2>半面に12人。次の15分で、<br/>パスの判断をどう育てる？</h2>
+        <p>2対1から3対2へ。守備が寄った瞬間に、ボールを持つ選手は味方を見つけられたか。次の練習で試せる時間配分と、選手に聞きたい問いを公開しています。</p>
       </div>
       <div className="article-learning-panel">
-        <span>11.25 / 20:00 JST / ZOOM</span>
-        <strong>LIVE ¥3,300</strong>
-        <small>日本語逐次通訳付き</small>
-        <Link className="button button-member" href="/ja/events/torsten-loibl-online-clinic">オンライン講習を見る <ArrowRight size={17}/></Link>
+        <span>U12・半面・15分</span>
+        <strong>無料の練習案</strong>
+        <small>継続して学ぶ方へ：COACH LAB 月額3,300円（税込・毎月自動更新）</small>
+        <Link className="button button-member" href="/ja/d-hub/coaches">15分の練習案を見る <ArrowRight size={17}/></Link>
       </div>
     </section>:<section className="article-learning-bridge section-pad">
       <div>
