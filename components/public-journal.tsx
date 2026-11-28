@@ -305,7 +305,17 @@ export async function PublicJournalArticle({locale,slug}:{locale:Locale;slug:str
       <div>
         <p className="section-index inverse">D-HUB COACH LAB</p>
         <h2>半面に12人。次の15分で、<br/>パスの判断をどう育てる？</h2>
-        <p>2対1から3対2へ。守備が寄った瞬間に、ボールを持つ選手は味方を見つけられたか。次の練習で試せる時間配分と、選手に聞きたい問いを公開しています。</p>
+        <p>選手がパスを選んだとき、何が見えていたでしょう。COACH LABでは、ゲームで起きた場面を手がかりに、選手にかける言葉と次の練習を考えます。</p>
+        <details>
+          <summary>次の練習で試す｜RBAの15分実践例</summary>
+          <p>半面を混線しない2区画に分け、各区画に6人。エンドライン上で味方がパスを受けたら1点です。各区画にボールを1個使います。</p>
+          <ol>
+            <li>最初の5分は3対3。ルールを短く伝え、すぐに始めます。コーチは、パスが通った場面で受け手と守備がどこにいたかを一つ覚えておきます。</li>
+            <li>次の5分は「あのとき、どこが空いていた？」と聞き、選手の答えを待って再開します。パスの選択肢が生まれにくければ、両チームから1人ずつ攻撃を助ける役にして4対2にします。役は途中で交代します。</li>
+            <li>最後の5分は元の3対3へ。選手が見つけた工夫をもう一度試します。終わりに「次に同じ場面が来たら何を試したい？」と聞きます。</li>
+          </ol>
+          <p>この人数・配分はRBAの実践例です。ゲームを観察し、問いかけやルール調整で学びを支える考え方は、<a href="https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-manual-mini-basketball-eng.pdf">WABC『Mini-Basketball Coaches Manual』2.3</a>を参考にしています。</p>
+        </details>
       </div>
       <div className="article-learning-panel">
         <span>U12・半面・15分</span>
