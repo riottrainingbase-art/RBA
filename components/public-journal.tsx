@@ -400,6 +400,7 @@ export async function PublicCoachJournalHub({locale}:{locale:Locale}){
         <p className="section-index">RBA JOURNAL / COACH</p>
         <h1>{locale==="ja"?"指導の悩みから、次の練習を考える。":locale==="zh-tw"?"讓教練判斷不只依賴經驗。":locale==="ko"?"지도 판단을 경험에만 맡기지 않습니다.":"Coach with evidence, then test it on court."}</h1>
         <p>{locale==="ja"?"試合での起用、練習の組み立て方、声かけ、けがの予防。現場で迷いやすいテーマを、根拠と具体例から整理します。気になる記事を一つ選び、次の練習で試してみてください。":"Evidence, coaching guidance and practical interpretation connected to practice design."}</p>
+        {locale==="ja" && <Link className="back-link" href="/ja/coach/shooting-check">シュート練習を無料の5問で振り返る <ArrowRight size={16}/></Link>}
       </section>
       {locale==="ja"?<section className="journal-exchange-cta section-pad" aria-label="RBA IDのご案内">
         <div><p className="section-index inverse">FREE / RBA ID</p><h2>まずは無料のRBA IDから。</h2><p>記事は登録しなくても読めます。RBA IDを作ると、MY HOME COURTから自分に合う活動や学びの入口を探せます。有料のD-HUBや講習への申込は別途必要です。</p></div>

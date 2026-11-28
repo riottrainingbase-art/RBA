@@ -18,16 +18,16 @@ export const clinicFaqs = [
   ["自分の質問には必ず回答してもらえますか？", "申込フォームで関心のあるテーマをお知らせいただけます。ただし、すべての質問への個別回答や、特定のドリルの紹介を保証するものではありません。"],
 ] as const;
 
-const overview = "11月25日（水）20:00〜21:30（日本時間）、トーステン・ロイブル氏オンラインクリニック Vol.2を開催します。テーマは「現代バスケットボールにおけるシューターの育成と活用」。Zoom・英語講義＋日本語逐次通訳付き。ライブ3,300円／公開後30日間のオンデマンド4,400円（税込）。当日、練習や仕事がある方は録画視聴を選べます。";
+const overview = "11月25日に開催したトーステン・ロイブル氏の90分講習「現代バスケットボールにおけるシューターの育成と活用」（日本語逐次通訳付き）。録画の従来料金は税込4,400円、視聴期間は公開から30日間です。新規受付と残りの視聴期間は公式ページからご確認ください。";
 export const clinicShareMessages = [
   { id: "general", label: "共通", lead: "練習では入る。そのシュートを、試合で打てる力へ。シュート技術・練習設計・試合で良いシュート機会をつくる戦略を学ぶ90分です。" },
   { id: "u12", label: "ミニバス・U12", lead: "シュートフォームを教えることと、守備のいる試合で打てることを、どうつなぐか。ミニバス・U12の指導を考える学習機会のご案内です。" },
   { id: "u15u18", label: "U15・中高・大学", lead: "シュートドリルを、試合での判断へ。技術、練習設計、スペーシング、良いシュート機会をつくる戦略をつなげて学びたい指導者の方へ。" },
-  { id: "parents", label: "保護者・選手", lead: "練習本数や成功率だけでは見えない、シュートの学び。保護者・選手も参加できるオンライン講習のご案内です。" },
+  { id: "parents", label: "保護者・選手", lead: "練習本数や成功率だけでは見えない、シュートの学び。保護者・選手にも関係するテーマを扱った講習のご案内です。" },
 ].map(item => {
   const url = new URL(clinicUrl);
   url.search = new URLSearchParams({ utm_source: "rba_share_kit", utm_medium: "voluntary_share", utm_campaign: "torsten_vol2_20261125", utm_content: item.id }).toString();
-  return { ...item, text: `${item.lead}\n\n${overview}\n\n詳細・お申し込み：\n${url.toString()}\n\nフォーム送信後、お支払い完了で申込確定となります。` };
+  return { ...item, text: `${item.lead}\n\n${overview}\n\n講習内容と録画のご案内：\n${url.toString()}` };
 });
 
 export function clinicHelpUrl(subject: string) {
