@@ -1,4 +1,5 @@
 import { SiteFrame } from "@/components/site-frame";
+import { NextGrowthStep } from "@/components/next-growth-step";
 import type { Metadata } from "next";
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
@@ -14,5 +15,6 @@ export default function DayPassComplete() {
     <p><strong>二重払いを防ぐため、もう一度決済しないでください。</strong> カード明細やStripeの通知にお支払いの記録がある場合、受付番号・保護者のメールアドレスを添えてRBAにお問い合わせください。カード番号をメールで送らないでください。</p>
     <p>お問い合わせ：riot.training.base@gmail.com</p>
     <p><a href="/ja/events/okinawa-international-camp-2026">キャンプ公式ページへ戻る →</a></p>
+    <NextGrowthStep/>
   </main></SiteFrame>;
 }

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { SiteFrame } from "@/components/site-frame";
 import { GrowthClickTracking } from "@/components/growth-click-tracking";
+import { u12NewEnrollmentLabel } from "@/lib/sendai-u12-pricing";
 
 const pageUrl = "https://riotbasketballacademy.com/ja/sendai";
 const schoolForm = "https://form.jotform.com/263053122067044";
@@ -22,7 +23,7 @@ const routes = [
   {
     tag:"U12 / SCHOOL", title:"小学生のスクール", who:"小学生・今のチームに所属したまま",
     info:"茂庭台小学校を基本会場に、金曜18:00〜19:30・月3回を基本として調整中。",
-    cost:"11月の新規案内：月7,700円／入会金10,000円。12月以降は月8,900円・入会金11,500円を予定。",
+    cost:"新規入会料金は12月1日改定。",
     status:"体験日・会場の使用条件は個別確認",
     url:"/ja/u12-school", cta:"U12の詳細を見る"
   },
@@ -83,7 +84,7 @@ export default function RbaSendaiPage() {
           <h3 style={{fontSize:"clamp(24px,3vw,31px)",lineHeight:1.3,margin:"0 0 10px"}}>{r.title}</h3>
           <p style={{fontWeight:800,fontSize:14,color:"#294866",margin:"0 0 13px"}}>{r.who}</p>
           <p style={{fontSize:15,lineHeight:1.9,color:subdued}}>{r.info}</p>
-          <p style={{fontSize:14,lineHeight:1.75,padding:"14px 16px",background:"#eef3f8",color:ink}}><strong>料金目安・条件</strong><br/>{r.cost}</p>
+          <p style={{fontSize:14,lineHeight:1.75,padding:"14px 16px",background:"#eef3f8",color:ink}}><strong>料金目安・条件</strong><br/>{r.tag==="U12 / SCHOOL"?u12NewEnrollmentLabel():r.cost}</p>
           <p style={{fontSize:13,lineHeight:1.75,color:subdued}}>{r.status}</p>
           <a href={r.url} data-growth-id={`sendai-hub-option-${i+1}`} style={{...outline,width:"100%"}}>{r.cta} →</a>
         </article>)}

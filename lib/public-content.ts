@@ -24,6 +24,10 @@ export type PublicJournalPost={
 
 // Preserve CMS data and replace only the known unavailable reference in the public read model.
 function withVerifiedJournalReferences(post:PublicJournalPost):PublicJournalPost{
+  if(post.locale==="ja"&&post.slug==="rba-essentials-collection-001-20261117"){
+    const historical=(value:string)=>value.replace("COLLECTION 001は現在、品質・製作・注文対応体制を整えている準備段階です。","記事掲載時（2026年11月17日）、COLLECTION 001は品質・製作・注文対応体制を整えている準備段階でした。").replace("COLLECTION 001は、現在販売を開始していません。","記事掲載時（2026年11月17日）は、COLLECTION 001の販売開始前でした。");
+    return {...post,standfirst:historical(post.standfirst),aside_text:post.aside_text===null?null:historical(post.aside_text),cta_body:post.cta_body===null?null:historical(post.cta_body),sections:post.sections.map(section=>({...section,paragraphs:section.paragraphs.map(historical),bullets:section.bullets?.map(historical)}))};
+  }
   if(post.locale!=="ja"||post.slug!=="philippines-jong-uichico-coaching-exchange-20261023")return post;
   return {...post,source_references:(post.source_references||[]).map(ref=>ref.url==="https://www.pna.gov.ph/articles/1122407"?{
     title:"PBA: NLEX fortifies coaching staff after adding Jong Uichico",

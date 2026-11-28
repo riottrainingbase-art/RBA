@@ -4,6 +4,14 @@ import { SiteFrame } from "@/components/site-frame";
 import { GrowthClickTracking } from "@/components/growth-click-tracking";
 import styles from "./services.module.css";
 
+const pathway = [
+  {step:"01 / 無料",title:"まず知る・記録する",text:"無料のRBA ID、育成記事、各活動への相談。会員登録はイベント参加の条件ではありません。",links:[["RBA ID","/ja/my-homecourt"],["育成記事","/ja/journal"]]},
+  {step:"02 / 体験",title:"自分に合う活動を試す",text:"体験日・対象・費用は開催ごとの公式案内を確認。無料相談と有料参加を区別します。",links:[["体験・スクール","/ja/sendai-school"],["各地クリニック","/ja/opportunities"],["RTB","/ja/rtb"]]},
+  {step:"03 / 継続",title:"学びを続ける",text:"選手・保護者、指導者、それぞれ目的の異なる継続プログラムを選択できます。",links:[["HOMECOURT PLUS","/ja/homecourt-plus"],["D-HUB COACH LAB","/ja/d-hub/coaches"],["スクール・クラブ","/ja/sendai"]]},
+  {step:"04 / 挑戦",title:"国内外の交流へ",text:"キャンプ・大会・国際交流は企画ごとに参加条件と受付状況を確認します。",links:[["RBA UNITED","/ja/united"],["RIZEHOPE","/ja/international/rizehope-japan-2027"],["キャンプ","/ja/camp"]]},
+  {step:"05 / 連携",title:"地域・企業と育成を支える",text:"チーム指導、地域開催、企業協賛は役割・提供範囲・契約を明確にして提案します。",links:[["開催相談","/ja/clinic-request"],["企業・地域パートナー","/ja/partners"],["公式ウェア","/ja/store"]]},
+] as const;
+
 export const metadata: Metadata = {
   title: "RBA公式サービス案内｜選手・指導者・チーム・企業",
   description: "Riot Basketball Academyの継続育成、指導者教育、チーム訪問、企業広告・企画協賛。料金と契約条件を混同せず、目的に合った公式窓口へご案内します。",
@@ -89,6 +97,9 @@ export default function ServicesPage() {
           </div>
         </section>
 
+        <section className={styles.section} aria-labelledby="development-pathway">
+          <div className={styles.wrap}><p className={styles.kicker}>YOUR DEVELOPMENT PATHWAY</p><h2 id="development-pathway">無料から、次の成長へ。</h2><div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{pathway.map(p=><article key={p.step} className="border border-neutral-300 p-5"><p className="text-xs font-bold">{p.step}</p><h3 className="mt-2 text-xl font-bold">{p.title}</h3><p className="mt-2 leading-7">{p.text}</p><nav className="mt-3 flex flex-wrap gap-3" aria-label={p.title}>{p.links.map(([label,href])=><a className="underline font-bold" key={href} href={href}>{label} →</a>)}</nav></article>)}</div></div>
+        </section>
         <section className={styles.section}>
           <div className={styles.wrap}>
             <div className={styles.sectionIntro}>

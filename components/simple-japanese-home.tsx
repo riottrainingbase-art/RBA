@@ -6,6 +6,7 @@ import { CorporateSupportStrip } from "./corporate-support-strip";
 import { SiteFrame, localePath } from "./site-frame";
 import { isProgrammeActive, programmes } from "./programme-data";
 import { tr } from "./network-data";
+import { u12NewEnrollmentLabel } from "@/lib/sendai-u12-pricing";
 import styles from "./simple-japanese-home.module.css";
 
 export async function SimpleJapaneseHome() {
@@ -58,7 +59,7 @@ export async function SimpleJapaneseHome() {
           <section className={styles.schoolSpotlight} id="rba-for-you" aria-labelledby="home-sendai-school">
             <div className={styles.schoolSpotlightIntro}>
               <h2 id="home-sendai-school">仙台のスクール・チーム</h2>
-              <p>太白区のU15スクールは木曜・月3回。U12スクールは日程調整中です。</p>
+              <p>太白区のU15スクールは木曜・月3回。U12スクールは日程調整中です。U12：{u12NewEnrollmentLabel()}。</p>
             </div>
             <nav className={styles.schoolSpotlightActions} aria-label="仙台の体験・年代別案内">
               <a href="/ja/sendai-school">スクールの日程・体験</a>
@@ -66,6 +67,7 @@ export async function SimpleJapaneseHome() {
               <a href="/ja/gream">各地域のGREAMクラブ</a>
               <a href="/ja/u12">小学生の活動</a>
               <a href="/ja/u15">中学生の活動</a>
+              <a href="/ja/rtb">Riot Training Base｜身体づくり・無料相談</a>
             </nav>
           </section>
 

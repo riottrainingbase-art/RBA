@@ -73,6 +73,9 @@ jobs:
       - name: Read-only public link audit regression
         run: node --test tests/public-link-release.test.mjs
 
+      - name: Monetization protocol consistency and pricing boundary
+        run: node --experimental-strip-types --test tests/monetization-protocol.test.mjs
+
       - name: MY HOME COURT growth privacy and trend regression
         run: node --test tests/homecourt-growth-visualization.test.mjs
 

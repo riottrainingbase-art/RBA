@@ -26,6 +26,7 @@ export function SponsorProgrammeClarity() {
         {steps.map(([n,title,copy])=><article className={styles.step} key={n}><span>{n}</span><h3>{title}</h3><p>{copy}</p></article>)}
       </div>
       <div className={styles.comparison} aria-label="広告掲載と企画協賛の違い">
+        <article className={styles.plan}><h3>GREAM地域パートナー</h3><p>地域クラブを対象にした支援です。対象チーム、掲載箇所、契約期間、料金は地域パートナーの案内をご確認ください。全国の企業広告とは別契約です。</p><a href="/ja/gream-sendai/partners">地域パートナーの案内 →</a></article>
         <article className={styles.plan}><h3>月額の企業広告</h3><p>月額11,000円（税込）。RBA公式サイトの応援ページ、月次活動レポートなど、定型の広告掲載特典を提供します。掲載開始・更新・解約は既存の利用条件に従います。</p></article>
         <article className={styles.plan}><h3>トップページ・個別企画への協賛</h3><p>対象活動、掲載箇所、媒体、協賛期間、費用、ロゴ利用と活動報告を個別に合意します。月額広告から自動的にトップページ掲載へ切り替わる制度ではありません。</p></article>
       </div>
