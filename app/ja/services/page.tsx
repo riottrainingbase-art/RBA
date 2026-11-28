@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { SiteFrame } from "@/components/site-frame";
 import { GrowthClickTracking } from "@/components/growth-click-tracking";
+import { DHUB_COACH_PRICE_LABEL, DHUB_COACH_OFFER_NOTE } from "@/lib/dhub-coach-pricing";
 import styles from "./services.module.css";
 
 const pathway = [
@@ -43,10 +44,10 @@ const plans = [
     eyebrow: "FOR COACHES / 02",
     title: "指導者の学び",
     subtitle: "現場で試し、振り返る",
-    fee: "月額3,300円",
-    feeNote: "D-HUB COACH LABの登録料金。講師招聘・単発オンライン講習等は別料金です。",
+    fee: DHUB_COACH_PRICE_LABEL,
+    feeNote: DHUB_COACH_OFFER_NOTE + " 講師招聘・単発オンライン講習等は別料金です。",
     body: "指導課題・練習設計・ゲームでの判断・長期育成を扱う継続プログラム。単なる動画視聴の販売ではありません。",
-    primary: { label: "D-HUBの内容を確認する", href: "/ja/d-hub", tracking: "growth-services-dhub" },
+    primary: { label: "D-HUBの内容を確認する", href: "/ja/d-hub/coaches", tracking: "growth-services-dhub" },
     secondary: { label: "指導者向け情報を見る", href: "/ja/coaches", tracking: "growth-services-coaches" },
   },
   {

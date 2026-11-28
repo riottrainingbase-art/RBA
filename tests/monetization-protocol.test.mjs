@@ -2,8 +2,24 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, existsSync } from "node:fs";
 import { u12Rates, u12NewEnrollmentLabel, U12_PRICE_CHANGE_AT } from "../lib/sendai-u12-pricing.ts";
+import { addCoachPricingNotice, estimateCoachRevenue, DHUB_COACH_OFFER_NOTE } from "../lib/dhub-coach-pricing.ts";
 
 const read=p=>readFileSync(new URL(`../${p}`,import.meta.url),"utf8");
+test("coach offer clearly distinguishes initial month and renewal; existing membership remains unchanged",()=>{
+  for(const page of ["d-hub", "d-hub-coaches"]) {
+    const raw=read(`definitive-content/ja/${page}.html`);
+    const displayed=addCoachPricingNotice(raw,page,"ja");
+    assert.ok(displayed.includes(DHUB_COACH_OFFER_NOTE));
+    assert.match(displayed,/準備中/);
+    assert.deepEqual(displayed.match(/href="[^"]+"/g),raw.match(/href="[^"]+"/g));
+  }
+  const players=read("definitive-content/ja/d-hub-players.html");
+  assert.equal(addCoachPricingNotice(players,"d-hub-players","ja"),players);
+  assert.equal(estimateCoachRevenue(250,0),825000);
+  assert.equal(estimateCoachRevenue(250,250),745000);
+  assert.equal(estimateCoachRevenue(250,38),812840);
+  assert.throws(()=>estimateCoachRevenue(1,2),RangeError);
+});
 test("U12 new enrollment price changes at midnight JST on December 1",()=>{
   const cut=Date.parse(U12_PRICE_CHANGE_AT);
   assert.deepEqual(u12Rates(cut-1),{enrollment:10000,monthly:7700});
