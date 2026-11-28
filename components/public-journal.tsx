@@ -315,6 +315,9 @@ export async function PublicJournalArticle({locale,slug}:{locale:Locale;slug:str
             <li>最後の5分は元の3対3へ。選手が見つけた工夫をもう一度試します。終わりに「次に同じ場面が来たら何を試したい？」と聞きます。</li>
           </ol>
           <p>この人数・配分はRBAの実践例です。ゲームを観察し、問いかけやルール調整で学びを支える考え方は、<a href="https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-manual-mini-basketball-eng.pdf">WABC『Mini-Basketball Coaches Manual』2.3</a>を参考にしています。</p>
+          <h3>JBAの方針から、この練習を振り返る</h3>
+          <p>JBAは、発達段階に合った環境をつくる方法として、プレータイムの確保と3×3の活用を挙げています。半面を2区画にするのは、12人全員が同時に攻守を経験できるようにするRBAの工夫です。終了後は、ボールにほとんど関われなかった子がいたかも振り返ります。<a href="https://www.japanbasketball.jp/wp-content/uploads/JBAU12Guidelines_ver2_20211222.pdf">JBA『U12カテゴリー指導ガイドライン』第2版・第3章</a></p>
+          <p>JBAの指導行動の指針は、選手の判断を引き出し、励ますことを勧めています。パスを取られた場面なら、まず「出す前に、守備はどこに見えた？」と聞きます。答えを待ち、同じ状況でもう一度試せる時間を取ります。コーチ自身も「誰がパス先を決めたか」を振り返ります。<a href="https://www.japanbasketball.jp/wp-content/uploads/JBAU12coachGuidelines_20210327.pdf">JBA U12カテゴリー『指導行動の指針』</a></p>
         </details>
       </div>
       <div className="article-learning-panel">
