@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Stripe from "stripe";
 import Link from "next/link";
+import { NextGrowthStep } from "@/components/next-growth-step";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
@@ -48,5 +49,6 @@ export default async function KobePaymentComplete({ searchParams }: { searchPara
     {paid ? <><p className="mt-5 text-lg font-bold">{offer}</p><p className="mt-2 text-3xl font-black">{amount === null ? "" : amount.toLocaleString("ja-JP") + "円"}</p><p className="mt-5 text-sm leading-8">{unitedStage==="deposit"?"前金50,000円の入金を確認しました。選抜プログラム総額100,000円のうち残金は50,000円です。残金の専用請求案内をお送りするまで再度決済しないでください。":unitedStage==="balance"?"残金50,000円のお支払いを確認しました。前金50,000円と合わせた総額100,000円について、RBAが申込台帳と照合のうえ最終案内します。": "この画面はStripeの決済記録を確認した結果です。参加申込と決済時のメールアドレス・チーム名を主催者が照合した後、当日の詳細を個別にご案内します。お支払い済みの場合は同じ料金を再度決済しないでください。"}</p></> : <p className="mt-5 text-sm leading-8">ページのURLが不完全な場合、決済が未完了の場合、またはStripeの確認ができない場合に表示されます。支払いがあったか分からないときは、二重決済をせずRBAへお問い合わせください。</p>}
     <Link className="mt-7 inline-block bg-black px-6 py-4 font-black text-white" href="/ja/events/kobe-boys-u14-exchange-2027">大会案内に戻る</Link>
     <p className="mt-5 text-sm">お問い合わせ：<a className="underline" href="mailto:riot.training.base@gmail.com">riot.training.base@gmail.com</a></p>
+    <NextGrowthStep/>
   </div></main>;
 }

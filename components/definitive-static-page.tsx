@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import Script from "next/script";
+import { addCoachPricingNotice } from "@/lib/dhub-coach-pricing";
 type RbaLocale = "en" | "ja" | "zh-tw" | "ko";
 
 type Props = { page: string; locale: RbaLocale };
@@ -22,7 +23,7 @@ function sanitizeFragment(html: string) {
 
 export function DefinitiveStaticPage({ page, locale }: Props) {
   const file = path.join(process.cwd(), "definitive-content", locale, `${page}.html`);
-  const html = sanitizeFragment(extractBody(fs.readFileSync(file, "utf8")));
+  const html = addCoachPricingNotice(sanitizeFragment(extractBody(fs.readFileSync(file, "utf8"))), page, locale);
   return (
     <>
       {/* Static V6 pages share the recovered platform stylesheet verbatim. */}

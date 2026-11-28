@@ -57,6 +57,8 @@ const more = [
   {title: "GREAM仙台｜体験希望受付",href:"/ja/gream-sendai/monthly-trial",id:"gream-trial"},
   {title: "GREAM｜各地域のU15クラブ",href:"/ja/gream",id:"gream"},
   {title: "D-HUB｜指導者・選手の学び",href:"/ja/d-hub",id:"dhub"},
+  {title: "RTB｜仙台の身体づくり・無料相談",href:"/ja/rtb",id:"rtb"},
+  {title: "RIZEHOPE JAPAN 2027｜国内・海外交流",href:"/ja/international/rizehope-japan-2027",id:"rizehope"},
   {title: "地域クリニックの開催相談",href:"/ja/clinic-request",id:"clinic-request"},
   {title: "月500円のRBA応援メンバー",href:"/ja/supporters",id:"supporter"},
   {title: "RBA COLLECTION 001｜公式ウェア",href:"/ja/store",id:"store"},
