@@ -37,10 +37,12 @@ export default function RizehopeInternational(){
     </header>
     <div style={{padding:"30px 0 22px",maxWidth:820}}>
       <p style={{fontSize:14,fontWeight:700,letterSpacing:".08em",color:"#967650"}}>27–28 FEBRUARY 2027 · SHIBATA / NEAR SENDAI</p>
-      <h2 style={{fontSize:"clamp(26px,4.3vw,41px)",lineHeight:1.28,margin:"12px 0"}}>Come for basketball. Discover Tohoku together.</h2>
+      <h2 style={{fontSize:"clamp(26px,4.3vw,41px)",lineHeight:1.28,margin:"12px 0"}}>Bring your U12 team to Miyagi.</h2>
       <p style={{lineHeight:1.9,color:"#3d5065",fontSize:17}}>An international U12 youth basketball exchange is being prepared in Miyagi Prefecture. Visiting clubs may wish to combine the exchange with a longer stay, additional learning and experiences in northern Japan. Tell us what fits your team; we will help plan the basketball side and introduce appropriate travel providers.</p>
-      <a href="https://form.jotform.com/263221234159047" target="_blank" rel="noopener noreferrer" style={{display:"inline-flex",background:navy,color:"white",padding:"15px 21px",fontWeight:800,textDecoration:"none",marginTop:11}}>Free international club interest →</a>
-      <p style={{fontSize:13,color:"#596b7a",lineHeight:1.8}}>No team acceptance, venue entitlement, hotel, transport, sightseeing reservation or payment follows from this form.</p>
+      <a href="https://form.jotform.com/263325036938057" target="_blank" rel="noopener noreferrer" style={{display:"inline-flex",background:navy,color:"white",padding:"15px 21px",fontWeight:800,textDecoration:"none",marginTop:11}}>International team application / <span lang="zh-Hant">海外球隊申請</span></a>
+      <p style={{fontSize:13,color:"#596b7a",lineHeight:1.8}}>Applying is free. Use the same club name and adult contact email throughout. Select “Apply for a Team Place” to request the fee in JPY, any early-entry rate and its deadline. RBA reviews eligibility and sends terms and payment instructions individually.</p>
+      <p lang="zh-Hant">申請免費。請用同一球隊名稱及代表人信箱申請，可索取一般費用、早鳥價與截止日期。收到 RBA 書面條件後，可回覆條件；受邀後再登錄或更新名單。</p>
+      <p>Returning clubs can respond to a written offer or submit a full replacement roster through the same form. Please enter player details only when RBA invites your team to submit its roster.</p>
     </div>
     <section style={{padding:"27px 0",borderTop:`1px solid ${line}`}} aria-labelledby="stay">
       <h2 id="stay" style={{fontSize:27}}>Choose a visit that suits your club</h2>
@@ -72,9 +74,9 @@ export default function RizehopeInternational(){
      </div>
     </section>
     <section style={{marginTop:18,background:navy,color:"#fff",padding:"28px 26px"}} aria-labelledby="next">
-      <h2 id="next" style={{fontSize:27,marginTop:0}}>Tell us about your team.</h2>
+      <h2 id="next" style={{fontSize:27,marginTop:0}}>Still exploring a visit?</h2>
       <p style={{lineHeight:1.85,maxWidth:740}}>An adult club representative can share the country and city, estimated U12 birth years, number of players and adult chaperones, travel window, preferred airport and whether your group prefers more games, training or cultural experiences. We will discuss a tailored plan once we know your priorities.</p>
-      <a href="https://form.jotform.com/263221234159047" target="_blank" rel="noopener noreferrer" style={{display:"inline-block",padding:"14px 20px",background:"#fff",color:navy,fontWeight:800,textDecoration:"none",margin:"10px 0"}}>Submit free team interest →</a>
+      <a href="https://form.jotform.com/263221234159047" target="_blank" rel="noopener noreferrer" style={{display:"inline-block",padding:"14px 20px",background:"#fff",color:navy,fontWeight:800,textDecoration:"none",margin:"10px 0"}}>Register interest / 登記意願</a>
       <p style={{fontSize:13,opacity:.87,lineHeight:1.7}}>Do not submit children&apos;s names, passports or medical records in ordinary email or public messaging. For group enquiries: <a style={{color:"#fff"}} href="mailto:riot.training.base@gmail.com">riot.training.base@gmail.com</a>. No deposit is requested.</p>
     </section>
    </div>
