@@ -78,7 +78,7 @@ export function TaipeiClinic2026({locale}:{locale:Lang}) {
   </div></header>
 
   <section className="bg-[#dfe9e3] px-5 py-14 sm:py-20"><div className="mx-auto max-w-6xl">
-    <p className="text-xs font-black tracking-[.17em] text-[#4c705f]">JAPAN × TAIWAN / RBA × SPARTANS</p>
+    <p className="text-xs font-black tracking-[.17em] text-[#365646]">JAPAN × TAIWAN / RBA × SPARTANS</p>
     <h1 className="mt-3 text-[clamp(2.3rem,5.2vw,4.8rem)] font-black leading-[1.14]">{t.title}</h1>
     <p className="mt-4 max-w-3xl text-lg font-semibold leading-8 sm:text-2xl">{t.subtitle}</p>
     <p className="mt-5 border-l-4 border-[#b68b4b] bg-white px-5 py-4 text-base font-black">{t.zone}</p>
@@ -86,7 +86,7 @@ export function TaipeiClinic2026({locale}:{locale:Lang}) {
   </div></section>
 
   <section id="sessions" className="scroll-mt-5 px-5 py-14 sm:py-20"><div className="mx-auto max-w-6xl">
-    <p className="text-xs font-black tracking-[.15em] text-[#987147]">DECEMBER 11–13, 2026 / TAIPEI</p><h2 className="mt-3 text-3xl font-black sm:text-4xl">{t.timetable}</h2>
+    <p className="text-xs font-black tracking-[.15em] text-[#76502c]">DECEMBER 11–13, 2026 / TAIPEI</p><h2 className="mt-3 text-3xl font-black sm:text-4xl">{t.timetable}</h2>
     <div className="mt-6 rounded-xl border-l-4 border-[#28584d] bg-[#e4f0e8] p-5"><h3 className="text-lg font-black">{t.status}</h3><p className="mt-2 text-sm leading-7">{t.statusText}</p></div>
     <div className="mt-6 grid gap-4 lg:grid-cols-3">{sessionData.map(s=><article key={s.date} className="flex flex-col rounded-xl border border-[#ccd9d0] bg-white p-6">
       <p className="text-xs font-black tracking-widest text-[#8a683f]">2026 / DEC {s.day} / {s.weekday[langIndex]}</p>
@@ -100,12 +100,12 @@ export function TaipeiClinic2026({locale}:{locale:Lang}) {
 
   <section className="bg-[#fffefa] px-5 py-14"><div className="mx-auto max-w-6xl">
     <h2 className="text-3xl font-black">{t.learning}</h2><p className="mt-3 max-w-3xl text-sm leading-7">{t.learningLead}</p>
-    <div className="mt-6 grid gap-3 md:grid-cols-3">{t.pillars.map((p,i)=><article key={p[0]} className="border-t-4 border-[#bd9b62] bg-[#f7f4ee] p-5"><span className="text-xs font-black text-[#957047]">0{i+1}</span><h3 className="mt-3 text-xl font-black">{p[0]}</h3><p className="mt-2 text-sm leading-7">{p[1]}</p></article>)}</div>
+    <div className="mt-6 grid gap-3 md:grid-cols-3">{t.pillars.map((p,i)=><article key={p[0]} className="border-t-4 border-[#bd9b62] bg-[#f7f4ee] p-5"><span className="text-xs font-black text-[#76502c]">0{i+1}</span><h3 className="mt-3 text-xl font-black">{p[0]}</h3><p className="mt-2 text-sm leading-7">{p[1]}</p></article>)}</div>
   </div></section>
 
   <section id="registration" className="scroll-mt-5 px-5 py-14"><div className="mx-auto max-w-6xl">
     <h2 className="text-3xl font-black">{t.start}</h2><p className="mt-3 max-w-3xl text-sm leading-7">{t.intro}</p>
-    <div className="mt-6 grid gap-4 md:grid-cols-3">{[t.first,t.second,t.third].map((item,i)=><div key={i} className="rounded-xl border border-[#cdd9d1] bg-white p-6"><p className="text-xs font-black text-[#9d7744]">STEP 0{i+1}</p><p className="mt-3 text-base font-bold leading-7">{item}</p></div>)}</div>
+    <div className="mt-6 grid gap-4 md:grid-cols-3">{[t.first,t.second,t.third].map((item,i)=><div key={i} className="rounded-xl border border-[#cdd9d1] bg-white p-6"><p className="text-xs font-black text-[#76502c]">STEP 0{i+1}</p><p className="mt-3 text-base font-bold leading-7">{item}</p></div>)}</div>
     <div className="mt-6 rounded-xl border-l-4 border-[#af854c] bg-[#f2e8d8] p-6">
       <strong className="text-lg">{t.payment}</strong><p className="mt-2 text-sm leading-7">{t.paymentNote}</p>
       <a href="https://www.spartans.tw/en/payment" target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex text-sm font-bold text-[#28584d] underline">{t.generalPayment}</a>
