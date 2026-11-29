@@ -1,6 +1,6 @@
 import Stripe from "stripe";
 import { NextResponse } from "next/server";
-import { sagaWinterOffers, sagaWinterGrades } from "@/lib/saga-winter-2026";
+import { sagaWinterOffers, sagaWinterGrades, sagaWinterEarlybird, isSagaWinterEarlybirdOpen } from "@/lib/saga-winter-2026";
 export const dynamic = "force-dynamic";
 const site = "https://riotbasketballacademy.com";
 const page = "/ja/saga#next";
@@ -27,11 +27,18 @@ export async function POST(request:Request){
     const account=reply.ok?await reply.json():{};
     if(typeof account !== "object" || account === null || !("id" in account) || account.id!=="acct_1UGdxZRXDnnSs6XN") return fail("決済アカウント確認中です。RBAへお問い合わせください。",503);
     const stripe=new Stripe(secret);
+    const earlybirdOpen = isSagaWinterEarlybirdOpen();
+    if(earlybirdOpen){
+      const [promotion,coupon]=await Promise.all([stripe.promotionCodes.retrieve(sagaWinterEarlybird.promotionId),stripe.coupons.retrieve(sagaWinterEarlybird.couponId)]);
+      if(!promotion.active || !promotion.livemode || promotion.code!==sagaWinterEarlybird.code || promotion.metadata?.event!==sagaWinterEarlybird.event || promotion.metadata?.rba_approved!=="true" || promotion.metadata?.campaign!=="earlybird" || promotion.promotion?.coupon!==sagaWinterEarlybird.couponId || (promotion.expires_at!==null && promotion.expires_at<=Math.floor(Date.now()/1000)) || (promotion.max_redemptions!==null && promotion.times_redeemed>=promotion.max_redemptions) || !coupon.valid || !coupon.livemode || coupon.amount_off!==sagaWinterEarlybird.amountOff || coupon.currency!=="jpy" || coupon.duration!=="once") return fail("早割の決済設定を確認中です。通常料金での誤決済を避けるため、RBAへお問い合わせください。",503);
+    }
     const hash=await crypto.subtle.digest("SHA-256",new TextEncoder().encode([email,guardian,player,grade,choice].join("|").toLowerCase()));
     const ref="saga-winter-"+Array.from(new Uint8Array(hash)).map(x=>x.toString(16).padStart(2,"0")).join("").slice(0,32);
     const metadata={event:"rba_saga_fukuoka_winter_2026",date:"2026-12-28",plan:choice,player,grade,guardian,guardian_phone:phone,registration_ref:ref};
     const session=await stripe.checkout.sessions.create({mode:"payment",locale:"ja",customer_email:email,customer_creation:"always",client_reference_id:ref,
       line_items:[{quantity:1,price_data:{currency:"jpy",unit_amount:plan.amount,tax_behavior:"inclusive",product_data:{name:"RBA 佐賀・福岡 WINTER CLINIC｜12月28日｜"+plan.label,description:"選手1名・税込。宿泊、食事、交通費は含みません。会場詳細は受付確認後にご案内。29日は対象外。"}}}],
+      ...(earlybirdOpen ? {discounts:[{promotion_code:sagaWinterEarlybird.promotionId}]} : {}),
+      integration_identifier:"rba_saga_winter_qmrxbtka",
       metadata,payment_intent_data:{metadata},success_url:site+"/ja/saga?checkout=returned#next",cancel_url:site+page,
     },{idempotencyKey:ref});
     if(!session.url||!session.url.startsWith("https://checkout.stripe.com/")) return fail("決済先を確認できません。",503);
