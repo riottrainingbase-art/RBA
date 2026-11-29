@@ -68,3 +68,15 @@ test("staged quota RPC enforces total and per-plan caps inside one lock",()=>{
  assert.ok(sql.includes("security invoker"));
  assert.ok(sql.includes("from public, anon, authenticated"));
 });
+
+test("Aichi optional services do not replace the official event application",()=>{
+ const page=read("app/ja/events/aichi-clinic-2027/page.tsx");
+ const entry=page.indexOf('id="entry"');
+ const faq=page.indexOf('id="aichi-faq"');
+ const next=page.indexOf('id="aichi-next"');
+ assert.ok(entry>=0&&entry<faq&&faq<next);
+ for(const href of ["/ja/homecourt-plus","/ja/d-hub/coaches","/ja/services"])assert.ok(page.slice(next).includes('href="'+href+'"'));
+ assert.ok(page.includes("既存会員は再契約不要"));
+ assert.ok(page.includes("再申込・再決済は不要"));
+ assert.ok(!page.includes("buy.stripe.com"));
+});
