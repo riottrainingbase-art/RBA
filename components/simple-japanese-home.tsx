@@ -19,7 +19,7 @@ export async function SimpleJapaneseHome() {
             <h1>バスケットボールの<br/>次の一歩を。</h1>
             <p className={styles.intro}>仙台から全国・世界へ。選手・保護者・指導者が、必要な活動や学びを見つけられる育成プラットフォーム。</p>
             <nav className={styles.actions} aria-label="目的別の入口">
-              <a className={styles.primary} href="#home-programmes">開催予定・申込</a>
+              <a className={styles.primary} href="#home-programmes">開催予定・参加申込</a>
               <a className={styles.secondary} href="/ja/sendai-school">スクール・体験</a>
               <a className={styles.secondary} href="/ja/coaches">指導者の学び</a>
               <a className={styles.secondary} href="/ja/international">海外交流</a>
