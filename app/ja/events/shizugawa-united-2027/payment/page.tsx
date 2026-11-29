@@ -38,7 +38,7 @@ export default async function Page({searchParams}:{searchParams:Promise<{program
            <button className={styles.button} type="submit">{payment.amount?.toLocaleString("ja-JP")}円で申込・Stripe決済へ →</button>
          </form>
        </>:<>
-         <p className={styles.notice}>正式受付準備中です。会場・受入枠・料金の確認後、このページから直接お申し込みいただけます。</p>
+         {programme==="shizugawa"?<><p className={styles.notice}>開催決定！ 正式申込・決済は準備中です。まずは無料の参加希望登録をご利用ください（参加枠の確定・決済はありません）。</p><a className={styles.button} href="https://form.jotform.com/263298832487069">無料の参加希望登録へ →</a></>:<p className={styles.notice}>正式受付準備中です。会場・受入枠・料金の確認後、このページから直接お申し込みいただけます。</p>}
        </>}
      </article>;
    })}
