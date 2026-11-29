@@ -113,7 +113,7 @@ export default function Page(){
         <h2 style={{fontSize:"clamp(30px,4.2vw,50px)",lineHeight:1.08,margin:"12px 0 34px"}}>年間36回を、一つの成長ストーリーに。</h2>
         <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(250px,1fr))",gap:12}}>
           {months.map(([m,e,j],i)=><article key={m} style={{background:"#fff",padding:"24px 22px",border:"1px solid #dddcd6"}}>
-            <div style={{display:"flex",justifyContent:"space-between",alignItems:"baseline",gap:12}}><strong style={{fontSize:26}}>{m}</strong><span style={{fontSize:11,letterSpacing:2,color:"#777"}}>{String(i+1).padStart(2,"0")}/12</span></div>
+            <div style={{display:"flex",justifyContent:"space-between",alignItems:"baseline",gap:12}}><strong style={{fontSize:26}}>{m}</strong><span style={{fontSize:11,letterSpacing:2,color:"#555f63"}}>{String(i+1).padStart(2,"0")}/12</span></div>
             <h3 style={{fontSize:17,letterSpacing:1,margin:"18px 0 8px"}}>{e}</h3>
             <p style={{margin:0,lineHeight:1.65,color:"#4b4b47"}}>{j}</p>
           </article>)}
