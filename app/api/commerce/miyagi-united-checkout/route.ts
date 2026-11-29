@@ -11,7 +11,9 @@ export async function POST(request:Request){
  const form=await request.formData().catch(()=>null);
  if(!form)return fail("入力内容を確認してください。");
  const field=(key:string,max:number)=>{const value=form.get(key);return typeof value==="string"&&value.length<=max?value.trim():"";};
- const programme=field("programme",20), p=getMiyagiPayment(programme);
+ const programme=field("programme",20);
+ if(programme==="shizugawa")return fail("志津川のお申し込みは公式ページのStripe決済リンクをご利用ください。",409);
+ const p=getMiyagiPayment(programme);
  if(!p?.payable||p.amount===null)return fail("受付準備中です。",423);
  if(field("amount",10)!==String(p.amount)||field("termsVersion",50)!==miyagiTermsVersion||field("accepted",5)!=="yes")return fail("料金・参加条件をご確認のうえ再度お申し込みください。",409);
  const guardian=field("guardian",100),email=field("email",254).toLowerCase(),phone=field("phone",32),player=field("player",100),grade=field("grade",5),region=field("region",40),team=field("team",100);
