@@ -1,5 +1,6 @@
 import { pageMetadata } from "@/components/page-metadata";
-export const metadata = pageMetadata("ja","schedule");
-export const dynamic = "force-dynamic";
-import { LocalizedSchedule } from "@/components/localized-schedule";
-export default function Page(){return <LocalizedSchedule locale="ja"/>}
+import { SiteFrame } from "@/components/site-frame";
+import { JapaneseEventCalendar } from "@/components/japanese-event-calendar";
+export const metadata=pageMetadata("ja","schedule");
+export const dynamic="force-dynamic";
+export default function Page(){return <SiteFrame locale="ja" languagePage="schedule"><section className="mx-auto max-w-6xl px-5 py-10"><a href="/ja" className="text-sm font-bold underline">← RBAトップ</a><h1 className="mt-5 text-3xl font-black text-[#10233f] sm:text-5xl">クリニック・キャンプ開催日程</h1><p className="mt-4 mb-6 text-base leading-7">開催日の早い順に掲載しています。受付状況・費用・対象を確認して、公式ページからお申し込みください。</p><nav className="mb-7 flex flex-wrap gap-3"><a href="/ja/opportunities" className="rounded bg-[#10233f] px-4 py-3 font-bold text-white">地域・年代で絞り込む →</a><a href="/ja/sendai-school" className="rounded border border-[#10233f] px-4 py-3 font-bold">仙台スクール・体験</a></nav><JapaneseEventCalendar showOngoing/><div className="mt-8 rounded-lg bg-slate-100 p-5"><h2 className="text-lg font-bold">新しい開催情報を受け取る</h2><p>RBA公式LINEで開催情報・募集開始をお知らせします。</p><a href="https://lin.ee/5l1YG8N" className="font-bold underline">公式LINEを開く →</a></div></section></SiteFrame>}
