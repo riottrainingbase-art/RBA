@@ -31,7 +31,7 @@ export default function Page(){
   </section>
   <section className="bg-white px-5 py-12"><div className="mx-auto max-w-5xl"><h2 className="text-3xl font-black">クリニックの育成テーマ（予定）</h2><p className="mt-3 leading-7">所属チームに関わらず、普段の練習や試合につなげられる学びを。対象年代・参加人数に応じて内容を調整します。</p><div className="mt-5 grid gap-3 sm:grid-cols-2">{themes.map(([n,title,body])=><article className="border border-neutral-300 p-5" key={n}><p className="text-xs font-black">{n} / DEVELOPMENT</p><h3 className="mt-2 text-xl font-black">{title}</h3><p className="mt-2 leading-7">{body}</p></article>)}</div></div></section>
   <ClinicDaySchedule blocks={aichiDaySchedule} splitSessions/>
-  <section className="mx-auto max-w-5xl px-5 py-12" id="entry"><h2 className="text-3xl font-black">参加申込・お支払い</h2><p className="mt-4 font-bold">{payable?"早めのお支払いでお得に参加できます。早割は1月31日23:59まで。":"受付準備中。決済設定・取消条件の最終確認後に正式受付を開始します。現在は参加枠の予約・課金はありません。"}</p>
+  <section className="mx-auto max-w-5xl px-5 py-12" id="entry"><h2 className="text-3xl font-black">参加申込・お支払い</h2><p className="mt-4 font-bold">{payable?"午前・午後・終日からお選びください。早割は1月31日23:59まで。":"受付準備中。決済設定・取消条件の最終確認後に正式受付を開始します。現在は参加枠の予約・課金はありません。"}</p>
    <a className="mt-6 inline-flex min-h-12 items-center bg-[#121110] px-5 py-3 font-bold text-white" href={event.path+"/apply"}>{payable?"参加申込・Stripe決済へ →":"受付状況を見る →"}</a><p className="mt-2 text-sm"><a href="/ja/contact" className="underline">お問い合わせ</a>　<a href="/ja/cancellation" className="underline">キャンセル・返金条件</a></p>
    <p className="mt-5 text-sm"><a className="underline" href="/ja/policies">参加規約・安全方針</a>　<a className="underline" href="/ja/privacy">プライバシーポリシー</a>　<a className="underline" href="/ja/legal">特商法表記</a></p>
   </section>
