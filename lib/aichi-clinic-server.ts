@@ -1,4 +1,5 @@
 import "server-only";
+import {getAichiPayment} from "./aichi-clinic-payments";
 import {miyagiAccount,miyagiAdmin,miyagiOrigin,miyagiStripe} from "./miyagi-united-server";
 // Reuse only the already scoped Stripe account and Supabase administrative clients.
 export const aichiAccount=miyagiAccount;
@@ -39,5 +40,24 @@ export async function aichiLegacyCutoverReady(
    }
   }
   return true;
+ }catch{return false;}
+}
+
+/** Server-rendered pages and checkout must agree about readiness.
+ * A configured flag alone is not evidence that legacy links have been retired.
+ */
+export async function aichiRegistrationReady():Promise<boolean>{
+ if(!getAichiPayment("full")?.payable)return false;
+ const stripe=aichiStripe(),admin=aichiAdmin();
+ if(!stripe||!admin)return false;
+ try{
+  const response=await fetch("https://api.stripe.com/v1/account",{
+   headers:{Authorization:`Bearer ${process.env.STRIPE_SECRET_KEY}`},cache:"no-store",
+   signal:AbortSignal.timeout(5000),
+  });
+  if(!response.ok)return false;
+  const account=await response.json() as {id?:string};
+  if(account.id!==aichiAccount)return false;
+  return await aichiLegacyCutoverReady(stripe,admin);
  }catch{return false;}
 }
