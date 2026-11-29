@@ -37,7 +37,7 @@
 .pillars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid #d5dadb;background:white}
 .pillar{padding:25px;border-right:1px solid #d5dadb}
 .pillar:last-child{border-right:0}
-.pillar span{font-size:12px;color:#66838f;letter-spacing:.15em;font-weight:800}
+.pillar span{font-size:12px;color:#4b6570;letter-spacing:.15em;font-weight:800}
 .pillar h3{font-size:23px;font-weight:900;margin:14px 0 9px}
 .pillar p{font-size:13px;line-height:1.85;color:#526073;margin:0}
 .banner{background:#10233f;color:white;padding:clamp(36px,6vw,70px) 0}
