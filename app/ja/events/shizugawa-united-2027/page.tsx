@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import { getMiyagiPayment } from "@/lib/miyagi-united-payments";
+
+export const dynamic = "force-dynamic";
 import { SiteFrame } from "@/components/site-frame";
 import { MiyagiUnitedProgramme } from "@/components/united-miyagi";
 
@@ -9,5 +12,5 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <SiteFrame locale="ja"><MiyagiUnitedProgramme/></SiteFrame>;
+  return <SiteFrame locale="ja"><MiyagiUnitedProgramme shizugawaPayable={getMiyagiPayment("shizugawa")?.payable===true}/></SiteFrame>;
 }

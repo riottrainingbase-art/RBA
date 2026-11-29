@@ -15,14 +15,14 @@ export function MiyagiUnitedEntry({now=new Date()}:{now?:Date}={}) {
   </aside>;
 }
 
-export function MiyagiUnitedProgramme() {
+export function MiyagiUnitedProgramme({shizugawaPayable=false}:{shizugawaPayable?:boolean}={}) {
   return <div className={styles.page}>
     <header className={styles.hero}>
       <p className={styles.kicker}>RBA UNITED｜2027年2月・宮城</p>
       <h1>仲間と学び、<br/>国際試合へ。</h1>
       <p>今の所属チームを続けながら、一人から参加できる育成・交流プログラム。</p>
       <a className={styles.button} href="#join">参加企画を選ぶ ↓</a>
-      <p className={styles.status}>志津川開催決定・参加希望受付中｜RIZEHOPE条件調整中</p>
+      <p className={styles.status}>志津川開催決定・{shizugawaPayable?"正式申込受付中":"参加希望受付中"}｜RIZEHOPE条件調整中</p>
     </header>
     <section className={styles.section} aria-labelledby="pathway-title">
       <h2 id="pathway-title">2月の挑戦</h2>
@@ -32,8 +32,8 @@ export function MiyagiUnitedProgramme() {
           <p>小4〜中3の男女・1泊2日。仲間を知り、状況判断やチームでの動きを学び、次の試合への個人課題を決めます。</p>
           <p><strong>募集定員30名｜早期29,800円・通常33,000円（税込）</strong></p>
           <p>早期価格は12月6日（日）23:59まで。宿泊・4食・指導・施設利用・運営費込み。交通費・日曜夕食は別途です。</p>
-          <p className={styles.notice}>宿泊・研修室（志津川自然の家）とバスケットボール練習会場は確定しました。現在、無料の参加希望登録を受付中です。正式申込・決済の準備が整い次第ご案内します。</p>
-          <a className={styles.button} href={shizugawaApply}>志津川｜受付状況・参加希望登録 →</a>
+          <p className={styles.notice}>宿泊・研修室（志津川自然の家）とバスケットボール練習会場は確定しました。{shizugawaPayable?"正式申込・Stripe決済を受付中です。支払済みの方は再決済不要です。":"現在、無料の参加希望登録を受付中です。正式申込・決済の準備が整い次第ご案内します。"}</p>
+          <a className={styles.button} href={shizugawaApply}>志津川｜{shizugawaPayable?"正式申込・決済":"受付状況・参加希望登録"} →</a>
         </div>
       </article>
       <div className={styles.bridge}><strong>合宿で決めた課題 → 日常練習 → 国際試合</strong><p>MY HOME COURTで練習を振り返り、参加条件とチーム編成を確認して次の企画へ。</p><a href="/ja/my-homecourt">MY HOME COURTを見る →</a></div>
