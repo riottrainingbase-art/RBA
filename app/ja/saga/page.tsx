@@ -1,4 +1,4 @@
-import { sagaWinterOffers, sagaWinterGrades } from "@/lib/saga-winter-2026";
+import { sagaWinterOffers, sagaWinterGrades, sagaWinterEarlybird, isSagaWinterEarlybirdOpen } from "@/lib/saga-winter-2026";
 import { KyushuContact } from "@/components/kyushu-contact";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -212,7 +212,10 @@ const faq = [
   ],
 ];
 
+export const dynamic = "force-dynamic";
 export default function SagaPage() {
+  const earlybirdOpen = isSagaWinterEarlybirdOpen();
+  const earlybirdAmount = sagaWinterEarlybird.amountOff;
   const faqJson = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -308,12 +311,12 @@ export default function SagaPage() {
             今いる環境を大切にしながら、普段とは違う環境でも学び、試し、その経験を日々のバスケットボールへ持ち帰れる場所を佐賀で育てていきます。
           </p>
           <div className="saga-status-row" aria-label="ページ更新情報">
-            <span>UPDATED 2026.11.24</span>
+            <span>UPDATED 2026.11.29</span>
             <strong>12/28 開催決定・申込案内／12/29 佐賀市内で調整中</strong>
           </div>
           <div className="homecourt-launch-actions">
             <Link className="button button-dark" href="#next">
-              12/28・29の開催案内・申込 <ArrowRight size={17} />
+              12/28の申込・開催案内 <ArrowRight size={17} />
             </Link>
             <Link className="button button-light" href="#history">
               これまでの開催を見る <ArrowRight size={17} />
@@ -519,17 +522,19 @@ export default function SagaPage() {
             <article className="homecourt-plan-card"><CalendarDays /><span>DAY 2 / 12.29 TUE</span><h3>佐賀市内・会場調整中</h3><p>開催時間・会場は確定後に案内します。29日単日・2日間プランは現時点で決済を受け付けません。</p><p>2日間全日参加 22,000円（税込・予定）。</p><a className="button button-light" href="https://lin.ee/5l1YG8N">29日の参加希望・最新情報（公式LINE）</a></article>
           </div>
           <h3 style={{marginTop:32}}>28日 参加プラン（税込・選手1名）</h3>
+          {earlybirdOpen && <p><strong>早割：12月20日（日）23:59まで、全プラン1,000円引き。</strong> 申込時に自動適用されます。コード入力は不要です。</p>}
           <div className="homecourt-plan-grid">
-            {Object.entries(sagaWinterOffers).map(([key,offer])=><article className="homecourt-plan-card" key={key}><h3>{offer.label}</h3><strong>¥{offer.amount.toLocaleString("ja-JP")}</strong></article>)}
+            {Object.entries(sagaWinterOffers).map(([key,offer])=><article className="homecourt-plan-card" key={key}><h3>{offer.label}</h3><strong>¥{(offer.amount - (earlybirdOpen ? earlybirdAmount : 0)).toLocaleString("ja-JP")}</strong>{earlybirdOpen && <p>通常 ¥{offer.amount.toLocaleString("ja-JP")} ／ 早割適用価格</p>}</article>)}
           </div>
           <p>単部参加歓迎。全3部参加は必須ではありません。休憩・水分補給を確保し、体調に応じて参加量を調整します。食事・交通・宿泊は参加費に含みません。</p>
           <div className="homecourt-private-note"><ShieldCheck/><div><strong>持ち物・安全・送迎</strong><p>室内シューズ、ボール、飲料、タオル、着替え、昼食（必要な方）。保護者による送迎・休憩中の管理をお願いします。体調不良や怪我がある場合は無理をせず、事前に主催者へ相談してください。見学・駐車の詳細は個別案内します。</p></div></div>
           <div id="entry" className="homecourt-plan-card" style={{marginTop:24}}>
             <h3>12月28日 申込・事前決済</h3>
+            {earlybirdOpen && <p><strong>早割は申込時（日本時間）に自動適用。</strong> Stripeで割引後の金額をご確認ください。期限後は通常料金になります。</p>}
             <p>保護者が選手1名ずつ申込情報を入力し、Stripeで全額お支払いください。決済後、主催者が入金・受付を確認し、登録メールアドレスへ会場と当日の詳細をご案内します。画面に戻っただけでは入金確認済みにはなりません。満員等で受け付けられない場合は全額返金します。重複申込はせず、案内が届かない場合はお問い合わせください。</p>
             <p><strong>キャンセル：</strong>12月20日まで100%、21〜24日50%、25日以降原則返金なし。返金不能な手数料・外部実費の取扱いは<a href="/ja/policies">RBA参加規約・返金方針</a>に従います。主催者都合の中止は全額返金または希望に応じ振替。法令が優先されます。</p>
             <form action="/api/clinics/saga-winter-20261228/checkout" method="post" style={{display:"grid",gap:14,maxWidth:640}}>
-              <label>参加プラン（必須）<select name="plan" required defaultValue="" style={{display:"block",width:"100%",padding:10,border:"1px solid #888"}}><option value="" disabled>選択してください</option>{Object.entries(sagaWinterOffers).map(([key,p])=><option value={key} key={key}>{p.label}｜{p.amount.toLocaleString("ja-JP")}円</option>)}</select></label>
+              <label>参加プラン（必須）<select name="plan" required defaultValue="" style={{display:"block",width:"100%",padding:10,border:"1px solid #888"}}><option value="" disabled>選択してください</option>{Object.entries(sagaWinterOffers).map(([key,p])=><option value={key} key={key}>{p.label}｜{(p.amount - (earlybirdOpen ? earlybirdAmount : 0)).toLocaleString("ja-JP")}円</option>)}</select></label>
               {([["guardian","保護者氏名","text"],["email","保護者メールアドレス","email"],["phone","緊急連絡先（保護者電話番号）","tel"],["player","参加選手氏名","text"]] as const).map(([name,label,type])=><label key={name}>{label}（必須）<input name={name} type={type} required maxLength={name==="email"?200:name==="phone"?30:100} style={{display:"block",width:"100%",padding:10,border:"1px solid #888"}}/></label>)}
               <label>学年（必須）<select name="grade" required defaultValue="" style={{display:"block",width:"100%",padding:10,border:"1px solid #888"}}><option value="" disabled>選択してください</option>{sagaWinterGrades.map(g=><option key={g}>{g}</option>)}</select></label>
               <label><input type="checkbox" name="consent" value="yes" required/> 保護者として参加・緊急連絡に同意します。</label>
