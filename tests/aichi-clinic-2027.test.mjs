@@ -25,3 +25,15 @@ test("approved early-bird and regular prices have one source",()=>{
 test("checkout is server priced and gated; webhook reconciles only paid sessions",()=>{const p=read("lib/aichi-clinic-payments.ts");for(const k of ["AICHI_CLINIC_PAYMENT_ENABLED","AICHI_CLINIC_VENUE_CONFIRMED","AICHI_CLINIC_CAPACITY","AICHI_CLINIC_WEBHOOK_SECRET"])assert.ok(p.includes(k));const checkout=read("app/api/commerce/aichi-clinic-checkout/route.ts");assert.ok(checkout.includes("unit_amount:p.amount"));assert.ok(checkout.includes("reserve_aichi_clinic"));assert.ok(!checkout.includes("payment_method_types"));const hook=read("app/api/commerce/aichi-clinic-webhook/route.ts");assert.ok(hook.includes("constructEvent"));assert.ok(hook.includes("checkout.session.async_payment_succeeded"));assert.ok(hook.includes('session.payment_status==="paid"'));});
 
 test("Aichi single registration form preserves selected price and consent",()=>{const form=read("components/aichi-application-form.tsx");assert.equal((form.match(/<form\b/g)||[]).length,1);assert.ok(form.includes('name="plan"'));assert.ok(form.includes('name="amount" value={choice?.amount??""}'));assert.ok(form.includes('name="accepted"'));assert.ok(form.includes('/ja/cancellation'));assert.ok(read("app/ja/events/aichi-clinic-2027/apply/page.tsx").includes("payable?<AichiApplicationForm"));});
+
+test("legacy payment links must be retired and reconciled before any second-channel reservation",()=>{
+ const server=read("lib/aichi-clinic-server.ts");
+ for(const id of ["plink_1UgiyTRXDnnSs6XNHu6R5ry4","plink_1UgiyURXDnnSs6XNe8IoVSOJ","plink_1UgiyVRXDnnSs6XNx5LmR0Uz"])assert.ok(server.includes(id));
+ assert.ok(server.includes("link.active)return false"));
+ assert.ok(server.includes('session.status!=="complete"||session.payment_status!=="paid"'));
+ assert.ok(server.includes('eq("stripe_session_id",session.id)'));
+ assert.ok(server.includes('data.stripe_payment_intent_id!==intent'));
+ const route=read("app/api/commerce/aichi-clinic-checkout/route.ts");
+ assert.ok(route.indexOf("await aichiLegacyCutoverReady(stripe,admin)")>0);
+ assert.ok(route.indexOf("await aichiLegacyCutoverReady(stripe,admin)")<route.indexOf('admin.rpc("reserve_aichi_clinic"'));
+});
