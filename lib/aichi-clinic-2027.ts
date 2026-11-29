@@ -19,3 +19,13 @@ export function isAichiClinicUpcoming(now=Date.now()){
 export function aichiFee(plan:"half"|"full",now=Date.now()){
  return aichiClinic.fees[plan][now<Date.parse("2027-02-01T00:00:00+09:00")?"early":"regular"];
 }
+
+export function isAichiEarlyCheckoutOpen(now = Date.now()) {
+  return now < Date.parse("2027-02-01T00:00:00+09:00");
+}
+
+export const aichiEarlyCheckouts = [
+  { label: "午前", fee: aichiClinic.fees.half.early, url: "https://buy.stripe.com/00w5kF2XZ136cr33W77EQ2f" },
+  { label: "午後", fee: aichiClinic.fees.half.early, url: "https://buy.stripe.com/fZu4gB7ef3bebmZboz7EQ2g" },
+  { label: "終日", fee: aichiClinic.fees.full.early, url: "https://buy.stripe.com/4gM14paqr5jm8aN78j7EQ2h" },
+] as const;
