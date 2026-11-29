@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import { getAichiPayment } from "@/lib/aichi-clinic-payments";
 import { AichiClinicFees } from "@/components/aichi-clinic-fees";
 import { SiteFrame } from "@/components/site-frame";
-import { aichiClinic as event, aichiFee } from "@/lib/aichi-clinic-2027";
+import { aichiClinic as event, aichiFee, isAichiEarlyCheckoutOpen } from "@/lib/aichi-clinic-2027";
 export const metadata:Metadata={
  title:"RBA 愛知 1DAY クリニック｜2027年2月23日（火・祝）",
  description:"愛知県豊田市で2027年2月23日9:00〜17:00に開催予定の育成クリニック。会場は後日案内。早期割引・事前決済制。",
@@ -13,7 +13,7 @@ export const metadata:Metadata={
 const themes=[["01","見る","味方・相手・空いているスペースを認識する。"],["02","選ぶ","状況に応じてシュート、パス、ドライブを判断する。"],["03","試す","1対1や少人数ゲームで技術と判断をつなげる。"],["04","振り返る","次の練習で意識することを持ち帰る。"]];
 export const dynamic="force-dynamic";
 export default function Page(){
- const payable=getAichiPayment("full")?.payable;
+ const payable = isAichiEarlyCheckoutOpen() || getAichiPayment("full")?.payable;
  const early=aichiFee("full")===event.fees.full.early;
  return <SiteFrame locale="ja"><main className="bg-[#F6F1E7] text-[#121110]">
   <header className="bg-[#121110] text-[#F6F1E7] px-5 py-14 sm:py-20"><div className="mx-auto max-w-5xl">
