@@ -6,7 +6,8 @@
 * { box-sizing:border-box; }
 html { scroll-behavior:smooth; overflow-x:hidden; }
 body { margin:0; overflow-x:hidden; background:var(--paper); color:var(--ink); font-family:Arial, Helvetica, sans-serif; font-size:16px; line-height:1.6; text-rendering:optimizeLegibility; }
-a { color:inherit; text-decoration:none; }
+/* Keep link defaults in the base layer so explicit Tailwind foreground utilities win. */
+@layer base { a { color:inherit; text-decoration:none; } }
 button, a { -webkit-tap-highlight-color:transparent; }
 ::selection { background:#202427; color:white; }
 .site-shell { min-height:100vh; overflow:hidden; }
@@ -3470,3 +3471,12 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline:3px solid
 .coach-starter-card strong{display:flex;align-items:center;gap:8px;margin-top:auto;font-size:14px;color:#214f60}
 @media(max-width:850px){.coach-starter-grid{grid-template-columns:1fr}.coach-starter-card{min-height:0;padding:22px}}
 @media(prefers-reduced-motion:reduce){.coach-starter-card{transition:none}.coach-starter-card:hover{transform:none}}
+
+/* Readability audit: explicit foregrounds on known light/dark surfaces. Preserve status and partner branding. */
+.registration-flow li>span,.audience-hero>strong,.torsten-achievements strong,.homecourt-payment strong,.hosting-price .free-estimate strong,.hosting-price .price-plus,.request-hero-system>div span{color:#e5edf4}
+.torsten-feature .torsten-name{color:#bac7d5}
+.request-hero-system>p{color:#bdcbd4}
+.homecourt-payment .section-index,.impact-entry .section-index,.hosting-price .section-index{color:#d3dde7}
+.network-release .light-link{color:#10233f}
+.standards-grid span,.network-locations button small,.homecourt-role-grid article>span,.journal-explorer-card-foot small,.journal-path-card-foot small,.journal-filter-row>span,.journal-quick-search>span,.journal-filter-row button small,.journal-cms-grid>a>span,.saga-hub .journal-cms-grid>article>span{color:#4d5960}
+.journal-filter-row button.is-active small{color:#d3dde7}
