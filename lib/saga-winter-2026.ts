@@ -6,3 +6,16 @@ export const sagaWinterOffers = {
   full: { label: "全3部（9:00〜19:00・休憩あり）", amount: 12100, starts: "2026-12-28T09:00:00+09:00" },
 } as const;
 export const sagaWinterGrades = ["小1","小2","小3","小4","小5","小6","中1","中2","中3"] as const;
+
+// One source of truth for the existing, approved Saga promotion.
+export const sagaWinterEarlybird = {
+  code: "SAGA1000",
+  amountOff: 1000,
+  endsAt: "2026-12-21T00:00:00+09:00",
+  couponId: "rba_saga_20261228_early1000",
+  promotionId: "promo_1UfYDJRXDnnSs6XNJuVMVC8K",
+  event: "rba_saga_fukuoka_winter_2026",
+} as const;
+export function isSagaWinterEarlybirdOpen(now = Date.now()) {
+  return now < Date.parse(sagaWinterEarlybird.endsAt);
+}
