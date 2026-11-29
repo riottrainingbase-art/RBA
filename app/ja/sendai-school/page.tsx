@@ -48,7 +48,7 @@ export default function SendaiSchoolPage(){
     <main id="main-content" lang="ja" style={{background:"#fcfbf8",color:navy}}>
       <GrowthClickTracking />
       <section style={{maxWidth:1080,margin:"0 auto",padding:"clamp(46px,7vw,92px) 22px 45px"}}>
-        <p style={{fontSize:12,letterSpacing:2.3,fontWeight:800,color:"#9f754d",margin:"0 0 18px"}}>RBA SENDAI SCHOOL / U12 & U15</p>
+        <p style={{fontSize:12,letterSpacing:2.3,fontWeight:800,color:"#76502c",margin:"0 0 18px"}}>RBA SENDAI SCHOOL / U12 & U15</p>
         <h1 style={{fontSize:"clamp(34px,5.3vw,64px)",letterSpacing:"-.045em",lineHeight:1.21,margin:"0 0 22px"}}>チームはそのまま。<br/>もっと、上手くなる。</h1>
         <p style={{fontSize:"clamp(16px,1.9vw,19px)",lineHeight:1.9,maxWidth:745,color:"#344a62",margin:"0 0 28px"}}>覚えた技術を試合で使えるように。<br/>相手を見る、判断する、実行する。所属チームを続けながら、個人の成長に向き合う仙台のバスケットボールスクールです。</p>
         <div style={{display:"flex",gap:12,flexWrap:"wrap"}}>
@@ -62,7 +62,7 @@ export default function SendaiSchoolPage(){
 
       <section style={{padding:"48px 22px",background:"#fff",borderTop:"1px solid #e1e5e9"}} aria-labelledby="school-who-for">
         <div style={{maxWidth:1080,margin:"0 auto"}}>
-          <p style={{fontSize:12,letterSpacing:2,color:"#8d6946",fontWeight:800}}>FOR SENDAI FAMILIES</p>
+          <p style={{fontSize:12,letterSpacing:2,color:"#704f2d",fontWeight:800}}>FOR SENDAI FAMILIES</p>
           <h2 id="school-who-for" style={{fontSize:"clamp(25px,3.6vw,38px)",margin:"9px 0 12px"}}>こんなご家庭から相談できます。</h2>
           <p style={{fontSize:14,color:"#42556d",lineHeight:1.85,maxWidth:790}}>入会を決める前に、学年・現在の活動・ご家庭で無理なく通える曜日を確認します。最初から競技経験や入団意思を問うものではありません。</p>
           <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(220px,1fr))",gap:13,marginTop:22}}>
@@ -74,11 +74,11 @@ export default function SendaiSchoolPage(){
 
       <section id="classes" style={{background:"#f2f4f6",padding:"54px 22px 60px"}}>
         <div style={{maxWidth:1080,margin:"0 auto"}}>
-          <p style={{fontSize:12,letterSpacing:2,color:"#8d6946",fontWeight:800}}>CHOOSE YOUR CLASS</p>
+          <p style={{fontSize:12,letterSpacing:2,color:"#704f2d",fontWeight:800}}>CHOOSE YOUR CLASS</p>
           <h2 style={{fontSize:"clamp(26px,3.5vw,39px)",letterSpacing:"-.035em",margin:"8px 0 22px"}}>学年と通える曜日から選ぶ。</h2>
           <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(270px,1fr))",gap:14}}>
             <article style={{background:"#fff",border:"1px solid #d9e0e6",padding:"clamp(22px,2.9vw,32px)"}}>
-              <p style={{fontSize:12,letterSpacing:2,fontWeight:800,color:"#8e6945"}}>ELEMENTARY / U12</p>
+              <p style={{fontSize:12,letterSpacing:2,fontWeight:800,color:"#704f2d"}}>ELEMENTARY / U12</p>
               <h3 style={{fontSize:30,margin:"4px 0 12px"}}>U12 スクール</h3>
               <p style={{lineHeight:1.85,color:"#344a62",fontSize:15}}>小学生向け。技術と判断を少人数ゲームで結びつける学びの場として準備しています。</p>
               <dl style={{fontSize:15,lineHeight:1.8,display:"grid",gridTemplateColumns:"84px 1fr",gap:"9px 13px",margin:"20px 0 25px"}}>
@@ -91,7 +91,7 @@ export default function SendaiSchoolPage(){
               <p style={{fontSize:13,margin:"17px 0 0"}}><a href="/ja/u12-school" style={{color:navy}}>U12の詳細を見る →</a></p>
             </article>
             <article style={{background:"#fff",border:"1px solid #d9e0e6",padding:"clamp(22px,2.9vw,32px)"}}>
-              <p style={{fontSize:12,letterSpacing:2,fontWeight:800,color:"#8e6945"}}>GRADE 6–U15</p>
+              <p style={{fontSize:12,letterSpacing:2,fontWeight:800,color:"#704f2d"}}>GRADE 6–U15</p>
               <h3 style={{fontSize:30,margin:"4px 0 12px"}}>U15 SKILL UP</h3>
               <p style={{lineHeight:1.85,color:"#344a62",fontSize:15}}>小学6年生から中学生まで。1on1、判断、オフボール、ゲームで使えるFundamentalsを年間でつなぎます。</p>
               <dl style={{fontSize:15,lineHeight:1.8,display:"grid",gridTemplateColumns:"84px 1fr",gap:"9px 13px",margin:"20px 0 25px"}}>
@@ -144,10 +144,10 @@ export default function SendaiSchoolPage(){
       </section>
 
       <section style={{maxWidth:1080,margin:"0 auto",padding:"60px 22px 54px"}}>
-        <p style={{fontSize:12,letterSpacing:2,color:"#8d6946",fontWeight:800}}>SEE · DECIDE · ACT</p>
+        <p style={{fontSize:12,letterSpacing:2,color:"#704f2d",fontWeight:800}}>SEE · DECIDE · ACT</p>
         <h2 style={{fontSize:"clamp(26px,3.5vw,39px)",margin:"10px 0 22px"}}>技術だけで終わらない。</h2>
         <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(215px,1fr))",gap:16}}>
-          {pillars.map(([title,description],i)=><article key={title} style={{borderTop:"3px solid #10233f",padding:"15px 3px"}}><p style={{fontSize:13,color:"#9f754d",fontWeight:800}}>0{i+1}</p><h3 style={{fontSize:25,margin:"8px 0"}}>{title}</h3><p style={{lineHeight:1.85,margin:0,color:"#465a70"}}>{description}</p></article>)}
+          {pillars.map(([title,description],i)=><article key={title} style={{borderTop:"3px solid #10233f",padding:"15px 3px"}}><p style={{fontSize:13,color:"#76502c",fontWeight:800}}>0{i+1}</p><h3 style={{fontSize:25,margin:"8px 0"}}>{title}</h3><p style={{lineHeight:1.85,margin:0,color:"#465a70"}}>{description}</p></article>)}
         </div>
       </section>
 
