@@ -9,7 +9,7 @@ export function MiyagiUnitedEntry({now=new Date()}:{now?:Date}={}) {
   return <aside className={styles.entry}>
     <div><p className={styles.kicker}>RBA UNITED / MIYAGI 2027</p>
       <h2>志津川育成合宿・RIZEHOPE JAPAN</h2>
-      <p>2月6〜7日 志津川 · 2月27〜28日 柴田町（開催計画）</p>
+      <p>2月6〜7日 志津川（開催決定） · 2月27〜28日 柴田町（開催計画）</p>
       <a className={styles.button} href={miyagiPath}>対象学年・費用・受付状況を見る →</a>
     </div>
   </aside>;
@@ -22,18 +22,18 @@ export function MiyagiUnitedProgramme() {
       <h1>仲間と学び、<br/>国際試合へ。</h1>
       <p>今の所属チームを続けながら、一人から参加できる育成・交流プログラム。</p>
       <a className={styles.button} href="#join">参加企画を選ぶ ↓</a>
-      <p className={styles.status}>開催条件調整中・現時点の支払い不要</p>
+      <p className={styles.status}>志津川開催決定・参加希望受付中｜RIZEHOPE条件調整中</p>
     </header>
     <section className={styles.section} aria-labelledby="pathway-title">
       <h2 id="pathway-title">2月の挑戦</h2>
       <article id="shizugawa" className={styles.step}>
         <div className={styles.shizu} role="img" aria-label="過去の志津川合宿の体育館写真"/>
-        <div className={styles.content}><p className={styles.kicker}>2/6（土）〜7（日）｜希望日</p><h3>志津川育成合宿</h3>
+        <div className={styles.content}><p className={styles.kicker}>2/6（土）〜7（日）｜開催決定</p><h3>志津川育成合宿</h3>
           <p>小4〜中3の男女・1泊2日。仲間を知り、状況判断やチームでの動きを学び、次の試合への個人課題を決めます。</p>
           <p><strong>募集定員30名｜早期29,800円・通常33,000円（税込）</strong></p>
           <p>早期価格は12月6日（日）23:59まで。宿泊・4食・指導・施設利用・運営費込み。交通費・日曜夕食は別途です。</p>
-          <p className={styles.notice}>志津川自然の家に研修日程を再提出済み。施設の受入と外部体育館・実技日程は調整中です。決済をご案内する場合も仮予約となり、最終確定前の辞退・条件不同意・主催者都合の中止は全額返金します。</p>
-          <a className={styles.button} href={shizugawaApply}>志津川｜申込・決済 →</a>
+          <p className={styles.notice}>宿泊・研修室（志津川自然の家）とバスケットボール練習会場は確定しました。現在、無料の参加希望登録を受付中です。正式申込・決済の準備が整い次第ご案内します。</p>
+          <a className={styles.button} href={shizugawaApply}>志津川｜受付状況・参加希望登録 →</a>
         </div>
       </article>
       <div className={styles.bridge}><strong>合宿で決めた課題 → 日常練習 → 国際試合</strong><p>MY HOME COURTで練習を振り返り、参加条件とチーム編成を確認して次の企画へ。</p><a href="/ja/my-homecourt">MY HOME COURTを見る →</a></div>
