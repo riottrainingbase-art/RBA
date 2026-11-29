@@ -1,17 +1,11 @@
 import Link from "next/link";
 import { GrowthClickTracking } from "./growth-click-tracking";
-import { MiyagiUnitedEntry } from "./united-miyagi";
 import { CorporateSupportStrip } from "./corporate-support-strip";
-import { SiteFrame, localePath } from "./site-frame";
-import { isProgrammeActive, programmes } from "./programme-data";
-import { tr } from "./network-data";
+import { SiteFrame } from "./site-frame";
+import { JapaneseEventCalendar } from "./japanese-event-calendar";
 import styles from "./simple-japanese-home.module.css";
 
 export async function SimpleJapaneseHome() {
-  const active = programmes
-    .filter(p => isProgrammeActive(p))
-    .sort((a, b) => Number(Boolean(a.ongoing)) - Number(Boolean(b.ongoing)) || a.startDate.localeCompare(b.startDate))
-    .slice(0, 3);
 
   return (
     <div className={styles.page} lang="ja">
@@ -20,37 +14,22 @@ export async function SimpleJapaneseHome() {
           <GrowthClickTracking />
 
 
-          <header className={styles.heading}>
-            <div>
-              <p className={styles.label}>Riot Basketball Academy</p>
-              <h1>開催予定・参加申込</h1>
-              <p>全国のクリニック、キャンプ、国際交流の日程と参加費をご案内します。</p>
-            </div>
+          <header className={styles.hero}>
+            <p className={styles.label}>Riot Basketball Academy</p>
+            <h1>バスケットボールの<br/>次の一歩を。</h1>
+            <p className={styles.intro}>仙台から全国・世界へ。選手・保護者・指導者が、必要な活動や学びを見つけられる育成プラットフォーム。</p>
+            <nav className={styles.actions} aria-label="目的別の入口">
+              <a className={styles.primary} href="#home-programmes">開催予定・参加申込</a>
+              <a className={styles.secondary} href="/ja/sendai-school">スクール・体験</a>
+              <a className={styles.secondary} href="/ja/coaches">指導者の学び</a>
+              <a className={styles.secondary} href="/ja/international">海外交流</a>
+              <a className={styles.secondary} href="/ja/my-homecourt">MY HOME COURT</a>
+              <a className={styles.secondary} href="/ja/partners">協賛・連携</a>
+            </nav>
           </header>
-          <section className={styles.section} id="home-programmes" aria-label="直近の開催予定">
-            {active.length ? (
-              <div className={styles.programmes}>
-                {active.map(p => {
-                  const href = p.japaneseInfoPath || (p.detailPath ? localePath("ja", p.detailPath) : p.applicationUrl);
-                  const external = /^https?:\/\//.test(href);
-                  return <article key={p.id}>
-                    <div className={styles.programmeMeta}><p className={styles.date}>{tr(p.date, "ja")}</p><span className={styles.programmeCategory}>{p.id === "okinawa-december-camp" ? "仮予約受付" : "開催予定"}</span></div>
-                    <h3>{tr(p.title, "ja")}</h3>
-                    <p className={styles.place}>{tr(p.place, "ja")}</p>
-                    <dl>
-                      <div><dt>対象</dt><dd>{tr(p.audience, "ja")}</dd></div>
-                      <div><dt>費用</dt><dd>{tr(p.price, "ja")}</dd></div>
-                    </dl>
-                    <a data-growth-id={"home-programme-" + p.id} href={href} target={external ? "_blank" : undefined} rel={external ? "noopener noreferrer" : undefined}>日程・参加費・申込方法を見る <span aria-hidden="true">↗</span></a>
-                  </article>;
-                })}
-              </div>
-            ) : <p className={styles.note}>次回の募集は開催予定のページでご案内します。</p>}
-
-            <a className={styles.textLink} href="/ja/opportunities">開催予定をすべて見る →</a>
-            <MiyagiUnitedEntry/>
-            <p><a href="/ja/events/chiba-development-camp-2027">3月27・28日｜千葉県神崎町｜U12・U15育成キャンプ</a></p>
-            <p><a href="/ja/events/nikaho-clinic-2027">4月11日｜秋田県にかほ市｜小学生クリニック（会場・参加費調整中）</a></p>
+          <section className={styles.section} id="home-programmes" aria-labelledby="home-calendar-heading">
+            <div className={styles.heading}><div><h2 id="home-calendar-heading">クリニック・キャンプ開催日程</h2><p>開催日の早い順に掲載。募集状況と参加費を確認してお申し込みください。</p></div><a className={styles.textLink} href="/ja/opportunities">地域・年代で絞り込む →</a></div>
+            <JapaneseEventCalendar/>
           </section>
 
           <section className={styles.schoolSpotlight} id="rba-for-you" aria-labelledby="home-sendai-school">
