@@ -10,7 +10,13 @@ test("compact homepage keeps official camp discovery while the event page retain
   const event = root("app/ja/events/okinawa-international-camp-2026/page.tsx");
   assert.match(home, /id="home-programmes"/);
   assert.match(home, /href="\/ja\/opportunities"/);
-  assert.match(home, /programmes\s*\.filter\(p => isProgrammeActive\(p\)\)/);
+  const calendar = root("components/japanese-event-calendar.tsx");
+  const calendarData = root("components/japanese-calendar-data.ts");
+  assert.match(home, /<JapaneseEventCalendar\s*\/>/);
+  assert.match(calendar, /japaneseCalendar\(\)/);
+  assert.match(calendarData, /programmes\.filter\(p=>isProgrammeActive\(p,now\)/);
+  assert.match(calendarData, /startDate\.localeCompare\(b\.startDate\)/);
+  assert.match(explorer, /japaneseCalendar\(\)/);
   assert.match(catalogue, /japaneseInfoPath:"\/ja\/events\/okinawa-international-camp-2026"/);
   assert.match(explorer, /programmes/);
   assert.doesNotMatch(home, /<OkinawaCampGrowthPanel placement="home"/);
