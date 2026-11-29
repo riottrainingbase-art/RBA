@@ -1,7 +1,7 @@
 import {createHash} from "node:crypto";
 import {NextResponse} from "next/server";
 import {getAichiPayment,aichiEvent,aichiPaymentPath,aichiTermsVersion} from "@/lib/aichi-clinic-payments";
-import {aichiAccount,aichiAdmin,aichiOrigin,aichiStripe} from "@/lib/aichi-clinic-server";
+import {aichiAccount,aichiAdmin,aichiOrigin,aichiStripe,aichiLegacyCutoverReady} from "@/lib/aichi-clinic-server";
 
 export const dynamic="force-dynamic";
 function fail(message:string,status=400){return new NextResponse(message,{status,headers:{"Content-Type":"text/plain; charset=utf-8","Cache-Control":"no-store"}});}
@@ -19,6 +19,7 @@ export async function POST(request:Request){
  const stripe=aichiStripe(),admin=aichiAdmin();
  if(!stripe||!admin)return fail("申込受付の準備中です。",503);
  try{const response=await fetch("https://api.stripe.com/v1/account",{headers:{Authorization:`Bearer ${process.env.STRIPE_SECRET_KEY}`},cache:"no-store"});if(!response.ok)return fail("決済アカウントを確認できません。",503);const account=await response.json() as {id?:string};if(account.id!==aichiAccount)return fail("決済アカウントを確認できません。",503);}catch{return fail("決済アカウントを確認できません。",503);}
+ if(!await aichiLegacyCutoverReady(stripe,admin))return fail("受付の切替確認中です。既にお支払い済みの場合は再決済せずRBAへお問い合わせください。",503);
  const identity=createHash("sha256").update(email+"\n"+player.normalize("NFKC").replace(/\s/g,"")).digest("hex");
  const {data:id,error}=await admin.rpc("reserve_aichi_clinic",{p_plan:plan,p_identity:identity,p_guardian:guardian,p_email:email,p_phone:phone,p_player:player,p_grade:grade,p_team:team,p_amount:p.amount,p_terms:aichiTermsVersion,p_capacity:p.capacity});
  if(error)return fail("受付状況を確認できません。RBAへお問い合わせください。",503);
