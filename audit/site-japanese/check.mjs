@@ -207,6 +207,15 @@ const linkAuditGuards=[
 ];
 for(const [rule,passed,file] of linkAuditGuards)if(!passed)failures.push({file,rule,sample:"public link regression"});
 
+// Link defaults must not defeat Tailwind foreground utilities on dark buttons.
+const globalContrastCss=fs.readFileSync("app/globals.css","utf8");
+if(!/@layer base\s*\{\s*a\s*\{\s*color:inherit;\s*text-decoration:none;/.test(globalContrastCss) || /^a\s*\{\s*color:inherit/m.test(globalContrastCss)){
+ failures.push({file:"app/globals.css",rule:"link-foreground-cascade",sample:"Link reset must be in the base layer, not unlayered."});
+}
+const readabilityPairs=[["ffffff","10233f"],["ffffff","2454d8"],["535b59","e7e7e4"],["4d5960","ffffff"],["e5edf4","171a1d"]];
+const relativeLuminance=(hex)=>{const channels=hex.match(/../g).map(v=>parseInt(v,16)/255).map(v=>v<=0.04045?v/12.92:((v+0.055)/1.055)**2.4);return channels[0]*0.2126+channels[1]*0.7152+channels[2]*0.0722;};
+for(const [fg,bg] of readabilityPairs){const a=relativeLuminance(fg),b=relativeLuminance(bg);if((Math.max(a,b)+0.05)/(Math.min(a,b)+0.05)<4.5)failures.push({file:"app/globals.css",rule:"palette-contrast",sample:fg+"/"+bg});}
+
 if(failures.length){
   console.error(JSON.stringify({status:"failed",filesChecked:files.length,failures},null,2));
   process.exit(1);
