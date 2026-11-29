@@ -33,6 +33,8 @@ export function MiyagiUnitedProgramme({shizugawaPayable=false}:{shizugawaPayable
           <p><strong>募集定員30名｜早期29,800円・通常33,000円（税込）</strong></p>
           <p>早期価格は12月6日（日）23:59まで。宿泊・4食・指導・施設利用・運営費込み。交通費・日曜夕食は別途です。</p>
           <p className={styles.notice}>宿泊・研修室（志津川自然の家）とバスケットボール練習会場は確定しました。{shizugawaPayable?"Stripeで参加申込・決済を受付中です。入金と参加情報を照合後に正式受付となります。支払済みの方は再決済不要です。":"受付終了しました。"}</p>
+          <p><a href="/brochures/shizugawa-2027.pdf" style={{color:"#174e73",textDecoration:"underline",fontWeight:700}}>公式パンフレット PDF｜日本語・English・繁體中文・한국어</a></p>
+          <details><summary>海外からのアクセス・旅費の目安</summary><p>台北・高雄・ソウル・香港から仙台へ。空港から鉄道で仙台駅、高速バスで志津川へ移動し、会場までは現地車両を利用します。団体送迎は別途見積です。</p><p>2月5日来日・8日帰国の場合、選手1人123,800〜238,800円の試算です。早期参加費、往復航空券、荷物、両国の陸路、追加2泊、食事、保険・通信・予備費を含みます。航空運賃・空席は未確定で、引率者旅費は別です。航空券購入前に人数・学年・引率者数をご相談ください。</p></details>
           <a className={styles.button} href={shizugawaApply}>志津川｜{shizugawaPayable?"正式申込・決済":"受付状況"} →</a>
         </div>
       </article>
