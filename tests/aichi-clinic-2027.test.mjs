@@ -15,7 +15,7 @@ test("registration and payment are explicitly closed",()=>{
  for(const p of ["apply/page.tsx","payment/page.tsx"]){
  const src=read(root+p);assert.ok(src.includes("受付"));assert.ok(!src.includes("buy.stripe.com"));assert.ok(!src.includes("form.jotform.com"));
  }
- const src=read(root+"page.tsx");assert.ok(src.includes("正式募集と決済は開始していません"));assert.ok(src.includes('event.path+"/apply"'));assert.ok(src.includes("最大2,200円お得"));assert.ok(src.includes('aichiFee("full")'));assert.ok(src.includes("/ja/cancellation"));
+ const src=read(root+"page.tsx");assert.ok(src.includes("公式サイトからの受付は準備中です"));assert.ok(src.includes('event.path+"/apply"'));assert.ok(src.includes("最大2,200円お得"));assert.ok(src.includes('aichiFee("full")'));assert.ok(src.includes("/ja/cancellation"));
 });
 
 test("approved early-bird and regular prices have one source",()=>{
@@ -36,4 +36,35 @@ test("legacy payment links must be retired and reconciled before any second-chan
  const route=read("app/api/commerce/aichi-clinic-checkout/route.ts");
  assert.ok(route.indexOf("await aichiLegacyCutoverReady(stripe,admin)")>0);
  assert.ok(route.indexOf("await aichiLegacyCutoverReady(stripe,admin)")<route.indexOf('admin.rpc("reserve_aichi_clinic"'));
+});
+
+test("early bird price changes at midnight JST, not UTC midnight",async()=>{
+ const {aichiFee}=await import("../lib/aichi-clinic-2027.ts");
+ const deadline=Date.parse("2027-02-01T00:00:00+09:00");
+ assert.equal(aichiFee("half",deadline-1),6600);
+ assert.equal(aichiFee("full",deadline-1),11000);
+ assert.equal(aichiFee("half",deadline),7700);
+ assert.equal(aichiFee("full",deadline),13200);
+ assert.equal(aichiFee("half",deadline+1),7700);
+ assert.equal(aichiFee("full",deadline+1),13200);
+});
+test("all Aichi public pages use actual legacy cutover readiness",()=>{
+ for(const p of ["page.tsx","apply/page.tsx","payment/page.tsx"])assert.ok(read("app/ja/events/aichi-clinic-2027/"+p).includes("await aichiRegistrationReady()"),p);
+ const server=read("lib/aichi-clinic-server.ts");
+ assert.ok(server.includes("account.id!==aichiAccount"));
+ assert.ok(server.includes("return await aichiLegacyCutoverReady(stripe,admin)"));
+ const payment=read("lib/aichi-clinic-payments.ts");
+ for(const flag of ["AICHI_CLINIC_CONFIRMATION_READY","AICHI_CLINIC_QUOTA_READY"])assert.ok(payment.includes(flag+'==="true"'));
+});
+test("Aichi confirmation requires a settled matching live charge",()=>{
+ const hook=read("app/api/commerce/aichi-clinic-webhook/route.ts");
+ for(const check of ['session.status==="complete"','intent.status!=="succeeded"','intent.amount_received!==row.amount','charge.amount_refunded!==0','charge.disputed','intent_conflict','.select("id").maybeSingle()'])assert.ok(hook.includes(check),check);
+});
+test("staged quota RPC enforces total and per-plan caps inside one lock",()=>{
+ const sql=read("docs/aichi-clinic-quota-cutover.sql");
+ assert.ok(sql.includes("when p_plan='full' then 30 else 10"));
+ assert.ok(sql.includes("p_capacity is distinct from 50"));
+ assert.ok(sql.indexOf("pg_advisory_xact_lock")<sql.indexOf("where plan=p_plan"));
+ assert.ok(sql.includes("security invoker"));
+ assert.ok(sql.includes("from public, anon, authenticated"));
 });
