@@ -4,7 +4,7 @@ import { MiyagiUnitedProgramme } from "@/components/united-miyagi";
 
 export const metadata: Metadata = {
   title: "RBA UNITED｜志津川育成合宿からRIZEHOPEへ",
-  description: "宮城の育成合宿とU12国際交流。個人参加意向を無料受付中。開催条件は調整中です。",
+  description: "志津川育成合宿は2027年2月6〜7日開催決定。小4〜中3、定員30名。参加希望受付中。RIZEHOPEは条件調整中。",
   alternates: { canonical: "/ja/events/shizugawa-united-2027" },
 };
 
