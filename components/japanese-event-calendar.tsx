@@ -1,13 +1,20 @@
-import { japaneseCalendar, type CalendarProgramme } from "./japanese-calendar-data";
+import { japaneseCalendar, internationalAttendOutlook, type CalendarProgramme } from "./japanese-calendar-data";
 import { tr } from "./network-data";
 import { localePath } from "./site-frame";
 
 function statusOf(p:CalendarProgramme){
  const status=p.status||"開催予定";
- const ready=status.includes("決済受付中");
+ const ready=status.includes("決済受付中")&&!p.infoOnly;
  const interest=p.interestOnly||status.includes("無料参加希望")||status.includes("無料意向");
  const tentative=status.includes("調整")||status.includes("条件付き");
  return {status,ready,interest,tentative,tone:ready?"bg-emerald-100 text-emerald-900":interest||tentative?"bg-amber-100 text-amber-950":"bg-slate-100 text-slate-800"};
+}
+function activityType(p:CalendarProgramme){
+ if(p.id==="taipei-dec2026")return "海外クリニック";
+ if(p.id==="korea-iyibs-2027")return "海外遠征";
+ if(p.id==="kobe-guam-u14-2027"||p.id==="rizehope-2027"||p.id==="fukuoka-u13-2027")return "海外チーム受入・国際交流";
+ if(p.id==="okinawa-december-camp")return "国際キャンプ";
+ return p.pathway==="development-camp"?"国内育成合宿":"国内クリニック・イベント";
 }
 function MonthGrid({month,events}:{month:string;events:CalendarProgramme[]}){
  const [year,m]=month.split("-").map(Number);
@@ -45,10 +52,11 @@ export function JapaneseEventCalendar({showOngoing=false,showMonthGrid=false}:{s
       const action=p.interestOnly?"詳細・無料意向登録へ →":interest?"無料参加希望・詳細へ →":ready?"詳細・申込へ →":tentative?"開催条件・詳細を見る →":"開催情報を確認する →";
       return <article id={showMonthGrid?"event-"+p.id:undefined} key={p.id} className="scroll-mt-28 grid gap-3 px-4 py-5 sm:grid-cols-[minmax(120px,0.8fr)_minmax(0,2fr)_minmax(120px,1fr)] sm:items-center">
         <div><time dateTime={p.startDate} className="block text-sm font-bold text-[#10233f]">{tr(p.date,"ja")}</time><span className={"mt-1 inline-block rounded px-2 py-1 text-xs font-bold "+tone}>{status}</span></div>
-        <div className="min-w-0"><h4 className="m-0 text-[17px] leading-snug font-bold text-[#10233f]">{tr(p.title,"ja")}</h4><p className="mt-2 text-sm leading-relaxed text-slate-700">{tr(p.place,"ja")}</p><p className="mt-1 text-xs leading-relaxed text-slate-600">対象：{tr(p.audience,"ja")}</p><p className="mt-2 text-sm leading-relaxed font-semibold text-[#10233f]">参加費：{tr(p.price,"ja")}</p>{showMonthGrid&&<p className="mt-1 text-xs leading-relaxed text-slate-600">{tr(p.payment,"ja")}</p>}</div>
+        <div className="min-w-0">{showMonthGrid&&<p className="mb-1 text-xs font-semibold text-slate-600">{activityType(p)}</p>}<h4 className="m-0 text-[17px] leading-snug font-bold text-[#10233f]">{tr(p.title,"ja")}</h4><p className="mt-2 text-sm leading-relaxed text-slate-700">{tr(p.place,"ja")}</p><p className="mt-1 text-xs leading-relaxed text-slate-600">対象：{tr(p.audience,"ja")}</p><p className="mt-2 text-sm leading-relaxed font-semibold text-[#10233f]">参加費：{tr(p.price,"ja")}</p>{showMonthGrid&&<p className="mt-1 text-xs leading-relaxed text-slate-600">{tr(p.payment,"ja")}</p>}</div>
         {p.infoOnly?<p className="rounded border border-slate-200 bg-slate-50 px-3 py-3 text-center text-sm text-slate-600">{tentative?"正式案内をお待ちください":"募集情報は後日案内"}</p>:<a className={"flex min-h-12 items-center justify-center rounded px-3 py-3 text-center text-sm font-bold no-underline "+(ready?"bg-[#2454D8] text-white hover:bg-[#1944B9]":"border border-slate-300 bg-white text-[#10233f] hover:bg-slate-100")} href={href} data-growth-id={"home-programme-"+p.id}>{action}</a>}
       </article>;
     })}</div>
+    {showMonthGrid&&internationalAttendOutlook.filter(p=>p.month===month).length>0&&<div className="space-y-3 border-t border-slate-200 bg-slate-50 p-4" aria-label="海外チーム受入の調整状況"><h4 className="font-bold text-[#10233f]">海外アテンド・日本遠征受入</h4>{internationalAttendOutlook.filter(p=>p.month===month).map(p=><article key={p.id} id={"outlook-"+p.id} className="rounded border border-slate-200 bg-white p-3"><span className="text-xs font-bold text-amber-900">{p.status}</span><h5 className="text-base font-bold text-[#10233f]">{p.title}</h5><p className="text-sm text-slate-600">{p.area}｜{p.note}</p></article>)}</div>}
   </section>)}
   {!dated.length&&<p>次回の開催予定は決まり次第お知らせします。</p>}
   {showOngoing&&all.filter(p=>p.ongoing).map(p=><section key={p.id} className="rounded-lg border border-slate-200 p-4"><h3 className="font-bold">定期開催｜{tr(p.title,"ja")}</h3><p>{tr(p.date,"ja")}｜{tr(p.price,"ja")}</p><a href={p.japaneseInfoPath||p.applicationUrl} className="font-bold underline">日程・体験案内 →</a></section>)}
