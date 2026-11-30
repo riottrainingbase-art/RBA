@@ -525,3 +525,7 @@
 .page .aboutLinks>a:hover{border-color:#2454D8}
 @media(max-width:950px){.page .aboutLinks{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.page .aboutLinks{grid-template-columns:1fr;gap:8px;padding-top:12px}.page .section{padding:36px 0}.page .aboutLinks>a{min-height:50px;padding:12px 14px}.page .section>h2,.page .section .heading h2{font-size:28px}}
+
+/* Six navigation choices stay evenly aligned at every width. */
+.page .hero .actions a:last-child{grid-column:auto}
+.page .hero .actions a:focus-visible{outline:3px solid #fff;outline-offset:3px}
