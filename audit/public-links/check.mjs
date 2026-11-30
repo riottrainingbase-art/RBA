@@ -1,5 +1,5 @@
 import { parseArgs } from "node:util";
-const {values}=parseArgs({options:{base:{type:"string",default:"https://riotbasketballacademy.com"},external:{type:"boolean",default:false}}});
+const {values}=parseArgs({options:{base:{type:"string",default:"https://riotbasketballacademy.com"},external:{type:"boolean",default:false},"sitemap-only":{type:"boolean",default:false}}});
 const base=new URL(values.base);
 if(base.protocol!=="https:"&&!(base.protocol==="http:"&&["localhost","127.0.0.1"].includes(base.hostname)))throw new Error("Use an HTTPS site or local preview.");
 const canonical="https://riotbasketballacademy.com";
@@ -10,7 +10,7 @@ const stripHash=u=>{const x=new URL(u);x.hash="";return x.href;};
 const readOnly=u=>{
  if(!sameSite(u))return false;
  if(/^\/(?:api|_next)(?:\/|$)/.test(u.pathname))return false;
- if(/^\/auth(?:\/|$)/.test(u.pathname))return false;
+ if(/^\/auth(?:\/|$)/.test(u.pathname)||/\/(?:callback|signout-with-chatgpt|signin-with-chatgpt)(?:\/|$)/.test(u.pathname))return false;
  if(u.search&&!/\/(?:contact|login|access-request)$/.test(u.pathname))return false;
  return true;
 };
@@ -23,7 +23,9 @@ const fetchPage=async url=>{
   const ids=new Set([...clean.matchAll(/\bid\s*=\s*(?:"([^"]*)"|'([^']*)')/gi)].map(m=>decode(m[1]??m[2])));
   const links=[...clean.matchAll(/<a\b[^>]*?\bhref\s*=\s*(?:"([^"]*)"|'([^']*)')/gi)].map(m=>decode(m[1]??m[2]));
   const title=decode(clean.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1]||"");
-  return {url,status:res.status,final:res.url,title,ids,links};
+  const canonicalTag=[...clean.matchAll(/<link\b[^>]*>/gi)].map(m=>m[0]).find(t=>/\brel=["\']canonical["\']/i.test(t));
+  const canonicalHref=canonicalTag?.match(/\bhref=["\']([^"\']+)["\']/i)?.[1]||"";
+  return {url,status:res.status,final:res.url,title,canonicalHref,ids,links};
  }catch(error){return {url,status:"error",final:url,title:"",ids:new Set(),links:[],error:String(error)};}
 };
 async function runPool(items,worker,onResult,concurrency=6){
@@ -48,13 +50,14 @@ for(let wave=0;wave<12;wave++){
    if(!["http:","https:"].includes(u.protocol))continue;
    const target=stripHash(u);
    if(sameSite(u)){
-    if(readOnly(u)){pending.add(target);edges.push({source:r.url,target,hash:u.hash});}else excluded.add(u.href);
+    if(readOnly(u)){if(!values["sitemap-only"])pending.add(target);edges.push({source:r.url,target,hash:u.hash});}else excluded.add(u.href);
    }else externalUrls.add(target);
   }
  });
  console.error("Checked "+visited.size+" internal URLs; discovered "+pending.size);
 }
-const failures=[],authRequired=[],externalResults=[];
+const failures=[],authRequired=[],externalResults=[],metadataWarnings=[];
+for(const r of visited.values())if(r.status===200&&seeds.some(s=>stripHash(s)===r.url)){if(!r.title)metadataWarnings.push({type:"missing-title",url:r.url});if(!r.canonicalHref)metadataWarnings.push({type:"missing-canonical",url:r.url});}
 for(const r of visited.values())if(r.status!==200)failures.push({type:"HTTP",url:r.url,status:r.status});
 for(const e of edges){
  if(!e.hash||e.hash.startsWith("#:~:"))continue;
@@ -66,6 +69,6 @@ for(const e of edges){
 if(values.external)await runPool([...externalUrls],fetchPage,r=>externalResults.push({url:r.url,status:r.status,title:r.title,final:r.final}),4);
 for(const r of externalResults)if([404,410].includes(r.status))failures.push({type:"external-http",url:r.url,status:r.status});
 const unvisited=[...pending].filter(url=>!visited.has(url));
-const result={base:base.origin,sitemap:seeds.length,checked:visited.size,unvisited,links:edges.length,externalDiscovered:externalUrls.size,externalChecked:externalResults.length,externalResults,excluded:[...excluded],authRequired,failures};
+const result={base:base.origin,sitemap:seeds.length,checked:visited.size,unvisited,links:edges.length,externalDiscovered:externalUrls.size,externalChecked:externalResults.length,externalResults,excluded:[...excluded],authRequired,metadataWarnings,failures};
 console.log(JSON.stringify(result,null,2));
 if(failures.length||unvisited.length)process.exitCode=1;
