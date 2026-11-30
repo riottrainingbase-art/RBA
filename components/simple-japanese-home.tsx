@@ -22,7 +22,6 @@ export async function SimpleJapaneseHome() {
               <a className={styles.primary} href="#home-programmes">開催予定・参加申込</a>
               <a className={styles.secondary} href="/ja/sendai-school">スクール・体験</a>
               <a className={styles.secondary} href="/ja/coaches">指導者の学び</a>
-              <a className={styles.secondary} href="/ja/clinic-request" data-growth-id="home-host-clinic">クリニック開催を相談する</a>
               <a className={styles.secondary} href="/ja/international">海外交流</a>
               <a className={styles.secondary} href="/ja/my-homecourt">MY HOME COURT</a>
               <a className={styles.secondary} href="/ja/partners">協賛・連携</a>
@@ -62,7 +61,7 @@ export async function SimpleJapaneseHome() {
             <p>仙台を拠点に、小中学生の練習会、指導者講習、海外チームとの交流試合を企画しています。</p>
             <nav className={styles.aboutLinks} aria-label="団体・開催相談">
               <a href="/ja/about">代表・西尾優人の経歴と指導方針</a>
-              <a href="/ja/clinic-request">地域でのクリニック開催を相談する</a>
+              <a href="/ja/clinic-request" data-growth-id="home-host-clinic">地域でのクリニック開催を相談する</a>
               <a href="/ja/international/japan-experience">海外チームの来日相談</a>
               <a href="/ja/store" data-growth-id="home-performance-tee">RBA公式ウェア</a>
               <a href="/ja/updates">開催状況・運営からのお知らせ</a>
