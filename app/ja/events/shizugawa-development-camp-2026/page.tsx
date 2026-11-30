@@ -10,9 +10,9 @@ const form = "https://form.jotform.com/262498430063054";
 const contact = `mailto:riot.training.base@gmail.com?subject=${encodeURIComponent("志津川キャンプ参加希望")}&body=${encodeURIComponent("お子さまの学年：\n参加希望人数：\n保護者のお名前：\nご質問・ご相談：\n")}`;
 export const metadata: Metadata = {
   title: "志津川育成キャンプ｜11/7–8・南三陸で学ぶ攻守の切り替え｜RBA",
-  description: "2026年11月7〜8日、宮城県志津川自然の家。小学4年〜中学3年対象。宿泊25,000円、日帰り1日6,600円（食事代別）。攻守が変わった瞬間に、見て、選び、動き出す学び。ホームページから参加申込を受け付けています。",
+  description: "2026年11月7〜8日、宮城県志津川自然の家。小学4年〜中学3年対象。宿泊25,000円、日帰り1日6,600円（食事代別）。攻守が変わった瞬間に、見て、選び、動き出す学び。この日程への新規受付は終了しました。",
   alternates: { canonical: `https://riotbasketballacademy.com${path}` },
-  openGraph: { title: "海と森の志津川で、次のプレーへ。｜RBA育成キャンプ", description: "11/7–8｜宮城県志津川自然の家｜宿泊25,000円／日帰り1日6,600円（食事代別）。参加申込受付中。", url: `https://riotbasketballacademy.com${path}`, images: ["/rba-logo-original.jpg"] },
+  openGraph: { title: "海と森の志津川で、次のプレーへ。｜RBA育成キャンプ", description: "11/7–8｜宮城県志津川自然の家｜宿泊25,000円／日帰り1日6,600円（食事代別）。新規受付終了。", url: `https://riotbasketballacademy.com${path}`, images: ["/rba-logo-original.jpg"] },
 };
 
 const themes = [
