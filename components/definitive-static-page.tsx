@@ -23,12 +23,13 @@ function sanitizeFragment(html: string) {
 export function DefinitiveStaticPage({ page, locale }: Props) {
   const file = path.join(process.cwd(), "definitive-content", locale, `${page}.html`);
   const html = sanitizeFragment(extractBody(fs.readFileSync(file, "utf8")));
+  const dhubTheme = ["d-hub", "d-hub-coaches", "d-hub-players"].includes(page) ? " dhub-lux" : "";
   return (
     <>
       {/* Static V6 pages share the recovered platform stylesheet verbatim. */}
       {/* eslint-disable-next-line @next/next/no-css-tags */}
       <link rel="stylesheet" href="/rba-definitive/assets/platform-mobile-v8.css" />
-      <div className={`definitive-static locale-${locale}`} lang={locale==="zh-tw"?"zh-Hant-TW":locale} dangerouslySetInnerHTML={{ __html: html }} />
+      <div className={`definitive-static locale-${locale}${dhubTheme}`} lang={locale==="zh-tw"?"zh-Hant-TW":locale} dangerouslySetInnerHTML={{ __html: html }} />
       <Script src="/rba-definitive/assets/site.js" strategy="afterInteractive" />
     </>
   );

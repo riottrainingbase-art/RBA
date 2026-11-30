@@ -6,11 +6,11 @@ const base = new URL("http://127.0.0.1:3100");
 const locales = ["", "/ja", "/zh-tw", "/ko"];
 const routes = [
   ...locales.flatMap(l=>[l||"/",l+"/international",l+"/international/japan-experience",l+"/international/partner-with-us",l+"/international/japan-court-exchange",l+"/schedule",l+"/opportunities",l+"/my-homecourt"]),
-  "/ja/clinic-request","/ja/d-hub","/ja/d-hub/coaches","/d-hub","/ja/united","/ja/store","/ja/payments",
+  "/ja/clinic-request","/ja/d-hub","/ja/d-hub/coaches","/d-hub","/ja/d-hub/players","/d-hub/players","/zh-tw/d-hub","/ko/d-hub","/ja/united","/ja/store","/ja/payments",
   "/ja/my-homecourt/fukuoka-u13-2027","/ja/events/aichi-clinic-2027",
   "/ja/events/kagoshima-clinic-2026-11-29","/international/rizehope-japan-2027"
 ];
-const focusedRoutes=["/ja","/ja/international","/ja/international/japan-experience","/ja/schedule","/ja/opportunities","/ja/d-hub","/ja/d-hub/coaches","/d-hub"];
+const focusedRoutes=["/ja","/ja/international","/ja/international/japan-experience","/ja/schedule","/ja/opportunities","/ja/d-hub","/ja/d-hub/coaches","/d-hub","/ja/d-hub/players","/d-hub/players","/zh-tw/d-hub","/ko/d-hub"];
 const screenshotDir=process.env.RBA_VISUAL_PREVIEW_DIR;
 if(screenshotDir)await mkdir(screenshotDir,{recursive:true});
 const browser = await chromium.launch({headless:true});
@@ -34,6 +34,9 @@ try{
         await page.evaluate(()=>document.fonts.ready);
         const summary=await page.evaluate(()=>{
           const width=document.documentElement.clientWidth;
+          const dhub=document.querySelector(".definitive-static.dhub-lux #main");
+          const primary=dhub?.querySelector(".dh-cta,.dh-entry-btn,.btn.fill");
+          const palette=dhub?{main:getComputedStyle(dhub).backgroundColor,ink:getComputedStyle(dhub).color,cta:primary?getComputedStyle(primary).backgroundColor:null,ctaInk:primary?getComputedStyle(primary).color:null}:null;
           const entry=document.querySelector('nav[data-home-entry="primary"]');
           const pathways=document.querySelector('[aria-labelledby="international-intents"]');
           const visit=document.querySelector('[aria-labelledby="japan-experience-hub"]');
@@ -41,7 +44,7 @@ try{
           const linkSizes=el=>el?[...el.querySelectorAll("a")].map(a=>Math.round(a.getBoundingClientRect().height)):[];
           const statusCards=[...(calendar?.querySelectorAll("article")??[]),...document.querySelectorAll(".opportunity-page article")];
           const tentativeCtas=statusCards.filter(a=>/開催調整中|無料参加希望|無料意向|条件付き受付/.test(a.innerText)).filter(a=>a.querySelector("a")?.innerText.includes("詳細・申込へ")).length;
-          return {title:document.title,h1:document.querySelectorAll("h1").length,bodyChars:document.body.innerText.trim().length,scrollWidth:document.documentElement.scrollWidth,width,
+          return {palette,title:document.title,h1:document.querySelectorAll("h1").length,bodyChars:document.body.innerText.trim().length,scrollWidth:document.documentElement.scrollWidth,width,
             canonical:document.querySelector('link[rel="canonical"]')?.getAttribute("href")??null,
             brokenImages:[...document.images].filter(i=>i.complete&&i.naturalWidth===0&&i.currentSrc.startsWith(location.origin)).length,
             links:document.querySelectorAll("a[href]").length,
@@ -56,6 +59,7 @@ try{
         if(errors.length)issues.push("client runtime error");
         if(path==="/ja"&&(summary.entryCount!==6||summary.entryColumns!==(viewport.width<=340?1:viewport.width<=700?2:3)||summary.entrySizes.some(h=>h<48)))issues.push("homepage choice grid or touch target regression");
         if(/^(?:\/(?:ja|zh-tw|ko))?\/international$/.test(path)&&(summary.pathwayCount!==5||!summary.pathwaysBeforeVisit||summary.pathwaySizes.some(h=>h<48)))issues.push("international pathway order or touch target regression");
+        if(/^(?:\/ja|\/zh-tw|\/ko)?\/d-hub(?:\/coaches|\/players)?$/.test(path)&&(summary.palette?.main!=="rgb(18, 17, 16)"||summary.palette?.ink!=="rgb(245, 240, 231)"||summary.palette?.cta!=="rgb(211, 183, 126)"||summary.palette?.ctaInk!=="rgb(23, 19, 13)"))issues.push("D-HUB palette mismatch");
         if(summary.tentativeCtas)issues.push("tentative event incorrectly labelled as application");
         if(screenshotDir&&["desktop","mobile"].includes(device)&&focusedRoutes.includes(path)&&response?.status()===200){
           const name=path.slice(1).replaceAll("/","-")||"home";
