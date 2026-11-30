@@ -1,0 +1,114 @@
+/* D-HUB GLOBAL — shared editorial palette; scoped to D-HUB routes only. */
+.dhub-lux {
+  --lux-bg:#121110;
+  --lux-panel:#1d1a17;
+  --lux-panel-raised:#26221d;
+  --lux-ink:#f5f0e7;
+  --lux-muted:#c5bdb0;
+  --lux-gold:#d3b77e;
+  --lux-gold-hover:#e7cc94;
+  --lux-line:#514636;
+  --lux-ivory:#f5f0e7;
+  --lux-dark:#24201a;
+}
+.definitive-static.dhub-lux {background:var(--lux-bg);color:var(--lux-ink)}
+.definitive-static.dhub-lux #main {background:var(--lux-bg);color:var(--lux-ink)}
+.definitive-static.dhub-lux #main.dh-coach {
+  --dh-ink:var(--lux-ink);--dh-paper:var(--lux-bg);--dh-accent:var(--lux-gold);
+  --dh-line:var(--lux-line);--dh-blue:var(--lux-panel);
+}
+.definitive-static.dhub-lux #main :is(.hero,.dh-entry,.dh-hero) {
+  color:var(--lux-ink);background:radial-gradient(ellipse at 82% 0%,#3a3021 0%,#1b1814 38%,var(--lux-bg) 72%);
+  border-bottom:1px solid var(--lux-line);padding-block:clamp(52px,8vw,112px);min-height:0;
+}
+.definitive-static.dhub-lux #main .hero::before {background:none}
+.definitive-static.dhub-lux #main .hero::after {color:#181510;-webkit-text-stroke:1px #382f22}
+.definitive-static.dhub-lux #main :is(.hero,.dh-entry,.dh-hero) h1 {
+  font-size:clamp(36px,5.4vw,74px);line-height:1.16;letter-spacing:-.035em;
+  font-weight:800;color:var(--lux-ink);max-width:24ch;overflow-wrap:anywhere
+}
+.definitive-static.dhub-lux #main :is(.section,.dh-section) {
+  background:var(--lux-bg);color:var(--lux-ink);border-bottom:1px solid var(--lux-line);
+  padding-block:clamp(48px,7vw,96px)
+}
+.definitive-static.dhub-lux #main :is(.section.impact-system,.dh-dark) {background:#1b1814}
+.definitive-static.dhub-lux #main :is(.wrap,.dh-shell) {max-width:1140px}
+.definitive-static.dhub-lux #main :is(h2,h3) {color:var(--lux-ink);line-height:1.25;letter-spacing:-.025em}
+.definitive-static.dhub-lux #main h2 {font-size:clamp(28px,3.7vw,48px);font-weight:780}
+.definitive-static.dhub-lux #main h3 {font-weight:760}
+.definitive-static.dhub-lux #main :is(.lead,.dh-lead,.muted,.dh-note,.dh-dark p,.dh-feature p,.dh-court p,.dh-entry article p,.dh-entry-members) {
+  color:var(--lux-muted);line-height:1.8
+}
+.definitive-static.dhub-lux #main :is(.kicker,.eyebrow,.dh-eyebrow,.dh-tag,.dh-entry-tag,.dh-entry article .dh-entry-tag) {
+  color:var(--lux-gold);font-weight:760;letter-spacing:.16em;font-size:11px
+}
+.definitive-static.dhub-lux #main :is(.dh-card,.dh-dark .dh-card,.dh-court,.dh-feature,.dh-entry article,.dh-faq details,.dh-plan article) {
+  background:var(--lux-panel);color:var(--lux-ink);border:1px solid var(--lux-line);border-radius:4px;
+}
+.definitive-static.dhub-lux #main :is(.dh-feature,.dh-court,.dh-entry article) {background:linear-gradient(150deg,var(--lux-panel-raised),var(--lux-panel))}
+.definitive-static.dhub-lux #main .dh-plan article {border-top:2px solid var(--lux-gold)}
+.definitive-static.dhub-lux #main .dh-name {color:var(--lux-ink);font-weight:800}
+.definitive-static.dhub-lux #main .impact-grid {background:transparent;border:0;gap:12px}
+.definitive-static.dhub-lux #main .impact-grid>div {
+  background:var(--lux-panel);border:1px solid var(--lux-line);border-radius:4px;color:var(--lux-ink);
+  padding:clamp(18px,2.5vw,30px);min-width:0
+}
+.definitive-static.dhub-lux #main .impact-grid>div p {color:var(--lux-muted)}
+.definitive-static.dhub-lux #main .impact-grid span {opacity:1;color:var(--lux-gold);font-size:11px;font-weight:700;letter-spacing:.12em}
+.definitive-static.dhub-lux #main .impact-grid strong {font-size:17px;letter-spacing:0;margin-bottom:14px}
+.definitive-static.dhub-lux #main :is(.dh-member-strip,.dh-nav) {
+  background:var(--lux-panel-raised);color:var(--lux-ink);border-bottom:1px solid var(--lux-line)
+}
+.definitive-static.dhub-lux #main .dh-entry-members {border-color:var(--lux-line)}
+.definitive-static.dhub-lux #main .dh-status {background:var(--lux-panel-raised);color:var(--lux-gold)}
+.definitive-static.dhub-lux #main :is(.big-cta,.global-principles,.global-principles>div,.path div) {border-color:var(--lux-line)}
+.definitive-static.dhub-lux #main .big-cta {background:var(--lux-panel);color:var(--lux-ink)}
+.definitive-static.dhub-lux #main :is(.global-principles span,.path div) {color:var(--lux-muted);opacity:1}
+.definitive-static.dhub-lux #main :is(.dh-link,.dh-nav a,.dh-card a,.dh-feature a,.dh-entry-link,.impact-grid a,.global-principles a) {
+  color:var(--lux-gold);text-decoration:underline;text-underline-offset:4px
+}
+.definitive-static.dhub-lux #main :is(.dh-cta,.dh-entry-btn,.btn.fill),.definitive-static.dhub-lux .site-header .btn.fill {
+  background:var(--lux-gold);color:#17130d!important;border:1px solid var(--lux-gold);
+  border-radius:4px;font-weight:800;min-height:48px;text-decoration:none
+}
+.definitive-static.dhub-lux #main :is(.dh-cta,.dh-entry-btn,.btn.fill):hover,
+.definitive-static.dhub-lux .site-header .btn.fill:hover {background:var(--lux-gold-hover);border-color:var(--lux-gold-hover)}
+.definitive-static.dhub-lux #main .btn.ghost {color:var(--lux-ink);background:transparent;border:1px solid var(--lux-line);border-radius:4px;min-height:48px}
+.definitive-static.dhub-lux #main .btn.ghost:hover {border-color:var(--lux-gold);color:var(--lux-gold)}
+.definitive-static.dhub-lux #main :is(a,summary,button):focus-visible {outline:3px solid var(--lux-gold-hover);outline-offset:4px}
+.definitive-static.dhub-lux .footer {background:#100e0c;border-color:var(--lux-line);color:var(--lux-muted)}
+.definitive-static.dhub-lux .footer strong {color:var(--lux-gold)}
+/* Recolour the existing original practice diagrams; two sides remain distinguishable. */
+.definitive-static.dhub-lux #main svg [stroke="#8299b5"] {stroke:#87775b}
+.definitive-static.dhub-lux #main svg [stroke="#eeb88e"],
+.definitive-static.dhub-lux #main svg [stroke="#f4c09f"] {stroke:#d3b77e}
+.definitive-static.dhub-lux #main svg [fill="#f4c09f"] {fill:#d3b77e}
+.definitive-static.dhub-lux #main svg [fill="#94b5df"] {fill:#f5f0e7}
+.definitive-static.dhub-lux #main svg [stroke="#14243a"] {stroke:#121110}
+.definitive-static.dhub-lux #main svg [fill="#e4edf6"] {fill:#f5f0e7}
+@media(max-width:620px){
+  .definitive-static.dhub-lux #main :is(.hero,.dh-entry,.dh-hero) h1 {font-size:clamp(32px,8.4vw,48px)}
+  .definitive-static.dhub-lux #main :is(.hero,.dh-entry,.dh-hero) {padding-block:48px}
+  .definitive-static.dhub-lux #main :is(.actions,.dh-actions) :is(.btn,.dh-cta) {width:100%;justify-content:center}
+  .definitive-static.dhub-lux #main .dh-entry article {padding:20px}
+}
+@media(prefers-reduced-motion:reduce){.definitive-static.dhub-lux *{scroll-behavior:auto!important;transition:none!important}}
+/* Member workspaces: quiet ivory reading surfaces, the same charcoal/champagne accents.
+   Existing semantic status colours, controls, auth and member data remain unchanged. */
+:is(.dhub-member-page,.dhub-route-page,.dhub-player-member-page,.dhub-player-module-page,.dhub-player-profile-page,.dhub-player-diary-page) {
+  background:#f5f0e7;color:#24201a
+}
+:is(.dhub-member-hero,.dhub-player-hero,.dhub-route-hero,.dhub-player-profile-hero,.dhub-player-diary-hero,.dhub-player-module-hero) {
+  background:#f5f0e7;color:#24201a
+}
+:is(.dhub-member-hero,.dhub-player-hero,.dhub-route-hero,.dhub-player-profile-hero,.dhub-player-diary-hero,.dhub-player-module-hero) .section-index {color:#795923}
+:is(.dhub-member-section,.dhub-player-toolkit,.dhub-player-modules,.dhub-player-diary-history) {background:#fcf9f3}
+:is(.dhub-member-grid article,.dhub-player-toolkit-grid article,.dhub-player-diary-list article) {background:#fcf9f3;border-color:#d9cfc0}
+:is(.dhub-member-grid article>span,.dhub-player-toolkit-grid span,.dhub-player-diary-list article span) {color:#795923}
+:is(.dhub-member-dark,.dhub-player-cycle,.dhub-player-profile-next,.dhub-player-module-action,.dhub-player-status) {background:#1d1a17;color:#f5f0e7}
+:is(.dhub-member-value,.dhub-player-cycle-grid) {background:#514636;border-color:#514636}
+:is(.dhub-member-value>div,.dhub-player-cycle-grid>div) {background:#26221d}
+:is(.dhub-member-dark p,.dhub-member-dark .section-head>p,.dhub-player-cycle-grid p,.dhub-player-status small) {color:#c5bdb0}
+.dhub-member-value span {color:#d3b77e}
+:is(.dhub-member-page,.dhub-player-member-page,.dhub-route-page) .button.button-member {background:#d3b77e;color:#17130d;border-color:#a98e56}
+:is(.dhub-member-page,.dhub-player-member-page,.dhub-route-page) .button.button-member:hover {background:#e7cc94}
