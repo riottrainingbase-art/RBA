@@ -22,7 +22,7 @@ export default function Page() {
         <p className={styles.label}>BASTET × RBA / KAGOSHIMA</p>
         <h1>鹿児島で、<br/>次の一歩を。</h1><p className={styles.notice}>2026年11月29日の受付は終了しました。</p>
         <p className={styles.lead}>BASTET CLINIC<br/><strong>2026年11月29日（日）</strong><br/>錦江湾高校体育館（鹿児島市）</p>
-        <p>BASTETとRBAが、鹿児島でクリニックの開催案内です。小学生から高校生まで、男女を対象とした当日の日程・参加条件を記録として掲載しています。</p>
+        <p>BASTETとRBAによる鹿児島クリニックの記録です。小学生から高校生まで、男女を対象とした当日の日程・参加条件を記録として掲載しています。</p>
         <a className={styles.primary} href="#entry">受付終了・お問い合わせ ↓</a>
       </div>
     </section>
