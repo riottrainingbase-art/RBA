@@ -1,5 +1,6 @@
 import { pathToFileURL } from "node:url";
 import { resolve } from "node:path";
+import { mkdir } from "node:fs/promises";
 const { chromium } = await import(pathToFileURL(resolve(process.env.RBA_BROWSER_MODULE)).href);
 const base = new URL("http://127.0.0.1:3100");
 const locales = ["", "/ja", "/zh-tw", "/ko"];
@@ -10,6 +11,8 @@ const routes = [
   "/ja/events/kagoshima-clinic-2026-11-29","/international/rizehope-japan-2027"
 ];
 const focusedRoutes=["/ja","/ja/international","/ja/international/japan-experience","/ja/schedule","/ja/opportunities"];
+const screenshotDir=process.env.RBA_VISUAL_PREVIEW_DIR;
+if(screenshotDir)await mkdir(screenshotDir,{recursive:true});
 const browser = await chromium.launch({headless:true});
 const results=[];
 try{
@@ -54,6 +57,10 @@ try{
         if(path==="/ja"&&(summary.entryCount!==6||summary.entryColumns!==(viewport.width<=340?1:viewport.width<=700?2:3)||summary.entrySizes.some(h=>h<48)))issues.push("homepage choice grid or touch target regression");
         if(/^(?:\/(?:ja|zh-tw|ko))?\/international$/.test(path)&&(summary.pathwayCount!==5||!summary.pathwaysBeforeVisit||summary.pathwaySizes.some(h=>h<48)))issues.push("international pathway order or touch target regression");
         if(summary.tentativeCtas)issues.push("tentative event incorrectly labelled as application");
+        if(screenshotDir&&["desktop","mobile"].includes(device)&&focusedRoutes.includes(path)&&response?.status()===200){
+          const name=path.slice(1).replaceAll("/","-")||"home";
+          await page.screenshot({path:resolve(screenshotDir,device+"-"+name+".png"),fullPage:true,animations:"disabled"});
+        }
         results.push({device,path,status:response?.status(),...summary,errors,issues});
       }catch(error){results.push({device,path,issues:[String(error).slice(0,400)]})}
       finally{await page.close();}
