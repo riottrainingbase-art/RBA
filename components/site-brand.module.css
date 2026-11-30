@@ -156,3 +156,6 @@
 .theme a:focus-visible,.theme button:focus-visible,.theme summary:focus-visible,.theme select:focus-visible{outline:3px solid var(--rba-blue);outline-offset:3px;box-shadow:0 0 0 2px #fff}
 @media(prefers-reduced-motion:reduce){.theme :global(a),.theme :global(button){transition:none!important}}
 
+
+/* Footer links are separate readable touch targets, including long localized legal labels. */
+.theme :global(.footer-legal a){display:block;width:fit-content;max-width:100%;min-height:44px;padding-block:9px;line-height:1.55;overflow-wrap:anywhere;text-underline-offset:4px}
