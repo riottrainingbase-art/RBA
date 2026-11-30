@@ -32,6 +32,23 @@ try{
       try{
         const response=await page.goto(new URL(path,base).href,{waitUntil:"domcontentloaded",timeout:45000});
         await page.evaluate(()=>document.fonts.ready);
+        let pickerPassed=true;
+        if(path==="/ja/saga"){
+          const picker=page.locator('[data-event-picker="saga"]');
+          await picker.getByRole("button",{name:"12/29（火）",exact:true}).click();
+          await picker.locator('input[value="day2full"]').check();
+          if(!(await picker.locator('[data-selected-summary]').innerText()).includes("終日"))pickerPassed=false;
+          if(await picker.locator('[data-selected-payment]').count())pickerPassed=false;
+          await picker.getByRole("checkbox").check();
+          if(!(await picker.locator('[data-selected-payment]').getAttribute("href"))?.includes("dRm3cxaqr8vy3UxdwH7EQ2t"))pickerPassed=false;
+          await picker.getByRole("button",{name:"2日間",exact:true}).click();
+          if(await picker.locator('[data-selected-payment]').count())pickerPassed=false;
+          await picker.locator('input[value="bothfull"]').check();
+          await picker.getByRole("checkbox").check();
+          if(!(await picker.locator('[data-selected-payment]').getAttribute("href"))?.includes("dRm8wR423cLO3Ux8cn7EQ2v"))pickerPassed=false;
+          await picker.getByRole("button",{name:"12/28（月）",exact:true}).click();
+          await picker.locator('[data-all-plans] summary').click();
+        }
         const summary=await page.evaluate(()=>{
           const width=document.documentElement.clientWidth;
           const entry=document.querySelector('nav[data-home-entry="primary"]');
@@ -61,7 +78,7 @@ try{
         if(errors.length)issues.push("client runtime error");
         if(path==="/ja"&&(summary.entryCount!==6||summary.entryColumns!==(viewport.width<=340?1:viewport.width<=700?2:3)||summary.entrySizes.some(h=>h<48)))issues.push("homepage choice grid or touch target regression");
         if(/^(?:\/(?:ja|zh-tw|ko))?\/international$/.test(path)&&(summary.pathwayCount!==5||!summary.pathwaysBeforeVisit||summary.pathwaySizes.some(h=>h<48)))issues.push("international pathway order or touch target regression");
-        if(path==="/ja/saga"&&(summary.h1!==1||!summary.eventRoot||summary.eventPayments!==10||summary.eventPaymentSizes.some(h=>h<44)||!summary.eventEntryBeforeHistory||!summary.eventHistoryClosed))issues.push("Saga event-first registration layout or touch target regression");
+        if(path==="/ja/saga"&&(summary.h1!==1||!summary.eventRoot||!pickerPassed||summary.eventPayments!==10||summary.eventPaymentSizes.some(h=>h<44)||!summary.eventEntryBeforeHistory||!summary.eventHistoryClosed))issues.push("Saga event-first registration layout or touch target regression");
         if(path==="/ja/international/rizehope-japan-2027"&&(summary.h1!==1||!summary.eventRoot||summary.eventPayments!==2||summary.eventPaymentSizes.some(h=>h<44)||summary.eventChoiceCount!==3||summary.eventChoiceSizes.some(h=>h<44)))issues.push("RIZEHOPE audience navigation or payment touch target regression");
         if(summary.tentativeCtas)issues.push("tentative event incorrectly labelled as application");
         if(screenshotDir&&["desktop","mobile"].includes(device)&&focusedRoutes.includes(path)&&response?.status()===200){
