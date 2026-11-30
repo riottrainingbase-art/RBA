@@ -372,8 +372,18 @@ export default function SagaPage() {
             <details><summary>遠方からの参加・宿泊</summary><p>福岡・県外からの参加も歓迎します。宿泊・交通・食事は各家庭で直接ご予約・お支払いください。RBAでは手配・代金徴収を行いません。</p></details>
             <a className={eventStyles.secondary} href="https://lin.ee/5l1YG8N">申込・決済のお問い合わせ（公式LINE）</a>
           </section>
+          <section id="faq" className={eventStyles.section}>
+            <h2>よくある質問</h2>
+            <details><summary>1部だけでも参加できますか？</summary><p>はい。午前、午後、夜（28日のみ）から選べます。全日程への参加は必須ではありません。</p></details>
+            <details><summary>今のチームに所属したまま参加できますか？</summary><p>はい。移籍・所属変更は不要です。小学生・中学生の男女が対象で、経験に応じて課題を調整します。</p></details>
+            <details><summary>申込後、いつ支払えばよいですか？</summary><p>フォーム送信後すぐに、申込と同じプランのStripe決済へ進めます。すでに支払った方は再決済しないでください。</p></details>
+            <details><summary>決済後は何をすればよいですか？</summary><p>入金と申込を照合し、参加確定・集合等の詳細を登録メールへお知らせします。受付できない場合は全額返金します。</p></details>
+            <a className={eventStyles.primary} href="#entry">料金・申込に戻る <ArrowRight size={17}/></a>
+          </section>
         </section>
 
+        <details className={eventStyles.region} id="regional-information">
+          <summary>RBA佐賀について・過去の開催実績・育成方針を見る</summary>
         <section className="journal-cms-hero section-pad">
           <p className="section-index">RBA SAGA / REGIONAL DEVELOPMENT</p>
           <h2>
@@ -648,7 +658,7 @@ export default function SagaPage() {
           </div>
         </section>
 
-        <section className="journal-cms-index section-pad" id="faq">
+        <section className="journal-cms-index section-pad" id="regional-faq">
           <div className="section-head">
             <div>
               <p className="section-index">FAQ</p>
@@ -707,6 +717,7 @@ export default function SagaPage() {
             </Link>
           </div>
         </section>
+        </details>
       </div>
     </SiteFrame>
   );
