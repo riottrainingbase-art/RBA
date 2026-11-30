@@ -24,6 +24,7 @@ function safeApplicationUrl(raw: string): string | null {
   } catch { return null; }
 }
 function paymentGuide(id: string) {
+  if (id === "fukuoka-u13-2027") return { step: "開催日・会場・参加費は調整中。選手・指導者・協力者の無料意向登録のみ。決済なし。", cta: "詳細・無料意向登録へ" };
   if (id === "kagoshima-nov29") return { step: "公式ページで申込情報を入力し、オンライン決済へ", cta: "申込・Stripe決済へ" };
   if (id === "torsten") return { step: "国内はGoogleフォーム登録後、Squareの支払案内へ", cta: "講習を申し込む" };
   if (id === "okinawa-december-camp") return { step: "参加プランと宿泊・通いの条件を確認し、公式窓口から申込", cta: "キャンプの申込・料金確認" };
@@ -68,7 +69,7 @@ export function MemberClinicCatalog({ region = null }: { region?: string | null 
         const details=p.japaneseInfoPath?safeApplicationUrl(p.japaneseInfoPath):null;
         const external=Boolean(application?.startsWith("https://"));
         return <article key={p.id} className="rounded-md border border-black/20 bg-white p-5 sm:p-7">
-          <p className="text-xs font-black tracking-widest text-[#de6419]">{categoryName[typeOf(p)]}</p>
+          <p className="text-xs font-black tracking-widest text-[#de6419]">{p.interestOnly?"国際交流・大会｜開催調整中":categoryName[typeOf(p)]}</p>
           <h2 className="mt-3 text-xl font-black leading-snug sm:text-2xl">{p.title[1]}</h2>
           <p className="mt-3 text-sm font-semibold">{p.date[1]}</p>
           <p className="mt-2 text-sm">{p.place[1]}</p>
