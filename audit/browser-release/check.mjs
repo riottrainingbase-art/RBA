@@ -8,9 +8,9 @@ const routes = [
   ...locales.flatMap(l=>[l||"/",l+"/international",l+"/international/japan-experience",l+"/international/partner-with-us",l+"/international/japan-court-exchange",l+"/schedule",l+"/opportunities",l+"/my-homecourt"]),
   "/ja/clinic-request","/ja/d-hub","/ja/d-hub/coaches","/d-hub","/ja/united","/ja/store","/ja/payments",
   "/ja/my-homecourt/fukuoka-u13-2027","/ja/events/aichi-clinic-2027",
-  "/ja/events/kagoshima-clinic-2026-11-29","/international/rizehope-japan-2027"
+  "/ja/events/kagoshima-clinic-2026-11-29","/international/rizehope-japan-2027","/ja/saga","/ja/international/rizehope-japan-2027"
 ];
-const focusedRoutes=["/ja","/ja/international","/ja/international/japan-experience","/ja/schedule","/ja/opportunities","/ja/d-hub","/ja/d-hub/coaches","/d-hub"];
+const focusedRoutes=["/ja","/ja/international","/ja/international/japan-experience","/ja/schedule","/ja/opportunities","/ja/d-hub","/ja/d-hub/coaches","/d-hub","/ja/saga","/ja/international/rizehope-japan-2027"];
 const screenshotDir=process.env.RBA_VISUAL_PREVIEW_DIR;
 if(screenshotDir)await mkdir(screenshotDir,{recursive:true});
 const browser = await chromium.launch({headless:true});
@@ -38,6 +38,11 @@ try{
           const pathways=document.querySelector('[aria-labelledby="international-intents"]');
           const visit=document.querySelector('[aria-labelledby="japan-experience-hub"]');
           const calendar=document.querySelector('[aria-label="開催日順のイベント一覧"]');
+          const eventRoot=document.querySelector(location.pathname==="/ja/saga"?"#next":location.pathname==="/ja/international/rizehope-japan-2027"?"#choose":".event-registration-none");
+          const eventPayments=[...document.querySelectorAll('a[href^="https://buy.stripe.com/"]')].filter(a=>a.getClientRects().length>0);
+          const eventEntry=document.querySelector("#entry");
+          const eventHistory=document.querySelector("#regional-information");
+          const eventChoice=[...document.querySelectorAll('#choose a[href^="#"]')];
           const linkSizes=el=>el?[...el.querySelectorAll("a")].map(a=>Math.round(a.getBoundingClientRect().height)):[];
           const statusCards=[...(calendar?.querySelectorAll("article")??[]),...document.querySelectorAll(".opportunity-page article")];
           const tentativeCtas=statusCards.filter(a=>/開催調整中|無料参加希望|無料意向|条件付き受付/.test(a.innerText)).filter(a=>a.querySelector("a")?.innerText.includes("詳細・申込へ")).length;
@@ -46,7 +51,7 @@ try{
             brokenImages:[...document.images].filter(i=>i.complete&&i.naturalWidth===0&&i.currentSrc.startsWith(location.origin)).length,
             links:document.querySelectorAll("a[href]").length,
             entryCount:entry?.querySelectorAll("a").length??null, entryColumns:entry?getComputedStyle(entry).gridTemplateColumns.split(" ").length:null, entrySizes:linkSizes(entry),
-            pathwayCount:pathways?.querySelectorAll("a").length??null, pathwaysBeforeVisit:pathways&&visit?Boolean(pathways.compareDocumentPosition(visit)&Node.DOCUMENT_POSITION_FOLLOWING):null, pathwaySizes:linkSizes(pathways), tentativeCtas};
+            pathwayCount:pathways?.querySelectorAll("a").length??null, pathwaysBeforeVisit:pathways&&visit?Boolean(pathways.compareDocumentPosition(visit)&Node.DOCUMENT_POSITION_FOLLOWING):null, pathwaySizes:linkSizes(pathways), tentativeCtas,eventRoot:!!eventRoot,eventPayments:eventPayments.length,eventPaymentSizes:eventPayments.map(a=>Math.round(a.getBoundingClientRect().height)),eventEntryBeforeHistory:!!eventEntry&&!!eventHistory&&Boolean(eventEntry.compareDocumentPosition(eventHistory)&Node.DOCUMENT_POSITION_FOLLOWING),eventHistoryClosed:!!eventHistory&&!eventHistory.open,eventChoiceCount:eventChoice.length,eventChoiceSizes:eventChoice.map(a=>Math.round(a.getBoundingClientRect().height))};
         });
         const issues=[];
         if(!response||response.status()!==200)issues.push("HTTP "+response?.status());
@@ -56,6 +61,8 @@ try{
         if(errors.length)issues.push("client runtime error");
         if(path==="/ja"&&(summary.entryCount!==6||summary.entryColumns!==(viewport.width<=340?1:viewport.width<=700?2:3)||summary.entrySizes.some(h=>h<48)))issues.push("homepage choice grid or touch target regression");
         if(/^(?:\/(?:ja|zh-tw|ko))?\/international$/.test(path)&&(summary.pathwayCount!==5||!summary.pathwaysBeforeVisit||summary.pathwaySizes.some(h=>h<48)))issues.push("international pathway order or touch target regression");
+        if(path==="/ja/saga"&&(summary.h1!==1||!summary.eventRoot||summary.eventPayments!==10||summary.eventPaymentSizes.some(h=>h<44)||!summary.eventEntryBeforeHistory||!summary.eventHistoryClosed))issues.push("Saga event-first registration layout or touch target regression");
+        if(path==="/ja/international/rizehope-japan-2027"&&(summary.h1!==1||!summary.eventRoot||summary.eventPayments!==2||summary.eventPaymentSizes.some(h=>h<44)||summary.eventChoiceCount!==3||summary.eventChoiceSizes.some(h=>h<44)))issues.push("RIZEHOPE audience navigation or payment touch target regression");
         if(summary.tentativeCtas)issues.push("tentative event incorrectly labelled as application");
         if(screenshotDir&&["desktop","mobile"].includes(device)&&focusedRoutes.includes(path)&&response?.status()===200){
           const name=path.slice(1).replaceAll("/","-")||"home";
