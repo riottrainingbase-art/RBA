@@ -1,5 +1,5 @@
 import { SiteFrame } from "@/components/site-frame";
-export const metadata = { title: "特定商取引法に基づく表記 | RBA" };
+export const metadata = { title: "特定商取引法に基づく表記 | RBA", alternates: { canonical: "https://riotbasketballacademy.com/ja/legal" } };
 export default function Page(){return <SiteFrame locale="ja"><section className="inner-hero section-pad"><p className="section-index">RBA / GOVERNANCE</p><h1>特定商取引法に基づく表記</h1><p>最終改定日：2026年11月28日</p></section><section className="principles section-pad"><article><span>01</span><h2>販売事業者・責任者</h2><p>Riot Basketball Academy（RBA）／西尾優人</p></article>
 <article><span>02</span><h2>所在地・連絡先</h2><p>宮城県仙台市。詳細所在地はご請求に応じて申込前に遅滞なく書面またはメールで開示します。電話：080-3248-3703　メール：<a href="mailto:riot.training.base@gmail.com">riot.training.base@gmail.com</a></p></article>
 <article><span>03</span><h2>販売価格・追加費用</h2><p>各商品・プログラムの申込ページに表示します。国内向け料金は税込。交通・送迎・宿泊等の別途費用は該当ページで確認してください。海外向けは表示通貨で決済され、カード会社の為替・手数料が生じる場合があります。</p></article>
