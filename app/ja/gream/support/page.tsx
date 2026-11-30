@@ -8,7 +8,7 @@ const canonical = "https://riotbasketballacademy.com/ja/gream/support";
 
 export const metadata: Metadata = {
   title: "GREAM SUPPORT｜秋田・仙台・全国の応援方法｜RBA",
-  description: "GREAM U15の育成環境を支える。秋田・仙台の地域企業広告、RBA全国企業広告、個人の継続応援を一つの入口からご案内します。地域の相談は無料。",
+  description: "GREAM U15の育成環境を支える。秋田・仙台の地域企業広告、RBA全国企業広告、個人の継続応援についてご案内します。地域の相談は無料。",
   alternates: { canonical },
   openGraph: { title: "GREAM SUPPORT｜地域で育つ。その挑戦を、一緒に。", description: "地域を選び、支援方法を選ぶ。U15育成環境の地域協賛と全国企業広告の窓口。", url: canonical, siteName: "Riot Basketball Academy", type: "website" },
 };
@@ -21,7 +21,7 @@ export default function GreamSupport() {
         <header className={styles.supportIntro}>
           <p className={styles.eyebrow} style={{color:"#806c51"}}>GREAM / DEVELOPMENT PARTNERS</p>
           <h1>地域で育つ。<span>その挑戦を、一緒に。</span></h1>
-          <p className={styles.sectionLead}>GREAMの活動を支える入口を一つにしました。地域のお店、全国の企業、個人の方。希望する応援方法を選ぶだけで、既存の公式申込・相談先へ進めます。</p>
+          <p className={styles.sectionLead}>GREAMを応援する方法をご紹介します。地域のお店、全国の企業、個人の方。希望する応援方法を選ぶだけで、既存の公式申込・相談先へ進めます。</p>
           <nav className={styles.choiceGrid} aria-label="応援する方法を選択">
             <a className={styles.choice} href="#local" data-growth-id="gream-support-choice-local"><span>01 / LOCAL</span><strong>地域のGREAMを応援</strong><em>秋田・仙台の企業やお店 →</em></a>
             <a className={styles.choice} href="#national" data-growth-id="gream-support-choice-national"><span>02 / RBA NATIONAL</span><strong>全国の育成を応援</strong><em>月額企業広告 →</em></a>
