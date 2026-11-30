@@ -1,0 +1,13 @@
+# Aichi live-link reconciliation — release gate
+Current production main uses the three existing hosted Payment Links. Keep them active; do not open the independent custom Checkout flow at the same time. 2026-11-30 audit: AM/PM zero; FULL three expired/unpaid; applications and confirmation outbox zero. No real payment was used for testing.
+## Implementation
+Signed Checkout events for the exact three allowlisted links are now routed to a separate private review queue. Validate live mode, event metadata, JPY, exact amount, succeeded PaymentIntent, paid Charge without refund/dispute, unique session/intent/event. Do not copy guardian/player data into this queue or invent consent. An observed late event is a review flag, not a refund or proof of actual payment time. Reconcile later refund/dispute via existing polling until dedicated lifecycle support is verified.
+## Runtime bridge
+The existing hourly Toyota confirmation monitoring task has been re-enabled in read-only review mode. It checks all three links, paid/settled charge, duplicate enrollment and prior sent mail, and prepares individual approval only if required. No external send or production writes are authorized by that task. Daily and hourly tasks must not duplicate notifications.
+## Release gates
+1. Review exact branch against latest main; run unit tests/typecheck/build, verify preview.
+2. Apply staged docs/aichi-direct-payment-review.sql through approved migration process; verify RLS and grants. No production DB write in this change.
+3. Configure dedicated webhook signing secret and scoped Stripe/Supabase server credentials through secure infrastructure without displaying/retrieving secrets. Register endpoint for checkout.session.completed and checkout.session.async_payment_succeeded; preserve prior checkout event types if already configured. Test signed synthetic events in isolated sandbox including invalid signature, replay, wrong account/link/amount, refunded/disputed payment, failed DB.
+4. Verify actual registration identity/grade, terms, and cross-plan duplicate status before promoting from review to participant and confirmation outbox. No automatic entitlement or invented consent. Transactional mail still requires explicit approved destination/content in current operating policy. Send record and outbox state must be reconciled. 
+5. Keep current link quotas 10/10/30, switch early pricing at JST cutoff only after unresolved sessions and existing emailed links have been addressed with approved rules. No new checkout path in parallel.
+No production deployment, configuration change, charge, refund or email send in this PR.
