@@ -514,3 +514,14 @@
 .page .hero .actions a{width:100%;min-width:0;min-height:54px;justify-content:center;text-align:center;gap:8px;white-space:normal;padding:12px 14px}
 @media(max-width:700px){.page .hero{min-height:0;padding:24px 22px;gap:16px}.page .hero h1{font-size:clamp(32px,8.3vw,46px);line-height:1.2}.page .hero .actions{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:8px;gap:8px}.page .hero .actions a{min-height:52px;font-size:12px;padding:10px 8px}}
 @media(max-width:340px){.page .hero .actions{grid-template-columns:1fr}}
+
+/* Visual review: align secondary sections with the calendar, remove oversized whitespace. */
+.page .section{padding:clamp(36px,4.5vw,64px) 0}
+.page .section>h2,.page .section .heading h2{font-size:clamp(27px,3.25vw,46px);line-height:1.25;letter-spacing:-.035em;margin:0 0 12px;font-weight:850}
+.page .section>p,.page .heading p{font-size:15px;line-height:1.75;color:#4a565c;max-width:760px;margin:0 0 10px}
+.page .aboutLinks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:20px 0 0;border:0}
+.page .aboutLinks>a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:54px;padding:14px 16px;background:#fff;border:1px solid #d9dbd6;color:#171817;font-size:14px;font-weight:750;text-decoration:none;line-height:1.5;overflow-wrap:anywhere}
+.page .aboutLinks>a::after{content:"→";flex-shrink:0;font-size:17px;color:#2454D8}
+.page .aboutLinks>a:hover{border-color:#2454D8}
+@media(max-width:950px){.page .aboutLinks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.page .aboutLinks{grid-template-columns:1fr;gap:8px;padding-top:12px}.page .section{padding:36px 0}.page .aboutLinks>a{min-height:50px;padding:12px 14px}.page .section>h2,.page .section .heading h2{font-size:28px}}
