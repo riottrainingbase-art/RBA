@@ -1,0 +1,53 @@
+import { pathToFileURL } from "node:url";
+import { resolve } from "node:path";
+const { chromium } = await import(pathToFileURL(resolve(process.env.RBA_BROWSER_MODULE)).href);
+const base = new URL("http://127.0.0.1:3100");
+const locales = ["", "/ja", "/zh-tw", "/ko"];
+const routes = [
+  ...locales.flatMap(l=>[l||"/",l+"/international",l+"/international/japan-experience",l+"/international/partner-with-us",l+"/international/japan-court-exchange",l+"/schedule",l+"/opportunities",l+"/my-homecourt"]),
+  "/ja/clinic-request","/ja/d-hub","/ja/united","/ja/store","/ja/payments",
+  "/ja/my-homecourt/fukuoka-u13-2027","/ja/events/aichi-clinic-2027",
+  "/ja/events/kagoshima-clinic-2026-11-29","/international/rizehope-japan-2027"
+];
+const browser = await chromium.launch({headless:true});
+const results=[];
+try{
+  for(const [device,viewport] of [["desktop",{width:1440,height:900}],["mobile",{width:390,height:844}]]){
+    const context=await browser.newContext({viewport,serviceWorkers:"block"});
+    // This is a local anonymous rendering check. Do not contact external
+    // services, initiate checkout, submit forms or execute API mutations.
+    await context.route("**/*", route=>{
+      const request=route.request(),u=new URL(request.url());
+      if(u.origin!==base.origin || !["GET","HEAD"].includes(request.method()) || u.pathname.startsWith("/api/") || /\/(?:checkout|signout|callback)(?:\/|$)/.test(u.pathname))return route.abort();
+      return route.continue();
+    });
+    for(const path of routes){
+      const page=await context.newPage();
+      const errors=[];
+      page.on("pageerror", error=>errors.push(error.message.slice(0,300)));
+      try{
+        const response=await page.goto(new URL(path,base).href,{waitUntil:"domcontentloaded",timeout:45000});
+        await page.evaluate(()=>document.fonts.ready);
+        const summary=await page.evaluate(()=>{
+          const width=document.documentElement.clientWidth;
+          return {title:document.title,h1:document.querySelectorAll("h1").length,bodyChars:document.body.innerText.trim().length,scrollWidth:document.documentElement.scrollWidth,width,
+            canonical:document.querySelector('link[rel="canonical"]')?.getAttribute("href")??null,
+            brokenImages:[...document.images].filter(i=>i.complete&&i.naturalWidth===0&&i.currentSrc.startsWith(location.origin)).length,
+            links:document.querySelectorAll("a[href]").length};
+        });
+        const issues=[];
+        if(!response||response.status()!==200)issues.push("HTTP "+response?.status());
+        if(!summary.title||!summary.h1||summary.bodyChars<100)issues.push("missing visible content");
+        if(summary.scrollWidth>summary.width+4)issues.push("horizontal overflow");
+        if(summary.brokenImages)issues.push("broken local images");
+        if(errors.length)issues.push("client runtime error");
+        results.push({device,path,status:response?.status(),...summary,errors,issues});
+      }catch(error){results.push({device,path,issues:[String(error).slice(0,400)]})}
+      finally{await page.close();}
+    }
+    await context.close();
+  }
+}finally{await browser.close();}
+const failures=results.filter(r=>r.issues.length);
+console.log(JSON.stringify({checked:results.length,failed:failures.length,failures,metadataWarnings:results.filter(r=>!r.canonical).map(r=>({device:r.device,path:r.path})),results},null,2));
+if(failures.length)process.exitCode=1;
