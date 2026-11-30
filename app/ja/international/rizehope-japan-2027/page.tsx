@@ -12,9 +12,11 @@ const domesticForm = "https://form.jotform.com/263223566035050";
 const domesticDeposit = "https://buy.stripe.com/28E3cx0PRbHK3Ux8cn7EQ1S";
 const unitedForm = "https://form.jotform.com/263243952545057";
 const overseasForm = "https://form.jotform.com/263325036938057";
+function registrationStatus(now = Date.now()) {
+  return {early: now < Date.parse("2026-12-07T00:00:00+09:00"), open: now < Date.parse("2027-02-27T00:00:00+09:00")};
+}
 export default function RizehopeJapan2027() {
-  const early = Date.now() < Date.parse("2026-12-07T00:00:00+09:00");
-  const open = Date.now() < Date.parse("2027-02-27T00:00:00+09:00");
+  const { early, open } = registrationStatus();
   return <SiteFrame locale="ja">
     <main lang="ja" className="section-pad" style={{maxWidth:1120,margin:"0 auto"}}>
       <header style={{padding:"24px 0",display:"flex",alignItems:"center",gap:16}}>
