@@ -49,7 +49,7 @@ export async function POST(request:Request){
       if(!id)return fail("満席、または同じ選手で参加枠が重複しています。RBAへご確認ください。",409);
       registrationId=String(id);
     }
-    const metadata=expanded?{event:sagaWinterEarlybird.event,date:plan.date,plan:choice,registration_ref:registrationId,ledger_version:"saga-v2"}:{event:sagaWinterEarlybird.event,date:plan.date,plan:choice,player,grade,guardian,guardian_phone:phone,registration_ref:ref};
+    const metadata: Record<string,string>=expanded?{event:sagaWinterEarlybird.event,date:plan.date,plan:choice,registration_ref:registrationId,ledger_version:"saga-v2"}:{event:sagaWinterEarlybird.event,date:plan.date,plan:choice,player,grade,guardian,guardian_phone:phone,registration_ref:ref};
     const session=await stripe.checkout.sessions.create({mode:"payment",locale:"ja",customer_email:email,customer_creation:"always",client_reference_id:registrationId,
       line_items:[{quantity:1,price_data:{currency:"jpy",unit_amount:plan.amount,tax_behavior:"inclusive",product_data:{name:"RBA 佐賀・福岡 WINTER CLINIC｜"+(plan.date==="2026-12-28"?"12月28日｜":"")+plan.label,description:"選手1名・税込。宿泊、食事、交通費は含みません。会場詳細は受付確認後にご案内。"+(expanded?"":"29日は対象外。")}}}],
       ...(earlybirdOpen ? {discounts:[{promotion_code:sagaWinterEarlybird.promotionId}]} : {}),
