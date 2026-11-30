@@ -1,5 +1,6 @@
 "use client";
 /* eslint-disable @next/next/no-html-link-for-pages -- app and checkout anchors intentionally avoid prefetching authenticated mutations. */
+import { FukuokaU13Recruitment } from "./fukuoka-u13-recruitment";
 import { FormEvent, useCallback, useEffect, useMemo, useState } from "react";
 import { Bell, BookOpen, CalendarDays, CheckCircle2, ChevronRight, ClipboardList, CreditCard, House, LoaderCircle, LogOut, Menu, Plus, Search, ShieldCheck, Sparkles, StickyNote, UserRound, Users } from "lucide-react";
 import { useRouter } from "next/navigation";
@@ -213,8 +214,10 @@ export function MemberApp({locale,section,userId,email,learningCount}:{locale:Lo
       <a className="rounded border border-black/15 bg-white p-4" href={locale==="ja"?appHref("home")+"#passport-title":appHref("home")+"#member-learning"}><ClipboardList/><strong className="mt-2 block">{({ja:"成長を記録",en:"Keep your journey","zh-tw":"成長紀錄",ko:"성장 기록"})[locale]}</strong></a>
       <a className="rounded border border-black/15 bg-white p-4" href={hasPaidMembership?appHref("plus"):prefix+"/journal"}><BookOpen/><strong className="mt-2 block">{({ja:"学ぶ",en:"Learn","zh-tw":"學習",ko:"배우기"})[locale]}{hasPaidMembership?" / PLUS":""}</strong></a>
     </div></section>:null}
+    {active==="calendar"&&locale==="ja"?<FukuokaU13Recruitment source="calendar"/>:null}
     {active==="calendar"&&locale==="ja"?<RegionalTournaments region={data.profile.region} settingsHref={appHref("my")}/>:null}
     {active==="home"?<details className="member-section"><summary className="cursor-pointer font-bold">{({ja:"RBAのサービス・交流・ホーム画面追加",en:"RBA services & exchange","zh-tw":"RBA服務與交流",ko:"RBA 서비스와 교류"})[locale]}</summary>
+    {active==="home"&&locale==="ja"?<FukuokaU13Recruitment source="member"/>:null}
     {active==="home"&&locale==="ja"?<section className="member-next-step" aria-label="RBAクリニックとキャンプの参加申込"><div><ClipboardList/><span>RBA PROGRAMMES / ENTRY & PAYMENT</span><strong>すべてのクリニック・キャンプの申込窓口</strong><p>全国のクリニック、Development Camp、オンライン講習、国際交流の情報を一覧で確認。各企画の参加条件を確認して公式申込・決済へ。終了した企画や決済未開始は区別し、二重払いを防ぎます。</p></div><a href="/ja/my-homecourt/app/clinics">募集中の企画・申込・支払いへ<ChevronRight/></a></section>:null}
     {active==="home"&&locale==="ja"?<section className="member-section" aria-label="RBAのサービス"><div className="member-section-head"><div><p>RBA SERVICES</p><h2>もっとバスケを楽しむために</h2></div></div><div className="grid gap-3 sm:grid-cols-2">
       <a href="/ja/store" data-growth-id="homecourt-store" className="rounded border border-black/15 bg-white p-4"><strong>RBA STORE</strong><p className="mt-1 text-sm">公式アパレル・発売情報</p><span className="mt-2 inline-block text-sm font-bold underline">商品を見る →</span></a>
