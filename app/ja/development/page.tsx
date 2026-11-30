@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "https://riotbasketballacademy.com/ja/development" },
   openGraph: {
     title: "バスケットボール育成｜ミニバス・U12・U15から考える",
-    description: "勝敗だけではなく、子どもの長期的な成長から育成を考えるRBAの入口。ミニバス、U15、出場時間、チーム選び、指導、S&Cを整理します。",
+    description: "勝敗だけでなく、子どもたちの長期的な成長について考えるRBAの育成ガイド。ミニバス、U15、出場時間、チーム選び、指導、S&Cを整理します。",
     url: "https://riotbasketballacademy.com/ja/development",
     siteName: "Riot Basketball Academy",
     locale: "ja_JP",
