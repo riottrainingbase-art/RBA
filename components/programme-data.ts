@@ -14,7 +14,8 @@ export type ProgrammeId =
   | "torsten"
   | "sendai-u15"
   | "backbone-chiba"
-  | "miyako";
+  | "miyako"
+  | "fukuoka-u13-2027";
 
 
 export type Programme = {
@@ -23,6 +24,8 @@ export type Programme = {
   endDate?: string;
   ongoing?: boolean;
   registrationClosed?: boolean;
+  /** Free expression of interest only; not a confirmed event or checkout. */
+  interestOnly?: boolean;
   date: Text4;
   datePrimary: Text4;
   dateSecondary: Text4;
@@ -46,6 +49,19 @@ export type Programme = {
 // Dates and application URLs were reconciled with RBA's current official link hub.
 export const programmes: readonly Programme[] = [
   {
+    id:"fukuoka-u13-2027", startDate:"2027-04-24", endDate:"2027-04-25", interestOnly:true,
+    date:["24–25 APR 2027 (tentative)","4月24〜25日（土・日／候補）","2027.4.24–25（暫定）","2027.4.24–25 (잠정)"],
+    datePrimary:["24–25 APR","4月24〜25日","4月24–25日","4월 24–25일"],
+    dateSecondary:["Tentative","開催調整中","籌備中","조율 중"],
+    title:["Fukuoka U13 Japan–Philippines Exchange 2027","福岡U13 日比国際交流｜親善試合・合同クリニック","福岡U13 日菲國際交流 2027","후쿠오카 U13 일본·필리핀 국제교류 2027"],
+    place:["Fukuoka area (venue pending)","福岡市周辺（会場調整中）","福岡市周邊（場地待定）","후쿠오카 지역 (장소 조율 중)"],
+    price:["Free interest registration; participation fee TBD","意向登録無料／参加費未定","免費意向登記／參加費待定","무료 참가 의향 등록 / 참가비 미정"],
+    audience:["2014-born U13 players, coaches, teams and adult partners","2014年生まれを中心とする選手・指導者・チーム・開催協力者","2014年出生為主的球員、教練、球隊及成人協力者","2014년생 중심 선수, 지도자, 팀 및 성인 협력자"],
+    payment:["Interest only; no payment or confirmed place. Japanese registration page.","無料の意向登録のみ。正式申込・参加確約・決済なし。","僅意向登記，不保證參加、不付款（日文頁面）。","의향 등록만 가능, 참가 확정·결제 없음 (일본어 페이지)."],
+    applicationUrl:"/ja/my-homecourt/fukuoka-u13-2027", japaneseInfoPath:"/ja/my-homecourt/fukuoka-u13-2027",
+    region:"kyushu", category:"PLAY", pathway:"united", ageGroups:["U15","COACH"],
+  },
+  {
     id:"miyako",startDate:"2026-10-31",endDate:"2026-10-31",
     date:["31 OCT 2026 · 10:00–17:00","2026.10.31（土）10:00〜17:00","2026.10.31 · 10:00–17:00","2026.10.31 · 10:00–17:00"],
     datePrimary:["31 OCT","10月31日","10月31日","10월 31일"],
@@ -60,14 +76,14 @@ export const programmes: readonly Programme[] = [
     region:"tohoku",category:"TRAIN",pathway:"clinic",ageGroups:["U12","U15"],
   },
   {
-    id:"kagoshima-nov29",startDate:"2026-11-29",
+    id:"kagoshima-nov29",startDate:"2026-11-29",registrationClosed:true,
     date:["29 NOV 2026 · 09:30–12:00 / 13:00–15:30","2026.11.29（日）午前9:30〜12:00／午後13:00〜15:30","2026.11.29 · 09:30–12:00／13:00–15:30","2026.11.29 · 09:30–12:00 / 13:00–15:30"],
     datePrimary:["29 NOV","11月29日","11月29日","11월 29일"],dateSecondary:["Sunday · AM / PM","日曜日・午前／午後","星期日・上午／下午","일요일 · 오전 / 오후"],
     title:["BASTET × RBA Kagoshima Clinic","BASTET × RBA 鹿児島クリニック","BASTET × RBA 鹿兒島訓練營","BASTET × RBA 가고시마 클리닉"],
     place:["Kinkowan High School gym · Kagoshima","錦江湾高校体育館（鹿児島市）","錦江灣高中體育館・鹿兒島市","긴코완 고등학교 체육관 · 가고시마"],
     price:["Both sessions ¥4,000 / one session ¥3,000","午前・午後通し4,000円／1部のみ3,000円","全日¥4,000／單節¥3,000","종일 ¥4,000 / 한 세션 ¥3,000"],
     audience:["Elementary, junior high and high school students · all genders","小・中・高校生（男女）","小學、國中、高中生（男女）","초·중·고등학생（남녀）"],
-    payment:["Choose a session, enter participant details and pay online. Payment completes registration.","参加する時間を選び、参加者情報を入力してオンライン決済。お支払い完了で申込確定です。","選擇時段、填寫參加者資料並線上付款，完成付款即確認報名。","참가 시간을 선택하고 참가자 정보 입력 후 온라인 결제. 결제 완료로 신청이 확정됩니다."],
+    payment:["Registration closed. Contact RBA for payment questions.","新規受付終了。お支払い済みの方は再決済不要です。","報名已截止，付款問題請聯絡RBA。","신규 신청 종료. 결제 문의는 RBA에 연락해 주세요."],
     applicationUrl:"/ja/events/kagoshima-clinic-2026-11-29",region:"kyushu",category:"TRAIN",pathway:"clinic",ageGroups:["U8","U10","U12","U15","U18"],
   },
 
