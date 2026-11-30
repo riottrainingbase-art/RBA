@@ -28,7 +28,10 @@ test("Saga display and checkout share the cutoff; only the existing approved pro
   assert.ok(page.includes('export const dynamic = "force-dynamic"'));
   assert.ok(page.includes("isSagaWinterEarlybirdOpen()"));
   assert.ok(page.includes("早割適用価格"));
-  assert.ok(page.includes("29日単日・2日間プランは受付準備中"));
+  assert.ok(page.includes("29日単日・2日間も申込受付中"));
+  assert.ok(page.includes("https://form.jotform.com/263273659493066"));
+  assert.ok(page.includes("const canCheckout=expanded"));
+  assert.ok(route.includes('if(!expanded){const response=NextResponse.redirect(site+"/ja/saga#entry",303)'));
   assert.ok(route.includes("isSagaWinterEarlybirdOpen()"));
   assert.ok(route.includes("stripe.promotionCodes.retrieve(sagaWinterEarlybird.promotionId)"));
   assert.ok(route.includes("coupon.amount_off!==sagaWinterEarlybird.amountOff"));
@@ -49,7 +52,7 @@ test("ten offers, overlapping session allocation and bundle savings under both p
   assert.ok(sql.includes("pg_advisory_xact_lock"));assert.ok(sql.includes("slots && expected"));
 });
 test("expanded payment requires all five confirmed capacities and operational gates",()=>{
-  const e={SAGA_TWO_DAY_ENABLED:"true",SAGA_LEGACY_RECONCILED:"true",SAGA_WEBHOOK_SECRET:"configured",SUPABASE_SERVICE_ROLE_KEY:"configured",NEXT_PUBLIC_SUPABASE_URL:"configured",STRIPE_SECRET_KEY:"configured",SAGA_CAPACITY_28AM:"30",SAGA_CAPACITY_28PM:"30",SAGA_CAPACITY_28EVE:"30",SAGA_CAPACITY_29AM:"30",SAGA_CAPACITY_29PM:"30"};
+  const e={SAGA_TWO_DAY_ENABLED:"true",SAGA_MANUAL_LINKS_RETIRED:"true",SAGA_LEGACY_RECONCILED:"true",SAGA_WEBHOOK_SECRET:"configured",SUPABASE_SERVICE_ROLE_KEY:"configured",NEXT_PUBLIC_SUPABASE_URL:"configured",STRIPE_SECRET_KEY:"configured",SAGA_CAPACITY_28AM:"30",SAGA_CAPACITY_28PM:"30",SAGA_CAPACITY_28EVE:"30",SAGA_CAPACITY_29AM:"30",SAGA_CAPACITY_29PM:"30"};
   assert.equal(isSagaExpandedEntryOpen(e),true);
   for(const k of Object.keys(e))assert.equal(isSagaExpandedEntryOpen({...e,[k]:""}),false,k);
   assert.equal(sagaCapacity({...e,SAGA_CAPACITY_29PM:"0"}),null);
