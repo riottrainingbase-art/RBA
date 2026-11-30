@@ -14,6 +14,7 @@ const programmePrefectures: Record<ProgrammeId, readonly string[]> = {
   "shizugawa": ["宮城県"],
   "kobe": ["兵庫県"],
   "torsten": [],
+  "fukuoka-u13-2027": ["福岡県", "佐賀県", "鹿児島県"],
 };
 
 export function isLocalProgramme(programme: Programme, region: string | null): boolean {
