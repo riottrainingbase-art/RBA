@@ -1,6 +1,7 @@
 import { ArrowRight, Globe2, MessageCircle, Plane, ShieldCheck, Users } from "lucide-react";
 import { Locale, localePath, SiteFrame } from "./site-frame";
 import { tr, worldPoints } from "./network-data";
+import styles from "./international-pathways.module.css";
 
 const copy={
  ja:{title:"日本とアジアを、育成でつなぐ。",lead:"試合、キャンプ、指導者交流などを、目的と年代に合わせて組み立てます。海外のチーム・アカデミー・指導者と、日本での交流をつなぐ相談窓口です。",status:"現在の国際ネットワーク",statusBody:"確認済みの連携と、準備・調整中の連携を、現在の進捗に合わせて掲載しています。",partner:"連携先",discussion:"協議中",ways:"一緒につくれること",cards:[["FRIENDLY GAME","年代・競技レベル・学びたいことを合わせた交流試合。"],["DEVELOPMENT CAMP","選手育成と指導者の学びを組み合わせたキャンプ。"],["COACH EXCHANGE","練習見学、オンライン講習、現場での対話。"],["TOURNAMENT","参加条件と運営体制を確認した大会・交流企画。"]],process:"相談から実施まで",steps:[["01","目的を共有","団体名、年代、人数、希望時期、学びたいことをお知らせください。"],["02","実現方法を整理","対戦相手、会場、指導者、通訳、安全管理、移動など、実施に必要な条件を確認します。"],["03","役割と費用を確認","実施範囲、役割分担、費用、申込条件を書面で確認します。"],["04","実施と振り返り","活動後に得られたことを振り返り、次の交流につなげます。"]],contact:"海外連携を相談する",contactBody:"英語・日本語・繁体字中国語・韓国語でご相談いただけます。",mail:"お問い合わせへ",whatsapp:"WhatsAppで相談"},
@@ -16,23 +17,37 @@ const intentPaths = {
  ko: [["VISIT JAPAN","일본 팀 방문 상담.","/ko/international/japan-experience"],["HOST RBA IN YOUR COUNTRY","현지 클리닉과 캠프 개최 문의.","/ko/organizer"],["PLAY WITH RBA","개인 선수 참가 기회.","/ko/opportunities"],["COACH DEVELOPMENT","D-HUB 코치 교육.","/ko/d-hub"],["PARTNER WITH RBA","기업 및 후원 협력.","/ko/international/partner-with-us"]]
 } as const;
 
+const intentLabels = {
+ en:["Bring your team to Japan","Host RBA locally","Join as a player","Learn as a coach","Partner with RBA"],
+ ja:["チームで日本へ遠征","地域・海外でRBAを開催","選手として参加","指導者として学ぶ","事業・企業連携"],
+ "zh-tw":["球隊赴日交流","邀請RBA到當地","球員個人參加","教練培育與研習","企業與區域合作"],
+ ko:["팀 일본 방문","현지 RBA 프로그램 개최","선수 개인 참가","코치 교육","기업 및 지역 협력"]
+} as const;
+const intentLead={
+ en:"Choose the option that matches your role and goal. Enquiries do not create a booking or payment.",
+ ja:"立場と目的に合う入口を選んでください。相談だけで予約・契約・決済は発生しません。",
+ "zh-tw":"依您的角色及目標選擇。洽詢不代表預約、契約或付款。",
+ ko:"역할과 목적에 맞는 항목을 선택하세요. 문의만으로 예약이나 결제가 진행되지 않습니다."
+} as const;
+
 export function InternationalPlatform({locale}:{locale:Locale}){
  const c=copy[locale];const message=encodeURIComponent(locale==="ja"?"RBAの海外連携について相談したいです。団体名、対象年代、希望時期、交流目的をお送りします。":"Hello RBA, I would like to discuss a Japan–Asia basketball programme.");
  return <SiteFrame locale={locale} languagePage="international"><div className="international-platform">
-  <section className="international-hero section-pad"><a className="back-link" href={localePath(locale)}>← RBA</a><Globe2/><p className="section-index inverse">RBA INTERNATIONAL / JAPAN × ASIA</p><h1>{c.title}</h1><p>{c.lead}</p><div><a className="button button-light" href="#international-contact">{c.contact}<ArrowRight/></a></div></section>
-  <section className="section-pad" style={{background:"#111518",color:"#f9f9f9",borderTop:"1px solid #3f474c"}} aria-labelledby="japan-experience-hub">
-    <div style={{maxWidth:1110,margin:"0 auto"}}>
+  <section className="international-hero section-pad"><a className="back-link" href={localePath(locale)}>← RBA</a><Globe2/><p className="section-index inverse">RBA INTERNATIONAL / JAPAN × ASIA</p><h1>{c.title}</h1><p>{c.lead}</p><div><a className="button button-light" href="#international-intents">{({en:"Find your pathway",ja:"目的から探す","zh-tw":"依目的選擇",ko:"목적에 맞게 선택"})[locale]}<ArrowRight/></a></div></section>
+  <section className={`section-pad ${styles.intentSection}`} aria-labelledby="international-intents"><div className="section-head"><div><p className="section-index">RBA GLOBAL</p><h2 id="international-intents">{({en:"Choose your pathway",ja:"目的から探す","zh-tw":"依目的選擇",ko:"목적에 맞게 선택"})[locale]}</h2></div></div><p className={styles.intentLead}>{intentLead[locale]}</p>
+    <div className={styles.pathGrid}>{intentPaths[locale].map(([tag,body,href],index)=><a className={styles.pathCard} key={tag} href={href}><span className={styles.pathTag}>{tag}</span><h3>{intentLabels[locale][index]}</h3><p>{body}</p><span className={styles.pathAction}>{({en:"View details",ja:"詳しく見る","zh-tw":"了解更多",ko:"자세히 보기"})[locale]}<ArrowRight size={18} aria-hidden="true"/></span></a>)}</div>
+  </section>
+  <section className={`section-pad ${styles.visitBand}`} aria-labelledby="japan-experience-hub">
+    <div className={styles.visitInner}>
       <p className="section-index inverse">RBA JAPAN EXPERIENCE</p>
-      <h2 id="japan-experience-hub" style={{fontSize:"clamp(32px,5vw,58px)",lineHeight:1.1,maxWidth:800,margin:"16px 0"}}>{({ja:"世界から、日本のバスケットボールへ。",en:"Bring your basketball team to Japan.","zh-tw":"帶著球隊，一起來日本。",ko:"일본으로 팀의 농구 여행을 시작해 보세요."})[locale]}</h2>
-      <p style={{maxWidth:810,color:"#cdd4d7",fontSize:16,lineHeight:1.8}}>{({ja:"短期キャンプ、交流試合、指導者研修、日本文化・教育交流。海外からの団体と、旅行・宿泊・交通・企業協賛のパートナーに分けた相談窓口をご用意しました。",en:"Basketball camps, friendly games, coach learning, culture and education. Separate enquiry paths for visiting teams and qualified service or sponsor partners.","zh-tw":"籃球營、交流賽、教練研習與文化體驗。赴日團體與企業合作使用不同的洽詢管道。",ko:"농구 캠프, 교류 경기, 코치 교육, 문화·교육 체험을 목적에 맞게 기획합니다."})[locale]}</p>
-      <div style={{display:"flex",gap:12,flexWrap:"wrap",marginTop:24}}>
-        <a className="button button-light" href={localePath(locale,"international/japan-experience")}>{({ja:"訪日プログラム・無料相談",en:"Plan a Japan team visit","zh-tw":"赴日球隊諮詢",ko:"팀 방문 상담"})[locale]} <ArrowRight size={18}/></a>
-        <a className="button button-dark" style={{border:"1px solid #aeb6ba"}} href="https://form.jotform.com/263084520901047" target="_blank" rel="noopener noreferrer">{({ja:"団体の無料見積相談",en:"Request a team proposal","zh-tw":"球隊免費洽詢",ko:"팀 무료 상담"})[locale]} <ArrowRight size={18}/></a>
-        <a className="button button-dark" style={{border:"1px solid #aeb6ba"}} href={localePath(locale,"international/partner-with-us")}>{({ja:"旅行会社・企業協賛の方",en:"Travel suppliers & sponsors","zh-tw":"旅行業者與企業贊助",ko:"여행업체 및 후원사"})[locale]} <ArrowRight size={18}/></a>
-      </div>
+      <h2 id="japan-experience-hub">{({ja:"日本遠征の企画を相談する",en:"Plan a team visit to Japan","zh-tw":"規劃球隊赴日交流",ko:"일본 팀 방문 계획"})[locale]}</h2>
+      <p>{({ja:"育成キャンプ、交流試合、指導者研修など、年代・人数・日程に合わせてご提案します。旅行サービスは別途適格事業者と確認します。",en:"Explore camps, friendly games and coach learning based on your group’s age, size and dates. Travel services are arranged separately with qualified providers.","zh-tw":"依年齡、人數、日期規劃籃球營、交流賽與教練研習。旅遊服務由合資格業者另行安排。",ko:"연령, 인원, 일정에 맞춰 캠프, 교류 경기, 코치 교육을 제안합니다. 여행 관련 서비스는 적격 사업자와 별도로 협의합니다."})[locale]}</p>
+      <div className={styles.visitActions}>
+        <a className="button button-light" href="https://form.jotform.com/263084520901047" target="_blank" rel="noopener noreferrer">{({ja:"団体の無料見積相談",en:"Request a team proposal","zh-tw":"球隊免費洽詢",ko:"팀 무료 상담"})[locale]} <ArrowRight size={18}/></a>
+        <a className="button button-dark" style={{border:"1px solid #aeb6ba"}} href={locale==="en"?"/international/japan-court-exchange":"/"+locale+"/international/japan-court-exchange"}>JAPAN COURT EXCHANGE <ArrowRight size={16}/></a>
+      </div><p className={styles.visitNote}>{intentLead[locale]}</p>
     </div>
   </section>
-  <section className="section-pad" aria-labelledby="international-intents"><div className="section-head"><div><p className="section-index">RBA GLOBAL</p><h2 id="international-intents">{({en:"Choose your pathway",ja:"目的から探す","zh-tw":"依目的選擇",ko:"목적에 맞게 선택"})[locale]}</h2></div></div><div className="international-network-grid">{intentPaths[locale].map(([title,body,href])=><article key={title}><h3>{title}</h3><p>{body}</p><a className="button button-dark" href={href}>{({en:"Explore",ja:"詳しく見る","zh-tw":"了解更多",ko:"자세히 보기"})[locale]} <ArrowRight size={16}/></a></article>)}</div><p><a className="button button-dark" href={locale==="en"?"/international/japan-court-exchange":"/"+locale+"/international/japan-court-exchange"}>JAPAN COURT EXCHANGE <ArrowRight size={16}/></a></p></section>
   <section className="international-network section-pad"><div className="section-head"><div><p className="section-index">JAPAN × ASIA</p><h2>{c.status}</h2></div><p>{c.statusBody}</p></div><div className="international-network-grid">{worldPoints.map(point=><article key={point.id}><span>{point.status==="partner"?c.partner:tr(point.statusLabel||[c.discussion,c.discussion,c.discussion,c.discussion],locale)}</span><h3>{tr(point.name,locale)}</h3><p>{tr(point.detail,locale)}</p></article>)}</div><p style={{marginTop:28}}><a className="button button-dark" href={locale==="en"?"/taiwan":`/${locale}/taiwan`}>{({ja:"台湾専用ページ｜日台育成交流",en:"Taiwan / Japan–Taiwan development","zh-tw":"台灣專頁｜台日青少年培育",ko:"대만 전용 페이지｜일본·대만 육성 교류"})[locale]} →</a></p></section>
   <section className="international-programmes section-pad"><p className="section-index inverse">PROGRAMME DESIGN</p><h2>{c.ways}</h2><div>{c.cards.map(([title,body])=><article key={title}><Plane/><h3>{title}</h3><p>{body}</p></article>)}</div></section>
   <section className="international-process section-pad"><div><p className="section-index">SAFE / CLEAR / PURPOSEFUL</p><h2>{c.process}</h2><ShieldCheck/></div><ol>{c.steps.map(([no,title,body])=><li key={no}><span>{no}</span><div><strong>{title}</strong><p>{body}</p></div></li>)}</ol></section>
