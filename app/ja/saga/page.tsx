@@ -1,6 +1,7 @@
 import { sagaWinterOffers, sagaAllOffers, sagaWinterGrades, sagaWinterEarlybird, isSagaWinterEarlybirdOpen, sagaWinterDay2, isSagaExpandedEntryOpen } from "@/lib/saga-winter-2026";
 import { KyushuContact } from "@/components/kyushu-contact";
 import eventStyles from "@/components/event-registration.module.css";
+import { SagaRegistrationPicker } from "@/components/saga-registration-picker";
 import { sagaHostedCheckoutUrl } from "@/lib/event-hosted-checkout";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -309,14 +310,14 @@ export default function SagaPage() {
             <p className={eventStyles.date}>12月28日（月）・29日（火）</p>
             <p className={eventStyles.meta}>小学生・中学生（男女）／各部25名／1部から参加OK</p>
             <p className={eventStyles.meta}>29日単日・2日間も申込受付中。{earlybirdOpen?"12月20日23:59まで全プラン1,000円引き。":""}</p>
-            <a className={eventStyles.primary} href="#entry">料金・申込・決済へ <ArrowRight size={18}/></a>
+            <a className={eventStyles.primary} href="#entry">参加日を選んで申し込む <ArrowRight size={18}/></a>
           </header>
           <nav className={eventStyles.nav} aria-label="クリニック案内">
             <a href="#entry">料金・申込</a><a href="#venue">日程・会場</a><a href="#preparation">持ち物・規約</a><a href="#faq">よくある質問</a>
           </nav>
 
           <section id="entry" className={eventStyles.section}>
-            <h2>参加申込・お支払い</h2>
+            <h2>参加日・料金・申込</h2>
             {earlybirdOpen && <p className={eventStyles.note}><strong>早割適用価格：12月20日（日）23:59まで</strong><br/>全プラン1,000円引き。Stripeの割引コード SAGA1000 は自動入力されます。決済画面で最終金額をご確認ください。</p>}
             {canCheckout?<form action="/api/clinics/saga-winter-20261228/checkout" method="post" style={{display:"grid",gap:14,maxWidth:640}}>
               <input type="hidden" name="early" value={earlybirdOpen?"yes":"no"}/>
@@ -328,33 +329,17 @@ export default function SagaPage() {
               <p>入力した情報は決済・参加受付・安全管理・開催案内のために使用します。</p>
               <button className="button button-dark" type="submit">申込内容を確認してStripe決済へ <ArrowRight size={17}/></button>
             </form>
-            :<>
-              <div className={eventStyles.panel}>
-                <span className={eventStyles.step}>STEP 1｜参加申込</span>
-                <h3>まず、保護者が申込フォームを送信</h3>
-                <p>選手1名ずつ。参加プランを選び、必要事項を入力してください。送信だけでは請求されません。</p>
-                <a className={eventStyles.primary} href="https://form.jotform.com/263273659493066" target="_blank" rel="noopener noreferrer">参加申込フォームを開く <ArrowRight size={17}/></a>
-              </div>
-              <div className={eventStyles.section} id="payment">
-                <span className={eventStyles.step}>STEP 2｜申込後、すぐに決済</span>
-                <h2>申込と同じプランを選ぶ</h2>
-                <p className={eventStyles.small}>選手1名・税込。保護者メール・氏名・選手氏名は申込と同じ情報を入力してください。主催者の返信は不要です。</p>
-                {([
-                  {title:"12月28日（月）のみ",keys:["am","pm","evening","daytime","full"]},
-                  {title:"12月29日（火）のみ",keys:["day2am","day2pm","day2full"]},
-                  {title:"12月28日・29日（2日間）",keys:["bothdaytime","bothfull"]}
-                ] as const).map(group=><div key={group.title} className={eventStyles.group}>
-                  <h3>{group.title}</h3>
-                  {group.keys.map(key=>{const p=sagaAllOffers[key];const url=sagaHostedCheckoutUrl(key,earlybirdOpen);const labels:Record<keyof typeof sagaAllOffers,[string,string]>={am:["午前のみ","9:00〜12:00"],pm:["午後のみ","13:00〜16:00"],evening:["夜のみ","17:00〜19:00"],daytime:["午前＋午後","9:00〜16:00・休憩あり"],full:["全3部","9:00〜19:00・休憩あり"],day2am:["午前のみ","9:00〜12:00"],day2pm:["午後のみ","13:00〜16:00"],day2full:["終日","9:00〜16:00・休憩あり"],bothdaytime:["昼4部","両日9:00〜16:00"],bothfull:["全5部","28日の夜も含む"]};return <div key={key} className={eventStyles.plan}>
-                    <div><span className={eventStyles.planName}>{labels[key][0]}</span><span className={eventStyles.time}>{labels[key][1]}</span></div>
-                    <div className={eventStyles.price}><strong>{(p.amount-(earlybirdOpen?earlybirdAmount:0)).toLocaleString("ja-JP")}円</strong>{earlybirdOpen&&<del>通常 {p.amount.toLocaleString("ja-JP")}円</del>}</div>
-                    {url?<a className={eventStyles.primary} href={url} aria-label={group.title+" "+labels[key][0]+"の申込後決済へ"}>決済へ <ArrowRight size={16}/></a>:<span className={eventStyles.small}>受付終了</span>}
-                  </div>})}
-                </div>)}
-                <p className={eventStyles.small}>各プランの初期販売枠は5件です。売切れ時は<a href="https://lin.ee/5l1YG8N">公式LINE</a>へご相談ください。</p>
-              </div>
-            </>}
-            <p className={eventStyles.note}><strong>STEP 3｜参加確定</strong><br/>入金と申込内容を照合後、登録メールへ詳細をご案内します。受付できない場合は全額返金。すでにお支払い済みの方は再決済しないでください。</p>
+            :<SagaRegistrationPicker early={earlybirdOpen} formUrl="https://form.jotform.com/263273659493066" groups={([
+                {title:"12月28日（月）のみ",short:"12/28（月）",keys:["am","pm","evening","daytime","full"]},
+                {title:"12月29日（火）のみ",short:"12/29（火）",keys:["day2am","day2pm","day2full"]},
+                {title:"12月28日・29日（2日間）",short:"2日間",keys:["bothdaytime","bothfull"]}
+              ] as const).map(group=>({title:group.title,short:group.short,plans:group.keys.map(key=>{
+                const p=sagaAllOffers[key];
+                const labels:Record<keyof typeof sagaAllOffers,[string,string]>={am:["午前のみ","9:00〜12:00"],pm:["午後のみ","13:00〜16:00"],evening:["夜のみ","17:00〜19:00"],daytime:["午前＋午後","9:00〜16:00・休憩あり"],full:["全3部","9:00〜19:00・休憩あり"],day2am:["午前のみ","9:00〜12:00"],day2pm:["午後のみ","13:00〜16:00"],day2full:["終日","9:00〜16:00・休憩あり"],bothdaytime:["昼4部","両日9:00〜16:00"],bothfull:["全5部","28日の夜も含む"]};
+                return {key,name:labels[key][0],time:labels[key][1],price:p.amount-(earlybirdOpen?earlybirdAmount:0),regular:p.amount,url:sagaHostedCheckoutUrl(key,earlybirdOpen)};
+              })}))}/>}
+            <p className={eventStyles.small}>各プランの初期販売枠は5件です。売切れ時は<a href="https://lin.ee/5l1YG8N">公式LINE</a>へご相談ください。</p>
+            <p className={eventStyles.note}><strong>お支払い後の参加確定</strong><br/>入金と申込内容を照合後、登録メールへ詳細をご案内します。受付できない場合は全額返金。すでにお支払い済みの方は再決済しないでください。</p>
           </section>
 
           <section id="venue" className={eventStyles.section}>

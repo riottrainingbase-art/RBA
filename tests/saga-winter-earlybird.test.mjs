@@ -70,7 +70,7 @@ test("hosted links expose ten Saga plans with bounded launch inventory and check
   for(const key of Object.keys(sagaAllOffers))assert.ok(hosted.includes(key+': "https://buy.stripe.com/'));
   for(const slot of ["28am","28pm","28eve","29am","29pm"])assert.ok(Object.values(sagaAllOffers).filter(p=>p.slots.includes(slot)).length*5<=25);
   assert.ok(hosted.includes("prefilled_promo_code"));assert.ok(hosted.includes("2026-12-21T00:00:00+09:00"));assert.ok(hosted.includes("2026-12-07T00:00:00+09:00"));
-  assert.ok(saga.includes("STEP 2｜申込後、すぐに決済"));assert.ok(saga.includes("sagaHostedCheckoutUrl"));
+  assert.ok(saga.includes("SagaRegistrationPicker"));assert.ok(saga.includes("sagaHostedCheckoutUrl"));
   assert.ok(united.includes("rizehopeUnitedHostedCheckoutUrl"));assert.ok(united.includes("前金全額返金"));
 });
 
@@ -86,4 +86,11 @@ test("event registration appears before regional history, with one clear grouped
  assert.ok(united.indexOf('id="choose"')<united.indexOf('id="domestic"'));
  assert.ok(united.includes("今回のお支払い（前金）"));assert.ok(united.includes("正式承認後の残金"));
  for(const target of ["#domestic","#individual","#international"])assert.ok(united.includes(target));
+});
+
+
+test("guided selection preserves a full-price-list fallback and requires an explicit unpaid confirmation",()=>{
+ const picker=readFileSync(new URL("../components/saga-registration-picker.tsx",import.meta.url),"utf8");
+ assert.ok(picker.includes("setChosen(\"\")"));assert.ok(picker.includes("setSubmitted(false)"));
+ assert.ok(picker.includes("submitted&&plan.url"));assert.ok(picker.includes("data-all-plans"));assert.ok(picker.includes("まだ支払っていません"));
 });
