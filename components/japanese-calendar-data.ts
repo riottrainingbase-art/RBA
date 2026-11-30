@@ -25,6 +25,6 @@ export function japaneseCalendar(now=new Date()):CalendarProgramme[]{
    event("chiba-camp-2027","2027-03-27","2027-03-28","3月27〜28日（土・日）","千葉・神崎 育成キャンプ","千葉県神崎町","2日24,200円／1日14,300円（税込）","U12・U15（男女）","保護者申込・Stripe事前決済。集合・会場詳細は個別案内。","/ja/events/chiba-development-camp-2027","kanto","TRAIN",["U12","U15"],"申込・決済受付中","development-camp"),
    event("nikaho-2027","2027-04-11","2027-04-11","4月11日（日）","にかほ育成クリニック","秋田県にかほ市（会場調整中）","未確定","小学生（男女）","地域主催者の正式案内を確認。RBAで決済なし。","/ja/events/nikaho-clinic-2027","tohoku","TRAIN",["U8","U10","U12"],"開催調整中"),
  ];
- const base:CalendarProgramme[]=programmes.filter(p=>isProgrammeActive(p,now)&&!(p.id==="kagoshima-nov29"&&now.getTime()>=Date.parse("2026-11-29T15:30:00+09:00"))).map(p=>({...p,status:p.id==="okinawa-december-camp"?"条件付き受付":p.ongoing?"体験・参加相談":"開催予定"}));
+ const base:CalendarProgramme[]=programmes.filter(p=>isProgrammeActive(p,now)&&!(p.id==="kagoshima-nov29"&&now.getTime()>=Date.parse("2026-11-29T15:30:00+09:00"))).map(p=>({...p,status:p.interestOnly?"開催調整中・無料意向受付":p.id==="okinawa-december-camp"?"条件付き受付":p.ongoing?"体験・参加相談":"開催予定"}));
  return [...base,...extra.filter(p=>(p.endDate||p.startDate)>=today)].sort((a,b)=>Number(Boolean(a.ongoing))-Number(Boolean(b.ongoing))||a.startDate.localeCompare(b.startDate)||a.id.localeCompare(b.id));
 }
