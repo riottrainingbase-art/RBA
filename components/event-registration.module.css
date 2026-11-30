@@ -42,3 +42,9 @@
 .event ul{margin:0;padding-left:1.3em}
 .event li{margin:3px 0}
 @media(max-width:600px){.event{padding:12px 14px 36px}.hero{padding:20px 16px;border-radius:12px}.section{margin-top:24px;scroll-margin-top:80px}.panel{padding:14px}.plan{grid-template-columns:minmax(0,1fr) auto;gap:8px 10px;padding:12px}.plan .primary{grid-column:1/-1;min-height:44px}.planName{font-size:15px}.price strong{font-size:20px}.group h3{padding:10px 12px}.nav{gap:6px}.nav a{padding:8px 10px;font-size:13px}.fees>div{padding:10px}.fees strong{font-size:22px}}
+
+.region{max-width:960px;margin:0 auto 28px;border:1px solid #cbd5e1;border-radius:9px;background:#fff;overflow:hidden}
+.region>summary{color:#173e6e;font-size:15px;font-weight:700;cursor:pointer;padding:16px 20px;line-height:1.5}
+.region>summary:focus-visible{outline:3px solid #d49c39;outline-offset:-4px}
+.region[open]>summary{border-bottom:1px solid #cbd5e1}
+.event .price span{display:block;font-size:13px}
