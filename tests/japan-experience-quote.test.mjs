@@ -1,0 +1,8 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {estimate} from '../lib/japan-experience-quote.mjs';
+const input={players:12,coaches:2,companions:4,days:2,sportsCosts:{coaching:80000,venue:20000,staff:30000,interpreting:20000,referees:10000,eventOperations:10000,equipment:5000,admin:15000},paymentFeeRate:.04,paymentFixedFees:0,taxRate:.1,travelReference:{airfare:360000,lodging:180000,meals:90000,transport:90000,insurance:18000},costsVerified:true,sportsScopeVerified:true,travelContractSeparate:true,taxVerified:true,safeguardingVerified:true};
+test('recommended price preserves target margin; travel never enters RBA invoice',()=>{const q=estimate(input);assert.ok(q.margin>=.35);assert.equal(q.headcount,18);assert.equal(q.rbaInvoiceTotal,q.sportsPrice+q.taxAmount);assert.equal(q.travelReference,738000);assert.equal(q.paymentAuthorized,false);assert.equal(q.readyForInternalReview,true)});
+test('negative margin and missing cost evidence block review',()=>{const q=estimate({...input,proposedSportsPrice:100000,costsVerified:false});assert.ok(q.blocks.includes('MARGIN_BELOW_FLOOR'));assert.ok(q.blocks.includes('UNVERIFIED_COSTS'));assert.equal(q.readyForInternalReview,false)});
+test('invalid or missing costs and unsupported fee rates fail closed',()=>{assert.throws(()=>estimate({...input,sportsCosts:{coaching:0}}));assert.throws(()=>estimate({...input,players:-1}));assert.throws(()=>estimate({...input,paymentFeeRate:1}));});
+test('travel separation and safeguarding must be verified',()=>{const q=estimate({...input,travelContractSeparate:false,safeguardingVerified:false});assert.equal(q.readyForInternalReview,false);assert.equal(q.blocks.length,2)});
