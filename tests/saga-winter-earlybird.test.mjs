@@ -73,3 +73,17 @@ test("hosted links expose ten Saga plans with bounded launch inventory and check
   assert.ok(saga.includes("STEP 2｜申込後、すぐに決済"));assert.ok(saga.includes("sagaHostedCheckoutUrl"));
   assert.ok(united.includes("rizehopeUnitedHostedCheckoutUrl"));assert.ok(united.includes("前金全額返金"));
 });
+
+
+test("event registration appears before regional history, with one clear grouped payment list",()=>{
+ const saga=readFileSync(new URL("../app/ja/saga/page.tsx",import.meta.url),"utf8");
+ const united=readFileSync(new URL("../app/ja/international/rizehope-japan-2027/page.tsx",import.meta.url),"utf8");
+ assert.ok(saga.indexOf('id="entry"')<saga.indexOf('id="history"'));
+ assert.ok(saga.indexOf('id="venue"')<saga.indexOf('id="regional-information"'));
+ for(const name of ["12月28日（月）のみ","12月29日（火）のみ","12月28日・29日（2日間）"])assert.ok(saga.includes(name));
+ assert.equal((saga.match(/sagaHostedCheckoutUrl\(key,earlybirdOpen\)/g)||[]).length,1);
+ assert.ok(saga.includes('id="faq"'));assert.ok(saga.includes('id="regional-information"'));
+ assert.ok(united.indexOf('id="choose"')<united.indexOf('id="domestic"'));
+ assert.ok(united.includes("今回のお支払い（前金）"));assert.ok(united.includes("正式承認後の残金"));
+ for(const target of ["#domestic","#individual","#international"])assert.ok(united.includes(target));
+});
