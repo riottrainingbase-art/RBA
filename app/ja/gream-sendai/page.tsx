@@ -45,7 +45,7 @@ const roadmap = [
   ["02", "Game Understanding", "2on2・3on3と認知・判断"],
   ["03", "Competition", "対外試合・年度末評価（予定）"],
   ["04", "Re-Assessment", "再評価・年間目標の見直し"],
-  ["05", "Advantage Creation", "1on1から少人数ゲームへの接続"],
+  ["05", "Advantage Creation", "1on1から少人数ゲームへ"],
   ["06", "Modern Fundamentals", "キャッチ・パス・シュートの再構築"],
   ["07", "Challenge", "夏季交流・対外試合（予定）"],
   ["08", "Development Camp", "合宿・年間評価（計画）"]
@@ -157,7 +157,7 @@ export default function GreamSendaiPage() {
             {[
               ["ゲームに直結する練習", "1on1・2on2・3on3・5on5をつなぎ、チーム戦術の前に一人ひとりの判断力を育てる。"],
               ["成長期に合う身体づくり", "減速・着地・方向転換、負荷と回復を考慮したS&Cで、無理なく競技を続ける土台をつくる。"],
-              ["試合と交流", "対外試合・交流・合宿を育成の機会として設計する。実施日や参加条件は決まり次第お知らせする。"],
+              ["試合と交流", "対外試合や交流、合宿を成長の機会にします。実施日や参加条件は決まり次第お知らせする。"],
               ["振り返りと個人課題", "プレーの選択を観察し、良かった場面と改善する場面を次回の練習につなげる。"]
             ].map(([title,description])=><article key={title} style={{ padding: 24, border: "1px solid #465057" }}><h3 style={{ fontSize: 23, margin: "0 0 13px" }}>{title}</h3><p style={{ lineHeight: 1.85, color: "#c4ced2", margin: 0 }}>{description}</p></article>)}
           </div>

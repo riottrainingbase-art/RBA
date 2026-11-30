@@ -75,7 +75,7 @@ export async function PublicJournalHub({locale}:{locale:Locale}){
     {country:"GERMANY",label:"ドイツ",slug:"world-map-germany-mini-basketball-bio-banding-2026",focus:"U12ルール・コーチ教育・Bio-Banding"},
     {country:"SPAIN",label:"スペイン",slug:"world-map-spain-metodo-feb-2026",focus:"継続評価・大会を育成へ戻す仕組み"},
     {country:"FRANCE",label:"フランス",slug:"world-map-france-development-pathway-2026",focus:"U13からつながる全国育成経路"},
-    {country:"AUSTRALIA",label:"オーストラリア",slug:"world-map-australia-participation-to-performance-2026",focus:"普及からハイパフォーマンスまでの接続"},
+    {country:"AUSTRALIA",label:"オーストラリア",slug:"world-map-australia-participation-to-performance-2026",focus:"普及活動から競技力向上まで"},
     {country:"SERBIA",label:"セルビア",slug:"world-map-serbia-coach-education-2026",focus:"伝統を更新する継続的なコーチ教育"},
     {country:"ENGLAND",label:"イングランド",slug:"world-map-england-development-rules-2026",focus:"出場機会と個人守備を制度で守る"},
     {country:"CANADA",label:"カナダ",slug:"world-map-canada-youth-rules-2026",focus:"年齢相応のルールと長期的な選手育成"},
@@ -130,7 +130,7 @@ export async function PublicJournalHub({locale}:{locale:Locale}){
       {locale==="ja"?<section className="journal-library-metrics section-pad" aria-label="RBA JOURNALの情報量">
         <article><strong>{posts.length}</strong><span>公開記事</span><small>育成・保護者・指導者・海外・プログラム</small></article>
         <article><strong>{posts.filter(post=>post.evidence_summary||post.source_references?.length).length}</strong><span>根拠欄あり</span><small>EVIDENCE / RBA INTERPRETATION / LIMITATIONS</small></article>
-        <article><strong>{posts.reduce((sum,post)=>sum+(post.source_references?.length||0),0)}</strong><span>参考資料リンク</span><small>原典・公式資料を確認できる入口</small></article>
+        <article><strong>{posts.reduce((sum,post)=>sum+(post.source_references?.length||0),0)}</strong><span>参考資料リンク</span><small>原典や公式資料を確認できるリンク</small></article>
         <article><strong>{posts.filter(post=>post.reviewed_at).length}</strong><span>レビュー日付き</span><small>最終確認日を記事ごとに表示</small></article>
       </section>:null}
       {locale==="ja"?<JournalLearningPathsGrid compact totalArticles={posts.length}/>:null}

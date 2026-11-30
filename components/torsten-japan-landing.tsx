@@ -123,7 +123,7 @@ export function TorstenJapanLanding() {
           </div>
           <RegisterLink label="録画受付・視聴期限を問い合わせる" id="torsten-simple-book" />
           <p className={styles.bookingNote}><CheckCircle2 size={18} aria-hidden="true" />購入済みの方は再決済不要です。RBAが個別に視聴対象を確認します。</p>
-          <p className={styles.help}><a href="https://form.jotform.com/263243557140049">決済済み・アクセスできない方の無料照合依頼</a> ／ <a href={clinicHelpUrl("Vol.2 録画の再生・案内について")}>録画の再生・案内について問い合わせる</a>。メール内ブラウザで再生できないときはSafariまたはChromeで直接開いてみてください。解消しない場合は端末、ブラウザ、エラー表示をお知らせください。カード番号やパスワードは不要です。</p>
+          <p className={styles.help}><a href="https://form.jotform.com/263243557140049">お支払い済みで視聴できない方はこちら（無料）</a> ／ <a href={clinicHelpUrl("Vol.2 録画の再生・案内について")}>録画の再生・案内について問い合わせる</a>。メール内ブラウザで再生できないときはSafariまたはChromeで直接開いてみてください。解消しない場合は端末、ブラウザ、エラー表示をお知らせください。カード番号やパスワードは不要です。</p>
         </section>
 
         <section className={styles.faq} aria-labelledby="torsten-faq">

@@ -18,7 +18,7 @@ export async function SimpleJapaneseHome() {
             <p className={styles.label}>Riot Basketball Academy</p>
             <h1>バスケットボールの<br/>次の一歩を。</h1>
             <p className={styles.intro}>仙台から全国へ、そして世界へ。選手、保護者、指導者の皆さんが、バスケットボールを通じて学び、成長できる機会を届けます。</p>
-            <nav className={styles.actions} aria-label="目的別の入口">
+            <nav className={styles.actions} aria-label="目的別のご案内" data-home-entry="primary">
               <a className={styles.primary} href="#home-programmes">開催予定・参加申込</a>
               <a className={styles.secondary} href="/ja/sendai-school">スクール・体験</a>
               <a className={styles.secondary} href="/ja/coaches">指導者の学び</a>

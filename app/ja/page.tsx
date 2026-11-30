@@ -6,11 +6,11 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   manifest: "/rba-definitive/manifest.json",
   title: { absolute: "RBA｜仙台・太白区から全国・アジアへ｜バスケットボール育成" },
-  description: "仙台市太白区から全国・アジアへ。保護者・選手、指導者、地域・企業それぞれの入口から、スクール、クリニック、育成記事、協賛の案内へ進めます。",
+  description: "仙台市太白区から全国・アジアへ。選手・保護者、指導者、地域や企業の皆さまに、スクール、クリニック、育成記事、協賛をご案内します。",
   alternates: { canonical: "https://riotbasketballacademy.com/ja/", languages: { "en": "https://riotbasketballacademy.com/", "ja": "https://riotbasketballacademy.com/ja/", "zh-Hant-TW": "https://riotbasketballacademy.com/zh-tw/", "ko": "https://riotbasketballacademy.com/ko/", "x-default": "https://riotbasketballacademy.com/" } },
   openGraph: {
     title: "RBA｜子どもの未来から育成を考える",
-    description: "保護者・指導者・地域の方へ。育成の記事からスクール・クリニック・連携まで、目的別の入口をご案内します。",
+    description: "保護者・指導者・地域の皆さまへ。育成記事、スクール、クリニック、地域での活動についてご案内します。",
     url: "https://riotbasketballacademy.com/ja/",
     siteName: "Riot Basketball Academy",
     type: "website",

@@ -47,7 +47,7 @@ export function PlatformOperatingSystem({locale}:{locale:Locale}){
  return <SiteFrame locale={locale} languagePage="platform"><div className="platform-os">
   <section className="platform-os-hero section-pad"><a className="back-link" href={localePath(locale)}>← RBA</a><p className="section-index inverse">{c.kicker}</p><h1>{c.title}</h1><p>{c.lead}</p><p>{c.body}</p><div><a className="button button-light" href={localePath(locale,"my-homecourt")}>{c.cta}<ArrowRight/></a><a className="text-link light-link" href={localePath(locale,"opportunities")}>{c.find}<ArrowRight/></a></div></section>
   {locale==="ja"?<section className="platform-os-trust section-pad"><p className="section-index">NOT ANOTHER SOCIAL NETWORK</p><h2>SNSで知った情報を、次の行動につなげる。</h2><div>
-    <article><BookOpen/><strong>SNS</strong><p>知る、見る、共有する。新しい情報と出会う入口。</p></article>
+    <article><BookOpen/><strong>SNS</strong><p>知る、見る、共有する。新しい情報を見つける場所。</p></article>
     <article><IdCard/><strong>RBA ID</strong><p>選手・保護者・指導者それぞれの立場と利用履歴をつなぐ共通ID。</p></article>
     <article><CalendarDays/><strong>MY HOME COURT</strong><p>参加履歴、保存した活動、Basketball Passport、学び、予定、次の機会をまとめて確認できる自分専用のホーム。</p></article>
     <article><ArrowRight/><strong>NEXT ACTION</strong><p>投稿への反応で終わらず、実際の参加・学習・振り返りへ進む。</p></article>

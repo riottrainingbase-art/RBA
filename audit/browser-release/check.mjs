@@ -34,7 +34,7 @@ try{
         await page.evaluate(()=>document.fonts.ready);
         const summary=await page.evaluate(()=>{
           const width=document.documentElement.clientWidth;
-          const entry=document.querySelector('nav[aria-label="目的別の入口"]');
+          const entry=document.querySelector('nav[data-home-entry="primary"]');
           const pathways=document.querySelector('[aria-labelledby="international-intents"]');
           const visit=document.querySelector('[aria-labelledby="japan-experience-hub"]');
           const calendar=document.querySelector('[aria-label="開催日順のイベント一覧"]');

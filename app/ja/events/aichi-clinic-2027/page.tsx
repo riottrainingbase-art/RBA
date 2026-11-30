@@ -22,7 +22,7 @@ export default function Page(){
    <h1 className="mt-3 text-[clamp(2.5rem,7vw,5rem)] font-black leading-tight">技術を、<br/>試合で使える力へ。</h1>
    <h2 className="mt-5 text-2xl font-black">{event.title}</h2>
    <p className="mt-4 border-y border-[#C9A86A] py-4 text-xl font-black">{event.dateLabel}<br/>{event.time}</p>
-   <p className="mt-5 text-sm font-bold">会場使用許可取得済み・会場名は後日案内。早割あり・事前決済制。{payable?"正式受付中です。":"正式募集と決済は開始していません。"}</p>
+   <p className="mt-5 text-sm font-bold">会場の使用許可を得ています。会場名は後日お知らせします。早割あり・事前決済制。{payable?"正式受付中です。":"正式募集と決済は開始していません。"}</p>
    {early&&<p className="mt-5 border border-[#C9A86A] p-4 text-lg font-black">1月31日23:59までのお支払いで最大2,200円お得！</p>}
    <a href="#entry" className="mt-6 inline-block bg-[#A64A12] px-5 py-4 font-black text-white">参加方法・受付状況 →</a>
   </div></header>

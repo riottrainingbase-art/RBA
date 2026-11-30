@@ -14,7 +14,7 @@ const tournamentMatches = [
 ] as const;
 export const metadata:Metadata={
  title:"DSM GREAM AKITA｜大仙・仙北・美郷の男子U15育成｜RBA",
- description:"DSM GREAM AKITAは秋田県大仙・仙北・美郷地域の男子U15育成プロジェクト。高橋雄作HCとRBAの育成連携、活動相談・企業協賛の入口をご案内します。",
+ description:"DSM GREAM AKITAは秋田県大仙・仙北・美郷地域の男子U15育成プロジェクト。高橋雄作HCとRBAの育成連携、活動についてのご相談や企業協賛をご案内します。",
  alternates:{canonical:pageUrl},
  openGraph:{title:"DSM GREAM AKITA｜男子U15育成",description:"大仙・仙北・美郷から、考え続けるU15育成へ。DSM GREAMの活動・協賛窓口。",url:pageUrl,siteName:"Riot Basketball Academy",type:"website"}
 };

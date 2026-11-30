@@ -25,7 +25,7 @@ export function HomecourtPlusPage(){
       </section>
 
       <section className="hc-plus-method section-pad">
-        <div className="section-head"><div><p className="section-index">WEEKLY LOOP</p><h2>毎週やることは、4つだけ。</h2></div><p>全部の機能を使う必要はありません。一週間に一つテーマを持ち、必要なところだけ使います。</p></div>
+        <div className="section-head"><div><p className="section-index">WEEKLY LOOP</p><h2>毎週やることは、4つだけ。</h2></div><p>全部の機能を使う必要はありません。1週間に一つテーマを決め、必要な機能から使ってみましょう。</p></div>
         <div className="hc-plus-method-grid">
           <article><span>01</span><Target/><h3>決める</h3><p>今週、試したいことを一つ決めます。</p></article>
           <article><span>02</span><BookOpen/><h3>学ぶ</h3><p>必要な実践ガイドを一つ読みます。</p></article>
@@ -35,7 +35,7 @@ export function HomecourtPlusPage(){
       </section>
 
       <section className="hc-plus-library section-pad">
-        <div className="section-head"><div><p className="section-index">RBA DEVELOPMENT LIBRARY</p><h2>{counts.total}本の実践ガイド＋教科書。</h2></div><p>無料JOURNALは「考える入口」。PLUSでは、保存して何度も参照できる教科書、深掘り解説、実践ガイドとして整理します。</p></div>
+        <div className="section-head"><div><p className="section-index">RBA DEVELOPMENT LIBRARY</p><h2>{counts.total}本の実践ガイド＋教科書。</h2></div><p>無料JOURNALで育成について学び、PLUSでは教科書や詳しい解説、実践ガイドを保存して繰り返し活用できます。</p></div>
         <div className="hc-plus-library-metrics">
           <article><strong>{counts.player}</strong><span>選手向け</span><p>試合の判断、1on1、シュート、守備、振り返り、コンディション。</p></article>
           <article><strong>{counts.parent}</strong><span>保護者向け</span><p>出場時間、移籍、進路、練習量、指導者との対話、家庭での関わり。</p></article>
@@ -44,7 +44,7 @@ export function HomecourtPlusPage(){
       </section>
 
       <section className="hc-plus-tools section-pad">
-        <div className="section-head"><div><p className="section-index">LIBRARY STRUCTURE</p><h2>記事ではなく、育成の資料庫として整理する。</h2></div><p>必要なテーマを探しやすいように、知識を棚ごとに整理します。内容は追加・更新され、古い制度情報は更新履歴を残します。</p></div>
+        <div className="section-head"><div><p className="section-index">LIBRARY STRUCTURE</p><h2>記事ではなく、育成の資料庫として整理する。</h2></div><p>必要なテーマを探しやすいように、内容をテーマごとに整理しています。内容は追加・更新され、古い制度情報は更新履歴を残します。</p></div>
         <div className="hc-plus-tool-grid">
           <article><BookOpen/><span>YOUTH DEVELOPMENT</span><h3>発達・LTAD・成熟</h3><p>成長、Relative Age、Early / Late Developer、Talent Development。</p></article>
           <article><Target/><span>PRACTICE / GAME</span><h3>練習設計とゲーム理解</h3><p>CLA、SSG、Decision Making、Spacing、Advantage、Feedback。</p></article>
@@ -61,7 +61,7 @@ export function HomecourtPlusPage(){
       </section>
 
       <section className="hc-plus-tools section-pad">
-        <div className="section-head"><div><p className="section-index">PLUS TOOLS</p><h2>読むだけで終わらないための機能。</h2></div><p>実際に今のMY HOME COURTで使える機能だけを載せています。</p></div>
+        <div className="section-head"><div><p className="section-index">PLUS TOOLS</p><h2>読むだけで終わらないための機能。</h2></div><p>現在MY HOME COURTで利用できる機能をご紹介します。</p></div>
         <div className="hc-plus-tool-grid">
           <article><Target/><span>WEEKLY DEVELOPMENT</span><h3>今週のテーマ</h3><p>テーマ、実際にやること、できたと判断する目印まで一つにまとめます。</p></article>
           <article><HeartPulse/><span>CONDITION</span><h3>7日間のコンディション</h3><p>エネルギー、疲労、睡眠、痛みの記録を一週間単位で見返せます。</p></article>
@@ -93,11 +93,11 @@ export function HomecourtPlusPage(){
       </section>
 
       <section className="hc-plus-compare section-pad" id="difference">
-        <div className="section-head"><div><p className="section-index">FREE / PLUS</p><h2>無料版との違い。</h2></div><p>無料版で入口を広く、PLUSでは継続して取り組むための機能を用意しています。</p></div>
+        <div className="section-head"><div><p className="section-index">FREE / PLUS</p><h2>無料版との違い。</h2></div><p>無料版でも活動や記事を探せます。PLUSでは、継続した学びと実践を支える機能をご用意しています。</p></div>
         <div className="hc-plus-compare-grid">
           <article>
             <span>RBA ID / ¥0</span><h3>無料で使う</h3>
-            <ul><li><Check/>JOURNALを読む</li><li><Check/>活動を探す</li><li><Check/>参加履歴を残す</li><li><Check/>気になる活動を保存する</li><li><Check/>自分に合う入口を探す</li></ul>
+            <ul><li><Check/>JOURNALを読む</li><li><Check/>活動を探す</li><li><Check/>参加履歴を残す</li><li><Check/>気になる活動を保存する</li><li><Check/>自分に合った活動を探す</li></ul>
             <Link className="button button-light" href="/ja/my-homecourt">無料版を見る <ArrowRight size={16}/></Link>
           </article>
           <article className="is-plus">

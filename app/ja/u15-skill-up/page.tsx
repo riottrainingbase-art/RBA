@@ -149,7 +149,7 @@ export default function Page(){
         <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(230px,1fr))",gap:12,marginTop:24}}>
           <article style={{background:"#fff",border:"1px solid #dddcd6",padding:22}}><strong>仙台市太白区</strong><p style={{lineHeight:1.7,color:"#4b4b47"}}>毎週木曜日・18:00〜19:30。学校や所属チームと両立しやすい平日夜の90分です。</p></article>
           <article style={{background:"#fff",border:"1px solid #dddcd6",padding:22}}><strong>小学6年生から参加可</strong><p style={{lineHeight:1.7,color:"#4b4b47"}}>中学バスケへ進む前に、ゲーム理解と個人のFundamentalsを整理できます。</p></article>
-          <article style={{background:"#fff",border:"1px solid #dddcd6",padding:22}}><strong>所属変更は不要</strong><p style={{lineHeight:1.7,color:"#4b4b47"}}>RBAは所属クラブの代替ではなく、選手個人の学習機会を追加する育成環境として設計しています。</p></article>
+          <article style={{background:"#fff",border:"1px solid #dddcd6",padding:22}}><strong>所属変更は不要</strong><p style={{lineHeight:1.7,color:"#4b4b47"}}>RBAは所属クラブの代替ではなく、選手一人ひとりが、今のチーム以外でも学べる場を提供しています。</p></article>
         </div>
       </section>
 
