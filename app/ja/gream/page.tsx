@@ -7,11 +7,11 @@ const canonical = "https://riotbasketballacademy.com/ja/gream";
 
 export const metadata: Metadata = {
   title: "GREAM U15｜秋田・仙台・沖縄の育成チーム｜RBA",
-  description: "GREAMはRiot Basketball AcademyのU15育成チームプロジェクト。秋田・仙台・沖縄の活動、体験相談、地域と全国の企業協賛をひとつの入口からご案内します。",
+  description: "GREAMはRiot Basketball AcademyのU15育成チームプロジェクト。秋田・仙台・沖縄の活動、体験相談、地域や全国の企業協賛についてご案内します。",
   alternates: { canonical },
   openGraph: {
     title: "GREAM U15｜地域で育つ。その挑戦を、一緒に。",
-    description: "勝敗だけでなく、見る・判断する・実行する・振り返る。GREAMの地域別の活動と支援の入口。",
+    description: "勝敗だけでなく、見る・判断する・実行する・振り返る。各地域のGREAMの活動と応援方法をご紹介します。",
     url: canonical, siteName: "Riot Basketball Academy", type: "website",
     images: [{ url: "https://riotbasketballacademy.com/rba-definitive/assets/og-platform.png" }],
   },
