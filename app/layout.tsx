@@ -4,6 +4,7 @@ import { headers } from "next/headers";
 import Script from "next/script";
 import "./globals.css";
 import "./platform-v9.css";
+import "./dhub-lux.css";
 
 export const viewport: Viewport = {
   width: "device-width",
