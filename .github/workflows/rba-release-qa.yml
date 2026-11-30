@@ -65,6 +65,12 @@ jobs:
       - name: HOME COURT Japanese + iPhone regression audit
         run: pnpm run audit:homecourt-ja
 
+      - name: Fukuoka U13 interest and schedule regression
+        run: node --test tests/fukuoka-u13-homecourt-interest.test.mjs
+
+      - name: Global website enquiry and safety regression
+        run: node --test tests/japan-experience-conversion.test.mjs tests/japan-court-exchange.test.mjs
+
       - name: Site Japanese regression audit
         run: pnpm run audit:site-ja
       - name: Site-wide route sitemap and expired registration audit
@@ -155,3 +161,15 @@ jobs:
           fi
           printf '%s\n' "$FILES"
           printf '%s\n' "$FILES" | xargs pnpm exec eslint
+
+  production-sitemap-audit:
+    if: github.event_name == 'pull_request' && github.head_ref == 'feature/sitewide-production-safe-20261130'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Read-only live public sitemap audit (no API or checkout calls)
+        run: node audit/public-links/check.mjs --sitemap-only
