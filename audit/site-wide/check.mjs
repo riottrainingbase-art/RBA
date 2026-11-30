@@ -106,7 +106,7 @@ ensure(!jpLanding.includes("Stripe"),"jp-stripe-confusion","Japanese Torsten pag
 ensure(missingLinks.length===0,"literal-link-404","Unresolved literal internal link(s): "+missingLinks.map(x=>x.to).join(", "));
 
 const kagoshima=read("app/ja/events/kagoshima-clinic-2026-11-29/page.tsx");
-ensure(kagoshima.includes("{!afternoonClosed&&<>")&&kagoshima.includes("{!afternoonClosed&&<details"),"expired-kagoshima","Closed Kagoshima event must not render checkout form or application email CTA.");
+ensure(kagoshima.includes("新規受付は終了しました")&&!kagoshima.includes("/api/clinics/kagoshima-20261129/checkout")&&!kagoshima.includes("applicationEmail("),"expired-kagoshima","Closed Kagoshima event must not render checkout form or application email CTA.");
 ensure(read("app/ja/events/shizugawa-development-camp-2026/page.tsx").includes("新規受付終了。"),"expired-shizugawa-meta","Historical Shizugawa metadata must not claim applications are open.");
 const report={
   status:issues.length?"failed":"passed",
