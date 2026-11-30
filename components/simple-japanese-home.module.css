@@ -505,3 +505,12 @@
 .page .hero .actions .primary:hover{background:#1944B9;border-color:#1944B9;color:#fff!important}
 .heroQuickLinks{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:#D6DAD5;font-size:13px;line-height:1.8;margin:18px 0 0}
 .heroQuickLinks a,.heroQuickLinks a:visited{color:#fff!important;text-decoration:underline;text-underline-offset:4px;min-height:44px;display:inline-flex;align-items:center}
+
+/* 2026-11-30 conversion readability: six equal choices, not an orphan CTA. */
+.page .hero{min-height:clamp(420px,47vw,570px);gap:clamp(14px,2vw,25px);justify-content:center}
+.page .hero h1{font-size:clamp(38px,5.3vw,76px);line-height:1.18;letter-spacing:-.055em}
+.page .hero .intro{margin:0;max-width:680px}
+.page .hero .actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;max-width:960px;width:100%;margin-top:8px}
+.page .hero .actions a{width:100%;min-width:0;min-height:54px;justify-content:center;text-align:center;gap:8px;white-space:normal;padding:12px 14px}
+@media(max-width:700px){.page .hero{min-height:0;padding:24px 22px;gap:16px}.page .hero h1{font-size:clamp(32px,8.3vw,46px);line-height:1.2}.page .hero .actions{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:8px;gap:8px}.page .hero .actions a{min-height:52px;font-size:12px;padding:10px 8px}}
+@media(max-width:340px){.page .hero .actions{grid-template-columns:1fr}}
