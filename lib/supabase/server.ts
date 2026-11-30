@@ -12,3 +12,14 @@ export async function createClient(){
     }}
   );
 }
+
+/** Public landing pages only: optional session discovery. Never use this as an
+ * authorization check for member data, payments or protected routes. */
+export async function getPublicLandingUser(){
+  if(!process.env.NEXT_PUBLIC_SUPABASE_URL||!process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY)return null;
+  try{
+    const supabase=await createClient();
+    const {data,error}=await supabase.auth.getUser();
+    return error?null:data.user??null;
+  }catch{return null;}
+}
