@@ -1,7 +1,18 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { sagaWinterOffers, sagaWinterEarlybird, isSagaWinterEarlybirdOpen } from "../lib/saga-winter-2026.ts";
+import { sagaWinterOffers, sagaWinterEarlybird, isSagaWinterEarlybirdOpen, sagaWinterDay2 } from "../lib/saga-winter-2026.ts";
+
+test("Day 2 venue reservation does not open unapproved checkout", () => {
+  assert.equal(sagaWinterDay2.date, "2026-12-29");
+  assert.equal(sagaWinterDay2.venue, "北陵高等学校 体育館");
+  assert.equal(sagaWinterDay2.accessWindow, "8:00〜17:00");
+  assert.equal(sagaWinterDay2.paidEntryOpen, false);
+  assert.ok(Object.values(sagaWinterOffers).every(p => p.starts.startsWith("2026-12-28")));
+  for (const path of ["../app/ja/saga/page.tsx", "../app/ja/fukuoka/page.tsx", "../components/japanese-calendar-data.ts"]) {
+    assert.ok(readFileSync(new URL(path, import.meta.url), "utf8").includes("sagaWinterDay2.venue"));
+  }
+});
 
 test("Saga earlybird uses JST cutoff and approved 1,000 JPY once-only campaign", () => {
   assert.equal(sagaWinterEarlybird.code, "SAGA1000");

@@ -1,4 +1,4 @@
-import { sagaWinterOffers, sagaWinterGrades, sagaWinterEarlybird, isSagaWinterEarlybirdOpen } from "@/lib/saga-winter-2026";
+import { sagaWinterOffers, sagaWinterGrades, sagaWinterEarlybird, isSagaWinterEarlybirdOpen, sagaWinterDay2 } from "@/lib/saga-winter-2026";
 import { KyushuContact } from "@/components/kyushu-contact";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -166,7 +166,7 @@ const roadmap = [
   [
     "NOW",
     "年末クリニックの準備",
-    "12月28日は開催決定。29日は佐賀市内で会場調整中です。詳細・申込方法は開催案内をご確認ください。",
+    `12月28日は開催決定。29日は${sagaWinterDay2.venue}を確保しました。開催時間・参加条件は調整中です。`,
   ],
   [
     "NEXT",
@@ -208,7 +208,7 @@ const faq = [
   ],
   [
     "12月28日・29日の申込はもうできますか？",
-    "12月28日はこのページから申込・事前決済ができます。29日は会場調整中のため、決済受付はまだ行いません。",
+    "12月28日はこのページから申込・事前決済ができます。29日は会場確保済みですが、開催時間・参加条件の確定後に決済受付を開始します。",
   ],
 ];
 
@@ -311,8 +311,8 @@ export default function SagaPage() {
             今いる環境を大切にしながら、普段とは違う環境でも学び、試し、その経験を日々のバスケットボールへ持ち帰れる場所を佐賀で育てていきます。
           </p>
           <div className="saga-status-row" aria-label="ページ更新情報">
-            <span>UPDATED 2026.11.29</span>
-            <strong>12/28 開催決定・申込案内／12/29 佐賀市内で調整中</strong>
+            <span>UPDATED 2026.11.30</span>
+            <strong>12/28 開催決定・申込受付中／12/29 {sagaWinterDay2.venue}確保済み</strong>
           </div>
           <div className="homecourt-launch-actions">
             <Link className="button button-dark" href="#next">
@@ -514,12 +514,12 @@ export default function SagaPage() {
         <section className="homecourt-plan-separation section-pad" id="next">
           <div className="homecourt-plan-intro">
             <p className="section-index">RBA SAGA × FUKUOKA / WINTER CLINIC 2026</p>
-            <h2>12月28日（月）開催。<br />29日（火）は調整中。</h2>
-            <p>対象：小学生・中学生（男女）。佐賀市内で開催。28日の会場は確保済みです。会場名・アクセス・集合場所・駐車等の詳細は申込者へ個別にご案内します。福岡からの参加も歓迎します。</p>
+            <h2>12月28日（月）開催。<br />29日（火）も会場確保。</h2>
+            <p>対象：小学生・中学生（男女）。佐賀市内で開催。両日の会場は確保済みです。アクセス・集合場所・駐車等の詳細は申込者へ個別にご案内します。福岡からの参加も歓迎します。</p>
           </div>
           <div className="homecourt-plan-grid">
             <article className="homecourt-plan-card"><CalendarDays /><span>DAY 1 / 12.28 MON</span><h3>開催決定・佐賀市内</h3><p>第1部 9:00〜12:00／基礎技術<br/>第2部 13:00〜16:00／認知・判断・ゲームスキル<br/>第3部 17:00〜19:00／シュート・実戦応用</p><p>内容は選手の年代・経験・疲労に応じて調整します。</p></article>
-            <article className="homecourt-plan-card"><CalendarDays /><span>DAY 2 / 12.29 TUE</span><h3>佐賀市内・会場調整中</h3><p>開催時間・会場は確定後に案内します。29日単日・2日間プランは現時点で決済を受け付けません。</p><p>2日間全日参加 22,000円（税込・予定）。</p><a className="button button-light" href="https://lin.ee/5l1YG8N">29日の参加希望・最新情報（公式LINE）</a></article>
+            <article className="homecourt-plan-card"><CalendarDays /><span>DAY 2 / 12.29 TUE</span><h3>{sagaWinterDay2.venue}・{sagaWinterDay2.venueStatus}</h3><p>施設利用可能時間：{sagaWinterDay2.accessWindow}（受付・撤収を含む施設利用枠）。{sagaWinterDay2.scheduleStatus}です。29日単日・2日間プランは現時点で決済を受け付けません。</p><p>2日間全日参加 22,000円（税込・予定）。</p><a className="button button-light" href="https://lin.ee/5l1YG8N">29日の参加希望・最新情報（公式LINE）</a></article>
           </div>
           <h3 style={{marginTop:32}}>28日 参加プラン（税込・選手1名）</h3>
           {earlybirdOpen && <p><strong>早割：12月20日（日）23:59まで、全プラン1,000円引き。</strong> 申込時に自動適用されます。コード入力は不要です。</p>}
