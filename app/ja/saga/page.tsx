@@ -7,7 +7,6 @@ import {
   BellRing,
   BookOpen,
   CalendarDays,
-  CheckCircle2,
   Compass,
   HeartHandshake,
   MapPin,
