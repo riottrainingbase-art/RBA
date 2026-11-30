@@ -1,5 +1,5 @@
 import { isProgrammeActive, programmes, type Programme } from "./programme-data";
-import { isSagaWinterEarlybirdOpen, sagaWinterDay2 } from "@/lib/saga-winter-2026";
+import { isSagaWinterEarlybirdOpen, sagaWinterDay2, sagaWinterExtendedOffers } from "@/lib/saga-winter-2026";
 
 export type CalendarProgramme = Omit<Programme,"id"|"region"> & {
   id:string;
@@ -17,7 +17,7 @@ export function japaneseCalendar(now=new Date()):CalendarProgramme[]{
  const extra=[
    event("taipei-dec2026","2026-12-11","2026-12-13","12月11〜13日","台北クリニック","台湾・台北／天母・内湖・林口","現地主催者へ確認","育成年代","時刻・空き状況・申込方法はSPARTANSへ確認。","/ja/events/taipei-development-clinic-2026","overseas","TRAIN",["U12","U15"],"現地主催者へ相談"),
    event("saga-winter-2026","2026-12-28","2026-12-28","12月28日（月）","佐賀 年末クリニック","佐賀市内・会場詳細は申込者へ案内",earlySaga?"早割3,400円〜（12/20まで）":"4,400円〜（税込）","小学生・中学生（男女）","3部制。保護者申込・Stripe事前決済。","/ja/saga#next","kyushu","TRAIN",["U8","U10","U12","U15"],"申込・決済受付中"),
-   event("saga-winter-day2-2026",sagaWinterDay2.date,sagaWinterDay2.date,"12月29日（火）","佐賀 年末クリニック・2日目",sagaWinterDay2.venue,"参加費調整中","小学生・中学生（男女）",`施設利用枠 ${sagaWinterDay2.accessWindow}。開催時間・参加条件は調整中。決済受付なし。`,"/ja/saga#next","kyushu","TRAIN",["U8","U10","U12","U15"],"会場確保済み・詳細調整中"),
+   event("saga-winter-day2-2026",sagaWinterDay2.date,sagaWinterDay2.date,"12月29日（火）","佐賀 年末クリニック・2日目",sagaWinterDay2.venue,`${earlySaga?"早割":"通常"}${(sagaWinterExtendedOffers.day2am.amount-(earlySaga?1000:0)).toLocaleString("ja-JP")}円〜／2日間プランあり`,"小学生・中学生（男女）",`施設利用枠 ${sagaWinterDay2.accessWindow}。午前・午後の2部制予定。受付状況は公式ページで確認。`,"/ja/saga#next","kyushu","TRAIN",["U8","U10","U12","U15"],"会場確保済み・受付状況を確認"),
    event("kobe-guam-u14-2027","2027-01-06","2027-01-07","1月6〜7日（予定）","神戸・グアム男子U14国際交流","神戸・阪神エリア（会場調整中）","予定：1日8,800円／両日15,400円","男子U14チーム・個人","無料参加意向受付。会場・競技条件は未確定。","/ja/events/kobe-boys-u14-exchange-2027","kansai","PLAY",["U15"],"無料参加希望受付","united"),
    event("shizugawa-2027","2027-02-06","2027-02-07","2月6〜7日（土・日）","志津川育成合宿","宮城県南三陸町・志津川自然の家",now.getTime()<Date.parse("2026-12-07T00:00:00+09:00")?"早割29,800円（12/6まで）":"33,000円（税込）","小4〜中3（男女）・定員30名","宿泊・4食・指導込み。Stripe決済後、入金照合。","/ja/events/shizugawa-united-2027","tohoku","TRAIN",["U10","U12","U15"],"申込・決済受付中","development-camp"),
    event("aichi-2027","2027-02-23","2027-02-23","2月23日（火・祝）","愛知・豊田 1DAYクリニック","愛知県豊田市（会場後日案内）",`半日${aichiFee("half",now.getTime()).toLocaleString("ja-JP")}円／終日${aichiFee("full",now.getTime()).toLocaleString("ja-JP")}円（税込）`,"U12・U15・定員50名","早割1/31まで。正式受付状況は公式ページで確認。","/ja/events/aichi-clinic-2027","chubu","TRAIN",["U12","U15"],"受付状況を確認"),
