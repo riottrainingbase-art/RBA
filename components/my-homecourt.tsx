@@ -1,4 +1,3 @@
-/* eslint-disable @next/next/no-html-link-for-pages -- checkout anchors intentionally avoid prefetching the server redirect endpoint. */
 import { FukuokaU13Recruitment } from "./fukuoka-u13-recruitment";
 import { ArrowRight, ArrowUpRight, BookOpen, CalendarDays, Check, Compass, CreditCard, FileText, HeartHandshake, House, LifeBuoy, LockKeyhole, Sparkles, Users } from "lucide-react";
 import { COACH_COMMUNITY_URL, HomecourtRole, PARENT_COMMUNITY_URL, homecourtRoles } from "./homecourt-data";
