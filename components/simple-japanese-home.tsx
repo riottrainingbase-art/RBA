@@ -22,6 +22,7 @@ export async function SimpleJapaneseHome() {
               <a className={styles.primary} href="#home-programmes">開催予定・参加申込</a>
               <a className={styles.secondary} href="/ja/sendai-school">スクール・体験</a>
               <a className={styles.secondary} href="/ja/coaches">指導者の学び</a>
+              <a className={styles.secondary} href="/ja/clinic-request" data-growth-id="home-host-clinic">クリニック開催を相談する</a>
               <a className={styles.secondary} href="/ja/international">海外交流</a>
               <a className={styles.secondary} href="/ja/my-homecourt">MY HOME COURT</a>
               <a className={styles.secondary} href="/ja/partners">協賛・連携</a>
