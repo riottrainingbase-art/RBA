@@ -14,7 +14,8 @@ export type ProgrammeId =
   | "torsten"
   | "sendai-u15"
   | "backbone-chiba"
-  | "miyako";
+  | "miyako"
+  | "fukuoka-u13-2027";
 
 
 export type Programme = {
@@ -23,6 +24,8 @@ export type Programme = {
   endDate?: string;
   ongoing?: boolean;
   registrationClosed?: boolean;
+  /** Free expression of interest only; not a confirmed event or checkout. */
+  interestOnly?: boolean;
   date: Text4;
   datePrimary: Text4;
   dateSecondary: Text4;
@@ -45,6 +48,19 @@ export type Programme = {
 // Single source for every event card, calendar row, map callout and registration CTA.
 // Dates and application URLs were reconciled with RBA's current official link hub.
 export const programmes: readonly Programme[] = [
+  {
+    id:"fukuoka-u13-2027", startDate:"2027-04-24", endDate:"2027-04-25", interestOnly:true,
+    date:["24–25 APR 2027 (tentative)","4月24〜25日（土・日／候補）","2027.4.24–25（暫定）","2027.4.24–25 (잠정)"],
+    datePrimary:["24–25 APR","4月24〜25日","4月24–25日","4월 24–25일"],
+    dateSecondary:["Tentative","開催調整中","籌備中","조율 중"],
+    title:["Fukuoka U13 Japan–Philippines Exchange 2027","福岡U13 日比国際交流｜親善試合・合同クリニック","福岡U13 日菲國際交流 2027","후쿠오카 U13 일본·필리핀 국제교류 2027"],
+    place:["Fukuoka area (venue pending)","福岡市周辺（会場調整中）","福岡市周邊（場地待定）","후쿠오카 지역 (장소 조율 중)"],
+    price:["Free interest registration; participation fee TBD","意向登録無料／参加費未定","免費意向登記／參加費待定","무료 참가 의향 등록 / 참가비 미정"],
+    audience:["2014-born U13 players, coaches, teams and adult partners","2014年生まれを中心とする選手・指導者・チーム・開催協力者","2014年出生為主的球員、教練、球隊及成人協力者","2014년생 중심 선수, 지도자, 팀 및 성인 협력자"],
+    payment:["Interest only; no payment or confirmed place. Japanese registration page.","無料の意向登録のみ。正式申込・参加確約・決済なし。","僅意向登記，不保證參加、不付款（日文頁面）。","의향 등록만 가능, 참가 확정·결제 없음 (일본어 페이지)."],
+    applicationUrl:"/ja/my-homecourt/fukuoka-u13-2027", japaneseInfoPath:"/ja/my-homecourt/fukuoka-u13-2027",
+    region:"kyushu", category:"PLAY", pathway:"united", ageGroups:["U15","COACH"],
+  },
   {
     id:"miyako",startDate:"2026-10-31",endDate:"2026-10-31",
     date:["31 OCT 2026 · 10:00–17:00","2026.10.31（土）10:00〜17:00","2026.10.31 · 10:00–17:00","2026.10.31 · 10:00–17:00"],
