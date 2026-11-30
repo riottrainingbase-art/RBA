@@ -7,6 +7,17 @@ export const sagaWinterOffers = {
 } as const;
 export const sagaWinterGrades = ["小1","小2","小3","小4","小5","小6","中1","中2","中3"] as const;
 
+// Venue reservation confirmed by the local coordinator on 2026-11-30.
+// Facility access is not the confirmed participant timetable.
+export const sagaWinterDay2 = {
+  date: "2026-12-29",
+  venue: "北陵高等学校 体育館",
+  accessWindow: "8:00〜17:00",
+  venueStatus: "会場確保済み",
+  scheduleStatus: "開催時間・参加条件は調整中",
+  paidEntryOpen: false,
+} as const;
+
 // One source of truth for the existing, approved Saga promotion.
 export const sagaWinterEarlybird = {
   code: "SAGA1000",
