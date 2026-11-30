@@ -44,7 +44,7 @@ export function RegionalTournaments({ region, settingsHref }: { region: string |
     {!entries.length && <p className="rounded bg-black/5 p-4 text-sm">{region||nationwide?"この条件で掲載済みの大会はありません。全国表示・絞り込みの変更もお試しください。":"活動地域を登録すると、地域の大会を表示できます。"}</p>}
     <aside className="mt-6 rounded border-l-4 border-[#f36b17] bg-white p-4">
       <h3 className="font-black">次の大会に向けて、練習できる機会</h3>
-      {localProgrammes.length ? <ul className="mt-2 space-y-2">{localProgrammes.map(p=><li key={p.id}><strong>{p.title[1]}</strong><p className="text-sm">{p.date[1]} ・ {p.price[1]}</p></li>)}</ul> : <p className="mt-2 text-sm">登録地域の掲載中のRBA企画は現在ありません。</p>}
+      {localProgrammes.length ? <ul className="mt-2 space-y-2">{localProgrammes.map(p=><li key={p.id}><strong>{p.title[1]}</strong><p className="text-sm">{p.date[1]} ・ {p.price[1]}</p>{p.interestOnly?<Link href={p.japaneseInfoPath||p.applicationUrl} className="text-sm font-bold text-[#2454D8] underline">開催調整中・無料意向登録へ →</Link>:null}</li>)}</ul> : <p className="mt-2 text-sm">登録地域の掲載中のRBA企画は現在ありません。</p>}
       <div className="mt-4 flex flex-wrap gap-3">
         <Link href="/ja/my-homecourt/app/clinics" data-growth-id="homecourt-local-programmes" className="rounded bg-[#f36b17] px-4 py-3 text-sm font-bold text-black">クリニック・キャンプを探す</Link>
         <Link href="/ja/clinic-interest" data-growth-id="homecourt-local-interest" className="rounded border border-black/25 px-4 py-3 text-sm font-bold">地元での開催を希望する（無料）</Link>
