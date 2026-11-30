@@ -22,6 +22,7 @@ export function japaneseCalendar(now=new Date()):CalendarProgramme[]{
    event("saga-winter-day2-2026",sagaWinterDay2.date,sagaWinterDay2.date,"12月29日（火）9:00〜16:00","佐賀 年末クリニック・2日目",sagaWinterDay2.venue,`${earlySaga?"早割":"通常"}${(sagaWinterExtendedOffers.day2am.amount-(earlySaga?1000:0)).toLocaleString("ja-JP")}円〜／2日間プランあり`,"小学生・中学生（男女）",`施設利用枠 ${sagaWinterDay2.accessWindow}。午前・午後の2部制。各部25名、申込後すぐStripe決済。`,"/ja/saga#next","kyushu","TRAIN",["U8","U10","U12","U15"],"申込・即時決済受付中"),
    event("kobe-guam-u14-2027","2027-01-06","2027-01-07","1月6〜7日（予定）","神戸・グアム男子U14国際交流","神戸・阪神エリア（会場調整中）","予定：1日8,800円／両日15,400円","男子U14チーム・個人","無料参加意向受付。会場・競技条件は未確定。","/ja/events/kobe-boys-u14-exchange-2027","kansai","PLAY",["U15"],"無料参加希望受付","united"),
    {...event("jan16-17-clinic-hold","2027-01-16","2027-01-17","1月16・17日（土・日／仮）","RBAクリニック（仮日程）","開催地・会場調整中","未定","対象・時間は調整中","仮日程のみ。正式申込・決済は開始していません。","/ja/schedule","undecided","TRAIN",[],"仮日程・開催調整中"),infoOnly:true},
+   {...event("korea-iyibs-2027","2027-01-28","2027-01-31","1月28〜31日（遠征候補）","韓国・仁川 IYIBS 国際大会","韓国・仁川","参加費・渡航条件未確定","U15男子（予定）","大会は1月29〜31日。RBAの出場・渡航契約は未確定。正式申込・決済はありません。","/ja/schedule","overseas","PLAY",["U15"],"海外遠征・開催調整中","united"),infoOnly:true},
    event("shizugawa-2027","2027-02-06","2027-02-07","2月6〜7日（土・日）","志津川育成合宿","宮城県南三陸町・志津川自然の家",now.getTime()<Date.parse("2026-12-07T00:00:00+09:00")?"早割29,800円（12/6まで）":"33,000円（税込）","小4〜中3（男女）・定員30名","宿泊・4食・指導込み。Stripe決済後、入金照合。","/ja/events/shizugawa-united-2027","tohoku","TRAIN",["U10","U12","U15"],"申込・決済受付中","development-camp"),
    event("aichi-2027","2027-02-23","2027-02-23","2月23日（火・祝）","愛知・豊田 1DAYクリニック","愛知県豊田市（会場後日案内）",`半日${aichiFee("half",now.getTime()).toLocaleString("ja-JP")}円／終日${aichiFee("full",now.getTime()).toLocaleString("ja-JP")}円（税込）`,"U12・U15・定員50名","早割1/31まで。正式受付状況は公式ページで確認。","/ja/events/aichi-clinic-2027","chubu","TRAIN",["U12","U15"],"申込・決済受付中"),
    event("rizehope-2027","2027-02-27","2027-02-28","2月27〜28日（土・日）","RIZEHOPE JAPAN 2027","宮城県・柴田町総合体育館",now.getTime()<Date.parse("2026-12-07T00:00:00+09:00")?"国内チーム前金33,000円／個人早割前金11,000円":"国内チーム前金33,000円／個人前金12,400円","国内・海外U12チーム／東北の小学6年生","国内・個人の前金受付。正式参加は審査後。海外は個別相談。","/ja/international/rizehope-japan-2027","tohoku","PLAY",["U12"],"希望登録・前金決済受付中","united"),
@@ -31,3 +32,10 @@ export function japaneseCalendar(now=new Date()):CalendarProgramme[]{
  const base:CalendarProgramme[]=programmes.filter(p=>isProgrammeActive(p,now)&&!(p.id==="kagoshima-nov29"&&now.getTime()>=Date.parse("2026-11-29T15:30:00+09:00"))).map(p=>({...p,status:p.interestOnly?"開催調整中・無料意向受付":p.id==="okinawa-december-camp"?"条件付き受付":p.ongoing?"体験・参加相談":"開催予定"}));
  return [...base,...extra.filter(p=>(p.endDate||p.startDate)>=today)].sort((a,b)=>Number(Boolean(a.ongoing))-Number(Boolean(b.ongoing))||a.startDate.localeCompare(b.startDate)||a.id.localeCompare(b.id));
 }
+
+// Month-level public outlook only; exact partner itineraries, unapproved facility
+// bookings and participant information must remain in internal scheduling records.
+export const internationalAttendOutlook = [
+ {month:"2027-01",id:"australia-reception",title:"オーストラリアからの日本遠征受入",area:"関西",status:"日程・会場調整中",note:"合同練習・親善交流を計画。正式日程・参加条件は確定後に案内します。"},
+ {month:"2027-02",id:"china-reception",title:"中国からの日本遠征受入",area:"日本国内（関東など）",status:"日程・会場調整中",note:"海外育成年代チームとの交流・合同練習を調整中。正式日程・受入条件は確定後に案内します。"},
+] as const;
