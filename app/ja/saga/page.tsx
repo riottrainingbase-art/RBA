@@ -2,6 +2,7 @@ import { sagaWinterOffers, sagaWinterExtendedOffers, sagaAllOffers, sagaWinterGr
 import { KyushuContact } from "@/components/kyushu-contact";
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import {
   ArrowRight,
   BellRing,
@@ -185,6 +186,14 @@ const roadmap = [
   ],
 ];
 
+const winterSessions = [
+  ["01", "12/28（月）9:00–12:00", "FOUNDATIONS", "ファンダメンタル", "フットワーク、パス、フィニッシュ。見る・止まる・選ぶを基礎からゲームへつなげます。", "技術練習で何を見守るか"],
+  ["02", "12/28（月）13:00–16:00", "READ & REACT", "認知・判断", "1対1、2対1、2対2から相手・味方・空間を読み、自分で選択する力を育てます。", "失敗と挑戦を成長につなげる声かけ"],
+  ["03", "12/28（月）17:00–19:00", "SHOOT & APPLY", "シュート・実戦応用", "ワンハンドシュートを中心に、守備に応じてシュート・パス・ドライブを選びます。", "結果よりも判断を観察するポイント"],
+  ["04", "12/29（火）9:00–12:00", "CREATE ADVANTAGE", "スペーシング・オフボール", "1対1から味方を活かす動き、パス後の移動、空間の使い方を学びます。", "ボールを持っていない時間の価値"],
+  ["05", "12/29（火）13:00–16:00", "GAME TRANSFER", "ゲーム理解・実戦", "少人数ゲームを中心に学んだ原則を試し、全員が実践する機会をつくります。", "日常の練習に学びを持ち帰る方法"],
+] as const;
+
 const faq = [
   [
     "今のチームに所属したまま参加できますか？",
@@ -204,7 +213,15 @@ const faq = [
   ],
   [
     "保護者や指導者は見学できますか？",
-    "開催ごとに会場の条件が異なるため、正式募集時にご案内します。指導者向けの見学・学習機会も今後増やしていく方針です。",
+    "見学は各会場のルールに従います。各部の休憩時間に保護者向けのミニ解説を実施する方針です。参加は任意で、選手の休息や見守りを優先します。",
+  ],
+  [
+    "保護者向けの説明会は何を学べますか？",
+    "練習の意図、選手の成長を観察する視点、家庭での声かけを各部の休憩中に短くお伝えします。任意参加です。会場の案内に従ってください。",
+  ],
+  [
+    "指導者懇親会に参加できますか？",
+    "12月29日のクリニック終了後に、指導者同士で育成年代の課題や地域交流を話し合う場を計画しています。会場・時間・参加条件は確定後に公式LINE等でご案内します。",
   ],
   [
     "12月28日・29日の申込はもうできますか？",
@@ -237,7 +254,7 @@ export default function SagaPage() {
     inLanguage: "ja",
     description:
       "Riot Basketball Academyが佐賀で継続して行う、育成年代向けバスケットボールクリニック・キャンプの情報。",
-    dateModified: "2026-11-24",
+    dateModified: "2026-11-30",
     isPartOf: {
       "@type": "WebSite",
       name: "Riot Basketball Academy",
@@ -302,12 +319,32 @@ export default function SagaPage() {
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJson) }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJson) }} />
 
+        <section aria-labelledby="winter-hero-title" style={{background:"#ff6500",color:"#111",padding:"clamp(24px,5vw,64px)",borderBottom:"6px solid #111"}}>
+          <div style={{maxWidth:1120,margin:"0 auto"}}>
+            <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:12,flexWrap:"wrap",borderBottom:"4px solid #111",paddingBottom:14}}>
+              <Image src="/rba-logo-original.jpg" alt="Riot Basketball Academy 公式ロゴ" width={90} height={90} style={{objectFit:"contain",background:"#fff",border:"2px solid #111"}} />
+              <p style={{fontWeight:900,margin:0,letterSpacing:1}}>RBA SAGA × FUKUOKA / WINTER 2026</p>
+            </div>
+            <h1 id="winter-hero-title" style={{fontSize:"clamp(36px,7vw,90px)",lineHeight:1.12,fontWeight:900,letterSpacing:"-0.055em",margin:"24px 0 12px",color:"#111"}}>一人から参加できる。<br/>年末、佐賀で学ぶ。</h1>
+            <p style={{fontSize:"clamp(24px,4vw,46px)",fontWeight:900,margin:"0 0 18px",color:"#111"}}>2026.12.28–29</p>
+            <div style={{background:"#fff",borderTop:"4px solid #111",borderBottom:"4px solid #111",padding:"16px 18px",fontWeight:800}}>
+              <p style={{fontSize:"clamp(18px,3vw,28px)",margin:"0 0 8px",color:"#111"}}>小学生・中学生 男女｜1部・1日・2日間</p>
+              <p style={{margin:0,color:"#111"}}>{expanded?"全10プラン受付中":canCheckout?"12/28 受付中｜12/29・2日間プランは受付準備中":"申込受付設定を確認中"}{earlybirdOpen?"｜早割 12/20 23:59まで":""}</p>
+            </div>
+            <p style={{fontWeight:800,margin:"18px 0",color:"#111"}}>各部の休憩中に保護者向けミニ解説。指導者懇親会も計画しています。</p>
+            <div style={{display:"flex",gap:12,flexWrap:"wrap"}}>
+              <Link href="#next" style={{background:"#111",color:"#fff",fontWeight:800,padding:"14px 20px",textDecoration:"none"}}>日程・料金・申込へ →</Link>
+              <Link href="#winter-program" style={{background:"#fff",color:"#111",border:"2px solid #111",fontWeight:800,padding:"12px 18px",textDecoration:"none"}}>カリキュラムを見る →</Link>
+            </div>
+          </div>
+        </section>
+
         <section className="journal-cms-hero section-pad">
           <p className="section-index">RBA SAGA / REGIONAL DEVELOPMENT</p>
-          <h1>
+          <h2>
             RBA佐賀。<br />
             一度きりで終わらない、育成の機会を。
-          </h1>
+          </h2>
           <p>
             現在確認できる申込記録では、Riot Basketball Academyは2025年9月から佐賀で育成年代のクリニック・キャンプを継続しています。
             目指しているのは、強い選手だけを集めることでも、所属チームを変えてもらうことでもありません。
@@ -315,7 +352,7 @@ export default function SagaPage() {
           </p>
           <div className="saga-status-row" aria-label="ページ更新情報">
             <span>UPDATED 2026.11.30</span>
-            <strong>12/28 開催決定・申込受付中／12/29 {sagaWinterDay2.venue}確保済み</strong>
+            <strong>12/28 {canCheckout?"申込受付中":"受付設定確認中"}／12/29 {sagaWinterDay2.venue}確保済み</strong>
           </div>
           <div className="homecourt-launch-actions">
             <Link className="button button-dark" href="#next">
@@ -341,6 +378,7 @@ export default function SagaPage() {
           <a href="#history">これまで</a>
           <a href="#development">育成内容</a>
           <a href="#next">12/28・29</a>
+          <a href="#winter-program">全5部・保護者・指導者</a>
           <a href="#roadmap">今後</a>
           <a href="#faq">FAQ</a>
         </nav>
@@ -524,6 +562,35 @@ export default function SagaPage() {
             <article className="homecourt-plan-card"><CalendarDays /><span>DAY 1 / 12.28 MON</span><h3>開催決定・佐賀市内</h3><p>第1部 9:00〜12:00／基礎技術<br/>第2部 13:00〜16:00／認知・判断・ゲームスキル<br/>第3部 17:00〜19:00／シュート・実戦応用</p><p>内容は選手の年代・経験・疲労に応じて調整します。</p></article>
             <article className="homecourt-plan-card"><CalendarDays /><span>DAY 2 / 12.29 TUE</span><h3>{sagaWinterDay2.venue}・{sagaWinterDay2.venueStatus}</h3><p>{sagaWinterDay2.address}</p><p>午前 9:00〜12:00／基礎・1対1<br/>午後 13:00〜16:00／判断・ゲーム実践<br/>施設利用枠：{sagaWinterDay2.accessWindow}（受付・撤収含む）。</p><p>{expanded?"29日単日・2日間プラン受付中。":"開催時間は予定。29日単日・2日間プランは受付準備中です。"}</p><a className="button button-light" href={sagaWinterDay2.map} target="_blank" rel="noreferrer">会場地図を開く</a></article>
           </div>
+          <section id="winter-program" style={{marginTop:36,scrollMarginTop:100}}>
+            <div style={{background:"#ff6500",color:"#111",padding:"clamp(16px,3vw,30px)",borderTop:"4px solid #111",borderBottom:"4px solid #111"}}>
+              <p style={{fontWeight:900,margin:"0 0 6px",color:"#111"}}>05 SESSIONS / PLAYER DEVELOPMENT</p>
+              <h3 style={{fontSize:"clamp(24px,4vw,44px)",fontWeight:900,lineHeight:1.25,margin:"0 0 12px",color:"#111"}}>技術を、試合で使える力へ。</h3>
+              <p style={{margin:0,color:"#111"}}>各部で基礎から実戦まで。1部から参加しても学びが完結します。年代と経験、体調に応じて内容と運動量を調整します。29日の時間は受付条件確定後に正式案内します。</p>
+            </div>
+            <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,290px),1fr))",gap:14,marginTop:16}}>
+              {winterSessions.map(([n,date,label,title,body,parent])=><article key={n} style={{border:"2px solid #111",background:"#fff",color:"#111",padding:18}}>
+                <p style={{fontWeight:900,margin:"0 0 8px",color:"#111"}}>{n} / {date}</p>
+                <p style={{fontSize:12,fontWeight:900,margin:"0 0 6px",color:"#111"}}>{label}</p>
+                <h4 style={{fontSize:22,fontWeight:900,margin:"0 0 8px",color:"#111"}}>{title}</h4>
+                <p style={{color:"#111"}}>{body}</p>
+                <p style={{background:"#ff6500",padding:10,fontWeight:800,color:"#111",marginBottom:0}}>休憩中の保護者ミニ解説：{parent}</p>
+              </article>)}
+            </div>
+            <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,290px),1fr))",gap:14,marginTop:16}}>
+              <article style={{background:"#111",color:"#fff",padding:22}}>
+                <p style={{fontWeight:900,color:"#fff",margin:"0 0 8px"}}>FOR PARENTS</p>
+                <h3 style={{fontSize:26,fontWeight:900,color:"#fff",margin:"0 0 10px"}}>保護者も、学べる。</h3>
+                <p style={{color:"#fff"}}>各部の休憩時間に、5〜8分程度、練習の意図、成長を見守る視点、家庭での声かけをお伝えします。任意参加で、選手の休息・給水・見守りを優先します。</p>
+              </article>
+              <article style={{background:"#fff",color:"#111",border:"3px solid #111",padding:22}}>
+                <p style={{fontWeight:900,color:"#111",margin:"0 0 8px"}}>FOR COACHES</p>
+                <h3 style={{fontSize:26,fontWeight:900,color:"#111",margin:"0 0 10px"}}>指導者同士で、つながる。</h3>
+                <p style={{color:"#111"}}>29日終了後、育成年代の指導、練習設計、地域間交流について語り合う懇親会を計画しています。会場・時刻・参加条件は確定後に案内します。</p>
+                <a href="https://lin.ee/5l1YG8N" style={{fontWeight:800,color:"#111",textDecoration:"underline"}}>参加希望・詳細を公式LINEで相談 →</a>
+              </article>
+            </div>
+          </section>
           <h3 style={{marginTop:32}}>29日・2日間 参加プラン（税込・選手1名）</h3>
           <div className="homecourt-plan-grid">
             {Object.entries(sagaWinterExtendedOffers).map(([key,offer])=><article className="homecourt-plan-card" key={key}><h3>{offer.label}</h3><strong>¥{(offer.amount-(earlybirdOpen?earlybirdAmount:0)).toLocaleString("ja-JP")}</strong>{earlybirdOpen&&<p>通常 ¥{offer.amount.toLocaleString("ja-JP")} ／ 早割適用価格</p>}{!expanded&&<p>受付準備中</p>}</article>)}
@@ -541,6 +608,7 @@ export default function SagaPage() {
             <h3>{expanded?"12月28日・29日":"12月28日"} 申込・事前決済</h3>
             {earlybirdOpen && <p><strong>早割は申込時（日本時間）に自動適用。</strong> Stripeで割引後の金額をご確認ください。期限後は通常料金になります。</p>}
             <p>保護者が選手1名ずつ申込情報を入力し、Stripeで全額お支払いください。決済後、主催者が入金・受付を確認し、登録メールアドレスへ会場と当日の詳細をご案内します。画面に戻っただけでは入金確認済みにはなりません。満員等で受け付けられない場合は全額返金します。重複申込はせず、案内が届かない場合はお問い合わせください。</p>
+            <p><strong>すでに申込済みの方：</strong>追加・変更をご希望の場合は、再決済せず公式LINEまたはメールでご相談ください。入金済み内容と残枠を確認してご案内します。</p>
             <p><strong>キャンセル：</strong>12月20日まで100%、21〜24日50%、25日以降原則返金なし。返金不能な手数料・外部実費の取扱いは<a href="/ja/policies">RBA参加規約・返金方針</a>に従います。主催者都合の中止は全額返金または希望に応じ振替。法令が優先されます。</p>
             {canCheckout?<form action="/api/clinics/saga-winter-20261228/checkout" method="post" style={{display:"grid",gap:14,maxWidth:640}}>
               <input type="hidden" name="early" value={earlybirdOpen?"yes":"no"}/>
