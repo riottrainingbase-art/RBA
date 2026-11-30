@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { ArrowRight, BookOpen, CheckCircle2, ExternalLink, LockKeyhole, MessageCircle, NotebookPen, ShieldCheck } from "lucide-react";
+import { ArrowRight, BookOpen, ExternalLink, LockKeyhole, MessageCircle, NotebookPen, ShieldCheck } from "lucide-react";
 import { SiteFrame } from "@/components/site-frame";
 import { DhubCoachCaseLab } from "@/components/dhub-coach-case-lab";
 import { createClient } from "@/lib/supabase/server";
@@ -56,7 +56,7 @@ export default async function Page() {
   }
 
   const [{ data: membershipRows }, { data: lessonRows }, { data: progressRows }] = await Promise.all([
-    supabase.from("dhub_memberships").select("member_name,status,provider,last_payment_at,access_until").eq("program_type","coach_lab").limit(1),
+    supabase.from("dhub_memberships").select("member_name,status,provider,last_payment_at,access_until").eq("program_type","coach_lab").eq("linked_user_id",user.id).limit(1),
     supabase.from("dhub_lessons").select("id,week_no,module_no,module_title,title,guiding_question,purpose").eq("published",true).order("week_no"),
     supabase.from("dhub_lesson_progress").select("lesson_id,status,updated_at").eq("user_id",user.id),
   ]);
@@ -83,8 +83,8 @@ export default async function Page() {
           <p>通常会員のオンラインクリニックは月1回です。開催日時・担当講師は決まり次第ご案内します。再申込・追加決済は不要です。</p>
           <div className="dhub-member-status">
             <span>MEMBERSHIP</span>
-            <strong>{membership?.status === "grace" ? "GRACE" : "ACTIVE"}</strong>
-            <small>Square 月額3,300円</small>
+            <strong>{membership?.status === "grace" ? "GRACE" : "ACCESS VERIFIED"}</strong>
+            <small>利用権限を確認済み（決済状況とは別）</small>
           </div>
           <div className="dhub-member-actions">
             <Link className="button button-member" href="/ja/d-hub/coaches/member/toolkit">新特典：実践ワークシート4種類を見る <ArrowRight size={16}/></Link>
@@ -170,3 +170,4 @@ export default async function Page() {
     </SiteFrame>
   );
 }
+
