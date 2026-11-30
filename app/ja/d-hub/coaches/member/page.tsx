@@ -118,13 +118,24 @@ export default async function Page() {
           <div className="dhub-member-grid">
             <article><BookOpen/><span>01 / READ</span><h3>根拠を読む</h3><p>指導者JOURNALから、今の課題に近い記事を一本選びます。</p><Link href="/ja/journal/coaches">COACH JOURNAL <ArrowRight size={15}/></Link></article>
             <article><NotebookPen/><span>02 / TEST</span><h3>練習で試す</h3><p>D-HUBの課題を一つ実施し、実際に起きたことを記録します。</p>{nextLesson?<Link href={`/ja/d-hub/coaches/member/lessons/${nextLesson.week_no}`}>NEXT LESSON <ArrowRight size={15}/></Link>:<Link href="/ja/my-homecourt/coaches">COACH HOME <ArrowRight size={15}/></Link>}</article>
-            <article><MessageCircle/><span>03 / DISCUSS</span><h3>D-HUBで話す</h3><p>実際に起きたことを持ち帰り、他の指導者と考えます。</p><a href={BAND_URL} target="_blank" rel="noreferrer">BANDを開く <ExternalLink size={15}/></a></article>
+            <article><MessageCircle/><span>03 / DISCUSS</span><h3>最初の一行をBANDへ</h3><p>「U12／パスを受ける前、守備を見られた場面」のように、年代と気になったプレーを一行で。選手名・学校名・映像を載せずに共有してください。</p><a href={BAND_URL} target="_blank" rel="noreferrer">BANDを開く <ExternalLink size={15}/></a></article>
           </div>
         </section>
 
         <section className="dhub-next-lesson section-pad">
           <div><p className="section-index">MEMBER ARTICLE LIBRARY</p><h2>無料JOURNALの、その先へ。</h2><p>練習の止めどころ、3x3の設計、ローテーション、女子U15の膝、保護者説明、映像レビュー。現場で迷いやすいところを、具体的に掘り下げています。</p></div>
           <div className="dhub-next-card"><span>COACH LAB MEMBERS ONLY</span><p>参考文献を付けたうえで、研究の話だけにせず、次の練習でどう使うかまでまとめています。</p><Link className="button button-member" href="/ja/d-hub/coaches/articles">有料記事を読む <ArrowRight size={16}/></Link></div>
+        </section>
+
+        <section className="dhub-member-section section-pad" aria-labelledby="december-practice">
+          <h2 id="december-practice">12月の実践｜次の練習で一つ試す</h2>
+          <ol>
+            <li><strong>12月1〜6日　受ける前に見る。</strong> 3対2で、パスが届く前に選手が見た場所を一つ記録します。</li>
+            <li><strong>7〜13日　味方との間隔。</strong> 逆側の選手の立ち位置を変えると、守備がどちらへ動くか観察します。</li>
+            <li><strong>14〜20日　判断と結果。</strong> 外れたシュートでも、打つ判断が良かった場面を持ち寄ります。</li>
+            <li><strong>21〜27日　守備と回復。</strong> 全員が攻守を交代し、次のプレーへの準備に時間が必要だった場面を振り返ります。</li>
+          </ol>
+          <p>振り返りの書き方　「起きたこと」「選手が選んだこと」「次に変える条件」。一項目から参加できます。</p>
         </section>
 
         <DhubCoachCaseLab />

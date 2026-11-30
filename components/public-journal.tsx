@@ -303,15 +303,28 @@ export async function PublicJournalArticle({locale,slug}:{locale:Locale;slug:str
       </div>
     </section>:post.category==="coaching"?<section className="article-learning-bridge section-pad">
       <div>
-        <p className="section-index inverse">ARTICLE → LIVE LEARNING</p>
-        <h2>読むだけで終わらせず、<br/>次の練習へ。</h2>
-        <p>11月25日のTorsten Loibl Online Clinicでは、「現代バスケットボールにおけるシューターの育成と活用」をテーマに、技術・練習設計・ゲーム戦略を90分でつなぎます。</p>
+        <p className="section-index inverse">D-HUB COACH LAB</p>
+        <h2>半面に12人。次の15分で、<br/>パスの判断をどう育てる？</h2>
+        <p>選手がパスを選んだとき、何が見えていたでしょう。COACH LABでは、ゲームで起きた場面を手がかりに、選手にかける言葉と次の練習を考えます。</p>
+        <details>
+          <summary>次の練習で試す｜RBAの15分実践例</summary>
+          <p>半面を混線しない2区画に分け、各区画に6人。エンドライン上で味方がパスを受けたら1点です。各区画にボールを1個使います。</p>
+          <ol>
+            <li>最初の5分は3対3。ルールを短く伝え、すぐに始めます。コーチは、パスが通った場面で受け手と守備がどこにいたかを一つ覚えておきます。</li>
+            <li>次の5分は「あのとき、どこが空いていた？」と聞き、選手の答えを待って再開します。パスの選択肢が生まれにくければ、両チームから1人ずつ攻撃を助ける役にして4対2にします。役は途中で交代します。</li>
+            <li>最後の5分は元の3対3へ。選手が見つけた工夫をもう一度試します。終わりに「次に同じ場面が来たら何を試したい？」と聞きます。</li>
+          </ol>
+          <p>この人数・配分はRBAの実践例です。ゲームを観察し、問いかけやルール調整で学びを支える考え方は、<a href="https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-manual-mini-basketball-eng.pdf">WABC『Mini-Basketball Coaches Manual』2.3</a>を参考にしています。</p>
+          <h3>JBAの方針から、この練習を振り返る</h3>
+          <p>JBAは、発達段階に合った環境をつくる方法として、プレータイムの確保と3×3の活用を挙げています。半面を2区画にするのは、12人全員が同時に攻守を経験できるようにするRBAの工夫です。終了後は、ボールにほとんど関われなかった子がいたかも振り返ります。<a href="https://www.japanbasketball.jp/wp-content/uploads/JBAU12Guidelines_ver2_20211222.pdf">JBA『U12カテゴリー指導ガイドライン』第2版・第3章</a></p>
+          <p>JBAの指導行動の指針は、選手の判断を引き出し、励ますことを勧めています。パスを取られた場面なら、まず「出す前に、守備はどこに見えた？」と聞きます。答えを待ち、同じ状況でもう一度試せる時間を取ります。コーチ自身も「誰がパス先を決めたか」を振り返ります。<a href="https://www.japanbasketball.jp/wp-content/uploads/JBAU12coachGuidelines_20210327.pdf">JBA U12カテゴリー『指導行動の指針』</a></p>
+        </details>
       </div>
       <div className="article-learning-panel">
-        <span>11.25 / 20:00 JST / ZOOM</span>
-        <strong>LIVE ¥3,300</strong>
-        <small>日本語逐次通訳付き</small>
-        <Link className="button button-member" href="/ja/events/torsten-loibl-online-clinic">オンライン講習を見る <ArrowRight size={17}/></Link>
+        <span>U12・半面・15分</span>
+        <strong>無料の練習案</strong>
+        <small>継続して学ぶ方へ：COACH LAB 月額3,300円（税込・毎月自動更新）</small>
+        <Link className="button button-member" href="/ja/d-hub/coaches">15分の練習案を見る <ArrowRight size={17}/></Link>
       </div>
     </section>:<section className="article-learning-bridge section-pad">
       <div>
@@ -400,6 +413,7 @@ export async function PublicCoachJournalHub({locale}:{locale:Locale}){
         <p className="section-index">RBA JOURNAL / COACH</p>
         <h1>{locale==="ja"?"指導の悩みから、次の練習を考える。":locale==="zh-tw"?"讓教練判斷不只依賴經驗。":locale==="ko"?"지도 판단을 경험에만 맡기지 않습니다.":"Coach with evidence, then test it on court."}</h1>
         <p>{locale==="ja"?"試合での起用、練習の組み立て方、声かけ、けがの予防。現場で迷いやすいテーマを、根拠と具体例から整理します。気になる記事を一つ選び、次の練習で試してみてください。":"Evidence, coaching guidance and practical interpretation connected to practice design."}</p>
+        {locale==="ja" && <Link className="back-link" href="/ja/coach/shooting-check">シュート練習を無料の5問で振り返る <ArrowRight size={16}/></Link>}
       </section>
       {locale==="ja"?<section className="journal-exchange-cta section-pad" aria-label="RBA IDのご案内">
         <div><p className="section-index inverse">FREE / RBA ID</p><h2>まずは無料のRBA IDから。</h2><p>記事は登録しなくても読めます。RBA IDを作ると、MY HOME COURTから自分に合う活動や学びの入口を探せます。有料のD-HUBや講習への申込は別途必要です。</p></div>

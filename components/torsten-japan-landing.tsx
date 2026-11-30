@@ -45,9 +45,9 @@ export function TorstenJapanLanding() {
             <p className={styles.eyebrow}>NOV 25, 2026 · RBA ONLINE CLINIC VOL.2</p>
             <h1 id="torsten-title"><span className={styles.heroLabel}>世界の現場で指導してきたコーチに学ぶ。</span><span className={styles.name}>TORSTEN<br />LOIBL</span></h1>
             <p className={styles.heroProof}>B.PREMIER HC <span>FIBA WABC LEVEL 3</span> <span>2019 WORLD CHAMPION</span></p>
-            <p className={styles.subheading}>シュートを「打つ技術」から、<br/>「試合で生み出す力」へ。</p>
-            <p className={styles.lead}>育成年代の日本代表からプロまで。シュート技術・練習設計・スペーシング・判断をつなぐ90分。</p>
-            <RegisterLink label="録画の受付状況を確認する" id="torsten-simple-hero" />
+            <p className={styles.subheading}>練習では入る。<br/>試合では、なぜ打てないのか。</p>
+            <p className={styles.lead}>パスを受ける前、守備はどこにいて、味方はどこに立っていたでしょうか。シューターを育てる練習、スペーシング、打つ判断をトーステン・ロイブル氏と考える90分です。</p>
+            <RegisterLink label="録画の受付と視聴期限を確認する" id="torsten-simple-hero" />
             <p className={styles.micro}>11月25日のLIVEは終了しました。新規録画受付と視聴期限はお問い合わせください。お支払い済みの方は再決済不要です。</p>
           </div>
           <aside className={styles.info} aria-label="開催日時と参加料金">
@@ -91,6 +91,7 @@ export function TorstenJapanLanding() {
             <p className={styles.sectionKicker}>U12 / COACHING OBSERVATION</p>
             <h2 id="torsten-u12-coaching">ミニバスの練習で、<br/>何を見ていますか？</h2>
             <p className={styles.help}>RBAが普段の育成現場を考えるための3つの問いです。講師の発言や本講習の配布教材を引用したものではありません。</p>
+            <a className={styles.footerLink} data-growth-id="recording-to-shooting-check" href="/ja/coach/shooting-check">自分の練習を5問で振り返る（無料） <ArrowRight size={16}/></a>
           </div>
           <ol className={styles.learning}>
             <li><strong>01</strong><span>ボールを受ける前に、守備者や味方の位置を見ているか。</span></li>
@@ -119,7 +120,7 @@ export function TorstenJapanLanding() {
           </div>
           <div className={styles.choices}>
             <div><span>11月25日開催済み</span><h3>LIVE参加</h3><strong>受付終了</strong></div>
-            <div><span>開催後・視聴30日間</span><h3>録画視聴</h3><strong>4,400円</strong></div>
+            <div><span>公開から30日間</span><h3>録画視聴</h3><strong>4,400円</strong></div>
           </div>
           <RegisterLink label="録画受付・視聴期限を問い合わせる" id="torsten-simple-book" />
           <p className={styles.bookingNote}><CheckCircle2 size={18} aria-hidden="true" />購入済みの方は再決済不要です。RBAが個別に視聴対象を確認します。</p>
@@ -133,6 +134,7 @@ export function TorstenJapanLanding() {
         <footer className={styles.bottom}>
           <p>本講習はRiot Basketball Academyの独立主催です。講師の所属・認定・過去の実績は経歴情報であり、FIBA、WABC、所属クラブ等が本講習を公認・後援するものではありません。</p>
           <p>経歴の参考：<a href="https://www.levanga.com/news/detail/id=22241" target="_blank" rel="noopener noreferrer">レバンガ北海道公式</a> ／ <a href="https://about.fiba.basketball/en/organization/recognized-organizations/world-association-of-basketball-coaches/executive-committee" target="_blank" rel="noopener noreferrer">FIBA WABC委員名簿</a>。Level 3 Coach Instructor Statusは2026年10月22日付のWABC会長書簡によるRPL認定。</p>
+          <a href="/ja/d-hub/coaches" data-growth-id="recording-to-coach-lab" className={styles.footerLink}>指導者同士で実践を振り返る｜COACH LAB（月額3,300円・録画とは別企画） <ArrowRight size={16}/></a>
           <a href="https://www.jotform.com/app/263243514100442" className={styles.footerLink}>RBAのその他の学び・参加窓口 <ArrowRight size={16} aria-hidden="true" /></a>
         </footer>
       </div>
