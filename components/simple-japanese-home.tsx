@@ -17,7 +17,7 @@ export async function SimpleJapaneseHome() {
           <header className={styles.hero}>
             <p className={styles.label}>Riot Basketball Academy</p>
             <h1>バスケットボールの<br/>次の一歩を。</h1>
-            <p className={styles.intro}>仙台から全国・世界へ。選手・保護者・指導者が、必要な活動や学びを見つけられる育成プラットフォーム。</p>
+            <p className={styles.intro}>仙台から全国へ、そして世界へ。選手、保護者、指導者の皆さんが、バスケットボールを通じて学び、成長できる機会を届けます。</p>
             <nav className={styles.actions} aria-label="目的別の入口">
               <a className={styles.primary} href="#home-programmes">開催予定・参加申込</a>
               <a className={styles.secondary} href="/ja/sendai-school">スクール・体験</a>
@@ -28,7 +28,7 @@ export async function SimpleJapaneseHome() {
             </nav>
           </header>
           <section className={styles.section} id="home-programmes" aria-labelledby="home-calendar-heading">
-            <div className={styles.heading}><div><h2 id="home-calendar-heading">開催予定</h2><p>クリニック・キャンプ・大会／国際交流を開催日の早い順に掲載。確定プログラムと開催調整中の無料意向募集を区別しています。</p></div><a className={styles.textLink} href="/ja/opportunities">地域・年代で絞り込む →</a></div>
+            <div className={styles.heading}><div><h2 id="home-calendar-heading">開催予定</h2><p>クリニック、キャンプ、大会、国際交流の予定を日付順に掲載しています。開催が決まった活動と、参加希望を受け付けている調整中の企画を分けてご案内します。</p></div><a className={styles.textLink} href="/ja/opportunities">地域・年代で絞り込む →</a></div>
             <JapaneseEventCalendar/>
           </section>
 
@@ -39,7 +39,7 @@ export async function SimpleJapaneseHome() {
             </div>
             <nav className={styles.schoolSpotlightActions} aria-label="仙台の体験・年代別案内">
               <a href="/ja/sendai-school">スクールの日程・体験</a>
-              <a href="/ja/gream-sendai">GREAM仙台 U15の活動・参加相談</a>
+              <a href="/ja/gream-sendai">GREAM仙台 U15の活動・参加について</a>
               <a href="/ja/gream">各地域のGREAMクラブ</a>
               <a href="/ja/u12">小学生の活動</a>
               <a href="/ja/u15">中学生の活動</a>
@@ -62,7 +62,7 @@ export async function SimpleJapaneseHome() {
             <nav className={styles.aboutLinks} aria-label="団体・開催相談">
               <a href="/ja/about">代表・西尾優人の経歴と指導方針</a>
               <a href="/ja/clinic-request">地域でのクリニック開催を相談する</a>
-              <a href="/ja/international/japan-experience">海外チームの来日相談</a>
+              <a href="/ja/international/japan-experience">海外チームの日本遠征について</a>
               <a href="/ja/store" data-growth-id="home-performance-tee">RBA公式ウェア</a>
               <a href="/ja/updates">開催状況・運営からのお知らせ</a>
               <a href="/ja/about/governance">運営体制・会則</a>

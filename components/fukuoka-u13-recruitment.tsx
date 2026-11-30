@@ -5,7 +5,7 @@ import { isProgrammeActive, programmeById } from "./programme-data";
 export const FUKUOKA_U13_PATH = "/ja/my-homecourt/fukuoka-u13-2027";
 const INTEREST_FORM = "https://form.jotform.com/263328018692057";
 const roles = [
-  { id:"player", label:"選手・保護者", title:"同世代とプレーしたい", body:"2014年生まれの選手を中心に、今の所属チームのまま参加を検討できます。合同練習・親善試合を通じて、新しい仲間と学ぶ機会へ。保護者からご登録ください。" },
+  { id:"player", label:"選手・保護者", title:"同世代とプレーしたい", body:"2014年生まれの選手を中心に、今の所属チームのまま参加を検討できます。合同練習や親善試合を通じて、新しい仲間と一緒に学びましょう。保護者からご登録ください。" },
   { id:"coach", label:"チーム・指導者", title:"チームで交流したい", body:"福岡・佐賀・鹿児島をはじめ、九州のU13年代のチーム・指導者を歓迎します。対戦、合同練習、指導者同士の意見交換などを一緒に検討します。" },
   { id:"partner", label:"開催協力者", title:"九州で交流を支えたい", body:"会場やチームの紹介、地域団体との連携、受付・運営、通訳など、得意なことでご協力いただける成人の方・団体を募集します。" },
 ] as const;
@@ -15,8 +15,8 @@ export function FukuokaU13Recruitment({source="public"}:{source?:"public"|"membe
   return <section aria-label="福岡U13国際交流の無料意向募集" className="mx-auto my-6 max-w-5xl rounded-lg border border-[#2454D8] bg-[#F6F5F1] p-5 text-[#111211] sm:p-8">
     <div className="flex items-center gap-3"><Image src="/rba-logo-original.jpg" width={44} height={56} alt="RBA公式ロゴ" className="h-14 w-11 object-contain"/><p className="text-xs font-black tracking-wide text-[#2454D8]">RBA UNITED / JAPAN × PHILIPPINES<br/>無料意向登録・開催調整中</p></div>
     <h2 className="mt-4 text-2xl font-black leading-tight sm:text-3xl">九州から、世界とつながる。<br/>福岡U13国際交流 2027</h2>
-    <p className="mt-3 text-sm leading-7">4月24・25日を第一候補に、フィリピンの2014年生まれの選手との親善試合・合同クリニックを検討中。選手・協力者・指導者の皆さまの声を募集します。</p>
-    <p className="mt-2 text-xs leading-6">日程・会場・参加費・受入体制は未確定。意向登録に費用はかからず、参加確約・決済・有料会員登録はありません。</p>
+    <p className="mt-3 text-sm leading-7">4月24・25日を第一候補に、フィリピンの2014年生まれの選手との親善試合・合同クリニックを検討中。参加を希望する選手やチーム、指導者、開催にご協力いただける方を募集しています。</p>
+    <p className="mt-2 text-xs leading-6">日程・会場・参加費・受入体制は調整中です。参加希望の登録は無料で、参加が確定するものではありません。お支払いや有料会員登録も不要です。</p>
     <Link href={FUKUOKA_U13_PATH} data-growth-id={"fukuoka-u13-"+source} className="mt-4 inline-flex min-h-12 items-center rounded bg-[#2454D8] px-5 py-3 text-sm font-bold text-white">選手・協力者・指導者の募集詳細へ →</Link>
   </section>;
 }
