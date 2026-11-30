@@ -1,5 +1,6 @@
 import {NextResponse} from "next/server";
 import type Stripe from "stripe";
+import {recordAichiDirectPayment} from "@/lib/aichi-direct-link-reconciliation";
 import {aichiEvent,aichiTermsVersion} from "@/lib/aichi-clinic-payments";
 import {aichiAdmin,aichiStripe} from "@/lib/aichi-clinic-server";
 
@@ -11,6 +12,8 @@ export async function POST(request:Request){
  let event:Stripe.Event;try{event=stripe.webhooks.constructEvent(await request.text(),signature,secret);}catch{return NextResponse.json({error:"invalid_signature"},{status:400});}
  if(!["checkout.session.completed","checkout.session.async_payment_succeeded","checkout.session.async_payment_failed","checkout.session.expired"].includes(event.type))return NextResponse.json({received:true});
  const session=event.data.object as Stripe.Checkout.Session;
+ const direct=await recordAichiDirectPayment(event,session,stripe,admin);
+ if(direct)return NextResponse.json({result:direct.code},{status:direct.status});
  if(session.metadata?.event!==aichiEvent)return NextResponse.json({received:true});
  if(!session.livemode||session.mode!=="payment"||session.currency!=="jpy"||!session.client_reference_id||session.metadata.terms_version!==aichiTermsVersion)return NextResponse.json({error:"unexpected_session"},{status:422});
  const {data:row,error}=await admin.from("aichi_clinic_applications").select("id,plan,amount,status,terms_version").eq("id",session.client_reference_id).eq("stripe_session_id",session.id).maybeSingle();
