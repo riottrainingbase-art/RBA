@@ -38,10 +38,10 @@ const list=(name)=>{
 const sitemapRoutes=[
   ...["","/ja","/zh-tw","/ko"].flatMap(locale=>list("core").map(p=>locale+p||"/")),
   ...list("productPages"),...list("regionalPages"),...list("legacy"),
-  ...list("journalFamilyPages"),
-  ...["","/ja","/zh-tw"].flatMap(l=>["/international/japan-experience","/international/partner-with-us"].map(p=>l+p)),
+  ...list("journalFamilyPages"),...list("publicStatusPages"),
+  ...["","/ja","/zh-tw","/ko"].flatMap(l=>["/international/japan-experience","/international/partner-with-us","/international/japan-court-exchange","/about/governance"].map(p=>l+p)),
   ...["","/ja","/zh-tw","/ko"].flatMap(l=>["/taiwan","/taiwan/exchange"].map(p=>l+p)),
-  "/ja/journal/paths",
+  "/ja/journal/paths", ...[...sitemap.matchAll(/\{path:"(\/[^"]+)",lastModified:/g)].map(m=>m[1]),
 ];
 const sitemapMissing=[...new Set(sitemapRoutes)].filter(url=>!routes.has(url));
 ensure(sitemapMissing.length===0,"sitemap-404","Missing public routes: "+sitemapMissing.join(", "));
@@ -105,6 +105,9 @@ ensure(!jpLanding.includes("Stripe"),"jp-stripe-confusion","Japanese Torsten pag
 
 ensure(missingLinks.length===0,"literal-link-404","Unresolved literal internal link(s): "+missingLinks.map(x=>x.to).join(", "));
 
+const kagoshima=read("app/ja/events/kagoshima-clinic-2026-11-29/page.tsx");
+ensure(kagoshima.includes("{!afternoonClosed&&<>")&&kagoshima.includes("{!afternoonClosed&&<details"),"expired-kagoshima","Closed Kagoshima event must not render checkout form or application email CTA.");
+ensure(read("app/ja/events/shizugawa-development-camp-2026/page.tsx").includes("新規受付終了。"),"expired-shizugawa-meta","Historical Shizugawa metadata must not claim applications are open.");
 const report={
   status:issues.length?"failed":"passed",
   routePages:pages.length,
