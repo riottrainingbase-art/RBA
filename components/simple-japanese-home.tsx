@@ -28,7 +28,7 @@ export async function SimpleJapaneseHome() {
             </nav>
           </header>
           <section className={styles.section} id="home-programmes" aria-labelledby="home-calendar-heading">
-            <div className={styles.heading}><div><h2 id="home-calendar-heading">クリニック・キャンプ・大会／国際交流</h2><p>開催日の早い順に掲載。確定プログラムと開催調整中の無料意向募集を区別しています。</p></div><a className={styles.textLink} href="/ja/opportunities">地域・年代で絞り込む →</a></div>
+            <div className={styles.heading}><div><h2 id="home-calendar-heading">開催予定</h2><p>クリニック・キャンプ・大会／国際交流を開催日の早い順に掲載。確定プログラムと開催調整中の無料意向募集を区別しています。</p></div><a className={styles.textLink} href="/ja/opportunities">地域・年代で絞り込む →</a></div>
             <JapaneseEventCalendar/>
           </section>
 
