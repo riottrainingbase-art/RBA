@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import { isProgrammeActive, programmeById } from "./programme-data";
 
 export const FUKUOKA_U13_PATH = "/ja/my-homecourt/fukuoka-u13-2027";
 const INTEREST_FORM = "https://form.jotform.com/263328018692057";
@@ -9,7 +10,8 @@ const roles = [
   { id:"partner", label:"開催協力者", title:"九州で交流を支えたい", body:"会場やチームの紹介、地域団体との連携、受付・運営、通訳など、得意なことでご協力いただける成人の方・団体を募集します。" },
 ] as const;
 
-export function FukuokaU13Recruitment({source="public"}:{source?:"public"|"member"|"catalog"}) {
+export function FukuokaU13Recruitment({source="public"}:{source?:"public"|"member"|"catalog"|"calendar"}) {
+  if (!isProgrammeActive(programmeById["fukuoka-u13-2027"])) return null;
   return <section aria-label="福岡U13国際交流の無料意向募集" className="mx-auto my-6 max-w-5xl rounded-lg border border-[#2454D8] bg-[#F6F5F1] p-5 text-[#111211] sm:p-8">
     <div className="flex items-center gap-3"><Image src="/rba-logo-original.jpg" width={44} height={56} alt="RBA公式ロゴ" className="h-14 w-11 object-contain"/><p className="text-xs font-black tracking-wide text-[#2454D8]">RBA UNITED / JAPAN × PHILIPPINES<br/>無料意向登録・開催調整中</p></div>
     <h2 className="mt-4 text-2xl font-black leading-tight sm:text-3xl">九州から、世界とつながる。<br/>福岡U13国際交流 2027</h2>
