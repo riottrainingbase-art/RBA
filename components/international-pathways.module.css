@@ -1,0 +1,23 @@
+/* International pathways: purposeful, responsive and consistent with RBA editorial surfaces. */
+.intentSection{padding-block:clamp(34px,5vw,68px);scroll-margin-top:100px}
+.intentLead{max-width:680px;color:#4a565c;font-size:16px;line-height:1.75;margin:0 0 26px}
+.pathGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.pathCard{display:flex;flex-direction:column;min-width:0;min-height:205px;padding:clamp(20px,2.8vw,32px);border:1px solid #d9dedf;background:#fff;color:#172024;text-decoration:none}
+.pathCard:first-child{grid-column:span 2;background:#171817;color:#fff;border-color:#171817}
+.pathTag{font-size:11px;font-weight:800;letter-spacing:.09em;line-height:1.6;color:#535f65}
+.pathCard:first-child .pathTag{color:#c8cecf}
+.pathCard h3{font-size:clamp(22px,2.4vw,32px);line-height:1.28;letter-spacing:-.035em;margin:12px 0}
+.pathCard p{font-size:15px;line-height:1.75;margin:0 0 20px;color:inherit}
+.pathAction{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;min-height:48px;border-top:1px solid #cbd1d3;padding-top:12px;font-weight:800}
+.pathCard:first-child .pathAction{border-color:#65716f}
+.pathCard:hover{border-color:#2454D8;box-shadow:inset 0 0 0 1px #2454D8}
+.pathCard:focus-visible{outline:3px solid #2454D8;outline-offset:3px}
+.visitBand{background:#171817;color:#fff;border-top:1px solid #3f474c;padding-block:clamp(38px,5vw,68px);scroll-margin-top:100px}
+.visitInner{max-width:1120px;margin:0 auto}
+.visitBand h2{font-size:clamp(29px,3.8vw,47px);line-height:1.25;max-width:800px;margin:12px 0}
+.visitBand p:not(:first-child){max-width:810px;color:#d7dadb;font-size:16px;line-height:1.8}
+.visitActions{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.visitActions a{min-height:48px;white-space:normal;text-align:center}
+.visitNote{margin-top:15px!important;font-size:14px!important}
+@media(max-width:900px){.pathGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.pathCard:first-child{grid-column:span 2}}
+@media(max-width:600px){.pathGrid{grid-template-columns:1fr;gap:9px}.pathCard:first-child{grid-column:auto}.pathCard{min-height:0;padding:20px}.pathCard h3{font-size:22px}.pathCard p{margin-bottom:12px}.visitActions{display:grid;grid-template-columns:1fr}.visitActions a{width:100%;justify-content:center}.intentLead{font-size:15px}}
