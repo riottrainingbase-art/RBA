@@ -36,7 +36,8 @@ try{
           const visit=document.querySelector('[aria-labelledby="japan-experience-hub"]');
           const calendar=document.querySelector('[aria-label="開催日順のイベント一覧"]');
           const linkSizes=el=>el?[...el.querySelectorAll("a")].map(a=>Math.round(a.getBoundingClientRect().height)):[];
-          const tentativeCtas=calendar?[...calendar.querySelectorAll("article")].filter(a=>/開催調整中|無料参加希望|無料意向|条件付き受付/.test(a.innerText)).filter(a=>a.querySelector("a")?.innerText.includes("詳細・申込へ")).length:0;
+          const statusCards=[...(calendar?.querySelectorAll("article")??[]),...document.querySelectorAll(".opportunity-page article")];
+          const tentativeCtas=statusCards.filter(a=>/開催調整中|無料参加希望|無料意向|条件付き受付/.test(a.innerText)).filter(a=>a.querySelector("a")?.innerText.includes("詳細・申込へ")).length;
           return {title:document.title,h1:document.querySelectorAll("h1").length,bodyChars:document.body.innerText.trim().length,scrollWidth:document.documentElement.scrollWidth,width,
             canonical:document.querySelector('link[rel="canonical"]')?.getAttribute("href")??null,
             brokenImages:[...document.images].filter(i=>i.complete&&i.naturalWidth===0&&i.currentSrc.startsWith(location.origin)).length,
