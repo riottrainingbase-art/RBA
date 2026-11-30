@@ -1,5 +1,6 @@
 "use client";
 
+import { FukuokaU13Recruitment } from "./fukuoka-u13-recruitment";
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { programmes, isProgrammeActive } from "./programme-data";
@@ -44,6 +45,7 @@ export function MemberClinicCatalog({ region = null }: { region?: string | null 
       [p.title[1],p.place[1],p.audience[1],p.price[1]].join(" ").toLowerCase().includes(search.toLowerCase().trim()))
     .sort((a,b) => a.startDate.localeCompare(b.startDate)),[filter,search,localOnly,region]);
   return <div>
+    <FukuokaU13Recruitment source="catalog"/>
     <div className="border-l-4 border-[#e56a18] bg-white p-5 text-sm leading-8">
       <strong>参加・決済は企画ごとの公式窓口で確認してください。</strong>
       <p>RBA IDでログインしていても、各クリニックへの申込・決済は別途必要です。開催終了分を除外し、対象年代・会場・料金と現在案内されている申込先を掲載しています。空き枠やフォームの受付状況は申込先でご確認ください。</p>
