@@ -20,7 +20,7 @@ export async function SimpleJapaneseHome() {
             <p className={styles.intro}>仙台から全国・世界へ。選手・保護者・指導者が、必要な活動や学びを見つけられる育成プラットフォーム。</p>
             <nav className={styles.actions} aria-label="目的別の入口">
               <a className={styles.primary} href="#home-programmes">開催予定・参加申込</a>
-              <a className={styles.secondary} href="/ja/clinic-request" data-growth-id="home-host-clinic">チーム・地域にRBAを呼ぶ</a>
+              <a className={styles.secondary} href="/ja/clinic-request" data-growth-id="home-host-clinic">地域でのクリニック開催を相談する</a>
               <a className={styles.secondary} href="/ja/sendai-school">スクール・体験</a>
               <a className={styles.secondary} href="/ja/coaches">指導者の学び</a>
               <a className={styles.secondary} href="/ja/international">海外交流</a>
@@ -29,7 +29,7 @@ export async function SimpleJapaneseHome() {
             </nav>
           </header>
           <section className={styles.section} id="home-programmes" aria-labelledby="home-calendar-heading">
-            <div className={styles.heading}><div><h2 id="home-calendar-heading">クリニック・キャンプ開催日程</h2><p>開催日の早い順に掲載。募集状況と参加費を確認してお申し込みください。</p></div><a className={styles.textLink} href="/ja/opportunities">地域・年代で絞り込む →</a></div>
+            <div className={styles.heading}><div><h2 id="home-calendar-heading">クリニック・キャンプ・大会／国際交流</h2><p>開催日の早い順に掲載。確定プログラムと開催調整中の無料意向募集を区別しています。</p></div><a className={styles.textLink} href="/ja/opportunities">地域・年代で絞り込む →</a></div>
             <JapaneseEventCalendar/>
           </section>
 

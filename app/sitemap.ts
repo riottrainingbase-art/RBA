@@ -49,6 +49,7 @@ export default async function sitemap():Promise<MetadataRoute.Sitemap>{
     ...productPages.map(path=>({path,lastModified:"2026-09-27T00:00:00Z"})),
     ...regionalPages.map(path=>({path,lastModified:path==="/ja/sendai-school"?"2026-11-09T00:00:00Z":path==="/ja/okinawa"?"2026-11-15T00:00:00Z":path==="/ja/okinawa-coach"?"2026-10-05T00:00:00Z":"2026-10-04T00:00:00Z"})),
     {path:"/ja/events/torsten-loibl-online-clinic/share",lastModified:"2026-10-28T00:00:00Z"},
+    {path:"/ja/my-homecourt/fukuoka-u13-2027",lastModified:"2026-11-30T00:00:00Z"},
     ...journalPosts,
   ];
 
