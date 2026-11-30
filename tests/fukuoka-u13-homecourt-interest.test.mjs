@@ -11,3 +11,16 @@ test("Fukuoka interest funnel remains free, tentative, role-based, and linked ac
   assert.match(read("app/ja/my-homecourt/fukuoka-u13-2027/page.tsx"), /FukuokaU13Landing/);
   for (const [path,source] of [["components/my-homecourt.tsx","public"],["components/member-app.tsx","member"],["components/member-clinic-catalog.tsx","catalog"]]) assert.ok(read(path).includes('<FukuokaU13Recruitment source="'+source+'"/>'));
 });
+
+test("the same tentative event is present in schedule, opportunities, local and member views", () => {
+  const data = read("components/programme-data.ts");
+  assert.match(data, /id:"fukuoka-u13-2027", startDate:"2027-04-24", endDate:"2027-04-25", interestOnly:true/);
+  assert.match(data, /意向登録無料／参加費未定/);
+  assert.match(read("components/japanese-calendar-data.ts"), /p\.interestOnly\?"開催調整中・無料意向受付"/);
+  assert.match(read("components/japanese-event-calendar.tsx"), /p\.interestOnly\?"詳細・無料意向登録へ/);
+  assert.match(read("components/opportunity-explorer.tsx"), /p\.interestOnly\?/);
+  assert.match(read("components/member-clinic-catalog.tsx"), /id === "fukuoka-u13-2027"/);
+  assert.match(read("components/member-app.tsx"), /<FukuokaU13Recruitment source="calendar"\/>/);
+  assert.match(read("lib/regional-programmes.ts"), /"fukuoka-u13-2027": \["福岡県", "佐賀県", "鹿児島県"\]/);
+  assert.match(read("components/regional-tournaments.tsx"), /開催調整中・無料意向登録へ/);
+});
