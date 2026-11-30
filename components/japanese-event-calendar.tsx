@@ -16,7 +16,7 @@ export function JapaneseEventCalendar({showOngoing=false}:{showOngoing?:boolean}
       return <article key={p.id} className="grid gap-3 px-4 py-4 sm:grid-cols-[minmax(120px,0.8fr)_minmax(0,2fr)_minmax(120px,1fr)] sm:items-center">
         <div><time dateTime={p.startDate} className="block text-sm font-bold text-[#10233f]">{tr(p.date,"ja")}</time><span className={"mt-1 inline-block rounded px-2 py-1 text-xs font-bold "+tone}>{status}</span></div>
         <div className="min-w-0"><h4 className="m-0 text-base font-bold text-[#10233f]">{tr(p.title,"ja")}</h4><p className="mt-1 text-sm leading-relaxed text-slate-600">{tr(p.place,"ja")}｜{tr(p.audience,"ja")}</p><p className="mt-1 text-sm font-semibold text-[#10233f]">{tr(p.price,"ja")}</p></div>
-        <a className="flex min-h-11 items-center justify-center rounded bg-[#10233f] px-3 py-2 text-center text-sm font-bold text-white no-underline hover:bg-[#234b77]" href={href} data-growth-id={"home-programme-"+p.id}>詳細・申込へ →</a>
+        <a className="flex min-h-11 items-center justify-center rounded bg-[#10233f] px-3 py-2 text-center text-sm font-bold text-white no-underline hover:bg-[#234b77]" href={href} data-growth-id={"home-programme-"+p.id}>{p.interestOnly?"詳細・無料意向登録へ →":"詳細・申込へ →"}</a>
       </article>;
     })}</div>
   </section>)}
