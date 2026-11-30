@@ -12,7 +12,7 @@ const common={
  contact:["Ask RBA","RBAへ相談する","洽詢RBA","RBA에 문의"] as Text4,
  policies:["Participation & safety policies","参加規約・安全方針","參加與安全政策","참가·안전 정책"] as Text4,
  home:["MY HOME COURT","MY HOME COURT","MY HOME COURT","MY HOME COURT"] as Text4,
-  notFinal:["Free registration is open. RBA HOMECOURT is an optional JPY 3,300 monthly plan; the Stripe checkout details take priority.","RBA IDを入口に、活動や学びを一つにつなげられます。気になるプログラムの日程や参加条件を確認し、自分に合う次の挑戦を探してみてください。","免費會員登錄已開放。RBA HOMECOURT為可選的每月3,300日圓方案，以Stripe頁面為準。","무료 회원 등록이 열려 있습니다. RBA HOMECOURT는 선택형 월 3,300엔 플랜이며 Stripe 화면이 우선합니다."] as Text4,
+  notFinal:["Free registration is open. RBA HOMECOURT is an optional JPY 3,300 monthly plan; the Stripe checkout details take priority.","RBA IDがあれば、活動を探したり、学びを深めたりできます。気になるプログラムの日程や参加条件を確認し、自分に合う次の挑戦を探してみてください。","免費會員登錄已開放。RBA HOMECOURT為可選的每月3,300日圓方案，以Stripe頁面為準。","무료 회원 등록이 열려 있습니다. RBA HOMECOURT는 선택형 월 3,300엔 플랜이며 Stripe 화면이 우선합니다."] as Text4,
 };
 
 const pages:Record<AudienceKind,{
