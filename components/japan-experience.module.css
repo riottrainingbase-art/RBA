@@ -61,3 +61,18 @@
 .page a:focus-visible,.page summary:focus-visible{outline:3px solid #a78b55;outline-offset:4px}
 @media(max-width:700px){.eventGrid{grid-template-columns:1fr}.hero{padding-top:40px;padding-bottom:42px;min-height:0;gap:16px}.hero h1{font-size:clamp(36px,9.4vw,58px);overflow-wrap:break-word;line-height:1.08}.actions .primary,.actions .secondary,.teamButton{width:100%;white-space:normal;text-align:center}.section{padding-block:44px}.sectionHead{margin-bottom:22px}}
 @media(prefers-reduced-motion:reduce){.primary,.secondary{transition:none}.primary:hover,.secondary:hover{transform:none}}
+
+/* Compact, readable visit information with clear action hierarchy. */
+.hero{min-height:0;padding-block:clamp(42px,6vw,80px);gap:18px}
+.hero h1{font-size:clamp(38px,5.8vw,78px);letter-spacing:-.045em;line-height:1.12;max-width:1000px;text-wrap:balance}
+.hero p{font-size:clamp(15px,1.4vw,18px)}
+.lang a{display:inline-flex;align-items:center;min-height:44px;padding:8px 12px;border:1px solid #768086;text-decoration:none}
+.lang a[aria-current="page"]{background:#fff;color:#101316;border-color:#fff}
+.section h2{font-size:clamp(28px,3.6vw,46px);line-height:1.25;letter-spacing:-.025em;text-wrap:balance}
+.section{padding-block:clamp(38px,5vw,70px)}
+.sectionHead{margin-bottom:24px}
+.card h3{font-size:clamp(19px,2vw,25px);margin:20px 0 12px;line-height:1.35}
+.card{min-height:0}
+.card p,.step p{font-size:15px;line-height:1.75}
+.cta h2{font-size:clamp(28px,3.4vw,44px);line-height:1.25}
+@media(max-width:700px){.hero{padding-block:30px;gap:14px}.hero h1{font-size:clamp(32px,8.5vw,48px);line-height:1.2}.lang{gap:6px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.lang a{justify-content:center}.section h2{font-size:clamp(26px,6.9vw,36px)}.section{padding-block:36px}.card h3{margin-top:14px}}
