@@ -37,7 +37,7 @@ export default function RizehopeJapan2027() {
       {!open&&<p className={styles.note}>オンラインでの新規受付は終了しました。詳細はRBAへお問い合わせください。</p>}
       <section id="choose" className={styles.section}>
         <h2>参加方法を選ぶ</h2>
-        <p className={styles.note}><strong>国内チーム・個人参加の前金受付中</strong><br/>申込フォームを送信後、すぐにStripeでお支払いできます。前金だけでは出場確定しません。</p><p className={styles.small}>該当する参加方法を1つ選んでください。</p>
+        {open&&<p className={styles.note}><strong>国内チーム・個人参加の前金受付中</strong><br/>申込フォームを送信後、すぐにStripeでお支払いできます。前金だけでは出場確定しません。</p>}<p className={styles.small}>該当する参加方法を1つ選んでください。旅行費は参加費に含まれません。</p>
         <nav className={styles.audience} aria-label="参加方法">
           <a href="#domestic"><div><strong>国内チーム</strong><span>U12・チーム代表者</span></div><b>前金33,000円 ›</b></a>
           <a href="#individual"><div><strong>個人参加</strong><span>東北・小学6年生の保護者</span></div><b>前金{early?"11,000":"12,400"}円 ›</b></a>
@@ -102,7 +102,7 @@ export default function RizehopeJapan2027() {
       <section id="performance" className={styles.section}><h2>チア・ダンス出演</h2><div className={styles.panel}><h3>地域の子どもたちにも、発表の舞台を。</h3><p>1団体5〜10分を基本に、開会式や試合間の休憩に出演を計画しています。出演登録料・出演者観覧料は無料の提案です。</p><p>出演日、人数、音響、引率、楽曲の使用権、撮影、出演料・交通費は個別協議後に確定します。応募だけで出演は確定しません。</p>{open&&<a className={styles.primary} href={danceForm}>出演を相談する（無料）</a>}</div></section>
       <section id="goods" className={styles.section}><h2>大会記念Tシャツ</h2><div className={styles.panel}><h3>RBAオリジナル記念Tシャツ（制作予定）</h3><div className={styles.total}><span>予定価格／1枚</span><strong>3,500円</strong></div><p>デザイン・素材・サイズ表・税込の正式価格・納期・受取方法・送料・取消条件の確定後、購入をご案内します。購入希望登録は無料で、購入義務・在庫確保・決済はありません。</p>{open&&<a className={styles.primary} href={shirtForm}>記念Tシャツの先行案内を希望する（無料）</a>}</div></section>
       <section id="spectators" className={styles.section}><h2>観戦・来場について</h2><div className={styles.panel}><p>観覧条件・入場可能人数・開場時間・観戦案内は施設・安全体制の確認後にお知らせします。観覧券の販売はまだ行っていません。</p><a className={styles.secondary} href="https://lin.ee/5l1YG8N">RBA公式LINEで最新情報を受け取る</a></div></section>
-      <section className={styles.section}><h2>お申し込み後の流れ</h2><p>競技参加：申込・前金の照合 → 参加資格・枠の審査 → 正式承認 → 残金案内。協賛・出店：無料相談 → 書面合意 → 個別の請求・決済。出演・記念Tシャツ：無料希望登録 → 条件確定 → 個別案内。</p><p className={styles.small}>参加・返金条件は各フォームと<a href="/ja/policies">RBA参加規約</a>をご確認ください。</p><a className={styles.secondary} href="mailto:riot.training.base@gmail.com">申込・決済について問い合わせる</a></section>
+      <section className={styles.section}><h2>お申し込み後の流れ</h2><p>競技参加：申込・前金の照合 → 参加資格・枠の審査 → 正式承認 → 残金案内 → 残金決済後に参加確定。協賛・出店：無料相談 → 書面合意 → 個別の請求・決済。出演・記念Tシャツ：無料希望登録 → 条件確定 → 個別案内。</p><p className={styles.small}>参加・返金条件は各フォームと<a href="/ja/policies">RBA参加規約</a>をご確認ください。</p><a className={styles.secondary} href="mailto:riot.training.base@gmail.com">申込・決済について問い合わせる</a></section>
     </div>
   </SiteFrame>;
 }
