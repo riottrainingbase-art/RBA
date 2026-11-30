@@ -65,7 +65,7 @@ export function HomecourtPage({locale}:{locale:Locale}) {
             <li><Check size={17}/>JOURNALの公開記事を読む</li>
             <li><Check size={17}/>Basketball Passportに参加経験を残す</li>
             <li><Check size={17}/>気になる活動を保存する</li>
-            <li><Check size={17}/>PLAYER / PARENT / COACHの入口を使う</li>
+            <li><Check size={17}/>選手・保護者・指導者向けのページを利用する</li>
           </ul>
           <a className="button button-light" href={registrationUrl} target={!authReady?"_blank":undefined} rel={!authReady?"noreferrer":undefined}>RBA IDをつくる<ArrowRight size={16}/></a>
         </article>
