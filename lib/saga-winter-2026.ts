@@ -20,7 +20,7 @@ export function sagaCapacity(env=process.env){
 }
 // Cutover only after confirmed session capacity, old payments reconciled, signed webhook ready.
 export function isSagaExpandedEntryOpen(env=process.env){
-  return env.SAGA_TWO_DAY_ENABLED==="true"&&env.SAGA_LEGACY_RECONCILED==="true"&&!!sagaCapacity(env)&&!!env.SAGA_WEBHOOK_SECRET&&!!env.SUPABASE_SERVICE_ROLE_KEY&&!!env.NEXT_PUBLIC_SUPABASE_URL&&!!env.STRIPE_SECRET_KEY;
+  return env.SAGA_TWO_DAY_ENABLED==="true"&&env.SAGA_MANUAL_LINKS_RETIRED==="true"&&env.SAGA_LEGACY_RECONCILED==="true"&&!!sagaCapacity(env)&&!!env.SAGA_WEBHOOK_SECRET&&!!env.SUPABASE_SERVICE_ROLE_KEY&&!!env.NEXT_PUBLIC_SUPABASE_URL&&!!env.STRIPE_SECRET_KEY;
 }
 export const sagaWinterGrades = ["小1","小2","小3","小4","小5","小6","中1","中2","中3"] as const;
 
@@ -31,7 +31,7 @@ export const sagaWinterDay2 = {
   venue: "北陵高等学校 体育館",
   accessWindow: "8:00〜17:00",
   venueStatus: "会場確保済み",
-  scheduleStatus: "午前9:00〜12:00／午後13:00〜16:00（予定）",
+  scheduleStatus: "午前9:00〜12:00／午後13:00〜16:00",
   address: "佐賀県佐賀市高木瀬西3丁目7-1",
   map: "https://maps.app.goo.gl/uqVmaCABtqLny76K6?g_st=ic",
 } as const;
