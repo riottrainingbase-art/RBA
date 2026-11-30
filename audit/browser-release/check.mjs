@@ -9,10 +9,11 @@ const routes = [
   "/ja/my-homecourt/fukuoka-u13-2027","/ja/events/aichi-clinic-2027",
   "/ja/events/kagoshima-clinic-2026-11-29","/international/rizehope-japan-2027"
 ];
+const focusedRoutes=["/ja","/ja/international","/ja/international/japan-experience","/ja/schedule","/ja/opportunities"];
 const browser = await chromium.launch({headless:true});
 const results=[];
 try{
-  for(const [device,viewport] of [["desktop",{width:1440,height:900}],["mobile",{width:390,height:844}]]){
+  for(const [device,viewport,activeRoutes] of [["desktop",{width:1440,height:900},routes],["mobile",{width:390,height:844},routes],["compact",{width:320,height:720},focusedRoutes],["tablet",{width:768,height:1024},focusedRoutes]]){
     const context=await browser.newContext({viewport,serviceWorkers:"block"});
     // This is a local anonymous rendering check. Do not contact external
     // services, initiate checkout, submit forms or execute API mutations.
@@ -21,7 +22,7 @@ try{
       if(u.origin!==base.origin || !["GET","HEAD"].includes(request.method()) || u.pathname.startsWith("/api/") || /\/(?:checkout|signout|callback)(?:\/|$)/.test(u.pathname))return route.abort();
       return route.continue();
     });
-    for(const path of routes){
+    for(const path of activeRoutes){
       const page=await context.newPage();
       const errors=[];
       page.on("pageerror", error=>errors.push(error.message.slice(0,300)));
@@ -30,10 +31,18 @@ try{
         await page.evaluate(()=>document.fonts.ready);
         const summary=await page.evaluate(()=>{
           const width=document.documentElement.clientWidth;
+          const entry=document.querySelector('nav[aria-label="目的別の入口"]');
+          const pathways=document.querySelector('[aria-labelledby="international-intents"]');
+          const visit=document.querySelector('[aria-labelledby="japan-experience-hub"]');
+          const calendar=document.querySelector('[aria-label="開催日順のイベント一覧"]');
+          const linkSizes=el=>el?[...el.querySelectorAll("a")].map(a=>Math.round(a.getBoundingClientRect().height)):[];
+          const tentativeCtas=calendar?[...calendar.querySelectorAll("article")].filter(a=>/開催調整中|無料参加希望|無料意向|条件付き受付/.test(a.innerText)).filter(a=>a.querySelector("a")?.innerText.includes("詳細・申込へ")).length:0;
           return {title:document.title,h1:document.querySelectorAll("h1").length,bodyChars:document.body.innerText.trim().length,scrollWidth:document.documentElement.scrollWidth,width,
             canonical:document.querySelector('link[rel="canonical"]')?.getAttribute("href")??null,
             brokenImages:[...document.images].filter(i=>i.complete&&i.naturalWidth===0&&i.currentSrc.startsWith(location.origin)).length,
-            links:document.querySelectorAll("a[href]").length};
+            links:document.querySelectorAll("a[href]").length,
+            entryCount:entry?.querySelectorAll("a").length??null, entryColumns:entry?getComputedStyle(entry).gridTemplateColumns.split(" ").length:null, entrySizes:linkSizes(entry),
+            pathwayCount:pathways?.querySelectorAll("a").length??null, pathwaysBeforeVisit:pathways&&visit?Boolean(pathways.compareDocumentPosition(visit)&Node.DOCUMENT_POSITION_FOLLOWING):null, pathwaySizes:linkSizes(pathways), tentativeCtas};
         });
         const issues=[];
         if(!response||response.status()!==200)issues.push("HTTP "+response?.status());
@@ -41,6 +50,9 @@ try{
         if(summary.scrollWidth>summary.width+4)issues.push("horizontal overflow");
         if(summary.brokenImages)issues.push("broken local images");
         if(errors.length)issues.push("client runtime error");
+        if(path==="/ja"&&(summary.entryCount!==6||summary.entryColumns!==(viewport.width<=340?1:viewport.width<=700?2:3)||summary.entrySizes.some(h=>h<48)))issues.push("homepage choice grid or touch target regression");
+        if(/^(?:\/(?:ja|zh-tw|ko))?\/international$/.test(path)&&(summary.pathwayCount!==5||!summary.pathwaysBeforeVisit||summary.pathwaySizes.some(h=>h<48)))issues.push("international pathway order or touch target regression");
+        if(summary.tentativeCtas)issues.push("tentative event incorrectly labelled as application");
         results.push({device,path,status:response?.status(),...summary,errors,issues});
       }catch(error){results.push({device,path,issues:[String(error).slice(0,400)]})}
       finally{await page.close();}
