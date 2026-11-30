@@ -21,6 +21,7 @@ export default async function Page({searchParams}:{searchParams:Promise<{program
        return <article key={programme} className={styles.bridge}><h2>志津川育成合宿</h2>
          <p>2027年2月6日〜7日｜小4〜中3｜募集定員30名（選手1名につき1回）</p>
          <p>早期29,800円（税込）／通常33,000円（税込）。早期価格は2026年12月6日23:59（日本時間）まで。</p>
+         <p>成人指導者の研修参加は選手用決済とは別です。<a href={miyagiPath+"#coach-development"}>指導者研修の詳細・参加希望</a>からご相談ください。</p>
          {hosted.open?<><p>現在の参加費 <strong>{hosted.amount.toLocaleString("ja-JP")}円</strong>／1名</p>
          <p>保護者氏名・連絡先、選手氏名と学年をStripeで入力できます。早割期間中はコードが自動入力されます。決済済みの方は再決済不要です。</p>
          <p>入金・参加情報をRBAが照合後、正式受付をご案内します。<a href="/ja/policies">参加規約・取消条件</a>をご確認ください。主催者都合の中止・受入不可・最終確定前の辞退・最終条件に同意できない場合は全額返金します。</p>
