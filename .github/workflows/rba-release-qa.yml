@@ -64,6 +64,9 @@ jobs:
       - name: HOME COURT Japanese + iPhone regression audit
         run: pnpm run audit:homecourt-ja
 
+      - name: Fukuoka U13 interest and schedule regression
+        run: node --test tests/fukuoka-u13-homecourt-interest.test.mjs
+
       - name: Site Japanese regression audit
         run: pnpm run audit:site-ja
       - name: Site-wide route sitemap and expired registration audit
