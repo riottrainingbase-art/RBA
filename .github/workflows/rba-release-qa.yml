@@ -173,3 +173,35 @@ jobs:
           node-version: 24
       - name: Read-only live public sitemap audit (no API or checkout calls)
         run: node audit/public-links/check.mjs --sitemap-only
+
+  browser-release-audit:
+    if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: corepack enable && corepack prepare pnpm@11.25.0 --activate
+      - run: pnpm install --frozen-lockfile
+      - name: Build the release candidate (no Vercel deployment)
+        run: pnpm exec next build
+      - name: Install isolated browser audit dependency
+        run: |
+          npm install --prefix "$RUNNER_TEMP/rba-browser-audit" --no-save --ignore-scripts playwright@1.58.2
+          "$RUNNER_TEMP/rba-browser-audit/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Read-only desktop and mobile render audit
+        run: |
+          pnpm exec next start --hostname 127.0.0.1 --port 3100 > "$RUNNER_TEMP/rba-next.log" 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 60); do
+            if curl --silent --fail http://127.0.0.1:3100/ > /dev/null; then break; fi
+            if ! kill -0 "$server_pid" 2>/dev/null; then exit 1; fi
+            sleep 1
+          done
+          curl --silent --fail http://127.0.0.1:3100/ > /dev/null
+          RBA_BROWSER_MODULE="$RUNNER_TEMP/rba-browser-audit/node_modules/playwright/index.mjs" node audit/browser-release/check.mjs
