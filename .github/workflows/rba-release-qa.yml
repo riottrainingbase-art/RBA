@@ -163,7 +163,7 @@ jobs:
           printf '%s\n' "$FILES" | xargs pnpm exec eslint
 
   production-sitemap-audit:
-    if: github.event_name == 'pull_request' && github.head_ref == 'feature/sitewide-production-safe-20261130'
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && github.event.action == 'opened' && github.head_ref == 'feature/sitewide-production-safe-20261130')
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
