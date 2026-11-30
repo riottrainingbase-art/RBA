@@ -1,5 +1,5 @@
 import { SiteFrame } from "@/components/site-frame";
-export const metadata = { title: "プライバシーポリシー | RBA" };
+export const metadata = { title: "プライバシーポリシー | RBA", alternates: { canonical: "https://riotbasketballacademy.com/ja/privacy" } };
 export default function Page(){return <SiteFrame locale="ja"><section className="inner-hero section-pad"><p className="section-index">RBA / GOVERNANCE</p><h1>プライバシーポリシー</h1><p>最終改定日：2026年11月28日</p></section><section className="principles section-pad"><article><span>01</span><h2>取扱責任者</h2><p>Riot Basketball Academy（RBA）／西尾優人</p></article>
 <article><span>02</span><h2>取得する情報</h2><p>氏名、連絡先、参加者の年齢・学年、保護者・緊急連絡先、申込・決済状況など、業務に必要な情報に限ります。健康情報は必要な範囲で保護者の同意を得て取得し、運営・安全確保以外には利用しません。カード情報は決済事業者の画面で取り扱います。</p></article>
 <article><span>03</span><h2>利用目的</h2><p>申込・本人確認、参加案内、サービス提供、安全管理、緊急連絡、決済・返金、問い合わせ対応および法令に基づく事務。</p></article>
