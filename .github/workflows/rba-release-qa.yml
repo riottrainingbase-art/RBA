@@ -148,6 +148,9 @@ jobs:
       - name: D-HUB coach cases
         run: node --test tests/dhub-coach-case-lab.test.mjs
 
+      - name: D-HUB member toolkit, free practice and network integration
+        run: node --test tests/dhub-member-toolkit.test.mjs tests/dhub-free-practice-funnel.test.mjs tests/dhub-network-integration.test.mjs
+
       - name: ESLint changed files
         if: github.event_name == 'pull_request'
         env:
