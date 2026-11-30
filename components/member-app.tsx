@@ -214,6 +214,7 @@ export function MemberApp({locale,section,userId,email,learningCount}:{locale:Lo
       <a className="rounded border border-black/15 bg-white p-4" href={locale==="ja"?appHref("home")+"#passport-title":appHref("home")+"#member-learning"}><ClipboardList/><strong className="mt-2 block">{({ja:"成長を記録",en:"Keep your journey","zh-tw":"成長紀錄",ko:"성장 기록"})[locale]}</strong></a>
       <a className="rounded border border-black/15 bg-white p-4" href={hasPaidMembership?appHref("plus"):prefix+"/journal"}><BookOpen/><strong className="mt-2 block">{({ja:"学ぶ",en:"Learn","zh-tw":"學習",ko:"배우기"})[locale]}{hasPaidMembership?" / PLUS":""}</strong></a>
     </div></section>:null}
+    {active==="calendar"&&locale==="ja"?<FukuokaU13Recruitment source="calendar"/>:null}
     {active==="calendar"&&locale==="ja"?<RegionalTournaments region={data.profile.region} settingsHref={appHref("my")}/>:null}
     {active==="home"?<details className="member-section"><summary className="cursor-pointer font-bold">{({ja:"RBAのサービス・交流・ホーム画面追加",en:"RBA services & exchange","zh-tw":"RBA服務與交流",ko:"RBA 서비스와 교류"})[locale]}</summary>
     {active==="home"&&locale==="ja"?<FukuokaU13Recruitment source="member"/>:null}
