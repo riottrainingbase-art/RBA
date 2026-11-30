@@ -77,7 +77,7 @@ const copy: Record<Locale, Copy> = {
     steps: [
       { name: "Tell us about your club", detail: "Your adult team coordinator shares age group, approximate group size, objectives, dates and budget." },
       { name: "Feasibility and written quotation", detail: "RBA checks sporting partners, coaching capacity, venue permissions, safety and any required federation approval." },
-      { name: "Sign and pay securely", detail: "Only after written terms and service conditions are agreed: the agreed advance advance payment through the official RBA Stripe account, then the balance before the programme." },
+      { name: "Sign and pay securely", detail: "Only after written terms and service conditions are agreed: the agreed advance payment through the official RBA Stripe account, then the balance before the programme." },
       { name: "Deliver and review", detail: "Deliver the agreed sport activities and provide follow-up notes to the adult team contact." },
     ],
     termsHeading: "Safeguarding and payment conditions",
@@ -115,7 +115,7 @@ const copy: Record<Locale, Copy> = {
     steps: [
       { name: "クラブの希望を確認", detail: "成人責任者から、年代・おおよその人数・希望時期・育成目的・予算を共有いただきます。" },
       { name: "条件確認と書面見積", detail: "指導体制、相手チーム、会場利用、安全管理、必要な協会承認等を確認します。" },
-      { name: "契約・前金決済", detail: "正式条件に合意後、RBA公式Stripeで契約合意した前払金を前払い。残額も実施前に精算します。" },
+      { name: "契約・前金決済", detail: "正式条件に合意後、RBA公式Stripeで書面で合意した前払金を支払い。残額も実施前に精算します。" },
       { name: "活動と振り返り", detail: "契約したスポーツ指導を実施し、成人の担当者へ振り返りを共有します。" },
     ],
     termsHeading: "安全・支払・取消条件",
@@ -153,7 +153,7 @@ const copy: Record<Locale, Copy> = {
     steps: [
       { name: "提供球隊需求", detail: "成年負責人提供年齡、人數、目標、日期與預算。" },
       { name: "確認條件並報價", detail: "確認日本球隊、教練、場地、安全與必要的體育組織程序。" },
-      { name: "簽約並預付", detail: "協議簽署及條件確認後，透過RBA官方Stripe支付合同總額the agreed advance預付款；餘額於活動前支付。" },
+      { name: "簽約並預付", detail: "協議簽署及條件確認後，透過RBA官方Stripe支付書面約定的預付款；餘額於活動前支付。" },
       { name: "實施與回顧", detail: "完成已約定的體育活動並向成年領隊提供回饋。" },
     ],
     termsHeading: "安全、付款與取消",
@@ -191,7 +191,7 @@ const copy: Record<Locale, Copy> = {
     steps: [
       { name: "팀의 목표 공유", detail: "성인 담당자가 연령, 인원, 희망 시기, 목적과 예산을 알려 줍니다." },
       { name: "가능성 검토 및 서면 견적", detail: "코치·상대 팀·시설·안전·필요한 협회 승인 등을 확인합니다." },
-      { name: "계약 및 사전 결제", detail: "서면 계약과 조건 확정 후 RBA 공식 Stripe로 합의된 선납금을 선납하고, 나머지는 시작 전에 정산합니다." },
+      { name: "계약 및 사전 결제", detail: "서면 계약과 조건 확정 후 RBA 공식 Stripe로 합의된 선납금을 납부하고, 나머지는 시작 전에 정산합니다." },
       { name: "활동과 리뷰", detail: "합의된 농구 활동을 진행하고 성인 담당자와 피드백을 공유합니다." },
     ],
     termsHeading: "안전·결제·취소 규정",
