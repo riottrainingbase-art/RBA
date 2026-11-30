@@ -84,7 +84,7 @@ export function RegionalProgram({ locale }: { locale: Locale }) {
     </section>
     {locale === "ja" ? <>
       <section className={styles.section} aria-labelledby="choose-role">
-        <p className={styles.eyebrow}>まずは、あなたに合う入口から</p>
+        <p className={styles.eyebrow}>まずは、ご希望に合わせて</p>
         <h2 id="choose-role">「参加したい」も、「一緒につくりたい」も。</h2>
         <div className={styles.choiceGrid}>
           <article id="families" className={styles.choiceCard}>
