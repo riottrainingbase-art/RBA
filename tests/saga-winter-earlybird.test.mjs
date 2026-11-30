@@ -59,3 +59,17 @@ test("expanded payment requires all five confirmed capacities and operational ga
   const webhook=readFileSync(new URL("../app/api/clinics/saga-winter-20261228/webhook/route.ts",import.meta.url),"utf8");
   assert.ok(webhook.includes("constructEvent"));assert.ok(webhook.includes('session.payment_status==="paid"'));assert.ok(webhook.includes("checkout.session.async_payment_succeeded"));assert.ok(webhook.includes("row.amount!==session.amount_total"));
 });
+
+
+test("hosted links expose ten Saga plans with bounded launch inventory and checkout after form",()=>{
+  const hosted=readFileSync(new URL("../lib/event-hosted-checkout.ts",import.meta.url),"utf8");
+  const saga=readFileSync(new URL("../app/ja/saga/page.tsx",import.meta.url),"utf8");
+  const united=readFileSync(new URL("../app/ja/international/rizehope-japan-2027/page.tsx",import.meta.url),"utf8");
+  const links=[...hosted.matchAll(/https:\/\/buy\.stripe\.com\/[A-Za-z0-9]+/g)].map(m=>m[0]);
+  assert.equal(links.length,11);assert.equal(new Set(links).size,11);
+  for(const key of Object.keys(sagaAllOffers))assert.ok(hosted.includes(key+': "https://buy.stripe.com/'));
+  for(const slot of ["28am","28pm","28eve","29am","29pm"])assert.ok(Object.values(sagaAllOffers).filter(p=>p.slots.includes(slot)).length*5<=25);
+  assert.ok(hosted.includes("prefilled_promo_code"));assert.ok(hosted.includes("2026-12-21T00:00:00+09:00"));assert.ok(hosted.includes("2026-12-07T00:00:00+09:00"));
+  assert.ok(saga.includes("STEP 2｜申込後、すぐに決済"));assert.ok(saga.includes("sagaHostedCheckoutUrl"));
+  assert.ok(united.includes("rizehopeUnitedHostedCheckoutUrl"));assert.ok(united.includes("前金全額返金"));
+});

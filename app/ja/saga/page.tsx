@@ -1,5 +1,6 @@
 import { sagaWinterOffers, sagaWinterExtendedOffers, sagaAllOffers, sagaWinterGrades, sagaWinterEarlybird, isSagaWinterEarlybirdOpen, sagaWinterDay2, isSagaExpandedEntryOpen } from "@/lib/saga-winter-2026";
 import { KyushuContact } from "@/components/kyushu-contact";
+import { sagaHostedCheckoutUrl } from "@/lib/event-hosted-checkout";
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
@@ -521,11 +522,11 @@ export default function SagaPage() {
           </div>
           <div className="homecourt-plan-grid">
             <article className="homecourt-plan-card"><CalendarDays /><span>DAY 1 / 12.28 MON</span><h3>開催決定・佐賀市内</h3><p>第1部 9:00〜12:00／基礎技術<br/>第2部 13:00〜16:00／認知・判断・ゲームスキル<br/>第3部 17:00〜19:00／シュート・実戦応用</p><p>内容は選手の年代・経験・疲労に応じて調整します。</p></article>
-            <article className="homecourt-plan-card"><CalendarDays /><span>DAY 2 / 12.29 TUE</span><h3>{sagaWinterDay2.venue}・{sagaWinterDay2.venueStatus}</h3><p>{sagaWinterDay2.address}</p><p>午前 9:00〜12:00／基礎・1対1<br/>午後 13:00〜16:00／判断・ゲーム実践<br/>施設利用枠：{sagaWinterDay2.accessWindow}（受付・撤収含む）。</p><p>{expanded?"29日単日・2日間プラン受付中。":"29日単日・2日間も申込受付中。参加枠確認後に個別決済をご案内します。"}</p><a className="button button-light" href={sagaWinterDay2.map} target="_blank" rel="noreferrer">会場地図を開く</a></article>
+            <article className="homecourt-plan-card"><CalendarDays /><span>DAY 2 / 12.29 TUE</span><h3>{sagaWinterDay2.venue}・{sagaWinterDay2.venueStatus}</h3><p>{sagaWinterDay2.address}</p><p>午前 9:00〜12:00／基礎・1対1<br/>午後 13:00〜16:00／判断・ゲーム実践<br/>施設利用枠：{sagaWinterDay2.accessWindow}（受付・撤収含む）。</p><p>{expanded?"29日単日・2日間プラン受付中。":"29日単日・2日間も申込受付中。申込後すぐにStripeで決済できます。"}</p><a className="button button-light" href={sagaWinterDay2.map} target="_blank" rel="noreferrer">会場地図を開く</a></article>
           </div>
           <h3 style={{marginTop:32}}>29日・2日間 参加プラン（税込・選手1名）</h3>
           <div className="homecourt-plan-grid">
-            {Object.entries(sagaWinterExtendedOffers).map(([key,offer])=><article className="homecourt-plan-card" key={key}><h3>{offer.label}</h3><strong>¥{(offer.amount-(earlybirdOpen?earlybirdAmount:0)).toLocaleString("ja-JP")}</strong>{earlybirdOpen&&<p>通常 ¥{offer.amount.toLocaleString("ja-JP")} ／ 早割適用価格</p>}{!expanded&&<p>申込受付中・枠確認後に決済</p>}</article>)}
+            {Object.entries(sagaWinterExtendedOffers).map(([key,offer])=><article className="homecourt-plan-card" key={key}><h3>{offer.label}</h3><strong>¥{(offer.amount-(earlybirdOpen?earlybirdAmount:0)).toLocaleString("ja-JP")}</strong>{earlybirdOpen&&<p>通常 ¥{offer.amount.toLocaleString("ja-JP")} ／ 早割適用価格</p>}{!expanded&&<p>申込受付中・事前決済</p>}</article>)}
           </div>
           {!expanded&&<p><a className="button button-dark" href="https://form.jotform.com/263273659493066">12/28・29の参加申込（全10プラン） <ArrowRight size={17}/></a></p>}
           <p>遠方からお越しの方：宿泊・交通・食事は各ご家庭で直接ご予約・お支払いください。RBA参加費には含みません。宿泊予約や交通機関の手配・代金徴収は行いません。</p>
@@ -538,8 +539,8 @@ export default function SagaPage() {
           <div className="homecourt-private-note"><ShieldCheck/><div><strong>持ち物・安全・送迎</strong><p>室内シューズ、ボール、飲料、タオル、着替え、昼食（必要な方）。保護者による送迎・休憩中の管理をお願いします。体調不良や怪我がある場合は無理をせず、事前に主催者へ相談してください。見学・駐車の詳細は個別案内します。</p></div></div>
           <div id="entry" className="homecourt-plan-card" style={{marginTop:24}}>
             <h3>12月28日・29日 申込・事前決済</h3>
-            {earlybirdOpen && <p><strong>早割は12月20日23:59（日本時間）まで。</strong> {expanded?"自動適用されます。":"個別決済画面でSAGA1000を入力してください。"} Stripeで割引後の金額をご確認ください。期限後は通常料金になります。</p>}
-            <p>保護者が選手1名ずつお申し込みください。{expanded?"Stripeで全額お支払いください。":"参加枠確認後に、RBAから申込確認番号とStripe決済リンクを個別にご案内します。"} 決済後、主催者が入金・受付を確認し、登録メールアドレスへ会場と当日の詳細をご案内します。画面に戻っただけでは入金確認済みにはなりません。満員等で受け付けられない場合は全額返金します。重複申込はせず、案内が届かない場合はお問い合わせください。</p>
+            {earlybirdOpen && <p><strong>早割は12月20日23:59（日本時間）まで。</strong> {expanded?"自動適用されます。":"Stripe決済画面でSAGA1000を入力してください。"} Stripeで割引後の金額をご確認ください。期限後は通常料金になります。</p>}
+            <p>保護者が選手1名ずつお申し込みください。{expanded?"Stripeで全額お支払いください。":"申込フォームを送信後、そのまま下の該当プランのStripe決済へ進んでください。主催者の連絡を待つ必要はありません。"} 決済後、主催者が入金・受付を確認し、登録メールアドレスへ会場と当日の詳細をご案内します。画面に戻っただけでは入金確認済みにはなりません。満員等で受け付けられない場合は全額返金します。重複申込はせず、案内が届かない場合はお問い合わせください。</p>
             <p><strong>キャンセル：</strong>12月20日まで100%、21〜24日50%、25日以降原則返金なし。返金不能な手数料・外部実費の取扱いは<a href="/ja/policies">RBA参加規約・返金方針</a>に従います。主催者都合の中止は全額返金または希望に応じ振替。法令が優先されます。</p>
             {canCheckout?<form action="/api/clinics/saga-winter-20261228/checkout" method="post" style={{display:"grid",gap:14,maxWidth:640}}>
               <input type="hidden" name="early" value={earlybirdOpen?"yes":"no"}/>
@@ -550,7 +551,15 @@ export default function SagaPage() {
               <label><input type="checkbox" name="terms" value="yes" required/> 料金・日程・キャンセル条件・<a href="/ja/policies" target="_blank" rel="noreferrer">参加規約</a>を確認し、同意します。</label>
               <p>入力した情報は決済・参加受付・安全管理・開催案内のために使用します。</p>
               <button className="button button-dark" type="submit">申込内容を確認してStripe決済へ <ArrowRight size={17}/></button>
-            </form>:<div style={{display:"grid",gap:12,maxWidth:640}}><p>各部25名。全10プランの受付を開始しています。申込後、枠を確認して個別に決済をご案内します。決済画面は申込時と同じ保護者メールと確認番号でお手続きください。</p><a className="button button-dark" href="https://form.jotform.com/263273659493066">公式参加申込フォームへ <ArrowRight size={17}/></a><p>すでにお申し込み・お支払い済みの方は再申込・再決済せず、公式LINEへご相談ください。</p></div>}
+            </form>:<div style={{display:"grid",gap:16}}>
+              <p><strong>STEP 1｜参加申込</strong>　各部25名。選手1名ずつフォームを送信してください。フォーム送信自体では請求されません。</p>
+              <a className="button button-dark" href="https://form.jotform.com/263273659493066" target="_blank" rel="noopener noreferrer">公式参加申込フォームを開く <ArrowRight size={17}/></a>
+              <p><strong>STEP 2｜申込後、すぐに決済</strong>　申込と同じプラン・保護者メール・保護者氏名・選手氏名を使用してください。{earlybirdOpen?"早割コード SAGA1000 で1,000円引き。":""} 各プラン初期5件の受付枠です。売切れ時は公式LINEへ。</p>
+              <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,230px),1fr))",gap:12}}>
+              {Object.entries(sagaAllOffers).map(([key,p])=>{const url=sagaHostedCheckoutUrl(key as keyof typeof sagaAllOffers,earlybirdOpen);return <div key={key} className="homecourt-plan-card"><strong>{p.date==="2026-12-28"?"12/28 ":""}{p.label}</strong><p>{(p.amount-(earlybirdOpen?earlybirdAmount:0)).toLocaleString("ja-JP")}円（税込）{earlybirdOpen?"／早割適用時":""}</p>{url?<a className="button button-dark" href={url}>申込後の決済へ <ArrowRight size={16}/></a>:<p>受付終了</p>}</div>})}
+              </div>
+              <p>決済完了後、入金と申込内容を照合して正式参加をご案内します。受付できない場合は全額返金します。すでにお支払い済みの方は再申込・再決済しないでください。</p>
+            </div>}
             <p style={{marginTop:16}}>お問い合わせ：<a href="mailto:riot.training.base@gmail.com">riot.training.base@gmail.com</a> ／ <a href="https://lin.ee/5l1YG8N">公式LINE</a></p>
           </div>
         </section>
