@@ -17,7 +17,7 @@ export async function POST(request:Request){
   const get=(key:string,max:number)=> (form.get(key)||"").trim().slice(0,max);
   const choice=get("plan",30);
   const expanded=isSagaExpandedEntryOpen();
-  if(process.env.SAGA_TWO_DAY_ENABLED==="true"&&!expanded)return fail("受付設定を確認中です。RBAへお問い合わせください。",503);
+  if(!expanded){const response=NextResponse.redirect(site+"/ja/saga#entry",303);response.headers.set("Cache-Control","no-store");response.headers.set("Referrer-Policy","no-referrer");return response;}
   if(!Object.hasOwn(expanded?sagaAllOffers:sagaWinterOffers,choice)) return fail("受付中の参加プランを選択してください。",400);
   const plan=sagaAllOffers[choice as keyof typeof sagaAllOffers];
   if(Date.now()>=Date.parse(plan.starts)-60*60*1000) return fail("このプランの受付は終了しました。",409);
