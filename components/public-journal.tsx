@@ -159,7 +159,9 @@ export async function PublicJournalHub({locale}:{locale:Locale}){
           <Link className="button button-light" href={journalHref(locale,"perceptual-cognitive-training-transfer-2026")}>2026 RESEARCH NOTE｜「認知トレーニング」は試合へ転移するか <ArrowRight size={17}/></Link>
         </div>:null}
       </section>:null}
-\n\n      {locale==="ja"?<section className="journal-evidence-standard section-pad">
+
+
+      {locale==="ja"?<section className="journal-evidence-standard section-pad">
         <div className="section-head"><div><p className="section-index">EDITORIAL STANDARD</p><h2>根拠があることと、RBAの考えは分けて書きます。</h2></div><p>RBA JOURNALでは、研究やガイドラインで確認できること、RBAが現場でどう解釈しているか、現時点では断定できないことを分けて掲載します。</p></div>
         <div className="journal-evidence-grid">
           <article><span>EVIDENCE</span><h3>研究・公式資料</h3><p>学術論文やFIBA/WABC、JBAなど、できる限り元の資料まで確認して掲載します。</p></article>
@@ -170,10 +172,10 @@ export async function PublicJournalHub({locale}:{locale:Locale}){
 
       {locale==="ja"?<section className="journal-clinic-bridge section-pad">
         <div className="journal-clinic-copy">
-          <p className="section-index inverse">NEXT LIVE LEARNING / 11.25</p>
+          <p className="section-index inverse">ONLINE CLINIC / 終了</p>
           <h2>シュートフォームだけ教えて、<br/>シューターは育つのか。</h2>
-          <p>11月25日、トーステン・ロイブル氏と90分。技術だけでなく、スペーシング、判断、アドバンテージ、オフボールまで含めて「試合で質の高いシュートを生み出す育成」を学びます。</p>
-          <div className="journal-clinic-facts"><span>ZOOM</span><span>日本語逐次通訳</span><span>LIVE ¥3,300</span><span>30日視聴 ¥4,400</span></div>
+          <p>11月25日に開催した、トーステン・ロイブル氏との90分のオンライン講習。技術だけでなく、スペーシング、判断、アドバンテージ、オフボールまで含めて「試合で質の高いシュートを生み出す育成」を学びました。本講習は終了しました。</p>
+          <div className="journal-clinic-facts"><span>ZOOM</span><span>日本語逐次通訳</span><span>30日視聴 ¥4,400</span><span>本講習は終了しました</span></div>
         </div>
         <div className="journal-clinic-actions">
           <strong>2026.11.25<br/><em>20:00–21:30</em></strong>
@@ -303,15 +305,15 @@ export async function PublicJournalArticle({locale,slug}:{locale:Locale;slug:str
       </div>
     </section>:post.category==="coaching"?<section className="article-learning-bridge section-pad">
       <div>
-        <p className="section-index inverse">ARTICLE → LIVE LEARNING</p>
+        <p className="section-index inverse">ARTICLE → LEARNING</p>
         <h2>読むだけで終わらせず、<br/>次の練習へ。</h2>
-        <p>11月25日のTorsten Loibl Online Clinicでは、「現代バスケットボールにおけるシューターの育成と活用」をテーマに、技術・練習設計・ゲーム戦略を90分でつなぎます。</p>
+        <p>11月25日に開催したTorsten Loibl Online Clinicでは、「現代バスケットボールにおけるシューターの育成と活用」をテーマに、技術・練習設計・ゲーム戦略を90分でつなぎました。本講習は終了しました。</p>
       </div>
       <div className="article-learning-panel">
         <span>11.25 / 20:00 JST / ZOOM</span>
-        <strong>LIVE ¥3,300</strong>
+        <strong>本講習は終了しました</strong>
         <small>日本語逐次通訳付き</small>
-        <Link className="button button-member" href="/ja/events/torsten-loibl-online-clinic">オンライン講習を見る <ArrowRight size={17}/></Link>
+        <Link className="button button-member" href="/ja/events/torsten-loibl-online-clinic">講習の詳細を見る <ArrowRight size={17}/></Link>
       </div>
     </section>:<section className="article-learning-bridge section-pad">
       <div>
