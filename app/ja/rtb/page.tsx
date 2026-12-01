@@ -3,6 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { GrowthClickTracking } from "@/components/growth-click-tracking";
 import styles from "./performance.module.css";
+import { rtbStaff } from "./staff";
 
 export const metadata: Metadata = {
   title: { absolute: "RTB BASKETBALL PERFORMANCE｜バスケットボールのためのS&C｜仙台・全国" },
@@ -28,6 +29,12 @@ const methods = [
   ["TRANSFER","競技を考える","加速・減速・着地など、バスケットボールで必要な力発揮を意識する。"],
   ["REVIEW","見直す","実施状況と測定結果から次の計画を調整する。"],
 ];
+const evidence = [
+  {title:"育成年代のレジスタンストレーニング",text:"年齢だけでなく成長・運動経験・技術習熟度を考慮し、適切な監督の下で負荷を段階的に調整します。",reference:"NSCA · Youth Resistance Training / Long-Term Athletic Development",href:"https://www.nsca.com/about-us/position-statements/"},
+  {title:"長期的なアスリート育成",text:"早期の専門化や短期的な成果だけを優先せず、健康、運動技能、回復、発育を含めた長期的な計画を重視します。",reference:"IOC consensus statement on youth athletic development (2015)",href:"https://doi.org/10.1136/bjsports-2015-094962"},
+  {title:"ジャンプ・加速・方向転換",text:"筋力トレーニングと適切なプライオメトリクスを組み合わせ、競技で求められる身体能力を育てます。事前に決めた方向転換テストと判断を伴う競技中のアジリティは区別します。",reference:"Zhou et al. (2024) · systematic review and meta-analysis",href:"https://pubmed.ncbi.nlm.nih.gov/39376898/"},
+  {title:"傷害リスクを低減する取り組み",text:"筋力、バランス、着地、減速を含む多要素の神経筋トレーニングを検討します。研究の質・対象・実施条件には差があり、特定の傷害が起きないことを保証するものではありません。",reference:"Neuromuscular warmups in basketball · systematic review (2021)",href:"https://pubmed.ncbi.nlm.nih.gov/34529179/"}
+] as const;
 const faq = [
   ["今のチームを辞める必要はありますか？","ありません。所属チームの活動を続けながら身体能力開発を相談できます。RBAの会員登録や大会参加も必須ではありません。"],
   ["自宅でもできますか？","利用できる設備や経験を確認し、安全に実施できる内容と提供方法を相談します。高負荷の運動には適切な設備と監督が必要です。"],
@@ -37,6 +44,8 @@ const faq = [
   ["運動が初めてでも大丈夫ですか？","運動経験と目的に合わせて無理のない内容を相談できます。一般の方も対象です。"],
   ["予約変更・休会はできますか？","契約・予約の条件に沿って個別にご案内します。変更の希望はRTB受付へお知らせください。"],
   ["未成年でも利用できますか？","保護者の同意を確認し、年齢・運動経験・安全な実施環境に合わせて指導します。"],
+  ["すぐにジャンプ力が上がりますか？","特定の数値や期間での成果を保証することはできません。成長、練習量、運動経験、測定誤差を考慮して長期的に評価します。"],
+  ["オンラインでは動画教材だけが届くのですか？","オンラインは相談受付段階です。指導者による評価、負荷調整、フィードバックの範囲を契約前に明示し、動画教材だけで代替できない内容を区別します。"],
   ["怪我や痛みがある場合は？","医療行為や診断は行いません。痛みや負傷、運動制限がある場合は医療機関に相談し、必要に応じて運動の可否を確認してください。"],
 ];
 
@@ -46,7 +55,7 @@ export default function RTBPage() {
     <a className={styles.skip} href="#rtb-content">本文へ移動</a>
     <header className={styles.header}>
       <a className={styles.wordmark} href="/ja/rtb"><strong>RTB</strong><span>RIOT TRAINING BASE</span></a>
-      <nav aria-label="RTB ナビゲーション"><a href="#concept">コンセプト</a><a href="#services">トレーニング</a><a href="#trainer">トレーナー</a><a href="#pricing">料金</a><a href="#faq">Q&A</a><Link href="/ja">RBA ↗</Link></nav>
+      <nav aria-label="RTB ナビゲーション"><a href="#concept">コンセプト</a><a href="#services">トレーニング</a><a href="#evidence">指導根拠</a><a href="#trainer">トレーナー</a><a href="#pricing">料金</a><a href="#faq">Q&A</a><Link href="/ja">RBA ↗</Link></nav>
       <a className={styles.headerCta} href={individual} data-growth-id="rtb-header-enquiry">無料相談 ↗</a>
     </header>
     <main id="rtb-content" className={styles.main}>
@@ -56,14 +65,14 @@ export default function RTBPage() {
           <h1>BUILT FOR<br/>THE GAME<span>.</span></h1>
           <h2>バスケットボールのための、<br/>身体能力開発。</h2>
           <p>より速く動く。より強く踏み込む。適切に減速する。<br className={styles.desktopBreak}/>競技の中で自分の能力を発揮するために、身体を段階的に鍛える。</p>
-          <div className={styles.actions}><a className={styles.light} href="#services">自分に合う指導を探す ↓</a><a className={styles.outline} href={team} data-growth-id="rtb-hero-team">チーム・学校の相談 ↗</a></div>
+          <div className={styles.actions}><a className={styles.light} href="#services">トレーニング・料金を見る ↓</a><a className={styles.outline} href={team} data-growth-id="rtb-hero-team">チーム・学校の相談 ↗</a></div>
         </div>
         <div className={styles.heroPanel} aria-hidden="true"><span>RTB / PERFORMANCE</span><div className={styles.court}><i/><b/><em/></div><strong>STRENGTH<br/>SPEED<br/>POWER</strong><span>DEVELOPMENT IS A PROCESS.</span></div>
       </section>
       <section className={styles.manifesto} id="concept">
         <p className={styles.eyebrow}>OUR PURPOSE</p>
         <h2>身体能力の成長を、<br/>偶然にしない。</h2>
-        <p>トレーニングは疲れるためのものではありません。競技の特性と選手の状態を理解し、必要な刺激を適切な量で積み重ねること。RTBは長期的な育成を大切にします。</p>
+        <p>競技に必要な能力を理解し、選手の現在地から計画を立てる。運動の量や疲労感ではなく、目的に合う刺激と回復を重視します。研究知見、指導者の判断、本人の目標と環境を照らし合わせ、長期的な成長を支えます。</p>
       </section>
       <section className={styles.section} id="services">
         <div className={styles.sectionHead}><p className={styles.eyebrow}>01 / SERVICES</p><h2>目的から選ぶ。</h2><p>仙台での指導から全国の選手・チームまで。まずは希望する指導をお聞かせください。</p></div>
@@ -75,6 +84,11 @@ export default function RTBPage() {
         <div className={styles.methodGrid}>{methods.map(([en,ja,desc],i)=><article key={en}><span>0{i+1}</span><h3>{en}</h3><strong>{ja}</strong><p>{desc}</p></article>)}</div>
         <p className={styles.note}>漸進性過負荷、個別性、回復を考慮し、競技練習と両立させます。成果には個人差があります。</p>
       </section>
+      <section className={styles.science} id="evidence">
+        <div className={styles.sectionHead}><p className={styles.eyebrow}>THE SCIENCE OF TRAINING</p><h2>根拠を、指導に。</h2><p>研究で得られた知見を、選手の年齢・経験・競技環境に合わせて実践へ落とし込みます。研究結果をそのまま個人の成果として約束することはありません。</p></div>
+        <div className={styles.scienceRows}>{evidence.map((item,i)=><article key={item.href}><span className={styles.index}>0{i+1}</span><div><h3>{item.title}</h3><p>{item.text}</p><a href={item.href} target="_blank" rel="noopener noreferrer">{item.reference} ↗</a></div></article>)}</div>
+        <div className={styles.standard}><h3>評価と記録の原則</h3><p>目的に合う測定項目を選び、測定条件と機材を記録。小さな変化は測定誤差や発育の影響と区別し、結果は選手本人への説明と次の計画に使用します。機材や実施可能項目は事前に確認します。</p><p>医療診断、傷害の完全予防、競技成績の保証は行いません。痛みや負傷のある場合は医療機関への相談を優先します。</p></div>
+      </section>
       <section className={styles.section}>
         <div className={styles.sectionHead}><p className={styles.eyebrow}>RIOT / ONE PHILOSOPHY, DIFFERENT EXPERTISE</p><h2>コートと、トレーニングをつなぐ。</h2><p>育成を共通の理念としながら、RBAとRTBは異なる専門サービスを提供します。</p></div>
         <div className={styles.serviceGrid}>
@@ -85,11 +99,11 @@ export default function RTBPage() {
       </section>
       <section className={styles.section} id="trainer">
         <div className={styles.sectionHead}><p className={styles.eyebrow}>03 / THE PEOPLE BEHIND RTB</p><h2>人を育てる、指導者であること。</h2></div>
-        <div className={styles.profile}>
-          <div className={styles.profileImage}><Image src="/media/founder/masato-nishio-on-court.webp" alt="コートで指導する西尾優人" width={900} height={700} sizes="(max-width: 700px) 100vw, 45vw" /></div>
-          <div className={styles.profileText}><p className={styles.eyebrow}>FOUNDER / STRENGTH &amp; CONDITIONING</p><h3>西尾 優人</h3><p className={styles.roman}>MASATO NISHIO</p><p className={styles.credential}>NSCA-CPT / S&amp;Cコーチ</p><p>Riot Training Base代表、Riot Basketball Academy主宰。バスケットボールの選手経験と指導経験を生かし、競技の理解と身体能力開発を結びつける指導を行う。</p><p>RTBでは評価・プログラム設計・指導基準の整備を担います。担当者と実施形式は予約時にご案内します。</p><Link className={styles.textLink} href="/ja/about">経歴・RBAの活動を読む ↗</Link></div>
-        </div>
-        <div className={styles.staff}><div><p className={styles.eyebrow}>OUR TEAM / STAFF</p><h3>共通の指導基準を大切に。</h3><p>初回相談からプログラム設計、トレーニング、予約・連絡まで、責任を持って対応します。現在公開している担当者は西尾優人です。</p></div><div><h4>指導・プログラム監修</h4><p>西尾優人 / NSCA-CPT</p><h4>予約・会員サポート</h4><p>RTB受付窓口<br/><a href="mailto:riot.training.base@gmail.com">riot.training.base@gmail.com</a></p></div></div>
+        <div className={styles.roster}>{rtbStaff.filter(person=>person.published).map(person=><article className={styles.profile} key={person.id}>
+          {person.photo && <div className={styles.profileImage}><Image src={person.photo} alt={person.photoAlt || "トレーナー紹介"} width={900} height={700} sizes="(max-width: 700px) 100vw, 45vw" /></div>}
+          <div className={styles.profileText}><p className={styles.eyebrow}>{person.role}</p><h3>{person.name}</h3><p className={styles.roman}>{person.roman}</p><p className={styles.credential}>{person.credentials.join(" / ")}</p><p>{person.biography}</p>{person.id==="masato-nishio"&&<Link className={styles.textLink} href="/ja/about">経歴・RBAの活動を読む ↗</Link>}</div>
+        </article>)}</div>
+        <div className={styles.staff}><div><p className={styles.eyebrow}>COACHING &amp; MEMBER SUPPORT</p><h3>指導と、日々のサポート。</h3><p>担当トレーナー、指導形式、予約条件は事前にご案内します。</p></div><div><h4>予約・会員サポート</h4><p>RTB受付窓口<br/><a href="mailto:riot.training.base@gmail.com">riot.training.base@gmail.com</a></p></div></div>
       </section>
       <section className={styles.pricing} id="pricing">
         <div className={styles.sectionHead}><p className={styles.eyebrow}>04 / PRICING &amp; RESERVATIONS</p><h2>まずは、今の自分を知る。</h2><p>初めての方は、無料相談または身体の状態を確認するMOVE CHECK 90から。入会を前提にした相談ではありません。</p></div>
