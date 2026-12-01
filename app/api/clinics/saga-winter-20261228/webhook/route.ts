@@ -6,10 +6,28 @@ import {sagaAdmin} from "@/lib/saga-winter-server";
 export const dynamic="force-dynamic";
 export async function POST(request:Request){
   const key=process.env.STRIPE_SECRET_KEY,secret=process.env.SAGA_WEBHOOK_SECRET,signature=request.headers.get("stripe-signature"),admin=sagaAdmin();
-  if(!key||!secret||!admin)return NextResponse.json({error:"not_configured"},{status:503});
+  if(!key||!key.startsWith("sk_live_")||!secret||!admin)return NextResponse.json({error:"not_configured"},{status:503});
   if(!signature)return NextResponse.json({error:"signature_required"},{status:400});
   const stripe=new Stripe(key);let event:Stripe.Event;
   try{event=stripe.webhooks.constructEvent(await request.text(),signature,secret);}catch{return NextResponse.json({error:"invalid_signature"},{status:400});}
+  if(!event.livemode||(event.account&&event.account!=="acct_1UGdxZRXDnnSs6XN"))return NextResponse.json({error:"wrong_account_or_mode"},{status:422});
+  // Subsequent refunds/disputes are review events, never an automatic seat release or a new invoice.
+  if(["charge.refunded","charge.dispute.created","charge.dispute.updated","charge.dispute.closed"].includes(event.type)){
+    try{
+      const obj=event.data.object as Stripe.Charge|Stripe.Dispute;
+      const charge=event.type==="charge.refunded"?obj as Stripe.Charge:await stripe.charges.retrieve(typeof (obj as Stripe.Dispute).charge==="string"?(obj as Stripe.Dispute).charge as string:((obj as Stripe.Dispute).charge as Stripe.Charge).id);
+      const piId=typeof charge.payment_intent==="string"?charge.payment_intent:charge.payment_intent?.id;
+      if(!piId)return NextResponse.json({received:true});
+      const intent=await stripe.paymentIntents.retrieve(piId);
+      if(intent.metadata.event!==sagaWinterEarlybird.event||intent.metadata.ledger_version!=="saga-v2")return NextResponse.json({received:true});
+      const ref=intent.metadata.registration_ref;
+      if(!ref||!charge.livemode||charge.currency!=="jpy")return NextResponse.json({error:"invalid_review_event"},{status:422});
+      const {data:row,error}=await admin.from("saga_winter_applications").select("id,stripe_payment_intent_id").eq("id",ref).maybeSingle();
+      if(error||!row||row.stripe_payment_intent_id!==piId)return NextResponse.json({error:"review_event_unmatched"},{status:503});
+      const {error:saveError}=await admin.from("saga_winter_applications").update({payment_review_required:true,refunded_amount:charge.amount_refunded,stripe_charge_id:charge.id}).eq("id",ref).eq("stripe_payment_intent_id",piId);
+      return saveError?NextResponse.json({error:"review_save_failed"},{status:503}):NextResponse.json({received:true});
+    }catch{return NextResponse.json({error:"review_unavailable"},{status:503});}
+  }
   if(!["checkout.session.completed","checkout.session.async_payment_succeeded","checkout.session.async_payment_failed","checkout.session.expired"].includes(event.type))return NextResponse.json({received:true});
   const session=event.data.object as Stripe.Checkout.Session;
   if(session.metadata?.event!==sagaWinterEarlybird.event||session.metadata?.ledger_version!=="saga-v2")return NextResponse.json({received:true});
@@ -22,6 +40,7 @@ export async function POST(request:Request){
   const paid=session.payment_status==="paid"&&["checkout.session.completed","checkout.session.async_payment_succeeded"].includes(event.type);
   const terminal=event.type==="checkout.session.expired"?"expired":event.type==="checkout.session.async_payment_failed"?"failed":null;
   if(!paid&&!terminal)return NextResponse.json({received:true});
+  let verifiedChargeId:string|null=null;
   if(paid){
     const piId=typeof session.payment_intent==="string"?session.payment_intent:null;
     if(!piId||session.customer_details?.email?.toLowerCase()!==row.email.toLowerCase())return NextResponse.json({error:"payment_identity_mismatch"},{status:422});
@@ -29,11 +48,12 @@ export async function POST(request:Request){
       const intent=await stripe.paymentIntents.retrieve(piId,{expand:["latest_charge"]});
       const charge=intent.latest_charge;
       if(!intent.livemode||intent.status!=="succeeded"||intent.currency!=="jpy"||intent.amount_received!==row.amount||intent.metadata.registration_ref!==row.id||intent.metadata.plan!==row.plan||!charge||typeof charge==="string"||!charge.paid||charge.status!=="succeeded"||charge.amount!==row.amount||charge.currency!=="jpy"||charge.refunded||charge.amount_refunded!==0||charge.disputed)return NextResponse.json({error:"payment_verification_failed"},{status:422});
+      verifiedChargeId=charge.id;
     }catch{return NextResponse.json({error:"payment_verification_unavailable"},{status:503});}
   }
   if(paid&&row.status!=="open")return NextResponse.json({error:"state_conflict"},{status:503});
   if(row.status!=="open")return NextResponse.json({received:true});
-  const update=paid?{status:"paid",paid_at:new Date().toISOString(),stripe_payment_intent_id:typeof session.payment_intent==="string"?session.payment_intent:null}:{status:terminal};
+  const update=paid?{status:"paid",paid_at:new Date(event.created*1000).toISOString(),stripe_charge_id:verifiedChargeId,stripe_payment_intent_id:typeof session.payment_intent==="string"?session.payment_intent:null}:{status:terminal};
   const {error:saveError}=await admin.from("saga_winter_applications").update(update).eq("id",row.id).eq("status","open");
   return saveError?NextResponse.json({error:"save_failed"},{status:503}):NextResponse.json({received:true});
 }
