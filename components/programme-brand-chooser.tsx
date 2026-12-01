@@ -1,4 +1,3 @@
-import Link from "next/link";
 import type { Locale } from "./site-frame";
 import { kindHref, kindLabels } from "./programme-categories";
 import styles from "./programme-brand-chooser.module.css";
@@ -13,6 +12,6 @@ export function ProgrammeBrandChooser({locale,compact=false}:{locale:Locale;comp
  const items=[{id:"clinic",name:"RBA CLINIC",url:kindHref(locale,"clinic")},{id:"camp",name:"RBA DEVELOPMENT CAMP",url:kindHref(locale,"camp")},{id:"backbone",name:"BACKBONE 3×3",url:"/backbone"},{id:"united",name:"RBA UNITED",url:prefix+"/united"}] as const;
  return <section className={styles.section} data-programme-brands aria-label={c.heading}>
  <div className={styles.head}><p className={styles.kicker}>RBA / CHOOSE YOUR GAME</p><h2>{c.heading}</h2><p>{c.intro}</p></div>
- <div className={styles.grid}>{items.slice(0,compact?2:4).map((item,i)=><article className={styles.card} data-brand={item.id} key={item.id}><span className={styles.index}>0{i+1} / {kindLabels[locale][item.id]}</span><span className={styles.wordmark}>{item.name}<span>.</span></span><h3>{c.cards[i][0]}</h3><p>{c.cards[i][1]}</p><Link className={styles.cta} href={item.url}>{c.cards[i][2]} <span aria-hidden="true">↗</span></Link></article>)}</div>
+ <div className={styles.grid}>{items.slice(0,compact?2:4).map((item,i)=><article className={styles.card} data-brand={item.id} key={item.id}><span className={styles.index}>0{i+1} / {kindLabels[locale][item.id]}</span><span className={styles.wordmark}>{item.name}<span>.</span></span><h3>{c.cards[i][0]}</h3><p>{c.cards[i][1]}</p><a className={styles.cta} href={item.url}>{c.cards[i][2]} <span aria-hidden="true">↗</span></a></article>)}</div>
  <p className={styles.note}>{c.note}</p></section>;
 }
