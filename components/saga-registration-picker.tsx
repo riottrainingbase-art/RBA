@@ -27,14 +27,14 @@ export function SagaRegistrationPicker({groups,formUrl,early}:{groups:Group[];fo
     </fieldset>
     <div className={styles.panel} aria-live="polite" data-selected-summary>
       <p className={styles.step}>3. 申込フォームへ（この時点では支払い不要）</p>
-      {!plan?<><p>上から参加プランを選ぶと料金を確認できます。すでに希望が決まっている方はフォームへ直接進めます。</p><a className={styles.primary} href={formUrl} data-selected-application>参加申込フォームへ進む</a></>:<>
+      {!plan?<><p>上から参加プランを選ぶと料金を確認できます。すでに希望が決まっている方はフォームへ直接進めます。</p><a className={styles.primary} href={formUrl} data-direct-application>参加申込フォームへ進む</a></>:<>
         <h3>{group.title}／{plan.name}</h3>
         <p className={styles.small}>{plan.time}・選手1名（税込）</p>
         <div className={styles.total}><span>参加費{early?"（早割適用時）":""}</span><strong>{yen(plan.price)}</strong></div>
         <p>フォームで同じ日程・プランを選び、選手・保護者の情報を入力してください。</p>
         <a className={styles.primary} href={formUrl} data-selected-application>このプランで申込フォームへ</a>
         <p><strong>① フォーム送信　② RBAから決済メール　③ お支払い・参加確定</strong></p>
-        <p className={styles.small}>申込は選手1名につき1回。決済メールが届くまでお待ちください。支払済みの方は再決済不要です。</p>
+        <p className={styles.small}>申込は選手1名につき1回。申込確認番号が届くまでお支払いは不要です。支払済みの方は再決済不要です。</p>
         {early&&<p className={styles.small}>早割は12月20日23:59まで。決済メールの案内に従い、Stripe画面で早割コード SAGA1000 と割引後の金額をご確認ください。</p>}
       </>}
     </div>
