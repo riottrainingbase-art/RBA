@@ -6,11 +6,11 @@ const base = new URL("http://127.0.0.1:3100");
 const locales = ["", "/ja", "/zh-tw", "/ko"];
 const routes = [
   ...locales.flatMap(l=>[l||"/",l+"/international",l+"/international/japan-experience",l+"/international/partner-with-us",l+"/international/japan-court-exchange",l+"/schedule",l+"/opportunities",l+"/my-homecourt"]),
-  "/ja/clinic-request","/ja/d-hub","/ja/d-hub/coaches","/d-hub","/ja/united","/ja/store","/ja/payments",
+  "/backbone","/backbone/chiba","/ja/clinic-request","/ja/d-hub","/ja/d-hub/coaches","/d-hub","/ja/united","/ja/store","/ja/payments",
   "/ja/my-homecourt/fukuoka-u13-2027","/ja/events/aichi-clinic-2027",
   "/ja/events/kagoshima-clinic-2026-11-29","/international/rizehope-japan-2027","/ja/saga","/ja/international/rizehope-japan-2027"
 ];
-const focusedRoutes=["/ja","/ja/international","/ja/international/japan-experience","/ja/schedule","/ja/opportunities","/ja/d-hub","/ja/d-hub/coaches","/d-hub","/ja/saga","/ja/international/rizehope-japan-2027"];
+const focusedRoutes=["/backbone","/backbone/chiba","/ja","/ja/international","/ja/international/japan-experience","/ja/schedule","/ja/opportunities","/ja/d-hub","/ja/d-hub/coaches","/d-hub","/ja/saga","/ja/international/rizehope-japan-2027"];
 const screenshotDir=process.env.RBA_VISUAL_PREVIEW_DIR;
 if(screenshotDir)await mkdir(screenshotDir,{recursive:true});
 const browser = await chromium.launch({headless:true});
@@ -84,6 +84,19 @@ try{
         if(path==="/ja/international/rizehope-japan-2027"&&(summary.h1!==1||!summary.eventRoot||summary.eventPayments!==2||summary.eventPaymentSizes.some(h=>h<44)||summary.eventChoiceCount!==3||summary.eventChoiceSizes.some(h=>h<44)))issues.push("RIZEHOPE audience navigation or payment touch target regression");
         if(path==="/ja/schedule"&&(!summary.publicCalendar||summary.publicCalendar.monthLinks<5||!summary.publicCalendar.fukuoka||!summary.publicCalendar.janHold||summary.publicCalendar.janHoldLinks||summary.publicCalendar.fukuokaLinks||!summary.publicCalendar.jan16||!summary.publicCalendar.jan17||!summary.publicCalendar.korea||summary.publicCalendar.koreaLinks||summary.publicCalendar.overseasOutlook!==2))issues.push("Public calendar dates, month navigation or tentative payment safety regression");
         if(path==="/ja/international/rizehope-japan-2027"&&(!summary.festivalPaths||!summary.festivalPaths.sponsor||!summary.festivalPaths.vendor||!summary.festivalPaths.dance||!summary.festivalPaths.goods||!summary.festivalPaths.spectators||summary.festivalPaths.inquiryPayments!==0||!summary.festivalPaths.domestic||!summary.festivalPaths.individual))issues.push("Festival inquiry/payment pathway regression");
+        if(path==="/backbone/chiba"){
+          const text=await page.locator("main").innerText();
+          if(summary.h1!==1||!text.includes("2027年2月21日")||!text.includes("神崎町立神崎中学校体育館")||!text.includes("6,600")||!text.includes("正式申込・決済は準備中"))issues.push("Chiba event identity or disabled-payment state");
+          if(await page.locator('form, a[href^="https://buy.stripe.com/"], a[href^="https://checkout.stripe.com/"]').count())issues.push("Chiba checkout exposed without release approval");
+          if(await page.locator('.chiba-sticky a[href="#entry"]').count()!==1)issues.push("Chiba sticky entry link");
+          const motion=page.getByRole("button",{name:"モーションを停止",exact:true});
+          if(await motion.count()===1){await motion.click();if(await page.getByRole("button",{name:"モーションを再生",exact:true}).count()!==1)issues.push("Chiba motion pause failed");}
+          if(await page.getByRole("button",{name:"▶ BEATを再生",exact:true}).count()!==1)issues.push("Chiba sound control absent");
+        }
+        if(path==="/backbone"){
+          const text=await page.locator("body").innerText();
+          if(!text.includes("2027年2月21日")||text.includes("2026.10.25"))issues.push("BACKBONE stale featured event");
+        }
         if(summary.tentativeCtas)issues.push("tentative event incorrectly labelled as application");
         if(screenshotDir&&["desktop","mobile"].includes(device)&&focusedRoutes.includes(path)&&response?.status()===200){
           const name=path.slice(1).replaceAll("/","-")||"home";
