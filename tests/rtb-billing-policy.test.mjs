@@ -7,3 +7,13 @@ test("subscription events identify only actual subscription objects",()=>{assert
 test("subscription must have exact single recurring price and currency",()=>{assert.equal(classifySubscription({items:{data:[item],has_more:false}},prices),"base");assert.equal(classifySubscription({items:{data:[item],has_more:true}},prices),"unrecognized");assert.equal(classifySubscription({items:{data:[{...item,quantity:2}],has_more:false}},prices),"unrecognized");assert.equal(classifySubscription({items:{data:[{...item,price:{...item.price,unit_amount:1}}],has_more:false}},prices),"unrecognized");assert.equal(classifySubscription({items:{data:[item,item],has_more:false}},prices),"unrecognized")});
 
 test("ignore unrelated RBA prices even if amount matches",()=>{assert.equal(classifySubscription({items:{data:[{...item,price:{...item.price,metadata:{business_unit:"RBA"}}}],has_more:false}},prices),"unrecognized")});
+
+test("recognizes exactly five RTB monthly plans and rejects other identifiers",()=>{
+ for(const [id,amount] of [["base",3300],["performance",8800],["athlete-2",7700],["athlete-4",13200],["athlete-8",24200]]){
+ const p={id,priceId:"price_"+id,amount};
+ const row={...item,price:{...item.price,id:p.priceId,unit_amount:amount,metadata:{business_unit:"RTB",rtb_plan:id}}};
+ assert.equal(classifySubscription({items:{data:[row],has_more:false}},[p]),id);
+ assert.equal(classifySubscription({items:{data:[row],has_more:false}},[p,p]),"unrecognized");
+ }
+ const unknown={id:"other",priceId:"price_other",amount:3300};assert.equal(classifySubscription({items:{data:[{...item,price:{...item.price,id:unknown.priceId,metadata:{business_unit:"RTB",rtb_plan:"other"}}}],has_more:false}},[unknown]),"unrecognized");
+});
