@@ -24,7 +24,6 @@ export async function SimpleJapaneseHome() {
               <a className={styles.secondary} href="/ja/coaches">指導者の学び</a>
               <a className={styles.secondary} href="/ja/international">海外交流</a>
               <a className={styles.secondary} href="/ja/my-homecourt">MY HOME COURT</a>
-              <a className={styles.secondary} href="/ja/rtb" data-growth-id="home-rtb-performance">身体能力開発・S&C</a>
               <a className={styles.secondary} href="/ja/partners">協賛・連携</a>
             </nav>
           </header>

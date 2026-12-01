@@ -62,6 +62,9 @@ jobs:
       - name: TypeScript
         run: pnpm exec tsc --noEmit --pretty false
 
+      - name: RTB verified checkout and billing policy unit tests
+        run: node --experimental-strip-types --test tests/rtb-checkout-policy.test.mjs tests/rtb-billing-policy.test.mjs
+
       - name: HOME COURT Japanese + iPhone regression audit
         run: pnpm run audit:homecourt-ja
 

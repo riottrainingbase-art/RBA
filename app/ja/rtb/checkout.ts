@@ -1,10 +1,11 @@
 import "server-only";
 import { isDedicatedRtbAccount, verifiedRtbMonthlyUrl } from "./checkout-policy";
 import type { RtbPlan } from "./catalog";
+import {rtbDataConfig} from "./data";
 type ApprovedTerms={url:string;cancelRule:string;startRule:string};
 export function approvedRtbTerms():ApprovedTerms|null{
  const url=process.env.RTB_APPROVED_TERMS_URL||"",cancelRule=process.env.RTB_APPROVED_CANCELLATION_TEXT?.trim()||"",startRule=process.env.RTB_APPROVED_SERVICE_START_TEXT?.trim()||"";
- if(process.env.RTB_CHECKOUT_ENABLED!=="true"||process.env.RTB_WEBHOOK_ENABLED!=="true"||process.env.RTB_WEBHOOK_READY!=="true"||process.env.RTB_DATA_ENABLED!=="true"||!cancelRule||!startRule)return null;
+ if(process.env.RTB_CHECKOUT_ENABLED!=="true"||process.env.RTB_WEBHOOK_ENABLED!=="true"||process.env.RTB_WEBHOOK_READY!=="true"||!rtbDataConfig()||!(process.env.RTB_STRIPE_WEBHOOK_SECRET||"").startsWith("whsec_")||!cancelRule||!startRule)return null;
  try{const u=new URL(url);if(u.origin!=="https://riotbasketballacademy.com"||!u.pathname.startsWith("/ja/rtb/terms")||u.search||u.hash)return null;}catch{return null;}
  return {url,cancelRule,startRule};
 }
