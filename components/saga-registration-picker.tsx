@@ -48,7 +48,7 @@ export function SagaRegistrationPicker({groups,formUrl,early,direct=false}:{grou
         {early&&<p className={styles.small}>早割は12月20日23:59まで。対象の個別決済リンクには早割コード SAGA1000 を事前入力してご案内します。Stripe画面で割引後の金額を確認してからお支払いください。</p>}</>}
       </>}
     </div>
-    <div className={styles.panel}><h3>すでに申し込んだ方へ</h3><p>再登録は不要です。届いた個別メールのお支払いボタンをご利用ください。決済画面ではメール記載の申込確認番号も入力してください。案内が届かない、プラン変更、支払済みの場合は公式窓口へ。支払済みの方は再決済不要です。</p><a className={styles.secondary} href="mailto:riot.training.base@gmail.com?subject=佐賀WINTER%20CLINIC%20申込・決済確認">申込・決済の問い合わせ</a></div>
+    <div className={styles.panel}><h3>すでに申し込んだ方へ</h3><p>{direct?"再登録は不要です。旧決済リンクは使用せず、RBA公式窓口で既存の申込・お支払い状況をご確認ください。":"再登録は不要です。届いた個別メールのお支払いボタンをご利用ください。決済画面ではメール記載の申込確認番号も入力してください。案内が届かない、プラン変更、支払済みの場合は公式窓口へ。"}支払済みの方は再決済不要です。</p><a className={styles.secondary} href="mailto:riot.training.base@gmail.com?subject=佐賀WINTER%20CLINIC%20申込・決済確認">申込・決済の問い合わせ</a></div>
     <details data-all-plans><summary>全10プランの料金一覧</summary>
       {groups.map(g=><div className={styles.group} key={g.title}><h3>{g.title}</h3>{g.plans.map(p=><div className={styles.plan} key={p.key}><div><strong>{p.name}</strong><span className={styles.time}>{p.time}</span></div><span className={styles.price}><strong>{yen(p.price)}</strong>{early&&<del>通常 {yen(p.regular)}</del>}</span>{p.open?<span className={styles.small}>{direct?"空きは決済前に確認":"空きは申込後確認"}</span>:<span>受付終了</span>}</div>)}</div>)}
       <p>{direct?"ご希望のプランを選び、そのままお支払いへ進んでください。":"ご希望のプランを選び、申込フォームへ。決済は個別案内後です。"}</p>
