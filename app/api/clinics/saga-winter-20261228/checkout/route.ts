@@ -4,7 +4,6 @@ import { sagaAllOffers, sagaWinterGrades, sagaWinterEarlybird, isSagaWinterEarly
 import { sagaAdmin } from "@/lib/saga-winter-server";
 export const dynamic = "force-dynamic";
 const site = "https://riotbasketballacademy.com";
-const page = "/ja/saga#next";
 const headers = {"Cache-Control":"private, no-store","Content-Type":"text/plain; charset=utf-8","Referrer-Policy":"no-referrer"};
 const fail = (message:string,status:number) => new NextResponse(message,{status,headers});
 export async function GET(){return fail("申込フォームからお手続きください。",405);}
@@ -54,7 +53,7 @@ export async function POST(request:Request){
       line_items:[{quantity:1,price_data:{currency:"jpy",unit_amount:plan.amount,tax_behavior:"inclusive",product_data:{name:"RBA 佐賀・福岡 WINTER CLINIC｜"+(plan.date==="2026-12-28"?"12月28日｜":"")+plan.label,description:"選手1名・税込。宿泊、食事、交通費は含みません。会場詳細は受付確認後にご案内。"+(expanded?"":"29日は対象外。")}}}],
       ...(earlybirdOpen ? {discounts:[{promotion_code:sagaWinterEarlybird.promotionId}]} : {}),
       
-      metadata,payment_intent_data:{metadata},success_url:site+"/ja/saga?checkout=returned#entry",cancel_url:site+page,
+      metadata,payment_intent_data:{metadata,receipt_email:email},success_url:site+"/ja/saga/complete?session_id={CHECKOUT_SESSION_ID}",cancel_url:site+"/ja/saga/complete?status=cancelled",
       ...(expanded?{expires_at:Math.floor(Date.now()/1000)+3600}:{}),
     },{idempotencyKey:expanded?`saga-v2-${registrationId}`:ref});
     if(expanded&&admin){
