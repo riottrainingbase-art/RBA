@@ -1,5 +1,5 @@
 import "server-only";
-import { isDedicatedRtbAccount, verifiedRtbMonthlyUrl } from "./checkout-policy";
+import { isApprovedRtbMerchant, verifiedRtbMonthlyUrl } from "./checkout-policy";
 import type { RtbPlan } from "./catalog";
 import {rtbDataConfig} from "./data";
 type ApprovedTerms={url:string;cancelRule:string;startRule:string};
@@ -17,7 +17,7 @@ async function stripeGet<T>(path:string,key:string):Promise<T>{
 export async function verifiedRtbCheckout(plan:RtbPlan):Promise<string|null>{
  if(!approvedRtbTerms()||process.env[plan.readyEnv]!=="true")return null;
  const accountId=process.env.RTB_STRIPE_ACCOUNT_ID||"",key=process.env.RTB_STRIPE_SECRET_KEY||"",linkId=process.env[plan.linkEnv]||"",priceId=process.env[plan.priceEnv]||"";
- if(!isDedicatedRtbAccount(accountId)||!(/^(sk|rk)_live_/.test(key))||!/^plink_[a-zA-Z0-9]+$/.test(linkId)||!/^price_[a-zA-Z0-9]+$/.test(priceId))return null;
+ if(process.env.RTB_BASE_PRICE_ID===process.env.RTB_PERFORMANCE_PRICE_ID||!isApprovedRtbMerchant(accountId)||!(/^(sk|rk)_live_/.test(key))||!/^plink_[a-zA-Z0-9]+$/.test(linkId)||!/^price_[a-zA-Z0-9]+$/.test(priceId))return null;
  try{
   const account=await stripeGet<{id:string;charges_enabled:boolean;details_submitted:boolean}>("account",key);
   if(account.id!==accountId||!account.charges_enabled||!account.details_submitted)return null;

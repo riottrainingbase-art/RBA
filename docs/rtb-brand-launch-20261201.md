@@ -7,3 +7,6 @@
 - No existing customer billing, RBA payment links, private data, authentication or database changes.
 - Before production: run typecheck/build, verify mobile and desktop, test all external forms without submitting customer data, review RTB-specific legal/contract disclosures before selling, verify production project/domain and deploy commit.
 - Next release: confirmed pricing/Stripe RTB account mapping, product terms, intake and age-appropriate assessments, access control, coach capacity, separate opt-in for any cross-brand data use. Do not claim MY HOME COURT integration or actual test data until implemented.
+
+## Merchant decision update
+Operator approved RBA live merchant for RTB. This supersedes earlier separate Stripe account assumption; use RTB-specific catalog IDs and accounting, not existing RBA payment links. Confirm contract disclosures and tax treatment before public sale. No current Stripe subscriptions modified.
