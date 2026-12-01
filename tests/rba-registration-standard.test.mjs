@@ -89,3 +89,15 @@ test("Saga checkout handoff prevents repeated submit and distinguishes existing 
  assert.match(picker,/既存の申込・決済を確認する/);
  assert.match(picker,/addEventListener\("pageshow",reset\)/);
 });
+
+
+test("Saga webhook reconciles current state and routes late verified payments to manual review",()=>{
+ const hook=read("../app/api/clinics/saga-winter-20261228/webhook/route.ts");
+ assert.match(hook,/stripe\.checkout\.sessions\.retrieve\(notifiedSession\.id\)/);
+ assert.match(hook,/stripe\.charges\.retrieve\(chargeId\)/);
+ assert.match(hook,/session\.status==="complete"&&session\.payment_status==="paid"/);
+ assert.match(hook,/latePaymentReview\|\|row\.status!=="open"/);
+ assert.match(hook,/Date\.parse\(sagaWinterEarlybird\.endsAt\)/);
+ assert.match(hook,/save_failed_or_concurrent_update/);
+ assert.doesNotMatch(hook,/release_approved_at:/);
+});
