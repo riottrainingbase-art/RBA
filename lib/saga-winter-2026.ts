@@ -20,7 +20,7 @@ export function sagaCapacity(env=process.env){
 }
 // Cutover only after confirmed session capacity, old payments reconciled, signed webhook ready.
 export function isSagaExpandedEntryOpen(env=process.env){
-  return env.SAGA_TWO_DAY_ENABLED==="true"&&env.SAGA_MANUAL_LINKS_RETIRED==="true"&&env.SAGA_LEGACY_RECONCILED==="true"&&!!sagaCapacity(env)&&!!env.SAGA_WEBHOOK_SECRET&&!!env.SUPABASE_SERVICE_ROLE_KEY&&!!env.NEXT_PUBLIC_SUPABASE_URL&&!!env.STRIPE_SECRET_KEY;
+  return env.SAGA_TWO_DAY_ENABLED==="true"&&env.SAGA_MANUAL_LINKS_RETIRED==="true"&&env.SAGA_LEGACY_RECONCILED==="true"&&!!sagaCapacity(env)&&!!env.SAGA_WEBHOOK_SECRET&&!!(env.SAGA_SUPABASE_SECRET_KEY||env.SUPABASE_SERVICE_ROLE_KEY)&&!!env.NEXT_PUBLIC_SUPABASE_URL&&!!(env.SAGA_STRIPE_SECRET_KEY||env.STRIPE_SECRET_KEY);
 }
 export const sagaWinterGrades = ["小1","小2","小3","小4","小5","小6","中1","中2","中3"] as const;
 
