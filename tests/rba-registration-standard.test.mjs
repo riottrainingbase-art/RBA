@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import {test} from "node:test";
-import {readFileSync} from "node:fs";
+import {readFileSync,existsSync} from "node:fs";
 import {registrationEntries, visibleRegistrationEntries} from "../lib/rba-registration-directory.ts";
 import {getShizugawaHostedCheckout} from "../lib/miyagi-united-payments.ts";
 const read=p=>readFileSync(new URL(p,import.meta.url),"utf8");
@@ -24,4 +24,21 @@ test("public entrances point at directory and Saga listing does not offer legacy
  for(const path of ["../app/ja/links/page.tsx","../app/ja/schedule/page.tsx","../components/localized-payments.tsx"])assert.match(read(path),/\/ja\/registration/);
  assert.match(read("../components/localized-payments.tsx"),/if\(id==="saga-fukuoka"\)return/);
  assert.doesNotMatch(read("../components/japanese-calendar-data.ts"),/申込後すぐStripe決済/);
+});
+
+test("all canonical entries resolve to source routes including the active BACKBONE page",()=>{
+ assert.equal(registrationEntries.length,23);
+ for(const entry of registrationEntries){const route=entry.href.split("#")[0];assert.ok(existsSync(new URL("../app"+route+"/page.tsx",import.meta.url)),entry.id);}
+ const page=read("../app/ja/events/backbone-chiba-2027-round1/page.tsx");
+ assert.match(page,/263337712679063/);assert.match(page,/希望登録は無料/);assert.doesNotMatch(page,/buy\.stripe\.com/);
+ assert.doesNotMatch(read("../app/backbone/chiba/page.tsx"),/docs\.google\.com\/forms/);
+});
+test("Saga return does not assume a payment or expose guardian details",()=>{
+ const route=read("../app/api/clinics/saga-winter-20261228/checkout/route.ts");
+ const page=read("../app/ja/saga/complete/page.tsx");
+ assert.match(route,/session_id=\{CHECKOUT_SESSION_ID\}/);
+ assert.match(page,/\.select\("status"\)\.eq\("stripe_session_id",session\)/);
+ assert.match(page,/data\?\.status==="paid"/);
+ assert.match(page,/再決済しないでください/);
+ assert.doesNotMatch(page,/SiteFrame|GrowthClickTracking/);
 });
