@@ -63,7 +63,7 @@ jobs:
         run: pnpm exec tsc --noEmit --pretty false
 
       - name: RTB verified checkout and billing policy unit tests
-        run: node --experimental-strip-types --test tests/rtb-checkout-policy.test.mjs tests/rtb-billing-policy.test.mjs tests/rtb-pricing-catalog.test.mjs tests/rtb-sendai-day.test.mjs
+        run: node --experimental-strip-types --test tests/rtb-checkout-policy.test.mjs tests/rtb-billing-policy.test.mjs tests/rtb-pricing-catalog.test.mjs tests/rtb-sendai-day.test.mjs tests/rtb-private-invoice.test.mjs
 
       - name: HOME COURT Japanese + iPhone regression audit
         run: pnpm run audit:homecourt-ja
