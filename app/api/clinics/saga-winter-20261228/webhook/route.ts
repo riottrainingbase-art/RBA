@@ -5,8 +5,8 @@ import {sagaAdmin} from "@/lib/saga-winter-server";
 
 export const dynamic="force-dynamic";
 export async function POST(request:Request){
-  const key=process.env.STRIPE_SECRET_KEY,secret=process.env.SAGA_WEBHOOK_SECRET,signature=request.headers.get("stripe-signature"),admin=sagaAdmin();
-  if(!key||!key.startsWith("sk_live_")||!secret||!admin)return NextResponse.json({error:"not_configured"},{status:503});
+  const key=process.env.SAGA_STRIPE_SECRET_KEY||process.env.STRIPE_SECRET_KEY,secret=process.env.SAGA_WEBHOOK_SECRET,signature=request.headers.get("stripe-signature"),admin=sagaAdmin();
+  if(!key||!/^(rk|sk)_live_/.test(key)||!secret||!admin)return NextResponse.json({error:"not_configured"},{status:503});
   if(!signature)return NextResponse.json({error:"signature_required"},{status:400});
   const stripe=new Stripe(key);let event:Stripe.Event;
   try{event=stripe.webhooks.constructEvent(await request.text(),signature,secret);}catch{return NextResponse.json({error:"invalid_signature"},{status:400});}
