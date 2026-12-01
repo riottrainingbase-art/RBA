@@ -37,7 +37,7 @@ test("Saga return does not assume a payment or expose guardian details",()=>{
  const route=read("../app/api/clinics/saga-winter-20261228/checkout/route.ts");
  const page=read("../app/ja/saga/complete/page.tsx");
  assert.match(route,/session_id=\{CHECKOUT_SESSION_ID\}/);
- assert.match(page,/\.select\("status"\)\.eq\("stripe_session_id",session\)/);
+ assert.match(page,/\.select\("status,payment_review_required,refunded_amount"\)\.eq\("stripe_session_id",session\)/);
  assert.match(page,/data\?\.status==="paid"/);
  assert.match(page,/再決済しないでください/);
  assert.doesNotMatch(page,/SiteFrame|GrowthClickTracking/);
@@ -48,4 +48,23 @@ test("BACKBONE directory and event page share the same JST visibility cutoff",()
  assert.equal(isRegistrationEntryVisible("backbone",Date.parse("2027-02-21T09:00:00+09:00")),false);
  assert.match(read("../app/ja/events/backbone-chiba-2027-round1/page.tsx"),/isRegistrationEntryVisible\("backbone"\)/);
  assert.equal(isRegistrationEntryVisible("unknown"),false);
+});
+
+test("legacy and expired reservations cannot silently release inventory",()=>{
+ const sql=read("../docs/saga-direct-checkout-db-review.sql");
+ const route=read("../app/api/clinics/saga-winter-20261228/checkout/route.ts");
+ assert.match(sql,/saga_winter_legacy_holds/);
+ assert.match(sql,/release_approved_at is null/);
+ assert.match(sql,/if not exists\(select 1 from public.saga_winter_cutover where id and ready\)/);
+ assert.match(sql,/\)\)>=25/);
+ assert.match(route,/cutoverError\|\|!cutover\?\.ready/);
+ assert.doesNotMatch(route,/guardian_phone:/);
+});
+test("refund and dispute events require individual review without seat release",()=>{
+ const hook=read("../app/api/clinics/saga-winter-20261228/webhook/route.ts");
+ const page=read("../app/ja/saga/complete/page.tsx");
+ assert.match(hook,/charge\.refunded/);assert.match(hook,/charge\.dispute\.created/);
+ assert.match(hook,/payment_review_required:true/);assert.match(hook,/stripe_charge_id:verifiedChargeId/);
+ assert.doesNotMatch(hook,/release_approved_at:/);
+ assert.match(page,/data\?\.status==="paid"&&!review/);
 });
