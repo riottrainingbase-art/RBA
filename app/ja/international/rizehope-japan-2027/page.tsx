@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { SiteFrame } from "@/components/site-frame";
 import styles from "@/components/event-registration.module.css";
-import { rizehopeUnitedHostedCheckoutUrl } from "@/lib/event-hosted-checkout";
 
 export const metadata: Metadata = {
   title: "RIZEHOPE JAPAN 2027｜国際ユースバスケットボールフェスティバル・参加申込 | RBA",
@@ -10,7 +9,6 @@ export const metadata: Metadata = {
 };
 export const dynamic = "force-dynamic";
 const domesticForm = "https://form.jotform.com/263223566035050";
-const domesticDeposit = "https://buy.stripe.com/28E3cx0PRbHK3Ux8cn7EQ1S";
 const unitedForm = "https://form.jotform.com/263243952545057";
 const overseasForm = "https://form.jotform.com/263325036938057";
 const sponsorForm = "https://form.jotform.com/263222129730046";
@@ -22,7 +20,6 @@ function registrationStatus(now = Date.now()) {
 }
 export default function RizehopeJapan2027() {
   const { early, open } = registrationStatus();
-  const unitedDeposit = rizehopeUnitedHostedCheckoutUrl();
   return <SiteFrame locale="ja">
     <div className={styles.event} lang="ja">
       <header className={styles.hero}>
@@ -37,7 +34,7 @@ export default function RizehopeJapan2027() {
       {!open&&<p className={styles.note}>オンラインでの新規受付は終了しました。詳細はRBAへお問い合わせください。</p>}
       <section id="choose" className={styles.section}>
         <h2>参加方法を選ぶ</h2>
-        {open&&<p className={styles.note}><strong>国内チーム・個人参加の前金受付中</strong><br/>申込フォームを送信後、すぐにStripeでお支払いできます。前金だけでは出場確定しません。</p>}<p className={styles.small}>該当する参加方法を1つ選んでください。旅行費は参加費に含まれません。</p>
+        {open&&<p className={styles.note}><strong>まずは参加方法を選んで申し込む</strong><br/>フォームの送信だけでは請求されません。RBAが参加条件を確認し、対象の方へ申込確認番号付きの個別決済案内をお送りします。</p>}<p className={styles.small}>該当する参加方法を1つ選んでください。旅行費は参加費に含まれません。</p>
         <nav className={styles.audience} aria-label="参加方法">
           <a href="#domestic"><div><strong>国内チーム</strong><span>U12・チーム代表者</span></div><b>前金33,000円 ›</b></a>
           <a href="#individual"><div><strong>個人参加</strong><span>東北・小学6年生の保護者</span></div><b>前金{early?"11,000":"12,400"}円 ›</b></a>
@@ -49,9 +46,9 @@ export default function RizehopeJapan2027() {
         <div className={styles.panel}>
           <h3>チームで2日間参加</h3>
           <div className={styles.total}><span>2日間の参加費総額（税込）</span><strong>66,000円</strong></div>
-          <div className={styles.fees}><div><span>今回のお支払い（前金）</span><strong>33,000円</strong></div><div><span>正式承認後の残金</span><strong>33,000円</strong></div></div>
+          <div className={styles.fees}><div><span>個別案内後のお支払い（前金）</span><strong>33,000円</strong></div><div><span>正式承認後の残金</span><strong>33,000円</strong></div></div>
           <p>国内・海外・UNITEDを含む最大10チームの計画です。</p>
-          {open&&<><span className={styles.step}>STEP 1｜成人代表者が申込</span><a className={styles.primary} href={domesticForm} target="_blank" rel="noopener noreferrer">① チーム申込フォームを開く</a><span className={styles.step}>STEP 2｜申込後すぐ前金決済</span><a className={styles.primary} href={domesticDeposit}>② 前金33,000円を支払う</a></>}
+          {open&&<><span className={styles.step}>STEP 1｜成人代表者が申込</span><a className={styles.primary} href={domesticForm} target="_blank" rel="noopener noreferrer">① チーム申込フォームを開く</a><span className={styles.step}>STEP 2｜個別前金案内</span><p>参加枠・条件・申込番号を確認後、前金33,000円の決済方法をご案内します。案内が届けばすぐお支払いできます。</p></>}
           <p>申込と同じメールを使用してください。前金だけでは出場確定しません。資格・参加枠・運営条件を審査後、正式承認と残金をご案内します。重複決済は不要です。</p>
           <details><summary>返金・参加条件</summary><p>不承認・満枠・主催都合中止等は申込時の返金条件に従います。詳しくは申込フォームと<a href="/ja/policies">RBA参加規約</a>をご確認ください。</p></details>
         </div>
@@ -61,9 +58,9 @@ export default function RizehopeJapan2027() {
         <div className={styles.panel}>
           <h3>東北の小学6年生／定員12名</h3>
           <div className={styles.total}><span>参加費総額（税込）{early?"・早割":""}</span><strong>{early?"22,000":"24,800"}円</strong></div>{early&&<p className={styles.small}>通常24,800円</p>}
-          <div className={styles.fees}><div><span>今回のお支払い（前金）</span><strong>{early?"11,000":"12,400"}円</strong></div><div><span>正式承認後の残金</span><strong>{early?"11,000":"12,400"}円</strong></div></div>
-          {early&&<p className={styles.note}>早割：12月6日23:59（日本時間）まで。割引コード RIZEUNITED1400 は自動入力されます。決済画面で金額をご確認ください。</p>}
-          {open&&unitedDeposit&&<><span className={styles.step}>STEP 1｜保護者が希望登録（無料）</span><a className={styles.primary} href={unitedForm} target="_blank" rel="noopener noreferrer">① 個人参加の希望登録</a><span className={styles.step}>STEP 2｜登録後すぐ仮受付の前金決済（任意）</span><a className={styles.primary} href={unitedDeposit}>② 前金{early?"11,000":"12,400"}円を支払う</a></>}
+          <div className={styles.fees}><div><span>個別案内後のお支払い（前金）</span><strong>{early?"11,000":"12,400"}円</strong></div><div><span>正式承認後の残金</span><strong>{early?"11,000":"12,400"}円</strong></div></div>
+          {early&&<p className={styles.note}>早割：12月6日23:59（日本時間）まで。個別案内後のStripe決済時にコード RIZEUNITED1400 を入力してください。希望登録だけでは早割を保証しません。</p>}
+          {open&&<><span className={styles.step}>STEP 1｜保護者が希望登録（無料）</span><a className={styles.primary} href={unitedForm} target="_blank" rel="noopener noreferrer">① 個人参加の希望登録</a><span className={styles.step}>STEP 2｜資格・編成・定員・規約確認</span><p>RBAから個別の正式決済案内が届いた方のみお支払いください。希望登録の段階ではお支払い不要です。</p></>}
           <p>登録と同じ保護者メール・氏名を使用してください。希望登録は無料、前金のみでは出場確定しません。残金は承認後に個別案内。宿泊・移動費は別途。</p>
           <details><summary>全額返金となる場合</summary><p>資格不適合・満枠・編成不可・主催中止・安全体制不成立・最終規約不同意・正式承認前の辞退は前金全額返金。再決済は不要です。</p></details>
         </div>
@@ -102,7 +99,7 @@ export default function RizehopeJapan2027() {
       <section id="performance" className={styles.section}><h2>チア・ダンス出演</h2><div className={styles.panel}><h3>地域の子どもたちにも、発表の舞台を。</h3><p>1団体5〜10分を基本に、開会式や試合間の休憩に出演を計画しています。出演登録料・出演者観覧料は無料の提案です。</p><p>出演日、人数、音響、引率、楽曲の使用権、撮影、出演料・交通費は個別協議後に確定します。応募だけで出演は確定しません。</p>{open&&<a className={styles.primary} href={danceForm}>出演を相談する（無料）</a>}</div></section>
       <section id="goods" className={styles.section}><h2>大会記念Tシャツ</h2><div className={styles.panel}><h3>RBAオリジナル記念Tシャツ（制作予定）</h3><div className={styles.total}><span>予定価格／1枚</span><strong>3,500円</strong></div><p>デザイン・素材・サイズ表・税込の正式価格・納期・受取方法・送料・取消条件の確定後、購入をご案内します。購入希望登録は無料で、購入義務・在庫確保・決済はありません。</p>{open&&<a className={styles.primary} href={shirtForm}>記念Tシャツの先行案内を希望する（無料）</a>}</div></section>
       <section id="spectators" className={styles.section}><h2>観戦・来場について</h2><div className={styles.panel}><p>観覧条件・入場可能人数・開場時間・観戦案内は施設・安全体制の確認後にお知らせします。観覧券の販売はまだ行っていません。</p><a className={styles.secondary} href="https://lin.ee/5l1YG8N">RBA公式LINEで最新情報を受け取る</a></div></section>
-      <section className={styles.section}><h2>お申し込み後の流れ</h2><p>競技参加：申込・前金の照合 → 参加資格・枠の審査 → 正式承認 → 残金案内 → 残金決済後に参加確定。協賛・出店：無料相談 → 書面合意 → 個別の請求・決済。出演・記念Tシャツ：無料希望登録 → 条件確定 → 個別案内。</p><p className={styles.small}>参加・返金条件は各フォームと<a href="/ja/policies">RBA参加規約</a>をご確認ください。</p><a className={styles.secondary} href="mailto:riot.training.base@gmail.com">申込・決済について問い合わせる</a></section>
+      <section className={styles.section}><h2>お申し込み後の流れ</h2><p>国内チーム：申込 → 参加条件・枠確認 → 個別前金案内 → 入金照合・審査 → 正式承認・残金案内 → 参加確定。個人参加：無料希望登録 → 資格・編成・規約確認 → 個別決済案内 → 入金照合。海外チーム：書面で条件を承認した後に個別案内。協賛・出店：無料相談 → 書面合意 → 個別の請求・決済。出演・記念Tシャツ：無料希望登録 → 条件確定 → 個別案内。</p><p className={styles.small}>参加・返金条件は各フォームと<a href="/ja/policies">RBA参加規約</a>をご確認ください。</p><a className={styles.secondary} href="mailto:riot.training.base@gmail.com">申込・決済について問い合わせる</a></section>
     </div>
   </SiteFrame>;
 }
