@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { ChibaStreet } from "./chiba-street";
+import { chibaPaymentsEnabled, CHIBA_TERMS } from "@/lib/backbone-chiba-2027";
+export const dynamic = "force-dynamic";
 import "../backbone.css";
 import "./chiba-street.css";
 
@@ -11,8 +13,8 @@ export const metadata: Metadata = {
 };
 
 export default function ChibaChapter() {
-  const enabled = process.env.BACKBONE_CHIBA_2027_PAYMENTS_ENABLED === "true" && process.env.BACKBONE_CHIBA_2027_APPROVED_PRICE === "6600" && process.env.BACKBONE_CHIBA_2027_APPROVED_CAPACITY === "60" && Boolean(process.env.BACKBONE_CHIBA_2027_TERMS_VERSION && process.env.BACKBONE_CHIBA_2027_STRIPE_SECRET_KEY && process.env.BACKBONE_CHIBA_2027_STRIPE_WEBHOOK_SECRET && process.env.BACKBONE_CHIBA_2027_SUPABASE_SERVICE_ROLE_KEY && process.env.NEXT_PUBLIC_SUPABASE_URL);
+  const enabled = chibaPaymentsEnabled();
   const media = process.env.BACKBONE_CHIBA_2027_APPROVED_VIDEO_PATH;
   const video = media && /^\/backbone-media\/[a-zA-Z0-9_-]+\.mp4$/.test(media) ? media : undefined;
-  return <ChibaStreet paymentsEnabled={enabled} termsVersion={enabled ? process.env.BACKBONE_CHIBA_2027_TERMS_VERSION : undefined} video={video}/>;
+  return <ChibaStreet paymentsEnabled={enabled} termsVersion={enabled ? CHIBA_TERMS() : undefined} video={video}/>;
 }
