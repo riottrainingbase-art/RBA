@@ -30,33 +30,31 @@ export async function POST(request:Request){
     if(typeof account !== "object" || account === null || !("id" in account) || account.id!=="acct_1UGdxZRXDnnSs6XN") return fail("決済アカウント確認中です。RBAへお問い合わせください。",503);
     const stripe=new Stripe(secret);
     const earlybirdOpen = isSagaWinterEarlybirdOpen();
-    if(expanded&&get("early",3)!==(earlybirdOpen?"yes":"no"))return fail("料金が更新されました。申込ページを再読み込みし、料金をご確認ください。",409);
+    if(get("early",3)!==(earlybirdOpen?"yes":"no"))return fail("料金が更新されました。申込ページを再読み込みし、料金をご確認ください。",409);
     if(earlybirdOpen){
       const [promotion,coupon]=await Promise.all([stripe.promotionCodes.retrieve(sagaWinterEarlybird.promotionId),stripe.coupons.retrieve(sagaWinterEarlybird.couponId)]);
       if(!promotion.active || !promotion.livemode || promotion.code!==sagaWinterEarlybird.code || promotion.metadata?.event!==sagaWinterEarlybird.event || promotion.metadata?.rba_approved!=="true" || promotion.metadata?.campaign!=="earlybird" || promotion.promotion?.coupon!==sagaWinterEarlybird.couponId || (promotion.expires_at!==null && promotion.expires_at<=Math.floor(Date.now()/1000)) || (promotion.max_redemptions!==null && promotion.times_redeemed>=promotion.max_redemptions) || !coupon.valid || !coupon.livemode || coupon.amount_off!==sagaWinterEarlybird.amountOff || coupon.currency!=="jpy" || coupon.duration!=="once") return fail("早割の決済設定を確認中です。通常料金での誤決済を避けるため、RBAへお問い合わせください。",503);
     }
-    const hash=await crypto.subtle.digest("SHA-256",new TextEncoder().encode([email,guardian,player,grade,choice].join("|").toLowerCase()));
-    const ref="saga-winter-"+Array.from(new Uint8Array(hash)).map(x=>x.toString(16).padStart(2,"0")).join("").slice(0,32);
     const admin=sagaAdmin();
-    let registrationId=ref;
-    if(expanded){
-      if(!admin)return fail("受付状況を確認できません。",503);
-      const identityHash=await crypto.subtle.digest("SHA-256",new TextEncoder().encode([email,player,grade].map(v=>v.normalize("NFKC").replace(/\s/g,"").toLowerCase()).join("|")));
-      const identity=Array.from(new Uint8Array(identityHash)).map(x=>x.toString(16).padStart(2,"0")).join("");
-      const {data:id,error}=await admin.rpc("reserve_saga_winter_direct",{p_identity:identity,p_plan:choice,p_slots:[...plan.slots],p_guardian:guardian,p_email:email,p_phone:phone,p_player:player,p_grade:grade,p_amount:plan.amount-(earlybirdOpen?sagaWinterEarlybird.amountOff:0),p_capacity:sagaCapacity()});
-      if(error)return fail("受付状況を確認できません。RBAへお問い合わせください。",503);
-      if(!id)return fail("満席、または同じ選手で参加枠が重複しています。RBAへご確認ください。",409);
-      registrationId=String(id);
-    }
-    const metadata: Record<string,string>=expanded?{event:sagaWinterEarlybird.event,date:plan.date,plan:choice,registration_ref:registrationId,ledger_version:"saga-v2"}:{event:sagaWinterEarlybird.event,date:plan.date,plan:choice,player,grade,guardian,guardian_phone:phone,registration_ref:ref};
+    if(!admin)return fail("受付状況を確認できません。",503);
+    // A cutover marker must be independently verified; no raw guardian data goes to Stripe metadata.
+    const {data:cutover,error:cutoverError}=await admin.from("saga_winter_cutover").select("ready").eq("id",true).maybeSingle();
+    if(cutoverError||!cutover?.ready)return fail("既存申込・決済の照合を確認中です。",503);
+    const identityHash=await crypto.subtle.digest("SHA-256",new TextEncoder().encode([email,player,grade].map(v=>v.normalize("NFKC").replace(/\s/g,"").toLowerCase()).join("|")));
+    const identity=Array.from(new Uint8Array(identityHash)).map(x=>x.toString(16).padStart(2,"0")).join("");
+    const {data:id,error}=await admin.rpc("reserve_saga_winter_direct",{p_identity:identity,p_plan:choice,p_slots:[...plan.slots],p_guardian:guardian,p_email:email,p_phone:phone,p_player:player,p_grade:grade,p_amount:plan.amount-(earlybirdOpen?sagaWinterEarlybird.amountOff:0),p_capacity:sagaCapacity()});
+    if(error)return fail("受付状況を確認できません。RBAへお問い合わせください。",503);
+    if(!id)return fail("受付枠または既存のお申し込みを確認してください。重複決済せずRBAへご相談ください。",409);
+    const registrationId=String(id);
+    const metadata={event:sagaWinterEarlybird.event,date:plan.date,plan:choice,registration_ref:registrationId,ledger_version:"saga-v2"};
     const session=await stripe.checkout.sessions.create({mode:"payment",locale:"ja",payment_method_types:["card"],customer_email:email,customer_creation:"always",client_reference_id:registrationId,
-      line_items:[{quantity:1,price_data:{currency:"jpy",unit_amount:plan.amount,tax_behavior:"inclusive",product_data:{name:"RBA 佐賀・福岡 WINTER CLINIC｜"+(plan.date==="2026-12-28"?"12月28日｜":"")+plan.label,description:"選手1名・税込。宿泊、食事、交通費は含みません。会場詳細は受付確認後にご案内。"+(expanded?"":"29日は対象外。")}}}],
+      line_items:[{quantity:1,price_data:{currency:"jpy",unit_amount:plan.amount,tax_behavior:"inclusive",product_data:{name:"RBA 佐賀・福岡 WINTER CLINIC｜"+(plan.date==="2026-12-28"?"12月28日｜":"")+plan.label,description:"選手1名・税込。宿泊、食事、交通費は含みません。会場詳細は受付確認後にご案内。"}}}],
       ...(earlybirdOpen ? {discounts:[{promotion_code:sagaWinterEarlybird.promotionId}]} : {}),
       
       metadata,payment_intent_data:{metadata,receipt_email:email},success_url:site+"/ja/saga/complete?session_id={CHECKOUT_SESSION_ID}",cancel_url:site+"/ja/saga/complete?status=cancelled",
-      ...(expanded?{expires_at:Math.floor(Date.now()/1000)+3600}:{}),
-    },{idempotencyKey:expanded?`saga-v2-${registrationId}`:ref});
-    if(expanded&&admin){
+      expires_at:Math.floor(Date.now()/1000)+3600,
+    },{idempotencyKey:`saga-v2-${registrationId}`});
+    {
       const {data:row,error}=await admin.from("saga_winter_applications").update({status:"open",stripe_session_id:session.id}).eq("id",registrationId).eq("status","creating").select("id").maybeSingle();
       if(error||!row){try{await stripe.checkout.sessions.expire(session.id);}catch{}return fail("決済開始状態を確認できません。再決済せずRBAへお問い合わせください。",503);}
     }
