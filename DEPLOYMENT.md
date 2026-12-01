@@ -124,3 +124,5 @@ Do not create a Vercel deployment for:
 - one-file fixes
 - intermediate implementation commits
 - routine branch synchronization
+
+<!-- 2026-12-01 release checkpoint: verified Saga and RIZEHOPE application-first registration. -->
