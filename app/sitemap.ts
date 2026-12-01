@@ -54,6 +54,7 @@ export default async function sitemap():Promise<MetadataRoute.Sitemap>{
     {path:"/ja/my-homecourt/fukuoka-u13-2027",lastModified:"2026-11-30T00:00:00Z"},
     {path:"/ja/international/rizehope-japan-2027",lastModified:"2026-11-30T00:00:00Z"},
     {path:"/international/rizehope-japan-2027",lastModified:"2026-11-30T00:00:00Z"},
+    {path:"/ja/registration",lastModified:"2026-12-01T00:00:00Z"},
     ...journalPosts,
   ];
 
