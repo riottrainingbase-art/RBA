@@ -11,6 +11,7 @@ export function SagaRegistrationPicker({groups,formUrl,early}:{groups:Group[];fo
   const group=groups[day];
   const plan=group.plans.find(p=>p.key===chosen);
   return <div className={styles.flow} data-event-picker="saga">
+    <p className={styles.note}><strong>初めてのお申込みはこちら</strong><br/>日程と料金を確認し、フォームを1回送信するだけ。お支払いはRBAから届くメールで行います。</p>
     <p className={styles.step}>1. 参加日を選ぶ</p>
     <div className={styles.dayChoices} role="group" aria-label="参加日">
       {groups.map((g,i)=><button type="button" key={g.short} aria-pressed={day===i} onClick={()=>{setDay(i);setChosen("")}}>{g.short}</button>)}
@@ -25,18 +26,19 @@ export function SagaRegistrationPicker({groups,formUrl,early}:{groups:Group[];fo
       </label>)}
     </fieldset>
     <div className={styles.panel} aria-live="polite" data-selected-summary>
-      <p className={styles.step}>3. 参加申込（無料）</p>
-      {!plan?<p>上から参加プランを1つ選んでください。</p>:<>
+      <p className={styles.step}>3. 申込フォームへ（この時点では支払い不要）</p>
+      {!plan?<><p>上から参加プランを選ぶと料金を確認できます。すでに希望が決まっている方はフォームへ直接進めます。</p><a className={styles.primary} href={formUrl} data-selected-application>参加申込フォームへ進む</a></>:<>
         <h3>{group.title}／{plan.name}</h3>
         <p className={styles.small}>{plan.time}・選手1名（税込）</p>
         <div className={styles.total}><span>参加費{early?"（早割適用時）":""}</span><strong>{yen(plan.price)}</strong></div>
-        <p>申込フォームでは「{group.title}／{plan.name}」と同じ内容を選択してください。</p>
-        <a className={styles.primary} href={formUrl} target="_blank" rel="noopener noreferrer" data-selected-application>参加申込フォームを開く</a>
-        <p><strong>申込送信 → 参加枠確認 → 個別決済案内 → 入金照合・参加確定</strong></p>
-        <p className={styles.small}>申込確認番号が届くまでお支払いは不要です。支払済みの方は再決済しないでください。</p>
-        {early&&<p className={styles.small}>早割は12月20日23:59まで。個別案内のStripe決済時に SAGA1000 を入力してください。</p>}
+        <p>フォームで同じ日程・プランを選び、選手・保護者の情報を入力してください。</p>
+        <a className={styles.primary} href={formUrl} data-selected-application>このプランで申込フォームへ</a>
+        <p><strong>① フォーム送信　② RBAから決済メール　③ お支払い・参加確定</strong></p>
+        <p className={styles.small}>申込は選手1名につき1回。決済メールが届くまでお待ちください。支払済みの方は再決済不要です。</p>
+        {early&&<p className={styles.small}>早割は12月20日23:59まで。決済メールの案内に従い、Stripe画面で早割コード SAGA1000 と割引後の金額をご確認ください。</p>}
       </>}
     </div>
+    <div className={styles.panel}><h3>すでに申し込んだ方へ</h3><p>再登録は不要です。決済案内が届かない、プランを変更したい、すでに支払った場合は公式窓口にご相談ください。</p><a className={styles.secondary} href="mailto:riot.training.base@gmail.com?subject=佐賀WINTER%20CLINIC%20申込・決済確認">申込・決済の問い合わせ</a></div>
     <details data-all-plans><summary>全10プランの料金一覧</summary>
       {groups.map(g=><div className={styles.group} key={g.title}><h3>{g.title}</h3>{g.plans.map(p=><div className={styles.plan} key={p.key}><div><strong>{p.name}</strong><span className={styles.time}>{p.time}</span></div><span className={styles.price}><strong>{yen(p.price)}</strong>{early&&<del>通常 {yen(p.regular)}</del>}</span>{p.open?<span className={styles.small}>空きは申込後確認</span>:<span>受付終了</span>}</div>)}</div>)}
       <p>ご希望のプランを選び、申込フォームへ。決済は個別案内後です。</p>
