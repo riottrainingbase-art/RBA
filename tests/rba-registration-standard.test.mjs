@@ -78,3 +78,14 @@ test("Saga accepts dedicated production credentials without altering shared RTB 
  assert.match(server,/SAGA_SUPABASE_SECRET_KEY\|\|process\.env\.SUPABASE_SERVICE_ROLE_KEY/);
  assert.match(gate,/env\.SAGA_SUPABASE_SECRET_KEY\|\|env\.SUPABASE_SERVICE_ROLE_KEY/);
 });
+
+
+test("Saga checkout handoff prevents repeated submit and distinguishes existing applications",()=>{
+ const picker=read("../components/saga-registration-picker.tsx");
+ assert.match(picker,/submitLock\.current=true/);
+ assert.match(picker,/event\.preventDefault\(\)/);
+ assert.match(picker,/disabled=\{submitting\}/);
+ assert.match(picker,/aria-busy=\{submitting\}/);
+ assert.match(picker,/既存の申込・決済を確認する/);
+ assert.match(picker,/addEventListener\("pageshow",reset\)/);
+});
