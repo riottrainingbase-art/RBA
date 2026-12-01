@@ -6,7 +6,7 @@ import type { Locale } from "./site-frame";
 // Only expose international entries with verified destinations. Do not create checkout links.
 export function publicProgrammeCatalogue(locale:Locale,now=new Date()):CalendarProgramme[]{
   const jp=japaneseCalendar(now);
-  if(locale==="ja")return jp.map(p=>p.id==="shizugawa-2027"?{...p,title:["Development camp (venue under review)","2月育成キャンプ（会場再調整中）","2月育成キャンプ（会場再調整中）","2月育成キャンプ（会場再調整中）"],place:["Venue under review","会場再調整中","会場再調整中","会場再調整中"],status:"開催条件再調整中",infoOnly:true,applicationUrl:"/ja/contact",japaneseInfoPath:"/ja/contact",payment:["Contact RBA before any payment.","会場・提供条件の再確認中。追加決済や非返金の交通手配は行わずRBAへお問い合わせください。","会場・提供条件の再確認中。追加決済や非返金の交通手配は行わずRBAへお問い合わせください。","会場・提供条件の再確認中。追加決済や非返金の交通手配は行わずRBAへお問い合わせください。"]}:p);
+  if(locale==="ja")return jp;
   const source:CalendarProgramme[]=programmes.filter(p=>isProgrammeActive(p,now)).map(p=>({...p}));
   const localized=(id:string,values:Partial<CalendarProgramme>)=>{
     const item=jp.find(p=>p.id===id);
