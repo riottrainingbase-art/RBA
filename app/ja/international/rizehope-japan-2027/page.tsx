@@ -25,12 +25,12 @@ export default function RizehopeJapan2027() {
       <header className={styles.hero}>
         <p className={styles.kicker}>INTERNATIONAL YOUTH BASKETBALL FESTIVAL</p>
         <h1>RIZEHOPE JAPAN 2027</h1>
-        <p className={styles.date}>2月27日（土）・28日（日）</p>
+        <p className={styles.date}>2027年2月27日（土）・28日（日）｜{open?"希望登録受付中":"新規受付終了"}</p>
         <p className={styles.meta}>宮城県・柴田町総合体育館</p>
         <p className={styles.meta}>子どもたちが、世界と出会う舞台を。</p><p className={styles.meta}>バスケットボール・育成・国際交流・地域文化をつなぐ2日間。国内外U12、最大10チームを計画。</p>
         {open&&<a className={styles.primary} href="#choose">参加方法を選ぶ</a>}
       </header>
-      <nav className={styles.nav} aria-label="大会ページ案内"><a href="#choose">参加・決済</a><a href="#experience">大会の楽しみ方</a><a href="#partners">協賛・出店</a><a href="#performance">出演相談</a><a href="#goods">記念Tシャツ</a><a href="#spectators">観戦</a></nav>
+      <nav className={styles.nav} aria-label="大会ページ案内"><a href="#choose">参加条件・希望登録</a><a href="#experience">大会の楽しみ方</a><a href="#partners">協賛・出店</a><a href="#performance">出演相談</a><a href="#goods">記念Tシャツ</a><a href="#spectators">観戦</a></nav>
       {!open&&<p className={styles.note}>オンラインでの新規受付は終了しました。詳細はRBAへお問い合わせください。</p>}
       <section id="choose" className={styles.section}>
         <h2>参加方法を選ぶ</h2>
@@ -57,7 +57,7 @@ export default function RizehopeJapan2027() {
         <h2>02 RBA UNITED 個人参加</h2>
         <div className={styles.panel}>
           <h3>東北の小学6年生／定員12名</h3>
-          <div className={styles.total}><span>参加費総額（税込）{early?"・早割":""}</span><strong>{early?"22,000":"24,800"}円</strong></div>{early&&<p className={styles.small}>通常24,800円</p>}
+          <div className={styles.total}><span>参加費総額（税込）{early?"・早割":""}</span><strong>{early?"22,000":"24,800"}円</strong></div>{early&&<p className={styles.small}>通常の参加費24,800円（税込）／前金12,400円（税込）／残金12,400円（税込）</p>}
           <div className={styles.fees}><div><span>個別案内後のお支払い（前金）</span><strong>{early?"11,000":"12,400"}円</strong></div><div><span>正式承認後の残金</span><strong>{early?"11,000":"12,400"}円</strong></div></div>
           {early&&<p className={styles.note}>早割：12月6日23:59（日本時間）まで。個別案内後のStripe決済時にコード RIZEUNITED1400 を入力してください。希望登録だけでは早割を保証しません。</p>}
           {open&&<><span className={styles.step}>STEP 1｜保護者が希望登録（無料）</span><a className={styles.primary} href={unitedForm} target="_blank" rel="noopener noreferrer">① 個人参加の希望登録</a><span className={styles.step}>STEP 2｜資格・編成・定員・規約確認</span><p>RBAから個別の正式決済案内が届いた方のみお支払いください。希望登録の段階ではお支払い不要です。</p></>}
