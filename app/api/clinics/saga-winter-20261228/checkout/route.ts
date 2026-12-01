@@ -22,8 +22,8 @@ export async function POST(request:Request){
   if(Date.now()>=Date.parse(plan.starts)-60*60*1000) return fail("このプランの受付は終了しました。",409);
   const email=get("email",200).toLowerCase(), guardian=get("guardian",100), player=get("player",100), grade=get("grade",10), phone=get("phone",30);
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||!guardian||!player||!sagaWinterGrades.some(g=>g===grade)||!/^[-+0-9 ()]{9,30}$/.test(phone)||get("consent",5)!=="yes"||get("terms",5)!=="yes") return fail("保護者情報・参加者情報・規約同意をご確認ください。",400);
-  const secret=process.env.STRIPE_SECRET_KEY;
-  if(!secret||!secret.startsWith("sk_live_")) return fail("決済設定を確認中です。RBAへお問い合わせください。",503);
+  const secret=process.env.SAGA_STRIPE_SECRET_KEY||process.env.STRIPE_SECRET_KEY;
+  if(!secret||!/^(rk|sk)_live_/.test(secret)) return fail("決済設定を確認中です。RBAへお問い合わせください。",503);
   try{
     const reply=await fetch("https://api.stripe.com/v1/account",{headers:{Authorization:"Bearer "+secret},cache:"no-store"});
     const account=reply.ok?await reply.json():{};
