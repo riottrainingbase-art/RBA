@@ -1,4 +1,4 @@
-import { sagaAllOffers, sagaWinterEarlybird, isSagaWinterEarlybirdOpen, sagaWinterDay2 } from "@/lib/saga-winter-2026";
+import { sagaAllOffers, sagaWinterEarlybird, isSagaWinterEarlybirdOpen, sagaWinterDay2, isSagaDirectCheckoutOpen } from "@/lib/saga-winter-2026";
 import { KyushuContact } from "@/components/kyushu-contact";
 import eventStyles from "@/components/event-registration.module.css";
 import { SagaRegistrationPicker } from "@/components/saga-registration-picker";
@@ -216,6 +216,7 @@ export const dynamic = "force-dynamic";
 function isPlanOpen(starts: string, now = Date.now()) { return now < Date.parse(starts) - 3600000; }
 export default function SagaPage() {
   const earlybirdOpen = isSagaWinterEarlybirdOpen();
+  const direct = isSagaDirectCheckoutOpen();
   const accepting = Object.values(sagaAllOffers).some(p=>isPlanOpen(p.starts));
   const earlybirdAmount = sagaWinterEarlybird.amountOff;
   const faqJson = {
@@ -317,10 +318,10 @@ export default function SagaPage() {
           <section id="entry" className={eventStyles.section}>
             <h2>参加日・料金・申込</h2>
             <p>練習でできることを、試合で使える力に。相手を見て判断する1対1や少人数ゲームを通して、自分で考えてプレーする経験を積みます。初参加・所属チーム不問。</p>
-            <p className={eventStyles.note}><strong>申込から参加確定まで3ステップ</strong><br/>① 参加フォームを1回送信 → ② RBAから届くメールの決済ボタンを押す → ③ 支払い照合後、参加確定のメールを確認。</p>
-            {earlybirdOpen && <p className={eventStyles.note}><strong>早割適用価格：12月20日（日）23:59まで</strong><br/>全プラン1,000円引き。早割対象の個別メールではコード SAGA1000 を事前入力した決済URLをご案内します。決済画面で割引後の金額を確認してください。</p>}
-            <p className={eventStyles.note}><strong>まず参加申込（送信だけでは請求されません）</strong><br/>参加枠・同意・既存決済の確認後、申込確認番号付きの決済案内を登録メールへお送りします。メールのボタンを1回押すと該当プランの日本語決済画面が開きます。申込確認番号欄にもメール記載の番号を入力してください。メールが届かない場合は迷惑メールフォルダをご確認のうえ、公式LINEまたはメールでご相談ください。</p>
-            {accepting?<SagaRegistrationPicker early={earlybirdOpen} formUrl="https://form.jotform.com/263273659493066" groups={([
+            <p className={eventStyles.note}><strong>申込から参加確定まで3ステップ</strong><br/>{direct?"① プランを選び申込情報を入力 → ② その場でStripe決済 → ③ 照合後、参加確定のメールを確認。":"① 参加フォームを1回送信 → ② RBAから届くメールの決済ボタンを押す → ③ 支払い照合後、参加確定のメールを確認。"}</p>
+            {earlybirdOpen && <p className={eventStyles.note}><strong>早割適用価格：12月20日（日）23:59まで</strong><br/>{direct?"全プラン1,000円引き。対象期間中は決済画面に早割を適用します。金額をご確認ください。":"全プラン1,000円引き。早割対象の個別メールではコード SAGA1000 を事前入力した決済URLをご案内します。決済画面で割引後の金額を確認してください。"}</p>}
+            {!direct&&<p className={eventStyles.note}><strong>まず参加申込（送信だけでは請求されません）</strong><br/>参加枠・同意・既存決済の確認後、申込確認番号付きの決済案内を登録メールへお送りします。メールのボタンを1回押すと該当プランの日本語決済画面が開きます。申込確認番号欄にもメール記載の番号を入力してください。メールが届かない場合は迷惑メールフォルダをご確認のうえ、公式LINEまたはメールでご相談ください。</p>}
+            {accepting?<SagaRegistrationPicker direct={direct} early={earlybirdOpen} formUrl="https://form.jotform.com/263273659493066" groups={([
                 {title:"12月28日（月）のみ",short:"12/28（月）",keys:["am","pm","evening","daytime","full"]},
                 {title:"12月29日（火）のみ",short:"12/29（火）",keys:["day2am","day2pm","day2full"]},
                 {title:"12月28日・29日（2日間）",short:"2日間",keys:["bothdaytime","bothfull"]}
@@ -329,7 +330,7 @@ export default function SagaPage() {
                 const labels:Record<keyof typeof sagaAllOffers,[string,string]>={am:["午前のみ","9:00〜12:00"],pm:["午後のみ","13:00〜16:00"],evening:["夜のみ","17:00〜19:00"],daytime:["午前＋午後","9:00〜16:00・休憩あり"],full:["全3部","9:00〜19:00・休憩あり"],day2am:["午前のみ","9:00〜12:00"],day2pm:["午後のみ","13:00〜16:00"],day2full:["終日","9:00〜16:00・休憩あり"],bothdaytime:["昼4部","両日9:00〜16:00"],bothfull:["全5部","28日の夜も含む"]};
                 return {key,name:labels[key][0],time:labels[key][1],price:p.amount-(earlybirdOpen?earlybirdAmount:0),regular:p.amount,open:isPlanOpen(p.starts)};
               })}))}/>:<p>新規受付は終了しました。既存の申込については公式LINEへご相談ください。</p>}
-            <p className={eventStyles.small}>各部25名。空き状況は申込後に確認します。ご希望の枠が受付できない場合は<a href="https://lin.ee/5l1YG8N">公式LINE</a>へご相談ください。</p>
+            <p className={eventStyles.small}>各部25名。{direct?"決済に進む前に空き枠を確認します。":"空き状況は申込後に確認します。"}ご希望の枠が受付できない場合は<a href="https://lin.ee/5l1YG8N">公式LINE</a>へご相談ください。</p>
             <p className={eventStyles.note}><strong>お支払い後の参加確定</strong><br/>入金と申込内容を照合後、登録メールへ詳細をご案内します。受付できない場合は全額返金。すでにお支払い済みの方は再決済しないでください。</p>
           </section>
 
@@ -352,7 +353,7 @@ export default function SagaPage() {
             <h2>よくある質問</h2>
             <details><summary>1部だけでも参加できますか？</summary><p>はい。午前、午後、夜（28日のみ）から選べます。全日程への参加は必須ではありません。</p></details>
             <details><summary>今のチームに所属したまま参加できますか？</summary><p>はい。移籍・所属変更は不要です。小学生・中学生の男女が対象で、経験に応じて課題を調整します。</p></details>
-            <details><summary>申込後、いつ支払えばよいですか？</summary><p>RBAから申込確認番号付きの個別決済案内が届いたらすぐお支払いできます。すでに支払った方は再決済しないでください。</p></details>
+            <details><summary>申込後、いつ支払えばよいですか？</summary><p>{direct?"初めてのお申込みは、情報入力後すぐにStripeでお支払いください。":"RBAから申込確認番号付きの個別決済案内が届いたらすぐお支払いできます。"}すでに支払った方は再決済しないでください。</p></details>
             <details><summary>決済後は何をすればよいですか？</summary><p>入金と申込を照合し、参加確定・集合等の詳細を登録メールへお知らせします。受付できない場合は全額返金します。</p></details>
             <a className={eventStyles.primary} href="#entry">料金・申込に戻る <ArrowRight size={17}/></a>
           </section>
