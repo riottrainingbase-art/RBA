@@ -66,7 +66,7 @@ export default function RTBPage() {
           <h1>BUILT FOR<br/>THE GAME<span>.</span></h1>
           <h2>バスケットボールのための、<br/>身体能力開発。</h2>
           <p>より速く動く。より強く踏み込む。適切に減速する。<br className={styles.desktopBreak}/>競技の中で自分の能力を発揮するために、身体を段階的に鍛える。</p>
-          <div className={styles.actions}><Link className={styles.light} href="/ja/rtb/reserve">予約・申込 ↗</Link><Link className={styles.outline} href="/ja/rtb/pricing">料金・指導内容を見る ↗</Link></div>
+          <div className={styles.actions}><Link className={styles.light} href="/ja/rtb/sendai?src=rba" data-growth-id="rtb-sendai-hero">仙台のバスケ選手向け体験 ↗</Link><Link className={styles.outline} href="/ja/rtb/reserve">その他の予約・申込 ↗</Link></div>
         </div>
         <div className={styles.heroPanel} aria-hidden="true"><span>RTB / PERFORMANCE</span><div className={styles.court}><i/><b/><em/></div><strong>STRENGTH<br/>SPEED<br/>POWER</strong><span>DEVELOPMENT IS A PROCESS.</span></div>
       </section>

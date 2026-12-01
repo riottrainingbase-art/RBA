@@ -1,0 +1,2 @@
+export const sendaiDay={name:"BASKETBALL PERFORMANCE DAY",form:"https://form.jotform.com/263340333776054",amount:3300,durationMinutes:60,plannedMax:4,grades:"小学3年生〜中学3年生",state:"interest-only",address:"仙台市若林区大和町4丁目23-33 栄福興産ビル103"} as const;
+export function campaignSource(value:unknown){return value==="speed"?"speed":value==="facility"?"facility":value==="rba"?"rba":value==="team"?"team":"direct";}

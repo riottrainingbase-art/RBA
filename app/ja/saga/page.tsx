@@ -317,9 +317,9 @@ export default function SagaPage() {
           <section id="entry" className={eventStyles.section}>
             <h2>参加日・料金・申込</h2>
             <p>練習でできることを、試合で使える力に。相手を見て判断する1対1や少人数ゲームを通して、自分で考えてプレーする経験を積みます。初参加・所属チーム不問。</p>
-            <p className={eventStyles.note}><strong>申込から参加確定まで3ステップ</strong><br/>① 参加フォームを1回送信 → ② RBAから決済メールを受け取る → ③ お支払い後、参加確定のメールを確認。</p>
-            {earlybirdOpen && <p className={eventStyles.note}><strong>早割適用価格：12月20日（日）23:59まで</strong><br/>全プラン1,000円引き。個別案内後、Stripeでコード SAGA1000 を入力してください。</p>}
-            <p className={eventStyles.note}><strong>まず参加申込（送信だけでは請求されません）</strong><br/>参加枠・同意・既存決済の確認後、申込確認番号付きの決済案内を登録メールへお送りします。案内が届けばすぐにお支払いできます。メールが届かない場合は迷惑メールフォルダをご確認のうえ、公式LINEまたはメールでご相談ください。</p>
+            <p className={eventStyles.note}><strong>申込から参加確定まで3ステップ</strong><br/>① 参加フォームを1回送信 → ② RBAから届くメールの決済ボタンを押す → ③ 支払い照合後、参加確定のメールを確認。</p>
+            {earlybirdOpen && <p className={eventStyles.note}><strong>早割適用価格：12月20日（日）23:59まで</strong><br/>全プラン1,000円引き。早割対象の個別メールではコード SAGA1000 を事前入力した決済URLをご案内します。決済画面で割引後の金額を確認してください。</p>}
+            <p className={eventStyles.note}><strong>まず参加申込（送信だけでは請求されません）</strong><br/>参加枠・同意・既存決済の確認後、申込確認番号付きの決済案内を登録メールへお送りします。メールのボタンを1回押すと該当プランの日本語決済画面が開きます。申込確認番号欄にもメール記載の番号を入力してください。メールが届かない場合は迷惑メールフォルダをご確認のうえ、公式LINEまたはメールでご相談ください。</p>
             {accepting?<SagaRegistrationPicker early={earlybirdOpen} formUrl="https://form.jotform.com/263273659493066" groups={([
                 {title:"12月28日（月）のみ",short:"12/28（月）",keys:["am","pm","evening","daytime","full"]},
                 {title:"12月29日（火）のみ",short:"12/29（火）",keys:["day2am","day2pm","day2full"]},

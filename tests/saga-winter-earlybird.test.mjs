@@ -89,3 +89,12 @@ test("guided selection preserves a full-price-list fallback and requires an expl
  assert.ok(picker.includes("setChosen(\"\")"));assert.ok(!picker.includes("setSubmitted"));
  assert.ok(picker.includes("data-selected-application"));assert.ok(!picker.includes("plan.url"));assert.ok(picker.includes("data-all-plans"));assert.ok(picker.includes("申込確認番号が届くまで"));
 });
+
+
+test("approved email checkout is explained without public checkout or premature confirmation",()=>{
+ const picker=readFileSync(new URL("../components/saga-registration-picker.tsx",import.meta.url),"utf8");
+ const page=readFileSync(new URL("../app/ja/saga/page.tsx",import.meta.url),"utf8");
+ assert.match(picker,/メールのボタン1つ/);assert.match(picker,/事前入力/);assert.match(picker,/支払済みの方は再決済不要/);
+ assert.match(page,/メールのボタンを1回押す/);assert.match(page,/申込確認番号欄にも/);
+ assert.doesNotMatch(picker,/buy\.stripe\.com/);assert.doesNotMatch(page,/buy\.stripe\.com/);
+});
