@@ -16,7 +16,7 @@ const copy={
     campLabel:"DEVELOPMENT CAMP",campBody:"Learning-first. Practice, games, physical preparation and reflection are the centre of the programme.",
     unitedLabel:"RBA UNITED",unitedBody:"Challenge-first. Individual players come together as a time-limited team for a specific tournament or exchange.",
     openTitle:"Upcoming Development Camps",openBody:"Check the dates, availability and individual event conditions.",
-    noOpen:"There are no verified open Development Camps right now.",
+    noOpen:"No additional scheduled Development Camps are listed here. See the current catalogue.",
     apply:"Official application",all:"See all opportunities",home:"MY HOME COURT",
     faqTitle:"Before you join",faq:[
       ["Do I need to leave my team?","No. Development Camp is designed to add learning around your current environment, not replace it."],
@@ -34,7 +34,7 @@ const copy={
     campLabel:"DEVELOPMENT CAMP",campBody:"育成が中心です。練習・ゲーム・身体づくり・振り返りを通して、自分の課題を見つけ、次の成長につなげます。",
     unitedLabel:"RBA UNITED",unitedBody:"大会・遠征・国際交流などへの挑戦が中心です。個人で参加する選手が、企画ごとに期間限定のチームを組みます。",
     openTitle:"開催予定のDevelopment Camp",openBody:"開催予定と参加条件をご確認ください。受付・決済の可否は各公式案内を優先します。",
-    noOpen:"現在、募集を確認できるDevelopment Campはありません。",
+    noOpen:"追加の開催予定は開催一覧でご確認ください。",
     apply:"公式申込へ",all:"すべての育成機会を見る",home:"MY HOME COURT",
     faqTitle:"参加前によくある質問",faq:[
       ["今のチームを辞める必要はありますか？","ありません。今いる環境を大切にしながら、外で得た学びを普段の練習へ持ち帰るためのキャンプです。"],
@@ -52,7 +52,7 @@ const copy={
     campLabel:"DEVELOPMENT CAMP",campBody:"以培育為中心。透過訓練、比賽、身體準備與反思深化個人成長課題。",
     unitedLabel:"RBA UNITED",unitedBody:"以挑戰為中心。個人報名球員為特定大會、遠征或國際交流組成期間限定團隊。",
     openTitle:"即將舉辦的 Development Camp",openBody:"請查看日期、招募狀態及各活動的參加條件。",
-    noOpen:"目前沒有確認開放報名的 Development Camp。",
+    noOpen:"其他培育營的最新資訊請查看活動列表。",
     apply:"官方報名",all:"查看所有培育機會",home:"MY HOME COURT",
     faqTitle:"參加前常見問題",faq:[
       ["需要離開現在的球隊嗎？","不需要。營隊的目的，是把外部學習帶回目前的訓練環境。"],
@@ -70,7 +70,7 @@ const copy={
     campLabel:"DEVELOPMENT CAMP",campBody:"성장이 중심입니다. 훈련·게임·신체 준비·회고를 통해 개인의 성장 과제를 깊게 만듭니다.",
     unitedLabel:"RBA UNITED",unitedBody:"도전이 중심입니다. 개인 신청 선수가 특정 대회·원정·국제교류를 위해 기간 한정 팀을 구성합니다.",
     openTitle:"예정된 Development Camp",openBody:"일정, 모집 상태와 행사별 참가 조건을 확인하세요.",
-    noOpen:"현재 모집이 확인된 Development Camp가 없습니다.",
+    noOpen:"추가 캠프 일정은 전체 프로그램에서 확인하세요.",
     apply:"공식 신청",all:"전체 성장 기회 보기",home:"MY HOME COURT",
     faqTitle:"참가 전 자주 묻는 질문",faq:[
       ["현재 팀을 그만둬야 하나요?","아니요. 지금 환경을 유지하면서 외부에서 얻은 배움을 평소 훈련으로 가져가는 프로그램입니다."],
@@ -82,7 +82,7 @@ const copy={
 
 export function DevelopmentCampPage({locale}:{locale:Locale}){
   const c=copy[locale];
-  const open=publicProgrammeCatalogue(locale).filter(p=>programmeKind(p)==="camp"&&p.id!=="chiba-camp-2027"&&p.id!=="shizugawa-2027");
+  const open=publicProgrammeCatalogue(locale).filter(p=>programmeKind(p)==="camp"&&(!(locale==="ja"||locale==="en")||p.id!=="chiba-camp-2027")&&p.id!=="shizugawa-2027");
   return <SiteFrame locale={locale} languagePage="camp">
     {(locale==="en"||locale==="ja")&&<section aria-label="Chiba 2027 camp registration" className="section-pad" style={{background:"#ff6b00",color:"#111"}}>
       <div style={{maxWidth:1090,margin:"0 auto"}}>
