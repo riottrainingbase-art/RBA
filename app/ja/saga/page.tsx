@@ -306,9 +306,9 @@ export default function SagaPage() {
             <p className={eventStyles.kicker}>RBA SAGA × FUKUOKA / WINTER CLINIC 2026</p>
             <h1>佐賀・福岡<br/>年末バスケットボールクリニック</h1>
             <p className={eventStyles.date}>12月28日（月）・29日（火）</p>
-            <p className={eventStyles.meta}>小学生・中学生（男女）／各部25名／1部から参加OK</p>
+            <p className={eventStyles.meta}>小学生・中学生（男女）／各部25名／1部から参加OK／保護者見学可能</p>
             <p className={eventStyles.meta}>{accepting?"29日単日・2日間も申込受付中。":"新規受付は終了しました。"}{earlybirdOpen?"12月20日23:59まで全プラン1,000円引き。":""}</p>
-            <a className={eventStyles.primary} href="#entry">参加日を選んで申し込む <ArrowRight size={18}/></a>
+            <a className={eventStyles.primary} href="#entry">日程・料金を見て申し込む <ArrowRight size={18}/></a>
           </header>
           <nav className={eventStyles.nav} aria-label="クリニック案内">
             <a href="#entry">料金・申込</a><a href="#venue">日程・会場</a><a href="#preparation">持ち物・規約</a><a href="#faq">よくある質問</a>
@@ -316,8 +316,10 @@ export default function SagaPage() {
 
           <section id="entry" className={eventStyles.section}>
             <h2>参加日・料金・申込</h2>
+            <p>練習でできることを、試合で使える力に。相手を見て判断する1対1や少人数ゲームを通して、自分で考えてプレーする経験を積みます。初参加・所属チーム不問。</p>
+            <p className={eventStyles.note}><strong>申込から参加確定まで3ステップ</strong><br/>① 参加フォームを1回送信 → ② RBAから決済メールを受け取る → ③ お支払い後、参加確定のメールを確認。</p>
             {earlybirdOpen && <p className={eventStyles.note}><strong>早割適用価格：12月20日（日）23:59まで</strong><br/>全プラン1,000円引き。個別案内後、Stripeでコード SAGA1000 を入力してください。</p>}
-            <p className={eventStyles.note}><strong>まず参加申込（送信だけでは請求されません）</strong><br/>参加枠・同意・既存決済の確認後、申込確認番号付きの決済案内を登録メールへお送りします。案内が届けばすぐにお支払いできます。</p>
+            <p className={eventStyles.note}><strong>まず参加申込（送信だけでは請求されません）</strong><br/>参加枠・同意・既存決済の確認後、申込確認番号付きの決済案内を登録メールへお送りします。案内が届けばすぐにお支払いできます。メールが届かない場合は迷惑メールフォルダをご確認のうえ、公式LINEまたはメールでご相談ください。</p>
             {accepting?<SagaRegistrationPicker early={earlybirdOpen} formUrl="https://form.jotform.com/263273659493066" groups={([
                 {title:"12月28日（月）のみ",short:"12/28（月）",keys:["am","pm","evening","daytime","full"]},
                 {title:"12月29日（火）のみ",short:"12/29（火）",keys:["day2am","day2pm","day2full"]},
@@ -327,7 +329,7 @@ export default function SagaPage() {
                 const labels:Record<keyof typeof sagaAllOffers,[string,string]>={am:["午前のみ","9:00〜12:00"],pm:["午後のみ","13:00〜16:00"],evening:["夜のみ","17:00〜19:00"],daytime:["午前＋午後","9:00〜16:00・休憩あり"],full:["全3部","9:00〜19:00・休憩あり"],day2am:["午前のみ","9:00〜12:00"],day2pm:["午後のみ","13:00〜16:00"],day2full:["終日","9:00〜16:00・休憩あり"],bothdaytime:["昼4部","両日9:00〜16:00"],bothfull:["全5部","28日の夜も含む"]};
                 return {key,name:labels[key][0],time:labels[key][1],price:p.amount-(earlybirdOpen?earlybirdAmount:0),regular:p.amount,open:isPlanOpen(p.starts)};
               })}))}/>:<p>新規受付は終了しました。既存の申込については公式LINEへご相談ください。</p>}
-            <p className={eventStyles.small}>各部25名・各決済リンクの初期上限は5件です。空きは申込後に確認します。満枠の場合は<a href="https://lin.ee/5l1YG8N">公式LINE</a>へご相談ください。</p>
+            <p className={eventStyles.small}>各部25名。空き状況は申込後に確認します。ご希望の枠が受付できない場合は<a href="https://lin.ee/5l1YG8N">公式LINE</a>へご相談ください。</p>
             <p className={eventStyles.note}><strong>お支払い後の参加確定</strong><br/>入金と申込内容を照合後、登録メールへ詳細をご案内します。受付できない場合は全額返金。すでにお支払い済みの方は再決済しないでください。</p>
           </section>
 
