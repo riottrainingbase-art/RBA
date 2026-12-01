@@ -3,6 +3,7 @@ import { GrowthClickTracking } from "./growth-click-tracking";
 import { CorporateSupportStrip } from "./corporate-support-strip";
 import { SiteFrame } from "./site-frame";
 import { JapaneseEventCalendar } from "./japanese-event-calendar";
+import { ProgrammeBrandChooser } from "./programme-brand-chooser";
 import styles from "./simple-japanese-home.module.css";
 
 export async function SimpleJapaneseHome() {
@@ -27,6 +28,7 @@ export async function SimpleJapaneseHome() {
               <a className={styles.secondary} href="/ja/partners">協賛・連携</a>
             </nav>
           </header>
+          <ProgrammeBrandChooser locale="ja"/>
           <section className={styles.section} id="home-programmes" aria-labelledby="home-calendar-heading">
             <div className={styles.heading}><div><h2 id="home-calendar-heading">開催予定</h2><p>クリニック、キャンプ、大会、国際交流の予定を日付順に掲載しています。開催が決まった活動と、参加希望を受け付けている調整中の企画を分けてご案内します。</p></div><a className={styles.textLink} href="/ja/opportunities">地域・年代で絞り込む →</a></div>
             <JapaneseEventCalendar/>
