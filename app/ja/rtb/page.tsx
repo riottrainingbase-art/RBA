@@ -4,6 +4,7 @@ import Image from "next/image";
 import { GrowthClickTracking } from "@/components/growth-click-tracking";
 import styles from "./performance.module.css";
 import { rtbStaff } from "./staff";
+import {rtbGroups,rtbOffers,rtbOfferPrice} from "./offers";
 
 export const metadata: Metadata = {
   title: { absolute: "RTB BASKETBALL PERFORMANCE｜バスケットボールのためのS&C｜仙台・全国" },
@@ -55,7 +56,7 @@ export default function RTBPage() {
     <a className={styles.skip} href="#rtb-content">本文へ移動</a>
     <header className={styles.header}>
       <a className={styles.wordmark} href="/ja/rtb"><strong>RTB</strong><span>RIOT TRAINING BASE</span></a>
-      <nav aria-label="RTB ナビゲーション"><a href="#concept">コンセプト</a><a href="#services">トレーニング</a><a href="#evidence">指導根拠</a><a href="#trainer">トレーナー</a><a href="#pricing">料金</a><Link href="/ja/rtb/reserve">予約・申込</Link><a href="#faq">Q&A</a><Link href="/ja">RBA ↗</Link></nav>
+      <nav aria-label="RTB ナビゲーション"><a href="#concept">コンセプト</a><a href="#services">トレーニング</a><a href="#evidence">指導根拠</a><a href="#trainer">トレーナー</a><Link href="/ja/rtb/pricing">料金</Link><Link href="/ja/rtb/reserve">予約・申込</Link><a href="#faq">Q&A</a><Link href="/ja">RBA ↗</Link></nav>
       <Link className={styles.headerCta} href="/ja/rtb/reserve" data-growth-id="rtb-header-enquiry">予約・申込 ↗</Link>
     </header>
     <main id="rtb-content" className={styles.main}>
@@ -65,7 +66,7 @@ export default function RTBPage() {
           <h1>BUILT FOR<br/>THE GAME<span>.</span></h1>
           <h2>バスケットボールのための、<br/>身体能力開発。</h2>
           <p>より速く動く。より強く踏み込む。適切に減速する。<br className={styles.desktopBreak}/>競技の中で自分の能力を発揮するために、身体を段階的に鍛える。</p>
-          <div className={styles.actions}><Link className={styles.light} href="/ja/rtb/reserve">予約・申込 ↗</Link><a className={styles.outline} href={team} data-growth-id="rtb-hero-team">チーム・学校の相談 ↗</a></div>
+          <div className={styles.actions}><Link className={styles.light} href="/ja/rtb/reserve">予約・申込 ↗</Link><Link className={styles.outline} href="/ja/rtb/pricing">料金・指導内容を見る ↗</Link></div>
         </div>
         <div className={styles.heroPanel} aria-hidden="true"><span>RTB / PERFORMANCE</span><div className={styles.court}><i/><b/><em/></div><strong>STRENGTH<br/>SPEED<br/>POWER</strong><span>DEVELOPMENT IS A PROCESS.</span></div>
       </section>
@@ -95,7 +96,7 @@ export default function RTBPage() {
           <article className={styles.service}><p className={styles.eyebrow}>RBA / BASKETBALL DEVELOPMENT</p><h3>技術・判断・競技機会</h3><p>クリニック、キャンプ、指導者教育、3x3、国際交流など、選手が学び成長できる機会を提供します。</p><Link className={styles.dark} href="/ja">RBA公式サイト ↗</Link></article>
           <article className={styles.service}><p className={styles.eyebrow}>RTB / HUMAN PERFORMANCE</p><h3>筋力・スピード・パワー</h3><p>身体能力開発を担う専門トレーニング事業。RBAへの参加とは独立して利用できます。</p><a className={styles.dark} href={individual}>RTB無料相談 ↗</a></article>
         </div>
-        <p className={styles.note}>RTBの契約・料金・決済はRBAの参加費・会員費とは別にご案内します。本人の同意なく会員情報や身体測定データを他サービスへ移すことはありません。MY HOME COURT・D-HUBの既存会員特典は変更しません。</p>
+        <p className={styles.note}>決済名義はRBAです。RTBのサービス契約・料金はRBAの参加費・会員費と区別してご案内します。本人の同意なく会員情報や身体測定データを他サービスへ移すことはありません。MY HOME COURT・D-HUBの既存会員特典は変更しません。</p>
       </section>
       <section className={styles.section} id="trainer">
         <div className={styles.sectionHead}><p className={styles.eyebrow}>03 / THE PEOPLE BEHIND RTB</p><h2>人を育てる、指導者であること。</h2></div>
@@ -112,12 +113,12 @@ export default function RTBPage() {
           <article><p className={styles.eyebrow}>MOVE CHECK 90</p><h3>初回評価・個別トレーニング</h3><p className={styles.amount}>¥11,000<span> / 90分・税込</span></p><p>今の状態を把握し、今後のトレーニング方針を整理します。医療診断ではありません。</p><a className={styles.dark} href={moveCheck} data-growth-id="rtb-price-movecheck">希望日時を送る ↗</a></article>
           <article><p className={styles.eyebrow}>PERSONAL / TEAM</p><h3>継続指導・チームS&amp;C</h3><p className={styles.amount}>個別見積</p><p>頻度・指導時間・人数・提供形式に合わせて、総額と契約条件をご案内します。</p><a className={styles.dark} href={team} data-growth-id="rtb-price-team">チーム指導を相談 ↗</a><a className={styles.textLink} href={individual}>個人の継続指導を相談 ↗</a></article>
         </div>
-        <div className={styles.bookingLinks}><Link className={styles.dark} href="/ja/rtb/reserve">すべての予約・申込 ↗</Link><Link className={styles.textLink} href="/ja/rtb/membership">月額メンバーシップ ↗</Link><Link className={styles.textLink} href="/ja/rtb/payment">お支払いについて ↗</Link></div><div className={styles.payment}><p className={styles.eyebrow}>BOOKING &amp; PAYMENT</p><h3>ご予約からお支払いまで。</h3><ol><li><strong>希望日時・内容を送信</strong><p>無料で希望をお知らせください。</p></li><li><strong>内容・料金を確認</strong><p>担当者・予約枠・キャンセル条件・総額を確認します。</p></li><li><strong>予約確定・お支払い</strong><p>MOVE CHECK 90は現地決済のご案内です。継続契約等は個別に指定する方法でお支払いください。</p></li><li><strong>トレーニング開始</strong><p>実施内容と次の目標を共有します。</p></li></ol><p className={styles.note}>新規オンライン決済・月額プランは準備中です。申込フォーム送信だけで課金されることはありません。RBAの既存決済リンクは使用しません。</p></div>
+        <div className={styles.offerOverview}><p className={styles.eyebrow}>TRAINING &amp; MEMBERSHIP</p><h3>継続指導の料金・内容</h3><p>育成年代、マンツーマン、遠隔指導、チーム支援。新規プランは予定価格と明示し、ご契約前に内容・受入枠を確認します。</p><div className={styles.offerLinks}>{rtbGroups.filter(g=>g.id!=="assessment").map(g=>{const p=rtbOffers.find(o=>o.group===g.id&&o.focus);return p?<Link key={g.id} href={"/ja/rtb/pricing#"+g.id}><span><small>{g.english}</small><strong>{g.title}</strong></span><span>{rtbOfferPrice(p)}<small>詳しい料金 ↗</small></span></Link>:null;})}</div></div><div className={styles.bookingLinks}><Link className={styles.dark} href="/ja/rtb/pricing">料金プランを比較 ↗</Link><Link className={styles.dark} href="/ja/rtb/reserve">すべての予約・申込 ↗</Link><Link className={styles.textLink} href="/ja/rtb/membership">月額メンバーシップ ↗</Link><Link className={styles.textLink} href="/ja/rtb/payment">お支払いについて ↗</Link></div><div className={styles.payment}><p className={styles.eyebrow}>BOOKING &amp; PAYMENT</p><h3>ご予約からお支払いまで。</h3><ol><li><strong>希望日時・内容を送信</strong><p>無料で希望をお知らせください。</p></li><li><strong>内容・料金を確認</strong><p>担当者・予約枠・キャンセル条件・総額を確認します。</p></li><li><strong>予約確定・お支払い</strong><p>MOVE CHECK 90は現地決済のご案内です。継続契約等は個別に指定する方法でお支払いください。</p></li><li><strong>トレーニング開始</strong><p>実施内容と次の目標を共有します。</p></li></ol><p className={styles.note}>新規オンライン決済・月額プランは準備中です。申込フォーム送信だけで課金されることはありません。RBAの既存決済リンクは使用しません。</p></div>
       </section>
       <section className={styles.section} id="access"><div className={styles.sectionHead}><p className={styles.eyebrow}>05 / VISIT RTB</p><h2>仙台で、あなたに合うトレーニングを。</h2></div><div className={styles.access}><div><h3>Riot Training Base</h3><p>〒984-0042<br/>宮城県仙台市若林区大和町4丁目23-33<br/>栄福興産ビル103</p><p>完全予約制 / 営業・予約可能時間は個別にご案内</p><a className={styles.textLink} href="https://maps.app.goo.gl/aqPrAWbhJqxiqHtt7" target="_blank" rel="noopener noreferrer">地図で見る ↗</a></div><div><h3>お問い合わせ</h3><p><a href="tel:08032483703">080-3248-3703</a><br/><a href="mailto:riot.training.base@gmail.com">riot.training.base@gmail.com</a></p><a className={styles.dark} href={individual} data-growth-id="rtb-access-enquiry">見学・相談を申し込む ↗</a></div></div></section>
       <section className={styles.section} id="faq"><div className={styles.sectionHead}><p className={styles.eyebrow}>06 / Q&A</p><h2>よくあるご質問。</h2></div><div className={styles.faq}>{faq.map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div></section>
       <section className={styles.end}><p className={styles.eyebrow}>YOUR NEXT STEP</p><h2>まず、今の課題から。</h2><p>選手・保護者、指導者、一般の方。目的や現在の環境をお聞かせください。</p><div className={styles.actions}><a className={styles.light} href={individual} data-growth-id="rtb-bottom-individual">個人・保護者の無料相談 ↗</a><a className={styles.outline} href={team} data-growth-id="rtb-bottom-team">チームの無料相談 ↗</a></div></section>
     </main>
-    <footer className={styles.footer}><div><strong>RIOT TRAINING BASE</strong><p>仙台 / JAPAN</p></div><div><a href="mailto:riot.training.base@gmail.com">riot.training.base@gmail.com</a><Link href="/ja">RBA公式サイト</Link><Link href="/ja/rtb/payment">お支払い・契約について</Link><Link href="/ja/rtb/privacy">RTBの個人情報の取扱い</Link></div></footer>
+    <footer className={styles.footer}><div><strong>RIOT TRAINING BASE</strong><p>仙台 / JAPAN</p></div><div><a href="mailto:riot.training.base@gmail.com">riot.training.base@gmail.com</a><Link href="/ja">RBA公式サイト</Link><Link href="/ja/rtb/pricing">料金プラン</Link><Link href="/ja/rtb/payment">お支払い・契約について</Link><Link href="/ja/rtb/privacy">RTBの個人情報の取扱い</Link></div></footer>
   </div>;
 }
