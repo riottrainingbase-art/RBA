@@ -68,3 +68,13 @@ test("refund and dispute events require individual review without seat release",
  assert.doesNotMatch(hook,/release_approved_at:/);
  assert.match(page,/data\?\.status==="paid"&&!review/);
 });
+
+test("Saga accepts dedicated production credentials without altering shared RTB or RBA keys",()=>{
+ const checkout=read("../app/api/clinics/saga-winter-20261228/checkout/route.ts");
+ const hook=read("../app/api/clinics/saga-winter-20261228/webhook/route.ts");
+ const server=read("../lib/saga-winter-server.ts");
+ const gate=read("../lib/saga-winter-2026.ts");
+ for(const source of [checkout,hook]){assert.match(source,/process\.env\.SAGA_STRIPE_SECRET_KEY\|\|process\.env\.STRIPE_SECRET_KEY/);assert.ok(source.includes("/^(rk|sk)_live_/"));}
+ assert.match(server,/SAGA_SUPABASE_SECRET_KEY\|\|process\.env\.SUPABASE_SERVICE_ROLE_KEY/);
+ assert.match(gate,/env\.SAGA_SUPABASE_SECRET_KEY\|\|env\.SUPABASE_SERVICE_ROLE_KEY/);
+});
