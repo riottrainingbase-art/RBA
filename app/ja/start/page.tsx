@@ -104,12 +104,12 @@ const ongoing: Entry[] = [
   },
   {
     id: "rtb-intro",
-    title: "RTB｜見学・15分相談",
+    title: "RTB｜バスケットボールS&C・個別トレーニング",
     audience: "一般の方・競技者・保護者",
     price: "初回相談・見学の受付",
-    detail: "自分に合う運動・トレーニングの入口を相談。日時や有料プランは個別に確認します。",
-    href: "https://form.jotform.com/262724288973067",
-    cta: "見学・無料相談フォーム",
+    detail: "筋力・スピード・パワーを育てるバスケットボール専門S&Cと一般パーソナル。サービス内容・無料相談はこちら。",
+    href: "/ja/rtb",
+    cta: "RTBの専門指導を見る",
     note: "Riot Training Baseの受付です。相談送信だけで有料契約にはなりません。",
   },
 ];
@@ -144,8 +144,8 @@ const professionals: Entry[] = [
     title: "RTB｜チームの身体づくり",
     audience: "学校・クラブ・スポーツ団体",
     detail: "トレーニング、コンディショニング、S&C支援を個別に相談できます。",
-    href: "https://form.jotform.com/262771319888069",
-    cta: "チームS&Cの相談",
+    href: "/ja/rtb#team",
+    cta: "チームS&Cの内容・相談",
   },
 ];
 
