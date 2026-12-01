@@ -213,9 +213,10 @@ const faq = [
 ];
 
 export const dynamic = "force-dynamic";
+function isPlanOpen(starts: string, now = Date.now()) { return now < Date.parse(starts) - 3600000; }
 export default function SagaPage() {
   const earlybirdOpen = isSagaWinterEarlybirdOpen();
-  const accepting = Object.values(sagaAllOffers).some(p=>Date.now()<Date.parse(p.starts)-3600000);
+  const accepting = Object.values(sagaAllOffers).some(p=>isPlanOpen(p.starts));
   const earlybirdAmount = sagaWinterEarlybird.amountOff;
   const faqJson = {
     "@context": "https://schema.org",
@@ -324,7 +325,7 @@ export default function SagaPage() {
               ] as const).map(group=>({title:group.title,short:group.short,plans:group.keys.map(key=>{
                 const p=sagaAllOffers[key];
                 const labels:Record<keyof typeof sagaAllOffers,[string,string]>={am:["午前のみ","9:00〜12:00"],pm:["午後のみ","13:00〜16:00"],evening:["夜のみ","17:00〜19:00"],daytime:["午前＋午後","9:00〜16:00・休憩あり"],full:["全3部","9:00〜19:00・休憩あり"],day2am:["午前のみ","9:00〜12:00"],day2pm:["午後のみ","13:00〜16:00"],day2full:["終日","9:00〜16:00・休憩あり"],bothdaytime:["昼4部","両日9:00〜16:00"],bothfull:["全5部","28日の夜も含む"]};
-                return {key,name:labels[key][0],time:labels[key][1],price:p.amount-(earlybirdOpen?earlybirdAmount:0),regular:p.amount,open:Date.now()<Date.parse(p.starts)-3600000};
+                return {key,name:labels[key][0],time:labels[key][1],price:p.amount-(earlybirdOpen?earlybirdAmount:0),regular:p.amount,open:isPlanOpen(p.starts)};
               })}))}/>:<p>新規受付は終了しました。既存の申込については公式LINEへご相談ください。</p>}
             <p className={eventStyles.small}>各部25名・各決済リンクの初期上限は5件です。空きは申込後に確認します。満枠の場合は<a href="https://lin.ee/5l1YG8N">公式LINE</a>へご相談ください。</p>
             <p className={eventStyles.note}><strong>お支払い後の参加確定</strong><br/>入金と申込内容を照合後、登録メールへ詳細をご案内します。受付できない場合は全額返金。すでにお支払い済みの方は再決済しないでください。</p>
