@@ -1,6 +1,7 @@
 import { ArrowRight, BookOpen, CalendarDays, Check, Compass, ShieldCheck } from "lucide-react";
 import { Locale, localePath, SiteFrame } from "./site-frame";
-import { programmes } from "./programme-data";
+import { isProgrammeActive, programmes } from "./programme-data";
+import { kindHref, kindLabels } from "./programme-categories";
 import { tr } from "./network-data";
 
 const copy={
@@ -13,7 +14,7 @@ const copy={
     differenceTitle:"Development Camp and RBA UNITED are different.",
     campLabel:"DEVELOPMENT CAMP",campBody:"Learning-first. Practice, games, physical preparation and reflection are the centre of the programme.",
     unitedLabel:"RBA UNITED",unitedBody:"Challenge-first. Individual players come together as a time-limited team for a specific tournament or exchange.",
-    openTitle:"Open Development Camps",openBody:"Only currently verified open camps are shown.",
+    openTitle:"Upcoming Development Camps",openBody:"Check the dates, availability and individual event conditions.",
     noOpen:"There are no verified open Development Camps right now.",
     apply:"Official application",all:"See all opportunities",home:"MY HOME COURT",
     faqTitle:"Before you join",faq:[
@@ -31,7 +32,7 @@ const copy={
     differenceTitle:"Development CampとRBA UNITEDは、役割が違います。",
     campLabel:"DEVELOPMENT CAMP",campBody:"育成が中心です。練習・ゲーム・身体づくり・振り返りを通して、自分の課題を見つけ、次の成長につなげます。",
     unitedLabel:"RBA UNITED",unitedBody:"大会・遠征・国際交流などへの挑戦が中心です。個人で参加する選手が、企画ごとに期間限定のチームを組みます。",
-    openTitle:"現在募集中のDevelopment Camp",openBody:"公式データで募集を確認できるキャンプだけを表示しています。",
+    openTitle:"開催予定のDevelopment Camp",openBody:"開催予定と参加条件をご確認ください。受付・決済の可否は各公式案内を優先します。",
     noOpen:"現在、募集を確認できるDevelopment Campはありません。",
     apply:"公式申込へ",all:"すべての育成機会を見る",home:"MY HOME COURT",
     faqTitle:"参加前によくある質問",faq:[
@@ -49,7 +50,7 @@ const copy={
     differenceTitle:"Development Camp 與 RBA UNITED 的角色不同。",
     campLabel:"DEVELOPMENT CAMP",campBody:"以培育為中心。透過訓練、比賽、身體準備與反思深化個人成長課題。",
     unitedLabel:"RBA UNITED",unitedBody:"以挑戰為中心。個人報名球員為特定大會、遠征或國際交流組成期間限定團隊。",
-    openTitle:"目前開放的 Development Camp",openBody:"只顯示官方資料已確認開放報名的營隊。",
+    openTitle:"即將舉辦的 Development Camp",openBody:"請查看日期、招募狀態及各活動的參加條件。",
     noOpen:"目前沒有確認開放報名的 Development Camp。",
     apply:"官方報名",all:"查看所有培育機會",home:"MY HOME COURT",
     faqTitle:"參加前常見問題",faq:[
@@ -67,7 +68,7 @@ const copy={
     differenceTitle:"Development Camp와 RBA UNITED는 역할이 다릅니다.",
     campLabel:"DEVELOPMENT CAMP",campBody:"성장이 중심입니다. 훈련·게임·신체 준비·회고를 통해 개인의 성장 과제를 깊게 만듭니다.",
     unitedLabel:"RBA UNITED",unitedBody:"도전이 중심입니다. 개인 신청 선수가 특정 대회·원정·국제교류를 위해 기간 한정 팀을 구성합니다.",
-    openTitle:"현재 모집 중 Development Camp",openBody:"공식 데이터에서 모집 중으로 확인된 캠프만 표시합니다.",
+    openTitle:"예정된 Development Camp",openBody:"일정, 모집 상태와 행사별 참가 조건을 확인하세요.",
     noOpen:"현재 모집이 확인된 Development Camp가 없습니다.",
     apply:"공식 신청",all:"전체 성장 기회 보기",home:"MY HOME COURT",
     faqTitle:"참가 전 자주 묻는 질문",faq:[
@@ -80,8 +81,7 @@ const copy={
 
 export function DevelopmentCampPage({locale}:{locale:Locale}){
   const c=copy[locale];
-  const today=new Date().toISOString().slice(0,10);
-  const open=programmes.filter(p=>p.pathway==="development-camp"&&!p.registrationClosed&&p.startDate>=today);
+  const open=programmes.filter(p=>p.pathway==="development-camp"&&isProgrammeActive(p));
   return <SiteFrame locale={locale} languagePage="camp">
     {(locale==="en"||locale==="ja")&&<section aria-label="Chiba 2027 camp registration" className="section-pad" style={{background:"#ff6b00",color:"#111"}}>
       <div style={{maxWidth:1090,margin:"0 auto"}}>
@@ -94,8 +94,8 @@ export function DevelopmentCampPage({locale}:{locale:Locale}){
     </section>}
     <section className="network-hero section-pad"><a className="back-link" href={localePath(locale)}>← RBA</a><p className="section-index inverse">RBA / {c.tag}</p><Compass/><h1>RBA DEVELOPMENT CAMP</h1><strong>{c.title}</strong><p>{c.lead}</p><div className="my-homecourt-hero-actions"><a className="button button-light" href="#open-camps">{c.openTitle}<ArrowRight/></a><a className="button button-dark" href={localePath(locale,"my-homecourt")}>{c.home}<ArrowRight/></a></div></section>
     <section className="homecourt-product-preview section-pad"><div className="section-head"><div><p className="section-index">{c.purpose}</p><h2>{c.purposeTitle}</h2></div><p>{c.purposeBody}</p></div><div className="homecourt-preview-grid">{c.steps.map(([n,title,body])=><article key={n}><BookOpen/><span>{n}</span><h3>{title}</h3><p>{body}</p></article>)}</div></section>
-    <section className="homecourt-plan-separation section-pad"><div className="homecourt-plan-intro"><p className="section-index">CAMP / UNITED</p><h2>{c.differenceTitle}</h2></div><div className="homecourt-plan-grid"><article className="homecourt-plan-card"><span>DEVELOPMENT</span><h3>{c.campLabel}</h3><p>{c.campBody}</p><a className="button button-light" href={localePath(locale,"camp")}>{c.campLabel}<ArrowRight/></a></article><article className="homecourt-plan-card"><span>CHALLENGE</span><h3>{c.unitedLabel}</h3><p>{c.unitedBody}</p><a className="button button-dark" href={localePath(locale,"united")}>{c.unitedLabel}<ArrowRight/></a></article></div></section>
-    <section className="homecourt-product-preview section-pad" id="open-camps"><div className="section-head"><div><p className="section-index">OPEN NOW / VERIFIED</p><h2>{c.openTitle}</h2></div><p>{c.openBody}</p></div>{open.length?<div className="homecourt-preview-grid">{open.map(p=><article key={p.id}><CalendarDays/><span>{p.category}</span><h3>{tr(p.title,locale)}</h3><p>{tr(p.date,locale)} · {tr(p.place,locale)}</p><p>{tr(p.audience,locale)}</p><p>{tr(p.price,locale)}</p><a className="button button-dark" href={p.detailPath?localePath(locale,p.detailPath):p.applicationUrl} target={p.detailPath?undefined:"_blank"} rel={p.detailPath?undefined:"noreferrer"}>{c.apply}<ArrowRight/></a></article>)}</div>:<div className="homecourt-private-note"><CalendarDays/><div><strong>{c.noOpen}</strong></div></div>}<div className="homecourt-launch-actions"><a className="button button-light" href={localePath(locale,"opportunities")}>{c.all}<ArrowRight/></a><a className="button button-dark" href={localePath(locale,"my-homecourt")}>{c.home}<ArrowRight/></a></div></section>
+    <section className="homecourt-plan-separation section-pad"><div className="homecourt-plan-intro"><p className="section-index">CAMP / CLINIC</p><h2>{({ja:"短時間で学びたい方へ",en:"Looking for a shorter learning experience?","zh-tw":"想參加較短的訓練活動？",ko:"짧은 학습 프로그램을 찾으시나요?"})[locale]}</h2><p>{({ja:"日帰り・テーマ別の指導はRBA CLINICへ。宿泊や複数日を前提としない学びの機会です。",en:"Choose an RBA clinic for focused sessions without a multi-day commitment.","zh-tw":"單日或主題式課程請選擇 RBA CLINIC。",ko:"단일 주제의 짧은 훈련은 RBA 클리닉에서 확인하세요."})[locale]}</p><a className="button button-dark" href={kindHref(locale,"clinic")}>{kindLabels[locale].clinic}<ArrowRight/></a></div></section><section className="homecourt-plan-separation section-pad"><div className="homecourt-plan-intro"><p className="section-index">CAMP / UNITED</p><h2>{c.differenceTitle}</h2></div><div className="homecourt-plan-grid"><article className="homecourt-plan-card"><span>DEVELOPMENT</span><h3>{c.campLabel}</h3><p>{c.campBody}</p><a className="button button-light" href={localePath(locale,"camp")}>{c.campLabel}<ArrowRight/></a></article><article className="homecourt-plan-card"><span>CHALLENGE</span><h3>{c.unitedLabel}</h3><p>{c.unitedBody}</p><a className="button button-dark" href={localePath(locale,"united")}>{c.unitedLabel}<ArrowRight/></a></article></div></section>
+    <section className="homecourt-product-preview section-pad" id="open-camps"><div className="section-head"><div><p className="section-index">DATES / CHECK CONDITIONS</p><h2>{c.openTitle}</h2></div><p>{c.openBody}</p></div>{open.length?<div className="homecourt-preview-grid">{open.map(p=><article key={p.id}><CalendarDays/><span>{p.category}</span><h3>{tr(p.title,locale)}</h3><p>{tr(p.date,locale)} · {tr(p.place,locale)}</p><p>{tr(p.audience,locale)}</p><p>{tr(p.price,locale)}</p><a className="button button-dark" href={locale==="ja"&&p.japaneseInfoPath?p.japaneseInfoPath:p.detailPath?localePath(locale,p.detailPath):p.applicationUrl} target={p.detailPath?undefined:"_blank"} rel={p.detailPath?undefined:"noreferrer"}>{({ja:"開催条件・詳細へ",en:"Check event details","zh-tw":"查看活動條件",ko:"행사 조건 확인"})[locale]}<ArrowRight/></a></article>)}</div>:<div className="homecourt-private-note"><CalendarDays/><div><strong>{c.noOpen}</strong></div></div>}<div className="homecourt-launch-actions"><a className="button button-light" href={kindHref(locale,"camp")}>{kindLabels[locale].camp} →<ArrowRight/></a><a className="button button-dark" href={localePath(locale,"my-homecourt")}>{c.home}<ArrowRight/></a></div></section>
     <section className="homecourt-plan-separation section-pad"><div className="homecourt-plan-intro"><p className="section-index">FAQ</p><h2>{c.faqTitle}</h2></div><div className="homecourt-plan-grid">{c.faq.map(([q,a])=><article className="homecourt-plan-card" key={q}><Check/><h3>{q}</h3><p>{a}</p></article>)}</div></section>
     <section className="network-release section-pad"><ShieldCheck/><div><p className="section-index">AFTER CAMP</p><h2>{locale==="ja"?"参加して終わりにしない。":locale==="zh-tw"?"不讓參加在活動結束時停止。":locale==="ko"?"참가로 끝내지 않습니다.":"Do not let the camp end at checkout."}</h2><p>{locale==="ja"?"参加履歴や振り返り、次に試したいことをMY HOME COURTに残し、普段の練習につなげます。":locale==="zh-tw"?"把參加紀錄、反思與下一步留在 MY HOME COURT，再帶回日常訓練。":locale==="ko"?"참가 이력, 회고와 다음 과제를 MY HOME COURT에 남겨 일상 훈련으로 연결합니다.":"Keep participation, reflection and the next action in MY HOME COURT and bring it back to everyday practice."}</p></div><a className="button button-member" href={localePath(locale,"my-homecourt")}>{c.home}<ArrowRight/></a></section>
   </SiteFrame>;
