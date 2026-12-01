@@ -195,6 +195,7 @@ jobs:
           psql -h 127.0.0.1 -U postgres -d saga_ci -v ON_ERROR_STOP=1 -c 'CREATE ROLE anon; CREATE ROLE authenticated; CREATE ROLE service_role BYPASSRLS;'
           psql -h 127.0.0.1 -U postgres -d saga_ci -v ON_ERROR_STOP=1 -f supabase/migrations/20261130152000_saga_winter_checkout.sql
           psql -h 127.0.0.1 -U postgres -d saga_ci -v ON_ERROR_STOP=1 -f docs/saga-direct-checkout-db-review.sql
+          psql -h 127.0.0.1 -U postgres -d saga_ci -v ON_ERROR_STOP=1 -f docs/saga-confirmation-outbox-review.sql
           psql -h 127.0.0.1 -U postgres -d saga_ci -v ON_ERROR_STOP=1 -f tests/saga-reservation-isolated.sql
 
   production-sitemap-audit:
