@@ -29,5 +29,5 @@ export function chibaPaymentsEnabled(){
 export async function chibaAccountVerified(){
   const secret=process.env.BACKBONE_CHIBA_2027_STRIPE_SECRET_KEY;
   if(!secret)return false;
-  try{const r=await fetch("https://api.stripe.com/v1/account",{headers:{Authorization:"Bearer "+secret},cache:"no-store"});if(!r.ok)return false;const a=await r.json();return a.id===CHIBA_ACCOUNT;}catch{return false;}
+  try{const r=await fetch("https://api.stripe.com/v1/account",{headers:{Authorization:"Bearer "+secret},cache:"no-store"});if(!r.ok)return false;const a:unknown=await r.json();return typeof a==="object"&&a!==null&&"id" in a&&a.id===CHIBA_ACCOUNT;}catch{return false;}
 }
