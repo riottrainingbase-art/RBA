@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import {test} from "node:test";
 import {readFileSync,existsSync} from "node:fs";
-import {registrationEntries, visibleRegistrationEntries} from "../lib/rba-registration-directory.ts";
+import {registrationEntries, visibleRegistrationEntries, isRegistrationEntryVisible} from "../lib/rba-registration-directory.ts";
 import {getShizugawaHostedCheckout} from "../lib/miyagi-united-payments.ts";
 const read=p=>readFileSync(new URL(p,import.meta.url),"utf8");
 test("directory contains unique canonical internal entry points, not payment URLs",()=>{
@@ -41,4 +41,11 @@ test("Saga return does not assume a payment or expose guardian details",()=>{
  assert.match(page,/data\?\.status==="paid"/);
  assert.match(page,/再決済しないでください/);
  assert.doesNotMatch(page,/SiteFrame|GrowthClickTracking/);
+});
+
+test("BACKBONE directory and event page share the same JST visibility cutoff",()=>{
+ assert.equal(isRegistrationEntryVisible("backbone",Date.parse("2027-02-21T08:59:59+09:00")),true);
+ assert.equal(isRegistrationEntryVisible("backbone",Date.parse("2027-02-21T09:00:00+09:00")),false);
+ assert.match(read("../app/ja/events/backbone-chiba-2027-round1/page.tsx"),/isRegistrationEntryVisible\("backbone"\)/);
+ assert.equal(isRegistrationEntryVisible("unknown"),false);
 });
