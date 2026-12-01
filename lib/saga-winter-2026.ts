@@ -52,5 +52,11 @@ export function isSagaWinterEarlybirdOpen(now = Date.now()) {
 // Direct checkout is a separate release gate. Never activate alongside legacy links.
 export function isSagaDirectCheckoutOpen(env=process.env){
   const capacity=sagaCapacity(env);
-  return isSagaExpandedEntryOpen(env)&&env.SAGA_DIRECT_CHECKOUT_READY==="true"&&env.SAGA_CONFIRMATION_READY==="true"&&!!capacity&&Object.values(capacity).every(n=>n===25);
+  return (!env.VERCEL_ENV||env.VERCEL_ENV==="production")&&isSagaExpandedEntryOpen(env)&&env.SAGA_DIRECT_CHECKOUT_READY==="true"&&env.SAGA_CONFIRMATION_READY==="true"&&!!capacity&&Object.values(capacity).every(n=>n===25);
+}
+
+// Never reopen legacy registration after old links are retired, even when direct checkout is unavailable.
+export function sagaEntryMode(env=process.env, databaseReady=false):"manual"|"direct"|"maintenance" {
+  if (env.SAGA_MANUAL_LINKS_RETIRED==="true") return databaseReady&&isSagaDirectCheckoutOpen(env)?"direct":"maintenance";
+  return env.SAGA_DIRECT_CHECKOUT_READY==="true"?"maintenance":"manual";
 }
