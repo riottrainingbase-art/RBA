@@ -6,8 +6,8 @@ import { ProgrammeBrandChooser } from "./programme-brand-chooser";
 import { RegionalSchoolCallout } from "./regional-school-callout";
 import { useEffect, useMemo, useState } from "react";
 import { ArrowRight, Bookmark, CalendarDays, CircleDollarSign, MapPin, Search, SlidersHorizontal, Users } from "lucide-react";
-import { isProgrammeActive, programmes } from "./programme-data";
-import { japaneseCalendar, type CalendarProgramme } from "./japanese-calendar-data";
+import { publicProgrammeCatalogue } from "./public-programme-catalogue";
+import type { CalendarProgramme } from "./japanese-calendar-data";
 import { Locale, localePath, SiteFrame } from "./site-frame";
 import { tr } from "./network-data";
 import { createClient } from "@/lib/supabase/client";
@@ -54,7 +54,7 @@ export function OpportunityExplorer({locale}:{locale:Locale;authReady?:boolean})
     },0);
     return ()=>window.clearTimeout(timer);
   },[db,locale]);
-  const visible=useMemo(()=>{const source:CalendarProgramme[]=locale==="ja"?japaneseCalendar():programmes.filter(p=>isProgrammeActive(p)).map(p=>({...p}));return source.filter(p=>(region==="all"||p.region===region)&&(age==="all"||p.ageGroups.some(group=>group===age))&&(kind==="all"||p.category===kind)&&(program==="all"||programmeKind(p)===program)).sort((a,b)=>Number(Boolean(a.ongoing))-Number(Boolean(b.ongoing))||a.startDate.localeCompare(b.startDate));},[region,age,kind,program,locale]);
+  const visible=useMemo(()=>{const source=publicProgrammeCatalogue(locale);return source.filter(p=>(region==="all"||p.region===region)&&(age==="all"||p.ageGroups.some(group=>group===age))&&(kind==="all"||p.category===kind)&&(program==="all"||programmeKind(p)===program)).sort((a,b)=>Number(Boolean(a.ongoing))-Number(Boolean(b.ongoing))||a.startDate.localeCompare(b.startDate));},[region,age,kind,program,locale]);
   const update=(next:{region?:Region;age?:Age;kind?:Kind;program?:ProgrammeKind|"all"})=>{
     const r=next.region??region,a=next.age??age,k=next.kind??kind,p=next.program??program;
     const q=new URLSearchParams(); if(r!=="all")q.set("region",r);if(a!=="all")q.set("age",a);if(k!=="all")q.set("kind",k);if(p!=="all")q.set("program",p);
@@ -81,7 +81,7 @@ export function OpportunityExplorer({locale}:{locale:Locale;authReady?:boolean})
     <section className="opportunity-hero section-pad"><a className="back-link" href={localePath(locale)}>← RBA</a><p className="section-index inverse"><Search size={15}/> RBA OPPORTUNITIES</p><h1>{c.title}</h1><p>{c.lead}</p>{locale==="ja"?<><p className={styles.steps}>日程を選ぶ → 内容・費用を確認 → 申し込む</p><a className={styles.heroLink} href="#opportunity-list">開催予定を日付順に見る <ArrowRight size={18}/></a></>:null}</section>
     <div className="section-pad"><ProgrammeBrandChooser locale={locale} compact/></div>
     <section className="opportunity-controls section-pad" aria-label={c.filter}><div className="opportunity-filter-head"><SlidersHorizontal/><div><p className="section-index">FILTER</p><h2>{c.filter}</h2></div><strong>{visible.length}{c.results}</strong></div><div className={styles.programFilter} role="group" aria-label={({ja:"商品別に絞り込む",en:"Filter by programme","zh-tw":"依活動類型篩選",ko:"프로그램별 필터"})[locale]}>{(["all",...programmeKinds] as const).map(p=><button key={p} type="button" aria-pressed={program===p} onClick={()=>{setProgram(p);setKind("all");update({program:p,kind:"all"});}}>{p==="all"?c.all:kindLabels[locale][p]}</button>)}</div><div className="opportunity-filters">
-      <label>{c.region}<select value={region} onChange={e=>{const v=e.target.value as Region;setRegion(v);update({region:v})}}><option value="all">{c.all}</option>{Object.entries(locale==="ja"?{...c.regions,chubu:"中部",overseas:"海外"}:c.regions).map(([v,l])=><option key={v} value={v}>{l}</option>)}</select></label>
+      <label>{c.region}<select value={region} onChange={e=>{const v=e.target.value as Region;setRegion(v);update({region:v})}}><option value="all">{c.all}</option>{Object.entries({...c.regions,chubu:({ja:"中部",en:"Chubu","zh-tw":"中部",ko:"주부"})[locale],overseas:({ja:"海外",en:"Outside Japan","zh-tw":"海外",ko:"해외"})[locale]}).map(([v,l])=><option key={v} value={v}>{l}</option>)}</select></label>
       <label>{c.age}<select value={age} onChange={e=>{const v=e.target.value as Age;setAge(v);update({age:v})}}><option value="all">{c.all}</option>{["U8","U10","U12","U15","U18","COACH"].map(v=><option key={v}>{v}</option>)}</select></label>
       <label>{c.kind}<select value={kind} onChange={e=>{const v=e.target.value as Kind;setKind(v);update({kind:v})}}><option value="all">{c.all}</option>{(["TRAIN","PLAY","TRAVEL","COACH"] as const).map(v=><option key={v} value={v}>{locale==="ja"?({TRAIN:"クリニック・キャンプ・スクール",PLAY:"試合・交流",TRAVEL:"海外遠征",COACH:"指導者講習"})[v]:v}</option>)}</select></label>
     </div></section>
