@@ -29,6 +29,15 @@ begin
  end loop;
  if public.reserve_saga_winter_direct('ci-over','full',array['28am','28pm','28eve'],'Synthetic','ci@example.invalid','0000000000','Synthetic','小6',12100,cap) is not null then raise exception 'shared slot cap exceeded'; end if;
  if public.reserve_saga_winter_direct('ci-sibling','day2am',array['29am'],'Synthetic','ci@example.invalid','0000000000','Synthetic','小6',5500,cap) is null then raise exception 'unrelated slot incorrectly blocked'; end if;
- raise notice 'Saga isolated reservation assertions passed';
+ -- Post-payment outbox is idempotent, and a refund blocks unsent notices.
+ select id into a from public.saga_winter_applications where identity_hash='ci-sibling';
+ update public.saga_winter_applications set status='paid',stripe_payment_intent_id='pi_synthetic_only',stripe_charge_id='ch_synthetic_only' where id=a;
+ if (select count(*) from public.saga_winter_confirmation_outbox where application_id=a and state='pending_review')<>1 then raise exception 'paid review not queued'; end if;
+ update public.saga_winter_applications set status='paid' where id=a;
+ if (select count(*) from public.saga_winter_confirmation_outbox where application_id=a)<>1 then raise exception 'duplicate notice queued'; end if;
+ update public.saga_winter_applications set payment_review_required=true,refunded_amount=1000 where id=a;
+ if (select count(*) from public.saga_winter_confirmation_outbox where application_id=a and state='blocked')<>1 then raise exception 'refund did not block notice'; end if;
+ if has_table_privilege('anon','public.saga_winter_confirmation_outbox','SELECT') or has_table_privilege('authenticated','public.saga_winter_confirmation_outbox','SELECT') then raise exception 'outbox exposed'; end if;
+ raise notice 'Saga isolated reservation and confirmation assertions passed';
 end $$;
 rollback;
