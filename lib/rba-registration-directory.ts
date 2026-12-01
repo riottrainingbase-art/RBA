@@ -29,3 +29,6 @@ export const registrationEntries:readonly RegistrationEntry[]=[
 ];
 export const registrationModeLabels:Record<EntryMode,string>={event:"日程・申込方法を確認",review:"条件・正式受付を確認",interest:"無料相談・希望登録",membership:"内容・契約方法を確認",support:"録画・購入済みサポート",shop:"商品・購入方法を確認"};
 export function visibleRegistrationEntries(now=Date.now()){return registrationEntries.filter(item=>!item.until||now<Date.parse(item.until))}
+
+// Shared directory/page cutoff, evaluated on each server request.
+export function isRegistrationEntryVisible(id:string,now=Date.now()){return visibleRegistrationEntries(now).some(entry=>entry.id===id);}
