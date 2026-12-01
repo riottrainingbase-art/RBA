@@ -45,6 +45,7 @@ export function SiteFrame({ children, locale="en", languagePage }: { children:Re
     ["U15","/ja/u15"],
     ["GREAM","/ja/gream"],
     ["クリニック","/ja/opportunities"],
+    ["RTB・身体能力開発","/ja/rtb"],
     ["指導者の学び","/ja/journal"],
     ["海外交流","/ja/international"],
     ["パートナー","/ja/partners"],
