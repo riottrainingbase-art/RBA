@@ -8,3 +8,12 @@ test("reject other business accounts",()=>{for(const id of ["","acct_RTBtest","a
 test("only matching live monthly price and hosted URL",()=>{assert.equal(verifiedRtbMonthlyUrl(link,[item],false,expected),link.url);for(const invalid of [{...link,active:false},{...link,livemode:false},{...link,url:"https://example.com"},{...link,consent_collection:{terms_of_service:"none"}},{...link,allow_promotion_codes:true},{...link,automatic_tax:{enabled:true}},{...link,metadata:{rtb_plan:"performance"}},{...link,subscription_data:{trial_period_days:7}}])assert.equal(verifiedRtbMonthlyUrl(invalid,[item],false,expected),null);assert.equal(verifiedRtbMonthlyUrl(link,[{...item,quantity:2}],false,expected),null);assert.equal(verifiedRtbMonthlyUrl(link,[{...item,price:{...item.price,unit_amount:4400}}],false,expected),null);assert.equal(verifiedRtbMonthlyUrl(link,[{...item,price:{...item.price,recurring:{...item.price.recurring,interval:"year"}}}],false,expected),null);assert.equal(verifiedRtbMonthlyUrl(link,[item,item],false,expected),null);assert.equal(verifiedRtbMonthlyUrl(link,[item],true,expected),null)});
 
 test("shared merchant catalog boundary",()=>{assert.equal(verifiedRtbMonthlyUrl({...link,metadata:{rtb_plan:"base"}},[item],false,expected),null);assert.equal(verifiedRtbMonthlyUrl(link,[{...item,price:{...item.price,metadata:{business_unit:"RBA",rtb_plan:"base"}}}],false,expected),null)});
+
+test("all five monthly prices are isolated and tax remains included",()=>{
+ for(const [id,amount] of [["base",3300],["performance",8800],["athlete-2",7700],["athlete-4",13200],["athlete-8",24200]]){
+ const p={id,priceId:"price_"+id,amount};const l={...link,metadata:{business_unit:"RTB",rtb_plan:id}};
+ const i={...item,price:{...item.price,id:p.priceId,unit_amount:amount,metadata:{business_unit:"RTB",rtb_plan:id}}};
+ assert.equal(verifiedRtbMonthlyUrl(l,[i],false,p),l.url);
+ assert.equal(verifiedRtbMonthlyUrl({...l,automatic_tax:{enabled:true}},[i],false,p),null);
+ }
+});
