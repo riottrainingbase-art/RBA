@@ -46,6 +46,10 @@ export async function SimpleJapaneseHome() {
             </nav>
           </section>
 
+          <section className={styles.regional} aria-labelledby="home-rtb-heading">
+            <div><p className={styles.label}>RIOT TRAINING BASE / BASKETBALL PERFORMANCE</p><h2 id="home-rtb-heading">バスケットボールのための身体能力開発。</h2><p>筋力・加速・減速・ジャンプ。所属チームを変えずに、仙台・全国の選手とチームが専門的なS&Cを相談できます。RTBはRBAとは別のトレーニング事業です。</p></div><div className={styles.regionalActions}><a href="/ja/rtb" data-growth-id="home-rtb-feature">RTBの専門指導を見る →</a></div>
+          </section>
+
           <section className={styles.section}>
             <h2>指導者向け講習</h2>
             <nav className={styles.aboutLinks} aria-label="講習・教材">

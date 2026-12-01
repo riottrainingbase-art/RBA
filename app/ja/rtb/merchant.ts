@@ -1,0 +1,4 @@
+import "server-only";
+import Stripe from "stripe";
+import {isApprovedRtbMerchant} from "./checkout-policy";
+export async function rtbStripe(){const accountId=process.env.RTB_STRIPE_ACCOUNT_ID||"",key=process.env.RTB_STRIPE_SECRET_KEY||"";if(!isApprovedRtbMerchant(accountId)||!(/^(sk|rk)_live_/.test(key)))return null;try{const stripe=new Stripe(key,{maxNetworkRetries:1,timeout:7000});const response=await fetch("https://api.stripe.com/v1/account",{headers:{Authorization:"Bearer "+key},cache:"no-store",signal:AbortSignal.timeout(5000)});if(!response.ok)return null;const account=await response.json() as {id?:string;charges_enabled?:boolean;details_submitted?:boolean};return account.id===accountId&&account.charges_enabled===true&&account.details_submitted===true?{stripe,accountId}:null;}catch{return null;}}
