@@ -208,6 +208,7 @@ jobs:
           done
           curl --silent --fail http://127.0.0.1:3100/ > /dev/null
           RBA_VISUAL_PREVIEW_DIR="$RUNNER_TEMP/rba-visual-preview" RBA_BROWSER_MODULE="$RUNNER_TEMP/rba-browser-audit/node_modules/playwright/index.mjs" node audit/browser-release/check.mjs
+          RBA_VISUAL_PREVIEW_DIR="$RUNNER_TEMP/rba-visual-preview" RBA_BROWSER_MODULE="$RUNNER_TEMP/rba-browser-audit/node_modules/playwright/index.mjs" node audit/browser-release/programme-catalogue.mjs
 
       - name: Archive anonymous visual preview for director review
         if: success()
