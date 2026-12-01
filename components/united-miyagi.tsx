@@ -1,4 +1,5 @@
 import styles from "./united-miyagi.module.css";
+import { CampCoachLearning } from "./camp-coach-learning";
 
 export const miyagiPath = "/ja/events/shizugawa-united-2027";
 const shizugawaApply = miyagiPath+"/payment?programme=shizugawa";
@@ -38,6 +39,7 @@ export function MiyagiUnitedProgramme({shizugawaPayable=false}:{shizugawaPayable
           <a className={styles.button} href={shizugawaApply}>志津川｜{shizugawaPayable?"正式申込・決済":"受付状況"} →</a>
         </div>
       </article>
+      <CampCoachLearning/>
       <div className={styles.bridge}><strong>合宿で決めた課題 → 日常練習 → 国際試合</strong><p>MY HOME COURTで練習を振り返り、参加条件とチーム編成を確認して次の企画へ。</p><a href="/ja/my-homecourt">MY HOME COURTを見る →</a></div>
       <article id="rizehope" className={styles.step}>
         <div className={styles.shibata} role="img" aria-label="柴田町・船岡城址公園からの風景（春の地域写真）"/>
