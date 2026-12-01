@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { sagaWinterOffers, sagaWinterEarlybird, isSagaWinterEarlybirdOpen, sagaWinterDay2, sagaWinterExtendedOffers, sagaAllOffers, isSagaExpandedEntryOpen, sagaCapacity, isSagaDirectCheckoutOpen } from "../lib/saga-winter-2026.ts";
+import { sagaWinterOffers, sagaWinterEarlybird, isSagaWinterEarlybirdOpen, sagaWinterDay2, sagaWinterExtendedOffers, sagaAllOffers, isSagaExpandedEntryOpen, sagaCapacity, isSagaDirectCheckoutOpen, sagaEntryMode } from "../lib/saga-winter-2026.ts";
 
 test("Day 2 venue reservation does not open unapproved checkout", () => {
   assert.equal(sagaWinterDay2.date, "2026-12-29");
@@ -112,4 +112,19 @@ test("direct checkout requires every cutover gate and exact approved seat counts
  assert.ok(route.includes("session.amount_total!==plan.amount"));
  assert.ok(picker.includes('action="/api/clinics/saga-winter-20261228/checkout"'));
  assert.ok(sql.includes("pg_advisory_xact_lock"));assert.ok(sql.includes(">=5"));
+});
+
+
+test("Saga never reopens legacy intake after retirement and never takes live payment in preview",()=>{
+ const e={SAGA_TWO_DAY_ENABLED:"true",SAGA_MANUAL_LINKS_RETIRED:"true",SAGA_LEGACY_RECONCILED:"true",SAGA_DIRECT_CHECKOUT_READY:"true",SAGA_CONFIRMATION_READY:"true",SAGA_WEBHOOK_SECRET:"configured",SUPABASE_SERVICE_ROLE_KEY:"configured",NEXT_PUBLIC_SUPABASE_URL:"configured",STRIPE_SECRET_KEY:"configured",SAGA_CAPACITY_28AM:"25",SAGA_CAPACITY_28PM:"25",SAGA_CAPACITY_28EVE:"25",SAGA_CAPACITY_29AM:"25",SAGA_CAPACITY_29PM:"25",VERCEL_ENV:"production"};
+ assert.equal(sagaEntryMode({},false),"manual");
+ assert.equal(sagaEntryMode(e,false),"maintenance");
+ assert.equal(sagaEntryMode(e,true),"direct");
+ assert.equal(sagaEntryMode({...e,VERCEL_ENV:"preview"},true),"maintenance");
+ assert.equal(isSagaDirectCheckoutOpen({...e,VERCEL_ENV:"preview"}),false);
+ assert.equal(sagaEntryMode({...e,SAGA_WEBHOOK_SECRET:""},true),"maintenance");
+ assert.equal(sagaEntryMode({...e,SAGA_MANUAL_LINKS_RETIRED:"false"},true),"maintenance");
+ const page=readFileSync(new URL("../app/ja/saga/page.tsx",import.meta.url),"utf8");
+ assert.match(page,/sagaEntryMode\(process\.env,databaseReady\)/);
+ assert.match(page,/accepting&&maintenance\?/);
 });
