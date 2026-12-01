@@ -1,0 +1,19 @@
+# RTB booking / billing release gate — 2026-12-01
+
+## Existing routes / source of truth
+Jotform verified enabled 2026-12-01: INTRO 15 262724288973067; MOVE CHECK 90 262707928656067; athlete 262723440034044; assessment 262742691691062; small group 262770474185060; membership 262742795538067; team 262771319888069; corporate 262771366417059. Do not duplicate them. Existing membership intake says BASE 3300 JPY/month and PERFORMANCE 8800 JPY/month are proposed, not active subscriptions. Existing team form says 60-minute TEAM MOVEMENT CHECK 16500 JPY tax-inclusive. MOVE CHECK 90 retains 11000 JPY and existing local-payment arrangement from RTB landing. Check actual merchant records/terms before sale.
+
+## Public flow
+/ja/rtb/reserve -> official existing intake, requested date is not confirmation. Staff confirms actual availability and price before payment. No automatic calendar booking or double booking protection is claimed.
+/ja/rtb/membership -> existing waitlist by default.
+/ja/rtb/payment -> separate RTB payment information; approved public recurring plan only after server verifies provider account, live link, single exact monthly JPY price, required terms consent, no trials/discounts/quantity changes or extra automatic tax. Never reuse RBA/JPNentry account or keys. No payment on form submission. Individual reservation/team payments continue confirmed private invoices/local payment, never public recurring checkout.
+/ja/rtb/privacy -> intake notice, not substitute for a fully reviewed merchant privacy policy.
+
+## Launch checklist (not yet executed)
+1. Identify authorized RTB merchant account (Stripe or Square). Connected Stripe session only showed RBA and two JPNentry accounts. Do not use these by default.
+2. Approve products, fulfillment capacity, monthly billing/cancellation/renewal/refund/availability and merchant disclosures. Publish full RTB terms and privacy notice with operator review; terms URL must be https://riotbasketballacademy.com/ja/rtb/terms... . Configure Stripe merchant's own legal terms links and mandatory terms consent.
+3. Create dedicated RTB live Stripe monthly prices exactly 3300/8800 JPY only if approved. Create separate fixed-quantity payment links with metadata rtb_plan=base/performance. No trial, coupon, variable tax or quantity. Use RTB-only restricted key with account, payment-link and price read access. Never expose secret in client or repo.
+4. Configure server environment RTB_STRIPE_ACCOUNT_ID, RTB_STRIPE_SECRET_KEY, RTB_BASE_PRICE_ID, RTB_BASE_PAYMENT_LINK_ID, RTB_PERFORMANCE_PRICE_ID, RTB_PERFORMANCE_PAYMENT_LINK_ID, RTB_APPROVED_TERMS_URL, RTB_APPROVED_CANCELLATION_TEXT, RTB_APPROVED_SERVICE_START_TEXT. Default RTB_CHECKOUT_ENABLED=false and RTB_BASE_OPEN/RTB_PERFORMANCE_OPEN=false. Enable only approved, available plan(s) after end-to-end verification. Disabling a site flag does not disable a previously shared Stripe link; deactivate it at merchant too if stopping enrollment.
+5. Set up signed Stripe webhook processing / internal reconciliation for checkout.session.completed, invoice.paid, invoice.payment_failed, customer.subscription.updated/deleted; idempotent event tracking, account ownership, status checks. Never grant access based on redirect. Until webhook is implemented, staff must reconcile in RTB merchant dashboard before service starts; public switch should stay off.
+6. Calendar/staff availability, service duration, buffer, facility capacity, rescheduling and time-zone rules must be verified before instant reservations. Current forms are request-only and no fictitious available slots are shown.
+7. Test node --test tests/rtb-checkout-policy.test.mjs, typecheck/build, mobile/desktop rendering, external form navigation and provider test mode, live payment link display only after approval. Do not charge a real card for tests. Confirm new commit's preview and CI before merge/publish. No existing RBA contracts, billing or customer information changed.
