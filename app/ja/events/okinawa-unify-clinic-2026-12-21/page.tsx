@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "https://riotbasketballacademy.com/ja/events/okinawa-unify-clinic-2026-12-21" },
 };
 
-const schedule = [["17:30〜17:40","10分","導入・動作チェック","安全確認、簡単なゲームで現在の判断と動きを確認。"],["17:40〜18:00","20分","Movement fundamentals","動的ウォームアップ、減速・停止、方向転換、着地、ピボット。"],["18:00〜18:20","20分","Shooting & finishing","バランス、キャッチからのシュート、左右のフィニッシュ、守備に応じた選択。"],["18:20〜18:40","20分","1対1の攻防","クローズアウトを読む、最初の一歩、緩急、守備の間合いとリカバリー。"],["18:40〜18:50","10分","休憩・給水","体調確認と前半の振り返り。"],["18:50〜19:15","25分","Passing & off-ball movement","パスの判断、パス後のカット、スペーシング、空いた場所を埋める動き。"],["19:15〜19:35","20分","2対1・2対2","数的優位を活かす判断、ヘルプへの対応、守備の連携。"],["19:35〜19:45","10分","休憩・給水","疲労・体調を確認し、後半の課題を共有。"],["19:45〜20:10","25分","3対3","ボールを持つ・持たない両方の判断、マンツーマンの守備、攻守の切り替え。"],["20:10〜20:25","15分","Transfer game","3対3または4対4で条件を緩め、学んだ技術を自由なゲームで試す。"],["20:25〜20:30","5分","振り返り","整理運動、自分で気づいたこと、次の練習で試す課題を確認。"]] as const;
+const schedule = [["17:30〜17:40","10分","導入・動作チェック","学習目標・安全確認。低強度のボール遊びで、周囲を見て動く・止まる・方向を変える力を観察。","今日のテーマを自分の言葉で理解する。"],["17:40〜18:00","20分","Movement fundamentals｜身体操作","動的ウォームアップから加速・減速・停止・ピボット・着地へ。合図や相手の動きに反応し、速度を段階的に上げる。","安定して止まり、次のプレーへ移れるか。"],["18:00〜18:20","20分","Shooting & finishing｜得点技術","近距離のシュート、キャッチからの足運び、左右のフィニッシュ。守備者との距離・位置に応じてシュートとドライブを選ぶ。","無理な距離から打たず、バランスを保って得点を狙えるか。"],["18:20〜18:40","20分","Dribble drive & 1 on 1｜個人の攻防","クローズアウトの速度・方向を読み、緩急と最初の一歩で攻める。守備は間合いを保ち、侵入を防いでリカバリー。","相手が与えるスペースを使い、攻守の両方を経験する。"],["18:40〜18:50","10分","Recovery｜休憩","給水・体調確認。前半の成功と課題を短く共有。","必要に応じて運動量や組分けを調整。"],["18:50〜19:15","25分","Ball movement & pace｜パスとオフボール","パスの種類とタイミング、キャッチ前の確認、パス後のカット、幅と奥行き、空いた場所を埋める動き。ボールを速く動かすことと急ぐことの違いを学ぶ。","味方がプレーできる空間とパスコースを作れているか。"],["19:15〜19:35","20分","Advantage basketball｜数的優位","2対1から2対2へ発展。ヘルプが来たらパス、来なければゴールへ。守備は侵入を防ぎ、味方を助けて戻る。","守備者の選択に合わせてパス・シュート・ドライブを変えられるか。"],["19:35〜19:45","10分","Recovery｜休憩","給水・体調確認。後半のゲームで試す課題を決める。","疲労に応じた負荷調整。"],["19:45〜20:10","25分","Small-sided games｜3対3","短いラウンドで攻守を交代。スペーシング、カット、優位性の活用、マンツーマンの守備、攻守の切り替えを実践。","ボールを持たない場面でも攻守に関われるか。"],["20:10〜20:25","15分","Transfer game｜ゲームへの転移","人数や会場条件に応じた3対3または4対4。制約を減らし、自分で判断してプレーする。","得点だけでなく判断・協力・攻守の切り替えを観察。"],["20:25〜20:30","5分","Reflection｜振り返り","整理運動と学びの共有。次のチーム練習で試したい具体的な課題を一つ決める。","選手自身が成功・改善点を説明できるか。"]] as const;
 
 export default function Page() {
   return (
@@ -57,13 +57,13 @@ export default function Page() {
             <article><h3>02 / Individual skills</h3><p>キャッチ、シュート、フィニッシュ、目的のあるドリブル、1対1の攻守。</p></article>
             <article><h3>03 / Decision & team play</h3><p>パス、カット、スペーシング、数的優位、少人数ゲームでの判断。</p></article>
           </div>
-          <p className={styles.note}>参考：FIBA / WABC Mini-Basketball Coaches Manual（習熟度に応じた指導、ゲームを通じた学習、少人数ゲーム）、WABC Level 1。<a href="https://about.fiba.basketball/en/wabc-documents" target="_blank" rel="noopener noreferrer">公式教材を見る ↗</a> 本イベントはWABC公式認定講習ではありません。</p>
+          <p className={styles.note}>参考：FIBA / WABC Mini-Basketball Coaches Manual（習熟度に応じた指導、ゲームを通じた学習、少人数ゲーム）、WABC Level 1。2025年のWABC Coaching Development Project「Preparing Today’s Players for the Future Game」のシュート育成、ボールムーブメントとペース、ドリブルドライブ、フィニッシュ、ペネトレーションへの守備を、育成年代に適した課題へ落とし込みます。<a href="https://about.fiba.basketball/en/wabc-documents" target="_blank" rel="noopener noreferrer">公式教材を見る ↗</a> ・ <a href="https://about.fiba.basketball/en/wabc-coaching-development-project" target="_blank" rel="noopener noreferrer">2025年の指導者教育プロジェクト ↗</a> 本イベントはWABC公式認定講習ではありません。</p>
         </section>
         <section className={styles.section} id="schedule">
           <p className={styles.kicker}>180-MINUTE PROGRAMME</p>
           <h2>当日の詳細スケジュール</h2>
           <p>受付・準備17:00〜17:25（目安）／指導17:30〜20:30／撤収21:00まで。休憩・給水・振り返りを含む180分です。</p>
-          <ol className={styles.timeline}>{schedule.map(([time,duration,title,description])=><li key={time}><div className={styles.slot}><strong>{time}</strong><span>{duration}</span></div><div><h3>{title}</h3><p>{description}</p></div></li>)}</ol>
+          <ol className={styles.timeline}>{schedule.map(([time,duration,title,description,goal])=><li key={time}><div className={styles.slot}><strong>{time}</strong><span>{duration}</span></div><div><h3>{title}</h3><p>{description}</p><p className={styles.note}><strong>学習目標：</strong>{goal}</p></div></li>)}</ol>
           <p className={styles.note}>安全・体調・参加者の習熟度・使用できるゴールやスタッフ体制に応じて課題や運動量を調整します。給水は指定休憩以外も可能です。</p>
         </section>
         <section className={styles.section}>
@@ -73,7 +73,7 @@ export default function Page() {
             <article><h3>中学生</h3><p>守備の圧力、時間・空間の制約、連続した攻守の判断へ発展。体格・経験に応じて対戦相手を調整します。</p></article>
             <article><h3>全員が学ぶ</h3><p>固定ポジションを作らず、攻撃・守備を交代。少人数ゲームと短い説明で参加機会を確保します。</p></article>
           </div>
-          <h3>持ち物</h3><p>体育館シューズ、運動着、飲み物、タオル、普段使用するボール（持参可能な場合）。体調やけがについては事前にご相談ください。</p>
+          <h3>練習の進め方と評価</h3><p>ゲームで課題を体験し、問いかけで気づきを促し、必要な技術を練習して再びゲームで試します。得点数や勝敗だけでなく、適切な判断、ボールを持たない動き、守備への関わり、次のプレーへの切り替えを観察します。特定のポジションに固定せず、習熟度と安全に配慮して役割を交代します。</p><p>小学生は近距離・低速・簡潔なルールから、中学生は守備の圧力や時間・空間の制約へ段階的に発展させます。長距離シュートや強い接触を無理に求めません。</p><h3>持ち物</h3><p>体育館シューズ、運動着、飲み物、タオル、普段使用するボール（持参可能な場合）。体調やけがについては事前にご相談ください。痛み、めまい、強い疲労がある場合は運動を中止してスタッフにお知らせください。保護者の方は指定された見学場所をご利用ください。</p>
         </section>
         <section className={styles.section} id="entry">
           <h2>参加申込受付中</h2>
