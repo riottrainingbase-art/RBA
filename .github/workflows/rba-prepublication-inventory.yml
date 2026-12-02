@@ -53,6 +53,9 @@ jobs:
           pnpm run audit:deploy-policy
           pnpm exec tsc --noEmit --pretty false
           node audit/site-wide/check.mjs
+          mkdir -p prepublication-render
+          node audit/prepublication/commerce-links.mjs prepublication-render/commerce-links.json
+          node --test tests/prepublication-link-classification.test.mjs
           node --experimental-strip-types --test tests/programme-ssot.test.mjs tests/clinic-entry-list.test.mjs tests/registration-contact-locales.test.mjs tests/design-services-parity.test.mjs tests/public-read-resilience.test.mjs tests/conversion-entry-integrity.test.mjs
           pnpm exec next build
       - name: Install isolated browser

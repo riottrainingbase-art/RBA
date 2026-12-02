@@ -1,3 +1,4 @@
+import {classifyInternalLink} from "./link-classification.mjs";
 import {pathToFileURL} from "node:url";
 import {resolve} from "node:path";
 import {writeFile,mkdir} from "node:fs/promises";
@@ -56,13 +57,15 @@ try{
 }finally{await browser.close();}
 const byRoute=new Map(results.filter(r=>r.device==="desktop"&&r.status===200).map(r=>[r.route,r]));
 const unresolved=[],skippedLinks=[];
+const publicRoutes=new Set(byRoute.keys());
 for(const r of results.filter(r=>r.device==="desktop"&&r.links)){
  for(const href of r.links){
   if(!href||/^(mailto:|tel:|javascript:|data:)/i.test(href))continue;
   let u;try{u=new URL(href,new URL(r.finalPath||r.route,base))}catch{continue;}
   if(u.origin!==base.origin&&u.origin!=="https://riotbasketballacademy.com")continue;
   const target=u.pathname.replace(/\/+$/,"")||"/";
-  if(guarded.has(target)||protectedPattern.test(target)||u.search||!byRoute.has(target)){skippedLinks.push({source:r.route,target,reason:"not a tested public static destination or query-specific"});continue;}
+  const reason=classifyInternalLink(target,{guarded,dynamic:dynamic.map(p=>p.route),publicRoutes,query:Boolean(u.search),protectedRoute:protectedPattern.test(target)});
+  if(reason!=="public-static"){skippedLinks.push({source:r.route,target,reason});continue;}
   if(u.hash&&!u.hash.startsWith("#:~:")){let id;try{id=decodeURIComponent(u.hash.slice(1))}catch{id=u.hash.slice(1)};if(!byRoute.get(target).anchors.includes(id))unresolved.push({source:r.route,target:target+u.hash});}
  }
 }
@@ -70,7 +73,8 @@ const expected=publicPages.length*devices.length;
 const failures=results.filter(r=>r.issues.length).map(({route,device,issues})=>({route,device,issues}));
 // Report every excluded route explicitly: dynamic records, auth and payment flows
 // require their existing dedicated tests and a separately approved non-charging review.
-const report={expected,checked:results.length,failures,unresolvedAnchors:unresolved,unverifiedLinks:skippedLinks,guarded:[...guarded],dynamic:dynamic.map(p=>p.route),results:results.map(r=>Object.fromEntries(Object.entries(r).filter(([key])=>key!=="links"&&key!=="anchors")))};
+const skippedByReason=Object.fromEntries([...new Set(skippedLinks.map(x=>x.reason))].map(reason=>[reason,{references:skippedLinks.filter(x=>x.reason===reason).length,uniqueTargets:new Set(skippedLinks.filter(x=>x.reason===reason).map(x=>x.target)).size}]));
+const report={expected,checked:results.length,failures,unresolvedAnchors:unresolved,unverifiedLinks:skippedLinks,skippedByReason,guarded:[...guarded],dynamic:dynamic.map(p=>p.route),results:results.map(r=>Object.fromEntries(Object.entries(r).filter(([key])=>key!=="links"&&key!=="anchors")))};
 await writeFile(dest+"/report.json",JSON.stringify(report,null,2)+"\n");
-console.log(JSON.stringify({expected,checked:results.length,failures:failures.length,unresolvedAnchors:unresolved.length,unverifiedLinks:skippedLinks.length,guarded:guarded.size,dynamic:dynamic.length},null,2));
+console.log(JSON.stringify({expected,checked:results.length,failures:failures.length,unresolvedAnchors:unresolved.length,unverifiedLinks:skippedLinks.length,skippedByReason,guarded:guarded.size,dynamic:dynamic.length},null,2));
 if(results.length!==expected||failures.length||unresolved.length)process.exitCode=1;
