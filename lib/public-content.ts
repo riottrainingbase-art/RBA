@@ -1,12 +1,15 @@
 import "server-only";
 import { createClient } from "@supabase/supabase-js";
 
+// Bound public CMS reads so a slow external response cannot stall page generation.
+const CMS_TIMEOUT_MS = 8000;
+
 export type ContentLocale="en"|"ja"|"zh-tw"|"ko";
 
 const db=()=>createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL!,
   process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!,
-  {auth:{persistSession:false,autoRefreshToken:false}}
+  {auth:{persistSession:false,autoRefreshToken:false},global:{fetch:(input,init)=>{const deadline=AbortSignal.timeout(CMS_TIMEOUT_MS);const signal=init?.signal?AbortSignal.any([init.signal,deadline]):deadline;return fetch(input,{...init,signal});}}}
 );
 
 export type PublicUpdate={kind:"journal"|"programme"|"exchange"|"platform";locale:ContentLocale;title:string;summary:string|null;href:string;published_at:string};
