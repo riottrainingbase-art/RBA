@@ -86,7 +86,7 @@ jobs:
       - name: Commerce source inventory and deferred link classification
         run: |
           node audit/prepublication/commerce-links.mjs
-          node --test tests/prepublication-link-classification.test.mjs
+          node --test tests/prepublication-link-classification.test.mjs tests/rtb-live-continuity.test.mjs
 
       - name: Read-only public link audit regression
         run: node --test tests/public-link-release.test.mjs
