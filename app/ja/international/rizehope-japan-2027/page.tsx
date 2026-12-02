@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { RizehopeFestivalExperience } from "@/components/rizehope-festival-experience";
 import Image from "next/image";
 import festival from "./festival.module.css";
 import { SiteFrame } from "@/components/site-frame";
@@ -38,7 +39,7 @@ export default function RizehopeJapan2027() {
           <p className={festival.caption}>提供写真：RIZEHOPEの演出風景。2027年の演出内容は調整中です。</p>
         </div>
       </header>
-      <nav className={styles.nav} aria-label="大会ページ案内"><a href="#choose">参加条件・希望登録</a><a href="#difference">大会の魅力</a><a href="#experience">2日間の内容</a><a href="#faq">よくある質問</a><a href="#partners">協賛・出店</a><a href="#spectators">観戦</a></nav>
+      <nav className={styles.nav} aria-label="大会ページ案内"><a href="#choose">参加条件・希望登録</a><a href="#difference">大会の魅力</a><a href="#experience">2日間の内容</a><a href="#faq">よくある質問</a><a href="#partners">協賛・出店</a><a href="#spectators">観戦</a><a href="#festival-experience">大会体験・ロスター</a></nav>
       {!open&&<p className={styles.note}>オンラインでの新規受付は終了しました。詳細はRBAへお問い合わせください。</p>}
       <section id="choose" className={styles.section}>
         <p className={festival.label}>JOIN THE FESTIVAL</p><h2>あなたに合った参加方法</h2>
@@ -104,7 +105,7 @@ export default function RizehopeJapan2027() {
         <div className={styles.grid}>
           <article className={styles.panel}><p className={styles.kicker}>DAY 1｜2/27</p><h3>出会い、学ぶ</h3><p>全チーム紹介・入場セレモニー、育成交流ゲーム、地域パフォーマンス、振り返りを予定。</p></article>
           <article className={styles.panel}><p className={styles.kicker}>DAY 2｜2/28</p><h3>挑戦、つながる</h3><p>育成交流ゲーム、応援体験、全チームの挑戦を称える閉会セレモニーを予定。</p></article>
-          <article className={styles.panel}><h3>FESTIVAL MARKET</h3><p>地元の飲食・物販、スポーツ用品、記念グッズ。出店者・商品は条件確定後にご案内します。</p></article>
+          <article className={styles.panel}><h3>FESTIVAL MARKET</h3><p>RBA直営の記念グッズ・売店と、既存の地域出店者による飲食・物販を区別して計画しています。出店者・商品・販売許可は条件確定後にご案内します。</p></article>
         </div>
         <p className={styles.small}>全員の出場機会、適切な休息、保護者同意、撮影・音楽の権利、安全な観客動線を大切にします。参加チーム・プログラム・出演内容は調整中です。</p>
       </section>
@@ -116,6 +117,7 @@ export default function RizehopeJapan2027() {
         <details><summary>保護者も観戦できますか？</summary><p>観覧条件・入場可能人数は施設・安全体制確認後に案内します。観覧券は現在未販売です。</p></details>
         <a className={styles.secondary} href="https://lin.ee/5l1YG8N">RBA公式LINEで質問する</a>
       </section>
+      <RizehopeFestivalExperience locale="ja" open={open}/>
       <section id="partners" className={styles.section}>
         <h2>企業・地域の皆さまとつくる大会</h2>
         <div className={styles.panel}><h3>企業協賛</h3><p>子どもたちの参加機会と安全な運営を支えるパートナーを募集しています。</p>
