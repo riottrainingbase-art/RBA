@@ -24,7 +24,7 @@ const schedule = [["18:00〜18:15","15分","Movement fundamentals｜身体操作
 
 export const dynamic = "force-dynamic";
 export default function Page() {
-  const accepting = Date.now() < Date.parse("2026-12-21T18:00:00+09:00");
+  const accepting = new Date().getTime() < Date.parse("2026-12-21T18:00:00+09:00");
   return (
     <SiteFrame locale="ja">
       <article className={styles.page}>
