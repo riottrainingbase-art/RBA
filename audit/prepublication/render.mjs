@@ -23,7 +23,8 @@ try{
   const ctx=await browser.newContext({viewport,serviceWorkers:"block",acceptDownloads:false});
   await ctx.route("**/*",route=>{
    const req=route.request(),u=new URL(req.url());
-   if(u.origin!==base.origin||!["GET","HEAD"].includes(req.method())||u.pathname.startsWith("/api/")||protectedPattern.test(u.pathname))return route.abort();
+   const isFrameworkAsset=u.pathname.startsWith("/_next/static/");
+   if(u.origin!==base.origin||!["GET","HEAD"].includes(req.method())||u.pathname.startsWith("/api/")||(!isFrameworkAsset&&protectedPattern.test(u.pathname)))return route.abort();
    return route.continue();
   });
   let i=0;await Promise.all(Array.from({length:4},async()=>{
@@ -34,8 +35,8 @@ try{
      const response=await page.goto(new URL(p.route,base).href,{waitUntil:"domcontentloaded",timeout:25000});
      const facts=await page.evaluate(()=>{
       const doc=document.documentElement,visible=e=>e.getClientRects().length>0&&getComputedStyle(e).visibility!=="hidden";
-      const ctas=[...document.querySelectorAll("[data-growth-id],.mobile-cta-button,.button-rba-primary")].filter(visible);
-      const smallCtas=ctas.filter(e=>{const r=e.getBoundingClientRect();return r.height<43&&r.width<43}).length;
+      const ctas=[...document.querySelectorAll(".mobile-cta-button,.button-rba-primary,.button-orange,.button-dark,[role=button],button[type=submit]")].filter(visible);
+      const smallCtas=ctas.filter(e=>{const r=e.getBoundingClientRect();return r.height<44||r.width<44}).length;
       const links=[...document.querySelectorAll("a[href]")].filter(visible).map(e=>e.getAttribute("href"));
       return {title:document.title,lang:doc.lang,headings:[...document.querySelectorAll("h1")].filter(visible).length,main:[...document.querySelectorAll("main")].filter(visible).length,overflow:Math.max(doc.scrollWidth,document.body.scrollWidth)-doc.clientWidth,smallCtas,anchors:[...document.querySelectorAll("[id]")].map(e=>e.id),links};
      });
