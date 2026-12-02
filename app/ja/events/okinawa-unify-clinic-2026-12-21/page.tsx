@@ -3,7 +3,7 @@ import Image from "next/image";
 import { SiteFrame } from "@/components/site-frame";
 import styles from "./page.module.css";
 
-// Payment links are issued only after individual application review.
+// One Stripe Checkout is one player registration; review paid sessions before final participant guidance.
 const event = {
   date: "2026年12月21日（月）",
   time: "17:30〜20:30",
@@ -11,7 +11,7 @@ const event = {
   age: "小学4年生〜中学3年生・男女",
   capacity: 30,
   price: 4400,
-  registrationUrl: "https://form.jotform.com/263343989576072",
+  registrationUrl: "https://book.stripe.com/cNi5kF0PRcLO1Mp2S37EQ2G?locale=ja",
 } as const;
 
 export const metadata: Metadata = {
@@ -37,13 +37,13 @@ export default function Page() {
             <h1>現代バスケットボールの<br />ファンダメンタル。</h1>
             <p className={styles.lead}>沖縄バスケットボールクリニック<br />{event.date}　{event.time}</p>
             <p>MODERN BASKETBALL FUNDAMENTALS｜WABCの公開コーチ教育教材を参考に、身体操作・個人技術・判断・チームプレーをゲームにつなげる180分。RBA独自の育成クリニックです。</p>
-            <a className={styles.button} href="#entry">参加を申し込む</a>
+            <a className={styles.button} href="#entry">参加申込・決済へ</a>
           </div>
           <aside className={styles.panel}>
-            <p className={styles.kicker}>参加申込受付中</p>
+            <p className={styles.kicker}>申込・決済受付中</p>
             <p className={styles.price}>{event.price.toLocaleString("ja-JP")}<small>円（税込）</small></p>
             <p>{event.venue}<br />定員{event.capacity}名</p>
-            <p>申込内容・残席・保護者同意の確認後に個別決済をご案内します。</p>
+            <p>保護者・選手情報を入力し、そのまま4,400円の事前決済へ進めます。</p>
           </aside>
         </section>
         <section className={styles.section} aria-labelledby="cohost-title">
@@ -95,11 +95,11 @@ export default function Page() {
         </section>
         <section className={styles.section} id="entry">
           <h2>参加申込受付中</h2>
-          <p>選手1名につき1件、保護者の方がお申し込みください。フォーム送信だけでは参加確定・枠確保・支払いにはなりません。申込内容・残席・保護者同意・受入条件を確認し、RBAから申込確認番号と個別決済ページをご案内します。決済照合後に参加案内をお送りします。</p>
-          <p>既に登録された方は、同じ内容を再送信する必要はありません。</p>
-          <a className={styles.button} href={event.registrationUrl}>参加申込フォームへ</a>
-          <p className={styles.note}>正式条件に同意いただけない場合は請求しません。個別案内が届くまではお支払い不要です。すでにお支払い済みの場合は再決済不要です。主催者都合・不可抗力による開催前の中止は全額返金、開始後の一部中止は未提供分返金。参加者都合の取消は下記規定に従い、事前に個別取消料を提示しない場合は取消料をいただきません。</p>
-          <p><a href="/ja/cancellation">共通キャンセル規定</a> ・ <a href="/ja/privacy">プライバシーポリシー</a> ・ <a href="/ja/legal">特定商取引法に基づく表記</a></p>
+          <p>選手1名につき1回、保護者の方がStripeの安全な画面で氏名・メール・電話番号・選手氏名・学年・参加規約等への同意を入力し、4,400円（税込）をお支払いください。別の申込フォームや事前メール、申込番号は不要です。決済と登録情報を確認後、当日の詳細・参加案内を登録メールへお送りします。</p>
+          <p>既にお支払い済みの方は再決済不要です。旧フォームのみ送信済みで支払い状況が不明な方は、重複を避けるためRBAへお問い合わせください。</p>
+          <a className={styles.button} href={event.registrationUrl}>4,400円で申込・決済へ</a>
+          <p className={styles.note}>写真・動画の公開同意は別途任意で確認します。参加条件を満たせない場合は全額返金します。すでにお支払い済みの場合は再決済不要です。主催者都合・不可抗力による開催前の中止は全額返金、開始後の一部中止は未提供分返金。参加者都合の取消は下記規定に従い、事前に個別取消料を提示しない場合は取消料をいただきません。</p>
+          <p><a href="/ja/policies">参加規約</a> ・ <a href="/ja/cancellation">共通キャンセル規定</a> ・ <a href="/ja/privacy">プライバシーポリシー</a> ・ <a href="/ja/legal">特定商取引法に基づく表記</a></p>
         </section>
       </article>
     </SiteFrame>
