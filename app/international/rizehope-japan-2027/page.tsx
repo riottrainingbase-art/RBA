@@ -1,4 +1,5 @@
 import type {Metadata} from "next";
+import { RizehopeFestivalExperience } from "@/components/rizehope-festival-experience";
 import Image from "next/image";
 import {SiteFrame} from "@/components/site-frame";
 
@@ -24,7 +25,9 @@ const topics=[
  ["Food and health","Request group-level dietary and accessibility numbers first. Specific allergen, cross-contact, medical action plans and guardian consents are handled securely only when necessary and by authorised staff."],
  ["When a place is confirmed","Final age rules, national and regional sports approvals where applicable, facility conditions, adult supervision, team capacity, cancellation terms and written acceptance must all be in place first."],
 ];
+export const dynamic = "force-dynamic";
 export default function RizehopeInternational(){
+ const open = Date.now() < Date.parse("2027-02-27T00:00:00+09:00");
  const navy="#132943",line="#d7dbdd";
  return <SiteFrame locale="en">
   <main lang="en" style={{background:"#f8f7f4",color:navy,minHeight:"100vh"}}>
@@ -44,6 +47,7 @@ export default function RizehopeInternational(){
       <p lang="zh-Hant">申請免費。請用同一球隊名稱及代表人信箱申請，可索取一般費用、早鳥價與截止日期。收到 RBA 書面條件後，可回覆條件；受邀後再登錄或更新名單。</p>
       <p>Returning clubs can respond to a written offer or submit a full replacement roster through the same form. Please enter player details only when RBA invites your team to submit its roster.</p>
     </div>
+    <RizehopeFestivalExperience locale="en" open={open}/>
     <section style={{padding:"27px 0",borderTop:`1px solid ${line}`}} aria-labelledby="stay">
       <h2 id="stay" style={{fontSize:27}}>Choose a visit that suits your club</h2>
       <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(250px,1fr))",gap:16}}>
