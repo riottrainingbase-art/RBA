@@ -3,6 +3,7 @@ import {notFound,redirect} from "next/navigation";
 import {createClient} from "@/lib/supabase/server";
 import {SiteFrame} from "@/components/site-frame";
 import {RbaProfitCalculator} from "@/components/rba-profit-calculator";
+import {AccommodationOps} from "@/components/accommodation-ops";
 
 export const dynamic="force-dynamic";
 export const metadata:Metadata={
@@ -17,5 +18,5 @@ export default async function Page(){
   if(!user)redirect("/ja/my-homecourt/login?next=%2Fja%2Fops%2Frevenue");
   const {data:profile}=await supabase.from("profiles").select("role").eq("id",user.id).maybeSingle();
   if(profile?.role!=="admin")notFound();
-  return <SiteFrame locale="ja"><RbaProfitCalculator/></SiteFrame>;
+  return <SiteFrame locale="ja"><RbaProfitCalculator/><AccommodationOps/></SiteFrame>;
 }
