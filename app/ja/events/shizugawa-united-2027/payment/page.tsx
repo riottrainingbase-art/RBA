@@ -13,7 +13,7 @@ export default async function Page({searchParams}:{searchParams:Promise<{program
  return <SiteFrame locale="ja"><div className={styles.page}><section className={styles.section}>
    <a href={miyagiPath}>← 企画詳細へ</a>
    <h1>参加希望・お支払いのご案内</h1>
-   <p>会員登録やログインは不要です。志津川は申込情報を入力してそのままお支払いいただけます。RIZEHOPEは参加資格・編成等の確認後に前金をご案内します。</p>
+   <p>会員登録やログインは不要です。志津川は申込情報を入力してそのままお支払いいただけます。RIZEHOPEは公式大会ページから申込と前金決済を行えます。</p>
    {params.status==="cancelled"&&<p className={styles.notice}>お支払い画面を閉じました。既に決済済みの場合は再決済不要です。未決済の申込についてはRBAにご連絡ください。</p>}
    {choices.map(programme=>{
      if(programme==="shizugawa"){
@@ -25,7 +25,7 @@ export default async function Page({searchParams}:{searchParams:Promise<{program
          {hosted.open?<><p>現在の参加費：<strong>{hosted.amount.toLocaleString("ja-JP")}円（税込）</strong>／選手1名。Stripe画面で保護者・選手情報を入力してお支払いください。</p><a className={styles.button} href={hosted.url}>{hosted.amount.toLocaleString("ja-JP")}円で申込・決済へ →</a></>:<p>新規受付は終了しました。</p>}
        </article>;
      }
-     return <article key={programme} className={styles.bridge}><h2>RIZEHOPE JAPAN 2027</h2><p>国内チーム・東北の小学6年生個人参加・海外チームは、公式募集ページで対象条件と前金・正式承認後の残金をご確認ください。決済は申込・条件確認後の個別案内です。</p><a className={styles.button} href="/ja/international/rizehope-japan-2027">公式参加申込・決済のご案内 →</a></article>;
+     return <article key={programme} className={styles.bridge}><h2>RIZEHOPE JAPAN 2027</h2><p>国内チーム・東北の小学6年生個人参加・海外チームは、公式募集ページで対象条件と前金・正式承認後の残金をご確認ください。国内チーム・個人参加は申込時に前金を決済できます。正式出場は審査後にご案内します。</p><a className={styles.button} href="/ja/international/rizehope-japan-2027">公式参加申込・決済のご案内 →</a></article>;
    })}
    {!choices.length&&<a href={miyagiPath+"/payment"}>企画を選び直す</a>}
    <p><a href="/ja/legal">特商法表記</a>　<a href="/ja/privacy">プライバシーポリシー</a>　<a href="/ja/policies#cancellation">参加規約</a>　<a href="mailto:riot.training.base@gmail.com">RBAへのご相談</a></p>
