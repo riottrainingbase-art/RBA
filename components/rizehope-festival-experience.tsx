@@ -1,0 +1,47 @@
+import Image from "next/image";
+import styles from "@/components/event-registration.module.css";
+
+const event = "/ja/international/rizehope-japan-2027";
+const home = "/ja/my-homecourt/participants";
+const store = "/ja/store";
+const overseas = "https://form.jotform.com/263325036938057";
+const contact = "mailto:riot.training.base@gmail.com";
+const shirt = "https://form.jotform.com/263334807284057";
+
+export function RizehopeFestivalExperience({locale, open}: {locale:"ja"|"en";open:boolean}) {
+ const ja = locale === "ja";
+ const cards = ja ? [
+  ["01 / TEAMS & PROGRAM", "出場チーム・大会プログラム", "正式承認と掲載許諾を得たチームのみ、対戦日程・会場案内とともに順次掲載します。現在は準備中です。"],
+  ["02 / GAME PRESENTATION", "全選手が主役の大会演出", "全チーム紹介、MC・地域パフォーマンス、入場・閉会演出を計画。会場設備、安全、休息、出演条件の確認後に実施します。"],
+  ["03 / MEDIA", "公式撮影・参加記録", "全選手に公平な撮影機会を計画。撮影・限定販売・公開・広告利用は別々の保護者同意で管理します。写真販売は未開始です。"],
+  ["04 / FAN ZONE", "家族・地域の皆さまへ", "地域の協力店舗、シュート体験、フォトスポット等を検討中。利用可能区画・観覧条件・安全計画の確定後に公開します。"],
+ ] : [
+  ["01 / TEAMS & PROGRAM", "Teams and official programme", "Only formally accepted teams with publication permission will be listed. Fixtures and spectator details are being prepared."],
+  ["02 / GAME PRESENTATION", "Every player matters", "Team introductions, MC, local performances and ceremonies are planned, subject to venue approval, safety and adequate player rest."],
+  ["03 / MEDIA", "Official photos and participation records", "Equal opportunities for photos are planned. Photography, restricted sales, public use and advertising require separate guardian permissions. Photo sales are not open."],
+  ["04 / FAN ZONE", "Families and local community", "Local partners, shooting activities and a photo spot are being explored. Details are subject to venue and safety approval."],
+ ];
+ return <section id="festival-experience" className={styles.section} lang={locale}>
+   <p className={styles.kicker}>RIOT BASKETBALL ACADEMY / FESTIVAL EXPERIENCE</p>
+   <h2>{ja?"試合の先に、次の成長を。":"More than a game."}</h2>
+   <div className={styles.grid}>{cards.map(([tag,title,body])=><article key={tag} className={styles.panel}><p className={styles.kicker}>{tag}</p><h3>{title}</h3><p>{body}</p></article>)}</div>
+   <div id="roster-homecourt" className={styles.panel}>
+     <h3>{ja?"ロスター登録とMY HOME COURT":"Roster and MY HOME COURT"}</h3>
+     <p>{ja?"参加承認後、成人のチーム代表者にロスター登録方法をご案内します。保護者への個別招待と選手情報の紐付けは準備中です。":"Following team acceptance, RBA will invite the adult team representative to submit the roster. Individual guardian invitations and player linking are in preparation."}</p>
+     <p>{ja?"選手本人のメールではなく保護者の連絡先を基本とします。既存RBA IDは再利用し、兄弟姉妹は選手単位で管理します。無料RBA ID登録は任意であり、参加・出場機会の条件ではありません。":"Use guardian contacts rather than children's email addresses. Existing RBA IDs should be reused and siblings managed as separate players. Free RBA ID registration is optional and does not affect playing eligibility or opportunity."}</p>
+     <a className={styles.secondary} href={home}>{ja?"MY HOME COURTの利用案内":"MY HOME COURT information (Japanese)"}</a>
+     {open && <p><a href={ja?contact:overseas}>{ja?"ロスターについて問い合わせる（個人情報はメールに記載しないでください）":"International roster form — invited teams only"}</a></p>}
+   </div>
+   <div id="rba-event-store" className={styles.panel}>
+     <Image src="/rba-logo-original.jpg" alt="Riot Basketball Academy" width={54} height={76} style={{objectFit:"contain"}}/>
+     <p className={styles.kicker}>RBA STORE / EVENT COLLECTION</p>
+     <h3>{ja?"RBA直営・大会記念商品":"RBA-operated event merchandise"}</h3>
+     <p>{ja?"RIZEHOPEは大会名です。記念TシャツはRBAが制作・販売を計画しています。予定価格3,500円、正式価格・仕様・納期等は未確定。売店・写真販売は施設許可・契約等の確定後にご案内します。":"RIZEHOPE is the event name. RBA plans to produce and sell commemorative T-shirts (indicative JPY 3,500). Final prices, specifications and delivery terms are pending. On-site sales and photos are subject to approvals and contracts."}</p>
+     {open && <a className={styles.primary} href={shirt}>{ja?"記念Tシャツの無料購入希望登録":"Register merchandise interest (free; Japanese form)"}</a>}
+     <p className={styles.small}>{ja?"購入希望登録は購入義務・在庫確保・決済を伴いません。既存RBAアパレルとは別の商品です。":"Interest registration does not reserve stock, create a purchase obligation or collect payment. Separate from the existing RBA apparel collection."}</p>
+     <a className={styles.secondary} href={store}>{ja?"RBA公式オンラインショップ":"RBA official online store (Japanese)"}</a>
+   </div>
+   <p className={styles.small}>{ja?"一般の大会情報はログイン不要です。未成年の氏名・連絡先・写真は公開しません（別途公開許諾を得た内容を除く）。":"Public event information does not require login. Minors' names, contacts and images are not published without appropriate permission."}</p>
+   {!ja&&<p><a href={event}>日本語大会ページ / Japanese event page</a></p>}
+ </section>;
+}
