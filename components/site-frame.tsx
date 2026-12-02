@@ -32,9 +32,21 @@ const purposeLabels:Record<Locale,string>={
 };
 
 
+// A translated equivalent is used only where a dedicated route is not yet published.
+function localizedEquivalent(locale:Locale, page?:LanguagePage):LanguagePage|undefined{
+  if(page==="minibasket-support"&&locale!=="ja")return "families";
+  if(page==="work-with-rba"&&(locale==="zh-tw"||locale==="ko"))return "organizer";
+  return page;
+}
 export function localePath(locale:Locale, page?:LanguagePage){
   const prefix=locale==="en"?"":`/${locale}`;
-  return page?`${prefix}/${page}`:prefix||"/";
+  const destination=localizedEquivalent(locale,page);
+  return destination?`${prefix}/${destination}`:prefix||"/";
+}
+function languageSwitchLabel(lang:Locale,page?:LanguagePage){
+  if(localizedEquivalent(lang,page)===page)return languageLabels[lang];
+  const label={en:"Related information",ja:"関連案内","zh-tw":"相關資訊",ko:"관련 안내"}[lang];
+  return languageLabels[lang]+" · "+label;
 }
 
 
@@ -73,12 +85,12 @@ export function SiteFrame({ children, locale="en", languagePage }: { children:Re
     <header className={`site-header ${navigationStyles.header}`}>
       <a href={localePath(locale)} className="brand-lockup" aria-label={ui(locale,"home")}><Image className="brand-logo" src="/rba-logo-original.jpg" alt="Riot Basketball Academy RBA logo" width={203} height={284} priority/><span>RIOT BASKETBALL<br/>ACADEMY</span></a>
       <nav aria-label={ui(locale,"nav")}>{primaryNav.map(([label,href])=><a key={href} href={href}>{label}</a>)}</nav>
-      <details className="mobile-site-menu"><summary>{({en:"MENU",ja:"メニュー","zh-tw":"選單",ko:"메뉴"})[locale]}</summary><div><a className="mobile-menu-primary" href={locale==="ja"?"/ja/opportunities":localePath(locale,"opportunities")}>{({en:"Find opportunities",ja:"開催予定・参加方法","zh-tw":"尋找培育機會",ko:"성장 기회 찾기"})[locale]}<ArrowRight size={16}/></a><a className="mobile-menu-member" href={memberHref}><House size={16} aria-hidden="true"/>{({en:"MY HOMECOURT / RBA ID",ja:"MY HOMECOURT・RBA ID","zh-tw":"MY HOMECOURT / RBA ID",ko:"MY HOMECOURT / RBA ID"})[locale]}<ArrowRight size={16} aria-hidden="true"/></a>{nav.filter(([,href])=>href!==(locale==="ja"?"/ja/opportunities":localePath(locale,"opportunities"))).map(([label,href])=><a key={href} href={href}>{label}</a>)}<a href={localePath(locale,"payments")}>{c.payments}</a><a href={governanceHref}>{governanceLabels[locale]}</a><a href={localePath(locale,"policies")}>{safetyLabels[locale]}</a>{locale==="ja"&&<a href="/ja/updates">最新情報・開催状況</a>}<a href={localePath(locale,"contact")}>{c.contact}</a><div className="mobile-menu-languages" role="group" aria-label="Language / 言語">{(Object.keys(languageLabels) as Locale[]).map(lang=><a key={lang} href={localePath(lang,languagePage)} aria-current={lang===locale?"true":undefined} hrefLang={lang==="zh-tw"?"zh-Hant-TW":lang}>{languageLabels[lang]}</a>)}</div></div></details>
+      <details className="mobile-site-menu"><summary>{({en:"MENU",ja:"メニュー","zh-tw":"選單",ko:"메뉴"})[locale]}</summary><div><a className="mobile-menu-primary" href={locale==="ja"?"/ja/opportunities":localePath(locale,"opportunities")}>{({en:"Find opportunities",ja:"開催予定・参加方法","zh-tw":"尋找培育機會",ko:"성장 기회 찾기"})[locale]}<ArrowRight size={16}/></a><a className="mobile-menu-member" href={memberHref}><House size={16} aria-hidden="true"/>{({en:"MY HOMECOURT / RBA ID",ja:"MY HOMECOURT・RBA ID","zh-tw":"MY HOMECOURT / RBA ID",ko:"MY HOMECOURT / RBA ID"})[locale]}<ArrowRight size={16} aria-hidden="true"/></a>{nav.filter(([,href])=>href!==(locale==="ja"?"/ja/opportunities":localePath(locale,"opportunities"))).map(([label,href])=><a key={href} href={href}>{label}</a>)}<a href={localePath(locale,"payments")}>{c.payments}</a><a href={governanceHref}>{governanceLabels[locale]}</a><a href={localePath(locale,"policies")}>{safetyLabels[locale]}</a>{locale==="ja"&&<a href="/ja/updates">最新情報・開催状況</a>}<a href={localePath(locale,"contact")}>{c.contact}</a><div className="mobile-menu-languages" role="group" aria-label="Language / 言語">{(Object.keys(languageLabels) as Locale[]).map(lang=><a key={lang} href={localePath(lang,languagePage)} aria-current={lang===locale?"true":undefined} hrefLang={lang==="zh-tw"?"zh-Hant-TW":lang} title={languageSwitchLabel(lang,languagePage)} aria-label={languageSwitchLabel(lang,languagePage)}>{languageLabels[lang]}{localizedEquivalent(lang,languagePage)!==languagePage&&<span aria-hidden="true"> ↗</span>}</a>)}</div></div></details>
       <div className="header-actions">
         <a href={memberHref} className="header-member"><House size={17}/><span>{({en:"RBA ID",ja:"RBA ID","zh-tw":"RBA ID","ko":"RBA ID"})[locale]}</span><ArrowRight size={14}/></a>
         <a href={whatsappHref} className="header-whatsapp" target="_blank" rel="noreferrer"><MessageCircle size={16}/><span>WhatsApp</span></a>
         <a href={localePath(locale,"contact")} className="header-contact">{c.contact}<ArrowUpRight size={15}/></a>
-        <div className="language-links" role="group" aria-label="Language / 言語 / 語言 / 언어">{(Object.keys(languageLabels) as Locale[]).map(lang=><a key={lang} href={localePath(lang,languagePage)} aria-current={lang===locale?"true":undefined} hrefLang={lang==="zh-tw"?"zh-Hant-TW":lang}>{languageLabels[lang]}</a>)}</div>
+        <div className="language-links" role="group" aria-label="Language / 言語 / 語言 / 언어">{(Object.keys(languageLabels) as Locale[]).map(lang=><a key={lang} href={localePath(lang,languagePage)} aria-current={lang===locale?"true":undefined} hrefLang={lang==="zh-tw"?"zh-Hant-TW":lang} title={languageSwitchLabel(lang,languagePage)} aria-label={languageSwitchLabel(lang,languagePage)}>{languageLabels[lang]}{localizedEquivalent(lang,languagePage)!==languagePage&&<span aria-hidden="true"> ↗</span>}</a>)}</div>
       </div>
     </header>
     <PublicUpdateBanner locale={locale}/>

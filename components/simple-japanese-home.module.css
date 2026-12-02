@@ -501,8 +501,8 @@
 }
 
 /* Keep the approved identity and readable quick routes on the dark hero. */
-.page .hero .actions .primary{background:#2454D8;border-color:#2454D8;color:#fff!important}
-.page .hero .actions .primary:hover{background:#1944B9;border-color:#1944B9;color:#fff!important}
+.page .hero .actions .primary{background:#A64A12;border-color:#A64A12;color:#fff!important}
+.page .hero .actions .primary:hover{background:#843B0E;border-color:#843B0E;color:#fff!important}
 .heroQuickLinks{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:#D6DAD5;font-size:13px;line-height:1.8;margin:18px 0 0}
 .heroQuickLinks a,.heroQuickLinks a:visited{color:#fff!important;text-decoration:underline;text-underline-offset:4px;min-height:44px;display:inline-flex;align-items:center}
 
@@ -521,8 +521,8 @@
 .page .section>p,.page .heading p{font-size:15px;line-height:1.75;color:#4a565c;max-width:760px;margin:0 0 10px}
 .page .aboutLinks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:20px 0 0;border:0}
 .page .aboutLinks>a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:54px;padding:14px 16px;background:#fff;border:1px solid #d9dbd6;color:#171817;font-size:14px;font-weight:750;text-decoration:none;line-height:1.5;overflow-wrap:anywhere}
-.page .aboutLinks>a::after{content:"→";flex-shrink:0;font-size:17px;color:#2454D8}
-.page .aboutLinks>a:hover{border-color:#2454D8}
+.page .aboutLinks>a::after{content:"→";flex-shrink:0;font-size:17px;color:#A64A12}
+.page .aboutLinks>a:hover{border-color:#A64A12}
 @media(max-width:950px){.page .aboutLinks{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.page .aboutLinks{grid-template-columns:1fr;gap:8px;padding-top:12px}.page .section{padding:36px 0}.page .aboutLinks>a{min-height:50px;padding:12px 14px}.page .section>h2,.page .section .heading h2{font-size:28px}}
 

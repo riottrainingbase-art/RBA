@@ -13,3 +13,16 @@ test("commercial sitemap routes exist and noindex bio hub is omitted",()=>{
  for(const p of ["/services","/ja/services","/zh-tw/services","/ko/services","/ja/d-hub/coaches","/ja/d-hub/players","/ja/national-clinic-tour","/ja/events/shizugawa-united-2027","/ja/events/nikaho-clinic-2027","/ja/events/kobe-boys-u14-exchange-2027"]){assert.ok(s.includes('"'+p+'"'),p);assert.ok(existsSync(new URL("../app"+p+"/page.tsx",import.meta.url)),p);}
  assert.doesNotMatch(s,/"\/links"/);
 });
+
+test("every language switch has a real page or an explicitly labelled localized alternative",()=>{
+ const frame=root("components/site-frame.tsx");
+ const type=frame.match(/export type LanguagePage = ([^;]+);/)[1];
+ const routes=[...type.matchAll(/"([^"]+)"/g)].map(x=>x[1]);
+ for(const l of ["en","ja","zh-tw","ko"])for(const route of routes){
+  const destination=route==="minibasket-support"&&l!=="ja"?"families":route==="work-with-rba"&&(l==="zh-tw"||l==="ko")?"organizer":route;
+  const file="app/"+(l==="en"?"":l+"/")+destination+"/page.tsx";
+  assert.ok(existsSync(new URL("../"+file,import.meta.url)),l+" "+route+" -> "+file);
+ }
+ assert.match(frame,/localizedEquivalent\(lang,languagePage\)!==languagePage/);
+ assert.match(frame,/aria-label=\{languageSwitchLabel\(lang,languagePage\)\}/);
+});
