@@ -28,19 +28,37 @@ export default function Page() {
       <article className={styles.page}>
         <section className={styles.hero}>
           <div>
-            <p className={styles.kicker}>RIOT BASKETBALL ACADEMY × UNIFY OKINAWA</p>
+            <p className={styles.kicker}>CO-HOSTED CLINIC / 共催</p>
+            <div className={styles.cohostLockup} aria-label="Riot Basketball Academy と UNIFY OKINAWA の共催">
+              <div className={styles.cohostLogo}><Image src="/rba-logo-original.jpg" alt="Riot Basketball Academy ロゴ" width={76} height={106} /><span>RIOT BASKETBALL<br />ACADEMY</span></div>
+              <span className={styles.cohostCross} aria-hidden="true">×</span>
+              <div className={styles.cohostLogo}><Image src="/unify-okinawa-profile-logo.svg" alt="UNIFY OKINAWA BASKETBALL CLUB ロゴ" width={111} height={112} unoptimized /><span>UNIFY OKINAWA<br />BASKETBALL CLUB U15</span></div>
+            </div>
             <h1>現代バスケットボールの<br />ファンダメンタル。</h1>
             <p className={styles.lead}>沖縄バスケットボールクリニック<br />{event.date}　{event.time}</p>
             <p>MODERN BASKETBALL FUNDAMENTALS｜WABCの公開コーチ教育教材を参考に、身体操作・個人技術・判断・チームプレーをゲームにつなげる180分。RBA独自の育成クリニックです。</p>
             <a className={styles.button} href="#entry">参加を申し込む</a>
           </div>
           <aside className={styles.panel}>
-            <Image src="/rba-logo-original.jpg" alt="Riot Basketball Academy 公式ロゴ" width={76} height={117} />
             <p className={styles.kicker}>参加申込受付中</p>
             <p className={styles.price}>{event.price.toLocaleString("ja-JP")}<small>円（税込）</small></p>
             <p>{event.venue}<br />定員{event.capacity}名</p>
             <p>申込内容・残席・保護者同意の確認後に個別決済をご案内します。</p>
           </aside>
+        </section>
+        <section className={styles.section} aria-labelledby="cohost-title">
+          <p className={styles.kicker}>OUR CO-HOST / 共催パートナー</p>
+          <div className={styles.partnerFeature}>
+            <div className={styles.partnerEmblem}><Image src="/unify-okinawa-profile-logo.svg" alt="UNIFY OKINAWA クラブエンブレム" width={111} height={112} unoptimized /></div>
+            <div>
+              <h2 id="cohost-title">UNIFY OKINAWA BASKETBALL CLUB U15</h2>
+              <p className={styles.partnerMotto}>PLAY HARD. STAY HUMAN.</p>
+              <p>沖縄県名護市を拠点に活動する男子U15バスケットボールクラブ。自ら考え、判断し、行動する力を育むことを大切にし、学業・睡眠・競技の両立にも取り組んでいます。</p>
+              <p>地域の選手たちの成長を支えるUNIFY OKINAWAの皆さまに敬意と感謝を込めて。今回は双方の育成への想いをつなぎ、所属チームや性別を問わず、子どもたちが学び、挑戦できる3時間を共につくります。</p>
+              <p className={styles.note}>クリニックの対象は小学4年生〜中学3年生の男女です。UNIFY OKINAWAのクラブ入会条件とは異なります。</p>
+              <div className={styles.partnerLinks}><a href="https://unify-okinawa.netlify.app/" target="_blank" rel="noopener noreferrer">UNIFY OKINAWA 公式サイト ↗</a><a href="https://www.instagram.com/unify_okinawa/" target="_blank" rel="noopener noreferrer">公式Instagram ↗</a></div>
+            </div>
+          </div>
         </section>
         <section className={styles.section}>
           <h2>開催概要</h2>
