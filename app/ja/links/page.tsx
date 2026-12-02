@@ -45,13 +45,14 @@ const featured = [
     label: "03 / JOIN RBA",
     title: "クリニック・キャンプを探す",
     description: "募集日程・対象・費用を公式ページで確認できます。",
-    href: "/ja/opportunities",
-    action: "参加できる活動を見る",
+    href: "/ja/registration",
+    action: "公式申込・お支払い窓口へ",
     style: "standard",
   },
 ] as const;
 
 const more = [
+  {title: "日程・地域から活動を探す",href:"/ja/opportunities",id:"event-search"},
   {title: "仙台U12・U15スクール｜無料相談・会場許可後に体験案内",href:"/ja/sendai-school",id:"school"},
   {title: "GREAM SENDAI｜仙台U15クラブ・体験",href:"/ja/gream-sendai",id:"gream-sendai"},
   {title: "GREAM仙台｜体験希望受付",href:"/ja/gream-sendai/monthly-trial",id:"gream-trial"},

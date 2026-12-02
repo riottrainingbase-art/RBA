@@ -23,9 +23,9 @@ export function validMiyagiGrade(programme:string,grade:string,region:string){
 }
 
 // One Stripe-hosted link shares the 30-completed-session cap across both prices.
-export function getShizugawaHostedCheckout(now=new Date()){
+export function getShizugawaHostedCheckout(now=new Date(),env=process.env){
  const early=now.getTime()<Date.parse("2026-12-07T00:00:00+09:00");
- const open=now.getTime()<Date.parse(programmes.shizugawa.expires);
+ const open=env.SHIZUGAWA_HOSTED_CHECKOUT_RECONCILED==="true"&&now.getTime()<Date.parse(programmes.shizugawa.expires);
  const base="https://book.stripe.com/00w7sNbuv5jm2Qt1NZ7EQ2i";
  return {open,amount:early?29800:33000,url:early?base+"?prefilled_promo_code=SHIZUGAWA3200":base};
 }
