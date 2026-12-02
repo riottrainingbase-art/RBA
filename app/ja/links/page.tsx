@@ -66,7 +66,8 @@ export default function RbaLinkInBioPage() {
       <nav className={styles.more} aria-label="その他の公式窓口">
         {more.map(item=><a href={item.href} key={item.id} data-growth-id={`bio-${item.id}`}>{item.title}<span aria-hidden="true">↗</span></a>)}
       </nav>
-      <p className={styles.notice}>無料相談の送信と、体験・入会・決済の確定は別です。開催日・参加費・会場・安全上の条件は、各公式ページでご確認ください。未成年者の参加相談は保護者の方からお願いいたします。</p>
+      <nav className={styles.languages} aria-label="Language"><a href="/links" lang="en" data-growth-id="bio-language-en">English</a><a href="/zh-tw/opportunities" lang="zh-Hant" data-growth-id="bio-language-zh-tw">繁體中文活動</a><a href="/ko/opportunities" lang="ko" data-growth-id="bio-language-ko">한국어 활동</a></nav>
+      <p className={styles.notice}>相談・意向登録・決済・参加確定は、それぞれ異なる手続きです。開催日・参加費・会場・安全上の条件は、各公式ページでご確認ください。未成年者の参加相談は保護者の方からお願いいたします。</p>
       <footer>© 2026 Riot Basketball Academy <a href="/ja/policies">プライバシー・安全方針</a></footer>
     </div>
   </main>;

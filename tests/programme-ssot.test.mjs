@@ -79,3 +79,21 @@ test("D-HUB Japanese hub and coach page use the current weekly programme wording
     assert.doesNotMatch(source, /月1回(?:の)?オンラインクリニック/, path);
   }
 });
+
+
+test("bio hubs use official design tokens, fixed click identifiers and clear language routes", () => {
+  const ja = root("app/ja/links/page.tsx");
+  const en = root("app/links/page.tsx");
+  const css = root("app/ja/links/links.module.css");
+  assert.match(css, /var\(--ink,/);
+  assert.match(css, /var\(--paper,/);
+  assert.match(css, /var\(--orange,/);
+  assert.doesNotMatch(css, /#10233f|#203f62/i);
+  for (const page of [ja, en]) {
+    assert.match(page, /<GrowthClickTracking\s*\/>/);
+    assert.match(page, /index\s*:\s*false\s*,\s*follow\s*:\s*true/);
+  }
+  for (const path of ["/families", "/coaches", "/work-with-rba", "/organizer", "/policies"]) assert.ok(en.includes('"'+path+'"'), path);
+  for (const path of ["/links", "/zh-tw/opportunities", "/ko/opportunities"]) assert.ok(ja.includes('"'+path+'"'), path);
+  assert.match(en, /data-growth-id=\{\x60bio-en-\$\{id\}\x60\}/);
+});
