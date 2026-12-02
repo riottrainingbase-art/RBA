@@ -1,3 +1,4 @@
+import paymentStyles from "./payment-entry-hero.module.css";
 import { ProgrammePaymentDirectory } from "./programme-payment-directory";
 import { OkinawaDecemberCampCallout } from "./okinawa-december-camp-callout";
 import { ArrowRight, ArrowUpRight, CheckCircle2, CreditCard, FileText, ShieldCheck } from "lucide-react";
@@ -32,7 +33,7 @@ export function LocalizedPayments({locale}:{locale:Locale}){
   const c=onlineCheckoutReady?copy[locale]:{...copy[locale],...paused[locale]};
   const homecourtCheckout=`/api/commerce/checkout/homecourt-monthly?locale=${locale}`;
   return <SiteFrame locale={locale} languagePage="payments">
-    <section className="inner-hero section-pad"><a className="back-link" href={localePath(locale,"schedule")}>← RBA</a><p className="section-index"><CreditCard size={15}/> {c.kicker}</p><h1>{c.kicker}</h1><p>{({ja:"企画ごとに受付方法が異なります。即時決済対応の企画はそのまま手続きへ。個別案内型は確認メールをお待ちください。",en:"Each programme has its own registration process. Use the official page for instant checkout or individual payment instructions.", "zh-tw":"各活動報名方式不同。支援即時付款的活動可直接辦理；個別通知型請等候確認信。",ko:"프로그램마다 신청 방식이 다릅니다. 즉시 결제 또는 개별 안내는 공식 페이지에서 확인하세요."})[locale]}</p><a className="button button-dark" href="#official-programmes">{({ja:"企画別の公式申込・決済へ",en:"Choose a programme to register", "zh-tw":"選擇活動並前往官方報名",ko:"프로그램별 공식 신청으로 이동"})[locale]} <ArrowRight size={16}/></a></section>
+    <section className={paymentStyles.hero}><a className="back-link" href={localePath(locale,"schedule")}>← RBA</a><p className="section-index"><CreditCard size={15}/> {c.kicker}</p><h1>{c.kicker}</h1><p>{({ja:"企画ごとに受付方法が異なります。即時決済対応の企画はそのまま手続きへ。個別案内型は確認メールをお待ちください。",en:"Each programme has its own registration process. Use the official page for instant checkout or individual payment instructions.", "zh-tw":"各活動報名方式不同。支援即時付款的活動可直接辦理；個別通知型請等候確認信。",ko:"프로그램마다 신청 방식이 다릅니다. 즉시 결제 또는 개별 안내는 공식 페이지에서 확인하세요."})[locale]}</p><a className="button button-dark" href="#official-programmes">{({ja:"企画別の公式申込・決済へ",en:"Choose a programme to register", "zh-tw":"選擇活動並前往官方報名",ko:"프로그램별 공식 신청으로 이동"})[locale]} <ArrowRight size={16}/></a></section>
     {locale==="ja"&&<section className="section-pad"><a className="button button-dark" href="/ja/registration">企画別の公式受付を見る <ArrowRight size={16}/></a></section>}
     <ProgrammePaymentDirectory locale={locale}/>
     <section className="payment-notice section-pad"><div><ShieldCheck size={38}/><h2>{c.notice}</h2></div><ul>{c.points.map(x=><li key={x}><CheckCircle2 size={18}/>{x}</li>)}</ul><p>{c.complete}</p></section>
