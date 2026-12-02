@@ -7,7 +7,7 @@ import { RegionalSchoolCallout } from "./regional-school-callout";
 import { useEffect, useMemo, useState } from "react";
 import { ArrowRight, Bookmark, CalendarDays, CircleDollarSign, MapPin, Search, SlidersHorizontal, Users } from "lucide-react";
 import { publicProgrammeCatalogue } from "./public-programme-catalogue";
-import type { CalendarProgramme } from "./japanese-calendar-data";
+import { japaneseCalendar, type CalendarProgramme } from "./japanese-calendar-data";
 import { Locale, localePath, SiteFrame } from "./site-frame";
 import { tr } from "./network-data";
 import { createClient } from "@/lib/supabase/client";
@@ -54,7 +54,7 @@ export function OpportunityExplorer({locale}:{locale:Locale;authReady?:boolean})
     },0);
     return ()=>window.clearTimeout(timer);
   },[db,locale]);
-  const visible=useMemo(()=>{const source=publicProgrammeCatalogue(locale);return source.filter(p=>(region==="all"||p.region===region)&&(age==="all"||p.ageGroups.some(group=>group===age))&&(kind==="all"||p.category===kind)&&(program==="all"||programmeKind(p)===program)).sort((a,b)=>Number(Boolean(a.ongoing))-Number(Boolean(b.ongoing))||a.startDate.localeCompare(b.startDate));},[region,age,kind,program,locale]);
+  const visible=useMemo(()=>{const source=locale==="ja"?japaneseCalendar():publicProgrammeCatalogue(locale);return source.filter(p=>(region==="all"||p.region===region)&&(age==="all"||p.ageGroups.some(group=>group===age))&&(kind==="all"||p.category===kind)&&(program==="all"||programmeKind(p)===program)).sort((a,b)=>Number(Boolean(a.ongoing))-Number(Boolean(b.ongoing))||a.startDate.localeCompare(b.startDate));},[region,age,kind,program,locale]);
   const update=(next:{region?:Region;age?:Age;kind?:Kind;program?:ProgrammeKind|"all"})=>{
     const r=next.region??region,a=next.age??age,k=next.kind??kind,p=next.program??program;
     const q=new URLSearchParams(); if(r!=="all")q.set("region",r);if(a!=="all")q.set("age",a);if(k!=="all")q.set("kind",k);if(p!=="all")q.set("program",p);

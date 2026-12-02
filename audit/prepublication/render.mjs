@@ -45,7 +45,8 @@ try{
      if(!facts.title)issues.push("missing title");if(facts.overflow>2)issues.push("horizontal overflow");if(errors.length)issues.push("client runtime error");
      if(critical.has(p.route)&&facts.headings!==1)issues.push("critical page H1 count "+facts.headings);
      if(critical.has(p.route)&&facts.smallCtas)issues.push("small critical CTA");
-     const expected=p.locale==="zh-tw"?"zh":p.locale;if(!facts.lang.toLowerCase().startsWith(expected))issues.push("document language mismatch");
+     const finalLocale=final.pathname.match(/^\/(ja|zh-tw|ko)(?:\/|$)/)?.[1]??"en";
+     const expected=finalLocale==="zh-tw"?"zh":finalLocale;if(!facts.lang.toLowerCase().startsWith(expected))issues.push("document language mismatch");
      if(critical.has(p.route))await page.screenshot({path:dest+"/"+device+"-"+(p.route==="/"?"root":p.route.replace(/[^a-z0-9]+/gi,"-"))+".png",fullPage:false});
      results.push({route:p.route,device,status,finalPath:final.pathname,...facts,errors,issues});
     }catch(error){results.push({route:p.route,device,issues:[String(error).slice(0,300)]})}finally{await page.close();}

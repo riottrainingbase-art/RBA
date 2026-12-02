@@ -1,0 +1,3 @@
+import {test} from "node:test";import assert from "node:assert/strict";import {readFileSync} from "node:fs";
+const read=p=>readFileSync(new URL("../"+p,import.meta.url),"utf8");
+test("public CMS errors never crash the page or grant access",()=>{const s=read("lib/public-content.ts");assert.match(s,/if\(!process.env.NEXT_PUBLIC_SUPABASE_URL\|\|!process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY\)return null/);assert.match(s,/catch\{return \[\];\}/);assert.equal((s.match(/catch\{return null;\}/g)||[]).length,2);const m=read("lib/digital-material-access.ts");assert.match(m,/hasAccess:false/);assert.match(m,/if\(authError\)return denied/);assert.match(m,/catch\{return denied;\}/);assert.match(m,/if \(error \|\| !material\)/);});
