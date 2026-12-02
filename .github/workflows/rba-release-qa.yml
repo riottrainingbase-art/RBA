@@ -5,6 +5,7 @@ on:
     branches:
       - main
       - preview-rba
+      - feature/rba-global-4-phase2-integration-20261202
   push:
     branches:
       - main
@@ -78,6 +79,9 @@ jobs:
         run: pnpm run audit:site-ja
       - name: Site-wide route sitemap and expired registration audit
         run: node audit/site-wide/check.mjs
+
+      - name: Programme catalogue and registration contact regression
+        run: node --experimental-strip-types --test tests/programme-ssot.test.mjs tests/clinic-entry-list.test.mjs tests/registration-contact-locales.test.mjs
 
       - name: Read-only public link audit regression
         run: node --test tests/public-link-release.test.mjs

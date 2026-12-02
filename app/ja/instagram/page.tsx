@@ -1,3 +1,4 @@
+import { QuickActions } from "@/components/quick-actions";
 import { ClinicEntryList } from "@/components/clinic-entry-list";
 import { GrowthClickTracking } from "@/components/growth-click-tracking";
 import { miyagiPath } from "@/components/united-miyagi";
@@ -76,6 +77,7 @@ export default function InstagramEntryPage() {
           </a>
           <span className="text-[10px] font-bold tracking-[.12em] text-neutral-600">OFFICIAL / JAPAN</span>
         </header>
+        <QuickActions locale="ja"/>
 
         <section className="px-5 pb-7 pt-10 sm:px-9 sm:pt-14" aria-labelledby="instagram-title">
           <p className="text-[11px] font-bold tracking-[.2em] text-neutral-600">FROM INSTAGRAM</p>

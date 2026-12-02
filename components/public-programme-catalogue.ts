@@ -1,5 +1,7 @@
 import { japaneseCalendar, type CalendarProgramme } from "./japanese-calendar-data";
-import { isProgrammeActive, programmes, type Programme } from "./programme-data";
+import { programmes, type Programme } from "./programme-data";
+import { isSagaWinterEarlybirdOpen } from "@/lib/saga-winter-2026";
+import { aichiFee } from "@/lib/aichi-clinic-2027";
 import { getProgrammeSsot } from "@/lib/programme-ssot";
 import type { Locale } from "./site-frame";
 
@@ -8,12 +10,51 @@ import type { Locale } from "./site-frame";
 export function publicProgrammeCatalogue(locale:Locale,now=new Date()):CalendarProgramme[]{
   const jp=japaneseCalendar(now);
   if(locale==="ja")return jp;
-  const source:CalendarProgramme[]=programmes.filter(p=>isProgrammeActive(p,now)).map(p=>({...p}));
+  const source:CalendarProgramme[]=jp.filter(item=>programmes.some(p=>p.id===item.id)).map(p=>({...p}));
   const localized=(id:string,values:Partial<CalendarProgramme>)=>{
     const item=jp.find(p=>p.id===id);
     if(item&&!source.some(p=>p.id===id))source.push({...item,...values});
   };
   const t=(en:string,ja:string,zh:string,ko:string):Programme["title"]=>[en,ja,zh,ko];
+  const sagaEarly=isSagaWinterEarlybirdOpen(now.getTime());
+  const shizuEarly=now.getTime()<Date.parse("2026-12-07T00:00:00+09:00");
+  const aichiEarly=now.getTime()<Date.parse("2027-02-01T00:00:00+09:00");
+  localized("okinawa-unify-dec21",{
+    title:t("RBA × UNIFY OKINAWA — Nago Development Clinic","沖縄・名護 育成クリニック","RBA × UNIFY OKINAWA 名護籃球培育課程","RBA × UNIFY OKINAWA 나고 육성 클리닉"),
+    date:t("21 Dec 2026 · 18:00–20:30 JST","12月21日（月）18:00〜20:30","2026年12月21日 18:00–20:30 日本時間","2026년 12월 21일 18:00–20:30 일본 시간"),
+    place:t("Kushi Gymnasium, 200 Kushi, Nago, Okinawa","久志体育館（沖縄県名護市久志200）","沖繩縣名護市久志200 久志體育館","오키나와현 나고시 구시 200 구시 체육관"),
+    audience:t("Grades 4–9, boys and girls · capacity 30","小4〜中3・男女／定員30名","小四至國三・男女／30人","초4~중3 남녀 · 정원 30명"),
+    price:t("JPY 3,850 (tax included)","3,850円（税込）","3,850日圓（含稅）","3,850엔(세금 포함)"),
+    payment:t("Guardian completes registration and prepaid Stripe checkout together. Parents may watch. Official application page is in Japanese.","保護者申込・Stripe事前決済一体型。見学可。","家長在Stripe一次完成報名及預付；家長可觀課。官方報名頁為日文。","보호자가 Stripe에서 신청과 사전 결제를 함께 진행합니다. 보호자 참관 가능. 공식 신청 페이지는 일본어입니다."),
+    applicationUrl:"/ja/events/okinawa-unify-clinic-2026-12-21#entry",japaneseInfoPath:undefined
+  });
+  localized("fukuoka-dec27-2026",{
+    title:t("Fukuoka Clinic","福岡クリニック","福岡籃球訓練","후쿠오카 클리닉"),
+    date:t("27 Dec 2026 · 19:00–21:00 JST","12月27日 19:00〜21:00","2026年12月27日 19:00–21:00 日本時間","2026년 12월 27일 19:00–21:00 일본 시간"),
+    place:t("Fukuoka Prefecture","福岡県","福岡縣","후쿠오카현"),
+    audience:t("Eligibility to be announced","対象後日案内","對象另行公布","대상 추후 안내"),
+    price:t("Not announced","未発表","尚未公布","미발표"),
+    payment:t("Event information only; public registration and payment have not opened.","一般募集・決済未開始","僅活動資訊；尚未開放公開報名與付款。","행사 안내만 제공하며 일반 신청·결제는 시작하지 않았습니다."),
+    japaneseInfoPath:undefined
+  });
+  localized("jan16-17-clinic-hold",{
+    title:t("RBA Clinic (tentative)","RBAクリニック（仮日程）","RBA訓練（暫定）","RBA 클리닉(잠정)"),
+    date:t("16–17 Jan 2027 (tentative)","1月16・17日（仮）","2027年1月16至17日（暫定）","2027년 1월 16~17일(잠정)"),
+    place:t("Location being arranged","会場調整中","場地協調中","장소 조정 중"),
+    audience:t("Eligibility and timing pending","対象・時間調整中","對象及時間待確認","대상·시간 조정 중"),
+    price:t("Not confirmed","未定","未定","미정"),
+    payment:t("No formal registration or payment.","正式申込・決済未開始","尚無正式報名或付款。","공식 신청·결제 미개시."),
+    japaneseInfoPath:undefined
+  });
+  localized("korea-iyibs-2027",{
+    title:t("Incheon IYIBS International Tournament (candidate)","韓国・仁川 IYIBS 国際大会","韓國仁川 IYIBS 國際賽（候選）","인천 IYIBS 국제대회(후보)"),
+    date:t("28–31 Jan 2027 travel proposal; tournament 29–31 Jan","1月28〜31日（候補）","2027年1月28至31日遠征候選；比賽29至31日","2027년 1월 28~31일 원정 후보; 대회 29~31일"),
+    place:t("Incheon, South Korea","韓国・仁川","韓國仁川","대한민국 인천"),
+    audience:t("Boys U15 (planned)","U15男子（予定）","U15男子（預定）","U15 남자(예정)"),
+    price:t("Fees and travel terms pending","参加費・渡航条件未確定","費用及旅行條件未定","참가비·여행 조건 미정"),
+    payment:t("Participation and travel contracts are unconfirmed; no formal registration or payment.","正式申込・決済なし","參賽及旅行合約未確認；無正式報名或付款。","참가·여행 계약 미확정; 공식 신청·결제 없음."),
+    japaneseInfoPath:undefined
+  });
   localized("taipei-dec2026",{
     title:t("RBA × SPARTANS Taipei Development Clinics","台北クリニック","RBA × SPARTANS 台北籃球培育課程","RBA × SPARTANS 타이베이 클리닉"),
     date:t("11–13 Dec 2026","12月11〜13日","2026年12月11至13日","2026년 12월 11~13일"),
@@ -43,7 +84,7 @@ export function publicProgrammeCatalogue(locale:Locale,now=new Date()):CalendarP
     date:t("28 Dec 2026, 9:00–19:00","12月28日（月）9:00〜19:00","2026年12月28日 9:00–19:00","2026년 12월 28일 9:00~19:00"),
     place:t("Saga City (venue details sent to applicants)","佐賀市内・会場詳細は申込者へ案内","佐賀市內（場地詳情另行通知申請人）","사가시 내 (장소 상세는 신청자에게 안내)"),
     audience:t("Elementary & junior-high students","小学生・中学生（男女）","小學生・國中生（男女）","초등·중학생 (남녀)"),
-    price:t(`From ${jpy(Math.min(...Object.values(saga.fees??{})))} (early bird −¥1,000 until 20 Dec)`,`${saga.fees?.evening?.toLocaleString("ja-JP")}円〜（早割は12/20まで一律−1,000円）`,`${jpy(4400)}起（早鳥至12月20日一律減¥1,000）`,`${jpy(4400)}부터 (얼리버드 12월 20일까지 일률 −¥1,000)`),
+    price:t(`From ${jpy((saga.fees?.evening??4400)-(sagaEarly?1000:0))}${sagaEarly?" (early rate until 20 Dec JST)":" (regular rate)"}`,jp.find(p=>p.id==="saga-winter-2026")!.price[1],`${jpy((saga.fees?.evening??4400)-(sagaEarly?1000:0))}起${sagaEarly?"（早鳥至12月20日）":"（一般）"}`,`${jpy((saga.fees?.evening??4400)-(sagaEarly?1000:0))}부터${sagaEarly?" (12월 20일까지 얼리버드)":" (일반)"}`),
     payment:t("Three sessions. Guardian application first; payment follows the official event page (Japanese).","3部制。保護者申込・支払方法は公式受付ページで確認。","共3節。由家長申請，付款方式請參閱官方頁面（日文）。","3부제. 보호자 신청 후 공식 페이지(일본어)에서 결제 방법을 확인하세요."),
     japaneseInfoPath:undefined
   });
@@ -52,7 +93,7 @@ export function publicProgrammeCatalogue(locale:Locale,now=new Date()):CalendarP
     date:t("29 Dec 2026, 9:00–16:00","12月29日（火）9:00〜16:00","2026年12月29日 9:00–16:00","2026년 12월 29일 9:00~16:00"),
     place:t("Hokuryo High School Gym, Saga","北陵高等学校 体育館","北陵高等學校體育館","호쿠료 고등학교 체육관"),
     audience:t("Elementary & junior-high students","小学生・中学生（男女）","小學生・國中生（男女）","초등·중학생 (남녀)"),
-    price:t(`From ${jpy(5500)} (early bird −¥1,000 until 20 Dec); 2-day plans available`,`${(5500).toLocaleString("ja-JP")}円〜（早割は12/20まで一律−1,000円）／2日間プランあり`,`${jpy(5500)}起（早鳥至12月20日一律減¥1,000）；提供2日方案`,`${jpy(5500)}부터 (얼리버드 12월 20일까지 일률 −¥1,000) / 2일 플랜 있음`),
+    price:t(`From ${jpy((saga.fees?.day2am??5500)-(sagaEarly?1000:0))}; 2-day options available`,jp.find(p=>p.id==="saga-winter-day2-2026")!.price[1],`${jpy((saga.fees?.day2am??5500)-(sagaEarly?1000:0))}起；提供2日方案`,`${jpy((saga.fees?.day2am??5500)-(sagaEarly?1000:0))}부터; 2일 플랜 있음`),
     payment:t("Morning and afternoon sessions, 25 places each. See the official event page (Japanese) for registration and payment.","午前・午後の2部制。各部25名。受付・決済方法は公式ページで確認。","上午・下午2節，各25名。報名與付款請參閱官方頁面（日文）。","오전·오후 2부제, 각 25명. 접수·결제는 공식 페이지(일본어)에서 확인하세요."),
     japaneseInfoPath:undefined
   });
@@ -62,17 +103,17 @@ export function publicProgrammeCatalogue(locale:Locale,now=new Date()):CalendarP
     date:t("23 Feb 2027 (holiday)","2月23日（火・祝）","2027年2月23日（二・假日）","2027년 2월 23일 (화·공휴일)"),
     place:t("Toyota, Aichi (venue announced later)","愛知県豊田市（会場後日案内）","愛知縣豐田市（場地日後公佈）","아이치현 도요타시 (장소는 추후 안내)"),
     audience:t("U12 / U15 · 50 places","U12・U15・定員50名","U12・U15・名額50名","U12·U15 · 정원 50명"),
-    price:t(`Half day ${jpy(aichi.fees?.halfEarly??6600)} / Full day ${jpy(aichi.fees?.fullEarly??11000)} (early pricing until 31 Jan)`,`半日${(aichi.fees?.halfEarly??6600).toLocaleString("ja-JP")}円／終日${(aichi.fees?.fullEarly??11000).toLocaleString("ja-JP")}円（1/31まで早割）`,`半日 ${jpy(aichi.fees?.halfEarly??6600)}／全日 ${jpy(aichi.fees?.fullEarly??11000)}（早鳥至1月31日）`,`반일 ${jpy(aichi.fees?.halfEarly??6600)} / 종일 ${jpy(aichi.fees?.fullEarly??11000)} (1월 31일까지 얼리버드)`),
+    price:t(`Half day ${jpy(aichiFee("half",now.getTime()))} / Full day ${jpy(aichiFee("full",now.getTime()))}${aichiEarly?" (early rate until 31 Jan JST)":" (regular rate)"}`,jp.find(p=>p.id==="aichi-2027")!.price[1],`半日 ${jpy(aichiFee("half",now.getTime()))}／全日 ${jpy(aichiFee("full",now.getTime()))}${aichiEarly?"（早鳥至1月31日）":""}`,`반일 ${jpy(aichiFee("half",now.getTime()))} / 종일 ${jpy(aichiFee("full",now.getTime()))}${aichiEarly?" (1월 31일까지 얼리버드)":""}`),
     payment:t("Early pricing until 31 Jan. See the official event page (Japanese) for the current registration status.","早割1/31まで。正式受付状況は公式ページで確認。","早鳥至1月31日。正式受理狀況請參閱官方頁面（日文）。","얼리버드는 1월 31일까지. 접수 현황은 공식 페이지(일본어)에서 확인하세요."),
     japaneseInfoPath:undefined
   });
   localized("shizugawa-2027",{
     title:t("Shizugawa Development Camp","志津川育成合宿","志津川培育營","시즈가와 육성 캠프"),
     date:t("6–7 Feb 2027","2月6〜7日（土・日）","2027年2月6至7日","2027년 2월 6~7일"),
-    place:t("Venue and hosting conditions being finalised","会場・受入条件の最終確認中","場地・接待條件最後確認中","장소·접수 조건 최종 확인 중"),
-    audience:t("Grades 4–9, boys and girls","小4〜中3（男女）","小4至國3（男女）","초4~중3 (남녀)"),
-    price:t(`Early bird ${jpy(29800)} until 6 Dec; regular ${jpy(33000)}`,`早割29,800円（12/6まで）／通常33,000円（税込）`,`早鳥 ${jpy(29800)}（至12月6日）／一般 ${jpy(33000)}`,`얼리버드 ${jpy(29800)} (12월 6일까지) / 일반 ${jpy(33000)}`),
-    payment:t("Full payment after the venue and conditions are confirmed. Details on the Japanese event page.","正式会場・条件の確認後に全額決済。","場地與條件確認後全額付款。詳情請參閱日文頁面。","장소·조건 확정 후 전액 결제. 상세는 일본어 페이지를 확인하세요."),
+    place:t("Facility agreement reported; exact location sent individually","施設了承済み・会場詳細は個別案内","主辦方確認設施已同意；場地詳情另行通知","시설 동의 확인; 상세 장소 개별 안내"),
+    audience:t("Grades 4–9, boys and girls · capacity 30","小4〜中3（男女）・定員30名","小4至國3（男女）・30人","초4~중3 (남녀) · 정원 30명"),
+    price:t(`${jpy(shizuEarly?29800:33000)} (tax included)${shizuEarly?" · early rate until 6 Dec JST":""}`,jp.find(p=>p.id==="shizugawa-2027")!.price[1],`${jpy(shizuEarly?29800:33000)}（含稅）${shizuEarly?" · 早鳥至12月6日":""}`,`${jpy(shizuEarly?29800:33000)}(세금 포함)${shizuEarly?" · 12월 6일까지 얼리버드":""}`),
+    payment:t("When registration is open, guardian registration and prepayment are combined in Stripe. Do not pay again if already paid. Details in Japanese.","保護者申込とStripe事前決済一体型。再決済不要。","開放報名時家長在Stripe一次完成報名及預付；已付款請勿重複付款。詳情為日文。","접수 시 보호자가 Stripe에서 신청·사전 결제를 함께 진행합니다. 이미 결제했다면 재결제하지 마세요. 상세는 일본어입니다."),
     japaneseInfoPath:undefined
   });
   localized("backbone-chiba-2027",{
@@ -90,9 +131,9 @@ export function publicProgrammeCatalogue(locale:Locale,now=new Date()):CalendarP
     date:t("27–28 Feb 2027","2月27〜28日（土・日）","2027年2月27至28日","2027년 2월 27~28일"),
     place:t("Shibata Town Gymnasium, Miyagi","宮城県・柴田町総合体育館","宮城縣・柴田町綜合體育館","미야기현 시바타초 종합체육관"),
     audience:t("U12 teams (Japan & overseas) and individual players","国内・海外U12チーム／東北の小学6年生","國內・海外U12球隊／個人球員","국내·해외 U12 팀 / 개인 선수"),
-    price:t(`Teams: ${jpy(rizehope.fees?.teamTotal??66000)} total (deposit ${jpy(rizehope.deposit?.team??33000)}). Individuals: early bird ${jpy(rizehope.fees?.individualEarlyBird??22000)} / regular ${jpy(rizehope.fees?.individualRegular??24800)} (deposit ${jpy(rizehope.deposit?.individualEarlyBird??11000)} early / ${jpy(rizehope.deposit?.individualRegular??12400)} regular). Early-bird deadline 6 Dec, 23:59 JST.`,`国内チーム前金33,000円／個人早割前金11,000円`,`球隊：總額 ${jpy(rizehope.fees?.teamTotal??66000)}（訂金 ${jpy(rizehope.deposit?.team??33000)}）。個人：早鳥 ${jpy(rizehope.fees?.individualEarlyBird??22000)}／一般 ${jpy(rizehope.fees?.individualRegular??24800)}（訂金早鳥 ${jpy(rizehope.deposit?.individualEarlyBird??11000)}／一般 ${jpy(rizehope.deposit?.individualRegular??12400)}）。早鳥截止：12月6日 23:59 JST。`,`팀: 총 ${jpy(rizehope.fees?.teamTotal??66000)} (계약금 ${jpy(rizehope.deposit?.team??33000)}). 개인: 얼리버드 ${jpy(rizehope.fees?.individualEarlyBird??22000)} / 일반 ${jpy(rizehope.fees?.individualRegular??24800)} (계약금 얼리버드 ${jpy(rizehope.deposit?.individualEarlyBird??11000)} / 일반 ${jpy(rizehope.deposit?.individualRegular??12400)}). 얼리버드 마감 12월 6일 23:59 JST.`),
+    price:t("Japan teams: JPY 66,000 total / JPY 33,000 deposit. Tohoku grade-6 individual: see current domestic rate. Overseas teams: individual written quotation.",jp.find(p=>p.id==="rizehope-2027")!.price[1],"日本球隊總額66,000日圓／訂金33,000日圓；東北小六個人請確認現行國內費用。海外球隊個別書面報價。","일본 팀 총 66,000엔 / 계약금 33,000엔. 도호쿠 초6 개인은 국내 요금 확인. 해외 팀은 개별 서면 견적."),
     payment:t("Domestic teams and individuals: deposit guidance follows screening. Overseas teams: confirmed in writing individually.","国内・個人は審査・条件確認後に前金案内。海外は個別書面で確認。","國內・個人於審查後另行通知訂金。海外球隊以書面個別確認。","국내·개인은 심사 후 계약금을 안내합니다. 해외 팀은 서면으로 개별 확인합니다."),
-    japaneseInfoPath:undefined
+    applicationUrl:"/international/rizehope-japan-2027",japaneseInfoPath:undefined
   });
   localized("kobe-guam-u14-2027",{
     title:t("Kobe × Guam Boys U14 Exchange","神戸・グアム男子U14国際交流","神戸・關島男子U14國際交流","고베·괌 남자 U14 국제 교류"),
@@ -112,6 +153,8 @@ export function publicProgrammeCatalogue(locale:Locale,now=new Date()):CalendarP
     payment:t("See the local organiser's official announcement. No payment is taken by RBA.","地域主催者の正式案内を確認。RBAで決済なし。","請參閱地區主辦單位的正式公告。RBA不收取費用。","지역 주최자의 공식 안내를 확인하세요. RBA에서는 결제하지 않습니다."),
     japaneseInfoPath:undefined
   });
+  // Preserve every Japanese calendar entry, including newly added events awaiting translation.
+  for(const item of jp)if(!source.some(p=>p.id===item.id))source.push({...item,japaneseInfoPath:undefined});
   return source.map(p=>p.id==="okinawa-december-camp"?{...p,price:t("Check current rates and conditions on the official camp page",p.price[1],"最新費用與參加條件請參閱官方營隊頁面","최신 참가비와 조건은 공식 캠프 안내를 확인하세요.")}:p)
     .sort((a,b)=>Number(Boolean(a.ongoing))-Number(Boolean(b.ongoing))||a.startDate.localeCompare(b.startDate));
 }

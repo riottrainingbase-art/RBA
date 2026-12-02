@@ -1,3 +1,4 @@
+import { QuickActions } from "./quick-actions";
 import { DevelopmentJourneyLink } from "./development-journey-link";
 import { DocumentLanguage } from "./document-language";
 import { ui } from "./ui-copy";
@@ -79,6 +80,7 @@ export function SiteFrame({ children, locale="en", languagePage }: { children:Re
       </div>
     </header>
     <PublicUpdateBanner locale={locale}/>
+    <QuickActions locale={locale}/>
     <main id="main-content">{children}<DevelopmentJourneyLink/></main>
     <footer className="site-footer">
       <div className="footer-brand"><Image className="footer-logo" src="/rba-logo-original.jpg" alt="Riot Basketball Academy RBA logo" width={203} height={284}/><p>{c.statement}</p></div>
