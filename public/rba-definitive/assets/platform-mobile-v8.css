@@ -397,3 +397,13 @@ html,body{max-width:100%;overflow-x:hidden}
 .definitive-static .section.light .data-note,.definitive-static .standards-panel .data-note,.definitive-static .passport .data-note{color:#485151}
 .definitive-static .card .num{color:#b4bbb9}
 .definitive-static .section.light .card .num,.definitive-static .passport .card .num,.definitive-static .standards-panel .card .num{color:#4d5555}
+
+/* Phase 3 (D6): the header row (brand + 7 nav links + MY HOME COURT CTA) is as
+   wide as the 1320px wrap, so the CTA was pushed past the right edge. Allow the
+   nav block to shrink and keep the CTA fully inside the viewport. */
+.nav{min-width:0}
+.brand{min-width:0;flex:0 1 auto}
+.desktop-nav{min-width:0;flex:0 1 auto}
+.desktop-nav a{white-space:nowrap}
+.nav-cta{flex:0 0 auto}
+@media(max-width:1400px){.desktop-nav{gap:14px;letter-spacing:.09em}}
