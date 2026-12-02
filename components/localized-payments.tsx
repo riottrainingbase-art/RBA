@@ -35,7 +35,7 @@ export function LocalizedPayments({locale}:{locale:Locale}){
     {date:"2026-12-29T16:00:00+09:00",name:"SAGA WINTER CLINIC",ja:"佐賀 年末クリニック",href:"/ja/saga#entry",mode:"プラン選択・個別決済案内"},
     {date:"2027-02-06T00:00:00+09:00",name:"SHIZUGAWA DEVELOPMENT CAMP",ja:"志津川育成合宿",href:"/ja/events/shizugawa-united-2027/payment?programme=shizugawa",mode:"申込・事前決済"},
     {date:"2027-02-23T00:00:00+09:00",name:"AICHI DEVELOPMENT CLINIC",ja:"愛知・豊田クリニック",href:"/ja/events/aichi-clinic-2027/apply",mode:"プラン選択・決済"},
-    {date:"2027-02-27T00:00:00+09:00",name:"RIZEHOPE JAPAN",ja:"RIZEHOPE JAPAN 2027",href:"/ja/international/rizehope-japan-2027#choose",mode:"参加条件・前金案内"},
+    {date:"2027-02-27T00:00:00+09:00",name:"RIZEHOPE JAPAN",ja:"RIZEHOPE JAPAN 2027",href:"/ja/international/rizehope-japan-2027#choose",mode:"申込・前金決済"},
     {date:"2027-03-27T00:00:00+09:00",name:"CHIBA DEVELOPMENT CAMP",ja:"千葉・神崎育成キャンプ",href:"/ja/events/chiba-development-camp-2027#payment",mode:"参加プラン・決済"},
   ].filter(p=>now.getTime()<Date.parse(p.date));
   const homecourtCheckout=`/api/commerce/checkout/homecourt-monthly?locale=${locale}`;
