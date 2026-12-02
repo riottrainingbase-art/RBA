@@ -21,10 +21,11 @@ export async function SimpleJapaneseHome() {
             <nav className={styles.actions} aria-label="目的別のご案内" data-home-entry="primary">
               <a className={styles.primary} href="#home-programmes">開催予定・参加申込</a>
               <a className={styles.secondary} href="/ja/sendai-school">スクール・体験</a>
-              <a className={styles.secondary} href="/ja/coaches">指導者の学び</a>
-              <a className={styles.secondary} href="/ja/international">海外交流</a>
+              <a className={styles.secondary} href="/ja/coaches" data-growth-id="home-hero-coaches">指導者の学び</a>
+              <a className={styles.secondary} href="/ja/team-training" data-growth-id="home-hero-team-training">チーム指導・開催相談</a>
+              <a className={styles.secondary} href="/ja/international" data-growth-id="home-hero-international">海外交流</a>
               <a className={styles.secondary} href="/ja/my-homecourt">MY HOME COURT</a>
-              <a className={styles.secondary} href="/ja/partners">協賛・連携</a>
+              <a className={styles.secondary} href="/ja/partners" data-growth-id="home-hero-partners">協賛・連携</a>
             </nav>
           </header>
           <section className={styles.section} id="home-programmes" aria-labelledby="home-calendar-heading">
@@ -55,7 +56,7 @@ export async function SimpleJapaneseHome() {
             <nav className={styles.aboutLinks} aria-label="講習・教材">
               <a href="/ja/events/torsten-loibl-online-clinic">トーステン・ロイブル氏の講習・録画案内</a>
               <a href="/ja/d-hub/coaches">D-HUB COACH LABの内容・料金</a>
-              <a href="/ja/services" data-growth-id="home-revenue-services">教材・会員サービスの料金</a>
+              <a href="/ja/services" data-growth-id="home-revenue-services">選手・指導者・チーム・企業向けのサービスと料金</a>
               <Link href="/ja/journal">育成記事を読む</Link>
             </nav>
           </section>
@@ -66,7 +67,7 @@ export async function SimpleJapaneseHome() {
             <nav className={styles.aboutLinks} aria-label="団体・開催相談">
               <a href="/ja/about">代表・西尾優人の経歴と指導方針</a>
               <a href="/ja/clinic-request" data-growth-id="home-host-clinic">地域でのクリニック開催を相談する</a>
-              <a href="/ja/international/japan-experience">海外チームの来日相談</a>
+              <a href="/ja/international/japan-experience" data-growth-id="home-host-japan-experience">海外チームの来日相談</a>
               <a href="/ja/store" data-growth-id="home-performance-tee">RBA公式ウェア</a>
               <a href="/ja/updates">開催状況・運営からのお知らせ</a>
               <a href="/ja/about/governance">運営体制・会則</a>
