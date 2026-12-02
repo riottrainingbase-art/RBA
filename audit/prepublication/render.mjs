@@ -70,7 +70,7 @@ const expected=publicPages.length*devices.length;
 const failures=results.filter(r=>r.issues.length).map(({route,device,issues})=>({route,device,issues}));
 // Report every excluded route explicitly: dynamic records, auth and payment flows
 // require their existing dedicated tests and a separately approved non-charging review.
-const report={expected,checked:results.length,failures,unresolvedAnchors:unresolved,unverifiedLinks:skippedLinks,guarded:[...guarded],dynamic:dynamic.map(p=>p.route),results:results.map(({links,anchors,...r})=>r)};
+const report={expected,checked:results.length,failures,unresolvedAnchors:unresolved,unverifiedLinks:skippedLinks,guarded:[...guarded],dynamic:dynamic.map(p=>p.route),results:results.map(r=>Object.fromEntries(Object.entries(r).filter(([key])=>key!=="links"&&key!=="anchors")))};
 await writeFile(dest+"/report.json",JSON.stringify(report,null,2)+"\n");
 console.log(JSON.stringify({expected,checked:results.length,failures:failures.length,unresolvedAnchors:unresolved.length,unverifiedLinks:skippedLinks.length,guarded:guarded.size,dynamic:dynamic.length},null,2));
 if(results.length!==expected||failures.length||unresolved.length)process.exitCode=1;
