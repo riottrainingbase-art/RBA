@@ -22,7 +22,9 @@ export const metadata: Metadata = {
 
 const schedule = [["18:00〜18:15","15分","Movement fundamentals｜身体操作","安全確認、動的ウォームアップ、加速・減速・停止・ピボット・着地。相手や合図を見て段階的に動く。","安定して止まり、次のプレーへ移れるか。"],["18:15〜18:35","20分","Shooting & finishing｜得点技術","近距離シュート、キャッチ時の足運び、左右のフィニッシュ。守備者の位置からシュートとドライブを選ぶ。","バランスを保ち、状況に合う得点方法を選べるか。"],["18:35〜18:55","20分","Dribble drive & 1 on 1｜個人の攻防","クローズアウトを読み、緩急と最初の一歩で攻める。守備は適切な間合い、侵入を防ぐ動きとリカバリー。","相手が与えるスペースを活用し、攻守を経験する。"],["18:55〜19:05","10分","Recovery｜休憩","給水、体調確認、前半の振り返り。","疲労に応じて負荷を調整。"],["19:05〜19:25","20分","Ball movement & spacing｜パスとオフボール","キャッチ前の認知、パス後のカット、幅と奥行き、空いた場所を埋める。","味方がプレーできる空間とパスコースをつくる。"],["19:25〜19:45","20分","Advantage basketball｜数的優位・2対2","2対1から2対2へ。ヘルプを読み、パス・ドライブ・シュートを選択。守備は侵入を防ぎ、助けて戻る。","守備の選択に応じて適切に判断できるか。"],["19:45〜19:50","5分","Recovery｜休憩","給水、体調確認、ゲーム課題の共有。","必要に応じて休息を延長。"],["19:50〜20:20","30分","Small-sided games & game application｜3対3・実践","短いラウンドで攻守を交代し、スペーシング、カット、数的優位、マンツーマン、切り替えを実践。最後は制約を緩めて自由なゲームへ。","得点だけでなく判断、協力、オフボールと守備への参加を観察。"],["20:20〜20:30","10分","Reflection｜振り返り","整理運動、学びの共有、次の練習で試す課題の言語化。","選手自身が成功・改善点を説明できるか。"]] as const;
 
+export const dynamic = "force-dynamic";
 export default function Page() {
+  const accepting = Date.now() < Date.parse("2026-12-21T18:00:00+09:00");
   return (
     <SiteFrame locale="ja">
       <article className={styles.page}>
@@ -37,13 +39,13 @@ export default function Page() {
             <h1>現代バスケットボールの<br />ファンダメンタル。</h1>
             <p className={styles.lead}>沖縄バスケットボールクリニック<br />{event.date}　{event.time}</p>
             <p>MODERN BASKETBALL FUNDAMENTALS｜WABCの公開コーチ教育教材を参考に、身体操作・個人技術・判断・チームプレーをゲームにつなげる150分。RBA独自の育成クリニックです。</p>
-            <a className={styles.button} href="#entry">参加申込・決済へ</a>
+            <a className={styles.button} href="#entry">{accepting?"参加申込・決済へ":"開催情報・お問い合わせ"}</a>
           </div>
           <aside className={styles.panel}>
-            <p className={styles.kicker}>申込・決済受付中</p>
+            <p className={styles.kicker}>{accepting?"申込・決済受付中":"新規受付終了"}</p>
             <p className={styles.price}>{event.price.toLocaleString("ja-JP")}<small>円（税込）</small></p>
             <p>{event.venue}<br />定員{event.capacity}名</p>
-            <p>保護者・選手情報を入力し、そのまま3,850円の事前決済へ進めます。</p>
+            <p>{accepting?"保護者・選手情報を入力し、そのまま3,850円の事前決済へ進めます。":"新規のお申し込み・決済は終了しました。"}</p>
           </aside>
         </section>
         <section className={styles.section} aria-labelledby="cohost-title">
@@ -94,10 +96,10 @@ export default function Page() {
           <h3>練習の進め方と評価</h3><p>ゲームで課題を体験し、問いかけで気づきを促し、必要な技術を練習して再びゲームで試します。得点数や勝敗だけでなく、適切な判断、ボールを持たない動き、守備への関わり、次のプレーへの切り替えを観察します。特定のポジションに固定せず、習熟度と安全に配慮して役割を交代します。</p><p>小学生は近距離・低速・簡潔なルールから、中学生は守備の圧力や時間・空間の制約へ段階的に発展させます。長距離シュートや強い接触を無理に求めません。</p><h3>持ち物</h3><p>体育館シューズ、運動着、飲み物、タオル、普段使用するボール（持参可能な場合）。体調やけがについては事前にご相談ください。痛み、めまい、強い疲労がある場合は運動を中止してスタッフにお知らせください。保護者の方は指定された見学場所をご利用ください。</p>
         </section>
         <section className={styles.section} id="entry">
-          <h2>参加申込受付中</h2>
+          <h2>{accepting?"参加申込・お支払い":"開催情報・お問い合わせ"}</h2>
           <p>選手1名につき1回、保護者の方がStripeの安全な画面で氏名・メール・電話番号・選手氏名・学年・参加規約等への同意を入力し、3,850円（税込）をお支払いください。別の申込フォームや事前メール、申込番号は不要です。決済と登録情報を確認後、当日の詳細・参加案内を登録メールへお送りします。</p>
           <p>既にお支払い済みの方は再決済不要です。旧フォームのみ送信済みで支払い状況が不明な方は、重複を避けるためRBAへお問い合わせください。</p>
-          <a className={styles.button} href={event.registrationUrl}>3,850円で申込・決済へ</a>
+          {accepting?<a className={styles.button} href={event.registrationUrl}>3,850円で申込・決済へ</a>:<a className={styles.button} href="/ja/contact">RBAへお問い合わせ</a>}
           <p className={styles.note}>写真・動画の公開同意は別途任意で確認します。参加条件を満たせない場合は全額返金します。すでにお支払い済みの場合は再決済不要です。主催者都合・不可抗力による開催前の中止は全額返金、開始後の一部中止は未提供分返金。参加者都合の取消は下記規定に従い、事前に個別取消料を提示しない場合は取消料をいただきません。</p>
           <p><a href="/ja/policies">参加規約</a> ・ <a href="/ja/cancellation">共通キャンセル規定</a> ・ <a href="/ja/privacy">プライバシーポリシー</a> ・ <a href="/ja/legal">特定商取引法に基づく表記</a></p>
         </section>
