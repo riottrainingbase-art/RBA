@@ -10,7 +10,7 @@ const routes: Record<string,{detail:string;entry?:string;label:string;method:str
   "taipei-dec2026":{detail:"/ja/events/taipei-development-clinic-2026",label:"現地主催者の案内へ",method:"申込・決済はSPARTANSが担当"},
 };
 function link(path:string,source:"bio"|"instagram",id:string){
-  if(source==="bio")return path;
+  if(source==="bio"||!path.startsWith("/")||path.startsWith("//"))return path;
   const url=new URL(path,"https://riotbasketballacademy.com");
   url.searchParams.set("utm_source","instagram");url.searchParams.set("utm_medium","bio");
   url.searchParams.set("utm_campaign","rba_clinic_directory");url.searchParams.set("utm_content",id);
@@ -22,7 +22,8 @@ export function ClinicEntryList({source}:{source:"bio"|"instagram"}){
   return <section id="clinic-entries" className={styles.section} aria-labelledby="clinic-entries-title" data-clinic-entry-list>
     <header><p className={styles.kicker}>RBA CLINIC / NEXT COURT</p><h2 id="clinic-entries-title">次のクリニックに参加する。</h2><p>開催日・対象・料金を比較。参加方法を確認して、そのまま公式受付へ進めます。</p></header>
     <div className={styles.cards}>{items.map(p=>{
-      const route=routes[p.id];const detail=route?.detail||p.japaneseInfoPath||p.applicationUrl;
+      const route=routes[p.id];const candidate=p.japaneseInfoPath||p.applicationUrl;
+      const detail=route?.detail||(candidate.startsWith("/")&&!candidate.startsWith("//")?candidate:"/ja/opportunities?program=clinic#opportunity-list");
       const closed=!!route?.cutoff&&now.getTime()>=Date.parse(route.cutoff);
       const maintenance=p.id.startsWith("saga-winter")&&process.env.SAGA_MANUAL_LINKS_RETIRED==="true";
       const entry=!closed&&!maintenance&&!p.infoOnly&&!p.interestOnly?route?.entry:undefined;

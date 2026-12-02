@@ -24,3 +24,5 @@ test("Saga remains Jotform first until a separately verified checkout cutover",(
 test("the two paid clinic pages have guarded mobile CTAs",()=>{
  for(const path of ["app/ja/events/aichi-clinic-2027/page.tsx","app/ja/events/okinawa-unify-clinic-2026-12-21/page.tsx"]){const page=root(path);assert.match(page,/<MobileCtaBar[^\n]+href="#entry"/);assert.match(page,/id="entry"/);}
 });
+
+test("unknown clinic routes cannot become raw checkout links from bio",()=>{const s=root("components/clinic-entry-list.tsx");assert.ok(s.includes('candidate.startsWith("/")&&!candidate.startsWith("//")'));assert.ok(s.includes('path.startsWith("//")'));});
