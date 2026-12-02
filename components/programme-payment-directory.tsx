@@ -12,12 +12,13 @@ export function ProgrammePaymentDirectory({locale}:{locale:Locale}){
  const c=text[locale],i=({en:0,ja:1,"zh-tw":2,ko:3} as const)[locale];
  const items=publicProgrammeCatalogue(locale);
  return <section id="official-programmes" className={styles.section} aria-label={c[0]}><header><p className={styles.kicker}>RBA / OFFICIAL ENTRY</p><h2>{c[0]}</h2><p>{c[1]}</p></header><div className={styles.cards}>{items.map(p=>{
- const candidate=locale==="ja"?p.japaneseInfoPath||p.applicationUrl:p.applicationUrl;
+ const candidate=p.id==="okinawa-december-camp"?(locale==="ko"?"/ko/events/okinawa-international-camp-2026":locale==="ja"?"/ja/events/okinawa-international-camp-2026":locale==="zh-tw"?"https://okinawa.camp/?lang=zh-TW":"https://okinawa.camp/"):locale==="ja"?p.japaneseInfoPath||p.applicationUrl:p.applicationUrl;
  const prefix=locale==="en"?"":"/"+locale;
  const fallback=prefix+"/opportunities";
  // Never expose a raw checkout or arbitrary external link from the directory.
- const href=candidate.startsWith("/")&&!candidate.startsWith("//")&&!candidate.startsWith("/api/")?candidate:fallback;
- const language=href.startsWith("/ja/")?"ja":href.startsWith("/zh-tw/")?"zh-tw":href.startsWith("/ko/")?"ko":"en";
+ const partnerCamp=candidate==="https://okinawa.camp/"||candidate==="https://okinawa.camp/?lang=zh-TW";
+ const href=partnerCamp||candidate.startsWith("/")&&!candidate.startsWith("//")&&!candidate.startsWith("/api/")?candidate:fallback;
+ const language=partnerCamp?locale:href.startsWith("/ja/")?"ja":href.startsWith("/zh-tw/")?"zh-tw":href.startsWith("/ko/")?"ko":"en";
  const label=p.infoOnly?c[5]:language==="ja"&&locale!=="ja"?c[3]:language==="en"&&locale!=="en"?c[4]:c[2];
  return <article className={styles.card} key={p.id}><p className={styles.date}>{p.date[i]}</p><h3>{p.title[i]}</h3><p className={styles.meta}>{p.place[i]}<br/>{p.audience[i]}</p><p className={styles.fee}>{p.price[i]}</p><p className={styles.method}>{p.payment[i]}</p><a className={styles.primary} href={href} data-growth-id={"payment-directory-"+p.id}>{label}<span aria-hidden="true">→</span></a></article>})}</div><p className={styles.note}>{c[6]}</p><QuickActions locale={locale}/></section>
 }

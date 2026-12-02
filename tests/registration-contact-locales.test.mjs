@@ -19,3 +19,5 @@ test("RIZEHOPE overview does not promise instant deposits",()=>{
  assert.doesNotMatch(j,/申込と前金決済を一画面/);assert.doesNotMatch(m,/前金は申込時にお支払いいただけます/);
  assert.match(m,/個別の前金決済案内/);
 });
+
+test("expired events cannot crash translated catalogue and Nago details exist in all four languages",()=>{const c=root("components/public-programme-catalogue.ts");assert.doesNotMatch(c,/jp\.find[^\n]*!\.price/);for(const prefix of ["","ja/","zh-tw/","ko/"])assert.ok(root("app/"+prefix+"events/okinawa-unify-clinic-2026-12-21/page.tsx"));const detail=root("components/localized-nago-clinic.tsx");assert.match(detail,/2026-12-21T18:00:00\+09:00/);assert.match(detail,/jp\+"#entry"/);assert.doesNotMatch(detail,/buy\.stripe\.com|book\.stripe\.com/);});

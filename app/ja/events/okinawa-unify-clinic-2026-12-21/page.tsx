@@ -18,7 +18,7 @@ const event = {
 export const metadata: Metadata = {
   title: "沖縄バスケットボールクリニック｜12月21日｜RBA × UNIFY OKINAWA",
   description: "WABCの公開コーチ教育教材を参考にしたRBA独自の現代バスケットボールのファンダメンタル。150分の実践プログラム、久志体育館、参加費3,850円。",
-  alternates: { canonical: "https://riotbasketballacademy.com/ja/events/okinawa-unify-clinic-2026-12-21" },
+  alternates: { canonical: "https://riotbasketballacademy.com/ja/events/okinawa-unify-clinic-2026-12-21", languages: {ja:"https://riotbasketballacademy.com/ja/events/okinawa-unify-clinic-2026-12-21",en:"https://riotbasketballacademy.com/events/okinawa-unify-clinic-2026-12-21","zh-Hant-TW":"https://riotbasketballacademy.com/zh-tw/events/okinawa-unify-clinic-2026-12-21",ko:"https://riotbasketballacademy.com/ko/events/okinawa-unify-clinic-2026-12-21"} },
 };
 
 const schedule = [["18:00〜18:15","15分","Movement fundamentals｜身体操作","安全確認、動的ウォームアップ、加速・減速・停止・ピボット・着地。相手や合図を見て段階的に動く。","安定して止まり、次のプレーへ移れるか。"],["18:15〜18:35","20分","Shooting & finishing｜得点技術","近距離シュート、キャッチ時の足運び、左右のフィニッシュ。守備者の位置からシュートとドライブを選ぶ。","バランスを保ち、状況に合う得点方法を選べるか。"],["18:35〜18:55","20分","Dribble drive & 1 on 1｜個人の攻防","クローズアウトを読み、緩急と最初の一歩で攻める。守備は適切な間合い、侵入を防ぐ動きとリカバリー。","相手が与えるスペースを活用し、攻守を経験する。"],["18:55〜19:05","10分","Recovery｜休憩","給水、体調確認、前半の振り返り。","疲労に応じて負荷を調整。"],["19:05〜19:25","20分","Ball movement & spacing｜パスとオフボール","キャッチ前の認知、パス後のカット、幅と奥行き、空いた場所を埋める。","味方がプレーできる空間とパスコースをつくる。"],["19:25〜19:45","20分","Advantage basketball｜数的優位・2対2","2対1から2対2へ。ヘルプを読み、パス・ドライブ・シュートを選択。守備は侵入を防ぎ、助けて戻る。","守備の選択に応じて適切に判断できるか。"],["19:45〜19:50","5分","Recovery｜休憩","給水、体調確認、ゲーム課題の共有。","必要に応じて休息を延長。"],["19:50〜20:20","30分","Small-sided games & game application｜3対3・実践","短いラウンドで攻守を交代し、スペーシング、カット、数的優位、マンツーマン、切り替えを実践。最後は制約を緩めて自由なゲームへ。","得点だけでなく判断、協力、オフボールと守備への参加を観察。"],["20:20〜20:30","10分","Reflection｜振り返り","整理運動、学びの共有、次の練習で試す課題の言語化。","選手自身が成功・改善点を説明できるか。"]] as const;
@@ -27,7 +27,7 @@ export const dynamic = "force-dynamic";
 export default function Page() {
   const accepting = new Date().getTime() < Date.parse("2026-12-21T18:00:00+09:00");
   return (
-    <SiteFrame locale="ja">
+    <SiteFrame locale="ja" languagePage="events/okinawa-unify-clinic-2026-12-21">
       <article className={styles.page}>
         <section className={styles.hero}>
           <div>
