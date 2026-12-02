@@ -66,7 +66,10 @@ test("hosted links expose ten Saga plans with bounded launch inventory and check
   for(const slot of ["28am","28pm","28eve","29am","29pm"])assert.ok(Object.values(sagaAllOffers).filter(p=>p.slots.includes(slot)).length*5<=25);
   assert.ok(hosted.includes("prefilled_promo_code"));assert.ok(hosted.includes("2026-12-21T00:00:00+09:00"));assert.ok(hosted.includes("2026-12-07T00:00:00+09:00"));
   assert.ok(saga.includes("SagaRegistrationPicker"));assert.ok(!saga.includes("sagaHostedCheckoutUrl"));
-  assert.ok(!united.includes("rizehopeUnitedHostedCheckoutUrl"));assert.ok(!united.includes("https://buy.stripe.com/"));assert.ok(united.includes("前金全額返金"));
+  assert.ok(!united.includes("rizehopeUnitedHostedCheckoutUrl"));
+  // 2026-12-02 organizer approved integrated, refundable conditional deposits only.
+  assert.deepEqual([...united.matchAll(/https:\/\/buy\.stripe\.com\/[A-Za-z0-9]+/g)].map(m=>m[0]),["https://buy.stripe.com/28E3cx0PRbHK3Ux8cn7EQ1S","https://buy.stripe.com/4gMfZj9mnfY01Mp9gr7EQ2w"]);
+  assert.ok(united.includes("33,000円でチーム申込・前金決済へ"));assert.ok(united.includes('early?"11,000円":"12,400円"'));assert.ok(united.includes("prefilled_promo_code=RIZEUNITED1400"));assert.ok(united.includes("前金全額返金"));assert.ok(united.includes("前金は仮受付"));assert.ok(united.includes("正式承認後の残金"));assert.ok(united.includes("再決済不要"));
 });
 
 
@@ -79,7 +82,7 @@ test("event registration appears before regional history, with one clear grouped
  assert.ok(!saga.includes("sagaHostedCheckoutUrl"));
  assert.ok(saga.includes('id="faq"'));assert.ok(saga.includes('id="regional-information"'));
  assert.ok(united.indexOf('id="choose"')<united.indexOf('id="domestic"'));
- assert.ok(united.includes("個別案内後のお支払い（前金）"));assert.ok(united.includes("正式承認後の残金"));
+ assert.ok(united.includes("申込時のお支払い（前金）"));assert.ok(united.includes("正式承認後の残金"));
  for(const target of ["#domestic","#individual","#international"])assert.ok(united.includes(target));
 });
 
