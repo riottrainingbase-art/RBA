@@ -1,41 +1,41 @@
 import styles from "./united-miyagi.module.css";
 
 export const miyagiPath = "/ja/events/shizugawa-united-2027";
-const shizugawaApply = miyagiPath+"/payment?programme=shizugawa";
-const rizehopeApply = miyagiPath+"/payment?programme=rizehope";
+const shizugawaApply = "https://form.jotform.com/263298832487069";
+const rizehopeApply = "/ja/international/rizehope-japan-2027";
 
 export function MiyagiUnitedEntry({now=new Date()}:{now?:Date}={}) {
   if (now >= new Date("2027-02-27T00:00:00+09:00")) return null;
   return <aside className={styles.entry}>
     <div><p className={styles.kicker}>RBA UNITED / MIYAGI 2027</p>
       <h2>志津川育成合宿・RIZEHOPE JAPAN</h2>
-      <p>2月6〜7日 志津川（開催決定） · 2月27〜28日 柴田町（開催計画）</p>
+      <p>2月6〜7日 志津川（会場調整中） · 2月27〜28日 柴田町（開催計画）</p>
       <a className={styles.button} href={miyagiPath}>対象学年・費用・受付状況を見る →</a>
     </div>
   </aside>;
 }
 
-export function MiyagiUnitedProgramme({shizugawaPayable=false}:{shizugawaPayable?:boolean}={}) {
+export function MiyagiUnitedProgramme() {
   return <div className={styles.page}>
     <header className={styles.hero}>
       <p className={styles.kicker}>RBA UNITED｜2027年2月・宮城</p>
       <h1>仲間と学び、<br/>国際試合へ。</h1>
       <p>今の所属チームを続けながら、一人から参加できる育成・交流プログラム。</p>
       <a className={styles.button} href="#join">参加企画を選ぶ ↓</a>
-      <p className={styles.status}>志津川開催決定・{shizugawaPayable?"申込・決済受付中":"受付終了"}｜RIZEHOPE条件調整中</p>
+      <p className={styles.status}>志津川会場調整中・無料参加意向受付｜RIZEHOPE条件調整中</p>
     </header>
     <section className={styles.section} aria-labelledby="pathway-title">
       <h2 id="pathway-title">2月の挑戦</h2>
       <article id="shizugawa" className={styles.step}>
         <div className={styles.shizu} role="img" aria-label="過去の志津川合宿の体育館写真"/>
-        <div className={styles.content}><p className={styles.kicker}>2/6（土）〜7（日）｜開催決定</p><h3>志津川育成合宿</h3>
+        <div className={styles.content}><p className={styles.kicker}>2/6（土）〜7（日）｜開催予定・会場調整中</p><h3>志津川育成合宿</h3>
           <p>小4〜中3の男女・1泊2日。仲間を知り、状況判断やチームでの動きを学び、次の試合への個人課題を決めます。</p>
           <p><strong>募集定員30名｜早期29,800円・通常33,000円（税込）</strong></p>
-          <p>早期価格は12月6日（日）23:59まで。宿泊・4食・指導・施設利用・運営費込み。交通費・日曜夕食は別途です。</p>
-          <p className={styles.notice}>宿泊・研修室（志津川自然の家）とバスケットボール練習会場は確定しました。{shizugawaPayable?"Stripeで参加申込・決済を受付中です。入金と参加情報を照合後に正式受付となります。支払済みの方は再決済不要です。":"受付終了しました。"}</p>
+          <p>早期価格の既存提示条件は12月6日（日）23:59まで。希望登録だけで早期価格や参加枠を保証するものではありません。宿泊・4食・指導・施設利用・運営費を含む計画です。交通費・日曜夕食は別途です。</p>
+          <p className={styles.notice}>志津川自然の家の宿泊・研修室は予約済みですが、正式受入は申請後となり、館内体育館は他団体が使用予定です。外部実技会場・代替施設を調整しています。確定までは無料参加意向登録のみ受け付け、支払いは不要です。支払済みの方は再登録・再決済不要。最終条件に同意できない場合や受入不可・主催者都合の中止は、既存条件に従い全額返金します。</p>
           <p><a href="/brochures/shizugawa-2027.pdf" style={{color:"#174e73",textDecoration:"underline",fontWeight:700}}>公式パンフレット PDF｜日本語・English・繁體中文・한국어</a></p>
           <details><summary>海外からのアクセス・旅費の目安</summary><p>台北・高雄・ソウル・香港から仙台へ。空港から鉄道で仙台駅、高速バスで志津川へ移動し、会場までは現地車両を利用します。団体送迎は別途見積です。</p><p>2月5日来日・8日帰国の場合、選手1人123,800〜238,800円の試算です。早期参加費、往復航空券、荷物、両国の陸路、追加2泊、食事、保険・通信・予備費を含みます。航空運賃・空席は未確定で、引率者旅費は別です。航空券購入前に人数・学年・引率者数をご相談ください。</p></details>
-          <a className={styles.button} href={shizugawaApply}>志津川｜{shizugawaPayable?"正式申込・決済":"受付状況"} →</a>
+          <a className={styles.button} href={shizugawaApply}>志津川｜無料参加意向登録 →</a>
         </div>
       </article>
       <div className={styles.bridge}><strong>合宿で決めた課題 → 日常練習 → 国際試合</strong><p>MY HOME COURTで練習を振り返り、参加条件とチーム編成を確認して次の企画へ。</p><a href="/ja/my-homecourt">MY HOME COURTを見る →</a></div>
@@ -46,14 +46,14 @@ export function MiyagiUnitedProgramme({shizugawaPayable=false}:{shizugawaPayable
           <p><strong>個人参加定員12名｜早期22,000円・通常24,800円（税込）</strong></p>
           <p>早期価格は12月6日（日）23:59まで。志津川への参加は出場条件ではありません。</p>
           <p className={styles.notice}>チーム編成と競技条件は正式案内後に確認します。</p>
-          <a className={styles.button} href={rizehopeApply}>RIZEHOPE｜申込・決済 →</a>
+          <a className={styles.button} href={rizehopeApply}>RIZEHOPE｜参加条件・申込案内 →</a>
           <p className={styles.credit}>地域写真：<a href="https://commons.wikimedia.org/wiki/File:Funaoka_view.jpg">Kumamushi / Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>（春の風景・トリミング表示）</p>
         </div>
       </article>
       <aside className={styles.bridge}><h3>中学生・高校生にも、次の国際交流を。</h3><p>U15・U18向けの別企画を検討しています。日程・会場・対象カテゴリーは決定後にご案内します。</p></aside>
     </section>
     <section id="join" className={styles.section}><h2>保護者の方へ｜参加の流れ</h2>
-      <ol className={styles.flow}><li>参加したい企画を選ぶ（両方でも、単独でも可）</li><li>受付開始後、保護者が正式申込フォームに必要事項を入力</li><li>参加条件・料金を確認し、そのまま決済</li></ol>
+      <ol className={styles.flow}><li>参加したい企画を選ぶ（両方でも、単独でも可）</li><li>志津川は無料参加意向登録。RIZEHOPEは公式募集ページで条件を確認</li><li>正式条件を確認後、案内された決済方法で支払う</li></ol>
       <p>RBAの会員登録・ログインは不要です。支払済みの方は再決済不要です。</p>
       <div className={styles.actions}><a className={styles.button} href={shizugawaApply}>志津川（小4〜中3）</a><a className={styles.button} href={rizehopeApply}>RIZEHOPE（小学6年生）</a></div>
       <p>ご質問は <a href="mailto:riot.training.base@gmail.com">RBAへメール</a>でご相談ください。</p>
