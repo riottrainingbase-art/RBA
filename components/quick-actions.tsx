@@ -1,3 +1,4 @@
+import { GrowthClickTracking } from "./growth-click-tracking";
 import type { Locale } from "./site-frame";
 import styles from "./quick-actions.module.css";
 const copy={
@@ -12,5 +13,5 @@ export function quickActionItems(locale:Locale){
 }
 export function QuickActions({locale}:{locale:Locale}){
  const data=quickActionItems(locale);
- return <nav className={styles.bar} aria-label={data.label}>{data.links.map((item,i)=><a key={item.href} className={i===0?styles.primary:styles.secondary} href={item.href}>{item.label}<span aria-hidden="true"> →</span></a>)}</nav>;
+ return <nav className={styles.bar} aria-label={data.label}><GrowthClickTracking/>{data.links.map((item,i)=><a key={item.href} className={i===0?styles.primary:styles.secondary} href={item.href} data-growth-id={"quick-"+locale+"-"+["registration","enquiry","message"][i]}>{item.label}<span aria-hidden="true"> →</span></a>)}</nav>;
 }

@@ -1,3 +1,5 @@
+import { isNagoRegistrationOpen } from "@/lib/nago-clinic-2026";
+import { aichiFee, isAichiEarlyCheckoutOpen } from "@/lib/aichi-clinic-2027";
 import { isProgrammeActive, programmes, type Programme } from "./programme-data";
 import { isSagaWinterEarlybirdOpen, sagaWinterDay2, sagaWinterExtendedOffers } from "@/lib/saga-winter-2026";
 
@@ -11,12 +13,12 @@ const ja=(s:string):Programme["title"]=>[s,s,s,s];
 function event(id:string,startDate:string,endDate:string,date:string,title:string,place:string,price:string,audience:string,payment:string,href:string,region:CalendarProgramme["region"],category:Programme["category"],ageGroups:Programme["ageGroups"],status:string,pathway:Programme["pathway"]="clinic"):CalendarProgramme{
  return {id,startDate,endDate,date:ja(date),datePrimary:ja(date),dateSecondary:ja(""),title:ja(title),place:ja(place),price:ja(price),audience:ja(audience),payment:ja(payment),applicationUrl:href,japaneseInfoPath:href,region,category,ageGroups,status,pathway};
 }
-const aichiFee=(plan:"half"|"full",now:number)=>now<Date.parse("2027-02-01T00:00:00+09:00")?(plan==="half"?6600:11000):(plan==="half"?7700:13200);
 export function japaneseCalendar(now=new Date()):CalendarProgramme[]{
  const today=new Intl.DateTimeFormat("sv-SE",{timeZone:"Asia/Tokyo",year:"numeric",month:"2-digit",day:"2-digit"}).format(now);
  const earlySaga=isSagaWinterEarlybirdOpen(now.getTime());
+ const nagoOpen=isNagoRegistrationOpen(now.getTime());
  const extra=[
-   event("okinawa-unify-dec21","2026-12-21","2026-12-21","12月21日（月）18:00〜20:30","沖縄・名護 育成クリニック｜RBA × UNIFY OKINAWA","久志体育館（沖縄県名護市久志200）","3,850円（税込）","小学4年生〜中学3年生・男女／定員30名","保護者・選手情報の入力とStripe事前決済を一画面で受付。保護者見学可。","/ja/events/okinawa-unify-clinic-2026-12-21","okinawa","TRAIN",["U10","U12","U15"],"申込・決済受付中"),
+   {...event("okinawa-unify-dec21","2026-12-21","2026-12-21","12月21日（月）18:00〜20:30","沖縄・名護 育成クリニック｜RBA × UNIFY OKINAWA","久志体育館（沖縄県名護市久志200）","3,850円（税込）","小学4年生〜中学3年生・男女／定員30名",nagoOpen?"保護者・選手情報の入力とStripe事前決済を一画面で受付。保護者見学可。":"新規申込・決済は終了しました。既存申込の確認は公式ページへ。","/ja/events/okinawa-unify-clinic-2026-12-21","okinawa","TRAIN",["U10","U12","U15"],nagoOpen?"申込・決済受付中":"新規受付終了"),registrationClosed:!nagoOpen,infoOnly:!nagoOpen},
    event("taipei-dec2026","2026-12-11","2026-12-13","12月11〜13日","台北クリニック","台湾・台北／天母・内湖・林口","現地主催者へ確認","育成年代","時刻・空き状況・申込方法はSPARTANSへ確認。","/ja/events/taipei-development-clinic-2026","overseas","TRAIN",["U12","U15"],"現地主催者へ相談"),
    {...event("fukuoka-dec27-2026","2026-12-27","2026-12-27","12月27日（日）19:00〜21:00","福岡クリニック","福岡県","一般募集・料金未発表","対象・募集条件は後日案内","開催情報のみ。一般募集・決済は未開始。","/ja/fukuoka","kyushu","TRAIN",[],"開催決定・募集未発表"),infoOnly:true},
    event("saga-winter-2026","2026-12-28","2026-12-28","12月28日（月）9:00〜19:00","佐賀 年末クリニック","佐賀市内・会場詳細は申込者へ案内",earlySaga?"早割3,400円〜（12/20まで）":"4,400円〜（税込）","小学生・中学生（男女）","3部制。保護者申込・支払方法は公式受付ページで確認。","/ja/saga#entry","kyushu","TRAIN",["U8","U10","U12","U15"],"公式ページで受付確認"),
@@ -26,7 +28,7 @@ export function japaneseCalendar(now=new Date()):CalendarProgramme[]{
    {...event("korea-iyibs-2027","2027-01-28","2027-01-31","1月28〜31日（遠征候補）","韓国・仁川 IYIBS 国際大会","韓国・仁川","参加費・渡航条件未確定","U15男子（予定）","大会は1月29〜31日。RBAの出場・渡航契約は未確定。正式申込・決済はありません。","/ja/schedule","overseas","PLAY",["U15"],"海外遠征・開催調整中","united"),infoOnly:true},
    event("shizugawa-2027","2027-02-06","2027-02-07","2月6〜7日（土・日）","志津川育成合宿","会場・受入条件の最終確認中",now.getTime()<Date.parse("2026-12-07T00:00:00+09:00")?"早割29,800円（12/6まで）":"33,000円（税込）","小4〜中3（男女）・定員は正式案内を確認","正式会場・条件の確認後に全額決済。","/ja/events/shizugawa-united-2027","tohoku","TRAIN",["U10","U12","U15"],"無料参加希望・条件確認","development-camp"),
    {...event("backbone-chiba-2027","2027-02-21","2027-02-21","2月21日（日）9:00〜16:00","BACKBONE CHIBA 2027 ROUND 1","神崎町立神崎中学校体育館","前回基準6,600円（税込）・正式料金確認中","小1〜中3（男女）・個人参加","午前育成クリニック、午後3×3。全員に出場機会。正式募集・決済は準備中。","/ja/events/backbone-chiba-2027-round1","kanto","PLAY",["U8","U10","U12","U15"],"開催決定・募集準備中",undefined),infoOnly:true},
-   event("aichi-2027","2027-02-23","2027-02-23","2月23日（火・祝）","愛知・豊田 1DAYクリニック","愛知県豊田市（会場後日案内）",`半日${aichiFee("half",now.getTime()).toLocaleString("ja-JP")}円／終日${aichiFee("full",now.getTime()).toLocaleString("ja-JP")}円（税込）`,"U12・U15・定員50名","早割1/31まで。正式受付状況は公式ページで確認。","/ja/events/aichi-clinic-2027","chubu","TRAIN",["U12","U15"],"申込・決済受付中"),
+   event("aichi-2027","2027-02-23","2027-02-23","2月23日（火・祝）","愛知・豊田 1DAYクリニック","愛知県豊田市（会場後日案内）",`半日${aichiFee("half",now.getTime()).toLocaleString("ja-JP")}円／終日${aichiFee("full",now.getTime()).toLocaleString("ja-JP")}円（税込）`,"U12・U15・定員50名",isAichiEarlyCheckoutOpen(now.getTime())?"早割1/31まで。正式受付状況は公式ページで確認。":"通常料金・正式受付状況は公式ページで確認。","/ja/events/aichi-clinic-2027","chubu","TRAIN",["U12","U15"],"公式ページで受付確認"),
    event("rizehope-2027","2027-02-27","2027-02-28","2月27〜28日（土・日）","RIZEHOPE JAPAN 2027","宮城県・柴田町総合体育館",now.getTime()<Date.parse("2026-12-07T00:00:00+09:00")?"国内チーム前金33,000円／個人早割前金11,000円":"国内チーム前金33,000円／個人前金12,400円","国内・海外U12チーム／東北の小学6年生","国内・個人は審査・条件確認後に前金案内。海外は個別書面で確認。","/ja/international/rizehope-japan-2027","tohoku","PLAY",["U12"],"希望登録・審査後前金案内","united"),
    event("chiba-camp-2027","2027-03-27","2027-03-28","3月27〜28日（土・日）","千葉・神崎 育成キャンプ","千葉県神崎町","2日24,200円／1日14,300円（税込）","U12・U15（男女）","保護者申込・Stripe事前決済。集合・会場詳細は個別案内。","/ja/events/chiba-development-camp-2027","kanto","TRAIN",["U12","U15"],"申込・決済受付中","development-camp"),
    event("nikaho-2027","2027-04-11","2027-04-11","4月11日（日）","にかほ育成クリニック","秋田県にかほ市（会場調整中）","未確定","小学生（男女）","地域主催者の正式案内を確認。RBAで決済なし。","/ja/events/nikaho-clinic-2027","tohoku","TRAIN",["U8","U10","U12"],"開催調整中"),

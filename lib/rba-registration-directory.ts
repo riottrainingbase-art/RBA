@@ -4,6 +4,7 @@ export type EntryMode="event"|"review"|"interest"|"membership"|"support"|"shop";
 export type RegistrationEntry={id:string;title:string;detail:string;mode:EntryMode;href:string;until?:string};
 export const registrationEntries:readonly RegistrationEntry[]=[
  {id:"taipei",title:"台北育成クリニック",detail:"12月11〜13日｜現地主催SPARTANSへ正式受付を確認",mode:"event",href:"/ja/events/taipei-development-clinic-2026",until:"2026-12-13T16:00:00+08:00"},
+ {id:"nago",title:"沖縄・名護 育成クリニック",detail:"12月21日 18:00〜20:30｜小4〜中3・選手1名3,850円（税込）",mode:"event",href:"/ja/events/okinawa-unify-clinic-2026-12-21#entry",until:"2026-12-21T18:00:00+09:00"},
  {id:"saga",title:"佐賀 WINTER CLINIC",detail:"12月28・29日｜10プランから選択",mode:"event",href:"/ja/saga#entry",until:"2026-12-29T16:00:00+09:00"},
  {id:"okinawa",title:"沖縄国際ユースキャンプ",detail:"12月22〜24日｜通い・宿泊・短時間参加は条件別",mode:"event",href:"/ja/events/okinawa-international-camp-2026/apply",until:"2026-12-22T09:00:00+09:00"},
  {id:"aichi",title:"愛知・豊田 1DAYクリニック",detail:"2月23日｜午前・午後・終日",mode:"event",href:"/ja/events/aichi-clinic-2027/apply",until:"2027-02-23T17:00:00+09:00"},

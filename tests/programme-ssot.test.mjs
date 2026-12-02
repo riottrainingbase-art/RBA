@@ -97,3 +97,5 @@ test("bio hubs use official design tokens, fixed click identifiers and clear lan
   for (const path of ["/links", "/zh-tw/opportunities", "/ko/opportunities"]) assert.ok(ja.includes('"'+path+'"'), path);
   assert.match(en, /data-growth-id=\{\x60bio-en-\$\{id\}\x60\}/);
 });
+
+test("JST early-bird remains available through the final second of the advertised day",()=>{for(const [id,last,next] of [["rizehope-2027","2026-12-06T23:59:59.999+09:00","2026-12-07T00:00:00+09:00"],["saga-winter-2026","2026-12-20T23:59:59.999+09:00","2026-12-21T00:00:00+09:00"],["aichi-2027","2027-01-31T23:59:59.999+09:00","2027-02-01T00:00:00+09:00"]]){const entry=programmeSsot[id];assert.equal(deriveProgrammeLifecycle(entry,new Date(last)).earlyBirdOpen,true);assert.equal(deriveProgrammeLifecycle(entry,new Date(next)).earlyBirdOpen,false);}const entry=programmeSsot["rizehope-2027"];assert.equal(deriveProgrammeLifecycle(entry,new Date("2027-02-28T23:59:59.999+09:00")).ended,false);assert.equal(deriveProgrammeLifecycle(entry,new Date("2027-03-01T00:00:00+09:00")).ended,true);});

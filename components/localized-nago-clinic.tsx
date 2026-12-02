@@ -1,3 +1,4 @@
+import { isNagoRegistrationOpen } from "@/lib/nago-clinic-2026";
 import type {Metadata} from "next";
 import Image from "next/image";
 import {SiteFrame} from "./site-frame";
@@ -50,7 +51,7 @@ const copy={
 const langs={ja:"https://riotbasketballacademy.com/ja/"+slug,en:"https://riotbasketballacademy.com/"+slug,"zh-Hant-TW":"https://riotbasketballacademy.com/zh-tw/"+slug,ko:"https://riotbasketballacademy.com/ko/"+slug};
 export function nagoMetadata(locale:Lang):Metadata{const c=copy[locale];return {title:c.title+" | RBA × UNIFY OKINAWA",description:c.lead,alternates:{canonical:locale==="en"?langs.en:locale==="ko"?langs.ko:langs["zh-Hant-TW"],languages:langs}}}
 export function LocalizedNagoClinic({locale}:{locale:Lang}){
- const c=copy[locale],open=new Date().getTime()<Date.parse("2026-12-21T18:00:00+09:00");
+ const c=copy[locale],open=isNagoRegistrationOpen(new Date().getTime());
  const entry=open?jp+"#entry":(locale==="en"?"":"/"+locale)+"/contact";
  return <SiteFrame locale={locale} languagePage={slug}><article className="bg-[#F5F2EA] text-[#121110]"><header className="bg-[#121110] text-white px-5 py-12"><div className="mx-auto max-w-5xl"><div className="flex items-center gap-5"><Image src="/rba-logo-original.jpg" alt="RBA" width={54} height={76}/><span aria-hidden="true">×</span><Image src="/unify-okinawa-profile-logo.svg" alt="UNIFY OKINAWA" width={76} height={76} unoptimized/></div><p className="mt-5 text-sm font-bold">RBA × UNIFY OKINAWA / CLINIC</p><h1 className="mt-3 text-[clamp(2rem,5vw,3.5rem)] font-black">{c.title}</h1><p className="mt-4 leading-7">{c.lead}</p><p className="mt-4 font-bold">{c.date}</p><p className="mt-2 font-bold">{c.fee}</p><a className="mt-5 inline-flex min-h-12 items-center bg-white px-5 py-3 font-bold text-[#121110]" href={entry}>{open?c.entry:c.closed} →</a></div></header>
  <section className="mx-auto max-w-5xl px-5 py-8"><h2 className="text-2xl font-black">{c.details}</h2><div className="mt-4 grid gap-3 sm:grid-cols-2">{[c.date,c.venue,c.audience,c.fee,c.coach,c.parking,c.parents,c.checkin].map(v=><p key={v} className="border border-neutral-300 bg-white p-4">{v}</p>)}</div></section>

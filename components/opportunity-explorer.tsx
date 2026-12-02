@@ -57,8 +57,8 @@ export function OpportunityExplorer({locale}:{locale:Locale;authReady?:boolean})
   const visible=useMemo(()=>{const source=locale==="ja"?japaneseCalendar():publicProgrammeCatalogue(locale);return source.filter(p=>(region==="all"||p.region===region)&&(age==="all"||p.ageGroups.some(group=>group===age))&&(kind==="all"||p.category===kind)&&(program==="all"||programmeKind(p)===program)).sort((a,b)=>Number(Boolean(a.ongoing))-Number(Boolean(b.ongoing))||a.startDate.localeCompare(b.startDate));},[region,age,kind,program,locale]);
   const update=(next:{region?:Region;age?:Age;kind?:Kind;program?:ProgrammeKind|"all"})=>{
     const r=next.region??region,a=next.age??age,k=next.kind??kind,p=next.program??program;
-    const q=new URLSearchParams(); if(r!=="all")q.set("region",r);if(a!=="all")q.set("age",a);if(k!=="all")q.set("kind",k);if(p!=="all")q.set("program",p);
-    history.replaceState(null,"",`${location.pathname}${q.size?`?${q}`:""}`);
+    const q=new URLSearchParams(location.search); for(const key of ["region","age","kind","program"])q.delete(key); if(r!=="all")q.set("region",r);if(a!=="all")q.set("age",a);if(k!=="all")q.set("kind",k);if(p!=="all")q.set("program",p);
+    history.replaceState(null,"",`${location.pathname}${q.size?`?${q}`:""}${location.hash}`);
     if(userId&&db)void db.from("analytics_events").insert({user_id:userId,event_name:"filter_apply",item_type:"opportunity",item_key:[r,a,k,p].join(":"),locale});
   };
   async function toggleSave(p:CalendarProgramme){

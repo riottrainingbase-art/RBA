@@ -1,9 +1,10 @@
+import { NAGO_REGISTRATION_END } from "@/lib/nago-clinic-2026";
 import { japaneseCalendar } from "./japanese-calendar-data";
 import { programmeKind } from "./programme-categories";
 import styles from "./clinic-entry-list.module.css";
 
 const routes: Record<string,{detail:string;entry?:string;label:string;method:string;cutoff?:string}> = {
-  "okinawa-unify-dec21":{detail:"/ja/events/okinawa-unify-clinic-2026-12-21",entry:"/ja/events/okinawa-unify-clinic-2026-12-21#entry",label:"申込・決済へ",method:"情報入力と事前決済を一画面で",cutoff:"2026-12-21T18:00:00+09:00"},
+  "okinawa-unify-dec21":{detail:"/ja/events/okinawa-unify-clinic-2026-12-21",entry:"/ja/events/okinawa-unify-clinic-2026-12-21#entry",label:"申込・決済へ",method:"情報入力と事前決済を一画面で",cutoff:NAGO_REGISTRATION_END},
   "saga-winter-2026":{detail:"/ja/saga",entry:"/ja/saga#entry",label:"プラン選択・申込へ",method:"公式受付で最新の申込・決済方法を確認",cutoff:"2026-12-28T16:00:00+09:00"},
   "saga-winter-day2-2026":{detail:"/ja/saga",entry:"/ja/saga#entry",label:"プラン選択・申込へ",method:"公式受付で最新の申込・決済方法を確認",cutoff:"2026-12-29T12:00:00+09:00"},
   "aichi-2027":{detail:"/ja/events/aichi-clinic-2027",entry:"/ja/events/aichi-clinic-2027#entry",label:"料金・申込状況へ",method:"参加区分を選び事前決済（受付中の場合）",cutoff:"2027-02-23T00:00:00+09:00"},

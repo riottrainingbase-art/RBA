@@ -27,7 +27,7 @@ test("public entrances point at directory and Saga listing does not offer legacy
 });
 
 test("all canonical entries resolve to source routes including the active BACKBONE page",()=>{
- assert.equal(registrationEntries.length,23);
+ assert.equal(registrationEntries.length,24);
  for(const entry of registrationEntries){const route=entry.href.split("#")[0];assert.ok(existsSync(new URL("../app"+route+"/page.tsx",import.meta.url)),entry.id);}
  const page=read("../app/ja/events/backbone-chiba-2027-round1/page.tsx");
  assert.match(page,/263337712679063/);assert.match(page,/希望登録は無料/);assert.doesNotMatch(page,/buy\.stripe\.com/);
@@ -101,3 +101,5 @@ test("Saga webhook reconciles current state and routes late verified payments to
  assert.match(hook,/save_failed_or_concurrent_update/);
  assert.doesNotMatch(hook,/release_approved_at:/);
 });
+
+test("Nago has one canonical directory entry and closes at its published JST cutoff",()=>{const entry=registrationEntries.find(e=>e.id==="nago");assert.equal(entry.href,"/ja/events/okinawa-unify-clinic-2026-12-21#entry");assert.equal(entry.until,"2026-12-21T18:00:00+09:00");assert.ok(isRegistrationEntryVisible("nago",Date.parse("2026-12-21T17:59:59+09:00")));assert.equal(isRegistrationEntryVisible("nago",Date.parse(entry.until)),false);});

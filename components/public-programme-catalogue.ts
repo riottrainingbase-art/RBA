@@ -1,3 +1,4 @@
+import { isNagoRegistrationOpen } from "@/lib/nago-clinic-2026";
 import { japaneseCalendar, type CalendarProgramme } from "./japanese-calendar-data";
 import { programmes, type Programme } from "./programme-data";
 import { isSagaWinterEarlybirdOpen } from "@/lib/saga-winter-2026";
@@ -25,7 +26,7 @@ export function publicProgrammeCatalogue(locale:Locale,now=new Date()):CalendarP
     place:t("Kushi Gymnasium, 200 Kushi, Nago, Okinawa","久志体育館（沖縄県名護市久志200）","沖繩縣名護市久志200 久志體育館","오키나와현 나고시 구시 200 구시 체육관"),
     audience:t("Grades 4–9, boys and girls · capacity 30","小4〜中3・男女／定員30名","小四至國三・男女／30人","초4~중3 남녀 · 정원 30명"),
     price:t("JPY 3,850 (tax included)","3,850円（税込）","3,850日圓（含稅）","3,850엔(세금 포함)"),
-    payment:t("Guardian completes registration and prepaid Stripe checkout together. Parents may watch. The final application and payment instructions are on the Japanese official page.","保護者申込・Stripe事前決済一体型。見学可。","家長在Stripe一次完成報名及預付；家長可觀課。官方報名頁為日文。","보호자가 Stripe에서 신청과 사전 결제를 함께 진행합니다. 보호자 참관 가능. 공식 신청 페이지는 일본어입니다."),
+    payment:isNagoRegistrationOpen(now.getTime())?t("Guardian completes registration and prepaid Stripe checkout together. Parents may watch. The final application and payment instructions are on the Japanese official page.","保護者申込・Stripe事前決済一体型。見学可。","家長在Stripe一次完成報名及預付；家長可觀課。官方報名頁為日文。","보호자가 Stripe에서 신청과 사전 결제를 함께 진행합니다. 보호자 참관 가능. 공식 신청 페이지는 일본어입니다."):t("New registration and payment have closed. Contact RBA about existing registrations.","新規申込・決済は終了しました。既存申込は公式窓口へ。","新報名與付款已結束。既有報名請聯絡RBA。","신규 신청 및 결제는 종료되었습니다. 기존 신청은 RBA에 문의하세요."),
     applicationUrl:(locale==="en"?"":"/"+locale)+"/events/okinawa-unify-clinic-2026-12-21",japaneseInfoPath:undefined
   });
   localized("fukuoka-dec27-2026",{

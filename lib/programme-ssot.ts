@@ -60,7 +60,7 @@ export const programmeSsot: Record<string, ProgrammeSsot> = {
     audience: "U12（国内・海外チーム／個人）",
     fees: { teamTotal: 66000, individualEarlyBird: 22000, individualRegular: 24800 },
     deposit: { team: 33000, individualEarlyBird: 11000, individualRegular: 12400 },
-    earlyBirdDeadline: "2026-12-06T23:59:00+09:00",
+    earlyBirdDeadline: "2026-12-07T00:00:00+09:00",
     languages: ["ja", "en", "zh-tw", "ko"],
   },
   "saga-winter-2026": {
@@ -76,7 +76,7 @@ export const programmeSsot: Record<string, ProgrammeSsot> = {
       am: 5500, pm: 5500, evening: 4400, daytime: 9900, full: 12100,
       day2am: 5500, day2pm: 5500, day2full: 9900, bothdaytime: 18700, bothfull: 20900,
     },
-    earlyBirdDeadline: "2026-12-20T23:59:00+09:00",
+    earlyBirdDeadline: "2026-12-21T00:00:00+09:00",
     earlyBirdNote: "早割は全プラン一律 −1,000円（コード SAGA1000）。",
     cancellation: "12/20まで100%返金・12/21〜24は50%・12/25以降は原則返金なし。主催者都合は全額返金または振替。",
     languages: ["ja"],
@@ -158,7 +158,7 @@ export const programmeSsot: Record<string, ProgrammeSsot> = {
     venue: "愛知県豊田市（会場後日案内）",
     audience: "U12・U15・定員50名",
     fees: { halfEarly: 6600, fullEarly: 11000, halfRegular: 7700, fullRegular: 13200 },
-    earlyBirdDeadline: "2027-01-31T23:59:00+09:00",
+    earlyBirdDeadline: "2027-02-01T00:00:00+09:00",
     languages: ["ja"],
   },
 };
@@ -176,8 +176,8 @@ export function deriveProgrammeLifecycle(
   p: ProgrammeSsot,
   now: Date = new Date(),
 ): { ended: boolean; earlyBirdOpen: boolean } {
-  const ended = p.endDate ? now.getTime() >= Date.parse(`${p.endDate}T23:59:59+09:00`) : false;
-  const earlyBirdOpen = p.earlyBirdDeadline ? now.getTime() < Date.parse(p.earlyBirdDeadline) : false;
+  const ended = p.endDate ? now.getTime() >= Date.parse(`${p.endDate}T00:00:00+09:00`) + 86_400_000 : false;
+  const earlyBirdOpen = !ended && p.earlyBirdDeadline ? now.getTime() < Date.parse(p.earlyBirdDeadline) : false;
   return { ended, earlyBirdOpen };
 }
 

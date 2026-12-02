@@ -1,3 +1,4 @@
+import { isNagoRegistrationOpen } from "@/lib/nago-clinic-2026";
 import { MobileCtaBar } from "@/components/mobile-cta-bar";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -25,7 +26,7 @@ const schedule = [["18:00〜18:15","15分","Movement fundamentals｜身体操作
 
 export const dynamic = "force-dynamic";
 export default function Page() {
-  const accepting = new Date().getTime() < Date.parse("2026-12-21T18:00:00+09:00");
+  const accepting = isNagoRegistrationOpen(new Date().getTime());
   return (
     <SiteFrame locale="ja" languagePage="events/okinawa-unify-clinic-2026-12-21">
       <article className={styles.page}>
