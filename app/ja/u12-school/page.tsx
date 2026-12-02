@@ -7,11 +7,11 @@ const inquiry = "mailto:riot.training.base@gmail.com?subject=RBA%20%E4%BB%99%E5%
 
 export const metadata: Metadata = {
   title: "仙台U12バスケットボールスクール｜茂庭台小学校｜RBA",
-  description: "Riot Basketball Academyが仙台市太白区・茂庭台小学校で準備するU12バスケットボールスクール。小学生向け。原則金曜日18:00〜19:30、月3回を基本とします。入会金10,000円・月会費7,700円。具体的な開催日と体験条件は調整中です。",
+  description: "Riot Basketball Academyが仙台市太白区・茂庭台小学校で準備するU12バスケットボールスクール。小学生向け。原則金曜日18:00〜19:30、月3回を基本とします。入会金11,500円・月額8,900円（ともに税込）。具体的な開催日と体験条件は調整中です。",
   alternates: { canonical: url },
   openGraph: {
     title: "RBA 仙台U12スクール｜茂庭台小学校",
-    description: "仙台市太白区・茂庭台小学校を候補に調整中。金曜18:00〜19:30（月3回）を基本に計画。入会金10,000円、月額7,700円。体験日・開始時期は個別にご案内します。",
+    description: "仙台市太白区・茂庭台小学校を候補に調整中。金曜18:00〜19:30（月3回）を基本に計画。入会金11,500円、月額8,900円（ともに税込）。体験日・開始時期は個別にご案内します。",
     url,
     siteName: "Riot Basketball Academy",
     type: "website",
@@ -43,7 +43,7 @@ export default function SendaiU12SchoolPage() {
             ["会場候補","茂庭台小学校（宮城県仙台市太白区）／利用条件を確認中"],
             ["対象","U12年代の小学生（小学5年生も対象）"],
             ["基本スケジュール","原則金曜日 18:00〜19:30（月3回を基本）"],
-            ["会費","2026年11月30日までの新規受付：入会金10,000円／月額7,700円。2026年12月1日以降の新規入会：入会金11,500円／月額8,900円（税込）。既存会員は契約に従い別途案内"],
+            ["会費","2026年12月1日以降の新規入会：入会金11,500円（税込）／月額8,900円（税込）。既存会員は契約に従い別途ご案内します。"],
             ["開催状況","具体的な開催日・体験受付の条件は調整中"],
           ].map(([label,value])=><article key={label} style={{padding:24,background:"#fff",border:"1px solid #d8dfe7"}}><p style={{fontSize:12,color:"#526278",fontWeight:800,margin:"0 0 12px"}}>{label}</p><p style={{fontSize:17,fontWeight:700,lineHeight:1.65,margin:0}}>{value}</p></article>)}
         </div>

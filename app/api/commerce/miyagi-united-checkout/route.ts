@@ -12,7 +12,8 @@ export async function POST(request:Request){
  if(!form)return fail("入力内容を確認してください。");
  const field=(key:string,max:number)=>{const value=form.get(key);return typeof value==="string"&&value.length<=max?value.trim():"";};
  const programme=field("programme",20);
- if(programme==="shizugawa")return fail("志津川のお申し込みは公式ページのStripe決済リンクをご利用ください。",409);
+ if(programme==="shizugawa")return fail("東北育成合宿の受付状況は公式ページをご確認ください。",409);
+ if(programme==="rizehope")return fail("RIZEHOPEの個人参加は編成・資格・規約の確認後に個別の前金案内を行います。旧フォームからの決済は受け付けていません。",409);
  const p=getMiyagiPayment(programme);
  if(!p?.payable||p.amount===null)return fail("受付準備中です。",423);
  if(field("amount",10)!==String(p.amount)||field("termsVersion",50)!==miyagiTermsVersion||field("accepted",5)!=="yes")return fail("料金・参加条件をご確認のうえ再度お申し込みください。",409);

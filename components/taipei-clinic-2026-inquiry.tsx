@@ -4,7 +4,6 @@ import { useState, type FormEvent } from "react";
 
 type Locale = "ja" | "en" | "zh-tw";
 const choices = [
-  { value: "2026-12-11", label: "Fri 11 Dec · Tianmu · 18:30–20:00" },
   { value: "2026-12-12", label: "Sat 12 Dec · Neihu · 16:00–18:00" },
   { value: "2026-12-13", label: "Sun 13 Dec · Linkou · 14:00–16:00" },
 ] as const;
@@ -49,7 +48,7 @@ export function TaipeiClinicInquiryForm({ locale }: { locale: Locale }) {
 
   function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    if (!day || !guardian.trim() || !email.trim() || !age.trim()) return;
+    if (!choices.some(x=>x.value===day) || !guardian.trim() || !email.trim() || !age.trim() || !Number.isInteger(Number(age)) || Number(age)<7 || Number(age)>15) return;
     const session = choices.find(x=>x.value===day);
     const subject = "RBA × SPARTANS Taipei Dec 2026 | Registration enquiry | "+(session?.label||day);
     const body = [
@@ -62,7 +61,7 @@ export function TaipeiClinicInquiryForm({ locale }: { locale: Locale }) {
       "Player age: "+age,
       "Questions: "+(question.trim()||"None"),
       "",
-      "Please confirm available places, the December special-event fee, official registration/payment link and cancellation policy before I pay.",
+      "Please confirm available places, the advertised NT$1,150 session fee, official registration/payment method and cancellation policy before I pay.",
       "Thank you."
     ].join("\n");
     window.location.assign("mailto:hi@spartans.com.tw?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body));
@@ -81,7 +80,7 @@ export function TaipeiClinicInquiryForm({ locale }: { locale: Locale }) {
         <label className="grid gap-2 text-sm font-bold">{t.name}<input type="text" maxLength={100} autoComplete="name" required className="min-h-12 rounded-lg border border-[#899b94] bg-white px-4 text-base" value={guardian} onChange={e=>setGuardian(e.target.value)}/></label>
         <label className="grid gap-2 text-sm font-bold">{t.email}<input type="email" maxLength={180} autoComplete="email" required className="min-h-12 rounded-lg border border-[#899b94] bg-white px-4 text-base" value={email} onChange={e=>setEmail(e.target.value)}/></label>
       </div>
-      <label className="grid max-w-sm gap-2 text-sm font-bold">{t.age}<input type="number" min={5} max={19} required className="min-h-12 rounded-lg border border-[#899b94] bg-white px-4 text-base" value={age} onChange={e=>setAge(e.target.value)}/></label>
+      <label className="grid max-w-sm gap-2 text-sm font-bold">{t.age}<input type="number" min={7} max={15} required className="min-h-12 rounded-lg border border-[#899b94] bg-white px-4 text-base" value={age} onChange={e=>setAge(e.target.value)}/></label>
       <label className="grid gap-2 text-sm font-bold">{t.message}<textarea rows={3} maxLength={700} className="rounded-lg border border-[#899b94] bg-white px-4 py-3 text-base" placeholder={t.placeholder} value={question} onChange={e=>setQuestion(e.target.value)}/></label>
       <button className="min-h-14 w-full rounded-lg bg-[#24554e] px-5 py-3 text-base font-bold text-white hover:bg-[#173f39] sm:w-fit" type="submit">{t.submit}</button>
     </form>
