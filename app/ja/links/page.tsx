@@ -36,6 +36,7 @@ const more = [
   {title:"MY HOME COURT｜RBA ID・継続育成",href:"/ja/my-homecourt",id:"homecourt"},
   {title:"D-HUB PLAYERS｜選手の学び",href:"/ja/d-hub/players",id:"dhub-players"},
   {title:"仙台U12・U15スクール｜体験相談",href:"/ja/sendai-school",id:"school"},
+  {title:"GREAM仙台｜体験・参加相談",href:"/ja/gream-sendai/monthly-trial",id:"gream-trial"},
   {title:"GREAM｜地域のU15クラブ",href:"/ja/gream",id:"gream"},
   {title:"企業広告・協賛・共同企画",href:"/ja/partners",id:"partners"},
   {title:"公式サービス・料金一覧",href:"/ja/services",id:"services"},
