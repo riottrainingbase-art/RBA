@@ -16,7 +16,7 @@ export function japaneseCalendar(now=new Date()):CalendarProgramme[]{
  const today=new Intl.DateTimeFormat("sv-SE",{timeZone:"Asia/Tokyo",year:"numeric",month:"2-digit",day:"2-digit"}).format(now);
  const earlySaga=isSagaWinterEarlybirdOpen(now.getTime());
  const extra=[
-   event("okinawa-unify-dec21","2026-12-21","2026-12-21","12月21日（月）17:30〜20:30","沖縄・名護 育成クリニック｜RBA × UNIFY OKINAWA","久志体育館（沖縄県名護市久志200）","4,400円（税込）","小学4年生〜中学3年生・男女／定員30名","保護者・選手情報の入力とStripe事前決済を一画面で受付。保護者見学可。","/ja/events/okinawa-unify-clinic-2026-12-21","kyushu","TRAIN",["U10","U12","U15"],"申込・決済受付中"),
+   event("okinawa-unify-dec21","2026-12-21","2026-12-21","12月21日（月）18:00〜20:30","沖縄・名護 育成クリニック｜RBA × UNIFY OKINAWA","久志体育館（沖縄県名護市久志200）","3,850円（税込）","小学4年生〜中学3年生・男女／定員30名","保護者・選手情報の入力とStripe事前決済を一画面で受付。保護者見学可。","/ja/events/okinawa-unify-clinic-2026-12-21","kyushu","TRAIN",["U10","U12","U15"],"申込・決済受付中"),
    event("taipei-dec2026","2026-12-11","2026-12-13","12月11〜13日","台北クリニック","台湾・台北／天母・内湖・林口","現地主催者へ確認","育成年代","時刻・空き状況・申込方法はSPARTANSへ確認。","/ja/events/taipei-development-clinic-2026","overseas","TRAIN",["U12","U15"],"現地主催者へ相談"),
    {...event("fukuoka-dec27-2026","2026-12-27","2026-12-27","12月27日（日）19:00〜21:00","福岡クリニック","福岡県","一般募集・料金未発表","対象・募集条件は後日案内","開催情報のみ。一般募集・決済は未開始。","/ja/fukuoka","kyushu","TRAIN",[],"開催決定・募集未発表"),infoOnly:true},
    event("saga-winter-2026","2026-12-28","2026-12-28","12月28日（月）9:00〜19:00","佐賀 年末クリニック","佐賀市内・会場詳細は申込者へ案内",earlySaga?"早割3,400円〜（12/20まで）":"4,400円〜（税込）","小学生・中学生（男女）","3部制。保護者申込・Stripe事前決済。","/ja/saga#next","kyushu","TRAIN",["U8","U10","U12","U15"],"申込・決済受付中"),
