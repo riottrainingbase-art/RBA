@@ -27,7 +27,7 @@ const topics=[
 ];
 export const dynamic = "force-dynamic";
 export default function RizehopeInternational(){
- const open = Date.now() < Date.parse("2027-02-27T00:00:00+09:00");
+ const open = new Date().getTime() < Date.parse("2027-02-27T00:00:00+09:00");
  const navy="#132943",line="#d7dbdd";
  return <SiteFrame locale="en">
   <main lang="en" style={{background:"#f8f7f4",color:navy,minHeight:"100vh"}}>
