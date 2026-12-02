@@ -1,4 +1,4 @@
-import { AichiClinicNotice } from "@/components/aichi-clinic-notice";
+import { ClinicEntryList } from "@/components/clinic-entry-list";
 import { GrowthClickTracking } from "@/components/growth-click-tracking";
 import { miyagiPath } from "@/components/united-miyagi";
 import { getMiyagiPayment } from "@/lib/miyagi-united-payments";
@@ -84,11 +84,11 @@ export default function InstagramEntryPage() {
           </h1>
           <p className="mt-3 text-sm leading-6 text-neutral-700">Instagramで見た企画を選んで、公式の詳細ページへ。</p>
           <nav aria-label="よく使う入口" className="mt-5 grid grid-cols-2 gap-2">
-            {[{label:"全国クリニック・申込",path:"/ja/opportunities",id:"schedule"},{label:"RBA UNITED・国際交流",path:"/ja/united",id:"united"},{label:"MY HOME COURT",path:"/ja/my-homecourt",id:"homecourt"},{label:"公式オンラインストア",path:"/ja/store",id:"store"},{label:"指導者向け講習",path:"/ja/d-hub",id:"coach"},{label:"仙台スクール",path:"/ja/sendai-school",id:"sendai"}].map(item=><a key={item.id} href={track(item.path,`quick_${item.id}`)} data-growth-id={`instagram-quick-${item.id}`} className="flex min-h-[50px] items-center justify-between gap-2 border border-neutral-300 bg-white px-3 py-3 text-xs font-black leading-5 hover:border-neutral-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900">{item.label}<ArrowUpRight size={16} className="shrink-0" aria-hidden="true"/></a>)}
+            {[{label:"全国クリニック・申込",path:"/ja/opportunities?program=clinic#opportunity-list",id:"schedule"},{label:"RBA UNITED・国際交流",path:"/ja/united",id:"united"},{label:"MY HOME COURT",path:"/ja/my-homecourt",id:"homecourt"},{label:"公式オンラインストア",path:"/ja/store",id:"store"},{label:"指導者向け講習",path:"/ja/d-hub",id:"coach"},{label:"仙台スクール",path:"/ja/sendai-school",id:"sendai"}].map(item=><a key={item.id} href={track(item.path,`quick_${item.id}`)} data-growth-id={`instagram-quick-${item.id}`} className="flex min-h-[50px] items-center justify-between gap-2 border border-neutral-300 bg-white px-3 py-3 text-xs font-black leading-5 hover:border-neutral-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900">{item.label}<ArrowUpRight size={16} className="shrink-0" aria-hidden="true"/></a>)}
           </nav>
         </section>
 
-        <section className="mx-5 mb-6 sm:mx-9"><AichiClinicNotice/></section>
+        <div className="mx-5 mb-6 sm:mx-9"><ClinicEntryList source="instagram"/></div>
         {showMiyagi&&<section className="mx-5 mb-6 overflow-hidden border-2 border-[#151719] bg-[#ff7900] text-[#151719] sm:mx-9" aria-labelledby="miyagi-instagram-title">
           <div className="p-5 sm:p-7"><p className="text-xs font-black tracking-widest">RBA UNITED / MIYAGI 2027</p><h2 id="miyagi-instagram-title" className="mt-2 text-[28px] font-black leading-tight">合宿から、国際試合へ。</h2><p className="mt-2 text-sm font-bold">どちらか一方からでも参加できます。会員登録は不要です。</p></div>
           <div className="grid gap-px bg-black sm:grid-cols-2">

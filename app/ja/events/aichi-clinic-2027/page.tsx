@@ -1,3 +1,4 @@
+import { MobileCtaBar } from "@/components/mobile-cta-bar";
 import { ClinicDaySchedule } from "@/components/clinic-day-schedule";
 import { aichiDaySchedule } from "@/lib/clinic-day-standard";
 import type { Metadata } from "next";
@@ -35,5 +36,6 @@ export default function Page(){
    <a className="mt-6 inline-flex min-h-12 items-center bg-[#121110] px-5 py-3 font-bold text-white" href={event.path+"/apply"}>{payable?"参加申込・Stripe決済へ →":"受付状況を見る →"}</a><p className="mt-2 text-sm"><a href="/ja/contact" className="underline">お問い合わせ</a>　<a href="/ja/cancellation" className="underline">キャンセル・返金条件</a></p>
    <p className="mt-5 text-sm"><a className="underline" href="/ja/policies">参加規約・安全方針</a>　<a className="underline" href="/ja/privacy">プライバシーポリシー</a>　<a className="underline" href="/ja/legal">特商法表記</a></p>
   </section>
+ <MobileCtaBar note="愛知・豊田 1DAYクリニック" label={payable?"参加申込・決済へ":"受付状況を見る"} href="#entry" />
  </main></SiteFrame>;
 }

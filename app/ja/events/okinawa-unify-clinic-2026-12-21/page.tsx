@@ -1,3 +1,4 @@
+import { MobileCtaBar } from "@/components/mobile-cta-bar";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { SiteFrame } from "@/components/site-frame";
@@ -104,6 +105,7 @@ export default function Page() {
           <p><a href="/ja/policies">参加規約</a> ・ <a href="/ja/cancellation">共通キャンセル規定</a> ・ <a href="/ja/privacy">プライバシーポリシー</a> ・ <a href="/ja/legal">特定商取引法に基づく表記</a></p>
         </section>
       </article>
+      <MobileCtaBar note="沖縄・名護｜3,850円（税込）" label={accepting?"参加申込・決済へ":"開催情報を見る"} href="#entry" />
     </SiteFrame>
   );
 }

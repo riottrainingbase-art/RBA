@@ -1,9 +1,10 @@
+import { ClinicEntryList } from "@/components/clinic-entry-list";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { GrowthClickTracking } from "@/components/growth-click-tracking";
 import styles from "./links.module.css";
 
-export const revalidate = 3600;
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "RBA公式リンク集｜保護者・指導者・参加できる活動",
@@ -55,6 +56,7 @@ export default function RbaLinkInBioPage() {
         <p className={styles.lead}>参加する。学ぶ。チームに呼ぶ。<br/>目的に合う公式案内をお選びください。</p>
         <span className={styles.region}>仙台から、全国・アジアへ。</span>
       </header>
+      <ClinicEntryList source="bio" />
       <nav aria-label="RBAの公式案内リンク" className={styles.links}>
         {featured.map(item=><a key={item.id} className={item.style==="primary"?styles.featured:styles.card} href={item.href} data-growth-id={`bio-${item.id}`}>
           <span className={styles.eyebrow}>{item.label}</span>
