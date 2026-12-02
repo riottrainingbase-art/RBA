@@ -51,3 +51,31 @@ test("lifecycle derivation ends events and closes early bird after deadlines", (
 test("every SSOT programme declares a flow type", () => {
   for (const p of Object.values(programmeSsot)) assert.ok(["A", "B", "C"].includes(p.flowType), p.id);
 });
+
+test("official bio hubs use existing canonical page routes, not direct checkout", () => {
+  const ja = root("app/ja/links/page.tsx");
+  const en = root("app/links/page.tsx");
+  for (const page of [ja, en]) {
+    assert.doesNotMatch(page, /square\.link|buy\.stripe\.com|collectionCheckout/);
+    const links = [...page.matchAll(/"(\/(?:[a-z0-9-]+\/?)+)"/g)].map(m => m[1]);
+    for (const href of new Set(links)) {
+      assert.ok(root("app" + href.replace(/\/$/, "") + "/page.tsx"), href);
+    }
+  }
+  assert.ok(ja.indexOf('id:"events"') < ja.indexOf('id:"families"'));
+  assert.match(ja, /href:"\/ja\/team-training"/);
+  assert.match(en, /"\/ja\/supporters"/);
+});
+
+test("D-HUB Japanese hub and coach page use the current weekly programme wording", () => {
+  const pages = [
+    "definitive-content/ja/d-hub.html",
+    "definitive-content/ja/d-hub-coaches.html",
+    "app/ja/d-hub/coaches/page.tsx",
+  ];
+  for (const path of pages) {
+    const source = root(path);
+    assert.ok(source.includes("毎週火曜20:00〜21:30"), path);
+    assert.doesNotMatch(source, /月1回(?:の)?オンラインクリニック/, path);
+  }
+});
