@@ -1,6 +1,9 @@
 import type {Metadata} from "next";
 import {PublicCoachJournalHub} from "@/components/public-journal";
 
+// Fetch published CMS content at request time instead of blocking the deployment.
+export const dynamic = "force-dynamic";
+
 export const metadata:Metadata={
   title:{absolute:"Coach Journal | Evidence to Practice | RBA"},
   description:"A coach-focused Journal connecting evidence, FIBA/WABC guidance, practice design, observation and review.",
