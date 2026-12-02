@@ -12,11 +12,12 @@ const event = {
   age: "小学4年生〜中学3年生・男女",
   capacity: 30,
   price: 3300,
+  registrationUrl: "https://form.jotform.com/263343989576072",
 } as const;
 
 export const metadata: Metadata = {
   title: "沖縄バスケットボールクリニック｜12月21日｜RBA × UNIFY OKINAWA",
-  description: "久志体育館で開催を準備中の育成クリニック。開催概要と正式募集開始に向けた準備状況のご案内。",
+  description: "久志体育館で開催する育成クリニック。開催概要・参加申込のご案内。",
   robots: { index: false, follow: false },
 };
 
@@ -30,14 +31,14 @@ export default function Page() {
             <h1>ゲームの中で、<br />使える力を。</h1>
             <p className={styles.lead}>沖縄バスケットボールクリニック<br />{event.date}　{event.time}</p>
             <p>認知・判断・実行をつなぐ120分。年齢や経験に応じた課題で、自分で考え、仲間とプレーする力を育てます。</p>
-            <a className={styles.button} href="#entry">受付開始について</a>
+            <a className={styles.button} href="#entry">参加を申し込む</a>
           </div>
           <aside className={styles.panel}>
             <Image src="/rba-logo-original.jpg" alt="Riot Basketball Academy 公式ロゴ" width={76} height={117} />
-            <p className={styles.kicker}>募集準備中</p>
+            <p className={styles.kicker}>参加申込受付中</p>
             <p className={styles.price}>{event.price.toLocaleString("ja-JP")}<small>円（税込）</small></p>
             <p>{event.venue}<br />定員{event.capacity}名</p>
-            <p>正式募集・事前決済は最終条件を確認してから開始します。</p>
+            <p>申込内容と残席を確認後、個別に決済ページをご案内します。</p>
           </aside>
         </section>
         <section className={styles.section}>
@@ -55,10 +56,11 @@ export default function Page() {
           </div>
         </section>
         <section className={styles.section} id="entry">
-          <h2>正式募集の準備中</h2>
-          <p>共催精算、取消・返金条件、受付と安全管理の詳細、申込・決済の動作を確認した後に正式募集を開始します。現在はこのページからのお申し込み・決済はできません。</p>
+          <h2>参加申込受付中</h2>
+          <p>選手1名につき1件、保護者の方がお申し込みください。フォーム送信だけでは参加確定・枠確保・支払いにはなりません。申込内容・残席・保護者同意・受入条件を確認し、RBAから申込確認番号と個別決済ページをご案内します。決済照合後に参加案内をお送りします。</p>
           <p>既に登録された方は、同じ内容を再送信する必要はありません。</p>
-          <p className={styles.note}>正式受付の開始まではお支払い不要です。</p>
+          <a className={styles.button} href={event.registrationUrl}>参加申込フォームへ</a>
+          <p className={styles.note}>個別案内が届くまではお支払い不要です。すでにお支払い済みの場合は再決済不要です。主催者都合・不可抗力による開催前の中止は全額返金、開始後の一部中止は未提供分返金。参加者都合の取消は下記規定に従い、事前に個別取消料を提示しない場合は取消料をいただきません。</p>
           <p><a href="/ja/cancellation">共通キャンセル規定</a> ・ <a href="/ja/privacy">プライバシーポリシー</a> ・ <a href="/ja/legal">特定商取引法に基づく表記</a></p>
         </section>
       </article>
