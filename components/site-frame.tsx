@@ -10,7 +10,7 @@ import navigationStyles from "./site-navigation.module.css";
 
 
 export type Locale = "en" | "ja" | "zh-tw" | "ko";
-export type LanguagePage = "events/okinawa-unify-clinic-2026-12-21" | "international/japan-experience" | "international/partner-with-us" | "international/japan-court-exchange" | "regional-program" | "about" | "about/governance" | "approach" | "schedule" | "opportunities" | "international" | "taiwan" | "payments" | "payment-complete" | "clinic-request" | "asia" | "partners" | "social" | "contact" | "policies" | "events/torsten-loibl-online-clinic" | "players" | "families" | "coaches" | "home-court" | "my-homecourt" | "community" | "impact" | "d-hub" | "united" | "connect" | "organizer" | "platform" | "journal" | "camp" | "camp/saga-fukuoka-2026" | "work-with-rba" | "minibasket-support";
+export type LanguagePage = "services" | "events/okinawa-unify-clinic-2026-12-21" | "international/japan-experience" | "international/partner-with-us" | "international/japan-court-exchange" | "regional-program" | "about" | "about/governance" | "approach" | "schedule" | "opportunities" | "international" | "taiwan" | "payments" | "payment-complete" | "clinic-request" | "asia" | "partners" | "social" | "contact" | "policies" | "events/torsten-loibl-online-clinic" | "players" | "families" | "coaches" | "home-court" | "my-homecourt" | "community" | "impact" | "d-hub" | "united" | "connect" | "organizer" | "platform" | "journal" | "camp" | "camp/saga-fukuoka-2026" | "work-with-rba" | "minibasket-support";
 
 
 const labels = {
@@ -48,6 +48,7 @@ export function SiteFrame({ children, locale="en", languagePage }: { children:Re
     ["クリニック","/ja/opportunities"],
     ["RTB・身体能力開発","/ja/rtb"],
     ["指導者の学び","/ja/journal"],
+    ["サービス・料金","/ja/services"],
     ["海外交流","/ja/international"],
     ["パートナー","/ja/partners"],
   ] : [
@@ -55,6 +56,7 @@ export function SiteFrame({ children, locale="en", languagePage }: { children:Re
     [({en:"Learning","zh-tw":"培育學習",ko:"육성 배우기",ja:"育成を学ぶ"})[locale],localePath(locale,"journal")],
     [({en:"Host / partner","zh-tw":"主辦・合作",ko:"개최·협력",ja:"開催・連携"})[locale],localePath(locale,"organizer")],
     [({en:"International","zh-tw":"國際交流",ko:"국제 교류",ja:"海外交流"})[locale],localePath(locale,"international")],
+    [({en:"Services & fees","zh-tw":"服務與費用",ko:"서비스·요금",ja:"サービス・料金"})[locale],localePath(locale,"services")],
     [c.about,localePath(locale,"about")],
   ];
   // Display only four first-level routes in the desktop header. The full index remains in the menu and footer.

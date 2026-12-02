@@ -1,3 +1,5 @@
+import { HomeServiceEntry } from "./home-service-entry";
+import { GrowthClickTracking } from "./growth-click-tracking";
 import { RizehopeTeamEnquiry } from "./rizehope-team-enquiry";
 import { isTaipeiClinicUpcoming, taipeiClinicCopy, taipeiClinicPath } from "./taipei-clinic-data";
 import { SendaiCommunity } from "./sendai-community";
@@ -108,7 +110,7 @@ export function LocalizedHome({locale}:{locale:Locale}){
     </section>:null}
 
     {locale === "en" && <RizehopeTeamEnquiry />}
-    <PaidProgrammes locale={locale}/>
+    <GrowthClickTracking/><HomeServiceEntry locale={locale}/><PaidProgrammes locale={locale}/>
 
     {locale==="ja"?<section className="homecourt-product-preview section-pad">
       <div className="section-head">

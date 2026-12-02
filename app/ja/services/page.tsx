@@ -7,7 +7,7 @@ import styles from "./services.module.css";
 export const metadata: Metadata = {
   title: "RBA公式サービス案内｜選手・指導者・チーム・企業",
   description: "Riot Basketball Academyの継続育成、指導者教育、チーム訪問、企業広告・企画協賛。料金と契約条件を混同せず、目的に合った公式窓口へご案内します。",
-  alternates: { canonical: "https://riotbasketballacademy.com/ja/services" },
+  alternates: { canonical: "https://riotbasketballacademy.com/ja/services", languages: {ja:"https://riotbasketballacademy.com/ja/services",en:"https://riotbasketballacademy.com/services","zh-Hant-TW":"https://riotbasketballacademy.com/zh-tw/services",ko:"https://riotbasketballacademy.com/ko/services"} },
   openGraph: {
     title: "RBAの学びと連携｜公式サービス案内",
     description: "選手・保護者、指導者、地域チーム、企業のためのRBA公式サービス。",
@@ -67,7 +67,7 @@ const plans = [
 
 export default function ServicesPage() {
   return (
-    <SiteFrame locale="ja">
+    <SiteFrame locale="ja" languagePage="services">
       <main className={styles.page}>
         <GrowthClickTracking />
         <section className={styles.hero}>
