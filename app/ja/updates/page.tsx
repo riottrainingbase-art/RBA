@@ -25,7 +25,7 @@ export default function RbaUpdatesPage() {
         <p className={styles.kicker}>RBA / INFORMATION DESK</p>
         <h1>確定したこと。<br/>これから決めること。</h1>
         <p className={styles.heroLead}>活動が全国・アジアへ広がるほど、情報の正確さが重要になります。募集・運営・協議の状況を分けてお伝えします。</p>
-        <p className={styles.checked}>最終確認日：{rbaPublicInformationReviewedAt} ／ 公開用の情報整理</p>
+        <p className={styles.checked}>情報整理の基準日：{rbaPublicInformationReviewedAt} ／ 各項目の最新案内を優先</p>
       </header>
       <div className={styles.wrap}>
         <nav aria-label="最新情報の分類" className={styles.nav}>
@@ -33,7 +33,7 @@ export default function RbaUpdatesPage() {
         </nav>
         <div className={styles.notice} role="note">
           <h2>このページの読み方</h2>
-          <p>「開催予定」は日程が案内されている活動、「活動中」は既に運用しているサービス、「準備・協議中」は相手先との調整や新規企画の段階を示します。申込受付・決済完了・会場利用許可・協賛契約の成立を自動的に意味するものではありません。</p>
+          <p>「開催予定」は日程が案内されている活動、「活動中」は既に運用しているサービス、「準備・協議中」は新規企画や相手先との調整段階、「受付終了」は新たな申込を受け付けていない企画を示します。申込受付・決済完了・会場利用許可・協賛契約の成立を自動的に意味するものではありません。</p>
           <p>新しいお申し込みの前には、必ず各プログラムの公式ページにある料金・参加条件・キャンセル規定をご確認ください。既にお申し込み・お支払い済みの方は、同じ内容を再決済しないでください。</p>
         </div>
         {rbaStatusCategories.map((category,index)=><section className={styles.section} id={"information-"+index} key={category} aria-labelledby={"information-title-"+index}>
