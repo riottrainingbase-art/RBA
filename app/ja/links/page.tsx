@@ -30,6 +30,7 @@ const featured = [
 ] as const;
 
 const more = [
+  {title:"企画別の公式申込・決済",href:"/ja/registration",id:"registration"},
   {title:"RBA JOURNAL｜育成の記事を読む",href:"/ja/journal",id:"journal"},
   {title:"Torsten Loibl｜講習・録画の公式案内",href:"/ja/events/torsten-loibl-online-clinic",id:"torsten"},
   {title:"MY HOME COURT｜RBA ID・継続育成",href:"/ja/my-homecourt",id:"homecourt"},

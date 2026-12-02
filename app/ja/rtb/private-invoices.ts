@@ -3,8 +3,8 @@ import {rtbDatabase,rtbUser} from "./data";
 import {rtbStripe} from "./merchant";
 import {privateOffer,verifiedPrivateInvoice} from "./private-invoice-policy";
 export function privateInvoiceEnabled(){
- if(process.env.RTB_PRIVATE_INVOICE_ENABLED!=="true"||process.env.RTB_PRIVATE_INVOICE_READY!=="true"||!process.env.RTB_APPROVED_CANCELLATION_TEXT?.trim()||!process.env.RTB_APPROVED_SERVICE_START_TEXT?.trim())return false;
- try{const url=new URL(process.env.RTB_APPROVED_TERMS_URL||"");return url.origin==="https://riotbasketballacademy.com"&&url.pathname.startsWith("/ja/rtb/terms")&&!url.search&&!url.hash;}catch{return false;}
+ if(process.env.RTB_TERMS_APPROVED!=="true"||process.env.RTB_PRIVATE_INVOICE_ENABLED!=="true"||process.env.RTB_PRIVATE_INVOICE_READY!=="true"||!process.env.RTB_APPROVED_CANCELLATION_TEXT?.trim()||!process.env.RTB_APPROVED_SERVICE_START_TEXT?.trim())return false;
+ try{const url=new URL(process.env.RTB_APPROVED_TERMS_URL||"");return url.origin==="https://riotbasketballacademy.com"&&url.pathname==="/ja/rtb/terms"&&!url.search&&!url.hash;}catch{return false;}
 }
 export async function privateInvoicesForUser(){
  if(!privateInvoiceEnabled())return {state:"unavailable" as const,items:[]};

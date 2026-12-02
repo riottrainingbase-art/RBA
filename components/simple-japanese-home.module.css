@@ -529,3 +529,5 @@
 /* Six navigation choices stay evenly aligned at every width. */
 .page .hero .actions a:last-child{grid-column:auto}
 .page .hero .actions a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+
+.manifesto{font-size:clamp(12px,1.4vw,16px);font-weight:850;letter-spacing:.14em;color:#F5F2EA;margin:0}

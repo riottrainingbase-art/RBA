@@ -85,7 +85,7 @@ export function publicProgrammeCatalogue(locale:Locale,now=new Date()):CalendarP
     place:t("Saga City (venue details sent to applicants)","佐賀市内・会場詳細は申込者へ案内","佐賀市內（場地詳情另行通知申請人）","사가시 내 (장소 상세는 신청자에게 안내)"),
     audience:t("Elementary & junior-high students","小学生・中学生（男女）","小學生・國中生（男女）","초등·중학생 (남녀)"),
     price:t(`From ${jpy((saga.fees?.evening??4400)-(sagaEarly?1000:0))}${sagaEarly?" (early rate until 20 Dec JST)":" (regular rate)"}`,(jp.find(p=>p.id==="saga-winter-2026")?.price[1]??""),`${jpy((saga.fees?.evening??4400)-(sagaEarly?1000:0))}起${sagaEarly?"（早鳥至12月20日）":"（一般）"}`,`${jpy((saga.fees?.evening??4400)-(sagaEarly?1000:0))}부터${sagaEarly?" (12월 20일까지 얼리버드)":" (일반)"}`),
-    payment:t("Three sessions. Guardian application first; payment follows the official event page (Japanese).","3部制。保護者申込・支払方法は公式受付ページで確認。","共3節。由家長申請，付款方式請參閱官方頁面（日文）。","3부제. 보호자 신청 후 공식 페이지(일본어)에서 결제 방법을 확인하세요."),
+    payment:t("Check the official event page for the current application and payment process (Japanese).","公式受付で最新の申込・決済方法を確認。","請參閱官方活動頁確認目前報名與付款方式（日文）。","공식 페이지에서 현재 신청·결제 방식을 확인하세요(일본어)."),
     japaneseInfoPath:undefined
   });
   if(saga)localized("saga-winter-day2-2026",{
@@ -94,7 +94,7 @@ export function publicProgrammeCatalogue(locale:Locale,now=new Date()):CalendarP
     place:t("Hokuryo High School Gym, Saga","北陵高等学校 体育館","北陵高等學校體育館","호쿠료 고등학교 체육관"),
     audience:t("Elementary & junior-high students","小学生・中学生（男女）","小學生・國中生（男女）","초등·중학생 (남녀)"),
     price:t(`From ${jpy((saga.fees?.day2am??5500)-(sagaEarly?1000:0))}; 2-day options available`,(jp.find(p=>p.id==="saga-winter-day2-2026")?.price[1]??""),`${jpy((saga.fees?.day2am??5500)-(sagaEarly?1000:0))}起；提供2日方案`,`${jpy((saga.fees?.day2am??5500)-(sagaEarly?1000:0))}부터; 2일 플랜 있음`),
-    payment:t("Morning and afternoon sessions, 25 places each. See the official event page (Japanese) for registration and payment.","午前・午後の2部制。各部25名。受付・決済方法は公式ページで確認。","上午・下午2節，各25名。報名與付款請參閱官方頁面（日文）。","오전·오후 2부제, 각 25명. 접수·결제는 공식 페이지(일본어)에서 확인하세요."),
+    payment:t("Check the official event page for the current application and payment process (Japanese).","公式受付で最新の申込・決済方法を確認。","請參閱官方活動頁確認目前報名與付款方式（日文）。","공식 페이지에서 현재 신청·결제 방식을 확인하세요(일본어)."),
     japaneseInfoPath:undefined
   });
   const aichi=getProgrammeSsot("aichi-2027");
@@ -110,10 +110,10 @@ export function publicProgrammeCatalogue(locale:Locale,now=new Date()):CalendarP
   localized("shizugawa-2027",{
     title:t("Shizugawa Development Camp","志津川育成合宿","志津川培育營","시즈가와 육성 캠프"),
     date:t("6–7 Feb 2027","2月6〜7日（土・日）","2027年2月6至7日","2027년 2월 6~7일"),
-    place:t("Facility agreement reported; exact location sent individually","施設了承済み・会場詳細は個別案内","主辦方確認設施已同意；場地詳情另行通知","시설 동의 확인; 상세 장소 개별 안내"),
-    audience:t("Grades 4–9, boys and girls · capacity 30","小4〜中3（男女）・定員30名","小4至國3（男女）・30人","초4~중3 (남녀) · 정원 30명"),
+    place:t("Venue and final hosting conditions: check official page","会場・受入条件は公式ページで確認","場地與接待條件請參閱官方頁","장소·접수 조건은 공식 페이지에서 확인"),
+    audience:t("Grades 4–9, boys and girls; check current capacity","小4〜中3（男女）・定員は公式案内を確認","小四至國三・男女；名額請確認","초4~중3 남녀 · 정원은 공식 안내 확인"),
     price:t(`${jpy(shizuEarly?29800:33000)} (tax included)${shizuEarly?" · early rate until 6 Dec JST":""}`,(jp.find(p=>p.id==="shizugawa-2027")?.price[1]??""),`${jpy(shizuEarly?29800:33000)}（含稅）${shizuEarly?" · 早鳥至12月6日":""}`,`${jpy(shizuEarly?29800:33000)}(세금 포함)${shizuEarly?" · 12월 6일까지 얼리버드":""}`),
-    payment:t("When registration is open, guardian registration and prepayment are combined in Stripe. Do not pay again if already paid. Details in Japanese.","保護者申込とStripe事前決済一体型。再決済不要。","開放報名時家長在Stripe一次完成報名及預付；已付款請勿重複付款。詳情為日文。","접수 시 보호자가 Stripe에서 신청·사전 결제를 함께 진행합니다. 이미 결제했다면 재결제하지 마세요. 상세는 일본어입니다."),
+    payment:t("Full prepayment only when the official page confirms registration is open. Check current venue and conditions. Do not pay twice.","正式受付が開始している場合のみ全額事前決済。会場・条件は公式案内で確認。再決済不要。","僅在官方頁確認開放報名時全額預付；請確認場地與條件。勿重複付款。","공식 페이지에서 접수 시작을 확인한 경우에만 전액 사전 결제. 장소·조건 확인, 재결제 불필요."),
     japaneseInfoPath:undefined
   });
   localized("backbone-chiba-2027",{

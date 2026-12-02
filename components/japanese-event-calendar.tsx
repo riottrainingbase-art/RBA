@@ -10,6 +10,8 @@ function statusOf(p:CalendarProgramme){
  return {status,ready,interest,tentative,tone:ready?"bg-emerald-100 text-emerald-900":interest||tentative?"bg-amber-100 text-amber-950":"bg-slate-100 text-slate-800"};
 }
 function activityType(p:CalendarProgramme){
+ if(p.id.startsWith("backbone-"))return "BACKBONE 3×3";
+ if(p.ongoing)return "スクール・定期活動";
  if(p.id==="taipei-dec2026")return "海外クリニック";
  if(p.id==="korea-iyibs-2027")return "海外遠征";
  if(p.id==="kobe-guam-u14-2027"||p.id==="rizehope-2027"||p.id==="fukuoka-u13-2027")return "海外チーム受入・国際交流";

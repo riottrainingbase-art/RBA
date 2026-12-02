@@ -4,6 +4,8 @@ import { GrowthClickTracking } from "./growth-click-tracking";
 import { CorporateSupportStrip } from "./corporate-support-strip";
 import { SiteFrame } from "./site-frame";
 import { JapaneseEventCalendar } from "./japanese-event-calendar";
+import { ProgrammeBrandChooser } from "./programme-brand-chooser";
+import { RbaServiceShowcase } from "./rba-service-showcase";
 import styles from "./simple-japanese-home.module.css";
 
 export async function SimpleJapaneseHome() {
@@ -16,20 +18,22 @@ export async function SimpleJapaneseHome() {
 
 
           <header className={styles.hero}>
-            <p className={styles.label}>Riot Basketball Academy</p>
-            <h1>バスケットボールの<br/>次の一歩を。</h1>
+            <p className={styles.label}>RIOT BASKETBALL ACADEMY / JAPAN × WORLD</p>
+            <h1>バスケットボールの<br/>次の一歩を。</h1><p className={styles.manifesto}>MORE THAN BASKETBALL.</p>
             <p className={styles.intro}>仙台から全国へ、そして世界へ。選手、保護者、指導者の皆さんが、バスケットボールを通じて学び、成長できる機会を届けます。</p>
             <nav className={styles.actions} aria-label="目的別のご案内" data-home-entry="primary">
               <a className={styles.primary} href="#home-programmes">開催予定・参加申込</a>
               <a className={styles.secondary} href="/ja/sendai-school">スクール・体験</a>
               <a className={styles.secondary} href="/ja/coaches" data-growth-id="home-hero-coaches">指導者の学び</a>
               <a className={styles.secondary} href="/ja/team-training" data-growth-id="home-hero-team-training">チーム指導・開催相談</a>
-              <a className={styles.secondary} href="/ja/international" data-growth-id="home-hero-international">海外交流</a>
+              <a className={styles.secondary} href="/ja/international">海外交流</a>
               <a className={styles.secondary} href="/ja/my-homecourt">MY HOME COURT</a>
-              <a className={styles.secondary} href="/ja/partners" data-growth-id="home-hero-partners">協賛・連携</a>
+              <a className={styles.secondary} href="/ja/partners">協賛・連携</a>
             </nav>
           </header>
           <HomeServiceEntry locale="ja"/>
+          <ProgrammeBrandChooser locale="ja"/>
+          <RbaServiceShowcase/>
           <section className={styles.section} id="home-programmes" aria-labelledby="home-calendar-heading">
             <div className={styles.heading}><div><h2 id="home-calendar-heading">開催予定</h2><p>クリニック、キャンプ、大会、国際交流の予定を日付順に掲載しています。開催が決まった活動と、参加希望を受け付けている調整中の企画を分けてご案内します。</p></div><a className={styles.textLink} href="/ja/opportunities">地域・年代で絞り込む →</a></div>
             <JapaneseEventCalendar/>
@@ -69,7 +73,7 @@ export async function SimpleJapaneseHome() {
             <nav className={styles.aboutLinks} aria-label="団体・開催相談">
               <a href="/ja/about">代表・西尾優人の経歴と指導方針</a>
               <a href="/ja/clinic-request" data-growth-id="home-host-clinic">地域でのクリニック開催を相談する</a>
-              <a href="/ja/international/japan-experience" data-growth-id="home-host-japan-experience">海外チームの来日相談</a>
+              <a href="/ja/international/japan-experience">海外チームの来日相談</a>
               <a href="/ja/store" data-growth-id="home-performance-tee">RBA公式ウェア</a>
               <a href="/ja/updates">開催状況・運営からのお知らせ</a>
               <a href="/ja/about/governance">運営体制・会則</a>

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { sagaWinterOffers, sagaWinterEarlybird, isSagaWinterEarlybirdOpen, sagaWinterDay2, sagaWinterExtendedOffers, sagaAllOffers, isSagaExpandedEntryOpen, sagaCapacity } from "../lib/saga-winter-2026.ts";
+import { sagaWinterOffers, sagaWinterEarlybird, isSagaWinterEarlybirdOpen, sagaWinterDay2, sagaWinterExtendedOffers, sagaAllOffers, isSagaExpandedEntryOpen, sagaCapacity, isSagaDirectCheckoutOpen, sagaEntryMode } from "../lib/saga-winter-2026.ts";
 
 test("Day 2 venue reservation does not open unapproved checkout", () => {
   assert.equal(sagaWinterDay2.date, "2026-12-29");
@@ -32,8 +32,8 @@ test("Saga display and checkout share the cutoff; only the existing approved pro
   assert.ok(page.includes("https://form.jotform.com/263273659493066"));
   assert.ok(page.includes("申込確認番号付きの決済案内"));
   assert.ok(!page.includes('action="/api/clinics/saga-winter-20261228/checkout"'));
-  assert.ok(!route.includes("stripe.checkout.sessions.create"));
-  assert.ok(route.includes("export async function POST(){return redirectToApplication();}"));
+  assert.ok(route.includes("stripe.checkout.sessions.create"));
+  assert.ok(route.includes("if(!expanded)return fail"));assert.ok(route.includes('admin.rpc("reserve_saga_winter_direct"'));
 });
 
 test("ten offers, overlapping session allocation and bundle savings under both prices",()=>{
@@ -66,10 +66,7 @@ test("hosted links expose ten Saga plans with bounded launch inventory and check
   for(const slot of ["28am","28pm","28eve","29am","29pm"])assert.ok(Object.values(sagaAllOffers).filter(p=>p.slots.includes(slot)).length*5<=25);
   assert.ok(hosted.includes("prefilled_promo_code"));assert.ok(hosted.includes("2026-12-21T00:00:00+09:00"));assert.ok(hosted.includes("2026-12-07T00:00:00+09:00"));
   assert.ok(saga.includes("SagaRegistrationPicker"));assert.ok(!saga.includes("sagaHostedCheckoutUrl"));
-  assert.ok(!united.includes("rizehopeUnitedHostedCheckoutUrl"));
-  // 2026-12-02 organizer approved integrated, refundable conditional deposits only.
-  assert.deepEqual([...united.matchAll(/https:\/\/buy\.stripe\.com\/[A-Za-z0-9]+/g)].map(m=>m[0]),["https://buy.stripe.com/28E3cx0PRbHK3Ux8cn7EQ1S","https://buy.stripe.com/4gMfZj9mnfY01Mp9gr7EQ2w"]);
-  assert.ok(united.includes("33,000円でチーム申込・前金決済へ"));assert.ok(united.includes('early?"11,000円":"12,400円"'));assert.ok(united.includes("prefilled_promo_code=RIZEUNITED1400"));assert.ok(united.includes("前金全額返金"));assert.ok(united.includes("前金は仮受付"));assert.ok(united.includes("正式承認後の残金"));assert.ok(united.includes("再決済不要"));
+  assert.ok(!united.includes("rizehopeUnitedHostedCheckoutUrl"));assert.ok(!united.includes("https://buy.stripe.com/"));assert.ok(united.includes("前金全額返金"));
 });
 
 
@@ -82,7 +79,7 @@ test("event registration appears before regional history, with one clear grouped
  assert.ok(!saga.includes("sagaHostedCheckoutUrl"));
  assert.ok(saga.includes('id="faq"'));assert.ok(saga.includes('id="regional-information"'));
  assert.ok(united.indexOf('id="choose"')<united.indexOf('id="domestic"'));
- assert.ok(united.includes("申込時のお支払い（前金）"));assert.ok(united.includes("正式承認後の残金"));
+ assert.ok(united.includes("個別案内後のお支払い（前金）"));assert.ok(united.includes("正式承認後の残金"));
  for(const target of ["#domestic","#individual","#international"])assert.ok(united.includes(target));
 });
 
@@ -100,4 +97,34 @@ test("approved email checkout is explained without public checkout or premature 
  assert.match(picker,/メールのボタン1つ/);assert.match(picker,/事前入力/);assert.match(picker,/支払済みの方は再決済不要/);
  assert.match(page,/メールのボタンを1回押す/);assert.match(page,/申込確認番号欄にも/);
  assert.doesNotMatch(picker,/buy\.stripe\.com/);assert.doesNotMatch(page,/buy\.stripe\.com/);
+});
+
+
+test("direct checkout requires every cutover gate and exact approved seat counts",()=>{
+ const e={SAGA_TWO_DAY_ENABLED:"true",SAGA_MANUAL_LINKS_RETIRED:"true",SAGA_LEGACY_RECONCILED:"true",SAGA_DIRECT_CHECKOUT_READY:"true",SAGA_CONFIRMATION_READY:"true",SAGA_WEBHOOK_SECRET:"configured",SUPABASE_SERVICE_ROLE_KEY:"configured",NEXT_PUBLIC_SUPABASE_URL:"configured",STRIPE_SECRET_KEY:"configured",SAGA_CAPACITY_28AM:"25",SAGA_CAPACITY_28PM:"25",SAGA_CAPACITY_28EVE:"25",SAGA_CAPACITY_29AM:"25",SAGA_CAPACITY_29PM:"25"};
+ assert.equal(isSagaDirectCheckoutOpen(e),true);
+ for(const k of Object.keys(e))assert.equal(isSagaDirectCheckoutOpen({...e,[k]:""}),false,k);
+ assert.equal(isSagaDirectCheckoutOpen({...e,SAGA_CAPACITY_28AM:"26"}),false);
+ const route=readFileSync(new URL("../app/api/clinics/saga-winter-20261228/checkout/route.ts",import.meta.url),"utf8");
+ const picker=readFileSync(new URL("../components/saga-registration-picker.tsx",import.meta.url),"utf8");
+ const sql=readFileSync(new URL("../docs/saga-direct-checkout-db-review.sql",import.meta.url),"utf8");
+ assert.ok(route.includes("acct_1UGdxZRXDnnSs6XN"));
+ assert.ok(route.includes("session.amount_total!==plan.amount"));
+ assert.ok(picker.includes('action="/api/clinics/saga-winter-20261228/checkout"'));
+ assert.ok(sql.includes("pg_advisory_xact_lock"));assert.ok(sql.includes(">=5"));
+});
+
+
+test("Saga never reopens legacy intake after retirement and never takes live payment in preview",()=>{
+ const e={SAGA_TWO_DAY_ENABLED:"true",SAGA_MANUAL_LINKS_RETIRED:"true",SAGA_LEGACY_RECONCILED:"true",SAGA_DIRECT_CHECKOUT_READY:"true",SAGA_CONFIRMATION_READY:"true",SAGA_WEBHOOK_SECRET:"configured",SUPABASE_SERVICE_ROLE_KEY:"configured",NEXT_PUBLIC_SUPABASE_URL:"configured",STRIPE_SECRET_KEY:"configured",SAGA_CAPACITY_28AM:"25",SAGA_CAPACITY_28PM:"25",SAGA_CAPACITY_28EVE:"25",SAGA_CAPACITY_29AM:"25",SAGA_CAPACITY_29PM:"25",VERCEL_ENV:"production"};
+ assert.equal(sagaEntryMode({},false),"manual");
+ assert.equal(sagaEntryMode(e,false),"maintenance");
+ assert.equal(sagaEntryMode(e,true),"direct");
+ assert.equal(sagaEntryMode({...e,VERCEL_ENV:"preview"},true),"maintenance");
+ assert.equal(isSagaDirectCheckoutOpen({...e,VERCEL_ENV:"preview"}),false);
+ assert.equal(sagaEntryMode({...e,SAGA_WEBHOOK_SECRET:""},true),"maintenance");
+ assert.equal(sagaEntryMode({...e,SAGA_MANUAL_LINKS_RETIRED:"false"},true),"maintenance");
+ const page=readFileSync(new URL("../app/ja/saga/page.tsx",import.meta.url),"utf8");
+ assert.match(page,/sagaEntryMode\(process\.env,databaseReady\)/);
+ assert.match(page,/accepting&&maintenance\?/);
 });

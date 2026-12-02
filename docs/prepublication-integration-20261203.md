@@ -64,3 +64,7 @@ git fetch origin feature/rba-global-4-phase2-integration-20261202
 RBA_INTEGRATION_BASE=FETCH_HEAD node audit/prepublication/inventory.mjs
 ```
 HOLDの場合は上書きで回避しない。新設のread-only GitHub Actionsワークフローは候補ブランチで棚卸しを行い、統合判定が通るまで全公開ページブラウザ監査を開始しない。既存のリリースQAを置換せず補完する。
+
+## 統合レビュー追補
+
+候補と統合先の双方を読んで、決済API・受付ガード・DB検証・BACKBONE・既存会員機能を統合先側から維持し、デザイン・多言語・SNS導線・追加テストを候補側から反映する。佐賀のmanual/direct/maintenanceを保持し、RIZEHOPEの旧即時前金を前提にしたテストは統合先の審査後個別案内仕様に合わせる。最新テストの合格前はHOLD。

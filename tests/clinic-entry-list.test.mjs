@@ -14,11 +14,13 @@ test("both social entrances use the same clinic catalogue and no direct payment 
  }
  assert.match(source,/!closed&&!maintenance&&!p\.infoOnly&&!p\.interestOnly/);
 });
-test("Saga remains Jotform first until a separately verified checkout cutover",()=>{
+test("Saga uses authoritative server cutover and never bypasses its safety gates",()=>{
  const page=root("app/ja/saga/page.tsx"),route=root("app/api/clinics/saga-winter-20261228/checkout/route.ts");
- assert.match(page,/SAGA_MANUAL_LINKS_RETIRED === "true"/);
- assert.doesNotMatch(page,/sagaEntryMode|isSagaDirectCheckoutOpen|direct=\{direct\}|その場でStripe決済/);
- assert.match(route,/redirectToApplication/);
+ assert.match(page,/sagaEntryMode\(process\.env,databaseReady\)/);
+ assert.match(page,/isSagaDirectCheckoutOpen\(\)/);
+ assert.match(page,/direct=\{direct\}/);
+ assert.match(route,/reserve_saga_winter_direct/);
+ assert.match(route,/stripe\.checkout\.sessions\.create/);
  assert.match(page,/href="#entry"/);
 });
 test("the two paid clinic pages have guarded mobile CTAs",()=>{
