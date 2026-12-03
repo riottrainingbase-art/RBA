@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import { BackboneExperience } from "./backbone-experience";
+import { chibaPaymentsEnabled } from "@/lib/backbone-chiba-2027";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "BACKBONE 3×3 | 地域から、育成の軸をつくる。",
@@ -19,5 +22,5 @@ export const metadata: Metadata = {
 };
 
 export default function BackbonePage() {
-  return <BackboneExperience />;
+  return <BackboneExperience chibaEntryOpen={chibaPaymentsEnabled()} />;
 }
