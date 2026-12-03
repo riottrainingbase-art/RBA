@@ -12,7 +12,7 @@ export const rtbGroups:readonly {id:RtbGroup;english:string;title:string;intro:s
 export const rtbOffers:readonly RtbOffer[]=[
  {id:"intro",group:"assessment",name:"INTRO 15",amount:0,cadence:"once",duration:"15分",frequency:"1回",detail:"目的の相談・施設見学。身体評価やトレーニングは含みません。",form:"intro",status:"existing"},
  {id:"athlete-assessment",group:"assessment",name:"ATHLETE ASSESSMENT",amount:6600,cadence:"once",duration:"60分",frequency:"1回",detail:"運動歴・競技環境・基本動作と実施可能な測定から方針を整理。",form:"assessment",status:"planned"},
- {id:"move-check",group:"assessment",name:"MOVE CHECK 90",amount:11000,cadence:"once",duration:"90分",frequency:"1回",detail:"身体評価・個別指導・今後の身体づくりの方針。予約確定後に現地決済をご案内。",form:"move",status:"existing"},
+ {id:"move-check",group:"assessment",name:"MOVE CHECK 90",amount:11000,cadence:"once",duration:"90分",frequency:"1回",detail:"身体評価・個別指導・今後の身体づくりの方針。予約・契約条件確定後に個別の決済方法をご案内。",form:"move",status:"existing"},
  {id:"athlete-2",group:"athlete",name:"月2回",amount:7700,cadence:"month",duration:"60分／回",frequency:"月2回",detail:"競技練習と両立できる頻度から開始。",form:"small",status:"planned"},
  {id:"athlete-4",group:"athlete",name:"月4回",amount:13200,cadence:"month",duration:"60分／回",frequency:"月4回",detail:"筋力・加速・減速・着地・ジャンプを計画的に指導。",form:"small",status:"planned",focus:true},
  {id:"athlete-8",group:"athlete",name:"月8回",amount:24200,cadence:"month",duration:"60分／回",frequency:"月8回",detail:"練習量・回復・受入枠を確認のうえ提案。",form:"small",status:"planned"},

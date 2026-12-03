@@ -1,22 +1,22 @@
 /* Shared RBA palette. Status colours and partner logos retain their meaning. */
-.theme{--ink:#10233f;--paper:#fff;--orange:#10233f;--signal:#edf1f6;--line:#d8dfe7;--muted:#536174;background:#fff;color:#10233f}
+
 .theme :global(.site-header){background:#fff;border-color:#d8dfe7;backdrop-filter:none}
-.theme :global(.header-member),.theme :global(.button-member){background:#edf1f6;color:#10233f;border-color:#c7d0dc}
-.theme :global(.language-links a),.theme :global(.mobile-site-menu summary){background:#fff;color:#10233f;border-color:#c7d0dc}
-.theme :global(.language-links a[aria-current="true"]),.theme :global(.button-dark),.theme :global(.button-orange),.theme :global(.programme-link),.theme :global(.header-whatsapp),.theme :global(.whatsapp-dock){background:#10233f;color:#fff;border-color:#10233f}
-.theme :global(.button-light){background:#fff;color:#10233f;border-color:#c7d0dc}
-.theme :global(.site-update-strip){background:#f3f5f8;color:#10233f;border-color:#d8dfe7}
-.theme :global(.site-footer){background:#10233f;color:#fff}
+.theme :global(.header-member),.theme :global(.button-member){background:#edf1f6;color:var(--ink,#121110);border-color:#c7d0dc}
+.theme :global(.language-links a),.theme :global(.mobile-site-menu summary){background:#fff;color:var(--ink,#121110);border-color:#c7d0dc}
+.theme :global(.language-links a[aria-current="true"]),.theme :global(.button-dark),.theme :global(.button-orange),.theme :global(.programme-link),.theme :global(.header-whatsapp),.theme :global(.whatsapp-dock){background:var(--ink,#121110);color:#fff;border-color:var(--ink,#121110)}
+.theme :global(.button-light){background:#fff;color:var(--ink,#121110);border-color:#c7d0dc}
+.theme :global(.site-update-strip){background:#f3f5f8;color:var(--ink,#121110);border-color:#d8dfe7}
+.theme :global(.site-footer){background:var(--ink,#121110);color:#fff}
 .theme :global(.footer-brand p),.theme :global(.footer-label),.theme :global(.footer-legal){color:#dbe3ed}
-.theme :global(.paid-programmes){background:#fff;color:#10233f}
+.theme :global(.paid-programmes){background:#fff;color:var(--ink,#121110)}
 .theme :global(.paid-programme-grid article){background:#fff;border-color:#d8dfe7}
-.theme :global(.programme-price){color:#10233f}
+.theme :global(.programme-price){color:var(--ink,#121110)}
 .theme a:focus-visible,.theme button:focus-visible,.theme summary:focus-visible{outline:3px solid #6484ae;outline-offset:4px}
 
-.theme :global(.hero-grid),.theme :global(.opportunity-hero),.theme :global(.international-hero),.theme :global(.torsten-feature),.theme :global(.asia-desk-home),.theme :global(.field-footprint){background-color:#10233f;color:#fff}
+.theme :global(.hero-grid),.theme :global(.opportunity-hero),.theme :global(.international-hero),.theme :global(.torsten-feature),.theme :global(.asia-desk-home),.theme :global(.field-footprint){background-color:var(--ink,#121110);color:#fff}
 
 /* Premium RBA visual system: quiet surfaces, strong hierarchy and restrained brass. */
-.theme{--rba-ink:#10233f;--rba-paper:#fcfaf6;--rba-brass:#826b49;--rba-line:#ded8cc}
+
 .theme :global(.site-header){border-bottom:1px solid var(--rba-line);box-shadow:0 1px 0 rgba(16,35,63,.025)}
 .theme :global(.site-header nav a){letter-spacing:.01em}
 .theme :global(.site-header nav a:hover),.theme :global(.site-footer a:hover){text-decoration:underline;text-underline-offset:5px}
@@ -27,26 +27,13 @@
 
 .theme :global(.mobile-menu-languages){display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;padding:12px 4px 4px;border-top:1px solid #ded8cc;margin-top:8px}
 .theme :global(.mobile-menu-languages a){min-height:42px;justify-content:center;text-align:center;border:1px solid #ded8cc;padding:8px 2px;font-size:11px}
-.theme :global(.mobile-menu-languages a[aria-current="true"]){background:#10233f;color:#fff;border-color:#10233f}
+.theme :global(.mobile-menu-languages a[aria-current="true"]){background:var(--ink,#121110);color:#fff;border-color:var(--ink,#121110)}
 
 /* Visual audit checkpoint: homepage, journal, about, international and mobile menu. */
 
 
 /* Editorial monochrome foundation shared by all RBA public pages. */
-.theme{
-  --ink:#171917;
-  --paper:#f8f8f5;
-  --orange:#242824;
-  --signal:#edeeea;
-  --line:#dbddd8;
-  --muted:#626862;
-  --rba-ink:#171917;
-  --rba-paper:#f8f8f5;
-  --rba-brass:#6a6d68;
-  --rba-line:#d9dcd5;
-  color:#171917;
-  background:#f8f8f5;
-}
+
 .theme :global(.site-header){
   background:rgba(255,255,255,.97);
   border-bottom:1px solid #daddd7;
@@ -88,7 +75,7 @@
 .theme :global(.hero-grid),.theme :global(.opportunity-hero),.theme :global(.international-hero),.theme :global(.torsten-feature),.theme :global(.asia-desk-home),.theme :global(.field-footprint){
   background-color:#191b19;color:#fff;
 }
-.theme :global(.paid-programmes){background:#f8f8f5;color:#191b19}
+.theme :global(.paid-programmes){background:var(--paper,#F5F2EA);color:#191b19}
 .theme :global(.paid-programme-grid article){background:#fff;border-color:#d9ddd7}
 .theme :global(.programme-price){color:#191b19}
 .theme a:focus-visible,.theme button:focus-visible,.theme summary:focus-visible{
@@ -115,21 +102,21 @@
 .theme :global(.footer-legal a){overflow-wrap:anywhere}
 @media(max-width:700px){.theme :global(.footer-purpose){max-width:none;font-size:12px}}
 
-/* RBA master identity — approved 2026-11-25. Keep status and partner colours independent. */
+/* RBA master identity — Phase 3 / 2026-12-02 takes precedence over older blue and monochrome variants. */
 .theme {
-  --rba-blue:#2454D8;
-  --rba-blue-hover:#1944B9;
-  --rba-black:#111211;
-  --rba-white:#F6F5F1;
-  --rba-steel:#535B59;
+  --rba-accent:var(--orange,#E76D30);
+  --rba-action:#A64A12;
+  --rba-action-hover:#843B0E;
+  /* Legacy blue names retained only for backwards compatibility with consumers. */
+  --rba-blue:var(--rba-action);
+  --rba-blue-hover:var(--rba-action-hover);
+  --rba-black:var(--ink,#121110);
+  --rba-white:var(--paper,#F5F2EA);
+  --rba-steel:var(--muted,#62686C);
   --rba-ink:var(--rba-black);
   --rba-paper:var(--rba-white);
-  --rba-line:#D9DAD5;
-  --ink:var(--rba-black);
-  --paper:var(--rba-white);
-  --muted:var(--rba-steel);
-  --line:var(--rba-line);
-  --signal:#ECEDE9;
+  --rba-brass:var(--gold,#B39A62);
+  --rba-line:var(--line,#c7c9c7);
   background:var(--rba-white);
   color:var(--rba-black);
 }
@@ -159,3 +146,14 @@
 
 /* Footer links are separate readable touch targets, including long localized legal labels. */
 .theme :global(.footer-legal a){display:block;width:fit-content;max-width:100%;min-height:44px;padding-block:9px;line-height:1.55;overflow-wrap:anywhere;text-underline-offset:4px}
+
+/* Final shared presentation: brand accent is decorative; white text uses the darker accessible action colour. */
+.theme :global(.site-header){background:var(--rba-white);border-color:var(--rba-line)}
+.theme :global(.button-orange),.theme :global(.button-rba-primary),.theme :global(.mobile-menu-primary){background:var(--rba-action);border-color:var(--rba-action);color:#fff;min-height:48px}
+.theme :global(.button-dark),.theme :global(.programme-link){background:var(--rba-black);color:#fff;border-color:var(--rba-black);min-height:48px}
+.theme :global(.button-light),.theme :global(.button-member){min-height:44px}
+.theme :global(.site-footer){border-top:3px solid var(--rba-accent)}
+.theme :global(.network-hero-united > svg){color:var(--rba-accent)}
+.theme :global(.network-hero-united .section-index),.theme :global(.network-hero-united .united-tagline){color:#F5F2EA}
+.theme :global(.mobile-menu-languages a){min-height:44px}
+.theme :global(.header-contact){min-height:44px}

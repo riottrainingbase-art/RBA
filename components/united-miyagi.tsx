@@ -22,7 +22,7 @@ export function MiyagiUnitedProgramme({shizugawaPayable=false}:{shizugawaPayable
       <h1>仲間と学び、<br/>国際試合へ。</h1>
       <p>今の所属チームを続けながら、一人から参加できる育成・交流プログラム。</p>
       <a className={styles.button} href="#join">参加企画を選ぶ ↓</a>
-      <p className={styles.status}>東北育成合宿・{shizugawaPayable?"申込・決済受付中":"会場・正式受付確認中"}｜RIZEHOPE条件調整中</p>
+      <p className={styles.status}>東北育成合宿・{shizugawaPayable?"申込・決済受付中":"会場・正式受付確認中"}｜RIZEHOPE希望登録・個別前金案内</p>
     </header>
     <section className={styles.section} aria-labelledby="pathway-title">
       <h2 id="pathway-title">2月の挑戦</h2>
@@ -46,6 +46,7 @@ export function MiyagiUnitedProgramme({shizugawaPayable=false}:{shizugawaPayable
           <p><strong>個人参加定員12名｜早期22,000円・通常24,800円（税込）</strong></p>
           <p>早期価格は12月6日（日）23:59まで。志津川への参加は出場条件ではありません。</p>
           <p className={styles.notice}>チーム編成と競技条件は正式案内後に確認します。</p>
+          <p className={styles.notice}>希望登録後、出場資格・編成・条件を確認し、個別の前金決済案内をお送りします。</p>
           <a className={styles.button} href={rizehopeApply}>RIZEHOPE｜参加条件・希望登録 →</a>
           <p className={styles.credit}>地域写真：<a href="https://commons.wikimedia.org/wiki/File:Funaoka_view.jpg">Kumamushi / Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>（春の風景・トリミング表示）</p>
         </div>

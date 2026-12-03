@@ -1,13 +1,19 @@
 import "server-only";
 import { createClient } from "@supabase/supabase-js";
 
+// Bound public CMS reads so a slow external response cannot stall page generation.
+const CMS_TIMEOUT_MS = 8000;
+
 export type ContentLocale="en"|"ja"|"zh-tw"|"ko";
 
-const db=()=>createClient(
+const db=()=>{
+  if(!process.env.NEXT_PUBLIC_SUPABASE_URL||!process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY)return null;
+  return createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL!,
   process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!,
-  {auth:{persistSession:false,autoRefreshToken:false}}
-);
+  {auth:{persistSession:false,autoRefreshToken:false},global:{fetch:(input,init)=>{const deadline=AbortSignal.timeout(CMS_TIMEOUT_MS);const signal=init?.signal?AbortSignal.any([init.signal,deadline]):deadline;return fetch(input,{...init,signal});}}}
+  );
+};
 
 export type PublicUpdate={kind:"journal"|"programme"|"exchange"|"platform";locale:ContentLocale;title:string;summary:string|null;href:string;published_at:string};
 export type PublicJournalPost={
@@ -34,24 +40,33 @@ function withVerifiedJournalReferences(post:PublicJournalPost):PublicJournalPost
 }
 
 export async function getLatestPublicUpdate(locale:ContentLocale){
-  const {data,error}=await db().from("public_content_updates")
+  try{
+  const client=db();if(!client)return null;
+  const {data,error}=await client.from("public_content_updates")
     .select("kind,locale,title,summary,href,published_at")
     .eq("locale",locale).eq("is_active",true)
     .order("published_at",{ascending:false}).limit(1).maybeSingle();
   return error?null:data as PublicUpdate|null;
+  }catch{return null;}
 }
 
 export async function getPublicJournalPosts(locale:ContentLocale,limit=60){
-  const {data,error}=await db().from("public_journal_posts")
+  try{
+  const client=db();if(!client)return [];
+  const {data,error}=await client.from("public_journal_posts")
     .select("locale,slug,category,audience,title,standfirst,reading,aside_title,aside_text,hero_image_url,hero_image_alt,sections,cta_title,cta_body,published_at,updated_at,evidence_level,evidence_summary,rba_interpretation,limitations,source_references,reviewed_at,coach_application")
     .eq("locale",locale).eq("published",true)
     .order("published_at",{ascending:false}).limit(limit);
   return error?[]:((data||[]) as PublicJournalPost[]).map(withVerifiedJournalReferences);
+  }catch{return [];}
 }
 
 export async function getPublicJournalPost(locale:ContentLocale,slug:string){
-  const {data,error}=await db().from("public_journal_posts")
+  try{
+  const client=db();if(!client)return null;
+  const {data,error}=await client.from("public_journal_posts")
     .select("locale,slug,category,audience,title,standfirst,reading,aside_title,aside_text,hero_image_url,hero_image_alt,sections,cta_title,cta_body,published_at,updated_at,evidence_level,evidence_summary,rba_interpretation,limitations,source_references,reviewed_at,coach_application")
     .eq("locale",locale).eq("slug",slug).eq("published",true).maybeSingle();
   return error||!data?null:withVerifiedJournalReferences(data as PublicJournalPost);
+  }catch{return null;}
 }

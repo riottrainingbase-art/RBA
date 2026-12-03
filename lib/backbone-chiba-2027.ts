@@ -1,9 +1,10 @@
 import { createClient } from "@supabase/supabase-js";
 import Stripe from "stripe";
+import { programmeSsot } from "./programme-ssot";
 
 export const CHIBA_EVENT="backbone_chiba_2027_round1";
 export const CHIBA_ACCOUNT="acct_1UGdxZRXDnnSs6XN";
-export const CHIBA_PRICE=6600;
+export const CHIBA_PRICE=programmeSsot["backbone-chiba-2027"].fees!.full;
 export const CHIBA_CAPACITY=60;
 export const CHIBA_TABLE="backbone_chiba_2027_registrations";
 export const CHIBA_TERMS=()=>process.env.BACKBONE_CHIBA_2027_TERMS_VERSION||"";
@@ -31,3 +32,5 @@ export async function chibaAccountVerified(){
   if(!secret)return false;
   try{const r=await fetch("https://api.stripe.com/v1/account",{headers:{Authorization:"Bearer "+secret},cache:"no-store"});if(!r.ok)return false;const a:unknown=await r.json();return typeof a==="object"&&a!==null&&"id" in a&&a.id===CHIBA_ACCOUNT;}catch{return false;}
 }
+
+export function chibaInterestOpen(now=Date.now()){return now<Date.parse("2027-02-21T09:00:00+09:00");}

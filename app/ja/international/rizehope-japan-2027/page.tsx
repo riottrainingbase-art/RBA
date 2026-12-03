@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { RizehopeFestivalExperience } from "@/components/rizehope-festival-experience";
 import Image from "next/image";
 import festival from "./festival.module.css";
 import { SiteFrame } from "@/components/site-frame";
@@ -35,10 +36,11 @@ export default function RizehopeJapan2027() {
           <p className={festival.date}>2027.02.27 SAT — 02.28 SUN｜{open?"希望登録受付中":"新規受付終了"}</p>
           <p>宮城県・柴田町総合体育館｜U12・最大10チーム予定</p>
           {open&&<a className={festival.heroCta} href="#choose">参加方法・料金を見る ↓</a>}
+          {open&&<p><a style={{color:"inherit",textDecoration:"underline",fontWeight:700}} href="#partners">企業・地域の皆さまへ｜協賛のご相談 ↓</a></p>}
           <p className={festival.caption}>提供写真：RIZEHOPEの演出風景。2027年の演出内容は調整中です。</p>
         </div>
       </header>
-      <nav className={styles.nav} aria-label="大会ページ案内"><a href="#choose">参加条件・希望登録</a><a href="#difference">大会の魅力</a><a href="#experience">2日間の内容</a><a href="#faq">よくある質問</a><a href="#partners">協賛・出店</a><a href="#spectators">観戦</a></nav>
+      <nav className={styles.nav} aria-label="大会ページ案内"><a href="#choose">参加条件・希望登録</a><a href="#difference">大会の魅力</a><a href="#experience">2日間の内容</a><a href="#faq">よくある質問</a><a href="#partners">協賛・出店</a><a href="#spectators">観戦</a><a href="#festival-experience">大会体験・ロスター</a></nav>
       {!open&&<p className={styles.note}>オンラインでの新規受付は終了しました。詳細はRBAへお問い合わせください。</p>}
       <section id="choose" className={styles.section}>
         <p className={festival.label}>JOIN THE FESTIVAL</p><h2>あなたに合った参加方法</h2>
@@ -104,7 +106,7 @@ export default function RizehopeJapan2027() {
         <div className={styles.grid}>
           <article className={styles.panel}><p className={styles.kicker}>DAY 1｜2/27</p><h3>出会い、学ぶ</h3><p>全チーム紹介・入場セレモニー、育成交流ゲーム、地域パフォーマンス、振り返りを予定。</p></article>
           <article className={styles.panel}><p className={styles.kicker}>DAY 2｜2/28</p><h3>挑戦、つながる</h3><p>育成交流ゲーム、応援体験、全チームの挑戦を称える閉会セレモニーを予定。</p></article>
-          <article className={styles.panel}><h3>FESTIVAL MARKET</h3><p>地元の飲食・物販、スポーツ用品、記念グッズ。出店者・商品は条件確定後にご案内します。</p></article>
+          <article className={styles.panel}><h3>FESTIVAL MARKET</h3><p>RBA直営の記念グッズ・売店と、既存の地域出店者による飲食・物販を区別して計画しています。出店者・商品・販売許可は条件確定後にご案内します。</p></article>
         </div>
         <p className={styles.small}>全員の出場機会、適切な休息、保護者同意、撮影・音楽の権利、安全な観客動線を大切にします。参加チーム・プログラム・出演内容は調整中です。</p>
       </section>
@@ -116,15 +118,18 @@ export default function RizehopeJapan2027() {
         <details><summary>保護者も観戦できますか？</summary><p>観覧条件・入場可能人数は施設・安全体制確認後に案内します。観覧券は現在未販売です。</p></details>
         <a className={styles.secondary} href="https://lin.ee/5l1YG8N">RBA公式LINEで質問する</a>
       </section>
+      <RizehopeFestivalExperience locale="ja" open={open}/>
       <section id="partners" className={styles.section}>
         <h2>企業・地域の皆さまとつくる大会</h2>
-        <div className={styles.panel}><h3>企業協賛</h3><p>子どもたちの参加機会と安全な運営を支えるパートナーを募集しています。</p>
+        <div className={styles.panel}><p className={styles.kicker}>PARTNERSHIP / SUPPORT YOUTH DEVELOPMENT</p><h3>子どもたちの挑戦を、地域の企業と支える。</h3><p>企業協賛は審判・救護・安全管理、会場運営、通訳など、安心して交流できる大会環境を整えるための支援です。ご予算・社内稟議の条件に合わせて、提供内容を書面でご相談します。</p>{open&&<a className={styles.primary} href={sponsorForm}>協賛の資料請求・ご相談（無料）</a>}
           <div className={styles.group}>
             <div className={styles.plan}><div><strong>メインパートナー</strong><span className={styles.time}>審判・救護・通訳など運営基盤</span></div><div className={styles.price}><strong>300,000円</strong></div><span className={styles.small}>提案額</span></div>
             <div className={styles.plan}><div><strong>公式パートナー</strong><span className={styles.time}>会場運営・安全備品など</span></div><div className={styles.price}><strong>150,000円</strong></div><span className={styles.small}>提案額</span></div>
             <div className={styles.plan}><div><strong>地域パートナー</strong><span className={styles.time}>地域の参加機会・安全な交流</span></div><div className={styles.price}><strong>100,000円</strong></div><span className={styles.small}>提案額</span></div>
           </div>
           <p>契約・施設許可の範囲で企業紹介と実績報告を行います。露出数、販売成果、海外チーム参加は保証しません。税区分・契約内容・取消条件を合意した後、個別に請求・決済をご案内します。</p>
+          <h4>ご相談からご協賛まで</h4><ol><li>無料相談・開催趣意書と企画書のご案内</li><li>希望する支援領域、掲載内容、決裁予定日の確認</li><li>書面合意後に請求書・銀行振込または個別Stripe決済をご案内</li><li>開催後、合意した協賛使途・活動実績・企業紹介の報告</li></ol><p className={styles.small}>ご相談だけで協賛契約・請求は発生しません。企業名・ロゴは許諾を確認してから使用し、未成年者の情報を協賛企業へ無断で提供することはありません。物品・サービス協力も個別にご相談ください。</p>{open&&<p><a href="mailto:riot.training.base@gmail.com?subject=RIZEHOPE%20JAPAN%202027%20%E4%BC%81%E6%A5%AD%E5%8D%94%E8%B3%9B">メールで企画書を依頼する</a></p>}
+          <p className={styles.small}>本大会の協賛は大会専用の体系です。RBAの通常協賛（<a href="/ja/partners">パートナーページ</a>でご案内する体系）とは別枠で募集していますので、内容・条件はそれぞれのページと書面でご確認ください。</p>
           {open&&<a className={styles.primary} href={sponsorForm}>企業協賛・地域連携を相談する（無料）</a>}
         </div>
         <div className={styles.panel} id="vendors"><h3>出店・販売パートナー</h3><p>スポーツ用品・地域産品等の出店相談を受付。次のどちらかを選択する提案です。</p>

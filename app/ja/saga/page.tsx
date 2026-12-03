@@ -1,3 +1,4 @@
+import { MobileCtaBar } from "@/components/mobile-cta-bar";
 import { sagaAllOffers, sagaWinterEarlybird, isSagaWinterEarlybirdOpen, sagaWinterDay2, sagaEntryMode, isSagaDirectCheckoutOpen } from "@/lib/saga-winter-2026";
 import { sagaAdmin } from "@/lib/saga-winter-server";
 import { KyushuContact } from "@/components/kyushu-contact";
@@ -387,7 +388,7 @@ export default async function SagaPage() {
           </p>
           <div className="saga-status-row" aria-label="ページ更新情報">
             <span>UPDATED 2026.11.30</span>
-            <strong>12/28・29 開催決定・申込受付中／各部25名</strong>
+            <strong>12/28・29 開催決定／各部25名</strong>
           </div>
           <div className="homecourt-launch-actions">
             <Link className="button button-dark" href="#next">
@@ -709,6 +710,7 @@ export default async function SagaPage() {
         </section>
         </details>
       </div>
+    <MobileCtaBar note="佐賀 WINTER CLINIC｜12月28・29日" label="受付・申込へ" href="#entry" />
     </SiteFrame>
   );
 }

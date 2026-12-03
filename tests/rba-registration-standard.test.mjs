@@ -27,10 +27,10 @@ test("public entrances point at directory and Saga listing does not offer legacy
 });
 
 test("all canonical entries resolve to source routes including the active BACKBONE page",()=>{
- assert.equal(registrationEntries.length,23);
+ assert.equal(registrationEntries.length,24);
  for(const entry of registrationEntries){const route=entry.href.split("#")[0];assert.ok(existsSync(new URL("../app"+route+"/page.tsx",import.meta.url)),entry.id);}
  const page=read("../app/ja/events/backbone-chiba-2027-round1/page.tsx");
- assert.match(page,/263337712679063/);assert.match(page,/希望登録は無料/);assert.doesNotMatch(page,/buy\.stripe\.com/);
+ assert.match(page,/263337712679063/);assert.match(page,/希望登録は無料/);assert.doesNotMatch(page,/buy\.stripe\.com/);assert.match(page,/if\(chibaPaymentsEnabled\(\)\)redirect\("\/backbone\/chiba#entry"\)/);
  assert.doesNotMatch(read("../app/backbone/chiba/page.tsx"),/docs\.google\.com\/forms/);
 });
 test("Saga return does not assume a payment or expose guardian details",()=>{
@@ -100,4 +100,27 @@ test("Saga webhook reconciles current state and routes late verified payments to
  assert.match(hook,/Date\.parse\(sagaWinterEarlybird\.endsAt\)/);
  assert.match(hook,/save_failed_or_concurrent_update/);
  assert.doesNotMatch(hook,/release_approved_at:/);
+});
+
+test("Nago has one canonical directory entry and closes at its published JST cutoff",()=>{const entry=registrationEntries.find(e=>e.id==="nago");assert.equal(entry.href,"/ja/events/okinawa-unify-clinic-2026-12-21#entry");assert.equal(entry.until,"2026-12-21T18:00:00+09:00");assert.ok(isRegistrationEntryVisible("nago",Date.parse("2026-12-21T17:59:59+09:00")));assert.equal(isRegistrationEntryVisible("nago",Date.parse(entry.until)),false);});
+
+
+test("BACKBONE calendar and registration directory route to the same gated event",()=>{
+ const entry=registrationEntries.find(e=>e.id==="backbone");
+ assert.equal(entry.mode,"event");assert.equal(entry.href,"/ja/events/backbone-chiba-2027-round1");
+ const calendar=read("../components/japanese-calendar-data.ts").split("\n").find(line=>line.includes('event("backbone-chiba-2027"'));
+ assert.ok(calendar);assert.match(calendar,/6,600円（税込）/);assert.match(calendar,/定員60名/);assert.match(calendar,/infoOnly:false/);assert.ok(calendar.includes(entry.href));assert.doesNotMatch(calendar,/決済受付中|正式料金確認中/);
+});
+
+
+test("BACKBONE canonical page keeps free interest available only before the cutoff when payment is closed",()=>{
+ const page=read("../app/backbone/chiba/page.tsx");
+ const street=read("../app/backbone/chiba/chiba-street.tsx");
+ const gate=read("../lib/backbone-chiba-2027.ts");
+ assert.match(page,/interestOpen=\{chibaInterestOpen\(\)\}/);
+ assert.match(street,/interestOpen&&<a[^>]*href="https:\/\/form\.jotform\.com\/263337712679063"/);
+ assert.match(street,/送信して決済へ/);
+ assert.match(street,/参加確約ではありません/);
+ assert.match(gate,/chibaInterestOpen\(now=Date\.now\(\)\)/);
+ assert.match(gate,/2027-02-21T09:00:00\+09:00/);
 });

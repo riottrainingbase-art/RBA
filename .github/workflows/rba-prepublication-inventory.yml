@@ -1,0 +1,84 @@
+name: RBA Integrated Prepublication Gate
+on:
+  push:
+    branches:
+      - feature/rba-global-4-phase3-20261202
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: rba-prepublication-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Fetch integration target without modifying branches
+        run: git fetch --no-tags origin feature/rba-global-4-phase2-integration-20261202
+      - name: Route coverage and three-way integration gate
+        env:
+          RBA_INTEGRATION_BASE: FETCH_HEAD
+          RBA_AUDIT_INVENTORY: prepublication-inventory.json
+        run: node audit/prepublication/inventory.mjs
+      - name: Preserve evidence even when blocked
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rba-prepublication-inventory
+          path: prepublication-inventory.json
+          if-no-files-found: warn
+          retention-days: 14
+  anonymous-all-pages:
+    needs: inventory
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: corepack enable && corepack prepare pnpm@11.25.0 --activate
+      - run: pnpm install --frozen-lockfile
+      - name: Build and static release checks (no deployment)
+        run: |
+          pnpm run audit:deploy-policy
+          pnpm exec tsc --noEmit --pretty false
+          node audit/site-wide/check.mjs
+          mkdir -p prepublication-render
+          node audit/prepublication/commerce-links.mjs prepublication-render/commerce-links.json
+          node --test tests/prepublication-link-classification.test.mjs tests/rtb-live-continuity.test.mjs
+          node --experimental-strip-types --test tests/programme-ssot.test.mjs tests/clinic-entry-list.test.mjs tests/registration-contact-locales.test.mjs tests/design-services-parity.test.mjs tests/public-read-resilience.test.mjs tests/conversion-entry-integrity.test.mjs
+          pnpm exec next build
+      - name: Install isolated browser
+        run: |
+          npm install --prefix "$RUNNER_TEMP/rba-browser-audit" --no-save --ignore-scripts playwright@1.58.2
+          "$RUNNER_TEMP/rba-browser-audit/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Audit every static public page at desktop and mobile widths
+        run: |
+          pnpm exec next start --hostname 127.0.0.1 --port 3100 > "$RUNNER_TEMP/rba-next.log" 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 60); do
+            if curl --silent --fail http://127.0.0.1:3100/ > /dev/null; then break; fi
+            if ! kill -0 "$server_pid" 2>/dev/null; then exit 1; fi
+            sleep 1
+          done
+          curl --silent --fail http://127.0.0.1:3100/ > /dev/null
+          RBA_BROWSER_MODULE="$RUNNER_TEMP/rba-browser-audit/node_modules/playwright/index.mjs" RBA_AUDIT_RENDER_DIR=prepublication-render node audit/prepublication/render.mjs
+      - name: Preserve visual and route audit evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rba-prepublication-render
+          path: prepublication-render/
+          if-no-files-found: warn
+          retention-days: 14
