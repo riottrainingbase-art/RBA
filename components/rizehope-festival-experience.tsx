@@ -25,6 +25,21 @@ export function RizehopeFestivalExperience({locale, open}: {locale:"ja"|"en";ope
    <p className={styles.kicker}>RIOT BASKETBALL ACADEMY / FESTIVAL EXPERIENCE</p>
    <h2>{ja?"試合の先に、次の成長を。":"More than a game."}</h2>
    <div className={styles.grid}>{cards.map(([tag,title,body])=><article key={tag} className={styles.panel}><p className={styles.kicker}>{tag}</p><h3>{title}</h3><p>{body}</p></article>)}</div>
+   <div id="shibata-community-festival" className={styles.panel}>
+     <p className={styles.kicker}>SHIBATA / SENNAN COMMUNITY FESTIVAL</p>
+     <h3>{ja?"バスケットボールから、地域のお祭りへ。":"From basketball to a community festival."}</h3>
+     <p>{ja?"試合に出る選手だけでなく、ご家族や地域の皆さまにも楽しんでいただける2日間を目指し、仙南の食、ものづくり、地域文化を紹介する機会を準備しています。":"We are exploring a two-day celebration of basketball, local food, craftsmanship and culture for players, families and local residents."}</p>
+     <div className={styles.grid}>
+       {(ja ? [["食と物産","地域の菓子・農産加工品・軽食等の紹介や販売を検討。"],["文化とステージ","地域のチア・ダンス、音楽等の出演相談。"],["親子の体験","シュート体験、地域の仕事・ものづくりの紹介等を検討。"],["企業・団体の協力","現金協賛、物品・サービス協力、出店・地域発信の相談。"]] : [["Food and local products","Exploring local sweets, packaged foods and refreshments."],["Culture and performance","Enquiries from local cheer, dance and performance groups."],["Family experiences","Exploring shooting activities and local craftsmanship demonstrations."],["Community partnerships","Discuss sponsorship, in-kind support, vendors and local promotion."]]).map(([title,body])=><article key={title} className={styles.panel}><h4>{title}</h4><p>{body}</p></article>)}
+     </div>
+     <p className={styles.small}>{ja?"企画段階です。出店・食品提供・屋外利用・観覧・出演等は施設の許可、安全計画、必要な営業許可等の確認後に決定します。火気使用を前提とせず、店舗・団体・大学の参加や一般入場を確約するものではありません。":"All activities are in planning. Vendors, food service, outdoor use, spectators and performances depend on venue permission, safety planning and applicable permits. No open-flame activity is assumed. No vendor, university, partner or public admission is confirmed."}</p>
+     {open && <div className={styles.grid}>
+       <a className={styles.primary} href="https://form.jotform.com/263334944010046">{ja?"地域のお店・出店の無料相談":"Local vendor enquiry (free)"}</a>
+       <a className={styles.secondary} href="https://form.jotform.com/263222129730046">{ja?"企業協賛・地域連携の無料相談":"Sponsorship and community enquiry (free)"}</a>
+       <a className={styles.secondary} href="https://form.jotform.com/263334797237063">{ja?"チア・ダンス出演の無料相談":"Performance enquiry (free)"}</a>
+     </div>}
+     <p className={styles.small}>{ja?"相談のみで予約・決済・契約は発生しません。正式な開催内容は確定後に発表します。":"Enquiries do not create a booking, payment or contract. Confirmed details will be announced separately."}</p>
+   </div>
    <div id="team-budget-support" className={styles.panel}>
      <p className={styles.kicker}>TEAM PLANNING / RBA SPORTS SUPPORT</p>
      <h3>{ja?"チームの予算・追加指導も相談できます":"Plan your team's sporting experience"}</h3>
