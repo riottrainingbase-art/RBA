@@ -48,3 +48,9 @@ export const sagaWinterEarlybird = {
 export function isSagaWinterEarlybirdOpen(now = Date.now()) {
   return now < Date.parse(sagaWinterEarlybird.endsAt);
 }
+
+// Direct checkout is a separate release gate. Never activate alongside legacy links.
+export function isSagaDirectCheckoutOpen(env=process.env){
+  const capacity=sagaCapacity(env);
+  return isSagaExpandedEntryOpen(env)&&env.SAGA_DIRECT_CHECKOUT_READY==="true"&&env.SAGA_CONFIRMATION_READY==="true"&&!!capacity&&Object.values(capacity).every(n=>n===25);
+}

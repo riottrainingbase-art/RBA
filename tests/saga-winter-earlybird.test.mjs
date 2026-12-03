@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { sagaWinterOffers, sagaWinterEarlybird, isSagaWinterEarlybirdOpen, sagaWinterDay2, sagaWinterExtendedOffers, sagaAllOffers, isSagaExpandedEntryOpen, sagaCapacity } from "../lib/saga-winter-2026.ts";
+import { sagaWinterOffers, sagaWinterEarlybird, isSagaWinterEarlybirdOpen, sagaWinterDay2, sagaWinterExtendedOffers, sagaAllOffers, isSagaExpandedEntryOpen, sagaCapacity, isSagaDirectCheckoutOpen } from "../lib/saga-winter-2026.ts";
 
 test("Day 2 venue reservation does not open unapproved checkout", () => {
   assert.equal(sagaWinterDay2.date, "2026-12-29");
@@ -32,8 +32,8 @@ test("Saga display and checkout share the cutoff; only the existing approved pro
   assert.ok(page.includes("https://form.jotform.com/263273659493066"));
   assert.ok(page.includes("申込確認番号付きの決済案内"));
   assert.ok(!page.includes('action="/api/clinics/saga-winter-20261228/checkout"'));
-  assert.ok(!route.includes("stripe.checkout.sessions.create"));
-  assert.ok(route.includes("export async function POST(){return redirectToApplication();}"));
+  assert.ok(route.includes("stripe.checkout.sessions.create"));
+  assert.ok(route.includes("if(!expanded)return fail"));assert.ok(route.includes('admin.rpc("reserve_saga_winter_direct"'));
 });
 
 test("ten offers, overlapping session allocation and bundle savings under both prices",()=>{
@@ -100,4 +100,19 @@ test("approved email checkout is explained without public checkout or premature 
  assert.match(picker,/メールのボタン1つ/);assert.match(picker,/事前入力/);assert.match(picker,/支払済みの方は再決済不要/);
  assert.match(page,/メールのボタンを1回押す/);assert.match(page,/申込確認番号欄にも/);
  assert.doesNotMatch(picker,/buy\.stripe\.com/);assert.doesNotMatch(page,/buy\.stripe\.com/);
+});
+
+
+test("direct checkout requires every cutover gate and exact approved seat counts",()=>{
+ const e={SAGA_TWO_DAY_ENABLED:"true",SAGA_MANUAL_LINKS_RETIRED:"true",SAGA_LEGACY_RECONCILED:"true",SAGA_DIRECT_CHECKOUT_READY:"true",SAGA_CONFIRMATION_READY:"true",SAGA_WEBHOOK_SECRET:"configured",SUPABASE_SERVICE_ROLE_KEY:"configured",NEXT_PUBLIC_SUPABASE_URL:"configured",STRIPE_SECRET_KEY:"configured",SAGA_CAPACITY_28AM:"25",SAGA_CAPACITY_28PM:"25",SAGA_CAPACITY_28EVE:"25",SAGA_CAPACITY_29AM:"25",SAGA_CAPACITY_29PM:"25"};
+ assert.equal(isSagaDirectCheckoutOpen(e),true);
+ for(const k of Object.keys(e))assert.equal(isSagaDirectCheckoutOpen({...e,[k]:""}),false,k);
+ assert.equal(isSagaDirectCheckoutOpen({...e,SAGA_CAPACITY_28AM:"26"}),false);
+ const route=readFileSync(new URL("../app/api/clinics/saga-winter-20261228/checkout/route.ts",import.meta.url),"utf8");
+ const picker=readFileSync(new URL("../components/saga-registration-picker.tsx",import.meta.url),"utf8");
+ const sql=readFileSync(new URL("../docs/saga-direct-checkout-db-review.sql",import.meta.url),"utf8");
+ assert.ok(route.includes("acct_1UGdxZRXDnnSs6XN"));
+ assert.ok(route.includes("session.amount_total!==plan.amount"));
+ assert.ok(picker.includes('action="/api/clinics/saga-winter-20261228/checkout"'));
+ assert.ok(sql.includes("pg_advisory_xact_lock"));assert.ok(sql.includes(">=5"));
 });
