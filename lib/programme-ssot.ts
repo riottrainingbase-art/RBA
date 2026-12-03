@@ -130,9 +130,9 @@ export const programmeSsot: Record<string, ProgrammeSsot> = {
     startDate: "2027-02-21",
     endDate: "2027-02-21",
     venue: "神崎町立神崎中学校体育館",
-    audience: "小1〜中3（男女）・個人参加",
-    fees: { referencePrevious: 6600 },
-    earlyBirdNote: "¥6,600は前回参加費・今回の予定価格。正式料金は確認中。決済ゲートは既定OFF。",
+    audience: "小1〜中3（男女）・個人参加・定員60名",
+    fees: { full: 6600 },
+    earlyBirdNote: "2026年12月3日代表承認の参加費（税込）・定員60名。決済公開は本番検証完了までOFF。",
     languages: ["ja"],
   },
   "chiba-camp-2027": {

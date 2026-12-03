@@ -99,3 +99,12 @@ test("bio hubs use official design tokens, fixed click identifiers and clear lan
 });
 
 test("JST early-bird remains available through the final second of the advertised day",()=>{for(const [id,last,next] of [["rizehope-2027","2026-12-06T23:59:59.999+09:00","2026-12-07T00:00:00+09:00"],["saga-winter-2026","2026-12-20T23:59:59.999+09:00","2026-12-21T00:00:00+09:00"],["aichi-2027","2027-01-31T23:59:59.999+09:00","2027-02-01T00:00:00+09:00"]]){const entry=programmeSsot[id];assert.equal(deriveProgrammeLifecycle(entry,new Date(last)).earlyBirdOpen,true);assert.equal(deriveProgrammeLifecycle(entry,new Date(next)).earlyBirdOpen,false);}const entry=programmeSsot["rizehope-2027"];assert.equal(deriveProgrammeLifecycle(entry,new Date("2027-02-28T23:59:59.999+09:00")).ended,false);assert.equal(deriveProgrammeLifecycle(entry,new Date("2027-03-01T00:00:00+09:00")).ended,true);});
+
+
+test("BACKBONE approved price and capacity match the existing official entry and server gate",()=>{
+ const p=programmeSsot["backbone-chiba-2027"];assert.equal(p.flowType,"A");assert.equal(p.fees.full,6600);assert.match(p.audience,/60名/);
+ const lib=root("lib/backbone-chiba-2027.ts");assert.match(lib,/CHIBA_PRICE=programmeSsot\["backbone-chiba-2027"\].fees!\.full/);assert.match(lib,/CHIBA_CAPACITY=60/);assert.match(lib,/PAYMENTS_ENABLED==="true"/);
+ const ui=root("app/backbone/backbone-experience.tsx");assert.match(ui,/\/backbone\/chiba#entry/);assert.match(ui,/chibaEntryOpen\?/);
+ const webhook=root("app/api/backbone/chiba-2027/webhook/route.ts");assert.match(webhook,/paymentIntents\.retrieve/);assert.match(webhook,/charge\.disputed/);
+ const sql=root("supabase/migrations/20261201023000_backbone_chiba_2027.sql");assert.match(sql,/backbone_chiba_2027_confirmation_outbox/);assert.match(sql,/enable row level security/);
+});

@@ -1,6 +1,6 @@
 # BACKBONE CHIBA 2027 ROUND 1 — release gates
 
-Venue permission confirmed by organizer. Date 2027-02-21, 09:00–16:00. Prior event 6,600 JPY and 60 places; new price, capacity, cancellation policy, staffing and allocation require explicit approval before enablement. Jotform 263337712679063 is enabled as a free expression-of-interest form (0 submissions at the 2026-12-03 audit). It is not a paid reservation. Reconcile any new Jotform or other-channel submissions before enabling; do not expose a second paid channel.
+Venue permission confirmed by organizer. Date 2027-02-21, 09:00–16:00. RBA representative approved 6,600 JPY and 60 places on 2026-12-03; verify published cancellation policy, staffing and allocation, and all technical release gates before enablement. Jotform 263337712679063 is enabled as a free expression-of-interest form (0 submissions at the 2026-12-03 audit). It is not a paid reservation. Reconcile any new Jotform or other-channel submissions before enabling; do not expose a second paid channel.
 
 The native page has a user-initiated 94 BPM original Web Audio soundtrack, original motion graphic, optional locally hosted approved MP4 (BACKBONE_CHIBA_2027_APPROVED_VIDEO_PATH), sticky mobile CTA, native guardian registration and a server-only gated Stripe checkout. No unlicensed recordings or autoplay sound. No actual match footage has been verified.
 
