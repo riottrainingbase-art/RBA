@@ -32,3 +32,5 @@ export async function chibaAccountVerified(){
   if(!secret)return false;
   try{const r=await fetch("https://api.stripe.com/v1/account",{headers:{Authorization:"Bearer "+secret},cache:"no-store"});if(!r.ok)return false;const a:unknown=await r.json();return typeof a==="object"&&a!==null&&"id" in a&&a.id===CHIBA_ACCOUNT;}catch{return false;}
 }
+
+export function chibaInterestOpen(now=Date.now()){return now<Date.parse("2027-02-21T09:00:00+09:00");}
