@@ -36,6 +36,7 @@ export default function RizehopeJapan2027() {
           <p className={festival.date}>2027.02.27 SAT — 02.28 SUN｜{open?"希望登録受付中":"新規受付終了"}</p>
           <p>宮城県・柴田町総合体育館｜U12・最大10チーム予定</p>
           {open&&<a className={festival.heroCta} href="#choose">参加方法・料金を見る ↓</a>}
+          {open&&<p><a style={{color:"inherit",textDecoration:"underline",fontWeight:700}} href="#partners">企業・地域の皆さまへ｜協賛のご相談 ↓</a></p>}
           <p className={festival.caption}>提供写真：RIZEHOPEの演出風景。2027年の演出内容は調整中です。</p>
         </div>
       </header>
@@ -120,13 +121,14 @@ export default function RizehopeJapan2027() {
       <RizehopeFestivalExperience locale="ja" open={open}/>
       <section id="partners" className={styles.section}>
         <h2>企業・地域の皆さまとつくる大会</h2>
-        <div className={styles.panel}><h3>企業協賛</h3><p>子どもたちの参加機会と安全な運営を支えるパートナーを募集しています。</p>
+        <div className={styles.panel}><p className={styles.kicker}>PARTNERSHIP / SUPPORT YOUTH DEVELOPMENT</p><h3>子どもたちの挑戦を、地域の企業と支える。</h3><p>企業協賛は審判・救護・安全管理、会場運営、通訳など、安心して交流できる大会環境を整えるための支援です。ご予算・社内稟議の条件に合わせて、提供内容を書面でご相談します。</p>{open&&<a className={styles.primary} href={sponsorForm}>協賛の資料請求・ご相談（無料）</a>}
           <div className={styles.group}>
             <div className={styles.plan}><div><strong>メインパートナー</strong><span className={styles.time}>審判・救護・通訳など運営基盤</span></div><div className={styles.price}><strong>300,000円</strong></div><span className={styles.small}>提案額</span></div>
             <div className={styles.plan}><div><strong>公式パートナー</strong><span className={styles.time}>会場運営・安全備品など</span></div><div className={styles.price}><strong>150,000円</strong></div><span className={styles.small}>提案額</span></div>
             <div className={styles.plan}><div><strong>地域パートナー</strong><span className={styles.time}>地域の参加機会・安全な交流</span></div><div className={styles.price}><strong>100,000円</strong></div><span className={styles.small}>提案額</span></div>
           </div>
           <p>契約・施設許可の範囲で企業紹介と実績報告を行います。露出数、販売成果、海外チーム参加は保証しません。税区分・契約内容・取消条件を合意した後、個別に請求・決済をご案内します。</p>
+          <h4>ご相談からご協賛まで</h4><ol><li>無料相談・開催趣意書と企画書のご案内</li><li>希望する支援領域、掲載内容、決裁予定日の確認</li><li>書面合意後に請求書・銀行振込または個別Stripe決済をご案内</li><li>開催後、合意した協賛使途・活動実績・企業紹介の報告</li></ol><p className={styles.small}>ご相談だけで協賛契約・請求は発生しません。企業名・ロゴは許諾を確認してから使用し、未成年者の情報を協賛企業へ無断で提供することはありません。物品・サービス協力も個別にご相談ください。</p>{open&&<p><a href="mailto:riot.training.base@gmail.com?subject=RIZEHOPE%20JAPAN%202027%20%E4%BC%81%E6%A5%AD%E5%8D%94%E8%B3%9B">メールで企画書を依頼する</a></p>}
           <p className={styles.small}>本大会の協賛は大会専用の体系です。RBAの通常協賛（<a href="/ja/partners">パートナーページ</a>でご案内する体系）とは別枠で募集していますので、内容・条件はそれぞれのページと書面でご確認ください。</p>
           {open&&<a className={styles.primary} href={sponsorForm}>企業協賛・地域連携を相談する（無料）</a>}
         </div>
