@@ -11,7 +11,7 @@ export const registrationEntries:readonly RegistrationEntry[]=[
  {id:"chiba",title:"千葉・神崎 育成キャンプ",detail:"3月27・28日｜国内・海外参加",mode:"event",href:"/ja/events/chiba-development-camp-2027",until:"2027-03-28T16:15:00+09:00"},
  {id:"shizugawa",title:"東北育成合宿",detail:"2月6・7日｜会場・受入条件は正式案内を確認",mode:"review",href:"/ja/events/shizugawa-united-2027",until:"2027-02-06T00:00:00+09:00"},
  {id:"rizehope",title:"RIZEHOPE JAPAN 2027",detail:"国内チーム・東北小6個人・海外チームで受付を分離",mode:"review",href:"/ja/international/rizehope-japan-2027",until:"2027-02-27T00:00:00+09:00"},
- {id:"backbone",title:"BACKBONE CHIBA 2027 ROUND 1",detail:"2月21日｜育成クリニックと3×3・無料希望登録",mode:"interest",href:"/ja/events/backbone-chiba-2027-round1",until:"2027-02-21T09:00:00+09:00"},
+ {id:"backbone",title:"BACKBONE CHIBA 2027 ROUND 1",detail:"2月21日｜育成クリニックと3×3・6,600円（税込）・公式ページで受付状況を確認",mode:"event",href:"/ja/events/backbone-chiba-2027-round1",until:"2027-02-21T09:00:00+09:00"},
  {id:"kobe",title:"神戸・グアム男子U14国際交流",detail:"1月6〜7日候補｜開催条件の確認・無料意向登録",mode:"review",href:"/ja/events/kobe-boys-u14-exchange-2027",until:"2027-01-05T00:00:00+09:00"},
  {id:"fukuoka-u13",title:"福岡U13 日比国際交流",detail:"4月24〜25日候補｜無料参加・協力意向登録",mode:"review",href:"/ja/my-homecourt/fukuoka-u13-2027",until:"2027-04-24T00:00:00+09:00"},
  {id:"nikaho",title:"にかほ育成クリニック",detail:"4月11日予定｜開催・正式受付条件を確認",mode:"interest",href:"/ja/events/nikaho-clinic-2027",until:"2027-04-11T00:00:00+09:00"},
