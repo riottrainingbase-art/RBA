@@ -25,6 +25,32 @@ export function RizehopeFestivalExperience({locale, open}: {locale:"ja"|"en";ope
    <p className={styles.kicker}>RIOT BASKETBALL ACADEMY / FESTIVAL EXPERIENCE</p>
    <h2>{ja?"試合の先に、次の成長を。":"More than a game."}</h2>
    <div className={styles.grid}>{cards.map(([tag,title,body])=><article key={tag} className={styles.panel}><p className={styles.kicker}>{tag}</p><h3>{title}</h3><p>{body}</p></article>)}</div>
+   <div id="team-budget-support" className={styles.panel}>
+     <p className={styles.kicker}>TEAM PLANNING / RBA SPORTS SUPPORT</p>
+     <h3>{ja?"チームの予算・追加指導も相談できます":"Plan your team's sporting experience"}</h3>
+     {ja ? <>
+       <p>国内チーム参加費66,000円（税込）を参加選手数で単純に割った場合、8名なら1名8,250円、10名なら6,600円、12名なら5,500円です。あくまで負担額の参考であり、参加人数の規定や個人参加料金ではありません。</p>
+       <p>前日・大会後の追加クリニック、練習試合、チーム単位のスポーツ運営支援などもご相談いただけます。希望内容に応じ、競技参加費とは別に見積もります。</p>
+     </> : <>
+       <p>Ask about optional coaching sessions, additional practice games or host-side sporting coordination before or after the festival. RBA will prepare a separate sports-services quotation once your schedule, roster size and needs are known.</p>
+       <p lang="zh-Hant">如有賽前或賽後訓練、交流賽或體育活動支援需求，可另外提出，由 RBA 確認內容及費用後提供書面報價。</p>
+     </>}
+     <p className={styles.small}>{ja?"追加指導は任意です。宿泊・交通・旅行関連サービスは別契約・別決済となります。見積相談は無料で、予約や決済を伴いません。":"Optional sports services are separate from the competition fee. Accommodation, transportation and travel services are separately contracted and paid to appropriate providers. Enquiries are free and do not book or charge anything."}</p>
+     {open && <a className={styles.primary} href="https://form.jotform.com/263277680404056">{ja?"チームの遠征・追加指導を相談する（無料）":"Request a team planning quotation (free) / 團隊行程諮詢"}</a>}
+   </div>
+   {!ja && <div id="festival-business-opportunities" className={styles.panel}>
+     <p className={styles.kicker}>PARTNERSHIPS / FESTIVAL COMMUNITY</p>
+     <h3>Support youth basketball in Miyagi</h3>
+     <p>Festival-specific sponsorship proposals: Main Partner JPY 300,000; Official Partner JPY 150,000; Community Partner JPY 100,000. Rights, tax treatment, cancellation terms and invoicing require a written agreement. No guaranteed attendance, media reach or overseas team participation.</p>
+     <p>Vendor proposal: JPY 5,000 for one day / JPY 10,000 for two days, or 10% of eligible actual sales (not both). Venue permission and written operating terms are required. Vendors are responsible for their own sales, payments and returns.</p>
+     <p lang="zh-Hant">企業贊助、攤位合作及商品銷售均須先確認條件及書面協議；諮詢免費，不會自動收款。</p>
+     {open && <div className={styles.grid}>
+       <a className={styles.primary} href="https://form.jotform.com/263222129730046">Discuss sponsorship (free)</a>
+       <a className={styles.secondary} href="https://form.jotform.com/263334944010046">Discuss vendor partnership (free)</a>
+       <a className={styles.secondary} href="https://form.jotform.com/263334797237063">Discuss dance / cheer participation (free)</a>
+     </div>}
+     <p className={styles.small}>Forms may contain Japanese fields. For assistance: <a href={contact}>contact RBA</a>. This festival-specific sponsorship is separate from RBA's general corporate partnerships.</p>
+   </div>}
    <div id="roster-homecourt" className={styles.panel}>
      <h3>{ja?"ロスター登録とMY HOME COURT":"Roster and MY HOME COURT"}</h3>
      <p>{ja?"参加承認後、成人のチーム代表者にロスター登録方法をご案内します。保護者への個別招待と選手情報の紐付けは準備中です。":"Following team acceptance, RBA will invite the adult team representative to submit the roster. Individual guardian invitations and player linking are in preparation."}</p>
