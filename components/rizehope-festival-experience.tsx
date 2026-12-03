@@ -64,7 +64,7 @@ export function RizehopeFestivalExperience({locale, open}: {locale:"ja"|"en";ope
        <a className={styles.secondary} href="https://form.jotform.com/263334944010046">Discuss vendor partnership (free)</a>
        <a className={styles.secondary} href="https://form.jotform.com/263334797237063">Discuss dance / cheer participation (free)</a>
      </div>}
-     <p className={styles.small}>Forms may contain Japanese fields. For assistance: <a href={contact}>contact RBA</a>. This festival-specific sponsorship is separate from RBA's general corporate partnerships.</p>
+     <p className={styles.small}>Forms may contain Japanese fields. For assistance: <a href={contact}>contact RBA</a>. This festival-specific sponsorship is separate from RBA&apos;s general corporate partnerships.</p>
    </div>}
    <div id="roster-homecourt" className={styles.panel}>
      <h3>{ja?"ロスター登録とMY HOME COURT":"Roster and MY HOME COURT"}</h3>
