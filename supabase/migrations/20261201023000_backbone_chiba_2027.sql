@@ -34,3 +34,45 @@ end;
 $$;
 revoke all on function public.reserve_backbone_chiba_2027(text,text,text,text,text,text,text,text,integer) from public,anon,authenticated;
 grant execute on function public.reserve_backbone_chiba_2027(text,text,text,text,text,text,text,text,integer) to service_role;
+
+-- Queue exactly one participation-confirmation task per paid registration.
+-- No external email is sent from this trigger; the delivery worker must verify
+-- current Stripe payment/refund/dispute state and atomically claim the task.
+create table if not exists public.backbone_chiba_2027_confirmation_outbox (
+ registration_id uuid primary key references public.backbone_chiba_2027_registrations(id),
+ status text not null default 'pending' check(status in ('pending','sending','sent','cancelled','review')),
+ created_at timestamptz not null default now(),
+ updated_at timestamptz not null default now(),
+ sent_at timestamptz,
+ gmail_message_id text unique,
+ check(status <> 'sent' or (sent_at is not null and gmail_message_id is not null))
+);
+alter table public.backbone_chiba_2027_confirmation_outbox enable row level security;
+revoke all on public.backbone_chiba_2027_confirmation_outbox from public, anon, authenticated;
+grant select,insert,update on public.backbone_chiba_2027_confirmation_outbox to service_role;
+
+create or replace function public.queue_backbone_chiba_2027_confirmation()
+returns trigger language plpgsql security invoker set search_path = '' as $$
+begin
+ if new.status = 'paid' and new.payment_intent_id is not null
+    and new.checkout_session_id is not null and new.paid_at is not null
+    and old.status = 'checkout_open' then
+  insert into public.backbone_chiba_2027_confirmation_outbox(registration_id)
+  values(new.id) on conflict(registration_id) do nothing;
+ elsif new.status in ('refunded','payment_review','cancelled','expired')
+   and old.status is distinct from new.status then
+  update public.backbone_chiba_2027_confirmation_outbox
+  set status=case when status='sending' then 'review' else 'cancelled' end,
+      updated_at=now()
+  where registration_id=new.id and status in ('pending','sending');
+ end if;
+ return new;
+end;
+$$;
+revoke all on function public.queue_backbone_chiba_2027_confirmation() from public,anon,authenticated;
+grant execute on function public.queue_backbone_chiba_2027_confirmation() to service_role;
+drop trigger if exists backbone_chiba_2027_confirmation_queue on public.backbone_chiba_2027_registrations;
+create trigger backbone_chiba_2027_confirmation_queue
+after update of status on public.backbone_chiba_2027_registrations
+for each row when (old.status is distinct from new.status)
+execute function public.queue_backbone_chiba_2027_confirmation();
