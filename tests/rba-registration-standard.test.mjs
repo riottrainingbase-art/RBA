@@ -111,3 +111,16 @@ test("BACKBONE calendar and registration directory route to the same gated event
  const calendar=read("../components/japanese-calendar-data.ts").split("\n").find(line=>line.includes('event("backbone-chiba-2027"'));
  assert.ok(calendar);assert.match(calendar,/6,600円（税込）/);assert.match(calendar,/定員60名/);assert.match(calendar,/infoOnly:false/);assert.ok(calendar.includes(entry.href));assert.doesNotMatch(calendar,/決済受付中|正式料金確認中/);
 });
+
+
+test("BACKBONE canonical page keeps free interest available only before the cutoff when payment is closed",()=>{
+ const page=read("../app/backbone/chiba/page.tsx");
+ const street=read("../app/backbone/chiba/chiba-street.tsx");
+ const gate=read("../lib/backbone-chiba-2027.ts");
+ assert.match(page,/interestOpen=\{chibaInterestOpen\(\)\}/);
+ assert.match(street,/interestOpen&&<a[^>]*href="https:\/\/form\.jotform\.com\/263337712679063"/);
+ assert.match(street,/送信して決済へ/);
+ assert.match(street,/参加確約ではありません/);
+ assert.match(gate,/chibaInterestOpen\(now=Date\.now\(\)\)/);
+ assert.match(gate,/2027-02-21T09:00:00\+09:00/);
+});
