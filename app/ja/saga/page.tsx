@@ -1,8 +1,7 @@
-import { sagaWinterOffers, sagaAllOffers, sagaWinterGrades, sagaWinterEarlybird, isSagaWinterEarlybirdOpen, sagaWinterDay2, isSagaExpandedEntryOpen } from "@/lib/saga-winter-2026";
+import { sagaAllOffers, sagaWinterEarlybird, isSagaWinterEarlybirdOpen, sagaWinterDay2 } from "@/lib/saga-winter-2026";
 import { KyushuContact } from "@/components/kyushu-contact";
 import eventStyles from "@/components/event-registration.module.css";
 import { SagaRegistrationPicker } from "@/components/saga-registration-picker";
-import { sagaHostedCheckoutUrl } from "@/lib/event-hosted-checkout";
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
@@ -205,7 +204,7 @@ const faq = [
   ],
   [
     "保護者や指導者は見学できますか？",
-    "開催ごとに会場の条件が異なるため、正式募集時にご案内します。指導者向けの見学・学習機会も今後増やしていく方針です。",
+    "年末クリニックは保護者の見学が可能です。見学場所・撮影等のルールは当日案内に従ってください。",
   ],
   [
     "12月28日・29日の申込はもうできますか？",
@@ -214,11 +213,10 @@ const faq = [
 ];
 
 export const dynamic = "force-dynamic";
+function isPlanOpen(starts: string, now = Date.now()) { return now < Date.parse(starts) - 3600000; }
 export default function SagaPage() {
   const earlybirdOpen = isSagaWinterEarlybirdOpen();
-  const expanded=isSagaExpandedEntryOpen();
-  const canCheckout=expanded;
-  const availableOffers=expanded?sagaAllOffers:sagaWinterOffers;
+  const accepting = Object.values(sagaAllOffers).some(p=>isPlanOpen(p.starts));
   const earlybirdAmount = sagaWinterEarlybird.amountOff;
   const faqJson = {
     "@context": "https://schema.org",
@@ -308,9 +306,9 @@ export default function SagaPage() {
             <p className={eventStyles.kicker}>RBA SAGA × FUKUOKA / WINTER CLINIC 2026</p>
             <h1>佐賀・福岡<br/>年末バスケットボールクリニック</h1>
             <p className={eventStyles.date}>12月28日（月）・29日（火）</p>
-            <p className={eventStyles.meta}>小学生・中学生（男女）／各部25名／1部から参加OK</p>
-            <p className={eventStyles.meta}>29日単日・2日間も申込受付中。{earlybirdOpen?"12月20日23:59まで全プラン1,000円引き。":""}</p>
-            <a className={eventStyles.primary} href="#entry">参加日を選んで申し込む <ArrowRight size={18}/></a>
+            <p className={eventStyles.meta}>小学生・中学生（男女）／各部25名／1部から参加OK／保護者見学可能</p>
+            <p className={eventStyles.meta}>{accepting?"29日単日・2日間も申込受付中。":"新規受付は終了しました。"}{earlybirdOpen?"12月20日23:59まで全プラン1,000円引き。":""}</p>
+            <a className={eventStyles.primary} href="#entry">日程・料金を見て申し込む <ArrowRight size={18}/></a>
           </header>
           <nav className={eventStyles.nav} aria-label="クリニック案内">
             <a href="#entry">料金・申込</a><a href="#venue">日程・会場</a><a href="#preparation">持ち物・規約</a><a href="#faq">よくある質問</a>
@@ -318,27 +316,20 @@ export default function SagaPage() {
 
           <section id="entry" className={eventStyles.section}>
             <h2>参加日・料金・申込</h2>
-            {earlybirdOpen && <p className={eventStyles.note}><strong>早割適用価格：12月20日（日）23:59まで</strong><br/>全プラン1,000円引き。Stripeの割引コード SAGA1000 は自動入力されます。決済画面で最終金額をご確認ください。</p>}
-            {canCheckout?<form action="/api/clinics/saga-winter-20261228/checkout" method="post" style={{display:"grid",gap:14,maxWidth:640}}>
-              <input type="hidden" name="early" value={earlybirdOpen?"yes":"no"}/>
-              <label>参加プラン（必須）<select name="plan" required defaultValue="" style={{display:"block",width:"100%",padding:10,border:"1px solid #888"}}><option value="" disabled>選択してください</option>{Object.entries(availableOffers).map(([key,p])=><option value={key} key={key}>{p.date==="2026-12-28"?"12/28 ":""}{p.label}｜{(p.amount - (earlybirdOpen ? earlybirdAmount : 0)).toLocaleString("ja-JP")}円</option>)}</select></label>
-              {([["guardian","保護者氏名","text"],["email","保護者メールアドレス","email"],["phone","緊急連絡先（保護者電話番号）","tel"],["player","参加選手氏名","text"]] as const).map(([name,label,type])=><label key={name}>{label}（必須）<input name={name} type={type} required maxLength={name==="email"?200:name==="phone"?30:100} style={{display:"block",width:"100%",padding:10,border:"1px solid #888"}}/></label>)}
-              <label>学年（必須）<select name="grade" required defaultValue="" style={{display:"block",width:"100%",padding:10,border:"1px solid #888"}}><option value="" disabled>選択してください</option>{sagaWinterGrades.map(g=><option key={g}>{g}</option>)}</select></label>
-              <label><input type="checkbox" name="consent" value="yes" required/> 保護者として参加・緊急連絡に同意します。</label>
-              <label><input type="checkbox" name="terms" value="yes" required/> 料金・日程・キャンセル条件・<a href="/ja/policies" target="_blank" rel="noreferrer">参加規約</a>を確認し、同意します。</label>
-              <p>入力した情報は決済・参加受付・安全管理・開催案内のために使用します。</p>
-              <button className="button button-dark" type="submit">申込内容を確認してStripe決済へ <ArrowRight size={17}/></button>
-            </form>
-            :<SagaRegistrationPicker early={earlybirdOpen} formUrl="https://form.jotform.com/263273659493066" groups={([
+            <p>練習でできることを、試合で使える力に。相手を見て判断する1対1や少人数ゲームを通して、自分で考えてプレーする経験を積みます。初参加・所属チーム不問。</p>
+            <p className={eventStyles.note}><strong>申込から参加確定まで3ステップ</strong><br/>① 参加フォームを1回送信 → ② RBAから届くメールの決済ボタンを押す → ③ 支払い照合後、参加確定のメールを確認。</p>
+            {earlybirdOpen && <p className={eventStyles.note}><strong>早割適用価格：12月20日（日）23:59まで</strong><br/>全プラン1,000円引き。早割対象の個別メールではコード SAGA1000 を事前入力した決済URLをご案内します。決済画面で割引後の金額を確認してください。</p>}
+            <p className={eventStyles.note}><strong>まず参加申込（送信だけでは請求されません）</strong><br/>参加枠・同意・既存決済の確認後、申込確認番号付きの決済案内を登録メールへお送りします。メールのボタンを1回押すと該当プランの日本語決済画面が開きます。申込確認番号欄にもメール記載の番号を入力してください。メールが届かない場合は迷惑メールフォルダをご確認のうえ、公式LINEまたはメールでご相談ください。</p>
+            {accepting?<SagaRegistrationPicker early={earlybirdOpen} formUrl="https://form.jotform.com/263273659493066" groups={([
                 {title:"12月28日（月）のみ",short:"12/28（月）",keys:["am","pm","evening","daytime","full"]},
                 {title:"12月29日（火）のみ",short:"12/29（火）",keys:["day2am","day2pm","day2full"]},
                 {title:"12月28日・29日（2日間）",short:"2日間",keys:["bothdaytime","bothfull"]}
               ] as const).map(group=>({title:group.title,short:group.short,plans:group.keys.map(key=>{
                 const p=sagaAllOffers[key];
                 const labels:Record<keyof typeof sagaAllOffers,[string,string]>={am:["午前のみ","9:00〜12:00"],pm:["午後のみ","13:00〜16:00"],evening:["夜のみ","17:00〜19:00"],daytime:["午前＋午後","9:00〜16:00・休憩あり"],full:["全3部","9:00〜19:00・休憩あり"],day2am:["午前のみ","9:00〜12:00"],day2pm:["午後のみ","13:00〜16:00"],day2full:["終日","9:00〜16:00・休憩あり"],bothdaytime:["昼4部","両日9:00〜16:00"],bothfull:["全5部","28日の夜も含む"]};
-                return {key,name:labels[key][0],time:labels[key][1],price:p.amount-(earlybirdOpen?earlybirdAmount:0),regular:p.amount,url:sagaHostedCheckoutUrl(key,earlybirdOpen)};
-              })}))}/>}
-            <p className={eventStyles.small}>各プランの初期販売枠は5件です。売切れ時は<a href="https://lin.ee/5l1YG8N">公式LINE</a>へご相談ください。</p>
+                return {key,name:labels[key][0],time:labels[key][1],price:p.amount-(earlybirdOpen?earlybirdAmount:0),regular:p.amount,open:isPlanOpen(p.starts)};
+              })}))}/>:<p>新規受付は終了しました。既存の申込については公式LINEへご相談ください。</p>}
+            <p className={eventStyles.small}>各部25名。空き状況は申込後に確認します。ご希望の枠が受付できない場合は<a href="https://lin.ee/5l1YG8N">公式LINE</a>へご相談ください。</p>
             <p className={eventStyles.note}><strong>お支払い後の参加確定</strong><br/>入金と申込内容を照合後、登録メールへ詳細をご案内します。受付できない場合は全額返金。すでにお支払い済みの方は再決済しないでください。</p>
           </section>
 
@@ -348,7 +339,7 @@ export default function SagaPage() {
               <article className={eventStyles.panel}><span className={eventStyles.step}>12月28日（月）</span><h3>佐賀市内（会場詳細は申込者へ案内）</h3><ul><li>9:00〜12:00　基礎技術</li><li>13:00〜16:00　認知・判断・ゲームスキル</li><li>17:00〜19:00　シュート・実戦応用</li></ul></article>
               <article className={eventStyles.panel}><span className={eventStyles.step}>12月29日（火）</span><h3>{sagaWinterDay2.venue}</h3><p>{sagaWinterDay2.address}</p><ul><li>9:00〜12:00　基礎・1対1</li><li>13:00〜16:00　判断・ゲーム実践</li></ul><a className={eventStyles.secondary} href={sagaWinterDay2.map} target="_blank" rel="noreferrer">会場地図を開く</a></article>
             </div>
-            <p className={eventStyles.small}>内容は年代・経験・疲労に応じて調整。集合・駐車・見学の詳細は申込者へご案内します。食事・交通・宿泊は参加費に含みません。</p>
+            <p className={eventStyles.small}>内容は年代・経験・疲労に応じて調整。保護者の見学は可能です。集合・駐車・見学の詳細は申込者へご案内します。食事・交通・宿泊は参加費に含みません。</p>
           </section>
           <section id="preparation" className={eventStyles.section}>
             <h2>持ち物・参加条件</h2>
@@ -361,7 +352,7 @@ export default function SagaPage() {
             <h2>よくある質問</h2>
             <details><summary>1部だけでも参加できますか？</summary><p>はい。午前、午後、夜（28日のみ）から選べます。全日程への参加は必須ではありません。</p></details>
             <details><summary>今のチームに所属したまま参加できますか？</summary><p>はい。移籍・所属変更は不要です。小学生・中学生の男女が対象で、経験に応じて課題を調整します。</p></details>
-            <details><summary>申込後、いつ支払えばよいですか？</summary><p>フォーム送信後すぐに、申込と同じプランのStripe決済へ進めます。すでに支払った方は再決済しないでください。</p></details>
+            <details><summary>申込後、いつ支払えばよいですか？</summary><p>RBAから申込確認番号付きの個別決済案内が届いたらすぐお支払いできます。すでに支払った方は再決済しないでください。</p></details>
             <details><summary>決済後は何をすればよいですか？</summary><p>入金と申込を照合し、参加確定・集合等の詳細を登録メールへお知らせします。受付できない場合は全額返金します。</p></details>
             <a className={eventStyles.primary} href="#entry">料金・申込に戻る <ArrowRight size={17}/></a>
           </section>

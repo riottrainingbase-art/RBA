@@ -30,15 +30,10 @@ test("Saga display and checkout share the cutoff; only the existing approved pro
   assert.ok(page.includes("早割適用価格"));
   assert.ok(page.includes("29日単日・2日間も申込受付中"));
   assert.ok(page.includes("https://form.jotform.com/263273659493066"));
-  assert.ok(page.includes("const canCheckout=expanded"));
-  assert.ok(route.includes('if(!expanded){const response=NextResponse.redirect(site+"/ja/saga#entry",303)'));
-  assert.ok(route.includes("isSagaWinterEarlybirdOpen()"));
-  assert.ok(route.includes("stripe.promotionCodes.retrieve(sagaWinterEarlybird.promotionId)"));
-  assert.ok(route.includes("coupon.amount_off!==sagaWinterEarlybird.amountOff"));
-  assert.ok(route.includes("discounts:[{promotion_code:sagaWinterEarlybird.promotionId}]"));
-  assert.ok(route.includes("idempotencyKey:expanded?"));
-  assert.ok(route.includes("unit_amount:plan.amount"));
-  assert.ok(!route.includes('form.get("coupon")'));
+  assert.ok(page.includes("申込確認番号付きの決済案内"));
+  assert.ok(!page.includes('action="/api/clinics/saga-winter-20261228/checkout"'));
+  assert.ok(!route.includes("stripe.checkout.sessions.create"));
+  assert.ok(route.includes("export async function POST(){return redirectToApplication();}"));
 });
 
 test("ten offers, overlapping session allocation and bundle savings under both prices",()=>{
@@ -70,8 +65,11 @@ test("hosted links expose ten Saga plans with bounded launch inventory and check
   for(const key of Object.keys(sagaAllOffers))assert.ok(hosted.includes(key+': "https://buy.stripe.com/'));
   for(const slot of ["28am","28pm","28eve","29am","29pm"])assert.ok(Object.values(sagaAllOffers).filter(p=>p.slots.includes(slot)).length*5<=25);
   assert.ok(hosted.includes("prefilled_promo_code"));assert.ok(hosted.includes("2026-12-21T00:00:00+09:00"));assert.ok(hosted.includes("2026-12-07T00:00:00+09:00"));
-  assert.ok(saga.includes("SagaRegistrationPicker"));assert.ok(saga.includes("sagaHostedCheckoutUrl"));
-  assert.ok(united.includes("rizehopeUnitedHostedCheckoutUrl"));assert.ok(united.includes("前金全額返金"));
+  assert.ok(saga.includes("SagaRegistrationPicker"));assert.ok(!saga.includes("sagaHostedCheckoutUrl"));
+  assert.ok(!united.includes("rizehopeUnitedHostedCheckoutUrl"));
+  // 2026-12-02 organizer approved integrated, refundable conditional deposits only.
+  assert.deepEqual([...united.matchAll(/https:\/\/buy\.stripe\.com\/[A-Za-z0-9]+/g)].map(m=>m[0]),["https://buy.stripe.com/28E3cx0PRbHK3Ux8cn7EQ1S","https://buy.stripe.com/4gMfZj9mnfY01Mp9gr7EQ2w"]);
+  assert.ok(united.includes("33,000円でチーム申込・前金決済へ"));assert.ok(united.includes('early?"11,000円":"12,400円"'));assert.ok(united.includes("prefilled_promo_code=RIZEUNITED1400"));assert.ok(united.includes("前金全額返金"));assert.ok(united.includes("前金は仮受付"));assert.ok(united.includes("正式承認後の残金"));assert.ok(united.includes("再決済不要"));
 });
 
 
@@ -81,16 +79,25 @@ test("event registration appears before regional history, with one clear grouped
  assert.ok(saga.indexOf('id="entry"')<saga.indexOf('id="history"'));
  assert.ok(saga.indexOf('id="venue"')<saga.indexOf('id="regional-information"'));
  for(const name of ["12月28日（月）のみ","12月29日（火）のみ","12月28日・29日（2日間）"])assert.ok(saga.includes(name));
- assert.equal((saga.match(/sagaHostedCheckoutUrl\(key,earlybirdOpen\)/g)||[]).length,1);
+ assert.ok(!saga.includes("sagaHostedCheckoutUrl"));
  assert.ok(saga.includes('id="faq"'));assert.ok(saga.includes('id="regional-information"'));
  assert.ok(united.indexOf('id="choose"')<united.indexOf('id="domestic"'));
- assert.ok(united.includes("今回のお支払い（前金）"));assert.ok(united.includes("正式承認後の残金"));
+ assert.ok(united.includes("申込時のお支払い（前金）"));assert.ok(united.includes("正式承認後の残金"));
  for(const target of ["#domestic","#individual","#international"])assert.ok(united.includes(target));
 });
 
 
 test("guided selection preserves a full-price-list fallback and requires an explicit unpaid confirmation",()=>{
  const picker=readFileSync(new URL("../components/saga-registration-picker.tsx",import.meta.url),"utf8");
- assert.ok(picker.includes("setChosen(\"\")"));assert.ok(picker.includes("setSubmitted(false)"));
- assert.ok(picker.includes("submitted&&plan.url"));assert.ok(picker.includes("data-all-plans"));assert.ok(picker.includes("まだ支払っていません"));
+ assert.ok(picker.includes("setChosen(\"\")"));assert.ok(!picker.includes("setSubmitted"));
+ assert.ok(picker.includes("data-selected-application"));assert.ok(!picker.includes("plan.url"));assert.ok(picker.includes("data-all-plans"));assert.ok(picker.includes("申込確認番号が届くまで"));
+});
+
+
+test("approved email checkout is explained without public checkout or premature confirmation",()=>{
+ const picker=readFileSync(new URL("../components/saga-registration-picker.tsx",import.meta.url),"utf8");
+ const page=readFileSync(new URL("../app/ja/saga/page.tsx",import.meta.url),"utf8");
+ assert.match(picker,/メールのボタン1つ/);assert.match(picker,/事前入力/);assert.match(picker,/支払済みの方は再決済不要/);
+ assert.match(page,/メールのボタンを1回押す/);assert.match(page,/申込確認番号欄にも/);
+ assert.doesNotMatch(picker,/buy\.stripe\.com/);assert.doesNotMatch(page,/buy\.stripe\.com/);
 });

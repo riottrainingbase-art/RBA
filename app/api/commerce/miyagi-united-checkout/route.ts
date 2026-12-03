@@ -13,6 +13,7 @@ export async function POST(request:Request){
  const field=(key:string,max:number)=>{const value=form.get(key);return typeof value==="string"&&value.length<=max?value.trim():"";};
  const programme=field("programme",20);
  if(programme==="shizugawa")return fail("志津川のお申し込みは公式ページのStripe決済リンクをご利用ください。",409);
+ if(programme==="rizehope")return fail("RIZEHOPEの個人参加は公式大会ページから前金をお支払いください。旧フォームからの総額決済は受け付けていません。",409);
  const p=getMiyagiPayment(programme);
  if(!p?.payable||p.amount===null)return fail("受付準備中です。",423);
  if(field("amount",10)!==String(p.amount)||field("termsVersion",50)!==miyagiTermsVersion||field("accepted",5)!=="yes")return fail("料金・参加条件をご確認のうえ再度お申し込みください。",409);

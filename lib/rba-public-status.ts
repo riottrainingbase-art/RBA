@@ -4,7 +4,7 @@
  * Do not expose minors' names, flight records, health data, invoices, or private negotiations.
  * Verification baseline: 2026-11-16; update the date only after reviewing facts.
  */
-export type PublicRbaStatus = "開催予定" | "活動中" | "準備・協議中" | "実施済み" | "方針・規約";
+export type PublicRbaStatus = "開催予定" | "活動中" | "準備・協議中" | "実施済み" | "受付終了" | "方針・規約";
 export type PublicRbaItem = Readonly<{
   id: string;
   category: "開催・講習" | "クラブ・スクール" | "会員・育成サービス" | "国際交流・新規企画" | "協賛・団体運営";
@@ -20,7 +20,7 @@ export type PublicRbaItem = Readonly<{
 export const rbaPublicInformationReviewedAt = "2026年11月16日";
 export const rbaPublicInformation: readonly PublicRbaItem[] = [
   {
-    id: "tatsuno-2026", category: "開催・講習", status: "開催予定", when: "11月20〜23日／兵庫・たつの",
+    id: "tatsuno-2026", category: "開催・講習", status: "受付終了", when: "11月20〜23日／兵庫・たつの",
     title: "KOBE Development Camp 2026",
     detail: "20日夜は前夜プログラム、21・22日は青龍ラーテルズとの合同練習（両日9:00〜17:00）が中心です。23日は別会場の午前9:00〜12:00枠を予定し、参加する選手や担当体制は前日までのプログラムと異なります。",
     note: "宿泊・食事・移動・集合場所などは個別の最終案内を優先してください。申込・決済済みの方は再手続き不要です。",
@@ -29,15 +29,22 @@ export const rbaPublicInformation: readonly PublicRbaItem[] = [
   {
     id: "torsten-2026", category: "開催・講習", status: "実施済み", when: "11月25日（水）20:00〜21:30／Zoom",
     title: "Torsten Loibl ONLINE CLINIC Vol.2",
-    detail: "育成年代のシューター育成とゲームの中での判断を扱うオンライン講習。日本向けはLIVE税込3,300円、30日録画税込4,400円の別プランです。海外向けは公式英語ページの米ドル決済を利用します。",
+    detail: "育成年代のシューター育成とゲームの中での判断を扱うオンライン講習。LIVE参加の新規受付は終了しました。日本向けの録画は税込4,400円（LIVEとは別プラン）です。海外向けは公式英語ページの米ドル決済を利用します。",
     note: "日本語逐次通訳付き。国際協会等による認定講習と誤認しないよう、RBAの独立企画として案内しています。",
     href: "/ja/events/torsten-loibl-online-clinic", linkText: "講習内容・録画のご案内"
   },
   {
-    id: "kagoshima-2026", category: "開催・講習", status: "開催予定", when: "11月29日（日）／鹿児島",
+    id: "kagoshima-2026", category: "開催・講習", status: "受付終了", when: "11月29日（日）／鹿児島",
     title: "BASTET × RBA 鹿児島クリニック",
     detail: "午前9:30〜12:00、午後13:00〜15:30。1部のみ税込3,000円、午前・午後通し税込4,000円。対象は小・中・高校生です。",
-    href: "/ja/events/kagoshima-clinic-2026-11-29", linkText: "参加案内・お申し込み"
+    href: "/ja/events/kagoshima-clinic-2026-11-29", linkText: "開催情報・お問い合わせ"
+  },
+  {
+    id: "okinawa-unify-dec21", category: "開催・講習", status: "開催予定", when: "12月21日（月）18:00〜20:30／沖縄・名護",
+    title: "RBA × UNIFY OKINAWA｜現代バスケットボールのファンダメンタル",
+    detail: "久志体育館で150分の育成クリニック。小学4年生〜中学3年生の男女、定員30名、税込3,850円。保護者・選手情報の入力と決済を一画面で行えます。",
+    note: "保護者見学可。WABC公開教材を参考にしたRBA独自のプログラムです。2026年12月2日更新。最新の受付状況は個別ページをご確認ください。",
+    href: "/ja/events/okinawa-unify-clinic-2026-12-21", linkText: "開催詳細・申込・決済"
   },
   {
     id: "okinawa-camp-2026", category: "開催・講習", status: "開催予定", when: "12月22〜24日／沖縄・糸満",
