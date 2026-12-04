@@ -13,3 +13,6 @@ Before enabling:
 - Required env: BACKBONE_CHIBA_2027_APPROVED_PRICE=6600, BACKBONE_CHIBA_2027_APPROVED_CAPACITY=60, BACKBONE_CHIBA_2027_TERMS_VERSION, BACKBONE_CHIBA_2027_IDENTITY_SECRET (stable random server-only), BACKBONE_CHIBA_2027_STRIPE_SECRET_KEY, BACKBONE_CHIBA_2027_STRIPE_WEBHOOK_SECRET, BACKBONE_CHIBA_2027_SUPABASE_SERVICE_ROLE_KEY, NEXT_PUBLIC_SUPABASE_URL, BACKBONE_CHIBA_2027_RECONCILED=true, BACKBONE_CHIBA_2027_PAYMENTS_ENABLED=true last. No actual charge or production setting changed by this PR.
 
 2026-12-03: organizer confirmed venue permission; RBA representative approved proceeding with 6,600 JPY / 60 places. Dedicated tables and RPC applied to RBA HOMECOURT; RLS and service-role-only grants confirmed. Database-only dry run verified duplicate prevention, queue creation, replay and refund cancellation; no real payment, email or test data persisted. Production checkout remains disabled until release/terms/reconciliation and end-to-end checks pass.
+
+## 2026-12-05 integration guard
+Preserve the currently published BACKBONE CHIBA canonical route and free interest form. New paid checkout activation requires separately approved signed webhook, capacity and delivery E2E. Do not replace the live route with an untested alternate during integration.
