@@ -754,7 +754,10 @@
       "production": "af710fde4c45fde3db2fa89c92fb450d9843666c",
       "legacy": "7335652b6802c39959ac395ab37f2b8bfee5b5cc",
       "latest": "af710fde4c45fde3db2fa89c92fb450d9843666c",
-      "decision": "KEEP_LATEST_PENDING_REVIEW"
+      "decision": "KEEP_CURRENT",
+      "reason": "Preserve approved hosted checkout and conditional deposit route; older post-screening copy superseded.",
+      "result_blob": "af710fde4c45fde3db2fa89c92fb450d9843666c",
+      "verification": "UNVERIFIED"
     },
     {
       "path": "app/ja/events/backbone-chiba-2027-round1/page.tsx",
@@ -762,7 +765,10 @@
       "production": "27cc0c3c9ef73acbe5dd6c4d2e4a7784656662a8",
       "legacy": "f7a9e7a93072f619cf7231f9df158479d26e9426",
       "latest": "27cc0c3c9ef73acbe5dd6c4d2e4a7784656662a8",
-      "decision": "KEEP_LATEST_PENDING_REVIEW"
+      "decision": "KEEP_CURRENT",
+      "reason": "Preserve canonical redirect to verified public free interest page; paid activation remains separate.",
+      "result_blob": "27cc0c3c9ef73acbe5dd6c4d2e4a7784656662a8",
+      "verification": "UNVERIFIED"
     },
     {
       "path": "app/ja/events/okinawa-unify-clinic-2026-12-21/page.tsx",
@@ -770,7 +776,10 @@
       "production": "794c49ffb0e6f8b0aad8164cada1f87b968f276d",
       "legacy": "d4a21ee5efb44d841e0a6f3d2c49de2e3f0a4722",
       "latest": "794c49ffb0e6f8b0aad8164cada1f87b968f276d",
-      "decision": "KEEP_LATEST_PENDING_REVIEW"
+      "decision": "ADOPT_LEGACY",
+      "reason": "Localized alternates and shared cutoff included; browser and cutoff verification outstanding.",
+      "result_blob": "d4a21ee5efb44d841e0a6f3d2c49de2e3f0a4722",
+      "verification": "UNVERIFIED"
     },
     {
       "path": "app/ja/events/shizugawa-united-2027/page.tsx",
@@ -778,7 +787,10 @@
       "production": "8d537e37c722a7e2e15d84b60e6d3d1f8aceaff7",
       "legacy": "936220bc997e15b4673efacec98c1ab6305cfdb5",
       "latest": "8d537e37c722a7e2e15d84b60e6d3d1f8aceaff7",
-      "decision": "KEEP_LATEST_PENDING_REVIEW"
+      "decision": "KEEP_CURRENT",
+      "reason": "Preserve approved prepayment route and current conditions.",
+      "result_blob": "8d537e37c722a7e2e15d84b60e6d3d1f8aceaff7",
+      "verification": "UNVERIFIED"
     },
     {
       "path": "app/ja/events/shizugawa-united-2027/payment/page.tsx",
@@ -786,7 +798,10 @@
       "production": "1e7359ecd410334f7dbe23bbd7b5961ab5af8d8d",
       "legacy": "8fe40a41dafc54e8fb6da5caf72fe78e51982e4f",
       "latest": "1e7359ecd410334f7dbe23bbd7b5961ab5af8d8d",
-      "decision": "KEEP_LATEST_PENDING_REVIEW"
+      "decision": "KEEP_CURRENT",
+      "reason": "Preserve approved hosted checkout and RIZEHOPE conditional deposit link.",
+      "result_blob": "1e7359ecd410334f7dbe23bbd7b5961ab5af8d8d",
+      "verification": "UNVERIFIED"
     },
     {
       "path": "app/ja/international/rizehope-japan-2027/page.tsx",
@@ -794,7 +809,10 @@
       "production": "1589d55d8ce70d4a9ab39a8ea5ddb0dbb840a81f",
       "legacy": "ce4fb041fc403786ce88114e33cae6fe9801edb4",
       "latest": "1589d55d8ce70d4a9ab39a8ea5ddb0dbb840a81f",
-      "decision": "KEEP_LATEST_PENDING_REVIEW"
+      "decision": "PARTIAL",
+      "reason": "Preserved live conditional deposits and included festival experience component. Legacy photo-led hero and layout require visual and rights review.",
+      "result_blob": "1d8b88abb68b7b55bcc72c401a492878cce6a1e3",
+      "verification": "UNVERIFIED"
     },
     {
       "path": "app/ja/rtb/commerce-frame.tsx",
@@ -802,7 +820,10 @@
       "production": "87842eb0464e0e37bcf321df55bdb53096646c58",
       "legacy": "937578ede0dab623646e381b858b6df773cbc9a1",
       "latest": "87842eb0464e0e37bcf321df55bdb53096646c58",
-      "decision": "KEEP_LATEST_PENDING_REVIEW"
+      "decision": "RECONCILED",
+      "reason": "Added terms link to current navigation.",
+      "result_blob": "937578ede0dab623646e381b858b6df773cbc9a1",
+      "verification": "UNVERIFIED"
     },
     {
       "path": "app/ja/rtb/payment/page.tsx",
@@ -810,7 +831,10 @@
       "production": "8e5a1e5fb9dbbdaa434528c2af0e054e890950b3",
       "legacy": "1fdfe9ca0efc1029eb6ee73f9009e535daf1569b",
       "latest": "1d7444ab0b78b526502d3f92fbbcd19084c2e9af",
-      "decision": "KEEP_LATEST_PENDING_REVIEW"
+      "decision": "RECONCILED",
+      "reason": "Contract terms link added; preserve existing individually agreed payment methods.",
+      "result_blob": "9acaad6b7446fda2ce92aa10c562956de86116bd",
+      "verification": "UNVERIFIED"
     },
     {
       "path": "app/ja/sendai-school/page.tsx",
@@ -818,7 +842,10 @@
       "production": "94400ee3a86ad324ba6cf9883be25050908db497",
       "legacy": "62097a46d86870de57606b15ed3ade702cd50c11",
       "latest": "5be2a087e51d37b6d4081830de846c452c207d7f",
-      "decision": "KEEP_LATEST_PENDING_REVIEW"
+      "decision": "KEEP_CURRENT",
+      "reason": "Current fee copy uses authoritative SSOT; old literals superseded.",
+      "result_blob": "5be2a087e51d37b6d4081830de846c452c207d7f",
+      "verification": "UNVERIFIED"
     },
     {
       "path": "app/ja/sendai/page.tsx",
@@ -826,7 +853,10 @@
       "production": "705d58472c8bd523e2b056828be67b14032c0e86",
       "legacy": "d135ec73f81940440ef01205c83510dcf757cc22",
       "latest": "b221aaafde9ffe66082ad21599b803c1a1f0219f",
-      "decision": "KEEP_LATEST_PENDING_REVIEW"
+      "decision": "RECONCILED",
+      "reason": "Non-overlapping legacy hunk merged; preserve SSOT fee copy.",
+      "result_blob": "cd4ed8ad1c2acb97c8a0f5f624a059ef297cbdda",
+      "verification": "UNVERIFIED"
     },
     {
       "path": "app/ja/u12-school/page.tsx",
@@ -834,7 +864,10 @@
       "production": "cb1ee32f7bcd89484b3fb4f2c2b5e348e6cfd733",
       "legacy": "fd492f504e326aca1dc1aaa4586cd3701e46fa1a",
       "latest": "86b75efd982adaaa3c1111bb23352101eda31538",
-      "decision": "KEEP_LATEST_PENDING_REVIEW"
+      "decision": "KEEP_CURRENT",
+      "reason": "SSOT-driven visible copy and metadata supersede legacy fee literals.",
+      "result_blob": "86b75efd982adaaa3c1111bb23352101eda31538",
+      "verification": "UNVERIFIED"
     },
     {
       "path": "app/sitemap.ts",
@@ -842,7 +875,10 @@
       "production": "ce6c0fd36bde4c0af6427d1e6afb7a0518f271bd",
       "legacy": "e097d50b57e546869557858539181338a2515dbb",
       "latest": "ce6c0fd36bde4c0af6427d1e6afb7a0518f271bd",
-      "decision": "KEEP_LATEST_PENDING_REVIEW"
+      "decision": "PARTIAL",
+      "reason": "Preserved current URLs and added registration, new localized service/event routes and canonical BACKBONE; all destinations and sitemap output require verification.",
+      "result_blob": "c9234e336b791c4006ead7ceec2365d1ca6f0e32",
+      "verification": "UNVERIFIED"
     },
     {
       "path": "audit/browser-release/check.mjs",
@@ -850,7 +886,10 @@
       "production": "b15ae74bcbb0b3cd330c95d6eeeb578eb7bec842",
       "legacy": "973413f68210630c1b7d765ebb5b03992d208f9c",
       "latest": "b15ae74bcbb0b3cd330c95d6eeeb578eb7bec842",
-      "decision": "KEEP_LATEST_PENDING_REVIEW"
+      "decision": "PARTIAL",
+      "reason": "Retained live commerce assertions, updated seven homepage links; additional legacy visual checks and complete E2E outstanding.",
+      "result_blob": "00abfd298782894b23a0fde557c97fff86812a96",
+      "verification": "UNVERIFIED"
     },
     {
       "path": "components/audience-page.tsx",
@@ -858,7 +897,10 @@
       "production": "a5db7502d0adc98ed2c2896c59342105a48013ee",
       "legacy": "f0af36eac71141f3312d6c9028990321580a840b",
       "latest": "45782fa4aed2bb1c7a8a64499202822123033207",
-      "decision": "KEEP_LATEST_PENDING_REVIEW"
+      "decision": "RECONCILED",
+      "reason": "Non-overlapping legacy hunk merged; preserve four-language SSOT fee copy.",
+      "result_blob": "dfd33a90fe633f7c18e69dbc2bcd495144068e72",
+      "verification": "UNVERIFIED"
     },
     {
       "path": "components/japanese-calendar-data.ts",
@@ -866,7 +908,10 @@
       "production": "a43e9e0ebb400337497426ad053e09efe5309cd1",
       "legacy": "efd954a8a4a672918102e1f5c6c47210d4e23d63",
       "latest": "a43e9e0ebb400337497426ad053e09efe5309cd1",
-      "decision": "KEEP_LATEST_PENDING_REVIEW"
+      "decision": "PARTIAL",
+      "reason": "Shared Aichi fee and Nago cutoff added; preserve approved transaction descriptions; all lifecycle cases remain untested.",
+      "result_blob": "37ee7dc1ec1df386ddef3a968d05ea80cb17c4a4",
+      "verification": "UNVERIFIED"
     },
     {
       "path": "components/localized-payments.tsx",
@@ -874,7 +919,10 @@
       "production": "653cc5350924263798d37d820cb1e03fc3b63c73",
       "legacy": "93fcbd57953afb5739bb1879438bfe42f9602fcc",
       "latest": "1aaa15c190ed621045552791c40b4402dcbf8f03",
-      "decision": "KEEP_LATEST_PENDING_REVIEW"
+      "decision": "PARTIAL",
+      "reason": "Current translated checkout information retained; registration directory CTA added; legacy alternate directory requires parity review.",
+      "result_blob": "55ecae7ee6653e8a0b003989e542eade8fbcdf70",
+      "verification": "UNVERIFIED"
     },
     {
       "path": "components/united-miyagi.tsx",
@@ -882,7 +930,10 @@
       "production": "801be9aaac34bb85b2c98dba33840630e305b2ac",
       "legacy": "ad30c26770afd81e8c5602407e670026bb687989",
       "latest": "801be9aaac34bb85b2c98dba33840630e305b2ac",
-      "decision": "KEEP_LATEST_PENDING_REVIEW"
+      "decision": "KEEP_CURRENT",
+      "reason": "Preserve approved existing prepayment and refundable conditional deposit descriptions.",
+      "result_blob": "801be9aaac34bb85b2c98dba33840630e305b2ac",
+      "verification": "UNVERIFIED"
     },
     {
       "path": "docs/backbone-chiba-2027-release.md",
@@ -890,7 +941,10 @@
       "production": "68b7a83a08024c4920f646b8bbfaed91b98d8f60",
       "legacy": "d2c014f32b5e8f608c01f863e1c09859f583a216",
       "latest": "68b7a83a08024c4920f646b8bbfaed91b98d8f60",
-      "decision": "KEEP_LATEST_PENDING_REVIEW"
+      "decision": "RECONCILED",
+      "reason": "Current documentation retained and continuity guard added.",
+      "result_blob": "e324e6a51fd0e4d1e610b30c412a0d5056fd2fcc",
+      "verification": "UNVERIFIED"
     },
     {
       "path": "lib/public-content.ts",
@@ -898,7 +952,10 @@
       "production": "dabc471e144fe9b85625940ee9b5e142fff26632",
       "legacy": "daa7d404deea1308e9ae6b2719ee8f2f086bdabd",
       "latest": "dabc471e144fe9b85625940ee9b5e142fff26632",
-      "decision": "KEEP_LATEST_PENDING_REVIEW"
+      "decision": "DEFER",
+      "reason": "Retain current CMS read model and reference correction; old fallback behavior needs error-vs-empty and sitemap resilience tests.",
+      "result_blob": "dabc471e144fe9b85625940ee9b5e142fff26632",
+      "verification": "UNVERIFIED"
     },
     {
       "path": "tests/saga-winter-earlybird.test.mjs",
@@ -906,7 +963,10 @@
       "production": "c1955e38cbb4cca997e20d794c17f7f0f41497dd",
       "legacy": "c697545c6ad0dc6d2251a8ec6e2337aee60a9087",
       "latest": "c1955e38cbb4cca997e20d794c17f7f0f41497dd",
-      "decision": "KEEP_LATEST_PENDING_REVIEW"
+      "decision": "PARTIAL",
+      "reason": "Preserve current hosted-deposit assertions; add independent direct cutover gate tests; full suite and remaining legacy assertions not executed.",
+      "result_blob": "e9845abadd956800f5ba4815cc2a9804e504e902",
+      "verification": "UNVERIFIED"
     },
     {
       "path": "lib/rba-registration-directory.ts",
@@ -914,7 +974,10 @@
       "production": null,
       "legacy": "cb87400d7e9e833b2d2ac5952f00265f3e4e23c8",
       "latest": "1e327aa4cde88dde2ae88a8057e1f77b7d1535ec",
-      "decision": "KEEP_LATEST_PENDING_REVIEW"
+      "decision": "KEEP_CURRENT",
+      "reason": "All legacy entries retained with updated RTB destination, recording notice and camp copy.",
+      "result_blob": "1e327aa4cde88dde2ae88a8057e1f77b7d1535ec",
+      "verification": "UNVERIFIED"
     }
   ],
   "kept_latest": [
@@ -962,5 +1025,386 @@
     "All adopted files require build, security, transaction and regression tests.",
     "Legacy PR 593/595 and other PR changes must be assessed independently; not implicitly merged.",
     "Do not deploy before every mandatory release gate passes."
-  ]
+  ],
+  "reconciliation_candidate": "7567489a4ac3cb711e319e9975652778f4b88636",
+  "additional_pr_review": [
+    {
+      "pr": 593,
+      "head": "3b20fe23630460e5f82e7ea83d27abcb7fa2b59e",
+      "rows": [
+        {
+          "path": "app/api/commerce/aichi-clinic-checkout/route.ts",
+          "legacy_blob": "262dd3099595655de39bdf7a5ae1f9bc471c3c39",
+          "current_blob": "54091fa494f83d3407c46cda472061eba4dd5ea3",
+          "decision": "REVIEW_DIFFERENT_CURRENT",
+          "archive_path": null,
+          "verification": "UNVERIFIED"
+        },
+        {
+          "path": "app/api/commerce/aichi-clinic-webhook/route.ts",
+          "legacy_blob": "277bdd56c8a0f5ce01e8f8dbbc48f4f5fb6c9af4",
+          "current_blob": "dbb7228117771f7e856f88d6ad70fee2dc0ebe7a",
+          "decision": "REVIEW_DIFFERENT_CURRENT",
+          "archive_path": null,
+          "verification": "UNVERIFIED"
+        },
+        {
+          "path": "app/ja/events/aichi-clinic-2027/apply/complete/page.tsx",
+          "legacy_blob": "925f6a0d31f22cbeaaa26c52e8a76c2f20a02caf",
+          "current_blob": "925f6a0d31f22cbeaaa26c52e8a76c2f20a02caf",
+          "decision": "IDENTICAL",
+          "archive_path": null,
+          "verification": "UNVERIFIED"
+        },
+        {
+          "path": "app/ja/events/aichi-clinic-2027/apply/page.tsx",
+          "legacy_blob": "c374ac6231e03c23f6d2723de987a68062897614",
+          "current_blob": "ee9d70fb6ce7837f3347346817c93c079715e30f",
+          "decision": "REVIEW_DIFFERENT_CURRENT",
+          "archive_path": null,
+          "verification": "UNVERIFIED"
+        },
+        {
+          "path": "app/ja/events/aichi-clinic-2027/page.tsx",
+          "legacy_blob": "5b2e79b55dce7e22a7531ee6ad4096b30ee18576",
+          "current_blob": "e0bfc382f327da96815b941b811f737b453e1cca",
+          "decision": "REVIEW_DIFFERENT_CURRENT",
+          "archive_path": null,
+          "verification": "UNVERIFIED"
+        },
+        {
+          "path": "app/ja/events/aichi-clinic-2027/payment/page.tsx",
+          "legacy_blob": "eec2ea2d0af0588f37a8b73d79b804dc8ecb30a5",
+          "current_blob": "a7e4a69542ca1ca617c636098c9d93735302a90c",
+          "decision": "REVIEW_DIFFERENT_CURRENT",
+          "archive_path": null,
+          "verification": "UNVERIFIED"
+        },
+        {
+          "path": "app/ja/events/nikaho-clinic-2027/page.tsx",
+          "legacy_blob": "cee4b425f258ad2a73478221b23eea05c8ce28a8",
+          "current_blob": "8fae093c5e22fac54af9405c93887994c4936ec2",
+          "decision": "REVIEW_DIFFERENT_CURRENT",
+          "archive_path": null,
+          "verification": "UNVERIFIED"
+        },
+        {
+          "path": "app/ja/instagram/page.tsx",
+          "legacy_blob": "87a63deb49dd10528f27fa7ae570182fa8185840",
+          "current_blob": "4a944dd844dce286b79867a9140fe8ef9275e986",
+          "decision": "REVIEW_DIFFERENT_CURRENT",
+          "archive_path": null,
+          "verification": "UNVERIFIED"
+        },
+        {
+          "path": "components/aichi-application-form.tsx",
+          "legacy_blob": "a936aad678eadb9bb26ab2b4d35f2eb3c6b279d3",
+          "current_blob": "a936aad678eadb9bb26ab2b4d35f2eb3c6b279d3",
+          "decision": "IDENTICAL",
+          "archive_path": null,
+          "verification": "UNVERIFIED"
+        },
+        {
+          "path": "components/aichi-clinic-fees.tsx",
+          "legacy_blob": "b651ff439f562ab4dfbb019f5b4764e08fcf47f0",
+          "current_blob": "70e9102e6ed8398894b8e0733021a572c127a115",
+          "decision": "REVIEW_DIFFERENT_CURRENT",
+          "archive_path": null,
+          "verification": "UNVERIFIED"
+        },
+        {
+          "path": "components/aichi-clinic-notice.tsx",
+          "legacy_blob": "cae0f816b8675beec8307bbbd4c33ffe20c64298",
+          "current_blob": "3c189e58301ffa6b47f14928c3b53ee7bbb46b4d",
+          "decision": "REVIEW_DIFFERENT_CURRENT",
+          "archive_path": null,
+          "verification": "UNVERIFIED"
+        },
+        {
+          "path": "components/clinic-day-schedule.tsx",
+          "legacy_blob": "f5454d531a44dc0bc8006e669ce1522357de30f1",
+          "current_blob": "f5454d531a44dc0bc8006e669ce1522357de30f1",
+          "decision": "IDENTICAL",
+          "archive_path": null,
+          "verification": "UNVERIFIED"
+        },
+        {
+          "path": "components/clinic-request.tsx",
+          "legacy_blob": "80a483a52ea2dbcb0f1d927776f46ade7ac18b42",
+          "current_blob": "942de10a046d6708889736c2696257de7b81498f",
+          "decision": "REVIEW_DIFFERENT_CURRENT",
+          "archive_path": null,
+          "verification": "UNVERIFIED"
+        },
+        {
+          "path": "components/localized-payments.tsx",
+          "legacy_blob": "259506941a21e27cc19f1819576034bf5164434f",
+          "current_blob": "55ecae7ee6653e8a0b003989e542eade8fbcdf70",
+          "decision": "REVIEW_DIFFERENT_CURRENT",
+          "archive_path": null,
+          "verification": "UNVERIFIED"
+        },
+        {
+          "path": "components/localized-schedule.tsx",
+          "legacy_blob": "a8da23d101341e90f6b147b5a465d490b7eb4a55",
+          "current_blob": "6462a805808f77ceae4089612428e26ad2d28be9",
+          "decision": "REVIEW_DIFFERENT_CURRENT",
+          "archive_path": null,
+          "verification": "UNVERIFIED"
+        },
+        {
+          "path": "components/opportunity-explorer.tsx",
+          "legacy_blob": "9e8ccd683833c97a614fb7259984a67852b5bc3d",
+          "current_blob": "43a64ccae14630fba372a25ff6e92d1dc57aa186",
+          "decision": "REVIEW_DIFFERENT_CURRENT",
+          "archive_path": null,
+          "verification": "UNVERIFIED"
+        },
+        {
+          "path": "components/simple-japanese-home.tsx",
+          "legacy_blob": "061fa10232ab817278744a9c7f1cd8197b84cce7",
+          "current_blob": "bb90391eee0e5f8d737139b1c9a5e26dd5279a20",
+          "decision": "REVIEW_DIFFERENT_CURRENT",
+          "archive_path": null,
+          "verification": "UNVERIFIED"
+        },
+        {
+          "path": "docs/aichi-clinic-2027-release.md",
+          "legacy_blob": "2661101384b56816c514d826e61d52412b16496c",
+          "current_blob": null,
+          "decision": "ARCHIVED_NOT_RUNTIME",
+          "archive_path": "docs/integration-legacy-review/pr-593/docs/aichi-clinic-2027-release.md",
+          "verification": "UNVERIFIED"
+        },
+        {
+          "path": "docs/aichi-clinic-confirmation-outbox-20261128100851.sql",
+          "legacy_blob": "a71a4e9164968180e9226bbe8758ff874e5d551a",
+          "current_blob": null,
+          "decision": "ARCHIVED_NOT_RUNTIME",
+          "archive_path": "docs/integration-legacy-review/pr-593/docs/aichi-clinic-confirmation-outbox-20261128100851.sql",
+          "verification": "UNVERIFIED"
+        },
+        {
+          "path": "docs/aichi-clinic-quota-cutover.sql",
+          "legacy_blob": "1cf49c79196d72b158943d6cfb2fee3954e91b13",
+          "current_blob": null,
+          "decision": "ARCHIVED_NOT_RUNTIME",
+          "archive_path": "docs/integration-legacy-review/pr-593/docs/aichi-clinic-quota-cutover.sql",
+          "verification": "UNVERIFIED"
+        },
+        {
+          "path": "docs/aichi-clinic-revenue-operations-20261129.md",
+          "legacy_blob": "18453dda196e0f7855ef879fe75e489b43dd534b",
+          "current_blob": null,
+          "decision": "ARCHIVED_NOT_RUNTIME",
+          "archive_path": "docs/integration-legacy-review/pr-593/docs/aichi-clinic-revenue-operations-20261129.md",
+          "verification": "UNVERIFIED"
+        },
+        {
+          "path": "docs/rba-clinic-day-standard.md",
+          "legacy_blob": "c56fa69dda712213e1e3a2354b9efeedc5dec7a1",
+          "current_blob": null,
+          "decision": "ARCHIVED_NOT_RUNTIME",
+          "archive_path": "docs/integration-legacy-review/pr-593/docs/rba-clinic-day-standard.md",
+          "verification": "UNVERIFIED"
+        },
+        {
+          "path": "lib/aichi-clinic-2027.ts",
+          "legacy_blob": "d741338be265d340b4300fb0c794da9cde231318",
+          "current_blob": "edfc8c3c54e528f84d5757471d736ea95545651a",
+          "decision": "REVIEW_DIFFERENT_CURRENT",
+          "archive_path": null,
+          "verification": "UNVERIFIED"
+        },
+        {
+          "path": "lib/aichi-clinic-payments.ts",
+          "legacy_blob": "1345adf48782173216cd0d986b3b5b88421b347c",
+          "current_blob": "7d4bbad64890fbb650a99cf6a48eeaea6517c546",
+          "decision": "REVIEW_DIFFERENT_CURRENT",
+          "archive_path": null,
+          "verification": "UNVERIFIED"
+        },
+        {
+          "path": "lib/aichi-clinic-server.ts",
+          "legacy_blob": "a37cbb1ab789c7ea884c8719e79f303ed2ba591d",
+          "current_blob": "8d2d0b7d401eff5da743cf0751d43099872d64ee",
+          "decision": "REVIEW_DIFFERENT_CURRENT",
+          "archive_path": null,
+          "verification": "UNVERIFIED"
+        },
+        {
+          "path": "lib/clinic-day-standard.ts",
+          "legacy_blob": "ce31cf3698d8f26bf244377a7293f88b8964989c",
+          "current_blob": "ce31cf3698d8f26bf244377a7293f88b8964989c",
+          "decision": "IDENTICAL",
+          "archive_path": null,
+          "verification": "UNVERIFIED"
+        },
+        {
+          "path": "supabase/migrations/20261128175000_aichi_clinic_checkout.sql",
+          "legacy_blob": "e7a9014001779072c0fcc499c7b0a186e2493fa0",
+          "current_blob": null,
+          "decision": "ARCHIVED_NOT_RUNTIME",
+          "archive_path": "docs/integration-legacy-review/pr-593/supabase/migrations/20261128175000_aichi_clinic_checkout.sql",
+          "verification": "UNVERIFIED"
+        },
+        {
+          "path": "tests/aichi-clinic-2027.test.mjs",
+          "legacy_blob": "96fa6d910274ddf8ef3c8645c0162c3cdc7d9924",
+          "current_blob": null,
+          "decision": "ARCHIVED_NOT_RUNTIME",
+          "archive_path": "docs/integration-legacy-review/pr-593/tests/aichi-clinic-2027.test.mjs",
+          "verification": "UNVERIFIED"
+        },
+        {
+          "path": "tests/rba-clinic-day-standard.test.mjs",
+          "legacy_blob": "c7a2dace6c137e8a88082436d528954e2fc81f86",
+          "current_blob": null,
+          "decision": "ARCHIVED_NOT_RUNTIME",
+          "archive_path": "docs/integration-legacy-review/pr-593/tests/rba-clinic-day-standard.test.mjs",
+          "verification": "UNVERIFIED"
+        }
+      ]
+    },
+    {
+      "pr": 595,
+      "head": "2b4331c42060ff83660984b5d5e5cd40cd28acf7",
+      "rows": [
+        {
+          "path": "app/api/camps/okinawa-2026/domestic/route.ts",
+          "legacy_blob": "13357525bbf9ef0635a84749cf0890bba184f05b",
+          "current_blob": null,
+          "decision": "ARCHIVED_NOT_RUNTIME",
+          "archive_path": "docs/integration-legacy-review/pr-595/app/api/camps/okinawa-2026/domestic/route.ts",
+          "verification": "UNVERIFIED"
+        },
+        {
+          "path": "app/ja/events/kagoshima-clinic-2026-11-29/page.module.css",
+          "legacy_blob": "e7787fb9095b7c3fbf204a2f3d3b75c6938cdaaa",
+          "current_blob": "ac379338ee66b0305770445ff8b5db81e63652e9",
+          "decision": "REVIEW_DIFFERENT_CURRENT",
+          "archive_path": null,
+          "verification": "UNVERIFIED"
+        },
+        {
+          "path": "app/ja/events/kagoshima-clinic-2026-11-29/page.tsx",
+          "legacy_blob": "b4212f99ee1b2d25b1e0ab16be55df258bbe721d",
+          "current_blob": "fc8f8304c431df9e3c7b189119f7ef0445a42bc0",
+          "decision": "REVIEW_DIFFERENT_CURRENT",
+          "archive_path": null,
+          "verification": "UNVERIFIED"
+        },
+        {
+          "path": "app/ja/events/okinawa-international-camp-2026/apply/page.tsx",
+          "legacy_blob": "f4d2554b4170982eebe81ce689d27503b36a1f4c",
+          "current_blob": "61995cd532760143e1f787901b4a5874ec7cdc2f",
+          "decision": "REVIEW_DIFFERENT_CURRENT",
+          "archive_path": null,
+          "verification": "UNVERIFIED"
+        },
+        {
+          "path": "app/ja/events/okinawa-international-camp-2026/page.tsx",
+          "legacy_blob": "8b2e2332bc0ddc55722f9b074fccd66db9109372",
+          "current_blob": "96fb5611d16fabc1d1c62fd509dd470b4eabd1a6",
+          "decision": "REVIEW_DIFFERENT_CURRENT",
+          "archive_path": null,
+          "verification": "UNVERIFIED"
+        },
+        {
+          "path": "app/ja/sponsors/page.tsx",
+          "legacy_blob": "deeb0617958d6a9fda6712aad0fdf8e45c989d74",
+          "current_blob": "72499c2bb6eafa81012a0e041f232c0afad1b073",
+          "decision": "REVIEW_DIFFERENT_CURRENT",
+          "archive_path": null,
+          "verification": "UNVERIFIED"
+        },
+        {
+          "path": "app/ja/store/page.tsx",
+          "legacy_blob": "7a1395c3766273574aeda65d3bb54ba068152195",
+          "current_blob": "22adaa568c6c0751974cfbe4665b57828d62c5e5",
+          "decision": "REVIEW_DIFFERENT_CURRENT",
+          "archive_path": null,
+          "verification": "UNVERIFIED"
+        },
+        {
+          "path": "components/okinawa-camp-checkout.tsx",
+          "legacy_blob": "c6524a47685120fb9ce25f64189b9ba7d5e3a2db",
+          "current_blob": "d38102b6f0ec8a804286c10e0df536e6ec2e4bc1",
+          "decision": "REVIEW_DIFFERENT_CURRENT",
+          "archive_path": null,
+          "verification": "UNVERIFIED"
+        },
+        {
+          "path": "components/okinawa-resident-prices.module.css",
+          "legacy_blob": "bdfddc8131f6a7b88e6117673716bf98dedf0790",
+          "current_blob": "82f99918df5bdb15221b2ee1672186fcbc68dfad",
+          "decision": "REVIEW_DIFFERENT_CURRENT",
+          "archive_path": null,
+          "verification": "UNVERIFIED"
+        },
+        {
+          "path": "components/okinawa-resident-prices.tsx",
+          "legacy_blob": "82b7e4c1e61f3b01b41b60ca5257b7d1a251c24c",
+          "current_blob": "7399f405795bd522f7c11a19037f840a0dd726c0",
+          "decision": "REVIEW_DIFFERENT_CURRENT",
+          "archive_path": null,
+          "verification": "UNVERIFIED"
+        },
+        {
+          "path": "components/platform-pages.tsx",
+          "legacy_blob": "3b9ac7f02c8809beaa5209f371b3cb9cce58acab",
+          "current_blob": "b58520f9c8e0a58a47d1651d39a9e7c7e8809db4",
+          "decision": "REVIEW_DIFFERENT_CURRENT",
+          "archive_path": null,
+          "verification": "UNVERIFIED"
+        },
+        {
+          "path": "components/simple-japanese-home.module.css",
+          "legacy_blob": "da7ce28afc47fd00527849deb9a49c35eed2730d",
+          "current_blob": "6a5ccd66ad90ee821532d0beacddc354a10723d3",
+          "decision": "REVIEW_DIFFERENT_CURRENT",
+          "archive_path": null,
+          "verification": "UNVERIFIED"
+        },
+        {
+          "path": "components/simple-japanese-home.tsx",
+          "legacy_blob": "47d76cb47fef6baaf91bb919d81c7aa5df3c4388",
+          "current_blob": "bb90391eee0e5f8d737139b1c9a5e26dd5279a20",
+          "decision": "REVIEW_DIFFERENT_CURRENT",
+          "archive_path": null,
+          "verification": "UNVERIFIED"
+        },
+        {
+          "path": "docs/rba-checkout-luxury-implementation-20261128.md",
+          "legacy_blob": "ee2ff5c194b15319baf700582ab5ce6ae8a0763f",
+          "current_blob": null,
+          "decision": "ARCHIVED_NOT_RUNTIME",
+          "archive_path": "docs/integration-legacy-review/pr-595/docs/rba-checkout-luxury-implementation-20261128.md",
+          "verification": "UNVERIFIED"
+        },
+        {
+          "path": "lib/okinawa-camp-registration.ts",
+          "legacy_blob": "406d5d30b8d0df84cf3ca602d0d8804134283070",
+          "current_blob": "b6681ede776a3ded8eb1422f410ae5e2281fb6fc",
+          "decision": "REVIEW_DIFFERENT_CURRENT",
+          "archive_path": null,
+          "verification": "UNVERIFIED"
+        },
+        {
+          "path": "tests/rba-checkout-luxury-protocol.test.mjs",
+          "legacy_blob": "c61b0437bcda5d0135d85fa0808e6c3d19e53063",
+          "current_blob": null,
+          "decision": "ARCHIVED_NOT_RUNTIME",
+          "archive_path": "docs/integration-legacy-review/pr-595/tests/rba-checkout-luxury-protocol.test.mjs",
+          "verification": "UNVERIFIED"
+        }
+      ]
+    }
+  ],
+  "saga_direct_cutover": {
+    "new_gate": "SAGA_DIRECT_RELEASE_APPROVED",
+    "default": "Not enabled by integration; preserve manual intake if not retired, maintenance if retired.",
+    "production_config_changed": false
+  },
+  "verification": "Source integration only; no build or execution"
 }
