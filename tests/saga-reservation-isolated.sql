@@ -1,0 +1,43 @@
+-- Synthetic data ONLY; run in a disposable PostgreSQL instance in CI.
+begin;
+do $$
+declare
+ cap constant jsonb := '{"28am":25,"28pm":25,"28eve":25,"29am":25,"29pm":25}';
+ a uuid;
+ i integer;
+begin
+ if has_table_privilege('anon','public.saga_winter_applications','SELECT') or has_table_privilege('authenticated','public.saga_winter_legacy_holds','SELECT') or has_function_privilege('anon','public.reserve_saga_winter_direct(text,text,text[],text,text,text,text,text,integer,jsonb)','EXECUTE') then
+  raise exception 'PII or reservation RPC exposed';
+ end if;
+ a:=public.reserve_saga_winter_direct('ci-block','am',array['28am'],'Synthetic','ci@example.invalid','0000000000','Synthetic','小6',5500,cap);
+ if a is not null then raise exception 'cutover must default closed'; end if;
+ insert into public.saga_winter_cutover(id,reconciliation_ref,verified_at,ready) values(true,'CI_SYNTHETIC_ONLY',now(),true);
+ a:=public.reserve_saga_winter_direct('ci-1','am',array['28am'],'Synthetic','ci@example.invalid','0000000000','Synthetic','小6',4500,cap);
+ if a is null then raise exception 'valid early price rejected'; end if;
+ update public.saga_winter_applications set status='expired' where id=a;
+ if public.reserve_saga_winter_direct('ci-1','daytime',array['28am','28pm'],'Synthetic','ci@example.invalid','0000000000','Synthetic','小6',9900,cap) is not null then raise exception 'expired overlapping hold released'; end if;
+ if public.reserve_saga_winter_direct('ci-bad','am',array['28pm'],'Synthetic','ci@example.invalid','0000000000','Synthetic','小6',5500,cap) is not null then raise exception 'wrong slots accepted'; end if;
+ if public.reserve_saga_winter_direct('ci-bad','am',array['28am'],'Synthetic','ci@example.invalid','0000000000','Synthetic','小6',1,cap) is not null then raise exception 'wrong amount accepted'; end if;
+ insert into public.saga_winter_legacy_holds(source_ref,identity_hash,plan,slots) values('ci-legacy','ci-legacy','am',array['28am']);
+ for i in 2..4 loop
+  if public.reserve_saga_winter_direct('ci-'||i,'am',array['28am'],'Synthetic','ci@example.invalid','0000000000','Synthetic','小6',5500,cap) is null then raise exception 'valid capacity rejected'; end if;
+ end loop;
+ if public.reserve_saga_winter_direct('ci-6','am',array['28am'],'Synthetic','ci@example.invalid','0000000000','Synthetic','小6',5500,cap) is not null then raise exception 'plan cap exceeded'; end if;
+ -- Unknown-plan holds still consume every affected slot.
+ for i in 1..20 loop
+  insert into public.saga_winter_legacy_holds(source_ref,slots) values('ci-other-'||i,array['28am']);
+ end loop;
+ if public.reserve_saga_winter_direct('ci-over','full',array['28am','28pm','28eve'],'Synthetic','ci@example.invalid','0000000000','Synthetic','小6',12100,cap) is not null then raise exception 'shared slot cap exceeded'; end if;
+ if public.reserve_saga_winter_direct('ci-sibling','day2am',array['29am'],'Synthetic','ci@example.invalid','0000000000','Synthetic','小6',5500,cap) is null then raise exception 'unrelated slot incorrectly blocked'; end if;
+ -- Post-payment outbox is idempotent, and a refund blocks unsent notices.
+ select id into a from public.saga_winter_applications where identity_hash='ci-sibling';
+ update public.saga_winter_applications set status='paid',stripe_payment_intent_id='pi_synthetic_only',stripe_charge_id='ch_synthetic_only' where id=a;
+ if (select count(*) from public.saga_winter_confirmation_outbox where application_id=a and state='pending_review')<>1 then raise exception 'paid review not queued'; end if;
+ update public.saga_winter_applications set status='paid' where id=a;
+ if (select count(*) from public.saga_winter_confirmation_outbox where application_id=a)<>1 then raise exception 'duplicate notice queued'; end if;
+ update public.saga_winter_applications set payment_review_required=true,refunded_amount=1000 where id=a;
+ if (select count(*) from public.saga_winter_confirmation_outbox where application_id=a and state='blocked')<>1 then raise exception 'refund did not block notice'; end if;
+ if has_table_privilege('anon','public.saga_winter_confirmation_outbox','SELECT') or has_table_privilege('authenticated','public.saga_winter_confirmation_outbox','SELECT') then raise exception 'outbox exposed'; end if;
+ raise notice 'Saga isolated reservation and confirmation assertions passed';
+end $$;
+rollback;

@@ -1,0 +1,966 @@
+{
+  "schema_version": 1,
+  "release_status": "HOLD",
+  "production_sha": "04ed65413c884d0108d6999cc56dff3350c8373e",
+  "latest_repair_sha": "87f9c2dec91fd9cfbab6d39df078bc050d833ddb",
+  "legacy_candidate_sha": "81304acf8f4a6df57cdbdae6ecbfd4c5ebc8699d",
+  "common_ancestor": "dc41e7e30a88137c6b735145860c2ab90d44cea1",
+  "adopted": [
+    {
+      "path": ".github/workflows/rba-release-qa.yml",
+      "sha": "20dbad45ebb48d79b918c104081bb70b8df2b61a",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "app/api/clinics/saga-winter-20261228/checkout/route.ts",
+      "sha": "ba03e8d16255d97192e592f00be5720001f61f6c",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "app/api/clinics/saga-winter-20261228/webhook/route.ts",
+      "sha": "ec3b65f7c597b9602301643545c5535f0854e343",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "app/camp/page.tsx",
+      "sha": "4aeee0a4f4fabcc568dce2da684ccfc7ea777d17",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "app/events/taipei-development-clinic-2026/page.tsx",
+      "sha": "7e4d0e3df1bd5e449e1b5672e9137d13db463c12",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "app/globals.css",
+      "sha": "28dfdb92b2b2bae408538f72ff415be2b7b51d58",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "app/international/japan-court-exchange/page.tsx",
+      "sha": "71870fecef18bd0a3c1e80d8b2559e6443ad2467",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "app/international/rizehope-japan-2027/page.tsx",
+      "sha": "2d211bb845c56c3cb99ab36236b6235de73534fb",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "app/ja/camp/page.tsx",
+      "sha": "02148903d267cb6065b2b5cd3784e4428bef918a",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "app/ja/d-hub/coaches/page.tsx",
+      "sha": "a449a71b7667eef0942e6f1cbc640e3fdad9edc4",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "app/ja/d-hub/member/page.tsx",
+      "sha": "c76e8bb9a7410f3435c6ccb3bc64f03511844392",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "app/ja/events/aichi-clinic-2027/page.tsx",
+      "sha": "e0bfc382f327da96815b941b811f737b453e1cca",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "app/ja/events/kagoshima-clinic-2026-11-29/page.module.css",
+      "sha": "ac379338ee66b0305770445ff8b5db81e63652e9",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "app/ja/events/okinawa-international-camp-2026/page.tsx",
+      "sha": "96fb5611d16fabc1d1c62fd509dd470b4eabd1a6",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "app/ja/events/taipei-development-clinic-2026/page.tsx",
+      "sha": "76ff7e3fe234aaa5f68c97d387d053e8d67f8e78",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "app/ja/fukuoka/page.tsx",
+      "sha": "fc3f7da686dd33e537a42581be763b6bb7d1605b",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "app/ja/gream-sendai/girls/page.tsx",
+      "sha": "20bd014c7d1318cbb6edf339415a5cf6eee50f6c",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "app/ja/gream-sendai/page.tsx",
+      "sha": "c45e9f32eca9e176b0b604d5c7f7d2d2158207d9",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "app/ja/instagram/page.tsx",
+      "sha": "4a944dd844dce286b79867a9140fe8ef9275e986",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "app/ja/links/links.module.css",
+      "sha": "5b09e21cc3b02c852a174f57c7800f4ddedfebdf",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "app/ja/links/page.tsx",
+      "sha": "a35954589874f9933a783cb5c15ed840024e5452",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "app/ja/my-homecourt/app/clinics/page.tsx",
+      "sha": "ae34adae5acfa96c5ddd6eb0207e5dc5018cb19d",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "app/ja/my-homecourt/participants/page.tsx",
+      "sha": "acab8e6b3d07cad9637539cfa03bbceb0dc41f44",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "app/ja/rtb/account/page.tsx",
+      "sha": "3aec2b20ebe58661d73f1d927053d117833ed15e",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "app/ja/rtb/billing-policy.ts",
+      "sha": "522a556427ed792d48a8f9b6d645d87efdfc6de3",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "app/ja/rtb/catalog.ts",
+      "sha": "815abb648369e4940e1aa1ef2337ed74d4258326",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "app/ja/rtb/checkout-policy.ts",
+      "sha": "abdd8c5cd528a055f15774ed1eb8ab863c72195d",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "app/ja/rtb/checkout.ts",
+      "sha": "7aef127963dd3a647ed76a71b3f3b611eb144088",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "app/ja/rtb/membership/page.tsx",
+      "sha": "7b3fd90adedc5beecb33c092966c930847d9cd40",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "app/ja/rtb/private-invoices.ts",
+      "sha": "85f5be05213ce4d48c0d9fec867cefaf73ea607c",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "app/ja/saga/page.tsx",
+      "sha": "7d90d6991ff27f1b2c203388b7ca3743f4db54a9",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "app/ja/schedule/page.tsx",
+      "sha": "02c1252e54f1e4849cfdd8078eea5c229210ac9d",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "app/ja/services/page.tsx",
+      "sha": "80ff8b7658e1bcc9e5f4cbb5efa8bbf5e74e8e89",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "app/ja/services/services.module.css",
+      "sha": "4467b8bf3d8edcb83111e2d23efe1ed5db0fb683",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "app/ja/store/page.tsx",
+      "sha": "22adaa568c6c0751974cfbe4665b57828d62c5e5",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "app/ko/d-hub/page.tsx",
+      "sha": "4487100795c669c6628efb49e08b08c4b5a0e09f",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "app/ko/international/japan-court-exchange/page.tsx",
+      "sha": "675cca23ce5036991f667d3f65f56419b09b4b68",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "app/links/page.tsx",
+      "sha": "643ad2ce69c36c8ff1f34d8ffce8d99e9b279714",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "app/zh-tw/d-hub/page.tsx",
+      "sha": "d0388b4c74c5d0a5466c01b63eb5d769c61e76dd",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "app/zh-tw/events/taipei-development-clinic-2026/page.tsx",
+      "sha": "9d440a92bdf1564519b2bf47e33635d634a6ba23",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "app/zh-tw/international/japan-court-exchange/page.tsx",
+      "sha": "181a791893429c950ddecf919df2af060ecd10c4",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "components/aichi-clinic-notice.tsx",
+      "sha": "3c189e58301ffa6b47f14928c3b53ee7bbb46b4d",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "components/coach-education-loop.tsx",
+      "sha": "db0933cf4ee339258a3c32cba1a83903aacfa56c",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "components/definitive-static-page.tsx",
+      "sha": "16a1796032b9a265e9fe9177a320ec1bb6da3263",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "components/development-camp-page.tsx",
+      "sha": "ac89099313d1fe28eb5beaa44ef549771c4ee6c4",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "components/event-registration.module.css",
+      "sha": "8594eab2ef6811db0aedd2a318ee2792a1cdc0e6",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "components/growth-click-tracking.tsx",
+      "sha": "7bb1393b442b8b8e2b12859505403bd7d669e463",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "components/international-platform.tsx",
+      "sha": "0d7067ed2211d6d9c017704423d3b38d881a6c85",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "components/japan-court-exchange.tsx",
+      "sha": "7271dc98bf0e556e5dcc40735b7ff9aa48b3888e",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "components/japan-experience-landing.tsx",
+      "sha": "ac3e22cad70e4376861ff06baf0e512ccda31086",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "components/japanese-event-calendar.tsx",
+      "sha": "2ad37560743b792e5daa751bf53f0472412cd9bf",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "components/localized-home.tsx",
+      "sha": "38d1dfec3a62240c4f53ab3d4ef442d831f926fe",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "components/opportunity-entry.module.css",
+      "sha": "5cac4d6731b72a957faf051c8f8ecddb508bb3ee",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "components/opportunity-explorer.tsx",
+      "sha": "43a64ccae14630fba372a25ff6e92d1dc57aa186",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "components/page-metadata.ts",
+      "sha": "ef6507d32cdde6c14827937adc450891ba328372",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "components/platform-pages.tsx",
+      "sha": "b58520f9c8e0a58a47d1651d39a9e7c7e8809db4",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "components/public-journal.tsx",
+      "sha": "0a58b7828de26e6e4f30043e6f986d6a56334740",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "components/saga-registration-picker.tsx",
+      "sha": "92745ac64c5b08afedc506bd0fc6a2bb8ffe2d06",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "components/sendai-community.tsx",
+      "sha": "ea8d2066061c8fb8b042f0603d1368aa6359fd7c",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "components/simple-japanese-home.module.css",
+      "sha": "6a5ccd66ad90ee821532d0beacddc354a10723d3",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "components/simple-japanese-home.tsx",
+      "sha": "bb90391eee0e5f8d737139b1c9a5e26dd5279a20",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "components/site-brand.module.css",
+      "sha": "4b5ac1626e8ffff1e23610e5da6170f5b8c42c66",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "components/site-frame.tsx",
+      "sha": "91b6cfa2b3962d4644f4f1aa6f27bcadcdac568e",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "components/taipei-clinic-2026-inquiry.tsx",
+      "sha": "f8df42dd9a5ceeb5c3908576e9d56300581789ab",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "components/taipei-clinic-data.ts",
+      "sha": "4e0bb81ae1e4a34134a944cb919a4b2c3614e79c",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "components/taipei-development-clinic-2026.tsx",
+      "sha": "83c0d2241de2c36992821ae7096d0f41b6d7837d",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "definitive-content/en/index.html",
+      "sha": "3a44068799aa458e083f359a4d74c798d8eec5ac",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "definitive-content/ja/d-hub-coaches.html",
+      "sha": "daa98511144bc33fc82f2976347f187260dd6081",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "definitive-content/ja/d-hub.html",
+      "sha": "8c2c38d3e2347b076f9c31b337b01ef52ab2ec72",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "definitive-content/ja/index.html",
+      "sha": "92b7bd91cb4649426ff5683f61fc2752726d3829",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "definitive-content/ko/d-hub.html",
+      "sha": "1a725e3b3cb82e132d78e85e9b7542f7b763ed41",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "definitive-content/ko/index.html",
+      "sha": "dcbbfb9b44212421591ad6493300d194635b88e3",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "definitive-content/zh-tw/d-hub.html",
+      "sha": "2d86722b15f494dcec480d5de764dd2f0945ed17",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "definitive-content/zh-tw/index.html",
+      "sha": "7629a7ce82357fdabd1cd33b076e8f5ee83e4fe1",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "lib/digital-material-access.ts",
+      "sha": "3ffe84423b296eca47aec9cdf7117948ca65f02f",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "lib/miyagi-united-payments.ts",
+      "sha": "d46850ef6ca4cf6ab56fa564fb78eeb965ddfaee",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "lib/saga-winter-2026.ts",
+      "sha": "afc2b55796f65d1b320768e286aeb2c720b9733a",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "lib/saga-winter-server.ts",
+      "sha": "d086c55f1d1c3e3976f65a7d9d56a84c5838e1a5",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "public/rba-definitive/assets/platform-mobile-v8.css",
+      "sha": "26c859ec91c44404a6acce2b95f19c9c2c34950d",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "tests/japan-court-exchange.test.mjs",
+      "sha": "a938d6dc72f2bb26ee97e13bbc98b1dba4b6a277",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "tests/rtb-billing-policy.test.mjs",
+      "sha": "65c50b2caf2a06acee274719c4989f3b3b436aeb",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "tests/rtb-checkout-policy.test.mjs",
+      "sha": "03eac2d6e79be54a7dcf58c1282ee1922f7067a5",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "tests/taipei-dec-2026-spartans.test.mjs",
+      "sha": "c628f7b272ac03ed237103886635ed37ac8426dc",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": ".github/workflows/rba-prepublication-inventory.yml",
+      "sha": "3a05297d92a349ee6060a51f520569f059eeda7a",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "app/events/okinawa-unify-clinic-2026-12-21/page.tsx",
+      "sha": "e7785631e2469d29d72b308764c16579f5d4c057",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "app/ja/international/rizehope-japan-2027/festival.module.css",
+      "sha": "c3b88a8c5faed0c934b610864a566caa60a987e5",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "app/ja/rtb/terms/page.tsx",
+      "sha": "47b18bca9ba94339928369bdf67068f72847d0c9",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "app/ja/saga/complete/page.tsx",
+      "sha": "d271a132c3648aab476073a50eab04ef28f7cefe",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "app/ko/events/okinawa-unify-clinic-2026-12-21/page.tsx",
+      "sha": "da6bd636459bb694fff81a2a8ec0ffc9cd94f78c",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "app/ko/services/page.tsx",
+      "sha": "23decec133c7dc33e22c24a798a8ed63739e2515",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "app/services/page.tsx",
+      "sha": "0918dc0a310979c88a8f04decf4551f27385cc6f",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "app/zh-tw/events/okinawa-unify-clinic-2026-12-21/page.tsx",
+      "sha": "4af5793ab075614802165ffd34080220bba2d227",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "app/zh-tw/services/page.tsx",
+      "sha": "2eda78a264c02e4140977ca723fad639bcdd31e1",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "audit/browser-release/programme-catalogue.mjs",
+      "sha": "92a8aaee3cc3e89202710d968c9bac9482b60a24",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "audit/prepublication/commerce-links.mjs",
+      "sha": "46492449f8a4b1e61b8256c37db6a2295760c9fc",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "audit/prepublication/inventory.mjs",
+      "sha": "7269629ddced6fd387a1c70a264cb387f58554b8",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "audit/prepublication/link-classification.mjs",
+      "sha": "2eed7ef869639aec5b6fc778036395647b37df73",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "audit/prepublication/render.mjs",
+      "sha": "d28b873cf123922c54556c76d46c5782a8d7064c",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "components/clinic-entry-list.module.css",
+      "sha": "270488e6cf1e3c3fa9e5e03e322f7e03277b4872",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "components/clinic-entry-list.tsx",
+      "sha": "344a12ffe66dc5452f334be8fb250beb3371f0d9",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "components/home-service-entry.module.css",
+      "sha": "f3d6defaf11170b54bd584a84da470ef1ca01016",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "components/home-service-entry.tsx",
+      "sha": "935343e6a6cf09150fcc7863b9bd150dce307810",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "components/japan-experience-entry.tsx",
+      "sha": "d1ef3d3810042c24aa0074f15f94a3e6352f8675",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "components/localized-nago-clinic.tsx",
+      "sha": "f176f257b85ce2355942ed74dcbc1506b8230464",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "components/localized-services.tsx",
+      "sha": "2786a707436a4cbc55d36aa84658f190cc3d3f21",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "components/mobile-cta-bar.tsx",
+      "sha": "d283c682572ff9f3e0b993b635c71456f40d57bf",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "components/payment-entry-hero.module.css",
+      "sha": "fcf6295d9f2bc545f2e708c032acb40a4c696fdb",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "components/programme-brand-chooser.module.css",
+      "sha": "a76cee2cb897334cadcdbd609f5f17114de710b4",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "components/programme-brand-chooser.tsx",
+      "sha": "972f15ee3764bdf7551a1ae8cc1089509ce454aa",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "components/programme-categories.ts",
+      "sha": "e09ac5c9306dc5d7b7579ce63f2f1771a4eee353",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "components/programme-payment-directory.tsx",
+      "sha": "2c19a8f93dcf75e76c86c4b84ab7d6759586782d",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "components/public-programme-catalogue.ts",
+      "sha": "698c07c5506f3c35ab5c6d72ac1ed1c809548326",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "components/quick-actions.module.css",
+      "sha": "96f1cd2604658660e2420329b6b9234fe674d30f",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "components/quick-actions.tsx",
+      "sha": "cb4e9b5350f039082438b6bacda41b43c1ced0c2",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "components/rba-service-showcase.module.css",
+      "sha": "7ad1c8148b9a578eaa52bffcb11704954b6b9091",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "components/rba-service-showcase.tsx",
+      "sha": "233f46f09c3dd25a855876ba06e09f8cb5340291",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "components/rizehope-festival-experience.tsx",
+      "sha": "f6be95feb0872170a26c22572e29eed6e32691d3",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "docs/clinic-prepayment-growth-sop-2026.md",
+      "sha": "fd8eec7b5e4393bad4881ea31b2d5fcbfdc810b3",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "docs/operations/japan-experience-master-2027.md",
+      "sha": "b764c03d58767c0e31e3cb19793901c346533578",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "docs/prepublication-integration-20261203.md",
+      "sha": "53d601c1f57d393699546a52df065df329952a15",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "docs/prepublication-live-baseline-20261203.md",
+      "sha": "d2ac7cb7c8918fe114bb583cedc69eefa2a4788a",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "docs/programme-ledger.md",
+      "sha": "544e5f64875ea4128b190b978b60b93da2ac89ad",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "docs/rba-programme-market-20261201.md",
+      "sha": "a18c87f4abacd8f769fe51b4866b3befe68a2398",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "docs/rba-registration-standard-20261201.md",
+      "sha": "e34636f9fcb8234435ee1d4c57d8cd2c1c1bdc9c",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "docs/rizehope-2027-festival-release-gate.md",
+      "sha": "941262bf8ef1ab7cfe7d75e4d4395c8f54fc847e",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "docs/rtb/five-plan-launch-20261201.md",
+      "sha": "fdbad536c9e7f654d89106db00f99aef85c3599d",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "docs/rtb/isolated-five-plan-constraint.sql",
+      "sha": "21f64bf3a9200ae36c39bb994f49acd1958a7b98",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "docs/saga-confirmation-outbox-review.sql",
+      "sha": "717b4f8a18eea732b87e33b19760042f990a4ad4",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "docs/saga-direct-checkout-cutover.md",
+      "sha": "97625cd43606195664526f1d02bd7712047ee5e8",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "docs/saga-direct-checkout-db-review.sql",
+      "sha": "374527c67204a10f574ae812c3228c85e3c1fd91",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "lib/japan-experience-quote.mjs",
+      "sha": "e3cb4b7548d5e29bfbad410285ddf982b03031ac",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "lib/nago-clinic-2026.ts",
+      "sha": "1f103c19991429757b5a5e24213e905c16ff254c",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "lib/rizehope-festival-guards.mjs",
+      "sha": "cb8a3fbd5c75ce62358c95db89e8210c2c7526f6",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "scripts/japan-experience-estimate.mjs",
+      "sha": "1bd211671ba2277dd32b9ce7456d716c88b0782f",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "supabase/migrations/20261201100729_saga_direct_checkout_inactive_capacity_foundation.sql",
+      "sha": "91426309301b1cce63803084445bad66470530b7",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "supabase/migrations/20261201101452_saga_confirmation_review_outbox_inactive.sql",
+      "sha": "717b4f8a18eea732b87e33b19760042f990a4ad4",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "tests/clinic-entry-list.test.mjs",
+      "sha": "b4be20919fc926658f5d441c80323b8a7c022603",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "tests/conversion-entry-integrity.test.mjs",
+      "sha": "ec567ca991c8ef69a135953d23865eb41c58e89e",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "tests/design-services-parity.test.mjs",
+      "sha": "5dfc162f657098dacbd21b89f57065d47eb7db41",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "tests/japan-experience-quote.test.mjs",
+      "sha": "82dd2896e1a502f045b72a708d0cdd879092abef",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "tests/prepublication-link-classification.test.mjs",
+      "sha": "0fb3fda69f2f364dd34f71448fdbf3f5675c1314",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "tests/programme-ssot.test.mjs",
+      "sha": "f3890fb0df42fd839d7f0af152e82f0bde4ed017",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "tests/public-read-resilience.test.mjs",
+      "sha": "e0d307b4e81b1b134c439315ddd001c769e5acbd",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "tests/rba-registration-standard.test.mjs",
+      "sha": "88baeaf0a40c23030c7895864766d54801d9b04b",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "tests/registration-contact-locales.test.mjs",
+      "sha": "aef38d4e1f00fc5dd45a76d372abda2522e23c1e",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "tests/rizehope-festival-guards.test.mjs",
+      "sha": "af6033ea5d7d177014475a658b942301ba1074f1",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "tests/rtb-live-continuity.test.mjs",
+      "sha": "b8d52eb02085a6389c61fb6ecfc0191b18f8779c",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "path": "tests/saga-reservation-isolated.sql",
+      "sha": "6ad0ae8d630d7ea5b5cd5624c4f0af39b63261cc",
+      "verification": "UNVERIFIED"
+    }
+  ],
+  "review": [
+    {
+      "path": "app/api/commerce/miyagi-united-checkout/route.ts",
+      "ancestor": "e99e1c72c90ea9a5816a74b286cdb657c5f2c3c1",
+      "production": "af710fde4c45fde3db2fa89c92fb450d9843666c",
+      "legacy": "7335652b6802c39959ac395ab37f2b8bfee5b5cc",
+      "latest": "af710fde4c45fde3db2fa89c92fb450d9843666c",
+      "decision": "KEEP_LATEST_PENDING_REVIEW"
+    },
+    {
+      "path": "app/ja/events/backbone-chiba-2027-round1/page.tsx",
+      "ancestor": null,
+      "production": "27cc0c3c9ef73acbe5dd6c4d2e4a7784656662a8",
+      "legacy": "f7a9e7a93072f619cf7231f9df158479d26e9426",
+      "latest": "27cc0c3c9ef73acbe5dd6c4d2e4a7784656662a8",
+      "decision": "KEEP_LATEST_PENDING_REVIEW"
+    },
+    {
+      "path": "app/ja/events/okinawa-unify-clinic-2026-12-21/page.tsx",
+      "ancestor": null,
+      "production": "794c49ffb0e6f8b0aad8164cada1f87b968f276d",
+      "legacy": "d4a21ee5efb44d841e0a6f3d2c49de2e3f0a4722",
+      "latest": "794c49ffb0e6f8b0aad8164cada1f87b968f276d",
+      "decision": "KEEP_LATEST_PENDING_REVIEW"
+    },
+    {
+      "path": "app/ja/events/shizugawa-united-2027/page.tsx",
+      "ancestor": "856164f41c12a94f80f6ab5851be93a12489317a",
+      "production": "8d537e37c722a7e2e15d84b60e6d3d1f8aceaff7",
+      "legacy": "936220bc997e15b4673efacec98c1ab6305cfdb5",
+      "latest": "8d537e37c722a7e2e15d84b60e6d3d1f8aceaff7",
+      "decision": "KEEP_LATEST_PENDING_REVIEW"
+    },
+    {
+      "path": "app/ja/events/shizugawa-united-2027/payment/page.tsx",
+      "ancestor": "941b5c79e0ecc170fba4ca2fb7b2b8dec4e26d05",
+      "production": "1e7359ecd410334f7dbe23bbd7b5961ab5af8d8d",
+      "legacy": "8fe40a41dafc54e8fb6da5caf72fe78e51982e4f",
+      "latest": "1e7359ecd410334f7dbe23bbd7b5961ab5af8d8d",
+      "decision": "KEEP_LATEST_PENDING_REVIEW"
+    },
+    {
+      "path": "app/ja/international/rizehope-japan-2027/page.tsx",
+      "ancestor": "2dae2f1adbfc6c702f4bc76e387dd215592ab95f",
+      "production": "1589d55d8ce70d4a9ab39a8ea5ddb0dbb840a81f",
+      "legacy": "ce4fb041fc403786ce88114e33cae6fe9801edb4",
+      "latest": "1589d55d8ce70d4a9ab39a8ea5ddb0dbb840a81f",
+      "decision": "KEEP_LATEST_PENDING_REVIEW"
+    },
+    {
+      "path": "app/ja/rtb/commerce-frame.tsx",
+      "ancestor": "ec7fdf5ecb06bc3dd7410880ce32ce44e227d70b",
+      "production": "87842eb0464e0e37bcf321df55bdb53096646c58",
+      "legacy": "937578ede0dab623646e381b858b6df773cbc9a1",
+      "latest": "87842eb0464e0e37bcf321df55bdb53096646c58",
+      "decision": "KEEP_LATEST_PENDING_REVIEW"
+    },
+    {
+      "path": "app/ja/rtb/payment/page.tsx",
+      "ancestor": "8e5a1e5fb9dbbdaa434528c2af0e054e890950b3",
+      "production": "8e5a1e5fb9dbbdaa434528c2af0e054e890950b3",
+      "legacy": "1fdfe9ca0efc1029eb6ee73f9009e535daf1569b",
+      "latest": "1d7444ab0b78b526502d3f92fbbcd19084c2e9af",
+      "decision": "KEEP_LATEST_PENDING_REVIEW"
+    },
+    {
+      "path": "app/ja/sendai-school/page.tsx",
+      "ancestor": "94400ee3a86ad324ba6cf9883be25050908db497",
+      "production": "94400ee3a86ad324ba6cf9883be25050908db497",
+      "legacy": "62097a46d86870de57606b15ed3ade702cd50c11",
+      "latest": "5be2a087e51d37b6d4081830de846c452c207d7f",
+      "decision": "KEEP_LATEST_PENDING_REVIEW"
+    },
+    {
+      "path": "app/ja/sendai/page.tsx",
+      "ancestor": "705d58472c8bd523e2b056828be67b14032c0e86",
+      "production": "705d58472c8bd523e2b056828be67b14032c0e86",
+      "legacy": "d135ec73f81940440ef01205c83510dcf757cc22",
+      "latest": "b221aaafde9ffe66082ad21599b803c1a1f0219f",
+      "decision": "KEEP_LATEST_PENDING_REVIEW"
+    },
+    {
+      "path": "app/ja/u12-school/page.tsx",
+      "ancestor": "cb1ee32f7bcd89484b3fb4f2c2b5e348e6cfd733",
+      "production": "cb1ee32f7bcd89484b3fb4f2c2b5e348e6cfd733",
+      "legacy": "fd492f504e326aca1dc1aaa4586cd3701e46fa1a",
+      "latest": "86b75efd982adaaa3c1111bb23352101eda31538",
+      "decision": "KEEP_LATEST_PENDING_REVIEW"
+    },
+    {
+      "path": "app/sitemap.ts",
+      "ancestor": "d790b90e9ea68a5fa31ebcaf39bee75b532eaf6b",
+      "production": "ce6c0fd36bde4c0af6427d1e6afb7a0518f271bd",
+      "legacy": "e097d50b57e546869557858539181338a2515dbb",
+      "latest": "ce6c0fd36bde4c0af6427d1e6afb7a0518f271bd",
+      "decision": "KEEP_LATEST_PENDING_REVIEW"
+    },
+    {
+      "path": "audit/browser-release/check.mjs",
+      "ancestor": "ef7769105d7346a0deb91fef1e37202f7e21da47",
+      "production": "b15ae74bcbb0b3cd330c95d6eeeb578eb7bec842",
+      "legacy": "973413f68210630c1b7d765ebb5b03992d208f9c",
+      "latest": "b15ae74bcbb0b3cd330c95d6eeeb578eb7bec842",
+      "decision": "KEEP_LATEST_PENDING_REVIEW"
+    },
+    {
+      "path": "components/audience-page.tsx",
+      "ancestor": "a5db7502d0adc98ed2c2896c59342105a48013ee",
+      "production": "a5db7502d0adc98ed2c2896c59342105a48013ee",
+      "legacy": "f0af36eac71141f3312d6c9028990321580a840b",
+      "latest": "45782fa4aed2bb1c7a8a64499202822123033207",
+      "decision": "KEEP_LATEST_PENDING_REVIEW"
+    },
+    {
+      "path": "components/japanese-calendar-data.ts",
+      "ancestor": "3711bfa5317b4cd62b3e5cbd9428d14298535da8",
+      "production": "a43e9e0ebb400337497426ad053e09efe5309cd1",
+      "legacy": "efd954a8a4a672918102e1f5c6c47210d4e23d63",
+      "latest": "a43e9e0ebb400337497426ad053e09efe5309cd1",
+      "decision": "KEEP_LATEST_PENDING_REVIEW"
+    },
+    {
+      "path": "components/localized-payments.tsx",
+      "ancestor": "da13c7d5e6ba2cd4a14d6bfab4d48d21a1dd17e8",
+      "production": "653cc5350924263798d37d820cb1e03fc3b63c73",
+      "legacy": "93fcbd57953afb5739bb1879438bfe42f9602fcc",
+      "latest": "1aaa15c190ed621045552791c40b4402dcbf8f03",
+      "decision": "KEEP_LATEST_PENDING_REVIEW"
+    },
+    {
+      "path": "components/united-miyagi.tsx",
+      "ancestor": "82807922a60a9a9d7cd5a998ee333305eae50042",
+      "production": "801be9aaac34bb85b2c98dba33840630e305b2ac",
+      "legacy": "ad30c26770afd81e8c5602407e670026bb687989",
+      "latest": "801be9aaac34bb85b2c98dba33840630e305b2ac",
+      "decision": "KEEP_LATEST_PENDING_REVIEW"
+    },
+    {
+      "path": "docs/backbone-chiba-2027-release.md",
+      "ancestor": null,
+      "production": "68b7a83a08024c4920f646b8bbfaed91b98d8f60",
+      "legacy": "d2c014f32b5e8f608c01f863e1c09859f583a216",
+      "latest": "68b7a83a08024c4920f646b8bbfaed91b98d8f60",
+      "decision": "KEEP_LATEST_PENDING_REVIEW"
+    },
+    {
+      "path": "lib/public-content.ts",
+      "ancestor": "e2cfe92611616c1825874ffe9ca42f5397bcad60",
+      "production": "dabc471e144fe9b85625940ee9b5e142fff26632",
+      "legacy": "daa7d404deea1308e9ae6b2719ee8f2f086bdabd",
+      "latest": "dabc471e144fe9b85625940ee9b5e142fff26632",
+      "decision": "KEEP_LATEST_PENDING_REVIEW"
+    },
+    {
+      "path": "tests/saga-winter-earlybird.test.mjs",
+      "ancestor": "a8e417733bc6d223675739d2898d7e7f0ddf4523",
+      "production": "c1955e38cbb4cca997e20d794c17f7f0f41497dd",
+      "legacy": "c697545c6ad0dc6d2251a8ec6e2337aee60a9087",
+      "latest": "c1955e38cbb4cca997e20d794c17f7f0f41497dd",
+      "decision": "KEEP_LATEST_PENDING_REVIEW"
+    },
+    {
+      "path": "lib/rba-registration-directory.ts",
+      "ancestor": null,
+      "production": null,
+      "legacy": "cb87400d7e9e833b2d2ac5952f00265f3e4e23c8",
+      "latest": "1e327aa4cde88dde2ae88a8057e1f77b7d1535ec",
+      "decision": "KEEP_LATEST_PENDING_REVIEW"
+    }
+  ],
+  "kept_latest": [
+    "app/ja/events/torsten-loibl-online-clinic/share/page.tsx",
+    "app/ja/rtb/reserve/page.tsx",
+    "app/ko/events/torsten-loibl-online-clinic/page.tsx",
+    "app/zh-tw/events/torsten-loibl-online-clinic/page.tsx",
+    "components/aichi-clinic-fees.tsx",
+    "components/localized-torsten.tsx",
+    "components/okinawa-december-camp-callout.tsx",
+    "components/programme-data.ts",
+    "lib/okinawa-camp-pricing.ts",
+    "lib/sendai-u12-fee-copy.ts"
+  ],
+  "identical": [
+    ".github/workflows/rba-public-sitemap-audit.yml",
+    "app/api/backbone/chiba-2027/checkout/route.ts",
+    "app/api/backbone/chiba-2027/webhook/route.ts",
+    "app/backbone/backbone-experience.tsx",
+    "app/backbone/chiba/chiba-street.css",
+    "app/backbone/chiba/chiba-street.tsx",
+    "app/backbone/chiba/complete/page.tsx",
+    "app/backbone/chiba/page.tsx",
+    "app/backbone/page.tsx",
+    "app/ja/events/okinawa-unify-clinic-2026-12-21/page.module.css",
+    "app/ja/journal/coaches/page.tsx",
+    "app/ja/rtb/offers.ts",
+    "app/ja/rtb/page.tsx",
+    "app/ja/rtb/privacy/page.tsx",
+    "app/ja/rtb/sendai/page.tsx",
+    "app/ja/updates/page.tsx",
+    "app/journal/coaches/page.tsx",
+    "app/ko/journal/coaches/page.tsx",
+    "app/zh-tw/journal/coaches/page.tsx",
+    "components/localized-schedule.tsx",
+    "lib/backbone-chiba-2027.ts",
+    "lib/programme-ssot.ts",
+    "lib/rba-public-status.ts",
+    "public/unify-okinawa-profile-logo.svg",
+    "supabase/migrations/20261201023000_backbone_chiba_2027.sql",
+    "app/ja/registration/page.tsx"
+  ],
+  "limits": [
+    "No ref updates, CI runs, deployments, database migrations, or payment changes authorized by this commit.",
+    "All adopted files require build, security, transaction and regression tests.",
+    "Legacy PR 593/595 and other PR changes must be assessed independently; not implicitly merged.",
+    "Do not deploy before every mandatory release gate passes."
+  ]
+}

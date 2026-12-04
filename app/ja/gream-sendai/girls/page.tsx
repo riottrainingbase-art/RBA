@@ -64,7 +64,7 @@ export default function GreamSendaiGirlsPage() {
           <a href={formUrl} target="_blank" rel="noopener noreferrer" data-growth-id="gream-sendai-girls-hero-interest" style={button}>保護者から無料の参加相談をする ↗</a>
           <a href="#programme" style={{...button,background:"transparent",color:"#fff",borderColor:"#69777e"}}>指導方針を見る ↓</a>
         </div>
-        <p style={{fontSize:13,color:"#c2cdd1",lineHeight:1.8,margin:"21px 0 0"}}>2027年活動準備中／2027年度女子月会費は9,900円（税込）に決定。正式設立・活動日・定員・登録は未確定。無料相談だけで入団・費用は発生しません。</p>
+        <p style={{fontSize:13,color:"#c2cdd1",lineHeight:1.8,margin:"21px 0 0"}}>2027年活動準備中／2027年度女子月会費は9,900円（税込）に決定。正式設立・活動日・定員・登録は未確定です。無料相談だけで入団・費用は発生しません。</p>
       </div>
     </section>
     <section style={{padding:"26px max(20px,6vw)",background:"#e9edec",borderBottom:"1px solid "+line}}>

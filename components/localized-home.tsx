@@ -1,3 +1,5 @@
+import { HomeServiceEntry } from "./home-service-entry";
+import { GrowthClickTracking } from "./growth-click-tracking";
 import { RizehopeTeamEnquiry } from "./rizehope-team-enquiry";
 import { isTaipeiClinicUpcoming, taipeiClinicCopy, taipeiClinicPath } from "./taipei-clinic-data";
 import { SendaiCommunity } from "./sendai-community";
@@ -108,7 +110,7 @@ export function LocalizedHome({locale}:{locale:Locale}){
     </section>:null}
 
     {locale === "en" && <RizehopeTeamEnquiry />}
-    <PaidProgrammes locale={locale}/>
+    <GrowthClickTracking/><HomeServiceEntry locale={locale}/><PaidProgrammes locale={locale}/>
 
     {locale==="ja"?<section className="homecourt-product-preview section-pad">
       <div className="section-head">
@@ -133,7 +135,7 @@ export function LocalizedHome({locale}:{locale:Locale}){
     {locale!=="ja"&&torstenFeature}
     <CoachEducationLoop locale={locale}/>
 
-    {locale!=="ja" ? <section className="locale-routes section-pad"><div className="section-head"><div><p className="section-index">{c.routesLabel}</p><h2>{c.routesTitle}</h2></div><p>{c.routesCopy}</p></div><div className="locale-route-grid">{c.routes.map(([tag,title,page])=><a href={localePath(locale,page as LanguagePage)} key={tag}><span>{tag}</span><h3>{title}</h3><ArrowUpRight size={22}/></a>)}</div></section> : null}
+    {locale!=="ja" ? <section className="locale-routes section-pad"><div className="section-head"><div><p className="section-index">{c.routesLabel}</p><h2>{c.routesTitle}</h2></div><p>{c.routesCopy}</p></div><div className="locale-route-grid">{c.routes.map(([tag,title,page])=><a href={page==="international/japan-experience"?(locale==="zh-tw"?"/zh-tw/international/japan-experience":locale==="ko"?"/ko/international/japan-experience":"/international/japan-experience"):localePath(locale,page as LanguagePage)} key={tag}><span>{tag}</span><h3>{title}</h3><ArrowUpRight size={22}/></a>)}</div></section> : null}
 
     <section className="statement section-pad"><p className="section-index">{c.position}</p><div><h2>{c.positionTitle[0]}<br/>{c.positionTitle[1]}</h2><p>{c.positionCopy}</p><a className="text-link" href={localePath(locale,"approach")}>{c.readApproach}<ArrowRight size={16}/></a></div></section>
 

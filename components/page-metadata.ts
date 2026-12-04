@@ -56,10 +56,10 @@ const descriptions:Partial<Record<LanguagePage,Record<Locale,string>>>={
   ko:"D-HUB 지속 학습, Torsten Loibl 온라인 클리닉, 훈련 설계, LTAD, S&C와 국제 교류를 연결하는 RBA 코치 교육."
  },
  "d-hub":{
-  en:"D-HUB is RBA's continuous coach-development programme: 48 sessions a year connecting short online learning, court practice and reflection.",
-  ja:"D-HUBは年間48回。短時間のオンライン学習、現場での実践、振り返りをつなぐRBAの継続型指導者育成プログラムです。",
-  "zh-tw":"D-HUB全年48次，連結短時間線上學習、場上實踐與反思，是RBA的持續性教練培育計畫。",
-  ko:"D-HUB는 연간 48회, 짧은 온라인 학습과 현장 실천·성찰을 연결하는 RBA의 지속형 코치 교육 프로그램입니다."
+  en:"D-HUB is RBA's continuous coach-development programme: weekly Tuesday sessions (20:00–21:30 JST) connecting short online learning, court practice and reflection.",
+  ja:"D-HUBは毎週火曜20:00〜21:30。短時間のオンライン学習、現場での実践、振り返りをつなぐRBAの継続型指導者育成プログラムです。",
+  "zh-tw":"D-HUB每週二20:00–21:30，連結短時間線上學習、場上實踐與反思，是RBA的持續性教練培育計畫。",
+  ko:"D-HUB는 매주 화요일 20:00–21:30, 짧은 온라인 학습과 현장 실천·성찰을 연결하는 RBA의 지속형 코치 교육 프로그램입니다."
  },
  schedule:{
   en:"Find current RBA clinics, camps, 3x3, games, coach education and international opportunities by date, place and audience.",

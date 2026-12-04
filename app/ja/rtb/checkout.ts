@@ -1,12 +1,12 @@
 import "server-only";
 import { isApprovedRtbMerchant, verifiedRtbMonthlyUrl } from "./checkout-policy";
-import type { RtbPlan } from "./catalog";
+import { rtbMonthlyPlans, type RtbPlan } from "./catalog";
 import {rtbDataConfig} from "./data";
 type ApprovedTerms={url:string;cancelRule:string;startRule:string};
 export function approvedRtbTerms():ApprovedTerms|null{
  const url=process.env.RTB_APPROVED_TERMS_URL||"",cancelRule=process.env.RTB_APPROVED_CANCELLATION_TEXT?.trim()||"",startRule=process.env.RTB_APPROVED_SERVICE_START_TEXT?.trim()||"";
- if(process.env.RTB_CHECKOUT_ENABLED!=="true"||process.env.RTB_WEBHOOK_ENABLED!=="true"||process.env.RTB_WEBHOOK_READY!=="true"||!rtbDataConfig()||!(process.env.RTB_STRIPE_WEBHOOK_SECRET||"").startsWith("whsec_")||!cancelRule||!startRule)return null;
- try{const u=new URL(url);if(u.origin!=="https://riotbasketballacademy.com"||!u.pathname.startsWith("/ja/rtb/terms")||u.search||u.hash)return null;}catch{return null;}
+ if(process.env.RTB_TERMS_APPROVED!=="true"||process.env.RTB_CHECKOUT_ENABLED!=="true"||process.env.RTB_WEBHOOK_ENABLED!=="true"||process.env.RTB_WEBHOOK_READY!=="true"||!rtbDataConfig()||!(process.env.RTB_STRIPE_WEBHOOK_SECRET||"").startsWith("whsec_")||!cancelRule||!startRule)return null;
+ try{const u=new URL(url);if(u.origin!=="https://riotbasketballacademy.com"||u.pathname!=="/ja/rtb/terms"||u.search||u.hash)return null;}catch{return null;}
  return {url,cancelRule,startRule};
 }
 async function stripeGet<T>(path:string,key:string):Promise<T>{
@@ -17,7 +17,8 @@ async function stripeGet<T>(path:string,key:string):Promise<T>{
 export async function verifiedRtbCheckout(plan:RtbPlan):Promise<string|null>{
  if(!approvedRtbTerms()||process.env[plan.readyEnv]!=="true")return null;
  const accountId=process.env.RTB_STRIPE_ACCOUNT_ID||"",key=process.env.RTB_STRIPE_SECRET_KEY||"",linkId=process.env[plan.linkEnv]||"",priceId=process.env[plan.priceEnv]||"";
- if(process.env.RTB_BASE_PRICE_ID===process.env.RTB_PERFORMANCE_PRICE_ID||!isApprovedRtbMerchant(accountId)||!(/^(sk|rk)_live_/.test(key))||!/^plink_[a-zA-Z0-9]+$/.test(linkId)||!/^price_[a-zA-Z0-9]+$/.test(priceId))return null;
+ const prices=rtbMonthlyPlans.map(p=>process.env[p.priceEnv]).filter(Boolean);
+ if(prices.length!==new Set(prices).size||!isApprovedRtbMerchant(accountId)||!(/^(sk|rk)_live_/.test(key))||!/^plink_[a-zA-Z0-9]+$/.test(linkId)||!/^price_[a-zA-Z0-9]+$/.test(priceId))return null;
  try{
   const account=await stripeGet<{id:string;charges_enabled:boolean;details_submitted:boolean}>("account",key);
   if(account.id!==accountId||!account.charges_enabled||!account.details_submitted)return null;

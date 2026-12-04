@@ -7,7 +7,7 @@ import styles from "./services.module.css";
 export const metadata: Metadata = {
   title: "RBA公式サービス案内｜選手・指導者・チーム・企業",
   description: "Riot Basketball Academyの継続育成、指導者教育、チーム訪問、企業広告・企画協賛。料金と契約条件を混同せず、目的に合った公式窓口へご案内します。",
-  alternates: { canonical: "https://riotbasketballacademy.com/ja/services" },
+  alternates: { canonical: "https://riotbasketballacademy.com/ja/services", languages: {ja:"https://riotbasketballacademy.com/ja/services",en:"https://riotbasketballacademy.com/services","zh-Hant-TW":"https://riotbasketballacademy.com/zh-tw/services",ko:"https://riotbasketballacademy.com/ko/services"} },
   openGraph: {
     title: "RBAの学びと連携｜公式サービス案内",
     description: "選手・保護者、指導者、地域チーム、企業のためのRBA公式サービス。",
@@ -67,7 +67,7 @@ const plans = [
 
 export default function ServicesPage() {
   return (
-    <SiteFrame locale="ja">
+    <SiteFrame locale="ja" languagePage="services">
       <main className={styles.page}>
         <GrowthClickTracking />
         <section className={styles.hero}>
@@ -93,8 +93,8 @@ export default function ServicesPage() {
           <div className={styles.wrap}>
             <div className={styles.sectionIntro}>
               <p className={styles.kicker}>4 TYPES OF SUPPORT</p>
-              <h2>売るものを増やす前に、<br/>選びやすい状態をつくる。</h2>
-              <p>イベントの参加費、月額プログラム、訪問指導、企業広告をひとつの決済商品として扱いません。それぞれ既存の正規窓口・規約でお申し込みください。</p>
+              <h2>目的に合わせて、<br/>必要なサポートを選ぶ。</h2>
+              <p>選手の育成、指導者の学び、チームの練習づくり、企業との連携。目的に合うサービスの料金・提供内容・申込条件をご確認いただけます。</p>
             </div>
             <div className={styles.cards}>
               {plans.map(plan => (
@@ -109,6 +109,8 @@ export default function ServicesPage() {
                   <div className={styles.cardActions}>
                     <a data-growth-id={plan.primary.tracking} href={plan.primary.href} className={styles.primary}>{plan.primary.label} <span aria-hidden="true">→</span></a>
                     <a data-growth-id={plan.secondary.tracking} href={plan.secondary.href} className={styles.secondary}>{plan.secondary.label} <span aria-hidden="true">→</span></a>
+                    {plan.id === "teams" && <a data-growth-id="growth-services-team-continuous" href="/ja/services/advanced#new-programmes" className={styles.secondary}>継続育成・複数回の指導を相談する <span aria-hidden="true">→</span></a>}
+                    {plan.id === "teams" && <a data-growth-id="growth-services-japan-experience" href="/ja/international/japan-experience" className={styles.secondary}>海外団体の来日・交流を相談する <span aria-hidden="true">→</span></a>}
                   </div>
                 </article>
               ))}

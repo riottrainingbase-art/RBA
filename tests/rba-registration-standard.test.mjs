@@ -1,0 +1,126 @@
+import assert from "node:assert/strict";
+import {test} from "node:test";
+import {readFileSync,existsSync} from "node:fs";
+import {registrationEntries, visibleRegistrationEntries, isRegistrationEntryVisible} from "../lib/rba-registration-directory.ts";
+import {getShizugawaHostedCheckout} from "../lib/miyagi-united-payments.ts";
+const read=p=>readFileSync(new URL(p,import.meta.url),"utf8");
+test("directory contains unique canonical internal entry points, not payment URLs",()=>{
+ assert.equal(new Set(registrationEntries.map(e=>e.id)).size,registrationEntries.length);
+ for(const e of registrationEntries)assert.match(e.href,/^\/ja\//);
+ assert.equal(registrationEntries.find(e=>e.id==="rizehope").mode,"review");
+ assert.equal(registrationEntries.find(e=>e.id==="shizugawa").mode,"review");
+ assert.ok(!visibleRegistrationEntries(Date.parse("2026-12-30T00:00:00+09:00")).some(e=>e.id==="saga"));
+});
+test("old individual checkout is blocked and camp requires affirmative reconciliation",()=>{
+ const api=read("../app/api/commerce/miyagi-united-checkout/route.ts");
+ assert.match(api,/if\(programme==="rizehope"\)return fail/);
+ const page=read("../app/ja/events/shizugawa-united-2027/payment/page.tsx");
+ assert.match(page,/前金12,400円/);assert.match(page,/前金11,000円/);
+ assert.doesNotMatch(page,/miyagi-united-checkout/);
+ assert.equal(getShizugawaHostedCheckout(new Date("2026-12-01T00:00:00+09:00"),{}).open,false);
+ assert.equal(getShizugawaHostedCheckout(new Date("2026-12-01T00:00:00+09:00"),{SHIZUGAWA_HOSTED_CHECKOUT_RECONCILED:"true"}).open,true);
+});
+test("public entrances point at directory and Saga listing does not offer legacy payment",()=>{
+ for(const path of ["../app/ja/links/page.tsx","../app/ja/schedule/page.tsx","../components/localized-payments.tsx"])assert.match(read(path),/\/ja\/registration/);
+ assert.match(read("../components/localized-payments.tsx"),/if\(id==="saga-fukuoka"\)return/);
+ assert.doesNotMatch(read("../components/japanese-calendar-data.ts"),/申込後すぐStripe決済/);
+});
+
+test("all canonical entries resolve to source routes including the active BACKBONE page",()=>{
+ assert.equal(registrationEntries.length,24);
+ for(const entry of registrationEntries){const route=entry.href.split("#")[0];assert.ok(existsSync(new URL("../app"+route+"/page.tsx",import.meta.url)),entry.id);}
+ const page=read("../app/ja/events/backbone-chiba-2027-round1/page.tsx");
+ assert.match(page,/263337712679063/);assert.match(page,/希望登録は無料/);assert.doesNotMatch(page,/buy\.stripe\.com/);assert.match(page,/if\(chibaPaymentsEnabled\(\)\)redirect\("\/backbone\/chiba#entry"\)/);
+ assert.doesNotMatch(read("../app/backbone/chiba/page.tsx"),/docs\.google\.com\/forms/);
+});
+test("Saga return does not assume a payment or expose guardian details",()=>{
+ const route=read("../app/api/clinics/saga-winter-20261228/checkout/route.ts");
+ const page=read("../app/ja/saga/complete/page.tsx");
+ assert.match(route,/session_id=\{CHECKOUT_SESSION_ID\}/);
+ assert.match(page,/\.select\("status,payment_review_required,refunded_amount"\)\.eq\("stripe_session_id",session\)/);
+ assert.match(page,/data\?\.status==="paid"/);
+ assert.match(page,/再決済しないでください/);
+ assert.doesNotMatch(page,/SiteFrame|GrowthClickTracking/);
+});
+
+test("BACKBONE directory and event page share the same JST visibility cutoff",()=>{
+ assert.equal(isRegistrationEntryVisible("backbone",Date.parse("2027-02-21T08:59:59+09:00")),true);
+ assert.equal(isRegistrationEntryVisible("backbone",Date.parse("2027-02-21T09:00:00+09:00")),false);
+ assert.match(read("../app/ja/events/backbone-chiba-2027-round1/page.tsx"),/isRegistrationEntryVisible\("backbone"\)/);
+ assert.equal(isRegistrationEntryVisible("unknown"),false);
+});
+
+test("legacy and expired reservations cannot silently release inventory",()=>{
+ const sql=read("../docs/saga-direct-checkout-db-review.sql");
+ const route=read("../app/api/clinics/saga-winter-20261228/checkout/route.ts");
+ assert.match(sql,/saga_winter_legacy_holds/);
+ assert.match(sql,/release_approved_at is null/);
+ assert.match(sql,/if not exists\(select 1 from public.saga_winter_cutover where id and ready\)/);
+ assert.match(sql,/\)\)>=25/);
+ assert.match(route,/cutoverError\|\|!cutover\?\.ready/);
+ assert.doesNotMatch(route,/guardian_phone:/);
+});
+test("refund and dispute events require individual review without seat release",()=>{
+ const hook=read("../app/api/clinics/saga-winter-20261228/webhook/route.ts");
+ const page=read("../app/ja/saga/complete/page.tsx");
+ assert.match(hook,/charge\.refunded/);assert.match(hook,/charge\.dispute\.created/);
+ assert.match(hook,/payment_review_required:true/);assert.match(hook,/stripe_charge_id:verifiedChargeId/);
+ assert.doesNotMatch(hook,/release_approved_at:/);
+ assert.match(page,/data\?\.status==="paid"&&!review/);
+});
+
+test("Saga accepts dedicated production credentials without altering shared RTB or RBA keys",()=>{
+ const checkout=read("../app/api/clinics/saga-winter-20261228/checkout/route.ts");
+ const hook=read("../app/api/clinics/saga-winter-20261228/webhook/route.ts");
+ const server=read("../lib/saga-winter-server.ts");
+ const gate=read("../lib/saga-winter-2026.ts");
+ for(const source of [checkout,hook]){assert.match(source,/process\.env\.SAGA_STRIPE_SECRET_KEY\|\|process\.env\.STRIPE_SECRET_KEY/);assert.ok(source.includes("/^(rk|sk)_live_/"));}
+ assert.match(server,/SAGA_SUPABASE_SECRET_KEY\|\|process\.env\.SUPABASE_SERVICE_ROLE_KEY/);
+ assert.match(gate,/env\.SAGA_SUPABASE_SECRET_KEY\|\|env\.SUPABASE_SERVICE_ROLE_KEY/);
+});
+
+
+test("Saga checkout handoff prevents repeated submit and distinguishes existing applications",()=>{
+ const picker=read("../components/saga-registration-picker.tsx");
+ assert.match(picker,/submitLock\.current=true/);
+ assert.match(picker,/event\.preventDefault\(\)/);
+ assert.match(picker,/disabled=\{submitting\}/);
+ assert.match(picker,/aria-busy=\{submitting\}/);
+ assert.match(picker,/既存の申込・決済を確認する/);
+ assert.match(picker,/addEventListener\("pageshow",reset\)/);
+});
+
+
+test("Saga webhook reconciles current state and routes late verified payments to manual review",()=>{
+ const hook=read("../app/api/clinics/saga-winter-20261228/webhook/route.ts");
+ assert.match(hook,/stripe\.checkout\.sessions\.retrieve\(notifiedSession\.id\)/);
+ assert.match(hook,/stripe\.charges\.retrieve\(chargeId\)/);
+ assert.match(hook,/session\.status==="complete"&&session\.payment_status==="paid"/);
+ assert.match(hook,/latePaymentReview\|\|row\.status!=="open"/);
+ assert.match(hook,/Date\.parse\(sagaWinterEarlybird\.endsAt\)/);
+ assert.match(hook,/save_failed_or_concurrent_update/);
+ assert.doesNotMatch(hook,/release_approved_at:/);
+});
+
+test("Nago has one canonical directory entry and closes at its published JST cutoff",()=>{const entry=registrationEntries.find(e=>e.id==="nago");assert.equal(entry.href,"/ja/events/okinawa-unify-clinic-2026-12-21#entry");assert.equal(entry.until,"2026-12-21T18:00:00+09:00");assert.ok(isRegistrationEntryVisible("nago",Date.parse("2026-12-21T17:59:59+09:00")));assert.equal(isRegistrationEntryVisible("nago",Date.parse(entry.until)),false);});
+
+
+test("BACKBONE calendar and registration directory route to the same gated event",()=>{
+ const entry=registrationEntries.find(e=>e.id==="backbone");
+ assert.equal(entry.mode,"event");assert.equal(entry.href,"/ja/events/backbone-chiba-2027-round1");
+ const calendar=read("../components/japanese-calendar-data.ts").split("\n").find(line=>line.includes('event("backbone-chiba-2027"'));
+ assert.ok(calendar);assert.match(calendar,/6,600円（税込）/);assert.match(calendar,/定員60名/);assert.match(calendar,/infoOnly:false/);assert.ok(calendar.includes(entry.href));assert.doesNotMatch(calendar,/決済受付中|正式料金確認中/);
+});
+
+
+test("BACKBONE canonical page keeps free interest available only before the cutoff when payment is closed",()=>{
+ const page=read("../app/backbone/chiba/page.tsx");
+ const street=read("../app/backbone/chiba/chiba-street.tsx");
+ const gate=read("../lib/backbone-chiba-2027.ts");
+ assert.match(page,/interestOpen=\{chibaInterestOpen\(\)\}/);
+ assert.match(street,/interestOpen&&<a[^>]*href="https:\/\/form\.jotform\.com\/263337712679063"/);
+ assert.match(street,/送信して決済へ/);
+ assert.match(street,/参加確約ではありません/);
+ assert.match(gate,/chibaInterestOpen\(now=Date\.now\(\)\)/);
+ assert.match(gate,/2027-02-21T09:00:00\+09:00/);
+});
