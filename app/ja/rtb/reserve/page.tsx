@@ -14,7 +14,7 @@ const choices=[
  {id:"sendai-day",title:"BASKETBALL PERFORMANCE DAY",sub:"小学3年生〜中学3年生のS&C体験",price:"3,300円 / 約60分（税込）",detail:"男女・所属チーム不問。保護者同意と担当者・定員・日時の確認後に予約確定します。",href:"https://form.jotform.com/263340333776054",cta:"体験の希望日時を送る"},
  {id:"athlete",title:"ATHLETE DEVELOPMENT",sub:"競技者・学生・保護者",price:"内容・料金を個別に案内",detail:"バスケットボール選手の身体能力開発。未成年は保護者の同意が必要です。",href:rtbForms.athlete,cta:"競技者・学生の体験を申し込む"},
  {id:"assessment",title:"ASSESSMENT / ONLINE",sub:"評価・遠隔指導の相談",price:"個別案内",detail:"競技、練習量、運動経験、希望する指導方法を確認します。",href:rtbForms.assessment,cta:"評価・オンライン指導を相談する"},
- {id:"small",title:"SMALL GROUP",sub:"少人数トレーニング",price:"月2回 7,700円 / 月4回 13,200円 / 月8回 24,200円（税込）",detail:"スタッフ対応曜日を含め希望枠を登録。開講・担当者・正式契約条件を確認してから課金します。",href:rtbForms.small,cta:"少人数クラスの希望を送る"},
+ {id:"small",title:"SMALL GROUP",sub:"少人数トレーニング",price:"月2回 7,700円 / 月4回 13,200円 / 月8回 24,200円（税込・予定）",detail:"スタッフ対応曜日を含めた希望登録です。成人・育成年代の受入対象、定員、担当者、正式料金・契約条件は個別に確認します。送信だけでは課金されません。",href:rtbForms.small,cta:"少人数クラスの希望を送る"},
  {id:"team",title:"TEAM PERFORMANCE",sub:"学校・クラブ・チーム",price:"初回60分 16,500円（税込）",detail:"TEAM MOVEMENT CHECK＋ウォームアップ改善。実施地域・交通費などの追加費用は契約前にご確認ください。",href:rtbForms.team,cta:"チームS&Cを申し込む"},
  {id:"corporate",title:"CORPORATE PERFORMANCE",sub:"企業・団体",price:"個別見積",detail:"従業員の運動支援や団体の身体づくりを相談できます。",href:rtbForms.corporate,cta:"法人・団体の相談"},
 ] as const;
