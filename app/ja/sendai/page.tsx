@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { SiteFrame } from "@/components/site-frame";
 import { GrowthClickTracking } from "@/components/growth-click-tracking";
+import { programmeSsot } from "@/lib/programme-ssot";
+import { sendaiU12FeeCopy } from "@/lib/sendai-u12-fee-copy";
+const u12Fees=sendaiU12FeeCopy(programmeSsot["sendai-u12-school"]);
 
 const pageUrl = "https://riotbasketballacademy.com/ja/sendai";
 const schoolForm = "https://form.jotform.com/263053122067044";
@@ -22,7 +25,7 @@ const routes = [
   {
     tag:"U12 / SCHOOL", title:"小学生のスクール", who:"小学生・今のチームに所属したまま",
     info:"茂庭台小学校を基本会場に、金曜18:00〜19:30・月3回を基本として調整中。",
-    cost:"11月の新規案内：月7,700円／入会金10,000円。12月以降は月8,900円・入会金11,500円を予定。",
+    cost:u12Fees.ja,
     status:"体験日・会場の使用条件は個別確認",
     url:"/ja/u12-school", cta:"U12の詳細を見る"
   },

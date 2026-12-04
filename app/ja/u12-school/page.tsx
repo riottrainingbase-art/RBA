@@ -1,17 +1,20 @@
 import type { Metadata } from "next";
 import { SiteFrame } from "@/components/site-frame";
 import { GrowthClickTracking } from "@/components/growth-click-tracking";
+import { programmeSsot } from "@/lib/programme-ssot";
+import { sendaiU12FeeCopy } from "@/lib/sendai-u12-fee-copy";
+const u12Fees=sendaiU12FeeCopy(programmeSsot["sendai-u12-school"]);
 
 const url = "https://riotbasketballacademy.com/ja/u12-school";
 const inquiry = "mailto:riot.training.base@gmail.com?subject=RBA%20%E4%BB%99%E5%8F%B0U12%20%E8%8C%82%E5%BA%AD%E5%8F%B0%E3%82%B9%E3%82%AF%E3%83%BC%E3%83%AB%E4%BD%93%E9%A8%93%E7%9B%B8%E8%AB%87";
 
 export const metadata: Metadata = {
   title: "仙台U12バスケットボールスクール｜茂庭台小学校｜RBA",
-  description: "Riot Basketball Academyが仙台市太白区・茂庭台小学校で準備するU12バスケットボールスクール。小学生向け。原則金曜日18:00〜19:30、月3回を基本とします。入会金10,000円・月会費7,700円。具体的な開催日と体験条件は調整中です。",
+  description: "Riot Basketball Academyが仙台市太白区・茂庭台小学校で準備するU12バスケットボールスクール。小学生向け。原則金曜日18:00〜19:30、月3回を基本とします。具体的な開催日と体験条件は調整中です。"+u12Fees.ja+"",
   alternates: { canonical: url },
   openGraph: {
     title: "RBA 仙台U12スクール｜茂庭台小学校",
-    description: "仙台市太白区・茂庭台小学校を候補に調整中。金曜18:00〜19:30（月3回）を基本に計画。入会金10,000円、月額7,700円。体験日・開始時期は個別にご案内します。",
+    description: "仙台市太白区・茂庭台小学校を候補に調整中。金曜18:00〜19:30（月3回）を基本に計画。体験日・開始時期は個別にご案内します。"+u12Fees.ja+"",
     url,
     siteName: "Riot Basketball Academy",
     type: "website",
@@ -43,11 +46,11 @@ export default function SendaiU12SchoolPage() {
             ["会場候補","茂庭台小学校（宮城県仙台市太白区）／利用条件を確認中"],
             ["対象","U12年代の小学生（小学5年生も対象）"],
             ["基本スケジュール","原則金曜日 18:00〜19:30（月3回を基本）"],
-            ["会費","2026年11月30日までの新規受付：入会金10,000円／月額7,700円。2026年12月1日以降の新規入会：入会金11,500円／月額8,900円（税込）。既存会員は契約に従い別途案内"],
+            ["会費",u12Fees.ja],
             ["開催状況","具体的な開催日・体験受付の条件は調整中"],
           ].map(([label,value])=><article key={label} style={{padding:24,background:"#fff",border:"1px solid #d8dfe7"}}><p style={{fontSize:12,color:"#526278",fontWeight:800,margin:"0 0 12px"}}>{label}</p><p style={{fontSize:17,fontWeight:700,lineHeight:1.65,margin:0}}>{value}</p></article>)}
         </div>
-        <p style={{lineHeight:1.85,color:"#536174",marginTop:24}}>基本の活動枠は金曜日18:00〜19:30を計画しています。会場の利用許可や学校行事・体育館の条件により変更・見送りとなる可能性があります。具体的な開催日・体験受入れ・開始時期は確認中です。2026年12月1日以降の新規入会料金は入会金11,500円・月額8,900円（税込）を予定しています。既存会員の月会費を自動的に変更するものではありません。決済システムに新料金が反映されるまでは新規の決済を行わず、受入れ確定後に案内する正式な料金と契約条件をご確認ください。</p>
+        <p style={{lineHeight:1.85,color:"#536174",marginTop:24}}>基本の活動枠は金曜日18:00〜19:30を計画しています。会場の利用許可や学校行事・体育館の条件により変更・見送りとなる可能性があります。具体的な開催日・体験受入れ・開始時期は確認中です。{u12Fees.ja}決済システムに新料金が反映されるまでは新規の決済を行わず、受入れ確定後に案内する正式な料金と契約条件をご確認ください。</p>
       </div>
     </section>
     <section style={{padding:"clamp(44px,7vw,84px) 6vw",background:"#fff",color:"#10233f"}}>

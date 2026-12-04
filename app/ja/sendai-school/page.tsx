@@ -2,6 +2,9 @@ import type {Metadata} from "next";
 import {SiteFrame} from "@/components/site-frame";
 import {GrowthClickTracking} from "@/components/growth-click-tracking";
 import styles from "./school-growth.module.css";
+import { programmeSsot } from "@/lib/programme-ssot";
+import { sendaiU12FeeCopy } from "@/lib/sendai-u12-fee-copy";
+const u12Fees=sendaiU12FeeCopy(programmeSsot["sendai-u12-school"]);
 
 export const metadata:Metadata={
   title:"仙台U12・U15バスケットボールスクール｜体験・参加相談｜RBA",
@@ -26,7 +29,7 @@ const questions = [
   ["小学6年生はどこへ相談すればいいですか？", "U12とU15 SKILL UPのどちらが適しているか、学年・経験・通える曜日からご相談ください。クラブチームへの入団を検討する場合はGREAM仙台の別窓口をご案内します。"],
   ["体験は無料ですか？", "このページの相談フォームの送信は無料です。実際の体験参加費、体験日、受入可否はRBAからご案内するまで未確定です。"],
   ["いつ、どこで活動していますか？", "U12は茂庭台小学校を会場候補とし、金曜18:00〜19:30・月3回を基本に調整中です。U15 SKILL UPは木曜18:00〜19:30・月3回を基本に計画しています。いずれもRBAの活動として利用できる会場と正式な体験日を確認した後にご案内します。"],
-  ["月謝と入会金はどこで確認できますか？", "U12は11月30日までの新規入会で入会金10,000円・月7,700円、12月1日以降の新規入会で入会金11,500円・月8,900円（税込）の案内です。U15 SKILL UPは入会金5,500円・月7,700円（税込）。受入条件と正式な適用額を体験後に書面でご案内します。"],
+  ["月謝と入会金はどこで確認できますか？", "U12："+u12Fees.ja+" U15 SKILL UPは入会金5,500円・月7,700円（税込）。受入条件と正式な適用額を体験後に書面でご案内します。"],
   ["経験が浅くても大丈夫ですか？", "ご相談いただけます。学年だけでなく、経験や運動状況、所属チームの練習負担を確認し、無理のない参加方法を一緒に検討します。"],
   ["子ども本人だけで申し込めますか？", "安全管理と連絡のため、フォームは保護者など成人の方からお送りください。選手本人の詳しい健康情報を最初の相談フォームへ記載する必要はありません。"],
 ] as const;
@@ -84,7 +87,7 @@ export default function SendaiSchoolPage(){
               <dl style={{fontSize:15,lineHeight:1.8,display:"grid",gridTemplateColumns:"84px 1fr",gap:"9px 13px",margin:"20px 0 25px"}}>
                 <dt style={{fontWeight:800}}>予定会場</dt><dd style={{margin:0}}>茂庭台小学校（太白区）</dd>
                 <dt style={{fontWeight:800}}>基本曜日</dt><dd style={{margin:0}}>金曜18:00〜19:30／月3回を基本</dd>
-                <dt style={{fontWeight:800}}>料金</dt><dd style={{margin:0}}>11/30までの新規入会：入会金10,000円・月7,700円／12/1以降の新規入会：入会金11,500円・月8,900円（税込）。適用条件は個別案内。</dd>
+                <dt style={{fontWeight:800}}>料金</dt><dd style={{margin:0}}>{u12Fees.ja}</dd>
                 <dt style={{fontWeight:800}}>受付状況</dt><dd style={{margin:0}}>定期開催日・体験受入条件を調整中</dd>
               </dl>
               <a href={intake} target="_blank" rel="noopener noreferrer" data-growth-id="sendai-school-u12-interest" style={basicButton}>U12の体験を相談 →</a>
