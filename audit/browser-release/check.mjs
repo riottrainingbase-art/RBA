@@ -79,7 +79,7 @@ try{
         if(summary.brokenImages)issues.push("broken local images");
         if(errors.length)issues.push("client runtime error");
         if(path.startsWith("/ja/rtb")&&summary.eventPayments!==0)issues.push("RTB checkout exposed in anonymous offline audit");
-        if(path==="/ja"&&(summary.entryCount!==6||summary.entryColumns!==(viewport.width<=340?1:viewport.width<=700?2:3)||summary.entrySizes.some(h=>h<48)))issues.push("homepage choice grid or touch target regression");
+        if(path==="/ja"&&(summary.entryCount!==7||summary.entryColumns!==(viewport.width<=340?1:viewport.width<=700?2:3)||summary.entrySizes.some(h=>h<48)))issues.push("homepage choice grid or touch target regression");
         if(/^(?:\/(?:ja|zh-tw|ko))?\/international$/.test(path)&&(summary.pathwayCount!==5||!summary.pathwaysBeforeVisit||summary.pathwaySizes.some(h=>h<48)))issues.push("international pathway order or touch target regression");
         if(path==="/ja/saga"&&(summary.h1!==1||!summary.eventRoot||!pickerPassed||summary.eventPayments!==0||summary.eventPaymentSizes.some(h=>h<44)||!summary.eventEntryBeforeHistory||!summary.eventHistoryClosed))issues.push("Saga event-first registration layout or touch target regression");
         if(path==="/ja/international/rizehope-japan-2027"&&(summary.h1!==1||!summary.eventRoot||summary.eventPayments!==2||summary.eventPaymentSizes.some(h=>h<44)||summary.eventChoiceCount!==3||summary.eventChoiceSizes.some(h=>h<44)))issues.push("RIZEHOPE audience navigation or payment touch target regression");

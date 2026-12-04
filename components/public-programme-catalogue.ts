@@ -105,7 +105,7 @@ export function publicProgrammeCatalogue(locale:Locale,now=new Date()):CalendarP
     place:t("Toyota, Aichi (venue announced later)","愛知県豊田市（会場後日案内）","愛知縣豐田市（場地日後公佈）","아이치현 도요타시 (장소는 추후 안내)"),
     audience:t("U12 / U15 · 50 places","U12・U15・定員50名","U12・U15・名額50名","U12·U15 · 정원 50명"),
     price:t(`Half day ${jpy(aichiFee("half",now.getTime()))} / Full day ${jpy(aichiFee("full",now.getTime()))}${aichiEarly?" (early rate until 31 Jan JST)":" (regular rate)"}`,(jp.find(p=>p.id==="aichi-2027")?.price[1]??""),`半日 ${jpy(aichiFee("half",now.getTime()))}／全日 ${jpy(aichiFee("full",now.getTime()))}${aichiEarly?"（早鳥至1月31日）":""}`,`반일 ${jpy(aichiFee("half",now.getTime()))} / 종일 ${jpy(aichiFee("full",now.getTime()))}${aichiEarly?" (1월 31일까지 얼리버드)":""}`),
-    payment:t("Early pricing until 31 Jan. See the official event page (Japanese) for the current registration status.","早割1/31まで。正式受付状況は公式ページで確認。","早鳥至1月31日。正式受理狀況請參閱官方頁面（日文）。","얼리버드는 1월 31일까지. 접수 현황은 공식 페이지(일본어)에서 확인하세요."),
+    payment:aichiEarly?t("Early pricing until 31 Jan. See the official event page (Japanese) for the current registration status.","早割1/31まで。正式受付状況は公式ページで確認。","早鳥至1月31日。正式受理狀況請參閱官方頁面（日文）。","얼리버드는 1월 31일까지. 접수 현황은 공식 페이지(일본어)에서 확인하세요."):t("Regular pricing. Check current registration before paying.","通常料金・受付状況は公式ページで確認。","一般費用，付款前請確認報名狀態。","정상 요금. 결제 전 접수 상태를 확인하세요."),
     japaneseInfoPath:undefined
   });
   localized("shizugawa-2027",{
@@ -122,8 +122,8 @@ export function publicProgrammeCatalogue(locale:Locale,now=new Date()):CalendarP
     date:t("21 Feb 2027, 9:00–16:00","2月21日（日）9:00〜16:00","2027年2月21日 9:00–16:00","2027년 2월 21일 9:00~16:00"),
     place:t("Kozaki Junior High School Gym, Chiba","神崎町立神崎中学校体育館","神崎町立神崎中學校體育館","고자키 중학교 체육관"),
     audience:t("Grades 1–9, individual entries","小1〜中3（男女）・個人参加","小1至國3・個人參加","초1~중3 · 개인 참가"),
-    price:t(`Previous fee ${jpy(6600)} (tax incl.); official fee being confirmed`,`前回基準6,600円（税込）・正式料金確認中`,`上次費用 ${jpy(6600)}（含稅）；正式費用確認中`,`전회 기준 ${jpy(6600)} (세금 포함) · 공식 요금 확인 중`),
-    payment:t("Morning development clinic and afternoon 3x3. Official registration and payment are being prepared.","午前育成クリニック、午後3×3。正式募集・決済は準備中。","上午培育課程、下午3x3。正式招募・付款準備中。","오전 육성 클리닉, 오후 3x3. 공식 모집·결제는 준비 중입니다."),
+    price:t(`${jpy(6600)} (tax included); paid registration in preparation`,`6,600円（税込）・正式申込・決済準備中`,`費用 ${jpy(6600)}（含稅）；正式報名付款準備中`,`참가비 ${jpy(6600)} (세금 포함) · 공식 신청·결제 준비 중`),
+    payment:t("Morning development clinic and afternoon 3x3. Free interest registration only; no paid registration or guaranteed place yet.","午前育成クリニック、午後3×3。現在は無料希望登録のみ。正式申込・決済は準備中。","上午培育課程、下午3x3。目前僅免費意向登記，不保證名額；正式付款準備中。","오전 육성 클리닉, 오후 3x3. 현재 무료 참가 희망 등록만 가능하며 참가 확정·결제는 아직입니다."),
     japaneseInfoPath:undefined
   });
   const rizehope=getProgrammeSsot("rizehope-2027");
@@ -133,7 +133,7 @@ export function publicProgrammeCatalogue(locale:Locale,now=new Date()):CalendarP
     place:t("Shibata Town Gymnasium, Miyagi","宮城県・柴田町総合体育館","宮城縣・柴田町綜合體育館","미야기현 시바타초 종합체육관"),
     audience:t("U12 teams (Japan & overseas) and individual players","国内・海外U12チーム／東北の小学6年生","國內・海外U12球隊／個人球員","국내·해외 U12 팀 / 개인 선수"),
     price:t("Japan teams: JPY 66,000 total / JPY 33,000 deposit. Tohoku grade-6 individual: see current domestic rate. Overseas teams: individual written quotation.",(jp.find(p=>p.id==="rizehope-2027")?.price[1]??""),"日本球隊總額66,000日圓／訂金33,000日圓；東北小六個人請確認現行國內費用。海外球隊個別書面報價。","일본 팀 총 66,000엔 / 계약금 33,000엔. 도호쿠 초6 개인은 국내 요금 확인. 해외 팀은 개별 서면 견적."),
-    payment:t("Domestic teams and individuals: deposit guidance follows screening. Overseas teams: confirmed in writing individually.","国内・個人は審査・条件確認後に前金案内。海外は個別書面で確認。","國內・個人於審查後另行通知訂金。海外球隊以書面個別確認。","국내·개인은 심사 후 계약금을 안내합니다. 해외 팀은 서면으로 개별 확인합니다."),
+    payment:t("Japan teams and eligible domestic individuals: application and conditional deposit on the Japanese official page; final admission follows review. Overseas teams: individual written terms before payment. Do not pay twice.","国内チーム・個人は申込と前金決済を一画面で受付。正式参加は審査後。海外は個別書面で確認。","日本球隊及符合資格的國內個人可於日文官方頁報名並支付附條件訂金，審查後才正式確認。海外球隊先確認書面條件。勿重複付款。","국내 팀·자격을 갖춘 개인은 일본어 공식 페이지에서 신청과 조건부 계약금을 결제할 수 있으며, 심사 후 확정됩니다. 해외 팀은 서면 조건을 먼저 확인합니다."),
     applicationUrl:"/international/rizehope-japan-2027",japaneseInfoPath:undefined
   });
   localized("kobe-guam-u14-2027",{

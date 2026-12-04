@@ -1,13 +1,16 @@
 import Stripe from "stripe";
 import { NextResponse } from "next/server";
-import { sagaAllOffers, sagaWinterGrades, sagaWinterEarlybird, isSagaWinterEarlybirdOpen, isSagaDirectCheckoutOpen, sagaCapacity } from "@/lib/saga-winter-2026";
+import { sagaAllOffers, sagaWinterGrades, sagaWinterEarlybird, isSagaWinterEarlybirdOpen, isSagaDirectCheckoutOpen, sagaCapacity, sagaEntryMode } from "@/lib/saga-winter-2026";
 import { sagaAdmin } from "@/lib/saga-winter-server";
 export const dynamic = "force-dynamic";
 const site = "https://riotbasketballacademy.com";
 const headers = {"Cache-Control":"private, no-store","Content-Type":"text/plain; charset=utf-8","Referrer-Policy":"no-referrer"};
 const fail = (message:string,status:number) => new NextResponse(message,{status,headers});
-export async function GET(){return fail("申込フォームからお手続きください。",405);}
+function redirectToApplication(){const response=NextResponse.redirect(`${site}/ja/saga#entry`,303);response.headers.set("Cache-Control","private, no-store");response.headers.set("Referrer-Policy","no-referrer");return response;}
+export async function GET(){return sagaEntryMode()==="manual"?redirectToApplication():fail("申込フォームからお手続きください。",405);}
 export async function POST(request:Request){
+  if(sagaEntryMode()==="manual")return redirectToApplication();
+  if(!isSagaDirectCheckoutOpen())return fail("現在、オンライン即時決済は準備中です。公式ページから受付方法をご確認ください。",503);
   if(request.headers.get("origin")!==new URL(request.url).origin) return fail("不正なアクセスです。",403);
   if(!request.headers.get("content-type")?.startsWith("application/x-www-form-urlencoded")) return fail("フォーム形式を確認してください。",415);
   if(Number(request.headers.get("content-length")||0)>8192) return fail("入力内容が長すぎます。",413);
