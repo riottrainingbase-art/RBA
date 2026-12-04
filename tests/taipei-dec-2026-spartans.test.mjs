@@ -24,7 +24,9 @@ test("SPARTANS solely owns event enquiry; no RBA payment link",()=>{
  assert.match(overview,/hbl\.tw\/line/);
  assert.doesNotMatch(page,/book\.stripe\.com|riot\.training\.base@gmail\.com/i);
  assert.doesNotMatch(form,/book\.stripe\.com|riot\.training\.base@gmail\.com/i);
- assert.match(page,/NOT confirmed for this special RBA clinic/);
+ assert.match(page,/NT\$1,150 per session/);
+ assert.match(page,/https:\/\/spartans\.tw\/ma/);
+ assert.doesNotMatch(page,/www\.spartans\.tw\/en\/payment|NOT confirmed for this special RBA clinic/);
  assert.match(page,/NT\$1,150/);
 });
 test("Three-language routes have dedicated URLs",()=>{
@@ -39,7 +41,20 @@ test("Three-language routes have dedicated URLs",()=>{
 });
 test("No unconfirmed December payment or registration claim",()=>{
  assert.doesNotMatch(page,/checkout: {enabled: true}/);
- assert.match(page,/special RBA clinic/);
+ assert.match(page,/Follow SPARTANS’ event-specific registration/);
  assert.match(form,/not a confirmed booking or payment/);
  assert.match(page,/SPARTANS/);
+});
+
+test("December 1 organizer announcement removes obsolete intake and price uncertainty",()=>{
+ assert.match(page,/date:"2026-12-11"[^\n]+soldOut:true,capacity:null/);
+ assert.match(page,/date:"2026-12-12"[^\n]+soldOut:false,capacity:20/);
+ assert.match(page,/date:"2026-12-13"[^\n]+soldOut:false,capacity:15/);
+ assert.doesNotMatch(form,/value: "2026-12-11"/);
+ assert.match(form,/min=\{7\} max=\{15\}/);
+ assert.match(form,/!choices\.some\(x=>x\.value===day\)/);
+ assert.match(source,/天母は満員/);
+ assert.match(source,/Tianmu is SOLD OUT/);
+ assert.match(source,/天母已額滿/);
+ assert.match(source,/톈무는 매진/);
 });
