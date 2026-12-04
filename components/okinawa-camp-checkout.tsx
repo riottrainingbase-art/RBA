@@ -1,6 +1,6 @@
 "use client";
 
-import { OKINAWA_RESIDENT_CHECKOUT_URLS, OKINAWA_DOMESTIC_CHECKOUT_URLS } from "@/lib/okinawa-camp-registration";
+import { OKINAWA_RESIDENT_CHECKOUT_URLS, OKINAWA_DOMESTIC_CHECKOUT_URLS, OKINAWA_DOMESTIC_APPLICATION_URL } from "@/lib/okinawa-camp-registration";
 
 import { useEffect, useState } from "react";
 import { OKINAWA_CAMP_LOGISTICS_COPY } from "@/lib/okinawa-camp-logistics";
@@ -68,7 +68,7 @@ export function OkinawaCampCheckout() {
   }
 
   return <div className={styles.flow}><section className={styles.step}><h2>{OKINAWA_CAMP_LOGISTICS_COPY.ja.status}</h2><p>{OKINAWA_CAMP_LOGISTICS_COPY.ja.summary}</p><p>{OKINAWA_CAMP_LOGISTICS_COPY.ja.departure}</p></section>
-    <section className={styles.step} aria-labelledby="choose-plan"><p className={styles.stepNumber}>01 / 参加窓口・プランを選ぶ</p><h2 id="choose-plan">参加方法を選んでください</h2>
+    <section className={styles.step} aria-labelledby="choose-plan"><p className={styles.stepNumber}>01 / 参加窓口・プランを選ぶ</p><h2 id="choose-plan">参加方法を選んでください</h2><aside className={styles.notice} aria-label="電話番号入力でお困りの方"><h3>電話番号の入力でお困りの方へ</h3><p>日本国内の電話番号は、例：090-1234-5678 または 09012345678 の形式でお試しください。入力エラーが続く場合は、メールで参加希望をお知らせください。RBAが個別に申込内容・お支払い状況を確認します。</p><p><a href={OKINAWA_DOMESTIC_APPLICATION_URL}>RBAにメールで参加を相談する →</a></p><p className={styles.note}>メール送信のみで参加確定・決済にはなりません。すでにお支払い済みの場合は再決済しないでください。</p></aside>
       <div className={styles.fields}>
         <label>参加窓口<select value={residence} onChange={e => { resetQuote(Boolean(e.target.value)); if (e.target.value !== "other") setPlayers(1); setResidence(e.target.value as CampChoice["residence"] | ""); }}><option value="">選択してください</option><option value="okinawa">沖縄県民割引（日本円・RBA受付）</option><option value="japan">沖縄県外から国内参加（RBA受付）</option><option value="other">海外から参加（海外参加者向け料金）</option></select></label>
         <label>宿泊<select value={String(housing)} onChange={e => { resetQuote(Boolean(residence)); setHousing(e.target.value === "true"); }}><option value="true">宿泊・食事付き（2泊）</option><option value="false">宿泊なし（通い）</option></select></label>
