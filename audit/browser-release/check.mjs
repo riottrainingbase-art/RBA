@@ -6,8 +6,10 @@ const { chromium } = await import(pathToFileURL(resolve(process.env.RBA_BROWSER_
 const base = new URL("http://127.0.0.1:3100");
 const locales = ["", "/ja", "/zh-tw", "/ko"];
 const leagueRoutes=locales.map(l=>l+"/events/chiba-development-league-2027-01-24");
+const overseasRoutes=locales.map(l=>l+"/international/overseas");
 const routes = [
   ...leagueRoutes,
+  ...overseasRoutes,
   ...locales.flatMap(l=>[l||"/",l+"/international",l+"/international/japan-experience",l+"/international/partner-with-us",l+"/international/japan-court-exchange",l+"/schedule",l+"/opportunities",l+"/my-homecourt"]),
   "/ja/rtb","/ja/rtb/sendai","/ja/rtb/pricing","/ja/rtb/reserve","/ja/rtb/membership","/ja/rtb/payment","/ja/rtb/account","/ja/rtb/staff-console","/ja/rtb/privacy",
   "/backbone","/backbone/chiba","/ja/clinic-request","/ja/d-hub","/ja/d-hub/coaches","/d-hub","/ja/united","/ja/store","/ja/payments",
@@ -15,7 +17,7 @@ const routes = [
   "/ja/events/kagoshima-clinic-2026-11-29","/international/rizehope-japan-2027","/ja/saga","/ja/international/rizehope-japan-2027"
 ];
 const focusedRoutes=["/backbone","/backbone/chiba","/ja/rtb","/ja/rtb/sendai","/ja/rtb/pricing","/ja/rtb/reserve","/ja/rtb/membership","/ja/rtb/payment","/ja/rtb/account","/ja/rtb/staff-console","/ja","/ja/international","/ja/international/japan-experience","/ja/schedule","/ja/opportunities","/ja/d-hub","/ja/d-hub/coaches","/d-hub","/ja/saga","/ja/international/rizehope-japan-2027"];
-focusedRoutes.push(...leagueRoutes);
+focusedRoutes.push(...leagueRoutes,...overseasRoutes);
 const screenshotDir=process.env.RBA_VISUAL_PREVIEW_DIR;
 if(screenshotDir)await mkdir(screenshotDir,{recursive:true});
 const browser = await chromium.launch({headless:true});
@@ -24,7 +26,8 @@ try{
   for(const [device,viewport,activeRoutes] of [["desktop",{width:1440,height:900},routes],["mobile",{width:390,height:844},routes],["compact",{width:320,height:720},focusedRoutes],["tablet",{width:768,height:1024},focusedRoutes]]){
     const context=await browser.newContext({viewport,serviceWorkers:"block"});
     // This is a local anonymous rendering check. Do not contact external
-    // services, initiate checkout, submit forms or execute API mutations.
+    // services, initiate checkout, submit data or execute API mutations.
+    // The overseas draft interaction is entirely local; never follow a mailto link.
     await context.route("**/*", route=>{
       const request=route.request(),u=new URL(request.url());
       if(u.origin!==base.origin || !["GET","HEAD"].includes(request.method()) || u.pathname.startsWith("/api/") || /\/(?:checkout|signout|callback)(?:\/|$)/.test(u.pathname))return route.abort();
@@ -109,6 +112,41 @@ try{
           if(summary.h1!==1||await page.locator("#entry").count()!==1||formCount!==(open?1:0))issues.push("Chiba league registration state or heading regression");
           if(await page.locator('#entry a[href^="https://buy.stripe.com/"],#entry a[href^="https://book.stripe.com/"],#entry a[href^="/api/commerce/checkout"]').count())issues.push("Chiba league unapproved direct payment link");
           if(open&&formCount===1&&(await form.boundingBox())?.height<44)issues.push("Chiba league form touch target");
+        }
+        if(overseasRoutes.includes(path)){
+          const root=page.locator("#overseas-recruitment");
+          const enquiry=root.locator("#overseas-enquiry");
+          const form=enquiry.locator("form");
+          const programme=form.locator('select[name="programme"]');
+          const button=form.locator('button[type="submit"]');
+          const duplicate=form.locator('input[type="checkbox"]:not([name])');
+          const adult=form.locator('input[name="adult"]');
+          if(summary.h1!==1||await root.count()!==1||await form.count()!==1)issues.push("overseas hub or enquiry missing");
+          if(summary.canonical!=="https://riotbasketballacademy.com"+path)issues.push("overseas canonical mismatch");
+          if(await root.locator('a[href*="stripe.com"],a[href*="263207310187047"],a[href^="/api/"]').count())issues.push("overseas premature or legacy payment / registration link");
+          if(await programme.locator('option[value="korea-iyibs-2027"]').count()!==0)issues.push("closed IYIBS selectable");
+          if(await programme.locator("option").count()!==4)issues.push("overseas enquiry options incomplete");
+          if(await adult.getAttribute("required")===null)issues.push("adult confirmation missing");
+          await programme.selectOption("penang-camp-planning");
+          await form.locator('select[name="role"]').selectOption("guardian");
+          await form.locator('select[name="age"]').selectOption("U12");
+          await form.locator('input[name="count"]').fill("2");
+          await duplicate.check();
+          if(await button.isEnabled())issues.push("duplicate enquiry should be blocked");
+          await duplicate.uncheck();
+          await adult.check();
+          await button.click();
+          const draft=enquiry.locator('a[href^="mailto:riot.training.base@gmail.com?subject="]');
+          if(await draft.count()!==1)issues.push("local enquiry draft missing");
+          else {
+            const uri=decodeURIComponent(await draft.getAttribute("href")||"");
+            if(!uri.includes("penang-camp-planning")||!uri.includes("Estimated participants: 2")||!uri.includes("not a booking or registration"))issues.push("overseas draft mismatch");
+          }
+          await duplicate.check();
+          if(await draft.count()!==0||await button.isEnabled())issues.push("existing enquiry did not clear draft");
+          await duplicate.uncheck();
+          await adult.uncheck();
+          // The draft button is deliberately not followed by any network request.
         }
         if(summary.tentativeCtas)issues.push("tentative event incorrectly labelled as application");
         if(screenshotDir&&["desktop","mobile"].includes(device)&&focusedRoutes.includes(path)&&response?.status()===200){

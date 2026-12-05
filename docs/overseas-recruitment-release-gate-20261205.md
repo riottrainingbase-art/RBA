@@ -7,7 +7,7 @@ Status: HOLD. This is a development candidate, not a production release or autho
 - Four dedicated localized routes, canonical/hreflang metadata, sitemap entry and compact links from existing International and Opportunities pages; shared content and responsive intake UI.
 - Free enquiry draft on device, programme allowlist, adult confirmation, prior-enquiry suppression, role/age/count/month and limited optional notes. Explicitly no transmission, persistence, registration or charge; the adult sender uses their email app. No sensitive child data requested.
 - Existing IYIBS listing corrected across Japanese calendar and multilingual catalogue; excluded from opportunity discovery.
-- Source and functional regression tests wired to the existing Preflight QA.
+- Source and functional regression tests wired to the existing Preflight QA. Dedicated four-language pages are included in desktop, mobile, compact and tablet browser checks. Local form interactions verify the closed programme is not selectable, duplicate warning blocks drafting, adult confirmation is required and the draft clears when prior registration is selected; no mail is sent or data submitted by the browser test.
 ## Production and formal sales gates (not completed)
 - Confirm host, dates, eligibility, capacity, venue, supervision, safeguarding, emergency plan, insurance and organiser approval.
 - Confirm qualified travel provider, contract boundaries, legal and consumer disclosures; obtain separate written programme fee and cancellation terms.
