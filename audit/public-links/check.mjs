@@ -1,8 +1,11 @@
 import { parseArgs } from "node:util";
-const {values}=parseArgs({options:{base:{type:"string",default:"https://riotbasketballacademy.com"},external:{type:"boolean",default:false},"sitemap-only":{type:"boolean",default:false}}});
+const {values}=parseArgs({options:{base:{type:"string",default:"https://riotbasketballacademy.com"},external:{type:"boolean",default:false},"sitemap-only":{type:"boolean",default:false},"offline-fixture":{type:"boolean",default:false}}});
 const base=new URL(values.base);
 if(base.protocol!=="https:"&&!(base.protocol==="http:"&&["localhost","127.0.0.1"].includes(base.hostname)))throw new Error("Use an HTTPS site or local preview.");
 const canonical="https://riotbasketballacademy.com";
+if(values["offline-fixture"]&&!["127.0.0.1","localhost"].includes(base.hostname))throw new Error("Offline fixture classification is restricted to loopback.");
+const localCmsSlugs=new Set(["/ja/journal/coach-one-theme-per-session","/ja/journal/spacing-is-a-relationship","/ja/journal/timeout-questions-not-orders","/ja/journal/playing-time-is-experience"]);
+function fixtureDependency(r){if(!values["offline-fixture"])return null;const p=new URL(r.url).pathname;if(r.status===500&&(/^\/(?:(?:ja|ko|zh-tw)\/)?my-homecourt\/app(?:\/|$)/.test(p)||/^\/(?:ja\/)?d-hub\/(?:coaches\/member|players\/member|member|access-request)$/.test(p)))return "authentication-backend-required";if(r.status===404&&localCmsSlugs.has(p))return "published-CMS-record-required";return null;}
 const sameSite=url=>url.origin===base.origin||url.origin===canonical;
 const normalize=url=>{const u=new URL(url,base);if(sameSite(u)){u.protocol=base.protocol;u.host=base.host;}return u;};
 const decode=s=>s.replace(/&(?:amp|quot|apos|lt|gt|#\d+|#x[0-9a-f]+);/gi,m=>{const c={amp:"&",quot:'"',apos:"'",lt:"<",gt:">"}[m.slice(1,-1)];if(c)return c;const n=m.slice(1,-1);if(n.startsWith("#")){const v=n[1].toLowerCase()==="x"?parseInt(n.slice(2),16):parseInt(n.slice(1),10);if(Number.isInteger(v)&&v>=0&&v<=0x10ffff)return String.fromCodePoint(v);}return m;});
@@ -71,7 +74,8 @@ for(let wave=0;wave<12;wave++){
 }
 const failures=[],authRequired=[],externalResults=[],metadataWarnings=[];
 for(const r of visited.values())if(r.status===200&&seeds.some(s=>stripHash(s)===r.url)){if(!r.title)metadataWarnings.push({type:"missing-title",url:r.url});if(!r.canonicalHref)metadataWarnings.push({type:"missing-canonical",url:r.url});}
-for(const r of visited.values())if(r.status!==200)failures.push({type:"HTTP",url:r.url,status:r.status});
+const fixtureDeferred=[];
+for(const r of visited.values())if(r.status!==200){const reason=fixtureDependency(r);if(reason)fixtureDeferred.push({url:r.url,status:r.status,reason});else failures.push({type:"HTTP",url:r.url,status:r.status});}
 for(const e of edges){
  if(!e.hash||e.hash.startsWith("#:~:"))continue;
  const r=visited.get(e.target);if(!r||r.status!==200)continue;
@@ -83,6 +87,6 @@ const paymentExcluded=[...externalUrls].filter(url=>paymentHost(new URL(url)));
 if(values.external)await runPool([...externalUrls].filter(url=>!paymentHost(new URL(url))),fetchPage,r=>externalResults.push({url:r.url,status:r.status,title:r.title,final:r.final}),4);
 for(const r of externalResults)if([404,410].includes(r.status))failures.push({type:"external-http",url:r.url,status:r.status});
 const unvisited=[...pending].filter(url=>!visited.has(url));
-const result={base:base.origin,sitemap:seeds.length,checked:visited.size,unvisited,links:edges.length,externalDiscovered:externalUrls.size,externalChecked:externalResults.length,externalResults,paymentExcluded,excluded:[...excluded],authRequired,metadataWarnings,deferredRedirects:[...visited.values()].filter(r=>r.deferredRedirect).map(r=>({url:r.url,destination:r.deferredRedirect})),failures};
+const result={base:base.origin,sitemap:seeds.length,checked:visited.size,unvisited,links:edges.length,externalDiscovered:externalUrls.size,externalChecked:externalResults.length,externalResults,paymentExcluded,excluded:[...excluded],authRequired,metadataWarnings,fixtureDeferred,deferredRedirects:[...visited.values()].filter(r=>r.deferredRedirect).map(r=>({url:r.url,destination:r.deferredRedirect})),failures};
 console.log(JSON.stringify(result,null,2));
 if(failures.length||unvisited.length)process.exitCode=1;
