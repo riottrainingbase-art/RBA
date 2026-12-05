@@ -133,3 +133,21 @@ test("December 5 confirmed facts stay consistent across the affected public surf
  }
  assert.doesNotMatch(root("definitive-content/en/d-hub.html"),/One regular online clinic per month|Regular monthly online clinic/);
 });
+
+test("D-HUB unified join is explicitly gated and checks price, consent, identity and membership before checkout",()=>{
+ const join=root("app/ja/d-hub/join/page.tsx");
+ assert.match(join,/RBA_DHUB_NATIVE_JOIN_ENABLED==="true"/);
+ for(const required of ["terms","new_member","adult"])assert.ok(join.includes('fd.get("'+required+'")!=="yes"'));
+ assert.match(join,/programmeSsot\.dhub\.fees!\.monthly/);
+ assert.match(join,/rba-application-gateway/);
+ assert.match(join,/rba-checkout-gateway/);
+ assert.match(join,/user\.email_confirmed_at/);
+ assert.match(join,/u\.searchParams\.get\("client_reference_id"\)===subjectId/);
+ assert.match(join,/payment\.decision!=="allowed"/);
+ assert.match(join,/robots:\{index:false,follow:false\}/);
+ const gateway=root("supabase/functions/rba-checkout-gateway/index.ts");
+ for(const guard of ["dhub_guardian_required","dhub_gream_access_included","dhub_membership_already_active","dhub_access_review_pending","subscription_already_active","legacy_membership_check_failed"])assert.ok(gateway.includes(guard),guard);
+ assert.match(gateway,/\.eq\("email_normalized",email\)/);
+ assert.match(gateway,/\.contains\("alternate_emails",\[email\]\)/);
+ assert.match(root("audit/browser-release/check.mjs"),/audit\/public-links\/check\.mjs/);
+});
