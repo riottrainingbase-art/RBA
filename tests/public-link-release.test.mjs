@@ -43,3 +43,24 @@ test("public link checker deduplicates links, catches missing anchors, and skips
     assert.equal(apiCalls,0);
   }finally{await new Promise(resolve=>server.close(resolve));}
 });
+
+test("read-only crawler never follows checkout URLs or external redirects", async()=>{
+ let forbidden=0;
+ const server=createServer((req,res)=>{
+  if(req.url==="/sitemap.xml"){res.setHeader("Content-Type","application/xml");res.end("<urlset><url><loc>https://riotbasketballacademy.com/</loc></url></urlset>");return;}
+  if(req.url==="/"){res.setHeader("Content-Type","text/html");res.end('<a href="/event/checkout">Do not pay</a><a href="/go">Redirect</a><a href="https://buy.stripe.com/example">External pay</a>');return;}
+  if(req.url==="/go"){res.writeHead(302,{Location:"/event/checkout"});res.end();return;}
+  if(req.url==="/event/checkout"){forbidden++;res.end("must not request");return;}
+  res.statusCode=404;res.end();
+ });
+ await new Promise(resolve=>server.listen(0,"127.0.0.1",resolve));
+ try{
+  const base="http://127.0.0.1:"+server.address().port;
+  const result=await exec(process.execPath,[checker,"--base",base]).catch(e=>e);
+  const data=JSON.parse(result.stdout);
+  assert.equal(forbidden,0);
+  assert.equal(data.deferredRedirects.length,1);
+  assert.equal(data.paymentExcluded.length,1);
+  assert.ok(data.excluded.some(x=>x.endsWith("/event/checkout")));
+ }finally{await new Promise(resolve=>server.close(resolve));}
+});
