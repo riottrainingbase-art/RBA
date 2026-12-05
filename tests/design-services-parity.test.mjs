@@ -26,3 +26,15 @@ test("every language switch has a real page or an explicitly labelled localized 
  assert.match(frame,/localizedEquivalent\(lang,languagePage\)!==languagePage/);
  assert.match(frame,/aria-label=\{languageSwitchLabel\(lang,languagePage\)\}/);
 });
+
+test("shared UX uses accessible action colours and preserves programme identity",()=>{
+ const layout=root("app/layout.tsx"),css=root("app/rba-ux-consistency.css"),legacy=root("public/rba-definitive/assets/platform-mobile-v8.css");
+ assert.match(layout,/import "\.\/rba-ux-consistency\.css"/);
+ assert.match(css,/--rba-target-size:48px/);assert.match(css,/html:lang\(ja\)/);assert.match(css,/font-size:16px;min-height:48px/);assert.match(css,/safe-area-inset-bottom/);assert.match(css,/:focus-visible/);assert.match(css,/prefers-reduced-motion/);
+ assert.match(legacy,/\.definitive-static \.btn\.fill[^\{]*\{background:#A64A12;color:#fff/);
+ const lum=hex=>hex.match(/../g).map(v=>parseInt(v,16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((sum,v,i)=>sum+v*[.2126,.7152,.0722][i],0);
+ for(const [fg,bg] of [["FFFFFF","A64A12"],["FFFFFF","843B0E"],["121110","F5F2EA"],["343330","F5F2EA"],["50514D","FFFFFF"]]){const a=lum(fg),b=lum(bg);assert.ok((Math.max(a,b)+.05)/(Math.min(a,b)+.05)>=4.5,fg+"/"+bg);}
+ const calendar=root("components/japanese-event-calendar.tsx");assert.doesNotMatch(calendar,/#2454D8|#1944B9/);assert.match(calendar,/bg-emerald-100/);assert.match(calendar,/bg-amber-100/);assert.match(calendar,/参加希望を無料で登録する/);
+ assert.match(root("components/programme-brand-chooser.module.css"),/\[data-brand=backbone\][^\{]*\{[^}]*#d9ff32/i);
+ assert.match(root("audit/browser-release/check.mjs"),/shared control text contrast below 4.5:1/);
+});
