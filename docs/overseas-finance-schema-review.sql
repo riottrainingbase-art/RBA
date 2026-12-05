@@ -14,9 +14,13 @@ create table public.rba_overseas_finance_quotes_v1(
  approved_at timestamptz,
  terms_version text not null check(length(trim(terms_version)) between 1 and 80),
  accepted_terms_at timestamptz,
+ balance_approval_ref text check(balance_approval_ref is null or length(trim(balance_approval_ref)) between 1 and 240),
+ balance_approved_at timestamptz,
+ check((balance_approval_ref is null)=(balance_approved_at is null)),
  status text not null default 'draft' check(status in ('draft','approved','superseded','cancelled')),
  created_at timestamptz not null default now(),
  unique(interest_id,version),
+ unique(id,interest_id),
  check(status<>'approved' or (approval_ref is not null and approved_at is not null and accepted_terms_at is not null
    and evidence ?& array['host','dates','venue','eligibility','capacity','supervision','safeguarding','emergency','insurance','travel_contract','written_terms','guardian_consent','prior_payments']
    and not (evidence @> '{"host":null}'::jsonb)
@@ -42,7 +46,9 @@ create table public.rba_overseas_finance_quotes_v1(
 create unique index rba_overseas_one_approved_quote_v1 on public.rba_overseas_finance_quotes_v1(interest_id) where status='approved';
 create table public.rba_overseas_finance_receipts_v1(
  id uuid primary key default gen_random_uuid(),
- quote_id uuid not null references public.rba_overseas_finance_quotes_v1(id),
+ quote_id uuid not null,
+ interest_id uuid not null,
+ foreign key(quote_id,interest_id) references public.rba_overseas_finance_quotes_v1(id,interest_id),
  stage text not null check(stage in ('deposit','balance')),
  stripe_account text not null check(stripe_account='acct_1UGdxZRXDnnSs6XN'),
  payment_intent text not null unique check(payment_intent ~ '^pi_[A-Za-z0-9]+$'),
@@ -52,7 +58,7 @@ create table public.rba_overseas_finance_receipts_v1(
  -- Explicit human verification; an API event alone does not constitute admission.
  verification_ref text not null check(length(trim(verification_ref)) between 1 and 240),
  verified_at timestamptz not null default now(),
- unique(quote_id,stage)
+ unique(quote_id,stage), unique(interest_id,stage)
 );
 alter table public.rba_overseas_finance_quotes_v1 enable row level security;
 alter table public.rba_overseas_finance_receipts_v1 enable row level security;
@@ -63,8 +69,9 @@ revoke all on public.rba_overseas_finance_quotes_v1,public.rba_overseas_finance_
 create function public.rba_overseas_record_verified_receipt_v1(
  p_quote uuid,p_stage text,p_account text,p_intent text,p_session text,p_amount integer,p_currency text,p_verification text
 ) returns text language plpgsql security invoker set search_path='' as $$
-declare q public.rba_overseas_finance_quotes_v1%rowtype;
-declare old_receipt public.rba_overseas_finance_receipts_v1%rowtype;
+declare
+ q public.rba_overseas_finance_quotes_v1%rowtype;
+ old_receipt public.rba_overseas_finance_receipts_v1%rowtype;
 begin
  select * into q from public.rba_overseas_finance_quotes_v1 where id=p_quote for update;
  if not found or q.status<>'approved' then return 'not_approved'; end if;
@@ -80,15 +87,42 @@ begin
   if old_receipt.quote_id=p_quote and old_receipt.stage=p_stage and old_receipt.payment_intent=p_intent and old_receipt.checkout_session=p_session and old_receipt.amount_jpy=p_amount then return 'existing'; end if;
   return 'conflict';
  end if;
+ if exists(select 1 from public.rba_overseas_finance_receipts_v1 where interest_id=q.interest_id and quote_id<>p_quote) then return 'quote_conflict'; end if;
  if p_stage='balance' and not exists(select 1 from public.rba_overseas_finance_receipts_v1 where quote_id=p_quote and stage='deposit') then return 'deposit_required'; end if;
- insert into public.rba_overseas_finance_receipts_v1(quote_id,stage,stripe_account,payment_intent,checkout_session,amount_jpy,currency,verification_ref)
- values(p_quote,p_stage,p_account,p_intent,p_session,p_amount,p_currency,p_verification)
+ if p_stage='balance' and (q.balance_approved_at is null or q.balance_approval_ref is null) then return 'balance_not_approved'; end if;
+ insert into public.rba_overseas_finance_receipts_v1(quote_id,interest_id,stage,stripe_account,payment_intent,checkout_session,amount_jpy,currency,verification_ref)
+ values(p_quote,q.interest_id,p_stage,p_account,p_intent,p_session,p_amount,p_currency,p_verification)
  on conflict do nothing;
  if not found then return 'conflict'; end if;
  return 'recorded';
 end;
 $$;
 revoke all on function public.rba_overseas_record_verified_receipt_v1(uuid,text,text,text,text,integer,text,text) from public,anon,authenticated,service_role;
+-- Once any receipt is recorded, a quote's financial identity and accepted
+-- contract evidence are immutable. Corrections/refunds need a distinct ledger.
+create function public.rba_overseas_lock_paid_quote_v1() returns trigger
+language plpgsql security invoker set search_path='' as $
+begin
+ if exists(select 1 from public.rba_overseas_finance_receipts_v1 where quote_id=old.id) then
+  if tg_op='DELETE' then raise exception 'paid quote cannot be deleted'; end if;
+  if row(new.id,new.interest_id,new.version,new.total_jpy,new.evidence,new.approval_ref,new.approved_at,new.terms_version,new.accepted_terms_at)
+     is distinct from row(old.id,old.interest_id,old.version,old.total_jpy,old.evidence,old.approval_ref,old.approved_at,old.terms_version,old.accepted_terms_at)
+    then raise exception 'paid quote cannot be altered'; end if;
+  if old.balance_approved_at is not null and row(new.balance_approval_ref,new.balance_approved_at) is distinct from row(old.balance_approval_ref,old.balance_approved_at)
+    then raise exception 'balance release cannot be overwritten'; end if;
+ end if;
+ if tg_op='DELETE' then return old; end if;
+ return new;
+end;
+$;
+revoke all on function public.rba_overseas_lock_paid_quote_v1() from public,anon,authenticated,service_role;
+create trigger rba_overseas_lock_paid_quote_v1 before update or delete on public.rba_overseas_finance_quotes_v1 for each row execute function public.rba_overseas_lock_paid_quote_v1();
+create function public.rba_overseas_immutable_receipt_v1() returns trigger
+language plpgsql security invoker set search_path='' as $
+begin raise exception 'verified receipt is immutable; use separate correction review'; end;
+$;
+revoke all on function public.rba_overseas_immutable_receipt_v1() from public,anon,authenticated,service_role;
+create trigger rba_overseas_immutable_receipt_v1 before update or delete on public.rba_overseas_finance_receipts_v1 for each row execute function public.rba_overseas_immutable_receipt_v1();
 -- No customer confirmation is sent or implied. Finance correction/refund/dispute and
 -- final admission must use a separately approved workflow. Do not mutate old receipts.
 commit;

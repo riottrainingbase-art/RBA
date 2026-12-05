@@ -24,7 +24,23 @@ do $$declare q uuid:='00000000-0000-4000-8000-000000000012';begin
  if public.rba_overseas_record_verified_receipt_v1(q,'deposit','acct_1UGdxZRXDnnSs6XN','pi_fixtureDeposit','cs_live_fixtureDeposit',25001,'jpy','fixture')<>'recorded' then raise exception 'deposit failed'; end if;
  if public.rba_overseas_record_verified_receipt_v1(q,'deposit','acct_1UGdxZRXDnnSs6XN','pi_fixtureDeposit','cs_live_fixtureDeposit',25001,'jpy','fixture')<>'existing' then raise exception 'idempotency failed'; end if;
  if public.rba_overseas_record_verified_receipt_v1(q,'deposit','acct_1UGdxZRXDnnSs6XN','pi_fixtureOther','cs_live_fixtureOther',25001,'jpy','fixture')<>'conflict' then raise exception 'double deposit accepted'; end if;
+ if public.rba_overseas_record_verified_receipt_v1(q,'balance','acct_1UGdxZRXDnnSs6XN','pi_fixtureBalance','cs_live_fixtureBalance',25000,'jpy','fixture')<>'balance_not_approved' then raise exception 'balance without approval'; end if;
+ begin
+  update public.rba_overseas_finance_quotes_v1 set total_jpy=51000 where id=q;
+  raise exception 'paid quote was mutable';
+ exception when raise_exception then if sqlerrm<>'paid quote cannot be altered' then raise; end if; end;
+ update public.rba_overseas_finance_quotes_v1 set balance_approval_ref='fixture-release',balance_approved_at=now() where id=q;
  if public.rba_overseas_record_verified_receipt_v1(q,'balance','acct_1UGdxZRXDnnSs6XN','pi_fixtureBalance','cs_live_fixtureBalance',25000,'jpy','fixture')<>'recorded' then raise exception 'balance failed'; end if;
+ begin
+  delete from public.rba_overseas_finance_receipts_v1 where quote_id=q;
+  raise exception 'receipt was deletable';
+ exception when raise_exception then if sqlerrm<>'verified receipt is immutable; use separate correction review' then raise; end if; end;
+ -- Simulate a superseded quote after receipt; the replacement cannot restart collection.
+ update public.rba_overseas_finance_quotes_v1 set status='superseded' where id=q;
+ insert into public.rba_overseas_finance_quotes_v1(id,interest_id,version,total_jpy,evidence,terms_version,approval_ref,approved_at,accepted_terms_at,status)
+ select '00000000-0000-4000-8000-000000000013',interest_id,'fixture-v2',total_jpy,evidence,terms_version,'fixture-revision',now(),now(),'approved'
+ from public.rba_overseas_finance_quotes_v1 where id=q;
+ if public.rba_overseas_record_verified_receipt_v1('00000000-0000-4000-8000-000000000013','deposit','acct_1UGdxZRXDnnSs6XN','pi_fixtureRestart','cs_live_fixtureRestart',25001,'jpy','fixture')<>'quote_conflict' then raise exception 'replacement restarted deposit'; end if;
  if (select sum(amount_jpy) from public.rba_overseas_finance_receipts_v1 where quote_id=q)<>50001 then raise exception 'total mismatch'; end if;
  if (select status from public.rba_overseas_interests_v1 where id='00000000-0000-4000-8000-000000000010')<>'review' then raise exception 'admission incorrectly changed'; end if;
 end$$;
