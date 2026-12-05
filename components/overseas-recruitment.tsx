@@ -1,9 +1,12 @@
 import { ArrowRight } from "lucide-react";
 import { type Locale, localePath } from "./site-frame";
 import styles from "./international-pathways.module.css";
+import intakeStyles from "./overseas-recruitment.module.css";
+import { OverseasEnquiryForm } from "./overseas-enquiry-form";
+import { isOverseasEnquiryOpen, type OverseasProgrammeId } from "@/lib/overseas-enquiry";
 
 type Text = Record<Locale, string>;
-type Candidate = { id: string; title: Text; date: Text; description: Text; status: Text; subject: string };
+type Candidate = { id: OverseasProgrammeId; title: Text; date: Text; description: Text; status: Text; subject: string };
 const t = (ja:string,en:string,zh:string,ko:string):Text => ({ja,en,"zh-tw":zh,ko});
 const c = {
  title:t("海外遠征・海外キャンプ","Overseas tours & camps","海外遠征與訓練營","해외 원정 및 캠프"),
@@ -21,17 +24,31 @@ const c = {
  travel:t("航空券・宿泊・移動などの旅行サービスは必要な資格を有する事業者との契約区分を確認します。RBAの指導・大会参加費とは区別します。","Flights, accommodation and transfers must be arranged under the appropriate contracts with qualified travel providers. These are separate from RBA coaching and event fees.","航班、住宿與交通須確認由合資格旅遊業者依適當契約安排，並與RBA指導及賽事費用分開。","항공편, 숙박 및 이동은 자격을 갖춘 여행 사업자와의 적절한 계약을 확인하며 RBA 지도·대회 비용과 구분합니다."),
  details:t("開催予定一覧へ","View programme calendar","查看活動日程","프로그램 일정 보기")
 };
+const closed=t("今回の遠征受付終了","This tour is closed","本次遠征已停止受理","이번 원정 접수 종료");
+const details=t("海外遠征・海外キャンプの詳細へ","Explore overseas tours & camps","查看海外遠征與訓練營","해외 원정 및 캠프 상세보기");
 const candidates: Candidate[] = [
- {id:"korea-iyibs-2027",title:t("韓国・仁川 IYIBS 国際大会","Incheon IYIBS tournament, Korea","韓國仁川 IYIBS 國際賽","인천 IYIBS 국제대회"),date:t("2027年1月28〜31日（遠征候補）","28–31 Jan 2027 (travel candidate)","2027年1月28–31日（遠征候選）","2027년 1월 28–31일(원정 후보)"),description:t("U15男子（予定）。大会1月29〜31日。出場・渡航条件は未確定。","Boys U15 (planned). Tournament 29–31 Jan; entry and travel conditions unconfirmed.","U15男子（預定）。比賽1月29–31日；參賽及旅行條件未確認。","U15 남자(예정). 대회 1월 29–31일, 참가 및 여행 조건 미확정."),status:c.status,subject:"Incheon IYIBS 2027"},
+ {id:"korea-iyibs-2027",title:t("韓国・仁川 IYIBS 国際大会","Incheon IYIBS tournament, Korea","韓國仁川 IYIBS 國際賽","인천 IYIBS 국제대회"),date:t("2027年1月29〜31日（大会日程）","29–31 Jan 2027 (event dates)","2027年1月29–31日（賽事日期）","2027년 1월 29–31일(대회 일정)"),description:t("RBAの参加調整期限（12月4日）を経過し、仮枠・ホテル確保は解除済み。今回の新規受付・決済は行いません。","The RBA decision deadline (4 Dec) has passed; provisional places and hotel holds were released. No new registration or payment for this tour.","RBA參加決定期限（12月4日）已過，暫留名額及飯店已解除。本次不接受新報名或付款。","RBA 참가 결정 기한(12월 4일)이 지나 임시 참가 자리와 호텔 확보가 해제되었습니다. 이번 원정의 신규 신청 및 결제를 받지 않습니다."),status:closed,subject:"Incheon IYIBS 2027"},
+ {id:"korea-future-exchange",title:t("韓国・今後の日韓育成交流","Korea · future youth development exchange","韓國・未來日韓培育交流","한국 · 향후 한일 육성 교류"),date:t("時期未定","Dates pending","日期未定","일정 미정"),description:t("今回のIYIBSとは別の合同練習・交流企画について、成人代表者から相談を受け付けます。","Enquiries from adult representatives about future joint practices and exchanges, separate from IYIBS.","接受成年代表洽詢未來聯合訓練與交流，與本次IYIBS分開。","이번 IYIBS와 별도로 향후 합동 훈련과 교류에 대해 성인 대표자의 문의를 받습니다."),status:c.status,subject:"Future Korea youth exchange"},
  {id:"penang-camp-planning",title:t("マレーシア・ペナン国際育成キャンプ","Penang international development camp, Malaysia","馬來西亞檳城國際培育營","말레이시아 페낭 국제 육성 캠프"),date:t("2027年・時期未定","2027 · timing pending","2027年・日期未定","2027년 · 일정 미정"),description:t("国籍を問わないジュニア育成交流の企画候補。会場、日程、対象、費用は調整中。","A proposed international youth development camp. Venue, dates, eligibility and fees remain unconfirmed.","不限國籍的青少年培育營規劃。場地、日期、資格及費用未確認。","국적 제한 없는 유소년 육성 캠프 기획안. 장소, 일정, 대상 및 비용 미확정."),status:c.status,subject:"Penang camp 2027"},
  {id:"taiwan-exchange-planning",title:t("台湾・国際育成交流","Taiwan youth development exchange","台灣青少年培育交流","대만 유소년 육성 교류"),date:t("2027年・時期未定","2027 · timing pending","2027年・日期未定","2027년 · 일정 미정"),description:t("交流試合・クリニック等の企画候補。主催者、対象、日程、費用は未確定。","Proposed exchanges and clinics; host, eligibility, dates and fees are unconfirmed.","交流賽及訓練課程規劃；主辦、資格、日期與費用未確認。","교류 경기 및 클리닉 기획안. 주최, 대상, 일정 및 비용 미확정."),status:c.status,subject:"Taiwan youth exchange 2027"},
 ];
-export function OverseasRecruitment({locale}:{locale:Locale}){
+const general=t("その他の国・地域／個人・チーム・指導者","Other destinations / players, teams or coaches","其他國家與地區／球員、球隊或教練","기타 국가·지역 / 선수·팀·지도자");
+const faq=[
+ [t("所属チームを移籍する必要はありますか？","Do I need to change clubs?","需要轉換所屬球隊嗎？","소속 팀을 변경해야 하나요?"),t("いいえ。個別の参加条件・所属先の必要な手続きは正式募集時に確認します。","No. Programme eligibility and any required club permissions will be checked before formal registration.","不需要。正式報名前會確認資格及所屬球隊要求的手續。","아닙니다. 참가 자격과 소속 팀의 필요한 절차는 정식 모집 시 확인합니다.")],
+ [t("費用と前金はいつ決まりますか？","When will fees and deposits be confirmed?","費用與訂金何時確認？","비용과 계약금은 언제 확정되나요?"),t("日程・主催者・定員・引率・旅行契約等の確定後、含まれるもの・含まれないもの、返金条件と一緒に書面で案内します。相談時に決済はありません。","After dates, hosts, capacity, supervision and travel contracts are confirmed, we will provide written fees, inclusions, exclusions and refund terms. No payment at enquiry.","日期、主辦方、名額、帶隊與旅行契約確認後，將以書面說明費用、包含與不包含項目及退款條件。洽詢不收款。","일정, 주최, 정원, 인솔 및 여행 계약 확정 후 포함·불포함 항목과 환불 조건을 서면 안내합니다. 문의 시 결제는 없습니다.")],
+ [t("保護者が同行しない場合は？","Can a child travel without a parent?","家長不同行可以嗎？","보호자가 동행하지 않아도 되나요?"),t("引率責任者、監督体制、緊急連絡、保険、保護者同意等の条件を確認し、企画ごとに判断します。現時点で単独渡航を保証するものではありません。","This depends on verified supervision, emergency contacts, insurance and guardian consent. Independent travel is not guaranteed.","須確認帶隊責任人、監督安排、緊急聯絡、保險及監護人同意，依活動判斷；不保證可單獨旅行。","인솔 책임자, 감독, 비상 연락, 보험, 보호자 동의 등을 확인하여 프로그램별로 판단합니다. 단독 여행을 보장하지 않습니다.")],
+ [t("すでに希望登録しました。","I already registered interest.","我已登記意向。","이미 의향 등록을 했습니다."),t("再登録は不要です。以前の確認メールに返信してください。","Please reply to your previous confirmation email instead of registering again.","請回覆先前的確認郵件，無需重新登記。","재등록할 필요 없이 이전 확인 이메일에 회신해 주세요.")]
+] as const;
+export function OverseasRecruitment({locale,compact=false}:{locale:Locale;compact?:boolean}){
  const lang=locale;
+ if(compact)return <section id="overseas-recruitment" className="section-pad" aria-labelledby="overseas-recruitment-title"><div className={intakeStyles.teaser}><p className="section-index">RBA UNITED / INTERNATIONAL DEVELOPMENT</p><h2 id="overseas-recruitment-title">{c.title[lang]}</h2><p>{c.lead[lang]}</p><p>{c.noPay[lang]}</p><a className="button button-dark" href={localePath(locale,"international/overseas")}>{details[lang]} <ArrowRight size={18}/></a></div></section>;
+ const options=[...candidates.filter(p=>isOverseasEnquiryOpen(p.id)).map(p=>({id:p.id,label:p.title[lang]})),{id:"other-overseas-enquiry",label:general[lang]}];
  return <section id="overseas-recruitment" className={`section-pad ${styles.intentSection}`} aria-labelledby="overseas-recruitment-title">
   <div className="section-head"><div><p className="section-index">RBA UNITED / INTERNATIONAL DEVELOPMENT</p><h2 id="overseas-recruitment-title">{c.title[lang]}</h2></div></div>
   <p className={styles.intentLead}>{c.lead[lang]}</p><p>{c.noPay[lang]}</p>
-  <div className={styles.pathGrid}>{candidates.map(p=><article key={p.id} className={styles.pathCard}><span className={styles.pathTag}>{p.status[lang]}</span><h3>{p.title[lang]}</h3><p><strong>{p.date[lang]}</strong></p><p>{p.description[lang]}</p><a className={styles.pathAction} href={`mailto:riot.training.base@gmail.com?subject=${encodeURIComponent("RBA international enquiry: "+p.subject)}`}>{c.enquiry[lang]} <ArrowRight size={18} aria-hidden="true"/></a></article>)}</div>
-  <div style={{marginTop:32}}><h3>{c.process[lang]}</h3><ol>{c.steps.map((step,i)=><li key={i} style={{marginBottom:8,listStyle:"none"}}>{step[lang]}</li>)}</ol><p>{c.travel[lang]}</p><a className="button button-dark" href={localePath(locale,"contact")}>{c.enquiry[lang]} <ArrowRight size={18}/></a><p style={{marginTop:16}}><a href={localePath(locale,"schedule")}>{c.details[lang]} →</a></p></div>
+  <div className={styles.pathGrid}>{candidates.map(p=><article key={p.id} className={styles.pathCard}><span className={styles.pathTag}>{p.status[lang]}</span><h3>{p.title[lang]}</h3><p><strong>{p.date[lang]}</strong></p><p>{p.description[lang]}</p>{isOverseasEnquiryOpen(p.id)?<a className={styles.pathAction} href="#overseas-enquiry">{c.enquiry[lang]} <ArrowRight size={18} aria-hidden="true"/></a>:<p className={intakeStyles.closed}>{closed[lang]}</p>}</article>)}</div>
+  <OverseasEnquiryForm locale={locale} options={options} policyHref={localePath(locale,"policies")}/>
+  <div style={{marginTop:32}}><h3>{c.process[lang]}</h3><ol>{c.steps.map((step,i)=><li key={i} style={{marginBottom:8,listStyle:"none"}}>{step[lang]}</li>)}</ol><p>{c.travel[lang]}</p><p style={{marginTop:16}}><a href={localePath(locale,"schedule")}>{c.details[lang]} →</a></p></div>
+  <div className={intakeStyles.faq}><h3>FAQ</h3>{faq.map(([q,a])=><details key={q.en}><summary>{q[lang]}</summary><p>{a[lang]}</p></details>)}</div>
  </section>;
 }

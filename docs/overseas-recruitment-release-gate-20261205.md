@@ -1,15 +1,19 @@
 # RBA overseas recruitment — release gate (2026-12-05)
-This branch extends the existing four-locale International and Opportunities pages. It does not create a second programme catalogue, alter existing payments or change production.
+Status: HOLD. This is a development candidate, not a production release or authority to take payment.
+## Source correction
+- IYIBS 2027: the organiser advised on 1 December that the provisional participation and hotel holds were released, with final reconsultation deadline 4 December. RBA agreed to non-participation if not confirmed by that date. A 5 December Gmail search found no subsequent reconfirmation. Keep the event archived as RBA recruitment closed; do not link the legacy IYIBS form or payment. Internal evidence: official correspondence thread https://mail.google.com/mail/u/?authuser=riot.training.base%40gmail.com#all/1a230182c2127df7 . Separate future Korea dialogue from the closed event.
+- Penang and Taiwan are planning candidates, not confirmed programmes.
 ## Implemented on candidate branch
-- Three explicitly tentative programme enquiries: Incheon IYIBS (travel candidate 28–31 Jan; competition dates 29–31 Jan), Penang camp (date pending), Taiwan youth exchange (date pending).
-- Shared four-language component; no invented price, deposit, confirmed venue, or registration.
-- Official mail enquiry and existing localized contact/calendar links. No automatic acceptance or payment.
-## Not yet implemented / required before formal sales
-- Confirm organizer, date, host, venue, age/eligibility, capacity, safeguarding, staff, emergency and insurance plan.
-- Confirm travel provider and separate contracts; verify applicable legal and consumer disclosure requirements.
-- Locate and verify existing interest forms before adding links; use guardian/representative-only consent, privacy terms, no passport/medical collection at initial interest stage.
-- Use unique programme, application and payment identifiers; deduplicate existing Jotform submissions. Separate interest, reviewed, approved, deposit paid, balance due, paid, confirmed, cancelled and refunded. Keep history and no customer data in repository.
-- Confirm fee and terms in writing. Default proposed deposit: 50% only after programme-specific approval; never override an existing approved fee flow. Use approved live Stripe account and verified event metadata, hosted checkout, idempotent signature-verified webhooks; no billing changes before approval.
-- Reconcile Jotform / Stripe / authorized RBA database / Gmail; avoid duplicate emails and duplicate charges. No RTB or unrelated HOMECOURT changes.
-- Confirm same-candidate tests, authenticated preview, 4-language visual and mobile checks, links, form submission sandbox, duplicate payment/webhook and refund scenarios. Preview only until explicit production approval.
-- Release decision: HOLD. No new price, live payment, external mail or database change is authorized by this branch.
+- Four dedicated localized routes, canonical/hreflang metadata, sitemap entry and compact links from existing International and Opportunities pages; shared content and responsive intake UI.
+- Free enquiry draft on device, programme allowlist, adult confirmation, prior-enquiry suppression, role/age/count/month and limited optional notes. Explicitly no transmission, persistence, registration or charge; the adult sender uses their email app. No sensitive child data requested.
+- Existing IYIBS listing corrected across Japanese calendar and multilingual catalogue; excluded from opportunity discovery.
+- Source and functional regression tests wired to the existing Preflight QA.
+## Production and formal sales gates (not completed)
+- Confirm host, dates, eligibility, capacity, venue, supervision, safeguarding, emergency plan, insurance and organiser approval.
+- Confirm qualified travel provider, contract boundaries, legal and consumer disclosures; obtain separate written programme fee and cancellation terms.
+- Existing forms / data: inventory all previously used Jotform IDs, audit historical submissions and close stale public forms after explicit approval; do not discard data or assume an unused form means zero interest. No new form or production database write made.
+- A subsequent secure intake endpoint must use adult consent and programme ID; uniqueness on source submission ID and programme-specific identity, with explicit duplicate and revision handling. Avoid collecting passport or medical data in initial interest.
+- Formal registration states: interest, review, approved, deposit paid, balance due, paid, confirmed, cancelled, refunded. Record auditable transitions, quote versions and consent versions, not customer data in Git.
+- Default proposed deposit 50% only after programme-specific approval; respect existing approved fee flows. Stripe live payment links, prices, webhook signature validation, idempotency, partial refund and notification outbox must be approved and tested with isolated fixtures.
+- Same-candidate TypeScript, source audit, desktop/mobile browser preview, link tests, form submission and payment integration tests; only promote verified artifact after director approval.
+- Do not change RTB, unrelated HOMECOURT, existing RBA contracts, Stripe tax or live billing settings. No customer mail, new charges, refunds, public deployment or database mutation in this branch.
