@@ -3,7 +3,7 @@ import { publicProgrammeCatalogue } from "./public-programme-catalogue";
 import { QuickActions } from "./quick-actions";
 import styles from "./clinic-entry-list.module.css";
 const text={
- ja:["企画別の公式受付","開催日・会場・対象・料金・受付方法を確認してください。","詳細・申込状況へ","日本語の詳細へ","英語の詳細へ","開催情報のみ","既に決済済みの方は再決済せずお問い合わせください。"],
+ ja:["開催予定とお申し込み","日程・会場・対象学年・参加費・申込方法をご確認ください。","詳細・申込方法を見る","日本語の詳細を見る","英語の詳細を見る","開催情報を見る","すでにお支払い済みの方は、再度お支払いせずお問い合わせください。"],
  en:["Official programme registration","Compare dates, venues, eligibility, fees and registration methods.","Details & registration status","Details in Japanese","Details in English","Information only","If already paid, do not pay again. Contact RBA for support."],
  "zh-tw":["各活動官方報名","確認日期、場地、對象、費用及報名方式。","詳情及報名狀態","日文詳情","英文詳情","僅活動資訊","已付款請勿重複付款，如需協助請聯絡RBA。"],
  ko:["프로그램별 공식 신청","일정·장소·대상·요금·신청 방법을 확인하세요.","상세 및 신청 상태","일본어 상세","영어 상세","행사 정보만 제공","이미 결제하셨다면 재결제하지 말고 RBA에 문의하세요."]
