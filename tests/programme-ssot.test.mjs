@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { programmeSsot, deriveProgrammeLifecycle } from "../lib/programme-ssot.ts";
+import { sendaiU12FeeCopy } from "../lib/sendai-u12-fee-copy.ts";
 
 const root = (p) => readFileSync(new URL("../" + p, import.meta.url), "utf8");
 
@@ -24,8 +25,11 @@ test("SSOT okinawa fees match the okinawa pricing library", () => {
 test("SSOT U12 fees match the U12 school page", () => {
   const page = root("app/ja/u12-school/page.tsx");
   const fees = programmeSsot["sendai-u12-school"].fees;
-  assert.ok(page.includes(fees.enrollment.toLocaleString("ja-JP")));
-  assert.ok(page.includes(fees.monthly.toLocaleString("ja-JP")));
+  assert.match(page,/sendaiU12FeeCopy\(programmeSsot\["sendai-u12-school"\]\)/);
+  assert.match(page,/u12Fees\.ja/);
+  const display=sendaiU12FeeCopy(programmeSsot["sendai-u12-school"]).ja;
+  assert.ok(display.includes(fees.enrollment.toLocaleString("ja-JP")));
+  assert.ok(display.includes(fees.monthly.toLocaleString("ja-JP")));
 });
 
 test("SSOT RIZEHOPE fees and deposits match the event page", () => {

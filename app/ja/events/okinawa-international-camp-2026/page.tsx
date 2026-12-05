@@ -24,7 +24,7 @@ export const metadata: Metadata = {
 
 export const dynamic="force-dynamic";
 export default function Page() {
-  const accepting=Date.now()<Date.parse(ONLINE_PAYMENT_END);
+  const accepting=new Date().getTime()<Date.parse(ONLINE_PAYMENT_END);
   return <SiteFrame locale="ja"><div className={styles.page}>
     <OkinawaEarlyBird/>
     <section className={styles.hero}>

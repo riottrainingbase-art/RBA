@@ -22,15 +22,19 @@ test("old individual checkout is blocked and camp requires affirmative reconcili
 });
 test("public entrances point at directory and Saga listing does not offer legacy payment",()=>{
  for(const path of ["../app/ja/links/page.tsx","../app/ja/schedule/page.tsx","../components/localized-payments.tsx"])assert.match(read(path),/\/ja\/registration/);
- assert.match(read("../components/localized-payments.tsx"),/if\(id==="saga-fukuoka"\)return/);
+ const ids=read("../components/localized-payments.tsx").match(/const ids=\[(.*?)\] as const/)[1];
+ assert.doesNotMatch(ids,/"saga-fukuoka"/);
  assert.doesNotMatch(read("../components/japanese-calendar-data.ts"),/申込後すぐStripe決済/);
 });
 
 test("all canonical entries resolve to source routes including the active BACKBONE page",()=>{
- assert.equal(registrationEntries.length,24);
+ assert.equal(registrationEntries.length,25);
  for(const entry of registrationEntries){const route=entry.href.split("#")[0];assert.ok(existsSync(new URL("../app"+route+"/page.tsx",import.meta.url)),entry.id);}
  const page=read("../app/ja/events/backbone-chiba-2027-round1/page.tsx");
- assert.match(page,/263337712679063/);assert.match(page,/希望登録は無料/);assert.doesNotMatch(page,/buy\.stripe\.com/);assert.match(page,/if\(chibaPaymentsEnabled\(\)\)redirect\("\/backbone\/chiba#entry"\)/);
+ const canonical=read("../app/backbone/chiba/page.tsx"),entry=read("../app/backbone/chiba/chiba-street.tsx");
+ assert.match(page,/redirect\("\/backbone\/chiba#entry"\)/);
+ assert.match(canonical,/chibaPaymentsEnabled\(\)/);assert.match(canonical,/interestOpen=\{chibaInterestOpen\(\)\}/);
+ assert.match(entry,/263337712679063/);assert.match(entry,/参加確約ではありません/);assert.doesNotMatch(entry,/buy\.stripe\.com/);
  assert.doesNotMatch(read("../app/backbone/chiba/page.tsx"),/docs\.google\.com\/forms/);
 });
 test("Saga return does not assume a payment or expose guardian details",()=>{
@@ -46,7 +50,9 @@ test("Saga return does not assume a payment or expose guardian details",()=>{
 test("BACKBONE directory and event page share the same JST visibility cutoff",()=>{
  assert.equal(isRegistrationEntryVisible("backbone",Date.parse("2027-02-21T08:59:59+09:00")),true);
  assert.equal(isRegistrationEntryVisible("backbone",Date.parse("2027-02-21T09:00:00+09:00")),false);
- assert.match(read("../app/ja/events/backbone-chiba-2027-round1/page.tsx"),/isRegistrationEntryVisible\("backbone"\)/);
+ assert.match(read("../app/ja/events/backbone-chiba-2027-round1/page.tsx"),/redirect\("\/backbone\/chiba#entry"\)/);
+ assert.match(read("../app/backbone/chiba/page.tsx"),/interestOpen=\{chibaInterestOpen\(\)\}/);
+ assert.match(read("../lib/backbone-chiba-2027.ts"),/2027-02-21T09:00:00\+09:00/);
  assert.equal(isRegistrationEntryVisible("unknown"),false);
 });
 
@@ -109,7 +115,8 @@ test("BACKBONE calendar and registration directory route to the same gated event
  const entry=registrationEntries.find(e=>e.id==="backbone");
  assert.equal(entry.mode,"event");assert.equal(entry.href,"/ja/events/backbone-chiba-2027-round1");
  const calendar=read("../components/japanese-calendar-data.ts").split("\n").find(line=>line.includes('event("backbone-chiba-2027"'));
- assert.ok(calendar);assert.match(calendar,/6,600円（税込）/);assert.match(calendar,/定員60名/);assert.match(calendar,/infoOnly:false/);assert.ok(calendar.includes(entry.href));assert.doesNotMatch(calendar,/決済受付中|正式料金確認中/);
+ assert.ok(calendar);assert.match(calendar,/6,600円（税込）/);assert.match(calendar,/定員60名/);assert.match(calendar,/infoOnly:!backboneOpen,registrationClosed:!backboneOpen/);assert.ok(calendar.includes(entry.href));assert.doesNotMatch(calendar,/決済受付中|正式料金確認中/);
+ assert.match(read("../components/japanese-calendar-data.ts"),/isRegistrationEntryVisible\("backbone",now.getTime\(\)\)/);
 });
 
 

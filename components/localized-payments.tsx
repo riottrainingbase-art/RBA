@@ -1,4 +1,5 @@
 import { OkinawaDecemberCampCallout } from "./okinawa-december-camp-callout";
+import { ProgrammePaymentDirectory } from "./programme-payment-directory";
 import { ArrowRight, ArrowUpRight, CheckCircle2, CreditCard, FileText, ShieldCheck } from "lucide-react";
 import { HOMECOURT_BILLING_PORTAL } from "@/lib/homecourt-billing";
 import { paymentEnquiryUrl } from "@/lib/payment-enquiry";
@@ -17,7 +18,7 @@ const copy = {
 } as const;
 
 
-const ids=["yaima","kawasaki","saga-fukuoka","yamagata","shizugawa","kobe","torsten"] as const;
+const ids=["yaima","kawasaki","yamagata","shizugawa","kobe","torsten"] as const;
 
 
 export function LocalizedPayments({locale}:{locale:Locale}){
@@ -57,6 +58,7 @@ export function LocalizedPayments({locale}:{locale:Locale}){
     <section className="inner-hero section-pad"><a className="back-link" href={localePath(locale,"schedule")}>← RBA</a><p className="section-index"><CreditCard size={15}/> {c.kicker}</p><h1>{c.title}</h1><p>{c.intro}</p></section>
     <section className="payment-notice section-pad"><div><ShieldCheck size={38}/><h2>{c.notice}</h2></div><ul>{c.points.map(x=><li key={x}><CheckCircle2 size={18}/>{x}</li>)}</ul><p>{c.complete}</p></section>
     {locale==="ja"&&<section className="section-pad"><a className="button button-dark" href="/ja/registration">企画別の公式受付を見る <ArrowRight size={16}/></a></section>}
+    <ProgrammePaymentDirectory locale={locale}/>
     <section className="statement section-pad" id="current-programmes"><p className="section-index">{programmeCopy.kicker}</p><div><h2>{programmeCopy.title}</h2><p>{programmeCopy.intro}</p>{currentProgrammeLinks.map(p=><p key={p.href}><a className="text-link" href={p.href} hrefLang="ja"><strong>{locale==="ja"?p.ja:locale==="zh-tw"||locale==="ko"?(translatedProgrammeNames[p.name]?.[locale]??p.name):p.name}</strong> {locale==="ja"?p.mode:programmeCopy.mode} <ArrowRight size={16}/></a></p>)}<p><a className="text-link" href="/ja/rtb/payment" hrefLang="ja">{programmeCopy.rtb} <ArrowRight size={16}/></a></p><p><a className="text-link" href={localePath(locale,"contact")}>{programmeCopy.help} <ArrowRight size={16}/></a></p></div></section>
     <section className="statement section-pad" id="sendai-u15"><p className="section-index">SENDAI / U15 SKILL UP SCHOOL</p><div><h2>{({ja:"仙台U15 スキルアップスクール",en:"Sendai U15 Skill Up School","zh-tw":"仙台 U15 技能提升學校",ko:"센다이 U15 스킬업 스쿨"})[locale]}</h2><p>{({ja:"体験・参加相談は無料です。参加条件と支払方法はRBAの確認後にご案内します。既存の月額会員はカード変更・請求書・解約の窓口をご利用ください。",en:"Start with a free enquiry. RBA confirms eligibility and payment instructions before payment. Existing members may use the billing portal.","zh-tw":"先免費諮詢，RBA確認參加條件及付款方式後再付款。現有會員可使用帳單管理入口。",ko:"무료 상담 후 RBA가 참가 조건과 결제 방법을 안내합니다. 기존 회원은 결제 관리 포털을 이용하세요."})[locale]}</p><a className="button button-dark" href="/ja/u15-skill-up#apply" hrefLang="ja">{({ja:"体験相談・参加方法を見る",en:"School details & enquiry (Japanese)","zh-tw":"學校詳情及諮詢（日文）",ko:"학교 상세·상담 (일본어)"})[locale]} <ArrowUpRight size={16}/></a></div></section>
     {now.getTime()<Date.parse("2026-12-21T18:00:00+09:00")&&<section className="statement section-pad" id="okinawa-dec21"><p className="section-index">2026.12.21 / NAGO / RBA × UNIFY OKINAWA</p><div><h2>{({ja:"沖縄・名護｜現代バスケットボールのファンダメンタル",en:"Nago clinic — modern basketball fundamentals","zh-tw":"名護訓練課程｜現代籃球基本功",ko:"나고 클리닉｜현대 농구 기본기"})[locale]}</h2><p>{({ja:"12月21日（月）18:00〜20:30・3,850円（税込）・小4〜中3男女・定員30名。保護者・選手情報の入力とStripe決済を一画面で行います。",en:"21 Dec, 18:00–20:30 JST, JPY 3,850 including tax. Grades 4–9, all genders, 30 players. Registration and payment are combined.","zh-tw":"12月21日18:00–20:30（日本時間），3,850日圓（含稅），小四至國三男女，限30名。報名與付款一次完成。",ko:"12월 21일 18:00–20:30(일본 시간), 3,850엔(세금 포함), 초4~중3 남녀, 정원 30명. 신청과 결제를 한 번에 진행합니다."})[locale]}</p><a className="button button-dark" href="/ja/events/okinawa-unify-clinic-2026-12-21#entry" hrefLang="ja">{({ja:"開催詳細・申込決済へ",en:"Details and checkout (Japanese)","zh-tw":"詳情與報名付款（日文）",ko:"상세·신청 및 결제 (일본어)"})[locale]} →</a></div></section>}

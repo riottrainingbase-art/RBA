@@ -20,7 +20,7 @@ const copy={
 } as const;
 
 export function LocalizedTorsten({locale}:{locale:Locale}){
-  const ended=Date.now()>=Date.parse("2026-11-25T21:30:00+09:00");
+  const ended=new Date().getTime()>=Date.parse("2026-11-25T21:30:00+09:00");
   const baseCopy=copy[locale];
   const closedCopy={
     ja:{apply:"録画・視聴について問い合わせる",price:"LIVEは終了しました。録画の受付可否・残り視聴期間を確認してからお手続きください。既払いの方は再購入不要です。",shareText:"2026年11月25日に開催したトーステン・ロイブル講習のご案内。LIVEは終了。録画の提供可否・視聴期限はRBAへお問い合わせください。",finalBody:"録画・視聴についてお問い合わせください。"},

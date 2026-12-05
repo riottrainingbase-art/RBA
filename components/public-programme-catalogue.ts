@@ -1,4 +1,5 @@
 import { isNagoRegistrationOpen } from "@/lib/nago-clinic-2026";
+import { chibaDevelopmentLeague as league } from "@/lib/chiba-development-league";
 import { japaneseCalendar, type CalendarProgramme } from "./japanese-calendar-data";
 import { programmes, type Programme } from "./programme-data";
 import { isSagaWinterEarlybirdOpen } from "@/lib/saga-winter-2026";
@@ -20,6 +21,15 @@ export function publicProgrammeCatalogue(locale:Locale,now=new Date()):CalendarP
   const sagaEarly=isSagaWinterEarlybirdOpen(now.getTime());
   const shizuEarly=now.getTime()<Date.parse("2026-12-07T00:00:00+09:00");
   const aichiEarly=now.getTime()<Date.parse("2027-02-01T00:00:00+09:00");
+  localized(league.id,{
+    title:t("RBA Chiba Development League — pilot","RBA千葉 育成リーグ プレ開催","RBA千葉培育聯賽試辦","RBA 치바 육성 리그 시범 개최"),
+    date:t("24 Jan 2027 · 09:00–13:00 JST","1月24日（日）9:00〜13:00","2027年1月24日 09:00–13:00 日本時間","2027년 1월 24일 09:00–13:00 일본 시간"),
+    place:t("Kozaki Junior High School, Chiba","神崎町立神崎中学校","千葉縣神崎町立神崎中學","치바 고자키 중학교"),
+    audience:t("U10 and U12 teams, boys, girls or mixed","U10・U12／男女・混合可","U10及U12球隊，男女或混合隊","U10·U12 팀, 남녀·혼성 가능"),
+    price:t("JPY 3,000 per team per division","1チーム3,000円（運営費）","每隊每組別3,000日圓","부문별 팀당 3,000엔"),
+    payment:t("Team enquiries only; official entry and payment follow organiser confirmation. Details in Japanese.","チーム参加相談。正式受付・決済は主催者の確認後。","先諮詢球隊參加，主辦方確認後正式報名及付款。詳情為日文。","팀 참가 문의. 주최측 확인 후 정식 신청 및 결제. 상세 안내는 일본어입니다."),
+    applicationUrl:league.path,japaneseInfoPath:undefined
+  });
   localized("okinawa-unify-dec21",{
     title:t("RBA × UNIFY OKINAWA — Nago Development Clinic","沖縄・名護 育成クリニック","RBA × UNIFY OKINAWA 名護籃球培育課程","RBA × UNIFY OKINAWA 나고 육성 클리닉"),
     date:t("21 Dec 2026 · 18:00–20:30 JST","12月21日（月）18:00〜20:30","2026年12月21日 18:00–20:30 日本時間","2026년 12월 21일 18:00–20:30 일본 시간"),

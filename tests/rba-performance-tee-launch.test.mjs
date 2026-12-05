@@ -64,7 +64,8 @@ test("Instagram and official site link to the single verified RBA store destinat
 
 test("mobile and accessible product page design",()=>{
   assert.match(store,/aria-labelledby="collection-title"/);
-  assert.match(store,/<details><summary>商品・配送・返品について/);
+  assert.match(store,/<details id="store-purchase-terms"><summary>商品・配送・返品について/);
+  assert.match(store,/href="#store-purchase-terms"/);
   assert.match(store,/target="_blank" rel="noopener noreferrer"/);
   assert.match(store,/@media\(max-width:680px\)/);
   assert.match(store,/grid-template-columns:1fr/);

@@ -6,7 +6,7 @@ import styles from "./okinawa-resident-prices.module.css";
 export function OkinawaResidentPrices({ residence = "okinawa" }: { residence?: "okinawa" | "japan" }) {
   const resident = residence === "okinawa";
   const prices = resident ? OKINAWA_RESIDENT_PRICES : OKINAWA_DOMESTIC_PRICES;
-  const accepting=Date.now()<Date.parse(ONLINE_PAYMENT_END);
+  const accepting=new Date().getTime()<Date.parse(ONLINE_PAYMENT_END);
   const headingId = resident ? "okinawa-resident-discount" : "okinawa-domestic-prices";
   return <section className={styles.section} aria-labelledby={headingId}>
     <div className={styles.inner}>
