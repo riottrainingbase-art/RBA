@@ -10,10 +10,11 @@ export const chibaDevelopmentLeague = {
   organizers: "RBA千葉・HBC Wolves",
   supervision: "Riot Basketball Academy (RBA)",
   teamFee: 3000,
+  registrationForm: "https://form.jotform.com/263378275104055",
   divisions: [{ name: "U12", teamsPerGender: 3, format: "5対5", periodMinutes: 6, halftimeMinutes: 5 },
     { name: "U10", teamsPerGender: 3, format: "4対4", periodMinutes: 4, halftimeMinutes: 3 }],
-  // No formal application endpoint, payment recipient or settlement policy verified.
-  receiptMode: "enquiry-only",
+  // Free team application; each approved category receives an individual payment invitation.
+  receiptMode: "review-before-payment",
 } as const;
 
 export const leagueEnquiryOpen = (now: number) => now < Date.parse(chibaDevelopmentLeague.start);

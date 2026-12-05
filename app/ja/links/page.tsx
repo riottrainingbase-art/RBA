@@ -39,7 +39,7 @@ const more = [
   {title:"仙台U12・U15スクール｜会場許可後の体験相談",href:"/ja/sendai-school",id:"school"},
   {title:"GREAM仙台｜地域クラブの案内",href:"/ja/gream-sendai",id:"gream-sendai"},
   {title:"地域でクリニックを開催する",href:"/ja/clinic-request",id:"clinic-host"},
-  {title:"RBA千葉 育成リーグ｜チーム参加条件・相談",href:"/ja/events/chiba-development-league-2027-01-24",id:"chiba-league"},
+  {title:"RBA千葉 育成リーグ｜チーム参加申込",href:"/ja/events/chiba-development-league-2027-01-24",id:"chiba-league"},
   {title:"GREAM仙台｜体験・参加相談",href:"/ja/gream-sendai/monthly-trial",id:"gream-trial"},
   {title:"GREAM｜地域のU15クラブ",href:"/ja/gream",id:"gream"},
   {title:"企業広告・協賛・共同企画",href:"/ja/partners",id:"partners"},

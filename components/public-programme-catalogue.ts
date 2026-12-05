@@ -26,8 +26,8 @@ export function publicProgrammeCatalogue(locale:Locale,now=new Date()):CalendarP
     date:t("24 Jan 2027 · 09:00–13:00 JST","1月24日（日）9:00〜13:00","2027年1月24日 09:00–13:00 日本時間","2027년 1월 24일 09:00–13:00 일본 시간"),
     place:t("Kozaki Junior High School, Chiba","神崎町立神崎中学校","千葉縣神崎町立神崎中學","치바 고자키 중학교"),
     audience:t("U10 and U12 teams, boys, girls or mixed","U10・U12／男女・混合可","U10及U12球隊，男女或混合隊","U10·U12 팀, 남녀·혼성 가능"),
-    price:t("JPY 3,000 per team per division","1チーム3,000円（運営費）","每隊每組別3,000日圓","부문별 팀당 3,000엔"),
-    payment:t("Team enquiries only; official entry and payment follow organiser confirmation. Details in Japanese.","チーム参加相談。正式受付・決済は主催者の確認後。","先諮詢球隊參加，主辦方確認後正式報名及付款。詳情為日文。","팀 참가 문의. 주최측 확인 후 정식 신청 및 결제. 상세 안내는 일본어입니다."),
+    price:t("JPY 3,000 per team per division, tax included","1チーム3,000円（税込・運営費）","每隊每組別3,000日圓（含稅）","부문별 팀당 3,000엔(세금 포함)"),
+    payment:t("Free team application; individual Stripe payment invitation follows organiser approval. Details in Japanese.","チーム参加申込。主催者の承認後に公式Stripe個別決済。","球隊免費報名，主辦方審核後個別發送Stripe付款通知。詳情為日文。","팀 참가 신청은 무료. 주최측 승인 후 Stripe 개별 결제 안내. 상세 안내는 일본어입니다."),
     applicationUrl:league.path,japaneseInfoPath:undefined
   });
   localized("okinawa-unify-dec21",{
