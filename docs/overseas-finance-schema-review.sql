@@ -101,7 +101,7 @@ revoke all on function public.rba_overseas_record_verified_receipt_v1(uuid,text,
 -- Once any receipt is recorded, a quote's financial identity and accepted
 -- contract evidence are immutable. Corrections/refunds need a distinct ledger.
 create function public.rba_overseas_lock_paid_quote_v1() returns trigger
-language plpgsql security invoker set search_path='' as $
+language plpgsql security invoker set search_path='' as $$
 begin
  if exists(select 1 from public.rba_overseas_finance_receipts_v1 where quote_id=old.id) then
   if tg_op='DELETE' then raise exception 'paid quote cannot be deleted'; end if;
@@ -114,13 +114,13 @@ begin
  if tg_op='DELETE' then return old; end if;
  return new;
 end;
-$;
+$$;
 revoke all on function public.rba_overseas_lock_paid_quote_v1() from public,anon,authenticated,service_role;
 create trigger rba_overseas_lock_paid_quote_v1 before update or delete on public.rba_overseas_finance_quotes_v1 for each row execute function public.rba_overseas_lock_paid_quote_v1();
 create function public.rba_overseas_immutable_receipt_v1() returns trigger
-language plpgsql security invoker set search_path='' as $
+language plpgsql security invoker set search_path='' as $$
 begin raise exception 'verified receipt is immutable; use separate correction review'; end;
-$;
+$$;
 revoke all on function public.rba_overseas_immutable_receipt_v1() from public,anon,authenticated,service_role;
 create trigger rba_overseas_immutable_receipt_v1 before update or delete on public.rba_overseas_finance_receipts_v1 for each row execute function public.rba_overseas_immutable_receipt_v1();
 -- No customer confirmation is sent or implied. Finance correction/refund/dispute and
