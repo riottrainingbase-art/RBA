@@ -25,9 +25,9 @@ const plans = [
     title: "選手・保護者",
     subtitle: "一度の練習で終わらない育成",
     fee: "月額3,300円",
-    feeNote: "HOMECOURT 月額プランの登録台帳上の料金。税込・適用期間を含む最新の正式条件は申込画面で確認してください。無料でご覧いただける内容もあります。",
+    feeNote: "HOME COURTの月額プランです。無料で使える機能もあります。税込料金・利用期間・更新条件はお申し込み前にご確認ください。",
     body: "日々の目標・振り返り、育成の記事、必要な機会を自分のペースで探す。スクール・クラブ・遠征への参加費とは別です。",
-    primary: { label: "HOMECOURTを確認する", href: "/ja/home-court", tracking: "growth-services-homecourt" },
+    primary: { label: "HOME COURTの内容を見る", href: "/ja/home-court", tracking: "growth-services-homecourt" },
     secondary: { label: "仙台スクール・体験を探す", href: "/ja/sendai-school", tracking: "growth-services-school" },
   },
   {
@@ -36,8 +36,8 @@ const plans = [
     title: "指導者の学び",
     subtitle: "現場で試し、振り返る",
     fee: "月額3,300円",
-    feeNote: "D-HUB COACH LABの登録料金。講師招聘・単発オンライン講習等は別料金です。",
-    body: "指導課題・練習設計・ゲームでの判断・長期育成を扱う継続プログラム。単なる動画視聴の販売ではありません。",
+    feeNote: "D-HUB COACH LABの月会費です。特別講師による講習など、一部の企画は別料金です。",
+    body: "練習の組み立て方や試合中の判断、長期的な選手育成を学び、実際の指導で試し、振り返る継続学習プログラムです。",
     primary: { label: "D-HUBの内容を確認する", href: "/ja/d-hub", tracking: "growth-services-dhub" },
     secondary: { label: "指導者向け情報を見る", href: "/ja/coaches", tracking: "growth-services-coaches" },
   },
@@ -124,11 +124,11 @@ export default function ServicesPage() {
         <section className={styles.flow}>
           <div className={styles.wrap}>
             <p className={styles.kicker}>TRANSPARENT PROCESS</p>
-            <h2>誤って申し込まないために。</h2>
+            <h2>お申し込みの流れ</h2>
             <div className={styles.steps}>
               <div><b>01</b><h3>目的を選ぶ</h3><p>年齢、現在のチーム、指導上の課題、企業の支援目的から適切な入口を確認。</p></div>
               <div><b>02</b><h3>条件を確認</h3><p>実施日、会場、対象、追加経費、権利、キャンセル条件が確定しているかを確認。</p></div>
-              <div><b>03</b><h3>正式に申し込む</h3><p>正規フォーム・決済を利用。予約未確定の事業は希望登録と有料申込を分けます。</p></div>
+              <div><b>03</b><h3>正式に申し込む</h3><p>公式フォームからお申し込みください。参加条件が未確定の企画は、まず参加希望を登録し、正式な案内をお待ちください。</p></div>
               <div><b>04</b><h3>学びを続ける</h3><p>参加・活動報告・振り返りへ。継続課金は各プランの契約条件に従います。</p></div>
             </div>
             <p className={styles.footnote}>本ページは各サービスへの公式案内です。予約、在庫、入金、参加資格を保証するものではありません。特に海外・宿泊・未成年者の遠征は別途安全・施設条件を確認します。2026年11月23日確認の料金を参考表示しています。条件の更新時は各申込画面・個別見積を優先してください。</p>
@@ -137,7 +137,7 @@ export default function ServicesPage() {
         <section className={styles.closer}>
           <div className={styles.wrap}>
             <h2>まずは、相談から。</h2>
-            <p>「何を申し込めばいいか分からない」という段階でも大丈夫です。参加希望と正式な申込・請求を混同せず、ご案内します。</p>
+            <p>「何を申し込めばいいか分からない」という段階でも大丈夫です。ご希望を伺い、参加方法や費用をご案内します。</p>
             <a href="/ja/contact" data-growth-id="growth-services-general-contact">RBAに問い合わせる →</a>
           </div>
         </section>
