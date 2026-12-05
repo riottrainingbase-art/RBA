@@ -69,6 +69,79 @@ Deno.serve(async (req:Request)=>{
     }
   }
 
+  // Recurring memberships share one governed duplicate-subscription gate.
+  const subscriptionPlanKey=String(
+    offer.metadata?.subscription_plan_key
+    || ((offer.slug==="homecourt-monthly" || offer.metadata?.program==="rba_homecourt")?"homecourt_monthly":"")
+  );
+  const dhubProgramType=String(offer.metadata?.dhub_program_type||"")||null;
+
+  if(subscriptionPlanKey){
+    const {data:existing,error:existingError}=await admin.from("subscriptions")
+      .select("id,status,current_period_end,cancel_at_period_end")
+      .eq("user_id",subjectId)
+      .eq("plan_key",subscriptionPlanKey)
+      .in("status",["active","trialing","past_due","unpaid"])
+      .order("updated_at",{ascending:false})
+      .limit(1);
+    if(existingError) return json({error:"subscription_check_failed"},409);
+    const current=existing?.[0];
+    if(current){
+      const reason=["past_due","unpaid"].includes(current.status)
+        ?"subscription_payment_issue"
+        :"subscription_already_active";
+      await admin.from("checkout_access_logs").insert({
+        user_id:user.id,subject_user_id:subjectId,service_offer_id:offer.id,application_id:null,
+        decision:"blocked",reason,provider_payment_link_id:route.provider_payment_link_id||null
+      });
+      return json({ok:false,decision:"blocked",reason},409);
+    }
+
+    // D-HUB: legacy Square memberships may not yet be linked to an RBA ID.
+    // Fail closed for uncertain identities, existing entitlements and pending review.
+    if(dhubProgramType){
+      const block=async(reason:string)=>{
+        await admin.from("checkout_access_logs").insert({
+          user_id:user.id,subject_user_id:subjectId,service_offer_id:offer.id,application_id:null,
+          decision:"blocked",reason,provider_payment_link_id:route.provider_payment_link_id||null
+        });
+        return json({ok:false,decision:"blocked",reason},409);
+      };
+      if(!["coach_lab","players"].includes(dhubProgramType))return await block("dhub_program_unknown");
+      if(dhubProgramType==="coach_lab"&&subjectId!==user.id)return await block("coach_self_application_required");
+      if(dhubProgramType==="players"){
+        // A guardian pays for a verified linked PLAYER; children do not enter a paid checkout.
+        if(me?.role!=="parent"||subject.role!=="player"||subjectId===user.id||!subject.birth_year)
+          return await block("dhub_guardian_required");
+        const {data:teamLinks,error:teamError}=await admin.from("team_memberships")
+          .select("team_id").eq("user_id",subjectId).eq("status","active").eq("member_role","player");
+        if(teamError)return await block("dhub_team_check_failed");
+        const teamIds=(teamLinks||[]).map((x:any)=>x.team_id);
+        if(teamIds.length){
+          const {data:teams,error:teamsError}=await admin.from("teams").select("id").in("id",teamIds).eq("category","gream_u15").limit(1);
+          if(teamsError)return await block("dhub_team_check_failed");
+          if(teams?.length)return await block("dhub_gream_access_included");
+        }
+      }
+      const subjectAccount=subjectId===user.id?{data:{user},error:null}:await admin.auth.admin.getUserById(subjectId);
+      if(subjectAccount.error||!subjectAccount.data.user)return await block("dhub_identity_check_failed");
+      const emails=[...new Set([user.email,subjectAccount.data.user.email].map(x=>String(x||"").trim().toLowerCase()).filter(Boolean))];
+      if(!emails.length||!user.email_confirmed_at)return await block("dhub_identity_check_failed");
+      const legacy=()=>admin.from("dhub_memberships").select("id,provider,status,access_until").eq("program_type",dhubProgramType).in("status",["active","grace"]);
+      // Block even expired-looking active/grace records: human reconciliation is safer than a second subscription.
+      const checks=await Promise.all([
+        legacy().eq("linked_user_id",subjectId).limit(1),
+        ...emails.flatMap(email=>[legacy().eq("email_normalized",email).limit(1),legacy().contains("alternate_emails",[email]).limit(1)])
+      ]);
+      if(checks.some(x=>x.error))return await block("legacy_membership_check_failed");
+      if(checks.some(x=>x.data?.length))return await block("dhub_membership_already_active");
+      const {data:pending,error:pendingError}=await admin.from("dhub_access_requests").select("id")
+        .eq("program_type",dhubProgramType).eq("status","pending").in("user_id",[user.id,subjectId]).limit(1);
+      if(pendingError)return await block("dhub_access_check_failed");
+      if(pending?.length)return await block("dhub_access_review_pending");
+    }
+  }
+
   let event:any=null;
   const sourceEventSlug=offer.metadata?.source_event_slug||null;
   if(sourceEventSlug){

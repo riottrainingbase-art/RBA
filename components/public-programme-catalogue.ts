@@ -40,12 +40,12 @@ export function publicProgrammeCatalogue(locale:Locale,now=new Date()):CalendarP
     applicationUrl:(locale==="en"?"":"/"+locale)+"/events/okinawa-unify-clinic-2026-12-21",japaneseInfoPath:undefined
   });
   localized("fukuoka-dec27-2026",{
-    title:t("Fukuoka Clinic","福岡クリニック","福岡籃球訓練","후쿠오카 클리닉"),
+    title:t("Fukuoka Clinic | RBA × Five Stars Academy","福岡クリニック｜RBA × Five Stars Academy","福岡籃球訓練｜RBA × Five Stars Academy","후쿠오카 클리닉 | RBA × Five Stars Academy"),
     date:t("27 Dec 2026 · 19:00–21:00 JST","12月27日 19:00〜21:00","2026年12月27日 19:00–21:00 日本時間","2026년 12월 27일 19:00–21:00 일본 시간"),
     place:t("Fukuoka Prefecture","福岡県","福岡縣","후쿠오카현"),
     audience:t("Eligibility to be announced","対象後日案内","對象另行公布","대상 추후 안내"),
     price:t("Not announced","未発表","尚未公布","미발표"),
-    payment:t("Event information only; public registration and payment have not opened.","一般募集・決済未開始","僅活動資訊；尚未開放公開報名與付款。","행사 안내만 제공하며 일반 신청·결제는 시작하지 않았습니다."),
+    payment:t("Co-hosted with Five Stars Academy. Public registration and payment have not opened.","Five Stars Academyと共催。一般募集・決済未開始","與 Five Stars Academy 共同主辦；尚未開放公開報名與付款。","Five Stars Academy 공동 주최. 일반 신청·결제는 아직 시작하지 않았습니다."),
     japaneseInfoPath:undefined
   });
   localized("jan16-17-clinic-hold",{

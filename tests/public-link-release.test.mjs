@@ -43,3 +43,42 @@ test("public link checker deduplicates links, catches missing anchors, and skips
     assert.equal(apiCalls,0);
   }finally{await new Promise(resolve=>server.close(resolve));}
 });
+
+test("read-only crawler never follows checkout URLs or external redirects", async()=>{
+ let forbidden=0;
+ const server=createServer((req,res)=>{
+  if(req.url==="/sitemap.xml"){res.setHeader("Content-Type","application/xml");res.end("<urlset><url><loc>https://riotbasketballacademy.com/</loc></url></urlset>");return;}
+  if(req.url==="/"){res.setHeader("Content-Type","text/html");res.end('<a href="/event/checkout">Do not pay</a><a href="/go">Redirect</a><a href="https://buy.stripe.com/example">External pay</a>');return;}
+  if(req.url==="/go"){res.writeHead(302,{Location:"/event/checkout"});res.end();return;}
+  if(req.url==="/event/checkout"){forbidden++;res.end("must not request");return;}
+  res.statusCode=404;res.end();
+ });
+ await new Promise(resolve=>server.listen(0,"127.0.0.1",resolve));
+ try{
+  const base="http://127.0.0.1:"+server.address().port;
+  const result=await exec(process.execPath,[checker,"--base",base]).catch(e=>e);
+  const data=JSON.parse(result.stdout);
+  assert.equal(forbidden,0);
+  assert.equal(data.deferredRedirects.length,1);
+  assert.equal(data.paymentExcluded.length,1);
+  assert.ok(data.excluded.some(x=>x.endsWith("/event/checkout")));
+ }finally{await new Promise(resolve=>server.close(resolve));}
+});
+
+test("offline dependencies are reported explicitly, never a blanket HTTP failure suppression",async()=>{
+ const server=createServer((req,res)=>{
+  if(req.url==="/sitemap.xml"){res.setHeader("Content-Type","application/xml");res.end("<urlset><url><loc>https://riotbasketballacademy.com/</loc></url></urlset>");return;}
+  if(req.url==="/"){res.setHeader("Content-Type","text/html");res.end('<a href="/ja/my-homecourt/app">Member</a><a href="/ja/journal/playing-time-is-experience">CMS</a><a href="/unrelated">Broken</a>');return;}
+  res.statusCode=req.url.includes("my-homecourt")?500:404;res.end("unavailable");
+ });
+ await new Promise(resolve=>server.listen(0,"127.0.0.1",resolve));
+ try{const base="http://127.0.0.1:"+server.address().port;
+  const normal=await exec(process.execPath,[checker,"--base",base]).catch(e=>e);
+  assert.equal(JSON.parse(normal.stdout).failures.length,3);
+  const offline=await exec(process.execPath,[checker,"--base",base,"--offline-fixture"]).catch(e=>e);
+  const report=JSON.parse(offline.stdout);
+  assert.equal(report.fixtureDeferred.length,2);
+  assert.equal(report.failures.length,1);
+  assert.ok(report.failures[0].url.endsWith("/unrelated"));
+ }finally{await new Promise(resolve=>server.close(resolve));}
+});

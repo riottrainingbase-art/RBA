@@ -80,7 +80,7 @@ export default async function Page() {
           <p className="section-index">D-HUB COACH LAB / PAID MEMBER</p>
           <h1>学んで、試して、また戻ってくる。</h1>
           <p>D-HUB COACH LABは記事を読むだけの有料版ではありません。年間48テーマの教材、毎週の実践課題、指導者同士の対話、振り返りを一つにつなげます。</p>
-          <p>通常会員のオンラインクリニックは月1回です。開催日時・担当講師は決まり次第ご案内します。再申込・追加決済は不要です。</p>
+          <p>通常の学習枠は毎週火曜20:00〜21:30（日本時間）です。各回の実施形式・担当講師・内容は会員向け案内をご確認ください。再申込・追加決済は不要です。</p>
           <div className="dhub-member-status">
             <span>MEMBERSHIP</span>
             <strong>{membership?.status === "grace" ? "GRACE" : "ACCESS VERIFIED"}</strong>

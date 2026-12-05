@@ -1,6 +1,7 @@
 import { pathToFileURL } from "node:url";
 import { resolve } from "node:path";
 import { mkdir } from "node:fs/promises";
+import { spawnSync } from "node:child_process";
 const { chromium } = await import(pathToFileURL(resolve(process.env.RBA_BROWSER_MODULE)).href);
 const base = new URL("http://127.0.0.1:3100");
 const locales = ["", "/ja", "/zh-tw", "/ko"];
@@ -124,3 +125,11 @@ try{
 const failures=results.filter(r=>r.issues.length);
 console.log(JSON.stringify({checked:results.length,failed:failures.length,failures,metadataWarnings:results.filter(r=>!r.canonical).map(r=>({device:r.device,path:r.path})),results},null,2));
 if(failures.length)process.exitCode=1;
+// Separately visit every discovered public sitemap URL and safe internal link.
+// Browser rendering remains a distinct, targeted responsive audit. No checkout,
+// external navigation, auth callback, form submission or production mutation.
+const crawl=spawnSync(process.execPath,["audit/public-links/check.mjs","--base",base.origin,"--offline-fixture"],{encoding:"utf8",timeout:240000,maxBuffer:16*1024*1024});
+console.log("FULL PUBLIC URL AUDIT");
+if(crawl.stderr)console.error(crawl.stderr);
+if(crawl.stdout)console.log(crawl.stdout);
+if(crawl.error||crawl.status!==0){console.error(crawl.error?.message||"Public URL crawl failed");process.exitCode=1;}
