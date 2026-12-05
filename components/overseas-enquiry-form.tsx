@@ -34,12 +34,13 @@ const labels={
 };
 const roles={guardian:t("保護者","Parent / guardian","家長／監護人","보호자"),"adult-player":t("成人選手本人","Adult player","成年球員本人","성인 선수"),"team-representative":t("成人のチーム代表","Adult team representative","成年球隊代表","성인 팀 대표"),coach:t("指導者（成人）","Adult coach","成年教練","성인 지도자")};
 const ageLabel=(age:string,l:Locale)=>age==="adult"?t("成人","Adult","成人","성인")[l]:age==="mixed"?t("複数年代","Mixed ages","混合年齡","혼합 연령")[l]:age==="undecided"?t("未定","Undecided","未定","미정")[l]:age;
-export function OverseasEnquiryForm({locale,options,policyHref,nativeEnabled=false}:{locale:Locale;options:{id:string;label:string}[];policyHref:string;nativeEnabled?:boolean}){
+export function OverseasEnquiryForm({locale,options,policyHref,nativeEnabled=false,initialProgramme}:{locale:Locale;options:{id:string;label:string}[];policyHref:string;nativeEnabled?:boolean;initialProgramme?:string}){
  const l=locale;
  const [draft,setDraft]=useState<ReturnType<typeof prepareOverseasEnquiry>>(null);
  const [error,setError]=useState(false);
  const [existing,setExisting]=useState(false);
  const [nativeStatus,setNativeStatus]=useState<"idle"|"sending"|"received"|"unavailable">("idle");
+ const locked=nativeStatus==="sending"||nativeStatus==="received";
  function handleSubmit(e:FormEvent<HTMLFormElement>){
   e.preventDefault();const d=new FormData(e.currentTarget);
   const prepared=prepareOverseasEnquiry({programme:String(d.get("programme")||""),role:String(d.get("role")||""),age:String(d.get("age")||""),count:String(d.get("count")||""),month:String(d.get("month")||""),notes:String(d.get("notes")||""),adultConfirmed:d.get("adult")==="on",alreadyEnquired:existing,locale:l});
@@ -48,7 +49,7 @@ export function OverseasEnquiryForm({locale,options,policyHref,nativeEnabled=fal
  async function registerNative(form:HTMLFormElement|null){
   if(!nativeEnabled||existing||nativeStatus==="sending"||nativeStatus==="received"||!form?.reportValidity())return;
   const d=new FormData(form);
-  setNativeStatus("sending");
+  setDraft(null);setError(false);setNativeStatus("sending");
   try{
    const r=await fetch("/api/overseas/interest",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({programme:String(d.get("programme")||""),role:String(d.get("role")||""),age:String(d.get("age")||""),count:Number(d.get("count")),month:String(d.get("month")||""),locale:l,adultConfirmed:d.get("adult")==="on",alreadyEnquired:existing,consentVersion:overseasConsentVersion})});
    const result:unknown=await r.json();
@@ -57,8 +58,9 @@ export function OverseasEnquiryForm({locale,options,policyHref,nativeEnabled=fal
  }
  return <section id="overseas-enquiry" className={styles.enquiry} aria-labelledby="overseas-enquiry-title">
   <h3 id="overseas-enquiry-title">{labels.heading[l]}</h3><p>{labels.lead[l]}</p>
-  <form onSubmit={handleSubmit} onChange={()=>{setDraft(null);setError(false)}} className={styles.form}>
-   <label>{labels.programme[l]}<select name="programme" required>{options.map(o=><option key={o.id} value={o.id}>{o.label}</option>)}</select></label>
+  <form onSubmit={handleSubmit} onChange={()=>{setDraft(null);setError(false)}}>
+   <fieldset disabled={locked} className={styles.form} style={{border:0,padding:0,minWidth:0}}>
+   <label>{labels.programme[l]}<select name="programme" defaultValue={options.some(o=>o.id===initialProgramme)?initialProgramme:options[0]?.id} required>{options.map(o=><option key={o.id} value={o.id}>{o.label}</option>)}</select></label>
    <label>{labels.role[l]}<select name="role" required>{overseasRoles.map(role=><option key={role} value={role}>{roles[role][l]}</option>)}</select></label>
    <label>{labels.age[l]}<select name="age" defaultValue="undecided" required>{overseasAges.map(age=><option key={age} value={age}>{ageLabel(age,l)}</option>)}</select></label>
    <label>{labels.count[l]}<input name="count" type="number" inputMode="numeric" min="1" max="100" step="1" defaultValue="1" required/></label>
@@ -70,6 +72,7 @@ export function OverseasEnquiryForm({locale,options,policyHref,nativeEnabled=fal
    <label className={styles.check}><input name="adult" type="checkbox" required/><span>{labels.adult[l]} <a href={policyHref}>{labels.policy[l]}</a></span></label>
    <button className="button button-dark" type="submit" disabled={existing||nativeStatus==="sending"||nativeStatus==="received"}>{labels.prepare[l]}</button>
    {nativeEnabled&&<><p className={styles.full}>{labels.nativeHelp[l]}</p><button className="button button-dark" type="button" disabled={existing||nativeStatus==="sending"||nativeStatus==="received"} onClick={e=>void registerNative(e.currentTarget.form)}>{labels.native[l]}</button></>}
+   </fieldset>
    {nativeStatus==="received"&&<p className={styles.full} role="status">{labels.nativeReceived[l]}</p>}
    {nativeStatus==="unavailable"&&<p className={styles.full} role="alert">{labels.nativeUnavailable[l]}</p>}
   </form>

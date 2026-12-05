@@ -208,6 +208,8 @@ jobs:
           psql -h 127.0.0.1 -U postgres -d saga_ci -v ON_ERROR_STOP=1 -f tests/saga-reservation-isolated.sql
           psql -h 127.0.0.1 -U postgres -d saga_ci -v ON_ERROR_STOP=1 -f docs/overseas-intake-schema-review.sql
           psql -h 127.0.0.1 -U postgres -d saga_ci -v ON_ERROR_STOP=1 -f tests/overseas-intake-isolated.sql
+          psql -h 127.0.0.1 -U postgres -d saga_ci -v ON_ERROR_STOP=1 -f docs/overseas-finance-schema-review.sql
+          psql -h 127.0.0.1 -U postgres -d saga_ci -v ON_ERROR_STOP=1 -f tests/overseas-finance-isolated.sql
 
   production-sitemap-audit:
     if: github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && github.event.action == 'opened' && github.head_ref == 'feature/sitewide-production-safe-20261130')

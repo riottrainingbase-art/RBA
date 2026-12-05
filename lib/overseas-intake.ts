@@ -23,7 +23,7 @@ export type OverseasQuoteEvidence={
 export function reviewOverseasQuote(q:OverseasQuoteEvidence){
  const gates=["approved","host","dates","venue","eligibility","capacity","supervision","safeguarding","emergency","insurance","travelContract","writtenTerms","consent","existingPaymentsReconciled"] as const;
  const missing:string[]=gates.filter(k=>q[k]!==true);
- if(!isOverseasEnquiryOpen(q.programme))missing.push("programme");
+ if(!["penang-camp-planning","china-haikou-2027","usa-development-2027"].includes(q.programme)||!isOverseasEnquiryOpen(q.programme))missing.push("programme");
  if(!q.quoteVersion?.trim())missing.push("quoteVersion");
  if(!Number.isSafeInteger(q.totalJpy)||q.totalJpy<=0||q.totalJpy>10000000)missing.push("totalJpy");
  if(missing.length)return {eligible:false as const,missing};

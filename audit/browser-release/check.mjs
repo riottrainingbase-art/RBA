@@ -127,6 +127,9 @@ try{
           if(await programme.locator('option[value="korea-iyibs-2027"],option[value="malaysia-winter-2026"]').count()!==0)issues.push("closed IYIBS selectable");
           if(await programme.locator("option").count()!==15)issues.push("overseas enquiry options incomplete");
           if(await adult.getAttribute("required")===null)issues.push("adult confirmation missing");
+          const preselect=root.locator('a[href*="programme=penang-camp-planning"]');
+          if(await preselect.count()!==1)issues.push("programme-specific link missing");
+          else { await preselect.click(); await programme.waitFor({state:"visible"}); if(await programme.inputValue()!=="penang-camp-planning")issues.push("programme preselection failed"); }
           await programme.selectOption("penang-camp-planning");
           await form.locator('select[name="role"]').selectOption("guardian");
           await form.locator('select[name="age"]').selectOption("U12");

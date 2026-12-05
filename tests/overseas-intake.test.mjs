@@ -10,7 +10,7 @@ test("quote review fails closed if any evidence is missing; rounds half in yen o
  const q={programme:v.programme,approved:true,host:true,dates:true,venue:true,eligibility:true,capacity:true,supervision:true,safeguarding:true,emergency:true,insurance:true,travelContract:true,writtenTerms:true,consent:true,existingPaymentsReconciled:true,quoteVersion:"fixture",totalJpy:50001};
  assert.deepEqual(reviewOverseasQuote(q),{eligible:true,totalJpy:50001,depositJpy:25001,balanceJpy:25000,quoteVersion:"fixture"});
  for(const k of Object.keys(q).filter(k=>typeof q[k]==="boolean"))assert.equal(reviewOverseasQuote({...q,[k]:false}).eligible,false,k);
- for(const p of [{programme:"korea-iyibs-2027"},{totalJpy:0},{totalJpy:1.5},{quoteVersion:""}])assert.equal(reviewOverseasQuote({...q,...p}).eligible,false);
+ for(const p of [{programme:"korea-iyibs-2027"},{programme:"other-overseas-enquiry"},{programme:"europe-development"},{totalJpy:0},{totalJpy:1.5},{quoteVersion:""}])assert.equal(reviewOverseasQuote({...q,...p}).eligible,false);
 });
 
 test("closed Malaysia winter and IYIBS are never native intake or quote eligible",()=>{for(const programme of ["malaysia-winter-2026","korea-iyibs-2027"])assert.equal(validateOverseasIntake({...v,programme}),null);});
