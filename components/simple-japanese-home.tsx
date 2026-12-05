@@ -20,7 +20,7 @@ export async function SimpleJapaneseHome() {
           <header className={styles.hero}>
             <p className={styles.label}>RIOT BASKETBALL ACADEMY / JAPAN × WORLD</p>
             <h1>バスケットボールの<br/>次の一歩を。</h1><p className={styles.manifesto}>MORE THAN BASKETBALL.</p>
-            <p className={styles.intro}>仙台から全国へ、そして世界へ。選手、保護者、指導者の皆さんが、バスケットボールを通じて学び、成長できる機会を届けます。</p>
+            <p className={styles.intro}>仙台を拠点に、全国のクリニックやスクール、海外との交流を通じて、子どもたちの成長を支えます。選手、保護者、指導者それぞれに合った活動をお探しいただけます。</p>
             <nav className={styles.actions} aria-label="目的別のご案内" data-home-entry="primary">
               <a className={styles.primary} href="#home-programmes">開催予定・参加申込</a>
               <a className={styles.secondary} href="/ja/sendai-school">スクール・体験</a>
@@ -35,7 +35,7 @@ export async function SimpleJapaneseHome() {
           <ProgrammeBrandChooser locale="ja"/>
           <RbaServiceShowcase/>
           <section className={styles.section} id="home-programmes" aria-labelledby="home-calendar-heading">
-            <div className={styles.heading}><div><h2 id="home-calendar-heading">開催予定</h2><p>クリニック、キャンプ、大会、国際交流の予定を日付順に掲載しています。開催が決まった活動と、参加希望を受け付けている調整中の企画を分けてご案内します。</p></div><a className={styles.textLink} href="/ja/opportunities">地域・年代で絞り込む →</a></div>
+            <div className={styles.heading}><div><h2 id="home-calendar-heading">開催予定</h2><p>クリニック、キャンプ、大会、国際交流の日程です。受付中の活動は詳細ページからお申し込みいただけます。調整中の企画は、参加条件が決まり次第ご案内します。</p></div><a className={styles.textLink} href="/ja/opportunities">地域・年代で絞り込む →</a></div>
             <JapaneseEventCalendar/>
           </section>
 
@@ -46,7 +46,7 @@ export async function SimpleJapaneseHome() {
             </div>
             <nav className={styles.schoolSpotlightActions} aria-label="仙台の体験・年代別案内">
               <a href="/ja/sendai-school">スクールの日程・体験</a>
-              <a href="/ja/gream-sendai">GREAM仙台 U15の活動・参加について</a>
+              <a href="/ja/gream-sendai">GREAM仙台 U15の活動・入団相談</a>
               <a href="/ja/gream">各地域のGREAMクラブ</a>
               <a href="/ja/u12">小学生の活動</a>
               <a href="/ja/u15">中学生の活動</a>
@@ -54,7 +54,7 @@ export async function SimpleJapaneseHome() {
           </section>
 
           <section className={styles.regional} aria-labelledby="home-rtb-heading">
-            <div><p className={styles.label}>RIOT TRAINING BASE / BASKETBALL PERFORMANCE</p><h2 id="home-rtb-heading">バスケットボールのための身体能力開発。</h2><p>筋力・加速・減速・ジャンプ。所属チームを変えずに、仙台・全国の選手とチームが専門的なS&Cを相談できます。RTBはRBAとは別のトレーニング事業です。</p></div><div className={styles.regionalActions}><a href="/ja/rtb" data-growth-id="home-rtb-feature">RTBの専門指導を見る →</a></div>
+            <div><p className={styles.label}>RIOT TRAINING BASE / BASKETBALL PERFORMANCE</p><h2 id="home-rtb-heading">バスケットボールに必要な身体能力を伸ばす。</h2><p>筋力や加速・減速、ジャンプ能力を高める専門的なトレーニング。所属チームを変えずに、選手個人やチーム単位でご相談いただけます。RTBはRBAとは別のトレーニング事業です。</p></div><div className={styles.regionalActions}><a href="/ja/rtb" data-growth-id="home-rtb-feature">RTBの専門指導を見る →</a></div>
           </section>
 
           <section className={styles.section}>
