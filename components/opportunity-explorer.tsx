@@ -3,6 +3,7 @@
 import styles from "./opportunity-entry.module.css";
 import { programmeKind, programmeKinds, isProgrammeKind, kindLabels, type ProgrammeKind } from "./programme-categories";
 import { ProgrammeBrandChooser } from "./programme-brand-chooser";
+import { OverseasRecruitment } from "./overseas-recruitment";
 import { RegionalSchoolCallout } from "./regional-school-callout";
 import { useEffect, useMemo, useState } from "react";
 import { ArrowRight, Bookmark, CalendarDays, CircleDollarSign, MapPin, Search, SlidersHorizontal, Users } from "lucide-react";
@@ -80,6 +81,7 @@ export function OpportunityExplorer({locale}:{locale:Locale;authReady?:boolean})
   return <SiteFrame locale={locale} languagePage="opportunities"><div className={`opportunity-page ${styles.page}`}>
     <section className="opportunity-hero section-pad"><a className="back-link" href={localePath(locale)}>← RBA</a><p className="section-index inverse"><Search size={15}/> RBA OPPORTUNITIES</p><h1>{c.title}</h1><p>{c.lead}</p>{locale==="ja"?<><p className={styles.steps}>日程を選ぶ → 内容・費用を確認 → 申し込む</p><a className={styles.heroLink} href="#opportunity-list">開催予定を日付順に見る <ArrowRight size={18}/></a></>:null}</section>
     <div className="section-pad"><ProgrammeBrandChooser locale={locale} compact/></div>
+    <OverseasRecruitment locale={locale}/>
     <section className="opportunity-controls section-pad" aria-label={c.filter}><div className="opportunity-filter-head"><SlidersHorizontal/><div><p className="section-index">FILTER</p><h2>{c.filter}</h2></div><strong>{visible.length}{c.results}</strong></div><div className={styles.programFilter} role="group" aria-label={({ja:"商品別に絞り込む",en:"Filter by programme","zh-tw":"依活動類型篩選",ko:"프로그램별 필터"})[locale]}>{(["all",...programmeKinds] as const).map(p=><button key={p} type="button" aria-pressed={program===p} onClick={()=>{setProgram(p);setKind("all");update({program:p,kind:"all"});}}>{p==="all"?c.all:kindLabels[locale][p]}</button>)}</div><div className="opportunity-filters">
       <label>{c.region}<select value={region} onChange={e=>{const v=e.target.value as Region;setRegion(v);update({region:v})}}><option value="all">{c.all}</option>{Object.entries({...c.regions,chubu:({ja:"中部",en:"Chubu","zh-tw":"中部",ko:"주부"})[locale],overseas:({ja:"海外",en:"Outside Japan","zh-tw":"海外",ko:"해외"})[locale]}).map(([v,l])=><option key={v} value={v}>{l}</option>)}</select></label>
       <label>{c.age}<select value={age} onChange={e=>{const v=e.target.value as Age;setAge(v);update({age:v})}}><option value="all">{c.all}</option>{["U8","U10","U12","U15","U18","COACH"].map(v=><option key={v}>{v}</option>)}</select></label>
