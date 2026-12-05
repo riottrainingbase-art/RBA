@@ -17,7 +17,7 @@ test("the same tentative event is present in schedule, opportunities, local and 
   assert.match(data, /id:"fukuoka-u13-2027", startDate:"2027-04-24", endDate:"2027-04-25", interestOnly:true/);
   assert.match(data, /意向登録無料／参加費未定/);
   assert.match(read("components/japanese-calendar-data.ts"), /p\.interestOnly\?"開催調整中・無料意向受付"/);
-  assert.match(read("components/japanese-event-calendar.tsx"), /p\.interestOnly\?"詳細・無料意向登録へ/);
+  assert.match(read("components/japanese-event-calendar.tsx"), /p\.interestOnly\?"参加希望を無料で登録する/);
   assert.match(read("components/opportunity-explorer.tsx"), /p\.interestOnly\?/);
   assert.match(read("components/member-clinic-catalog.tsx"), /id === "fukuoka-u13-2027"/);
   assert.match(read("components/member-app.tsx"), /<FukuokaU13Recruitment source="calendar"\/>/);

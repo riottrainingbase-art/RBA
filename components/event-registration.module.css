@@ -72,3 +72,10 @@
 .audience a b{font-size:16px;white-space:nowrap}
 .audience a:hover{text-decoration:underline;text-underline-offset:3px}
 @media(max-width:360px){.dayChoices button{font-size:13px}.option{gap:7px;padding:9px}.option[data-selected=true]{padding:8px}.option .price strong{font-size:18px}.audience a b{font-size:14px}}
+
+
+/* FAQ and registration controls are comfortably tappable on mobile. */
+.event summary{min-height:44px;padding-block:10px;line-height:1.5}
+.event .primary,.event .secondary{min-height:48px}
+.nav a{display:inline-flex;align-items:center;min-height:48px}
+.plan .primary{min-height:48px}

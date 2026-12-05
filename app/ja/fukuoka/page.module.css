@@ -1,1 +1,14 @@
 .page{color:#102b49;background:#fff}.hero{padding:clamp(32px,7vw,90px) max(24px,calc((100vw - 1080px)/2));background:#06284c;color:#fff}.eyebrow{font-size:12px;font-weight:800;letter-spacing:.14em}.hero h1{font-size:clamp(62px,12vw,142px);line-height:1.1;margin:28px 0}.hero h2{font-size:clamp(25px,4vw,42px);line-height:1.4}.hero p{max-width:760px;line-height:1.9}.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}.actions a{padding:15px 22px;background:#fff;color:#06284c;text-decoration:none;font-weight:800;min-height:50px;border-radius:6px}.actions a:focus-visible{outline:3px solid #aacdf1;outline-offset:4px}.section{max-width:1120px;margin:auto;padding:44px 24px}.section h2{font-size:clamp(25px,4vw,38px);line-height:1.5}.section p{line-height:1.9}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.grid article{padding:24px;background:#edf3f9;border:1px solid #d4dfeb;border-radius:10px}.grid h3{font-size:22px}.note{font-size:13px;color:#4e6074}.anchor{scroll-margin-top:110px}@media(max-width:650px){.grid{grid-template-columns:1fr}.actions{flex-direction:column}.actions a{text-align:center}.section{padding:30px 20px}}
+
+
+/* Regional RBA page: same black, ivory and action orange; keep status colours separate. */
+.page{background:var(--paper,#F5F2EA);color:var(--ink,#121110)}
+.hero{background:var(--ink,#121110);color:var(--paper,#F5F2EA)}
+.hero h1{font-size:clamp(44px,10vw,110px);line-height:1.18}
+.hero h2{line-height:1.45}
+.actions a{display:inline-flex;align-items:center;justify-content:center;line-height:1.5;min-height:52px;background:#fff;color:var(--ink,#121110);border:1px solid var(--line,#c7c9c7)}
+.actions a:first-child{background:var(--rba-action,#A64A12);color:#fff;border-color:var(--rba-action,#A64A12)}
+.actions a:first-child:hover{background:var(--rba-action-hover,#843B0E)}
+.actions a:focus-visible{outline:3px solid var(--rba-action,#A64A12);outline-offset:3px;box-shadow:0 0 0 2px #fff}
+.grid article{background:#fff;border-color:var(--line,#c7c9c7)}
+.note{color:#50514d;font-size:14px;line-height:1.75}

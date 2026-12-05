@@ -6,7 +6,9 @@ const { chromium } = await import(pathToFileURL(resolve(process.env.RBA_BROWSER_
 const base = new URL("http://127.0.0.1:3100");
 const locales = ["", "/ja", "/zh-tw", "/ko"];
 const leagueRoutes=locales.map(l=>l+"/events/chiba-development-league-2027-01-24");
+const uxRoutes=["/ja/fukuoka","/ja/sendai-school","/ja/u12-school","/ja/registration","/ja/services","/services","/zh-tw/services","/ko/services","/zh-tw/d-hub","/ko/d-hub","/ja/d-hub/players","/ja/events/okinawa-international-camp-2026","/ja/events/okinawa-international-camp-2026/apply"];
 const routes = [
+  ...uxRoutes,
   ...leagueRoutes,
   ...locales.flatMap(l=>[l||"/",l+"/international",l+"/international/japan-experience",l+"/international/partner-with-us",l+"/international/japan-court-exchange",l+"/schedule",l+"/opportunities",l+"/my-homecourt"]),
   "/ja/rtb","/ja/rtb/sendai","/ja/rtb/pricing","/ja/rtb/reserve","/ja/rtb/membership","/ja/rtb/payment","/ja/rtb/account","/ja/rtb/staff-console","/ja/rtb/privacy",
@@ -15,7 +17,7 @@ const routes = [
   "/ja/events/kagoshima-clinic-2026-11-29","/international/rizehope-japan-2027","/ja/saga","/ja/international/rizehope-japan-2027"
 ];
 const focusedRoutes=["/backbone","/backbone/chiba","/ja/rtb","/ja/rtb/sendai","/ja/rtb/pricing","/ja/rtb/reserve","/ja/rtb/membership","/ja/rtb/payment","/ja/rtb/account","/ja/rtb/staff-console","/ja","/ja/international","/ja/international/japan-experience","/ja/schedule","/ja/opportunities","/ja/d-hub","/ja/d-hub/coaches","/d-hub","/ja/saga","/ja/international/rizehope-japan-2027"];
-focusedRoutes.push(...leagueRoutes);
+focusedRoutes.push(...leagueRoutes,...uxRoutes.filter(p=>p.startsWith("/ja/")));
 const screenshotDir=process.env.RBA_VISUAL_PREVIEW_DIR;
 if(screenshotDir)await mkdir(screenshotDir,{recursive:true});
 const browser = await chromium.launch({headless:true});
@@ -76,7 +78,35 @@ try{
             entryCount:entry?.querySelectorAll("a").length??null, entryColumns:entry?getComputedStyle(entry).gridTemplateColumns.split(" ").length:null, entrySizes:linkSizes(entry),
             pathwayCount:pathways?.querySelectorAll("a").length??null, pathwaysBeforeVisit:pathways&&visit?Boolean(pathways.compareDocumentPosition(visit)&Node.DOCUMENT_POSITION_FOLLOWING):null, pathwaySizes:linkSizes(pathways), tentativeCtas,publicCalendar,festivalPaths,eventRoot:!!eventRoot,eventPayments:eventPayments.length,eventPaymentSizes:eventPayments.map(a=>Math.round(a.getBoundingClientRect().height)),eventEntryBeforeHistory:!!eventEntry&&!!eventHistory&&Boolean(eventEntry.compareDocumentPosition(eventHistory)&Node.DOCUMENT_POSITION_FOLLOWING),eventHistoryClosed:!!eventHistory&&!eventHistory.open,eventChoiceCount:eventChoice.length,eventChoiceSizes:eventChoice.map(a=>Math.round(a.getBoundingClientRect().height))};
         });
+        // Test rendered shared controls, not only their CSS declarations. Inline article links are intentionally excluded.
+        const ux=await page.evaluate(()=>{
+          const selector='nav[data-home-entry="primary"] a, a[data-growth-id^="quick-"], .mobile-site-menu>summary, .mobile-cta-button, .platform-quick-finder select, .platform-quick-finder button, a[data-growth-id^="payment-directory-"], a[data-growth-id^="growth-services-"]';
+          const rgb=value=>{const m=value.match(/^rgba?\\(([^)]+)\\)$/);if(!m)return null;const c=m[1].split(/[,\\s]+/).filter(Boolean).map(Number);return c.length>=3&&c.slice(0,3).every(Number.isFinite)?{c:c.slice(0,3),alpha:c[3]??1}:null;};
+          const lum=c=>c.map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0);
+          const controls=[...document.querySelectorAll(selector)].filter(el=>{const r=el.getBoundingClientRect(),c=getComputedStyle(el);return r.width>0&&r.height>0&&c.visibility==="visible"&&c.display!=="none";}).map(el=>{
+            const r=el.getBoundingClientRect(),c=getComputedStyle(el);let bg=null,cur=el;
+            while(cur){const cs=getComputedStyle(cur);if(cs.backgroundImage!=="none")break;const x=rgb(cs.backgroundColor);if(x&&x.alpha>=.999){bg=x.c;break;}if(x&&x.alpha>0)break;cur=cur.parentElement;}
+            const fg=rgb(c.color);let contrast=null;if(bg&&fg&&fg.alpha>=.999){const a=lum(bg),b=lum(fg.c);contrast=Math.round(((Math.max(a,b)+.05)/(Math.min(a,b)+.05))*100)/100;}
+            return {label:(el.innerText||el.getAttribute("aria-label")||el.tagName).trim().slice(0,100),height:Math.round(r.height*10)/10,width:Math.round(r.width*10)/10,contrast};
+          });return {checked:controls.length,unmeasuredContrast:controls.filter(x=>x.contrast===null).length,small:controls.filter(x=>x.height<43.5||x.width<24),lowContrast:controls.filter(x=>x.contrast!==null&&x.contrast<4.5)};
+        });
         const issues=[];
+        if(ux.small.length)issues.push("shared control target below 44px height or 24px width");
+        if(ux.lowContrast.length)issues.push("shared control text contrast below 4.5:1");
+        if(path==="/ja"&&["mobile","compact"].includes(device)){
+          const menu=page.locator(".mobile-site-menu>summary");
+          if(await menu.count()!==1)issues.push("mobile menu unavailable");else{
+            await menu.click();
+            if(await page.locator(".mobile-site-menu[open]").count()!==1)issues.push("mobile menu failed to open");
+            const primary=page.locator(".mobile-menu-primary");
+            if(await primary.count()!==1||!(await primary.isVisible()))issues.push("mobile primary action missing");
+            await menu.click();
+            if(await page.locator(".mobile-site-menu[open]").count())issues.push("mobile menu failed to close");
+          }
+          const calendarLink=page.locator('nav[data-home-entry="primary"] a[href="#home-programmes"]');
+          await calendarLink.click({trial:true});
+          await page.evaluate(()=>window.scrollTo(0,0));
+        }
         if(!response||response.status()!==200)issues.push("HTTP "+response?.status());
         if(!summary.title||!summary.h1||summary.bodyChars<100)issues.push("missing visible content");
         if(summary.scrollWidth>summary.width+4)issues.push("horizontal overflow");
@@ -115,7 +145,7 @@ try{
           const name=path.slice(1).replaceAll("/","-")||"home";
           await page.screenshot({path:resolve(screenshotDir,device+"-"+name+".png"),fullPage:true,animations:"disabled"});
         }
-        results.push({device,path,status:response?.status(),...summary,errors,issues});
+        results.push({device,path,status:response?.status(),...summary,ux,errors,issues});
       }catch(error){results.push({device,path,issues:[String(error).slice(0,400)]})}
       finally{await page.close();}
     }
