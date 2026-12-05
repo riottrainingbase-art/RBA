@@ -15,7 +15,7 @@ export type LanguagePage = "events/chiba-development-league-2027-01-24" | "servi
 
 const labels = {
   en: { about:"About", approach:"Approach", schedule:"Calendar", payments:"Registration & payment", clinic:"Torsten Clinic", asia:"Japan Access", partners:"Partners", contact:"Contact", whatsapp:"Talk to RBA", explore:"EXPLORE", follow:"FOLLOW / CONTACT", statement:<>Participation. Development. Education.<br/>A national basketball platform.</>, safeguard:"Child safeguarding, media consent and context guide every public field story.", message:"Hello RBA, I would like to ask about a clinic, event, Japan–Asia exchange or partnership." },
-  ja: { about:"RBAについて", approach:"育成方針", schedule:"開催日程", payments:"申込・決済", clinic:"指導者講習", asia:"海外連携", partners:"協賛・連携", contact:"お問い合わせ", whatsapp:"WhatsAppで相談", explore:"サイト案内", follow:"公式チャンネル", statement:<>育成の選択肢を、全国へ。<br/>日本とアジアをつなぐバスケットボール・プラットフォーム。</>, safeguard:"子どもの安全、写真・映像の利用、参加時のルールは安全方針にまとめています。", message:"RBAについて相談があります。クリニック、イベント、海外交流、協賛について詳しく教えてください。" },
+  ja: { about:"RBAについて", approach:"育成方針", schedule:"開催日程", payments:"申込・お支払い", clinic:"指導者講習", asia:"海外連携", partners:"協賛・連携", contact:"お問い合わせ", whatsapp:"WhatsAppで相談", explore:"サイト案内", follow:"公式チャンネル", statement:<>育成の選択肢を、全国へ。<br/>日本とアジアをつなぐバスケットボール・プラットフォーム。</>, safeguard:"子どもの安全、写真・映像の利用、参加時のルールは安全方針にまとめています。", message:"RBAについて相談があります。クリニック、イベント、海外交流、協賛について詳しく教えてください。" },
   "zh-tw": { about:"關於RBA", approach:"培育理念", schedule:"活動日程", payments:"報名・付款", clinic:"教練講座", asia:"日本交流", partners:"合作夥伴", contact:"聯絡我們", whatsapp:"WhatsApp洽詢", explore:"網站導覽", follow:"官方平台", statement:<>把世界標準帶給日本的孩子。<br/>成為連結日本與亞洲的培育橋樑。</>, safeguard:"所有公開內容均重視兒少安全、影像使用同意與完整脈絡。", message:"您好RBA，我想詢問訓練營、日本交流、教練講座或合作方案。" },
   ko: { about:"RBA 소개", approach:"육성 철학", schedule:"프로그램 일정", payments:"신청・결제", clinic:"코치 클리닉", asia:"일본 교류", partners:"파트너십", contact:"문의하기", whatsapp:"WhatsApp 상담", explore:"사이트 안내", follow:"공식 채널", statement:<>세계적 기준을 일본의 아이들에게.<br/>일본과 아시아를 잇는 육성의 다리.</>, safeguard:"모든 공개 콘텐츠는 아동 보호, 촬영·게시 동의와 정확한 맥락을 우선합니다.", message:"안녕하세요 RBA. 클리닉, 일본 교류, 코치 교육 또는 파트너십에 대해 문의하고 싶습니다." },
 } as const;
@@ -45,7 +45,7 @@ export function localePath(locale:Locale, page?:LanguagePage){
 }
 function languageSwitchLabel(lang:Locale,page?:LanguagePage){
   if(localizedEquivalent(lang,page)===page)return languageLabels[lang];
-  const label={en:"Related information",ja:"関連案内","zh-tw":"相關資訊",ko:"관련 안내"}[lang];
+  const label={en:"Related information",ja:"あわせてご覧ください","zh-tw":"相關資訊",ko:"관련 안내"}[lang];
   return languageLabels[lang]+" · "+label;
 }
 
@@ -65,8 +65,8 @@ export function SiteFrame({ children, locale="en", languagePage }: { children:Re
     ["パートナー","/ja/partners"],
   ] : [
     [({en:"Activities","zh-tw":"尋找活動",ko:"활동 찾기",ja:"活動を探す"})[locale],localePath(locale,"opportunities")],
-    [({en:"Learning","zh-tw":"培育學習",ko:"육성 배우기",ja:"育成を学ぶ"})[locale],localePath(locale,"journal")],
-    [({en:"Host / partner","zh-tw":"主辦・合作",ko:"개최·협력",ja:"開催・連携"})[locale],localePath(locale,"organizer")],
+    [({en:"Learning","zh-tw":"培育學習",ko:"육성 배우기",ja:"育成記事・教材"})[locale],localePath(locale,"journal")],
+    [({en:"Host / partner","zh-tw":"主辦・合作",ko:"개최·협력",ja:"開催依頼・連携"})[locale],localePath(locale,"organizer")],
     [({en:"International","zh-tw":"國際交流",ko:"국제 교류",ja:"海外交流"})[locale],localePath(locale,"international")],
     [({en:"Services & fees","zh-tw":"服務與費用",ko:"서비스·요금",ja:"サービス・料金"})[locale],localePath(locale,"services")],
     [c.about,localePath(locale,"about")],
@@ -85,7 +85,7 @@ export function SiteFrame({ children, locale="en", languagePage }: { children:Re
     <header className={`site-header ${navigationStyles.header}`}>
       <a href={localePath(locale)} className="brand-lockup" aria-label={ui(locale,"home")}><Image className="brand-logo" src="/rba-logo-original.jpg" alt="Riot Basketball Academy RBA logo" width={203} height={284} priority/><span>RIOT BASKETBALL<br/>ACADEMY</span></a>
       <nav aria-label={ui(locale,"nav")}>{primaryNav.map(([label,href])=><a key={href} href={href}>{label}</a>)}</nav>
-      <details className="mobile-site-menu"><summary>{({en:"MENU",ja:"メニュー","zh-tw":"選單",ko:"메뉴"})[locale]}</summary><div><a className="mobile-menu-primary" href={locale==="ja"?"/ja/opportunities":localePath(locale,"opportunities")}>{({en:"Find opportunities",ja:"開催予定・参加方法","zh-tw":"尋找培育機會",ko:"성장 기회 찾기"})[locale]}<ArrowRight size={16}/></a><a className="mobile-menu-member" href={memberHref}><House size={16} aria-hidden="true"/>{({en:"MY HOMECOURT / RBA ID",ja:"MY HOMECOURT・RBA ID","zh-tw":"MY HOMECOURT / RBA ID",ko:"MY HOMECOURT / RBA ID"})[locale]}<ArrowRight size={16} aria-hidden="true"/></a>{nav.filter(([,href])=>href!==(locale==="ja"?"/ja/opportunities":localePath(locale,"opportunities"))).map(([label,href])=><a key={href} href={href}>{label}</a>)}<a href={localePath(locale,"payments")}>{c.payments}</a><a href={governanceHref}>{governanceLabels[locale]}</a><a href={localePath(locale,"policies")}>{safetyLabels[locale]}</a>{locale==="ja"&&<a href="/ja/updates">最新情報・開催状況</a>}<a href={localePath(locale,"contact")}>{c.contact}</a><div className="mobile-menu-languages" role="group" aria-label="Language / 言語">{(Object.keys(languageLabels) as Locale[]).map(lang=><a key={lang} href={localePath(lang,languagePage)} aria-current={lang===locale?"true":undefined} hrefLang={lang==="zh-tw"?"zh-Hant-TW":lang} title={languageSwitchLabel(lang,languagePage)} aria-label={languageSwitchLabel(lang,languagePage)}>{languageLabels[lang]}{localizedEquivalent(lang,languagePage)!==languagePage&&<span aria-hidden="true"> ↗</span>}</a>)}</div></div></details>
+      <details className="mobile-site-menu"><summary>{({en:"MENU",ja:"メニュー","zh-tw":"選單",ko:"메뉴"})[locale]}</summary><div><a className="mobile-menu-primary" href={locale==="ja"?"/ja/opportunities":localePath(locale,"opportunities")}>{({en:"Find opportunities",ja:"開催予定・参加申込","zh-tw":"尋找培育機會",ko:"성장 기회 찾기"})[locale]}<ArrowRight size={16}/></a><a className="mobile-menu-member" href={memberHref}><House size={16} aria-hidden="true"/>{({en:"MY HOMECOURT / RBA ID",ja:"MY HOME COURT・会員登録","zh-tw":"MY HOMECOURT / RBA ID",ko:"MY HOMECOURT / RBA ID"})[locale]}<ArrowRight size={16} aria-hidden="true"/></a>{nav.filter(([,href])=>href!==(locale==="ja"?"/ja/opportunities":localePath(locale,"opportunities"))).map(([label,href])=><a key={href} href={href}>{label}</a>)}<a href={localePath(locale,"payments")}>{c.payments}</a><a href={governanceHref}>{governanceLabels[locale]}</a><a href={localePath(locale,"policies")}>{safetyLabels[locale]}</a>{locale==="ja"&&<a href="/ja/updates">最新情報・開催状況</a>}<a href={localePath(locale,"contact")}>{c.contact}</a><div className="mobile-menu-languages" role="group" aria-label="Language / 言語">{(Object.keys(languageLabels) as Locale[]).map(lang=><a key={lang} href={localePath(lang,languagePage)} aria-current={lang===locale?"true":undefined} hrefLang={lang==="zh-tw"?"zh-Hant-TW":lang} title={languageSwitchLabel(lang,languagePage)} aria-label={languageSwitchLabel(lang,languagePage)}>{languageLabels[lang]}{localizedEquivalent(lang,languagePage)!==languagePage&&<span aria-hidden="true"> ↗</span>}</a>)}</div></div></details>
       <div className="header-actions">
         <a href={memberHref} className="header-member"><House size={17}/><span>{({en:"RBA ID",ja:"RBA ID","zh-tw":"RBA ID","ko":"RBA ID"})[locale]}</span><ArrowRight size={14}/></a>
         <a href={whatsappHref} className="header-whatsapp" target="_blank" rel="noreferrer"><MessageCircle size={16}/><span>WhatsApp</span></a>
