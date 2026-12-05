@@ -10,13 +10,26 @@ const stripHash=u=>{const x=new URL(u);x.hash="";return x.href;};
 const readOnly=u=>{
  if(!sameSite(u))return false;
  if(/^\/(?:api|_next)(?:\/|$)/.test(u.pathname))return false;
- if(/^\/auth(?:\/|$)/.test(u.pathname)||/\/(?:callback|signout-with-chatgpt|signin-with-chatgpt)(?:\/|$)/.test(u.pathname))return false;
+ if(/^\/auth(?:\/|$)/.test(u.pathname)||/\/(?:callback|checkout|signout|sign-out|logout|signout-with-chatgpt|signin-with-chatgpt)(?:\/|$)/i.test(u.pathname))return false;
  if(u.search&&!/\/(?:contact|login|access-request)$/.test(u.pathname))return false;
  return true;
 };
+const paymentHost=u=>/^(?:buy|book|checkout|billing)\.stripe\.com$|^(?:square\.link|squareup\.com|cash\.app)$/i.test(u.hostname);
+// Follow only safe same-origin navigations; never trigger checkout or external redirects.
 const fetchPage=async url=>{
  try{
-  const res=await fetch(url,{redirect:"follow",signal:AbortSignal.timeout(20000),headers:{"User-Agent":"RBA-public-link-audit/1.0"}});
+  let current=new URL(url);let res;
+  const internal=sameSite(current);
+  for(let hop=0;hop<8;hop++){
+   res=await fetch(current,{redirect:"manual",signal:AbortSignal.timeout(20000),headers:{"User-Agent":"RBA-public-link-audit/1.0"}});
+   if(![301,302,303,307,308].includes(res.status))break;
+   const location=res.headers.get("location");if(!location)break;
+   const dest=normalize(new URL(location,current));
+   if(paymentHost(dest)||!["https:","http:"].includes(dest.protocol)||(internal?!readOnly(dest):dest.origin!==current.origin)){
+    return {url,status:res.status,final:current.href,title:"",ids:new Set(),links:[],deferredRedirect:dest.origin+dest.pathname};
+   }
+   current=dest;
+  }
   const contentType=res.headers.get("content-type")||"";
   const html=contentType.includes("text/html")?await res.text():"";
   const clean=html.replace(/<!--[\s\S]*?-->/g,"").replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi,"");
@@ -66,9 +79,10 @@ for(const e of edges){
  let fragment;try{fragment=decodeURIComponent(e.hash.slice(1));}catch{fragment=e.hash.slice(1);}
  if(!r.ids.has(fragment))failures.push({type:"anchor",source:e.source,target:e.target+e.hash});
 }
-if(values.external)await runPool([...externalUrls],fetchPage,r=>externalResults.push({url:r.url,status:r.status,title:r.title,final:r.final}),4);
+const paymentExcluded=[...externalUrls].filter(url=>paymentHost(new URL(url)));
+if(values.external)await runPool([...externalUrls].filter(url=>!paymentHost(new URL(url))),fetchPage,r=>externalResults.push({url:r.url,status:r.status,title:r.title,final:r.final}),4);
 for(const r of externalResults)if([404,410].includes(r.status))failures.push({type:"external-http",url:r.url,status:r.status});
 const unvisited=[...pending].filter(url=>!visited.has(url));
-const result={base:base.origin,sitemap:seeds.length,checked:visited.size,unvisited,links:edges.length,externalDiscovered:externalUrls.size,externalChecked:externalResults.length,externalResults,excluded:[...excluded],authRequired,metadataWarnings,failures};
+const result={base:base.origin,sitemap:seeds.length,checked:visited.size,unvisited,links:edges.length,externalDiscovered:externalUrls.size,externalChecked:externalResults.length,externalResults,paymentExcluded,excluded:[...excluded],authRequired,metadataWarnings,deferredRedirects:[...visited.values()].filter(r=>r.deferredRedirect).map(r=>({url:r.url,destination:r.deferredRedirect})),failures};
 console.log(JSON.stringify(result,null,2));
 if(failures.length||unvisited.length)process.exitCode=1;
