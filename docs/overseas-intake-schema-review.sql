@@ -5,10 +5,10 @@ create table public.rba_overseas_intake_programmes_v1 (
  enabled boolean not null default false,
  legacy_reconciled boolean not null default false,
  check (not enabled or legacy_reconciled),
- check (programme in ('korea-future-exchange','penang-camp-planning','taiwan-exchange-planning','other-overseas-enquiry'))
+ check (programme in ('korea-future-exchange','penang-camp-planning','taiwan-exchange-planning','other-overseas-enquiry','malaysia-kl-exchange','china-haikou-2027','usa-development-2027','philippines-development','guam-development','southeast-asia-development','hong-kong-development','oceania-development','uae-development','brazil-development','europe-development'))
 );
 insert into public.rba_overseas_intake_programmes_v1(programme) values
- ('korea-future-exchange'),('penang-camp-planning'),('taiwan-exchange-planning'),('other-overseas-enquiry');
+ ('korea-future-exchange'),('penang-camp-planning'),('taiwan-exchange-planning'),('other-overseas-enquiry'),('malaysia-kl-exchange'),('china-haikou-2027'),('usa-development-2027'),('philippines-development'),('guam-development'),('southeast-asia-development'),('hong-kong-development'),('oceania-development'),('uae-development'),('brazil-development'),('europe-development');
 create table public.rba_overseas_legacy_refs_v1 (
  source text not null check(source in ('jotform','gmail')),
  source_id text not null check(length(source_id) between 1 and 240),
@@ -43,7 +43,7 @@ create function public.rba_overseas_register_interest_v1(p_user uuid,p_email tex
 returns text language plpgsql security invoker set search_path='' as $$
 declare added uuid;
 begin
- -- Serializes per programme with the operational legacy reconciliation gate.
+ -- Operations must freeze legacy-source writes during reconciliation and activation.
  if not exists(select 1 from public.rba_overseas_intake_programmes_v1 where programme=p_programme and enabled and legacy_reconciled) then return 'closed'; end if;
  if p_user is null or p_email is null or p_email<>lower(trim(p_email)) then raise exception 'invalid identity'; end if;
  if exists(select 1 from public.rba_overseas_legacy_refs_v1 where programme=p_programme and email=p_email) then return 'existing'; end if;

@@ -51,8 +51,8 @@ export function OverseasEnquiryForm({locale,options,policyHref,nativeEnabled=fal
   setNativeStatus("sending");
   try{
    const r=await fetch("/api/overseas/interest",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({programme:String(d.get("programme")||""),role:String(d.get("role")||""),age:String(d.get("age")||""),count:Number(d.get("count")),month:String(d.get("month")||""),locale:l,adultConfirmed:d.get("adult")==="on",alreadyEnquired:existing,consentVersion:overseasConsentVersion})});
-   const result=await r.json();
-   setNativeStatus(r.ok&&result.code==="received_or_existing"?"received":"unavailable");
+   const result:unknown=await r.json();
+   setNativeStatus(r.ok&&typeof result==="object"&&result!==null&&"code" in result&&result.code==="received_or_existing"?"received":"unavailable");
   }catch{setNativeStatus("unavailable");}
  }
  return <section id="overseas-enquiry" className={styles.enquiry} aria-labelledby="overseas-enquiry-title">

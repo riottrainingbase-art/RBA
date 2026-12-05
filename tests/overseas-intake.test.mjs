@@ -12,3 +12,5 @@ test("quote review fails closed if any evidence is missing; rounds half in yen o
  for(const k of Object.keys(q).filter(k=>typeof q[k]==="boolean"))assert.equal(reviewOverseasQuote({...q,[k]:false}).eligible,false,k);
  for(const p of [{programme:"korea-iyibs-2027"},{totalJpy:0},{totalJpy:1.5},{quoteVersion:""}])assert.equal(reviewOverseasQuote({...q,...p}).eligible,false);
 });
+
+test("closed Malaysia winter and IYIBS are never native intake or quote eligible",()=>{for(const programme of ["malaysia-winter-2026","korea-iyibs-2027"])assert.equal(validateOverseasIntake({...v,programme}),null);});

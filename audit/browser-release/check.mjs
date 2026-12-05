@@ -124,8 +124,8 @@ try{
           if(summary.h1!==1||await root.count()!==1||await form.count()!==1)issues.push("overseas hub or enquiry missing");
           if(summary.canonical!=="https://riotbasketballacademy.com"+path)issues.push("overseas canonical mismatch");
           if(await root.locator('a[href*="stripe.com"],a[href*="263207310187047"],a[href^="/api/"]').count())issues.push("overseas premature or legacy payment / registration link");
-          if(await programme.locator('option[value="korea-iyibs-2027"]').count()!==0)issues.push("closed IYIBS selectable");
-          if(await programme.locator("option").count()!==4)issues.push("overseas enquiry options incomplete");
+          if(await programme.locator('option[value="korea-iyibs-2027"],option[value="malaysia-winter-2026"]').count()!==0)issues.push("closed IYIBS selectable");
+          if(await programme.locator("option").count()!==15)issues.push("overseas enquiry options incomplete");
           if(await adult.getAttribute("required")===null)issues.push("adult confirmation missing");
           await programme.selectOption("penang-camp-planning");
           await form.locator('select[name="role"]').selectOption("guardian");

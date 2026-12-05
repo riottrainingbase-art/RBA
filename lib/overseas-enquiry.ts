@@ -5,6 +5,18 @@ export const overseasProgrammeState = {
   "korea-future-exchange": "enquiry",
   "penang-camp-planning": "enquiry",
   "taiwan-exchange-planning": "enquiry",
+  "malaysia-kl-exchange": "enquiry",
+  "china-haikou-2027": "enquiry",
+  "usa-development-2027": "enquiry",
+  "philippines-development": "enquiry",
+  "guam-development": "enquiry",
+  "southeast-asia-development": "enquiry",
+  "hong-kong-development": "enquiry",
+  "oceania-development": "enquiry",
+  "uae-development": "enquiry",
+  "brazil-development": "enquiry",
+  "europe-development": "enquiry",
+  "malaysia-winter-2026": "closed",
   "other-overseas-enquiry": "enquiry",
 } as const;
 export type OverseasProgrammeId = keyof typeof overseasProgrammeState;

@@ -47,3 +47,13 @@ test("four-language disclosure and no automatic submission or payment",()=>{
  assert.match(form,/if\(!nativeEnabled\|\|existing/);
  assert.match(form,/fetch\("\/api\/overseas\/interest"/);
 });
+
+test("regional intake options, closed archive and SQL allowlist are aligned",()=>{
+ const component=read("components/overseas-recruitment.tsx");
+ const sql=read("docs/overseas-intake-schema-review.sql");
+ const open=Object.keys(overseasProgrammeState).filter(isOverseasEnquiryOpen);
+ assert.equal(open.length,15);
+ for(const id of open){assert.ok(component.includes(id),id);assert.ok(sql.includes("'"+id+"'"),id);assert.ok(prepareOverseasEnquiry({...valid,programme:id}),id);}
+ for(const id of ["korea-iyibs-2027","malaysia-winter-2026"]){assert.equal(prepareOverseasEnquiry({...valid,programme:id}),null);assert.ok(!sql.includes("'"+id+"'"),id);}
+ for(const route of ["/ja/events/taipei-development-clinic-2026","/ja/events/okinawa-international-camp-2026","/ja/events/kobe-boys-u14-exchange-2027","/ja/international/rizehope-japan-2027","/ja/events/chiba-development-camp-2027"]){assert.ok(component.includes(route));assert.ok(read("app"+route+"/page.tsx"));}
+});
