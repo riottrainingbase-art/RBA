@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { SiteFrame } from "@/components/site-frame";
 import { chibaDevelopmentLeague as league, leagueEnquiryOpen } from "@/lib/chiba-development-league";
+import { chibaLeagueAlternates } from "@/components/chiba-league-localized";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "RBA千葉 育成リーグ｜2027年1月24日 プレ開催",
   description: "RBA千葉・HBC Wolves主催。U10・U12のチームによる育成リーグ。全選手に実戦経験を。神崎町立神崎中学校。",
-  alternates: { canonical: `https://riotbasketballacademy.com${league.path}` },
+  alternates: chibaLeagueAlternates("ja"),
 };
 
 const rules = [
@@ -20,7 +21,7 @@ const rules = [
 export default function Page() {
   const open = leagueEnquiryOpen(new Date().getTime());
   const mail = `mailto:riot.training.base@gmail.com?${new URLSearchParams({subject:"RBA千葉 育成リーグ プレ開催｜チーム参加相談",body:"チーム名：\n代表者氏名：\n連絡先：\n参加希望カテゴリー（U10／U12・男子／女子／混合）：\n参加予定人数：\n審判帯同の可否：\nスポーツ傷害保険加入確認：\n備考：\n"}).toString().replace(/\+/g,"%20")}`;
-  return <SiteFrame locale="ja">
+  return <SiteFrame locale="ja" languagePage="events/chiba-development-league-2027-01-24">
     <section className="inner-hero section-pad">
       <p className="section-index">RBA CHIBA × HBC WOLVES / DEVELOPMENT LEAGUE</p>
       <h1>全員に、<br/>実戦で育つ機会を。</h1>

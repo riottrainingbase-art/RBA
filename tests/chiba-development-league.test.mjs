@@ -25,3 +25,12 @@ test("league consultation closes consistently, with no unverified payment route"
   assert.match(read("components/public-programme-catalogue.ts"),/localized\(league\.id/);
   assert.ok(read("app/sitemap.ts").includes(league.path));
 });
+test("all four league locales have live source routes and identical receipt gates",()=>{
+  for(const prefix of ["","/ja","/zh-tw","/ko"]){
+    const route=prefix+"/events/chiba-development-league-2027-01-24";
+    assert.ok(read("app"+route+"/page.tsx"));assert.ok(read("app/sitemap.ts").includes('"'+route+'"'));
+  }
+  const component=read("components/chiba-league-localized.tsx");
+  assert.match(component,/leagueEnquiryOpen/);assert.match(component,/league\.registrationForm/);assert.doesNotMatch(component,/buy\.stripe\.com|\/api\/commerce\/checkout/);
+  assert.match(component,/JPY 3,000 per team per division/);assert.match(component,/每組別每隊3,000日圓/);assert.match(component,/부문별 팀당 3,000엔/);
+});

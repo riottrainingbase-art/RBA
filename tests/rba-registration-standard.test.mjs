@@ -11,14 +11,19 @@ test("directory contains unique canonical internal entry points, not payment URL
  assert.equal(registrationEntries.find(e=>e.id==="shizugawa").mode,"review");
  assert.ok(!visibleRegistrationEntries(Date.parse("2026-12-30T00:00:00+09:00")).some(e=>e.id==="saga"));
 });
-test("old individual checkout is blocked and camp requires affirmative reconciliation",()=>{
+test("old individual checkout is blocked and the approved camp hosted link preserves price, cutoff and duplicate-payment protection",()=>{
  const api=read("../app/api/commerce/miyagi-united-checkout/route.ts");
  assert.match(api,/if\(programme==="rizehope"\)return fail/);
  const page=read("../app/ja/events/shizugawa-united-2027/payment/page.tsx");
- assert.match(page,/前金12,400円/);assert.match(page,/前金11,000円/);
+ assert.match(page,/getShizugawaHostedCheckout\(\)/);assert.match(page,/再決済不要/);
  assert.doesNotMatch(page,/miyagi-united-checkout/);
- assert.equal(getShizugawaHostedCheckout(new Date("2026-12-01T00:00:00+09:00"),{}).open,false);
- assert.equal(getShizugawaHostedCheckout(new Date("2026-12-01T00:00:00+09:00"),{SHIZUGAWA_HOSTED_CHECKOUT_RECONCILED:"true"}).open,true);
+ const early=getShizugawaHostedCheckout(new Date("2026-12-06T23:59:59+09:00"));
+ const normal=getShizugawaHostedCheckout(new Date("2026-12-07T00:00:00+09:00"));
+ assert.equal(early.open,true);assert.equal(early.amount,29800);assert.equal(normal.amount,33000);
+ assert.equal(new URL(early.url).pathname,new URL(normal.url).pathname);
+ assert.equal(new URL(early.url).searchParams.get("prefilled_promo_code"),"SHIZUGAWA3200");
+ assert.equal(getShizugawaHostedCheckout(new Date("2027-02-06T00:00:00+09:00")).open,false);
+ const rize=read("../app/ja/international/rizehope-japan-2027/page.tsx");assert.match(rize,/"11,000":"12,400"/);assert.match(rize,/前金だけでは出場確定しません/);
 });
 test("public entrances point at directory and Saga listing does not offer legacy payment",()=>{
  for(const path of ["../app/ja/links/page.tsx","../app/ja/schedule/page.tsx","../components/localized-payments.tsx"])assert.match(read(path),/\/ja\/registration/);
