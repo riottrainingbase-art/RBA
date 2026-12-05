@@ -41,3 +41,8 @@ begin
  raise notice 'Saga isolated reservation and confirmation assertions passed';
 end $$;
 rollback;
+
+-- Run the independent RIZEHOPE conditional-deposit fixture in the same disposable DB.
+begin;
+\ir rizehope-conditional-deposit-isolated.sql
+rollback;
