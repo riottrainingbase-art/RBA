@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { SiteFrame } from "@/components/site-frame";
 import { visibleRegistrationEntries, registrationModeLabels, type EntryMode } from "@/lib/rba-registration-directory";
 export const dynamic="force-dynamic";
-export const metadata:Metadata={title:"RBA公式｜申込・お支払い窓口",description:"クリニック、キャンプ、国際交流、スクール、指導者教育の公式受付窓口。"};
+export const metadata:Metadata={title:"RBA公式｜申込・お支払い窓口",description:"クリニック、キャンプ、国際交流、スクール、指導者教育の公式受付窓口。",alternates:{canonical:"https://riotbasketballacademy.com/ja/registration"}};
 const sections:{title:string;intro:string;modes:EntryMode[]}[]=[
  {title:"クリニック・キャンプ",intro:"開催詳細と参加条件を確認して、各企画の正式受付へ。即時決済が利用できる場合はその場でお手続きいただけます。",modes:["event"]},
  {title:"国際交流・遠征・個別サービス",intro:"参加資格、編成、会場、日程、見積などを確認してから正式申込へ進みます。希望登録だけでは課金されません。",modes:["review"]},
