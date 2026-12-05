@@ -24,7 +24,7 @@ const ids=["yaima","kawasaki","yamagata","shizugawa","kobe","torsten"] as const;
 export function LocalizedPayments({locale}:{locale:Locale}){
   const onlineCheckoutReady=process.env.RBA_AUTH_EMAIL_READY === "true";
   const paused={
-    ja:{title:"お申し込み・お支払いのご案内",intro:"企画によって、申込・決済を一画面で行う方式と、申込確認後の個別決済方式があります。各公式開催ページに沿ってお手続きください。申込済み・支払済みの方は重複手続き不要です。",pay:"お支払い方法を確認する"},
+    ja:{title:"お申し込み・お支払いのご案内",intro:"活動によって、申込とお支払いを一度に行う場合と、申込内容の確認後にお支払いをご案内する場合があります。各開催ページに沿ってお手続きください。すでに手続きがお済みの方は、再申込・再決済の必要はありません。",pay:"お支払い方法を確認する"},
     en:{title:"Registration and payment guidance",intro:"Follow the official programme page: some programmes offer integrated checkout, others require eligibility review before payment. Do not pay twice.",pay:"Ask about payment"},
     "zh-tw":{title:"報名與付款指南",intro:"請依各活動官方頁面辦理；部分活動提供整合付款，其餘須先確認參加條件。請勿重複付款。",pay:"確認付款方式"},
     ko:{title:"참가 신청 및 결제 안내",intro:"공식 프로그램 페이지에서 통합 결제 또는 개별 결제 안내를 확인하세요. 중복 결제는 하지 마세요.",pay:"결제 방법 문의"},
