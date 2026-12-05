@@ -1,0 +1,38 @@
+# RBA overseas recruitment — release gate (2026-12-05)
+Status: HOLD. This is a development candidate, not a production release or authority to take payment.
+## Source correction
+- IYIBS 2027: the organiser advised on 1 December that the provisional participation and hotel holds were released, with final reconsultation deadline 4 December. RBA agreed to non-participation if not confirmed by that date. A 5 December Gmail search found no subsequent reconfirmation. Keep the event archived as RBA recruitment closed; do not link the legacy IYIBS form or payment. Internal evidence: official correspondence thread https://mail.google.com/mail/u/?authuser=riot.training.base%40gmail.com#all/1a230182c2127df7 . Separate future Korea dialogue from the closed event.
+- Penang and Taiwan are planning candidates, not confirmed programmes.
+## Implemented on candidate branch
+- Four dedicated localized routes, canonical/hreflang metadata, sitemap entry and compact links from existing International and Opportunities pages; shared content and responsive intake UI.
+- Free enquiry draft on device, programme allowlist, adult confirmation, prior-enquiry suppression, role/age/count/month and limited optional notes. Explicitly no transmission, persistence, registration or charge; the adult sender uses their email app. No sensitive child data requested.
+- Existing IYIBS listing corrected across Japanese calendar and multilingual catalogue; excluded from opportunity discovery.
+- Source and functional regression tests wired to the existing Preflight QA. Dedicated four-language pages are included in desktop, mobile, compact and tablet browser checks. Local form interactions verify the closed programme is not selectable, duplicate warning blocks drafting, adult confirmation is required and the draft clears when prior registration is selected; no mail is sent or data submitted by the browser test.
+## Production and formal sales gates (not completed)
+- Confirm host, dates, eligibility, capacity, venue, supervision, safeguarding, emergency plan, insurance and organiser approval.
+- Confirm qualified travel provider, contract boundaries, legal and consumer disclosures; obtain separate written programme fee and cancellation terms.
+- Existing forms / data: inventory all previously used Jotform IDs, audit historical submissions and close stale public forms after explicit approval; do not discard data or assume an unused form means zero interest. No new form or production database write made.
+- A subsequent secure intake endpoint must use adult consent and programme ID; uniqueness on source submission ID and programme-specific identity, with explicit duplicate and revision handling. Avoid collecting passport or medical data in initial interest.
+- Formal registration states: interest, review, approved, deposit paid, balance due, paid, confirmed, cancelled, refunded. Record auditable transitions, quote versions and consent versions, not customer data in Git.
+- Default proposed deposit 50% only after programme-specific approval; respect existing approved fee flows. Stripe live payment links, prices, webhook signature validation, idempotency, partial refund and notification outbox must be approved and tested with isolated fixtures.
+- Same-candidate TypeScript, source audit, desktop/mobile browser preview, link tests, form submission and payment integration tests; only promote verified artifact after director approval.
+- Do not change RTB, unrelated HOMECOURT, existing RBA contracts, Stripe tax or live billing settings. No customer mail, new charges, refunds, public deployment or database mutation in this branch.
+
+## Stage 2 candidate — authenticated intake and quote-review policy
+- Implemented a feature-flagged native POST endpoint and optional four-language RBA ID button; verified Auth email, exact project guard, same-origin JSON, 4KiB cap, strict structured inputs, adult self-attestation, no free-text/child identifiers persisted. Default remains email-only; no network action when native disabled.
+- SQL review artifact (not a migration): four programme switches default disabled, explicit legacy reconciliation gate, unique source IDs/account/email by programme, invoker RPC restricted to service_role, RLS and explicit grant revocation. No overwrite or disclosure on duplicates; no Gmail send. Legacy source updates must be frozen during enablement; existing sources must be reconciled before activating.
+- Review-only quote policy requires programme-specific approval plus all 13 evidence gates and returns a proposed 50% deposit rounded up to whole yen and remainder. It creates no checkout or charge and is not authorization to sell. All amounts must be confirmed by programme owner.
+- Isolated QA covers disabled/closed programmes, legacy/account/email duplicate, no overwrite and client permissions. Native API/UI integration, historical reconciliation, role security/advisors in intended staging project, production migration and configuration remain HOLD. No existing RBA/RTB records changed.
+
+## Recovered case categories (public-safe only)
+- Outbound: separate enquiry IDs for Malaysia (Penang, Kuala Lumpur), Taiwan, future Korea, China/Hainan, USA summer development, Philippines, Guam, Southeast Asia, Hong Kong, Oceania, UAE, Brazil and Europe; all enquiries only, no confirmed dates, partner promises or prices. IYIBS 2027 and Malaysia winter 2026 cannot register or pay. Generic destination intake is not a confirmed programme.
+- Existing Taipei, Okinawa, Kobe–Guam, RIZEHOPE and Chiba official information links are reused, with explicit Japanese-language indication; team visits to Japan go to existing Japan Experience / CONNECT. No duplicate payment route.
+- Private correspondence, group quotations, venue holds, customer data and negotiations remain out of this public repository. The operational case ledger must be maintained in restricted systems; private offers cannot be published as official programme facts without approval. Reconcile all past registrations before enabling native intake per programme.
+- Fixed TypeScript unknown JSON response narrowing in native intake client. Updated browser option count and allowlist/source regression checks.
+
+## Stage 3 — selection UX and finance review candidate
+- Localized programme cards deep-link to a preselected allowlisted enquiry; closed IDs are never selected. Freeze inputs while native submission is in flight or acknowledged, clear email draft on native submission. No duplicate mail request.
+- Regional enquiry categories cannot be promoted to quotes through the preliminary calculator; only three named planning candidates can enter the review calculation after all evidence gates. This does not approve any actual programme.
+- Owner-only finance review SQL defines versioned quotes, one approved quote per interest, mandatory nonempty evidence references, explicit approval and terms acceptance, exact JPY split, unique Stripe intent/session/stage reconciliation, deposit before balance, and no admission side effect. It does NOT contact Stripe, generate payment links or verify external payment facts automatically. Staff must independently verify each evidence and receipt. Anonymous/authenticated/service_role have no finance access. Refunds/disputes, payment creation, final admission, protected admin UI and production migration remain HOLD. All SQL runs only in disposable CI.
+
+- Finance hardening: a separate balance release is mandatory; receipts are unique per interest and stage even across quote versions; paid quote financial identity/terms and verified receipts are immutable. A superseded paid quote cannot restart collection via a replacement. No refund/correction is automated.

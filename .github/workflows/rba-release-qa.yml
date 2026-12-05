@@ -73,7 +73,7 @@ jobs:
         run: node --test tests/fukuoka-u13-homecourt-interest.test.mjs
 
       - name: Global website enquiry and safety regression
-        run: node --test tests/japan-experience-conversion.test.mjs tests/japan-court-exchange.test.mjs
+        run: node --experimental-strip-types --test tests/japan-experience-conversion.test.mjs tests/japan-court-exchange.test.mjs tests/overseas-recruitment.test.mjs tests/overseas-intake.test.mjs
 
       - name: Site Japanese regression audit
         run: pnpm run audit:site-ja
@@ -206,6 +206,10 @@ jobs:
           psql -h 127.0.0.1 -U postgres -d saga_ci -v ON_ERROR_STOP=1 -f docs/saga-direct-checkout-db-review.sql
           psql -h 127.0.0.1 -U postgres -d saga_ci -v ON_ERROR_STOP=1 -f docs/saga-confirmation-outbox-review.sql
           psql -h 127.0.0.1 -U postgres -d saga_ci -v ON_ERROR_STOP=1 -f tests/saga-reservation-isolated.sql
+          psql -h 127.0.0.1 -U postgres -d saga_ci -v ON_ERROR_STOP=1 -f docs/overseas-intake-schema-review.sql
+          psql -h 127.0.0.1 -U postgres -d saga_ci -v ON_ERROR_STOP=1 -f tests/overseas-intake-isolated.sql
+          psql -h 127.0.0.1 -U postgres -d saga_ci -v ON_ERROR_STOP=1 -f docs/overseas-finance-schema-review.sql
+          psql -h 127.0.0.1 -U postgres -d saga_ci -v ON_ERROR_STOP=1 -f tests/overseas-finance-isolated.sql
 
   production-sitemap-audit:
     if: github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && github.event.action == 'opened' && github.head_ref == 'feature/sitewide-production-safe-20261130')

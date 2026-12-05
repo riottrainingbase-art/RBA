@@ -58,13 +58,13 @@ export function publicProgrammeCatalogue(locale:Locale,now=new Date()):CalendarP
     japaneseInfoPath:undefined
   });
   localized("korea-iyibs-2027",{
-    title:t("Incheon IYIBS International Tournament (candidate)","韓国・仁川 IYIBS 国際大会","韓國仁川 IYIBS 國際賽（候選）","인천 IYIBS 국제대회(후보)"),
-    date:t("28–31 Jan 2027 travel proposal; tournament 29–31 Jan","1月28〜31日（候補）","2027年1月28至31日遠征候選；比賽29至31日","2027년 1월 28~31일 원정 후보; 대회 29~31일"),
+    title:t("Incheon IYIBS International Tournament — RBA registration closed","韓国・仁川 IYIBS 国際大会｜RBA新規受付終了","韓國仁川 IYIBS 國際賽｜RBA停止受理","인천 IYIBS 국제대회 — RBA 접수 종료"),
+    date:t("29–31 Jan 2027 (event dates)","1月29〜31日（大会日程）","2027年1月29至31日（賽事日期）","2027년 1월 29~31일(대회 일정)"),
     place:t("Incheon, South Korea","韓国・仁川","韓國仁川","대한민국 인천"),
-    audience:t("Boys U15 (planned)","U15男子（予定）","U15男子（預定）","U15 남자(예정)"),
-    price:t("Fees and travel terms pending","参加費・渡航条件未確定","費用及旅行條件未定","참가비·여행 조건 미정"),
-    payment:t("Participation and travel contracts are unconfirmed; no formal registration or payment.","正式申込・決済なし","參賽及旅行合約未確認；無正式報名或付款。","참가·여행 계약 미확정; 공식 신청·결제 없음."),
-    japaneseInfoPath:undefined
+    audience:t("Boys U15 · RBA recruitment closed","U15男子・RBA新規受付終了","U15男子・RBA停止受理","U15 남자 · RBA 접수 종료"),
+    price:t("No new payment","新規決済なし","無新付款","신규 결제 없음"),
+    payment:t("The 4 December decision deadline passed and provisional places and hotel holds were released. No new RBA registration or payment.","12月4日の期限経過・仮枠解除。新規申込・決済なし。","12月4日決定期限已過，暫留名額及飯店已解除。無新報名或付款。","12월 4일 결정 기한 경과, 임시 자리 및 호텔 확보 해제. 신규 신청·결제 없음."),
+    applicationUrl:(locale==="en"?"":"/"+locale)+"/international/overseas",japaneseInfoPath:undefined,infoOnly:true,registrationClosed:true
   });
   localized("taipei-dec2026",{
     title:t("RBA × SPARTANS Taipei Development Clinics","台北クリニック","RBA × SPARTANS 台北籃球培育課程","RBA × SPARTANS 타이베이 클리닉"),
