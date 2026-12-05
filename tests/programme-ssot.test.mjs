@@ -112,3 +112,24 @@ test("BACKBONE approved price and capacity match the existing official entry and
  const webhook=root("app/api/backbone/chiba-2027/webhook/route.ts");assert.match(webhook,/paymentIntents\.retrieve/);assert.match(webhook,/charge\.disputed/);
  const sql=root("supabase/migrations/20261201023000_backbone_chiba_2027.sql");assert.match(sql,/backbone_chiba_2027_confirmation_outbox/);assert.match(sql,/enable row level security/);
 });
+
+
+test("December 5 confirmed facts stay consistent across the affected public surfaces",()=>{
+ const logistics=root("lib/okinawa-camp-logistics.ts");
+ assert.match(logistics,/finalDayTrainingConfirmed:\s*true/);
+ for(const phrase of ["12月24日も練習を実施","Basketball training will also take place on 24 December","12月24日亦將進行籃球訓練","12월 24일에도 농구 훈련"])assert.ok(logistics.includes(phrase));
+ const camp=root("app/ja/events/okinawa-international-camp-2026/page.tsx");
+ assert.match(camp,/12月24日も練習を実施します（施設確認済み）/);
+ assert.doesNotMatch(camp,/午後の利用が可能な場合|24日に午後の利用ができない場合/);
+ assert.match(root("app/ko/events/okinawa-international-camp-2026/page.tsx"),/OKINAWA_CAMP_LOGISTICS_COPY\.ko\.departure/);
+ for(const path of ["app/ja/fukuoka/page.tsx","components/japanese-calendar-data.ts","components/public-programme-catalogue.ts"])assert.ok(root(path).includes("RBA × Five Stars Academy"),path);
+ assert.match(root("app/ja/fukuoka/page.tsx"),/instagram\.com\/five_stars_academy\//);
+ const audience=root("components/audience-journeys.tsx");
+ assert.match(audience,/sendaiU12FeeCopy\(programmeSsot\["sendai-u12-school"\]\)/);
+ assert.doesNotMatch(audience,/10,000|7,700/);
+ assert.doesNotMatch(audience,/Your place is confirmed after payment or written confirmation/);
+ for(const path of ["definitive-content/zh-tw/d-hub.html","definitive-content/ko/d-hub.html"]){
+  const content=root(path);assert.ok(content.includes("COACH LAB"));assert.ok(content.includes("PLAYERS"));assert.ok(content.includes("3,300"));assert.ok(content.includes("20:00–21:30"));assert.doesNotMatch(content,/30–45/);
+ }
+ assert.doesNotMatch(root("definitive-content/en/d-hub.html"),/One regular online clinic per month|Regular monthly online clinic/);
+});
