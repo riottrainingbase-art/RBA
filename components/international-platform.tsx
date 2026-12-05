@@ -3,6 +3,7 @@ import { Locale, localePath, SiteFrame } from "./site-frame";
 import { tr, worldPoints } from "./network-data";
 import styles from "./international-pathways.module.css";
 import { ProgrammeBrandChooser } from "./programme-brand-chooser";
+import { OverseasRecruitment } from "./overseas-recruitment";
 
 const copy={
  ja:{title:"日本とアジアを、育成でつなぐ。",lead:"海外のチームや指導者と日本のバスケットボールをつなぎます。交流試合やキャンプ、指導者研修など、年代や目的に合わせた企画をご相談いただけます。",status:"現在の国際ネットワーク",statusBody:"連携が決まっている地域と、現在調整を進めている地域をご紹介します。",partner:"連携先",discussion:"協議中",ways:"一緒につくれること",cards:[["FRIENDLY GAME","年代や競技レベル、育成の目的に合わせた交流試合。"],["DEVELOPMENT CAMP","選手育成と指導者の学びを組み合わせたキャンプ。"],["COACH EXCHANGE","練習見学、オンライン講習、現場での対話。"],["TOURNAMENT","大会参加や交流企画について、参加条件と運営体制を確認します。"]],process:"相談から実施まで",steps:[["01","目的を共有","団体名、年代、人数、希望時期、学びたいことをお知らせください。"],["02","実現方法を整理","対戦相手、会場、指導者、通訳、安全管理、移動など、実施に必要な条件を確認します。"],["03","役割と費用を確認","実施範囲、役割分担、費用、申込条件を書面で確認します。"],["04","実施と振り返り","活動後に得られたことを振り返り、次の交流につなげます。"]],contact:"海外連携を相談する",contactBody:"英語・日本語・繁体字中国語・韓国語でご相談いただけます。",mail:"お問い合わせへ",whatsapp:"WhatsAppで相談"},
@@ -38,6 +39,7 @@ export function InternationalPlatform({locale}:{locale:Locale}){
   <section className={`section-pad ${styles.intentSection}`} aria-labelledby="international-intents"><div className="section-head"><div><p className="section-index">RBA GLOBAL</p><h2 id="international-intents">{({en:"Choose your pathway",ja:"目的から探す","zh-tw":"依目的選擇",ko:"목적에 맞게 선택"})[locale]}</h2></div></div><p className={styles.intentLead}>{intentLead[locale]}</p>
     <div className={styles.pathGrid}>{intentPaths[locale].map(([tag,body,href],index)=><a className={styles.pathCard} key={tag} href={href}><span className={styles.pathTag}>{tag}</span><h3>{intentLabels[locale][index]}</h3><p>{body}</p><span className={styles.pathAction}>{({en:"View details",ja:"詳しく見る","zh-tw":"了解更多",ko:"자세히 보기"})[locale]}<ArrowRight size={18} aria-hidden="true"/></span></a>)}</div>
   </section>
+  <OverseasRecruitment locale={locale}/>
   <div className="section-pad"><ProgrammeBrandChooser locale={locale} compact/></div>
   <section className={`section-pad ${styles.visitBand}`} aria-labelledby="japan-experience-hub">
     <div className={styles.visitInner}>
