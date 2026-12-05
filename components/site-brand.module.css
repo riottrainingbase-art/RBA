@@ -157,3 +157,12 @@
 .theme :global(.network-hero-united .section-index),.theme :global(.network-hero-united .united-tagline){color:#F5F2EA}
 .theme :global(.mobile-menu-languages a){min-height:44px}
 .theme :global(.header-contact){min-height:44px}
+
+
+/* Shared interaction hierarchy: focus is visible on both dark and light surfaces. */
+.theme :global(.button-light),.theme :global(.button-member),.theme :global(.header-member),.theme :global(.programme-link){min-height:48px}
+.theme :global(.button),.theme :global(.programme-link){line-height:1.45;text-align:center;white-space:normal}
+.theme :global(.site-footer a){min-height:44px;display:flex;align-items:center;padding-block:8px;line-height:1.55;overflow-wrap:anywhere}
+.theme :global(.mobile-menu-primary){background:var(--rba-action);color:#fff}
+.theme :global(.language-links a),.theme :global(.mobile-menu-languages a){min-height:48px}
+.theme a:focus-visible,.theme button:focus-visible,.theme summary:focus-visible,.theme select:focus-visible,.theme input:focus-visible,.theme textarea:focus-visible{outline:3px solid var(--rba-action);outline-offset:3px;box-shadow:0 0 0 2px #fff}
