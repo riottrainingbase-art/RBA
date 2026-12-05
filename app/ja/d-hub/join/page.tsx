@@ -7,6 +7,7 @@ import {programmeSsot} from "@/lib/programme-ssot";
 export const dynamic="force-dynamic";
 export const metadata:Metadata={title:"D-HUB membership | RBA",robots:{index:false,follow:false}};
 const termsVersion="dhub-2026-12-05";
+const fee=programmeSsot.dhub.fees!.monthly;
 const plans={
  coach_lab:{offer:"dhub-coach-lab-monthly",name:"D-HUB COACH LAB",publicPath:"/ja/d-hub/coaches",memberPath:"/ja/d-hub/coaches/member",form:"https://form.jotform.com/262498803883068",rpc:"has_dhub_coach_access"},
  players:{offer:"dhub-players-monthly",name:"D-HUB PLAYERS",publicPath:"/ja/d-hub/players",memberPath:"/ja/d-hub/players/member",form:"https://form.jotform.com/262501513246044",rpc:"has_dhub_player_access"}
@@ -19,7 +20,8 @@ const copy={
 } satisfies Record<Locale,Record<string,string>>;
 type Subject={id:string;display_name:string;role:string|null;birth_year:number|null};
 const enabled=()=>process.env.RBA_DHUB_NATIVE_JOIN_ENABLED==="true";
-const allowedStripe=(value:unknown)=>{try{const u=new URL(String(value));return u.protocol==="https:"&&u.hostname==="buy.stripe.com"&&!u.username&&!u.password?u.href:null;}catch{return null;}};
+const verifiedPaths={coach_lab:"/eVqbJ3eGHaDG76J64f7EQ0K",players:"/bJe14pbuv3bedv70JV7EQ0L"} as const;
+const allowedStripe=(value:unknown,program:keyof typeof plans,subjectId:string)=>{try{const u=new URL(String(value));return u.protocol==="https:"&&u.hostname==="buy.stripe.com"&&u.pathname===verifiedPaths[program]&&u.searchParams.get("client_reference_id")===subjectId&&!u.username&&!u.password?u.href:null;}catch{return null;}};
 export default async function Page({searchParams}:{searchParams:Promise<Record<string,string|string[]|undefined>>}){
  const q=await searchParams;
  const program=q.program==="players"?"players":"coach_lab";
@@ -28,8 +30,7 @@ export default async function Page({searchParams}:{searchParams:Promise<Record<s
  const c=copy[locale],prefix=locale==="en"?"":"/"+locale;
  const join="/ja/d-hub/join?program="+program+"&locale="+locale;
  const check="/ja/d-hub/access-request?program="+program;
- const monthly=programmeSsot.dhub.fees!.monthly.toLocaleString("en-US");
- const fallback=()=>redirect(join+"&status=review");
+ const monthly=fee.toLocaleString("en-US");
  let userId:string|null=null,subjects:Subject[]=[],review=q.status==="review";
  if(enabled()){
   try{
@@ -41,7 +42,7 @@ export default async function Page({searchParams}:{searchParams:Promise<Record<s
     else if(access){review=true;}
     else {
      const {data,error}=await s.functions.invoke("rba-application-gateway",{body:{action:"prepare",offer_slug:plan.offer}});
-     if(error||!data?.ok||data.offer?.unit_amount!==3300||String(data.offer?.currency).toUpperCase()!=="JPY")review=true;
+     if(error||!data?.ok||data.offer?.unit_amount!==fee||String(data.offer?.currency).toUpperCase()!=="JPY")review=true;
      else subjects=(Array.isArray(data.subjects)?data.subjects:[]).filter((item:Subject)=>program==="players"?item.role==="player"&&item.id!==user.id&&Boolean(item.birth_year):item.id===user.id);
     }
    }
@@ -49,6 +50,7 @@ export default async function Page({searchParams}:{searchParams:Promise<Record<s
  }
  async function submit(fd:FormData){
   "use server";
+  const fallback=()=>redirect(join+"&status=review");
   if(!enabled()||fd.get("terms")!=="yes"||fd.get("new_member")!=="yes"||fd.get("adult")!=="yes")return fallback();
   let destination:string|null=null;
   try{
@@ -58,7 +60,7 @@ export default async function Page({searchParams}:{searchParams:Promise<Record<s
    const {data:access,error:accessError}=await s.rpc(plan.rpc);
    if(accessError||access)throw new Error("existing entitlement");
    const {data:prepared,error:prepareError}=await s.functions.invoke("rba-application-gateway",{body:{action:"prepare",offer_slug:plan.offer}});
-   if(prepareError||!prepared?.ok||prepared.offer?.unit_amount!==3300||String(prepared.offer?.currency).toUpperCase()!=="JPY")throw new Error("offer");
+   if(prepareError||!prepared?.ok||prepared.offer?.unit_amount!==fee||String(prepared.offer?.currency).toUpperCase()!=="JPY")throw new Error("offer");
    const subjectId=program==="players"?String(fd.get("subject")||""):user.id;
    const candidates:Subject[]=Array.isArray(prepared.subjects)?prepared.subjects:[];
    if(!candidates.some(x=>x.id===subjectId&&(program==="coach_lab"?x.id===user.id:x.role==="player"&&x.id!==user.id&&Boolean(x.birth_year))))throw new Error("subject");
@@ -68,7 +70,7 @@ export default async function Page({searchParams}:{searchParams:Promise<Record<s
    if(applicationError||!application?.ok||application.next!=="checkout"||!["submitted","under_review","accepted"].includes(application.status))throw new Error("application");
    const {data:payment,error:paymentError}=await s.functions.invoke("rba-checkout-gateway",{body:{offer_slug:plan.offer,subject_user_id:subjectId}});
    if(paymentError||!payment?.ok||payment.decision!=="allowed")throw new Error("payment");
-   destination=allowedStripe(payment.checkout_url);
+   destination=allowedStripe(payment.checkout_url,program,subjectId);
   }catch{return fallback();}
   if(!destination)return fallback();
   redirect(destination);
