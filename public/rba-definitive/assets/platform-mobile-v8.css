@@ -407,3 +407,16 @@ html,body{max-width:100%;overflow-x:hidden}
 .desktop-nav a{white-space:nowrap}
 .nav-cta{flex:0 0 auto}
 @media(max-width:1400px){.desktop-nav{gap:14px;letter-spacing:.09em}}
+
+
+/* Legacy article and membership templates: match the shared accessibility rules. */
+.definitive-static .btn,.definitive-static .nav-cta,.definitive-static .mobile-btn,.definitive-static .dh-cta,.definitive-static .dh-entry-btn{min-height:48px;line-height:1.5;white-space:normal}
+.definitive-static .btn.fill,.definitive-static .dh-cta,.definitive-static .dh-entry-btn{background:#A64A12;color:#fff;border-color:#A64A12}
+.definitive-static .btn.fill:hover,.definitive-static .dh-cta:hover,.definitive-static .dh-entry-btn:hover{background:#843B0E;color:#fff}
+.definitive-static a:focus-visible,.definitive-static button:focus-visible,.definitive-static summary:focus-visible,.definitive-static input:focus-visible,.definitive-static select:focus-visible{outline:3px solid #A64A12;outline-offset:3px;box-shadow:0 0 0 2px #fff}
+.definitive-static details summary{min-height:44px;padding-block:10px;cursor:pointer;line-height:1.5}
+.definitive-static .footer-grid a{min-height:44px;display:flex;align-items:center}
+.definitive-static[lang="ja"] h1,.definitive-static[lang="ja"] h2,.definitive-static[lang="ja"] h3{line-break:strict;word-break:normal;overflow-wrap:anywhere;line-height:1.35;letter-spacing:-.025em}
+.definitive-static[lang="ja"] .lead{line-height:1.85}
+@media(max-width:760px){.definitive-static .mobile-btn{min-height:48px}.definitive-static .mobile-panel.open a{min-height:48px}.definitive-static .footer-grid a{min-height:44px}.definitive-static .language-switch a{min-height:44px;display:inline-flex;align-items:center}}
+@media(prefers-reduced-motion:reduce){.definitive-static a,.definitive-static button{transition:none}}
