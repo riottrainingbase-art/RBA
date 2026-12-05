@@ -43,5 +43,7 @@ test("four-language disclosure and no automatic submission or payment",()=>{
  const form=read("components/overseas-enquiry-form.tsx");
  assert.match(form,/既に登録・問い合わせ/);
  assert.match(form,/まだ送信されていません/);
- assert.doesNotMatch(form,/fetch\(|localStorage|sessionStorage/);
+ assert.doesNotMatch(form,/localStorage|sessionStorage/);
+ assert.match(form,/if\(!nativeEnabled\|\|existing/);
+ assert.match(form,/fetch\("\/api\/overseas\/interest"/);
 });

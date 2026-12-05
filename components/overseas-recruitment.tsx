@@ -39,7 +39,7 @@ const faq=[
  [t("保護者が同行しない場合は？","Can a child travel without a parent?","家長不同行可以嗎？","보호자가 동행하지 않아도 되나요?"),t("引率責任者、監督体制、緊急連絡、保険、保護者同意等の条件を確認し、企画ごとに判断します。現時点で単独渡航を保証するものではありません。","This depends on verified supervision, emergency contacts, insurance and guardian consent. Independent travel is not guaranteed.","須確認帶隊責任人、監督安排、緊急聯絡、保險及監護人同意，依活動判斷；不保證可單獨旅行。","인솔 책임자, 감독, 비상 연락, 보험, 보호자 동의 등을 확인하여 프로그램별로 판단합니다. 단독 여행을 보장하지 않습니다.")],
  [t("すでに希望登録しました。","I already registered interest.","我已登記意向。","이미 의향 등록을 했습니다."),t("再登録は不要です。以前の確認メールに返信してください。","Please reply to your previous confirmation email instead of registering again.","請回覆先前的確認郵件，無需重新登記。","재등록할 필요 없이 이전 확인 이메일에 회신해 주세요.")]
 ] as const;
-export function OverseasRecruitment({locale,compact=false}:{locale:Locale;compact?:boolean}){
+export function OverseasRecruitment({locale,compact=false,nativeEnabled=false}:{locale:Locale;compact?:boolean;nativeEnabled?:boolean}){
  const lang=locale;
  if(compact)return <section id="overseas-recruitment" className="section-pad" aria-labelledby="overseas-recruitment-title"><div className={intakeStyles.teaser}><p className="section-index">RBA UNITED / INTERNATIONAL DEVELOPMENT</p><h2 id="overseas-recruitment-title">{c.title[lang]}</h2><p>{c.lead[lang]}</p><p>{c.noPay[lang]}</p><a className="button button-dark" href={localePath(locale,"international/overseas")}>{details[lang]} <ArrowRight size={18}/></a></div></section>;
  const options=[...candidates.filter(p=>isOverseasEnquiryOpen(p.id)).map(p=>({id:p.id,label:p.title[lang]})),{id:"other-overseas-enquiry",label:general[lang]}];
@@ -47,7 +47,7 @@ export function OverseasRecruitment({locale,compact=false}:{locale:Locale;compac
   <div className="section-head"><div><p className="section-index">RBA UNITED / INTERNATIONAL DEVELOPMENT</p><h2 id="overseas-recruitment-title">{c.title[lang]}</h2></div></div>
   <p className={styles.intentLead}>{c.lead[lang]}</p><p>{c.noPay[lang]}</p>
   <div className={styles.pathGrid}>{candidates.map(p=><article key={p.id} className={styles.pathCard}><span className={styles.pathTag}>{p.status[lang]}</span><h3>{p.title[lang]}</h3><p><strong>{p.date[lang]}</strong></p><p>{p.description[lang]}</p>{isOverseasEnquiryOpen(p.id)?<a className={styles.pathAction} href="#overseas-enquiry">{c.enquiry[lang]} <ArrowRight size={18} aria-hidden="true"/></a>:<p className={intakeStyles.closed}>{closed[lang]}</p>}</article>)}</div>
-  <OverseasEnquiryForm locale={locale} options={options} policyHref={localePath(locale,"policies")}/>
+  <OverseasEnquiryForm locale={locale} options={options} policyHref={localePath(locale,"policies")} nativeEnabled={nativeEnabled}/>
   <div style={{marginTop:32}}><h3>{c.process[lang]}</h3><ol>{c.steps.map((step,i)=><li key={i} style={{marginBottom:8,listStyle:"none"}}>{step[lang]}</li>)}</ol><p>{c.travel[lang]}</p><p style={{marginTop:16}}><a href={localePath(locale,"schedule")}>{c.details[lang]} →</a></p></div>
   <div className={intakeStyles.faq}><h3>FAQ</h3>{faq.map(([q,a])=><details key={q.en}><summary>{q[lang]}</summary><p>{a[lang]}</p></details>)}</div>
  </section>;

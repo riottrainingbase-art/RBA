@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react";
 import type { Locale } from "./site-frame";
 import { overseasRoles, overseasAges, prepareOverseasEnquiry } from "@/lib/overseas-enquiry";
+import { overseasConsentVersion } from "@/lib/overseas-intake";
 import styles from "./overseas-recruitment.module.css";
 
 type Text=Record<Locale,string>;
@@ -25,19 +26,34 @@ const labels={
  ready:t("文面を作成しました。まだ送信されていません。メールアプリから送信してください。","Your draft is ready, but has not been sent. Send it from your email app.","郵件內容已建立，但尚未寄出。請使用郵件程式寄出。","초안을 작성했지만 아직 전송하지 않았습니다. 메일 앱에서 직접 보내 주세요."),
  send:t("メールアプリを開く","Open email app","開啟郵件程式","메일 앱 열기"),
  fallback:t("開けない場合は文面をコピーし、公式メール宛に送信してください。","If your mail app does not open, copy the text and send it to the official address.","若郵件程式未開啟，請複製內容寄至官方信箱。","메일 앱이 열리지 않으면 내용을 복사해 공식 이메일로 보내 주세요."),
+ native:t("RBA IDで無料希望登録","Register free interest with RBA ID","使用 RBA ID 免費登記意向","RBA ID로 무료 의향 등록"),
+ nativeHelp:t("ログイン済みの成人が、入力した企画・年代・人数・希望月・同意記録を運営台帳に登録できます。任意の自由記述は保存しません。参加確定・支払いはありません。","Signed-in adults can record programme, age group, group size, preferred month and consent in RBA’s intake ledger. Free-text notes are not stored. No admission or payment.","已登入的成年人可將活動、年齡、人數、希望月份與同意紀錄登記於RBA。自由文字不會儲存；不代表錄取或付款。","로그인한 성인은 프로그램, 연령, 인원, 희망 월과 동의를 RBA 접수 원장에 등록할 수 있습니다. 자유 기재 내용은 저장하지 않습니다. 참가 확정 및 결제는 없습니다."),
+ nativeReceived:t("受付を確認しました。登録済みの場合も再登録は不要です。参加確定ではありません。","Your interest has been acknowledged. If already registered, no further entry is needed. This is not admission.","已確認意向；如已登記，無需重複登記。不代表錄取。","의향 접수를 확인했습니다. 기존 등록자는 다시 등록할 필요가 없습니다. 참가 확정은 아닙니다."),
+ nativeUnavailable:t("受付できませんでした。RBA IDへのログイン・メール認証をご確認いただくか、メールでご相談ください。","Registration unavailable. Check your RBA ID sign-in and email verification, or contact us by email.","暫無法登記。請確認 RBA ID 登入及郵件驗證，或以電子郵件洽詢。","접수할 수 없습니다. RBA ID 로그인 및 이메일 인증을 확인하거나 이메일로 문의해 주세요."),
  policy:t("参加規約・安全方針","Terms & safeguarding","參加規範與安全政策","참가 규정 및 안전 방침"),
 };
 const roles={guardian:t("保護者","Parent / guardian","家長／監護人","보호자"),"adult-player":t("成人選手本人","Adult player","成年球員本人","성인 선수"),"team-representative":t("成人のチーム代表","Adult team representative","成年球隊代表","성인 팀 대표"),coach:t("指導者（成人）","Adult coach","成年教練","성인 지도자")};
 const ageLabel=(age:string,l:Locale)=>age==="adult"?t("成人","Adult","成人","성인")[l]:age==="mixed"?t("複数年代","Mixed ages","混合年齡","혼합 연령")[l]:age==="undecided"?t("未定","Undecided","未定","미정")[l]:age;
-export function OverseasEnquiryForm({locale,options,policyHref}:{locale:Locale;options:{id:string;label:string}[];policyHref:string}){
+export function OverseasEnquiryForm({locale,options,policyHref,nativeEnabled=false}:{locale:Locale;options:{id:string;label:string}[];policyHref:string;nativeEnabled?:boolean}){
  const l=locale;
  const [draft,setDraft]=useState<ReturnType<typeof prepareOverseasEnquiry>>(null);
  const [error,setError]=useState(false);
  const [existing,setExisting]=useState(false);
+ const [nativeStatus,setNativeStatus]=useState<"idle"|"sending"|"received"|"unavailable">("idle");
  function handleSubmit(e:FormEvent<HTMLFormElement>){
   e.preventDefault();const d=new FormData(e.currentTarget);
   const prepared=prepareOverseasEnquiry({programme:String(d.get("programme")||""),role:String(d.get("role")||""),age:String(d.get("age")||""),count:String(d.get("count")||""),month:String(d.get("month")||""),notes:String(d.get("notes")||""),adultConfirmed:d.get("adult")==="on",alreadyEnquired:existing,locale:l});
   setDraft(prepared);setError(!prepared);
+ }
+ async function registerNative(form:HTMLFormElement|null){
+  if(!nativeEnabled||existing||nativeStatus==="sending"||nativeStatus==="received"||!form?.reportValidity())return;
+  const d=new FormData(form);
+  setNativeStatus("sending");
+  try{
+   const r=await fetch("/api/overseas/interest",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({programme:String(d.get("programme")||""),role:String(d.get("role")||""),age:String(d.get("age")||""),count:Number(d.get("count")),month:String(d.get("month")||""),locale:l,adultConfirmed:d.get("adult")==="on",alreadyEnquired:existing,consentVersion:overseasConsentVersion})});
+   const result=await r.json();
+   setNativeStatus(r.ok&&result.code==="received_or_existing"?"received":"unavailable");
+  }catch{setNativeStatus("unavailable");}
  }
  return <section id="overseas-enquiry" className={styles.enquiry} aria-labelledby="overseas-enquiry-title">
   <h3 id="overseas-enquiry-title">{labels.heading[l]}</h3><p>{labels.lead[l]}</p>
@@ -52,7 +68,10 @@ export function OverseasEnquiryForm({locale,options,policyHref}:{locale:Locale;o
    <label className={styles.check}><input type="checkbox" checked={existing} onChange={e=>setExisting(e.target.checked)}/><span>{labels.existing[l]}</span></label>
    {existing&&<p className={styles.full} role="status">{labels.existingHelp[l]}</p>}
    <label className={styles.check}><input name="adult" type="checkbox" required/><span>{labels.adult[l]} <a href={policyHref}>{labels.policy[l]}</a></span></label>
-   <button className="button button-dark" type="submit" disabled={existing}>{labels.prepare[l]}</button>
+   <button className="button button-dark" type="submit" disabled={existing||nativeStatus==="sending"||nativeStatus==="received"}>{labels.prepare[l]}</button>
+   {nativeEnabled&&<><p className={styles.full}>{labels.nativeHelp[l]}</p><button className="button button-dark" type="button" disabled={existing||nativeStatus==="sending"||nativeStatus==="received"} onClick={e=>void registerNative(e.currentTarget.form)}>{labels.native[l]}</button></>}
+   {nativeStatus==="received"&&<p className={styles.full} role="status">{labels.nativeReceived[l]}</p>}
+   {nativeStatus==="unavailable"&&<p className={styles.full} role="alert">{labels.nativeUnavailable[l]}</p>}
   </form>
   {error&&<p role="alert">{labels.error[l]}</p>}
   {draft&&<div className={styles.preview} aria-live="polite"><p><strong>{labels.ready[l]}</strong></p><a className="button button-dark" href={draft.href}>{labels.send[l]}</a><p>{labels.fallback[l]} <a href="mailto:riot.training.base@gmail.com">riot.training.base@gmail.com</a></p><textarea aria-label={labels.heading[l]} readOnly rows={10} value={draft.subject+"\n\n"+draft.body}/></div>}
