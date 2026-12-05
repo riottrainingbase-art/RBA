@@ -54,3 +54,18 @@
 @media(max-width:750px){.advancedCallout{padding:21px;flex-direction:column;align-items:stretch}.advancedCallout>a{align-self:stretch;text-align:center}}
 
 .card{min-width:0;overflow-wrap:anywhere}.fee{white-space:normal}.primary,.secondary{min-height:48px}.page a:focus-visible{outline:3px solid #A64A12;outline-offset:3px}.hero a:focus-visible,.closer a:focus-visible{outline-color:#fff}
+
+
+.heroActions a{min-height:48px;font-size:14px;line-height:1.5}
+.heroActions a:hover{background:#34312e;border-color:var(--rba-accent,#E76D30)}
+.primary{background:var(--rba-action,#A64A12);color:#fff}
+.primary:hover{background:var(--rba-action-hover,#843B0E)}
+.secondary{background:#fff;color:var(--ink,#121110);border-color:var(--rba-line,#c7c9c7)}
+.primary,.secondary{min-height:52px;font-size:14px;line-height:1.5}
+.card{scroll-margin-top:96px}
+.fee{background:var(--paper,#F5F2EA);color:var(--ink,#121110)}
+.body,.feeNote,.subtitle{color:#45443e;line-height:1.8}
+.feeNote{font-size:13px}
+.flow{background:#EDE9DF}
+.closer a,.advancedCallout>a{background:var(--rba-action,#A64A12);color:#fff;min-height:52px}
+@media(max-width:620px){.heroActions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.heroActions a{justify-content:center;text-align:center;min-height:48px}.cardActions a{min-height:52px}}
