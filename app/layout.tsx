@@ -4,6 +4,7 @@ import { headers } from "next/headers";
 import Script from "next/script";
 import "./globals.css";
 import "./platform-v9.css";
+import "./rba-ux-consistency.css";
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -61,7 +62,7 @@ export default async function RootLayout({
         }) }} />
         <CancellationNotice/>
         {children}
-        <nav aria-label="Legal information" style={{display:"flex",flexWrap:"wrap",justifyContent:"center",gap:"1.25rem",padding:"1.25rem",fontSize:"0.8rem",borderTop:"1px solid #ddd"}}><a href="/ja/legal">特定商取引法に基づく表記 / Legal notice</a><a href="/ja/privacy">プライバシーポリシー / Privacy</a></nav>
+        <nav aria-label={language==="ja"?"法令・プライバシー":language==="zh-Hant-TW"?"法律與隱私":language==="ko"?"법률 및 개인정보":"Legal information"} style={{display:"flex",flexWrap:"wrap",justifyContent:"center",gap:"1.25rem",padding:"1.25rem",fontSize:"0.8rem",borderTop:"1px solid #ddd"}}><a href="/ja/legal">特定商取引法に基づく表記 / Legal notice</a><a href="/ja/privacy">プライバシーポリシー / Privacy</a></nav>
       </body>
     </html>
   );
