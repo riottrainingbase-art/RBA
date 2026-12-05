@@ -2,7 +2,7 @@ import { GrowthClickTracking } from "./growth-click-tracking";
 import type { Locale } from "./site-frame";
 import styles from "./quick-actions.module.css";
 const copy={
- ja:["開催予定・申込","お問い合わせフォーム","公式LINE","すぐに利用できる公式窓口"],
+ ja:["申込・お支払い","お問い合わせフォーム","公式LINE","申込・お問い合わせの公式窓口"],
  en:["Registration & payment","Enquiry form","WhatsApp","Official quick links"],
  "zh-tw":["報名與付款","聯絡表單","WhatsApp","官方快速入口"],
  ko:["신청·결제","문의 양식","WhatsApp","공식 바로가기"]
