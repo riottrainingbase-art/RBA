@@ -34,6 +34,6 @@ export default async function Page() {
         <p className="mt-5 max-w-3xl text-base font-bold leading-8">全国のクリニック・キャンプ・講習・国際交流を一つの入口に。企画ごとの対象・日程・参加費を見て、公式申込へ進みます。</p>
       </div>
     </section>
-    <div className="mx-auto max-w-5xl px-5 py-8 sm:py-12"><MemberClinicCatalog region={profile?.region ?? null} /></div>
+    <div className="mx-auto max-w-5xl px-5 py-8 sm:py-12"><div className="mb-6 rounded-lg border border-black/15 bg-white p-5"><p className="font-bold">会員・非会員共通の公式申込窓口</p><Link href="/ja/registration" className="mt-2 inline-block font-bold underline">全サービスの受付状況・申込・お支払い →</Link></div><MemberClinicCatalog region={profile?.region ?? null} /></div>
   </main>;
 }

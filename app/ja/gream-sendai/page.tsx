@@ -239,7 +239,7 @@ export default function GreamSendaiPage() {
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(260px,1fr))", gap: 14 }}>
             <article style={{ border: "1px solid #6c747b", padding: 26 }}>
               <h3 style={{ fontSize: 26, margin: "0 0 10px" }}>GREAM SENDAI U15</h3>
-              <p style={{ color: "#d5dbde", lineHeight: 1.85 }}>男子U15のクラブチーム。仲間と練習・試合・交流を楽しみながら成長します。2027年度の月会費は9,900円（税込）に決定。練習場所は確保済みで、詳しい日程は個別にご案内します。</p>
+              <p style={{ color: "#d5dbde", lineHeight: 1.85 }}>男子U15のクラブチーム。仲間と練習・試合・交流を楽しみながら成長します。2027年度の月会費は9,900円（税込）に決定しました。練習場所は確保済みで、詳しい日程は個別にご案内します。</p>
             </article>
             <article style={{ border: "1px solid #6c747b", padding: 26 }}>
               <h3 style={{ fontSize: 26, margin: "0 0 10px" }}>RBA U15 SKILL UP SCHOOL</h3>
@@ -264,7 +264,7 @@ export default function GreamSendaiPage() {
             <p style={{ lineHeight: 1.8, color: muted }}>練習に参加してみたい、どんなチームになるか知りたい、というご相談を歓迎します。相談は無料です。</p>
             <a href="/ja/gream-sendai/girls" data-growth-id="gream-sendai-girls-interest" style={button}>女子U15専用ページを見る →</a>
             <p style={{fontSize:14,lineHeight:1.75,marginTop:16}}><a href={girlsUrl} target="_blank" rel="noopener noreferrer" style={{color:ink,fontWeight:800,textUnderlineOffset:3}}>無料の事前相談フォームへ直接進む ↗</a></p>
-            <p style={{ fontSize: 13, lineHeight: 1.7, color: muted, marginTop: 18 }}>女子U15の2027年度月会費は9,900円（税込）に決定しています。チームの正式設立・活動日・参加枠・初期費用などは調整中。無料事前相談では課金されません。</p>
+            <p style={{ fontSize: 13, lineHeight: 1.7, color: muted, marginTop: 18 }}>女子U15の2027年度月会費は9,900円（税込）に決定しています。チームの正式設立・活動日・参加枠・初期費用などは調整中です。無料事前相談では課金されません。</p>
           </div>
         </div>
       </section>

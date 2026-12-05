@@ -4,14 +4,17 @@ import { mkdir } from "node:fs/promises";
 const { chromium } = await import(pathToFileURL(resolve(process.env.RBA_BROWSER_MODULE)).href);
 const base = new URL("http://127.0.0.1:3100");
 const locales = ["", "/ja", "/zh-tw", "/ko"];
+const leagueRoutes=locales.map(l=>l+"/events/chiba-development-league-2027-01-24");
 const routes = [
+  ...leagueRoutes,
   ...locales.flatMap(l=>[l||"/",l+"/international",l+"/international/japan-experience",l+"/international/partner-with-us",l+"/international/japan-court-exchange",l+"/schedule",l+"/opportunities",l+"/my-homecourt"]),
   "/ja/rtb","/ja/rtb/sendai","/ja/rtb/pricing","/ja/rtb/reserve","/ja/rtb/membership","/ja/rtb/payment","/ja/rtb/account","/ja/rtb/staff-console","/ja/rtb/privacy",
-  "/ja/clinic-request","/ja/d-hub","/ja/d-hub/coaches","/d-hub","/ja/united","/ja/store","/ja/payments",
+  "/backbone","/backbone/chiba","/ja/clinic-request","/ja/d-hub","/ja/d-hub/coaches","/d-hub","/ja/united","/ja/store","/ja/payments",
   "/ja/my-homecourt/fukuoka-u13-2027","/ja/events/aichi-clinic-2027",
   "/ja/events/kagoshima-clinic-2026-11-29","/international/rizehope-japan-2027","/ja/saga","/ja/international/rizehope-japan-2027"
 ];
-const focusedRoutes=["/ja/rtb","/ja/rtb/sendai","/ja/rtb/pricing","/ja/rtb/reserve","/ja/rtb/membership","/ja/rtb/payment","/ja/rtb/account","/ja/rtb/staff-console","/ja","/ja/international","/ja/international/japan-experience","/ja/schedule","/ja/opportunities","/ja/d-hub","/ja/d-hub/coaches","/d-hub","/ja/saga","/ja/international/rizehope-japan-2027"];
+const focusedRoutes=["/backbone","/backbone/chiba","/ja/rtb","/ja/rtb/sendai","/ja/rtb/pricing","/ja/rtb/reserve","/ja/rtb/membership","/ja/rtb/payment","/ja/rtb/account","/ja/rtb/staff-console","/ja","/ja/international","/ja/international/japan-experience","/ja/schedule","/ja/opportunities","/ja/d-hub","/ja/d-hub/coaches","/d-hub","/ja/saga","/ja/international/rizehope-japan-2027"];
+focusedRoutes.push(...leagueRoutes);
 const screenshotDir=process.env.RBA_VISUAL_PREVIEW_DIR;
 if(screenshotDir)await mkdir(screenshotDir,{recursive:true});
 const browser = await chromium.launch({headless:true});
@@ -79,12 +82,33 @@ try{
         if(summary.brokenImages)issues.push("broken local images");
         if(errors.length)issues.push("client runtime error");
         if(path.startsWith("/ja/rtb")&&summary.eventPayments!==0)issues.push("RTB checkout exposed in anonymous offline audit");
-        if(path==="/ja"&&(summary.entryCount!==6||summary.entryColumns!==(viewport.width<=340?1:viewport.width<=700?2:3)||summary.entrySizes.some(h=>h<48)))issues.push("homepage choice grid or touch target regression");
+        if(path==="/ja"&&(summary.entryCount!==7||summary.entryColumns!==(viewport.width<=340?1:viewport.width<=700?2:3)||summary.entrySizes.some(h=>h<48)))issues.push("homepage choice grid or touch target regression");
         if(/^(?:\/(?:ja|zh-tw|ko))?\/international$/.test(path)&&(summary.pathwayCount!==5||!summary.pathwaysBeforeVisit||summary.pathwaySizes.some(h=>h<48)))issues.push("international pathway order or touch target regression");
         if(path==="/ja/saga"&&(summary.h1!==1||!summary.eventRoot||!pickerPassed||summary.eventPayments!==0||summary.eventPaymentSizes.some(h=>h<44)||!summary.eventEntryBeforeHistory||!summary.eventHistoryClosed))issues.push("Saga event-first registration layout or touch target regression");
         if(path==="/ja/international/rizehope-japan-2027"&&(summary.h1!==1||!summary.eventRoot||summary.eventPayments!==2||summary.eventPaymentSizes.some(h=>h<44)||summary.eventChoiceCount!==3||summary.eventChoiceSizes.some(h=>h<44)))issues.push("RIZEHOPE audience navigation or payment touch target regression");
         if(path==="/ja/schedule"&&(!summary.publicCalendar||summary.publicCalendar.monthLinks<5||!summary.publicCalendar.fukuoka||!summary.publicCalendar.janHold||summary.publicCalendar.janHoldLinks||summary.publicCalendar.fukuokaLinks||!summary.publicCalendar.jan16||!summary.publicCalendar.jan17||!summary.publicCalendar.korea||summary.publicCalendar.koreaLinks||summary.publicCalendar.overseasOutlook!==2))issues.push("Public calendar dates, month navigation or tentative payment safety regression");
         if(path==="/ja/international/rizehope-japan-2027"&&(!summary.festivalPaths||!summary.festivalPaths.sponsor||!summary.festivalPaths.vendor||!summary.festivalPaths.dance||!summary.festivalPaths.goods||!summary.festivalPaths.spectators||summary.festivalPaths.inquiryPayments!==0||!summary.festivalPaths.domestic||!summary.festivalPaths.individual||!summary.festivalPaths.conditional))issues.push("Festival inquiry/payment pathway regression");
+        if(path==="/backbone/chiba"){
+          const text=await page.locator("main").innerText();
+          if(summary.h1!==1||!text.includes("2027年2月21日")||!text.includes("神崎町立神崎中学校体育館")||!text.includes("6,600")||!text.includes("正式申込・決済は準備中"))issues.push("Chiba event identity or disabled-payment state");
+          if(await page.locator('form, a[href^="https://buy.stripe.com/"], a[href^="https://checkout.stripe.com/"]').count())issues.push("Chiba checkout exposed without release approval");
+          if(await page.locator('.chiba-sticky a[href="#entry"]').count()!==1)issues.push("Chiba sticky entry link");
+          const motion=page.getByRole("button",{name:"モーションを停止",exact:true});
+          if(await motion.count()===1){await motion.click();if(await page.getByRole("button",{name:"モーションを再生",exact:true}).count()!==1)issues.push("Chiba motion pause failed");}
+          if(await page.getByRole("button",{name:"▶ BEATを再生",exact:true}).count()!==1)issues.push("Chiba sound control absent");
+        }
+        if(path==="/backbone"){
+          const text=await page.locator("body").innerText();
+          if(!text.includes("2027年2月21日")||text.includes("2026.10.25"))issues.push("BACKBONE stale featured event");
+        }
+        if(leagueRoutes.includes(path)){
+          const form=page.locator('#entry a[href="https://form.jotform.com/263378275104055"]');
+          const open=Date.now()<Date.parse("2027-01-24T09:00:00+09:00");
+          const formCount=await form.count();
+          if(summary.h1!==1||await page.locator("#entry").count()!==1||formCount!==(open?1:0))issues.push("Chiba league registration state or heading regression");
+          if(await page.locator('#entry a[href^="https://buy.stripe.com/"],#entry a[href^="https://book.stripe.com/"],#entry a[href^="/api/commerce/checkout"]').count())issues.push("Chiba league unapproved direct payment link");
+          if(open&&formCount===1&&(await form.boundingBox())?.height<44)issues.push("Chiba league form touch target");
+        }
         if(summary.tentativeCtas)issues.push("tentative event incorrectly labelled as application");
         if(screenshotDir&&["desktop","mobile"].includes(device)&&focusedRoutes.includes(path)&&response?.status()===200){
           const name=path.slice(1).replaceAll("/","-")||"home";

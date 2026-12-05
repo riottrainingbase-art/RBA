@@ -77,7 +77,7 @@ const copy: Record<Locale, Copy> = {
     steps: [
       { name: "Tell us about your club", detail: "Your adult team coordinator shares age group, approximate group size, objectives, dates and budget." },
       { name: "Feasibility and written quotation", detail: "RBA checks sporting partners, coaching capacity, venue permissions, safety and any required federation approval." },
-      { name: "Sign and pay securely", detail: "Only after written terms and service conditions are agreed: the agreed advance payment through the official RBA Stripe account, then the balance before the programme." },
+      { name: "Sign and pay securely", detail: "Only after written terms and service conditions are agreed: 50% advance payment through the official RBA Stripe account, then the balance before the programme." },
       { name: "Deliver and review", detail: "Deliver the agreed sport activities and provide follow-up notes to the adult team contact." },
     ],
     termsHeading: "Safeguarding and payment conditions",
@@ -90,12 +90,12 @@ const copy: Record<Locale, Copy> = {
   ja: {
     label: "RBA 国際事業 / スポーツ指導サービス",
     title: "JAPAN COURT EXCHANGE",
-    subtitle: "海外の育成年代チームが、日本で学び、交流するバスケットボールプログラム。",
-    intro: "海外の育成年代チーム向けに、RBAが練習や交流試合を企画します。チームの育成目標、年代、競技レベルに合わせて内容を調整します。旅行の手配・販売とは別のサービスです。",
-    enquiry: "チームに合ったプログラムを相談する",
+    subtitle: "海外クラブのための、日本でのバスケットボール育成交流。",
+    intro: "海外の育成年代クラブを対象に、RBAが指導内容と日本側のスポーツ交流を設計します。目的、対象年代、競技レベルに合わせて現場で学ぶプログラムです。旅行の手配・販売とは分けて提供します。",
+    enquiry: "クラブ向け個別提案を依頼",
     browse: "国際交流の案内に戻る",
     scopeHeading: "RBAが提供するサービス",
-    scopeText: "RBAが提供するのは、バスケットボール指導と交流活動の企画・運営です。旅行商品ではありません。",
+    scopeText: "販売対象はバスケットボールの指導・交流運営です。旅行商品ではありません。",
     included: ["成人のクラブ代表者との事前面談", "年代・レベル・目的に応じた書面の育成プログラム", "RBAによるオンコート指導とゲームを通じた学習", "日本側のクラブ・会場とのスポーツ活動に関する調整", "指導者向けの説明、安全面の役割整理、終了後の振り返り"],
     excludedHeading: "別契約・別料金となるもの",
     excluded: ["航空券、鉄道、宿泊、貸切車などの移動・旅行", "食事、観光、旅行保険、査証、個人費用", "別途合意のない外部会場費、審判、専門通訳"],
@@ -107,23 +107,23 @@ const copy: Record<Locale, Copy> = {
       { name: "EXTENDED EXCHANGE", duration: "指導・交流活動3日", detail: "3つの育成交流活動と、発展的な指導者フィードバック。" },
     ],
     pricingNote: "表示金額は日本円の参考価格です。指導時間、人数、講師体制、施設費、通訳、税区分等は個別見積時に確認します。問い合わせだけでは会場・対戦相手は確保されません。",
-    modelHeading: "プログラムの組み合わせ例（企画段階）",
+    modelHeading: "受入プログラムの構成例（未実施モデル）",
     modelText: "例えば、関東で日本のU12選手とのゲーム形式の交流と、東北でのRBA育成キャンプを組み合わせる計画が考えられます。これは企画例であり、実施済みの事例ではありません。",
-    modelItems: ["守備の読み、スペーシング、意思決定をゲームで学ぶ", "同年代の日本の選手との目的を持った交流", "引率の指導者と学びを振り返り、普段の練習に生かす"],
+    modelItems: ["守備の読み、スペーシング、意思決定をゲームで学ぶ", "同年代の日本の選手との目的を持った交流", "帯同指導者と学びを言語化し、普段の活動へ持ち帰る"],
     modelNote: "対戦、体育館、日程、必要な国際試合承認は正式確定まで保証しません。",
     processHeading: "相談から実施まで",
     steps: [
       { name: "クラブの希望を確認", detail: "成人責任者から、年代・おおよその人数・希望時期・育成目的・予算を共有いただきます。" },
-      { name: "実施条件の確認・お見積もり", detail: "指導体制、相手チーム、会場利用、安全管理、必要な協会承認等を確認します。" },
-      { name: "ご契約・前払い", detail: "正式な条件を書面で合意した後、RBA公式のStripe決済で前払金をお支払いいただきます。残額も実施前にご精算いただきます。" },
+      { name: "条件確認と書面見積", detail: "指導体制、相手チーム、会場利用、安全管理、必要な協会承認等を確認します。" },
+      { name: "契約・前金決済", detail: "正式条件に合意後、RBA公式Stripeで契約総額の50%を前払い。残額も実施前に精算します。" },
       { name: "活動と振り返り", detail: "契約したスポーツ指導を実施し、成人の担当者へ振り返りを共有します。" },
     ],
     termsHeading: "安全・支払・取消条件",
     termsText: "RBAが請求するのはスポーツ事業費のみです。前金は契約総額に充当され、追加料金にはなりません。支払期限、変更・取消、返金の条件は契約書に記載します。RBAが契約した中核サービスを提供できない場合は、契約内容に応じて適切に返金します。旅行関連サービスは、必要な資格を持つ事業者等と別契約・別決済とします。国際交流試合は必要な許認可と安全上の条件を満たす場合に限ります。",
-    finalHeading: "まずは、チームが日本で学びたいことをお聞かせください。",
+    finalHeading: "チームに必要な学びからご相談ください。",
     finalText: "初回相談は無料です。最初に必要なのは成人の団体責任者とチーム概要だけで、子どもや保護者の名簿は求めません。",
     facts: ["RBA独立主催", "対戦・会場の確約なし", "旅行代金を含まない"],
-    noPayment: "このページでは決済を受け付けません。正式な契約と条件の確認後、Stripeのお支払い案内を個別にお送りします。",
+    noPayment: "このページでは決済を受け付けません。正式契約・条件の確認後に専用Stripe請求をお送りします。",
   },
   "zh-tw": {
     label: "RBA 國際籃球服務 / 日本",
@@ -153,7 +153,7 @@ const copy: Record<Locale, Copy> = {
     steps: [
       { name: "提供球隊需求", detail: "成年負責人提供年齡、人數、目標、日期與預算。" },
       { name: "確認條件並報價", detail: "確認日本球隊、教練、場地、安全與必要的體育組織程序。" },
-      { name: "簽約並預付", detail: "協議簽署及條件確認後，透過RBA官方Stripe支付書面約定的預付款；餘額於活動前支付。" },
+      { name: "簽約並預付", detail: "協議簽署及條件確認後，透過RBA官方Stripe支付合同總額50%預付款；餘額於活動前支付。" },
       { name: "實施與回顧", detail: "完成已約定的體育活動並向成年領隊提供回饋。" },
     ],
     termsHeading: "安全、付款與取消",
@@ -191,7 +191,7 @@ const copy: Record<Locale, Copy> = {
     steps: [
       { name: "팀의 목표 공유", detail: "성인 담당자가 연령, 인원, 희망 시기, 목적과 예산을 알려 줍니다." },
       { name: "가능성 검토 및 서면 견적", detail: "코치·상대 팀·시설·안전·필요한 협회 승인 등을 확인합니다." },
-      { name: "계약 및 사전 결제", detail: "서면 계약과 조건 확정 후 RBA 공식 Stripe로 합의된 선납금을 납부하고, 나머지는 시작 전에 정산합니다." },
+      { name: "계약 및 사전 결제", detail: "서면 계약과 조건 확정 후 RBA 공식 Stripe로 총액의 50%를 선납하고, 나머지는 시작 전에 정산합니다." },
       { name: "활동과 리뷰", detail: "합의된 농구 활동을 진행하고 성인 담당자와 피드백을 공유합니다." },
     ],
     termsHeading: "안전·결제·취소 규정",
@@ -203,6 +203,7 @@ const copy: Record<Locale, Copy> = {
   },
 };
 
+const prices = ["¥165,000", "¥330,000", "¥440,000"];
 
 export function JapanCourtExchange({ locale }: { locale: Locale }) {
   const c = copy[locale];
@@ -242,7 +243,24 @@ export function JapanCourtExchange({ locale }: { locale: Locale }) {
             </div>
           </div>
         </section>
-        
+        <section className={styles.pricing}>
+          <div className={styles.sectionInner}>
+            <div className={styles.heading}><p className={styles.kicker}>02 / CLUB PACKAGES</p><h2>{c.pricesHeading}</h2><p>{c.pricesText}</p></div>
+            <div className={styles.cards}>
+              {c.tiers.map((tier, i) =>
+                <article className={i === 1 ? styles.featureCard : styles.priceCard} key={tier.name}>
+                  <p className={styles.tierIndex}>0{i + 1} / RBA SPORTS SERVICE</p>
+                  <h3>{tier.name}</h3>
+                  <p className={styles.tierDuration}>{tier.duration}</p>
+                  <strong className={styles.price}>{prices[i]}</strong>
+                  <p className={styles.tierDescription}>{tier.detail}</p>
+                  <a href={ENQUIRY_FORM} target="_blank" rel="noopener noreferrer">{c.enquiry} <ArrowRight size={16}/></a>
+                </article>
+              )}
+            </div>
+            <p className={styles.legalSmall}>{c.pricingNote}</p>
+          </div>
+        </section>
         <section className={styles.section}>
           <div className={styles.heading}><p className={styles.kicker}>03 / PLANNING MODEL</p><h2>{c.modelHeading}</h2><p>{c.modelText}</p></div>
           <div className={styles.model}>

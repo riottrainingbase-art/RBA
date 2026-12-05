@@ -1,0 +1,74 @@
+{
+  "release_status": "HOLD",
+  "report": [
+    {
+      "path": "app/ja/sendai-school/page.tsx",
+      "applied": 0,
+      "legacyHunks": 2,
+      "conflicts": [
+        {
+          "base_start": 29,
+          "base_end": 29,
+          "legacy_lines": 1,
+          "overlap_latest": 1
+        },
+        {
+          "base_start": 87,
+          "base_end": 87,
+          "legacy_lines": 1,
+          "overlap_latest": 1
+        }
+      ],
+      "identical": 0,
+      "status": "PARTIAL_REVIEW"
+    },
+    {
+      "path": "app/ja/sendai/page.tsx",
+      "applied": 1,
+      "legacyHunks": 1,
+      "conflicts": [],
+      "identical": 0,
+      "status": "TEXT_MERGED_UNTESTED"
+    },
+    {
+      "path": "app/ja/u12-school/page.tsx",
+      "applied": 0,
+      "legacyHunks": 3,
+      "conflicts": [
+        {
+          "base_start": 10,
+          "base_end": 10,
+          "legacy_lines": 1,
+          "overlap_latest": 1
+        },
+        {
+          "base_start": 14,
+          "base_end": 14,
+          "legacy_lines": 1,
+          "overlap_latest": 1
+        },
+        {
+          "base_start": 46,
+          "base_end": 46,
+          "legacy_lines": 1,
+          "overlap_latest": 1
+        }
+      ],
+      "identical": 0,
+      "status": "PARTIAL_REVIEW"
+    },
+    {
+      "path": "components/audience-page.tsx",
+      "applied": 1,
+      "legacyHunks": 1,
+      "conflicts": [],
+      "identical": 0,
+      "status": "TEXT_MERGED_UNTESTED"
+    },
+    {
+      "path": "lib/rba-registration-directory.ts",
+      "status": "KEEP_LATEST",
+      "reason": "ancestor or version unavailable"
+    }
+  ]
+}

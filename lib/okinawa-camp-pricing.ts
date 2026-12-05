@@ -24,6 +24,11 @@ const payments = {
   },
 } as const;
 
+export const OKINAWA_INTERNATIONAL_FEE_DISPLAY = {
+  housing: { regular: payments.housing.standard[0], early: payments.housing.early[0], earlyGroup: payments.housing.early_group[0] },
+  day: { regular: payments.day.standard[0], early: payments.day.early[0], earlyGroup: payments.day.early_group[0] },
+} as const;
+
 export function parseCampChoice(input: unknown): CampChoice | null {
   if (!input || typeof input !== "object" || Array.isArray(input)) return null;
   const b = input as Record<string, unknown>;

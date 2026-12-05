@@ -17,8 +17,12 @@ export type DigitalMaterialRecord = {
 };
 
 export async function getDigitalMaterial(slug: string) {
+  const denied={user:null,material:null as DigitalMaterialRecord|null,hasAccess:false};
+  if(!process.env.NEXT_PUBLIC_SUPABASE_URL||!process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY)return denied;
+  try{
   const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
+  const { data: { user }, error:authError } = await supabase.auth.getUser();
+  if(authError)return denied;
 
   if (!user) {
     return { user: null, material: null as DigitalMaterialRecord | null, hasAccess: false };
@@ -39,4 +43,5 @@ export async function getDigitalMaterial(slug: string) {
     material: material as DigitalMaterialRecord,
     hasAccess: true,
   };
+  }catch{return denied;}
 }

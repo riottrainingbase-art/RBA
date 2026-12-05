@@ -5,6 +5,7 @@ on:
     branches:
       - main
       - preview-rba
+      - feature/rba-global-4-phase2-integration-20261202
   push:
     branches:
       - main
@@ -79,6 +80,14 @@ jobs:
       - name: Site-wide route sitemap and expired registration audit
         run: node audit/site-wide/check.mjs
 
+      - name: Programme catalogue and registration contact regression
+        run: node --experimental-strip-types --test tests/programme-ssot.test.mjs tests/clinic-entry-list.test.mjs tests/registration-contact-locales.test.mjs tests/design-services-parity.test.mjs tests/public-read-resilience.test.mjs tests/conversion-entry-integrity.test.mjs
+
+      - name: Commerce source inventory and deferred link classification
+        run: |
+          node audit/prepublication/commerce-links.mjs
+          node --test tests/prepublication-link-classification.test.mjs tests/rtb-live-continuity.test.mjs
+
       - name: Read-only public link audit regression
         run: node --test tests/public-link-release.test.mjs
 
@@ -107,7 +116,7 @@ jobs:
         run: node audit/national-clinic-funnel/check.mjs
 
       - name: Saga winter earlybird price and checkout cutoff regression
-        run: node --experimental-strip-types --test tests/saga-winter-earlybird.test.mjs
+        run: node --experimental-strip-types --test tests/saga-winter-earlybird.test.mjs tests/rba-registration-standard.test.mjs
 
       - name: Chiba 2027 schedule, bilingual registration and venue privacy audit
         run: node --test tests/chiba-camp-2027-funnel.test.mjs
@@ -167,6 +176,36 @@ jobs:
           fi
           printf '%s\n' "$FILES"
           printf '%s\n' "$FILES" | xargs pnpm exec eslint
+
+  saga-reservation-db-audit:
+    if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: ci_disposable_only
+          POSTGRES_DB: saga_ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test reservation schema and capacity against isolated DB
+        env:
+          PGPASSWORD: ci_disposable_only
+        run: |
+          set -euo pipefail
+          psql -h 127.0.0.1 -U postgres -d saga_ci -v ON_ERROR_STOP=1 -c 'CREATE ROLE anon; CREATE ROLE authenticated; CREATE ROLE service_role BYPASSRLS;'
+          psql -h 127.0.0.1 -U postgres -d saga_ci -v ON_ERROR_STOP=1 -f supabase/migrations/20261130152000_saga_winter_checkout.sql
+          psql -h 127.0.0.1 -U postgres -d saga_ci -v ON_ERROR_STOP=1 -f docs/saga-direct-checkout-db-review.sql
+          psql -h 127.0.0.1 -U postgres -d saga_ci -v ON_ERROR_STOP=1 -f docs/saga-confirmation-outbox-review.sql
+          psql -h 127.0.0.1 -U postgres -d saga_ci -v ON_ERROR_STOP=1 -f tests/saga-reservation-isolated.sql
 
   production-sitemap-audit:
     if: github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && github.event.action == 'opened' && github.head_ref == 'feature/sitewide-production-safe-20261130')

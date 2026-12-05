@@ -1,3 +1,4 @@
+import { QuickActions } from "./quick-actions";
 import fs from "node:fs";
 import path from "node:path";
 import Script from "next/script";
@@ -28,6 +29,7 @@ export function DefinitiveStaticPage({ page, locale }: Props) {
       {/* Static V6 pages share the recovered platform stylesheet verbatim. */}
       {/* eslint-disable-next-line @next/next/no-css-tags */}
       <link rel="stylesheet" href="/rba-definitive/assets/platform-mobile-v8.css" />
+      {["contact","index","d-hub","d-hub-coaches","d-hub-players","homecourt-plus","team","organizer","international","families","coaches","players","partners","about","camp","schedule","opportunities","home-court"].includes(page)&&<QuickActions locale={locale}/>}
       <div className={`definitive-static locale-${locale}`} lang={locale==="zh-tw"?"zh-Hant-TW":locale} dangerouslySetInnerHTML={{ __html: html }} />
       <Script src="/rba-definitive/assets/site.js" strategy="afterInteractive" />
     </>

@@ -1,12 +1,13 @@
 import { OKINAWA_CAMP_LOGISTICS, OKINAWA_CAMP_LOGISTICS_COPY } from "@/lib/okinawa-camp-logistics";
 import { OkinawaEarlyBird } from "@/components/okinawa-early-bird";
 import { OkinawaCampGrowthPanel } from "@/components/okinawa-camp-growth-panel";
+import { MobileCtaBar } from "@/components/mobile-cta-bar";
 import { OkinawaResidentPrices } from "@/components/okinawa-resident-prices";
 import { OkinawaCampPartner } from "@/components/okinawa-camp-partner";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { SiteFrame } from "@/components/site-frame";
-import { CAMP_JAPAN_CONTACT } from "@/lib/okinawa-camp-pricing";
+import { CAMP_JAPAN_CONTACT, ONLINE_PAYMENT_END } from "@/lib/okinawa-camp-pricing";
 import scheduleStyles from "./schedule.module.css";
 import styles from "../kagoshima-clinic-2026-11-29/page.module.css";
 
@@ -21,7 +22,9 @@ export const metadata: Metadata = {
   alternates: { canonical: "https://riotbasketballacademy.com/ja/events/okinawa-international-camp-2026" },
 };
 
+export const dynamic="force-dynamic";
 export default function Page() {
+  const accepting=new Date().getTime()<Date.parse(ONLINE_PAYMENT_END);
   return <SiteFrame locale="ja"><div className={styles.page}>
     <OkinawaEarlyBird/>
     <section className={styles.hero}>
@@ -79,7 +82,7 @@ export default function Page() {
           <p className={styles.small}><a href="https://note.com/rba_official/n/nd7e845a1453c" target="_blank" rel="noopener noreferrer">RBAとEltonの日台交流の活動を読む ↗</a></p>
         </article>
       </div>
-      <p><a href={registration}>料金を選んで、申込・決済へ →</a></p>
+      <p><a href={registration}>{accepting?"料金を選んで、申込・決済へ →":"受付状況・お問い合わせ →"}</a></p>
     </section>
     <OkinawaCampPartner locale="ja"/>
     <section className={styles.section} aria-labelledby="entry-desk"><p className={styles.label}>REGISTRATION / 参加窓口</p><h2 id="entry-desk">国内参加は、そのまま申込・決済へ。</h2><p>通い27,500円・宿泊39,600円（税込）。上のプランボタンから、選手情報・保護者の連絡先の入力とお支払いをまとめて行えます。事前のメール申込は不要です。県外からの国内参加は、通い30,250円・宿泊43,560円（税込）です。県外向けプランからも、そのまま申込・決済へ進めます。</p><a className={styles.primary} href="#okinawa-resident-discount">プランを選んで申込・決済へ ↑</a><p><a href="#okinawa-domestic-prices">県外からの国内参加プランはこちら</a></p><p>すでにお申し込み・お支払い済みの方は、重複して手続きせずRBAへご連絡ください。メールが開かない場合は、riot.training.base@gmail.comへ直接お送りいただくか、Instagramからご連絡ください。</p><p className={styles.email}>riot.training.base@gmail.com</p><p><a href="https://www.instagram.com/riot.basketball.academy/" target="_blank" rel="noopener noreferrer">メールが開かない場合：RBA公式InstagramからDMで相談 ↗</a></p><p className={styles.small}>海外参加者向けサイト「okinawa.camp」と掲載の米ドル料金は、海外から参加される方の案内です。日本国内の方は、上の国内向け日本円プランをご利用ください。</p></section>
@@ -110,8 +113,9 @@ export default function Page() {
       <div><dt>オンライン受付期限</dt><dd>2026年12月22日9:00（日本時間）。適用条件・最終金額は申込画面でご確認ください。</dd></div>
       <div><dt>別途・要確認</dt><dd>航空券は別途手配。空港送迎の時間・条件・費用、宿泊なしプランの食事の扱いは、お支払い前にご確認ください。</dd></div>
     </dl><p>海外向け料金は米ドル建てです。日本円の定額料金ではありません。</p>
-    <div className={styles.columns}><article className={styles.card}><h3>参加窓口を選ぶ</h3><p>沖縄県民の方はプランを選ぶと申込・決済へ進めます。県外からの国内参加も、日本円で申込・決済へ進めます。海外参加者は宿泊・人数から海外向け料金を確認し、申込・決済へ進めます。海外フォームは1回2名まで。3名以上は個別相談です。</p><a className={styles.primary} href={registration}>国内・海外のお申し込みへ →</a><p className={styles.small}>申込情報と入金は主催者が照合します。支払い完了は参加の最終確定ではありません。</p></article><article className={styles.card}><h3>参加・送迎について相談する</h3><p>初日の受付時刻と最終日の解散時刻は調整中です。到着便から会場への移動や空港への帰路は、確定した集合・解散案内をご確認のうえご相談ください。</p><a className={styles.primary} href={CAMP_JAPAN_CONTACT}>RBAへ参加・送迎を相談する ↗</a><p className={styles.email}>RBA：riot.training.base@gmail.com</p><p><a href={overseasEmail}>海外参加者の窓口：SPARTANS ↗</a></p></article></div></section>
+    <div className={styles.columns}><article className={styles.card}><h3>参加窓口を選ぶ</h3><p>沖縄県民の方はプランを選ぶと申込・決済へ進めます。県外からの国内参加も、日本円で申込・決済へ進めます。海外参加者は宿泊・人数から海外向け料金を確認し、申込・決済へ進めます。海外フォームは1回2名まで。3名以上は個別相談です。</p><a className={styles.primary} href={registration}>{accepting?"国内・海外のお申し込みへ →":"受付状況・お問い合わせ →"}</a><p className={styles.small}>申込情報と入金は主催者が照合します。支払い完了は参加の最終確定ではありません。</p></article><article className={styles.card}><h3>参加・送迎について相談する</h3><p>初日の受付時刻と最終日の解散時刻は調整中です。到着便から会場への移動や空港への帰路は、確定した集合・解散案内をご確認のうえご相談ください。</p><a className={styles.primary} href={CAMP_JAPAN_CONTACT}>RBAへ参加・送迎を相談する ↗</a><p className={styles.email}>RBA：riot.training.base@gmail.com</p><p><a href={overseasEmail}>海外参加者の窓口：SPARTANS ↗</a></p></article></div></section>
     <section className={styles.section}><h2>参加前に確認しておきたいこと</h2><h3>空港送迎・前泊</h3><p>那覇空港または指定場所からの送迎を希望する方は、事前にご相談ください。会場へ直接お越しいただく方法もあります。12月21日・22日それぞれの到着人数と便の情報を確認し、バス・バンの手配と費用を調整します。送迎付き・追加料金なしとは確定していません。12月21日の前泊は、施設側の承認がある場合を除き別途手配が必要です。</p><h3>スタッフ・宿泊中の見守り</h3><p>キャンプコーチは西尾優人とElton Chen。指導責任者および宿泊期間中の現地責任者は、RBA代表の西尾優人です。期間中は団体とともに滞在し、施設との連絡・調整を担います。追加の指導・引率スタッフや宿泊中の見守り体制は調整中で、確定後にご案内します。低学年・初心者のお子さんの参加、夜間の見守り、体調・食事面の配慮については個別にご確認ください。</p><h3>持ち物と施設ルール</h3><p>体育館用シューズ、運動着、飲み物用ボトル、帽子、タオル、洗面用品、スリッパなど。施設は全館禁煙で、寝室・体育館での飲食や外部からの食品持込みには制限があります。最終的な持ち物・ルールは参加案内をご確認ください。</p><p><a href={official} target="_blank" rel="noopener noreferrer">海外参加者向け特設サイト：okinawa.camp ↗</a></p></section>
     <p className={styles.bottom}><a href="/ja/schedule">← ほかの開催予定を見る</a></p>
+    <MobileCtaBar note="沖縄キャンプ｜12月22日（火）〜24日（木）" label={accepting?"申込・相談へ":"既存申込・お問い合わせ"} href={accepting?registration:"/ja/contact"} />
   </div></SiteFrame>;
 }

@@ -1,0 +1,3 @@
+# Integration review — 2026-12-05
+
+Release status: HOLD. This commit preserves missing legacy PR source in this review directory; these files are not active routes, migrations, or test suites. Do not copy them into runtime paths without review. Existing applied database migration history, manual/hosted payments, signed webhooks, data retention, and customer delivery must be verified before any change is activated. The Saga direct checkout code additionally requires SAGA_DIRECT_RELEASE_APPROVED; no production configuration is changed. See docs/integration-review-20261205.json for all dispositions.
