@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { SiteFrame } from "@/components/site-frame";
+import { OKINAWA_CAMP_LOGISTICS_COPY } from "@/lib/okinawa-camp-logistics";
 import styles from "./page.module.css";
 
 const canonical = "https://riotbasketballacademy.com/ko/events/okinawa-international-camp-2026";
@@ -93,6 +94,7 @@ export default function Page() {
       <section id="details" className={styles.section}>
         <p className={styles.sectionLabel}>PROGRAMME / 운영 개요</p>
         <h2>기술·판단·국제 교류를 한 번에.</h2>
+        <p className={styles.note}>{OKINAWA_CAMP_LOGISTICS_COPY.ko.departure}</p>
         <div className={styles.grid}>
           <article><b>01 / TRAIN</b><h3>게임을 위한 연습</h3><p>연령과 경험을 고려해 기술, 공간 활용, 움직임, 판단을 연결합니다. 세부 훈련 내용은 최종 일정에서 안내합니다.</p></article>
           <article><b>02 / PLAY</b><h3>다른 스타일과의 만남</h3><p>소규모 게임과 교류를 통해 일본 및 다른 지역 선수의 플레이 방식을 접합니다. 참가 국가·팀 수는 아직 확정되지 않았습니다.</p></article>

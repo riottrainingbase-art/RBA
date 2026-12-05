@@ -10,7 +10,17 @@ const copy={
 } as const;
 
 
-export function PaymentComplete({locale,paymentType}:{locale:Locale;paymentType?:string}){const c=copy[locale];const membership=paymentType==="rba_homecourt";const membershipCopy={
+export function PaymentComplete({locale,paymentType}:{locale:Locale;paymentType?:string}){const dhubReturn=paymentType==="dhub_coach_lab"||paymentType==="dhub_players";if(dhubReturn){
+ const players=paymentType==="dhub_players";
+ const label=players?"D-HUB PLAYERS":"D-HUB COACH LAB";
+ const memberPath=players?(locale==="en"?"/d-hub/players/member":"/ja/d-hub/players/member"):"/ja/d-hub/coaches/member";
+ const d={
+ ja:{title:"決済後の会員利用について",body:"Stripeの領収書を確認してください。この画面だけで入金や会員権限が確定するわけではありません。RBAで申込・決済情報を照合します。RBA IDと同じメールアドレスをご利用ください。",note:"すでに支払った方は再決済不要です。照合が必要な場合は、申込時のメールアドレスと領収書番号を添えてRBAへご連絡ください。",member:"会員ページを開く",contact:"決済・会員権限について問い合わせる"},
+ en:{title:"Membership access after checkout",body:"Check your Stripe receipt. Opening this page alone does not verify a payment or grant access. RBA checks your application and payment. Use the email address associated with your RBA ID.",note:"Do not pay again if you have already paid. Contact RBA with your application email and receipt reference if reconciliation is needed.",member:"Open the member page",contact:"Ask about payment or access"},
+ "zh-tw":{title:"付款後的會員使用說明",body:"請確認Stripe收據。開啟本頁並不代表付款已核對或會員權限已開通。RBA將核對報名及付款資料，請使用與RBA ID相同的電子郵件。",note:"已付款者請勿重複付款。如需核對，請提供報名電子郵件與收據編號聯絡RBA。",member:"開啟會員頁面（日文）",contact:"洽詢付款及會員權限"},
+ ko:{title:"결제 후 회원 이용 안내",body:"Stripe 영수증을 확인해 주세요. 이 페이지에 접속한 것만으로 결제 확인이나 회원 권한이 부여되지는 않습니다. RBA가 신청 및 결제 정보를 확인합니다. RBA ID와 동일한 이메일을 사용해 주세요.",note:"이미 결제하셨다면 다시 결제하지 마세요. 확인이 필요한 경우 신청 이메일과 영수증 번호를 RBA에 알려 주세요.",member:"회원 페이지 열기(일본어)",contact:"결제 및 회원 권한 문의"}
+ }[locale];return <SiteFrame locale={locale} languagePage="payment-complete"><section className="payment-complete section-pad"><Mail size={48}/><p className="section-index">{label}</p><h1>{d.title}</h1><p>{d.body}</p><p>{d.note}</p><a className="button button-orange" href={memberPath}>{d.member}<ArrowRight size={17}/></a><a className="text-link" href={"mailto:riot.training.base@gmail.com?subject="+encodeURIComponent(label+" payment / access")}>{d.contact}<ArrowRight size={16}/></a></section></SiteFrame>;}
+const c=copy[locale];const membership=paymentType==="rba_homecourt";const membershipCopy={
  en:{b:"Stripe will send a receipt to the email address used for payment. Your MY HOME COURT membership status is then matched to your RBA ID.",d:"Use the same email address as your RBA ID when possible. If you used a different address, contact RBA so the payment can be matched.",back:"Open MY HOME COURT"},
  ja:{b:"決済時に入力したメールアドレスへ、Stripeから支払い完了メールが届きます。決済情報の照合後、MY HOME COURTのメンバーシップ利用状況に反映されます。",d:"できるだけRBA IDと同じメールアドレスをご利用ください。異なるメールアドレスで決済した場合は、照合のためRBAへご連絡ください。",back:"MY HOME COURTを開く"},
  "zh-tw":{b:"Stripe會將付款完成郵件寄到付款時使用的電子郵件。核對付款資料後，會反映至MY HOME COURT的會員狀態。",d:"請盡量使用與RBA ID相同的電子郵件。若使用不同地址付款，請聯絡RBA協助核對。",back:"開啟MY HOME COURT"},
