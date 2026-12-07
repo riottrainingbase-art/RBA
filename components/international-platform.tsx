@@ -2,6 +2,7 @@ import { ArrowRight, Globe2, MessageCircle, Plane, ShieldCheck, Users } from "lu
 import { Locale, localePath, SiteFrame } from "./site-frame";
 import { tr, worldPoints } from "./network-data";
 import styles from "./international-pathways.module.css";
+import { AcademyPartnershipLink } from "./academy-partnership";
 import { ProgrammeBrandChooser } from "./programme-brand-chooser";
 
 const copy={
@@ -38,6 +39,7 @@ export function InternationalPlatform({locale}:{locale:Locale}){
   <section className={`section-pad ${styles.intentSection}`} aria-labelledby="international-intents"><div className="section-head"><div><p className="section-index">RBA GLOBAL</p><h2 id="international-intents">{({en:"Choose your pathway",ja:"目的から探す","zh-tw":"依目的選擇",ko:"목적에 맞게 선택"})[locale]}</h2></div></div><p className={styles.intentLead}>{intentLead[locale]}</p>
     <div className={styles.pathGrid}>{intentPaths[locale].map(([tag,body,href],index)=><a className={styles.pathCard} key={tag} href={href}><span className={styles.pathTag}>{tag}</span><h3>{intentLabels[locale][index]}</h3><p>{body}</p><span className={styles.pathAction}>{({en:"View details",ja:"詳しく見る","zh-tw":"了解更多",ko:"자세히 보기"})[locale]}<ArrowRight size={18} aria-hidden="true"/></span></a>)}</div>
   </section>
+  <AcademyPartnershipLink locale={locale}/>
   <div className="section-pad"><ProgrammeBrandChooser locale={locale} compact/></div>
   <section className={`section-pad ${styles.visitBand}`} aria-labelledby="japan-experience-hub">
     <div className={styles.visitInner}>
