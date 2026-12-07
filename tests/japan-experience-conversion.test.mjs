@@ -47,7 +47,7 @@ test("academy partnership has four reciprocal locales and enquiry only",()=>{
   assert.ok(p.includes('locale="'+locale+'"'));
  }
  for(const age of ["U10","U12","U15"])assert.equal(c.split('["'+age+'"').length-1,4);
- for(const lang of ["en","ja","zh-Hant-TW","ko","x-default"])assert.ok(c.includes('academyPartnershipPath('));
+ for(const token of ['en:origin+academyPartnershipPath("en")','ja:origin+academyPartnershipPath("ja")','"zh-Hant-TW":origin+academyPartnershipPath("zh-tw")','ko:origin+academyPartnershipPath("ko")','"x-default":origin+academyPartnershipPath("en")'])assert.ok(c.includes(token),token);
  assert.match(c,/mailto:riot.training.base@gmail.com/);
  assert.doesNotMatch(c,/stripe\\.com|<form|payment_intent/);
  assert.match(read("components/international-platform.tsx"),/<AcademyPartnershipLink locale=\\{locale\\}/);
