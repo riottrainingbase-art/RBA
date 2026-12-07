@@ -7,7 +7,7 @@ export const revalidate=300;
 const base="https://riotbasketballacademy.com";
 const locales=["","/ja","/zh-tw","/ko"] as const;
 const core=["/regional-program","","/players","/families","/coaches","/home-court","/my-homecourt","/my-homecourt/players","/my-homecourt/families","/my-homecourt/coaches","/community","/impact","/d-hub","/united","/connect","/organizer","/about","/approach","/schedule","/payments","/clinic-request","/events/torsten-loibl-online-clinic","/asia","/partners","/contact","/social","/policies","/camp","/faq","/international","/network","/opportunities","/platform","/regional-host","/sponsor","/team","/verified","/journal","/journal/coaches"] as const;
-const japanExperiencePages=locales.flatMap(locale=>[`${locale}/international/japan-experience`,`${locale}/international/partner-with-us`]);
+const japanExperiencePages=locales.flatMap(locale=>[`${locale}/international/japan-experience`,`${locale}/international/partner-with-us`,`${locale}/international/academy-partnership`]);
 const japanCourtExchangePages=locales.map(locale=>`${locale}/international/japan-court-exchange`);
 const taiwanPages=locales.flatMap(locale=>[`${locale}/taiwan`,`${locale}/taiwan/exchange`]);
 const governancePages=locales.map(locale=>`${locale}/about/governance`);
