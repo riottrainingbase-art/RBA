@@ -11,7 +11,7 @@ const titles:Record<keyof typeof sagaAllOffers,string>={am:"28 Dec · morning (0
 const jpy=(amount:number)=>"JPY "+amount.toLocaleString("en-US");
 const contact="https://form.jotform.com/262590542634055";
 export default async function SagaEnglish(){
- const now=Date.now(),early=isSagaWinterEarlybirdOpen(now);let ready=false;
+ const now=new Date().getTime(),early=isSagaWinterEarlybirdOpen(now);let ready=false;
  if(isSagaDirectCheckoutOpen()){try{const admin=sagaAdmin();if(admin){const {data,error}=await admin.from("saga_winter_cutover").select("ready").eq("id",true).maybeSingle();ready=!error&&data?.ready===true;}}catch{/* Remain closed if the backend is unavailable. */}}
  const mode=sagaEntryMode(process.env,ready);
  const plans=Object.entries(sagaAllOffers).map(([id,p])=>({id,title:titles[id as keyof typeof sagaAllOffers],regular:p.amount,price:p.amount-(early?sagaWinterEarlybird.amountOff:0),open:now<Date.parse(p.starts)-3600000}));
