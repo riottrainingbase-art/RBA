@@ -1,3 +1,4 @@
+import { AcademyPartnershipLink } from "./academy-partnership";
 import { ProgrammeBrandChooser } from "./programme-brand-chooser";
 import { ArrowRight, ShieldCheck } from "lucide-react";
 import { SiteFrame } from "./site-frame";
@@ -38,6 +39,7 @@ export function JapanExperienceLanding({locale,mode}:{locale:Lang;mode:Mode}){
  <section className={styles.hero}><a className={styles.breadcrumb} href={locale==="en"?"/international":`/${locale}/international`}>← RBA INTERNATIONAL</a>
  <div className={styles.lang}>{(["en","ja","zh-tw","ko"] as Lang[]).map(l=><a key={l} href={url(l,mode)} aria-current={l===locale?"page":undefined} hrefLang={l==="zh-tw"?"zh-Hant-TW":l}>{l==="en"?"ENGLISH":l==="ja"?"日本語":l==="ko"?"한국어":"繁體中文"}</a>)}</div>
  <span className={styles.kicker}>{d.tag}</span><h1>{mode==="visit"?v.headline:d.title}</h1><p>{mode==="visit"?v.lead:d.lead}</p><p>{locale==="ja"?"日本語・英語・繁体字中国語・韓国語でご相談ください。内容を確認のうえご連絡します。":locale==="zh-tw"?"可使用日語、英語、繁體中文及韓語洽詢。確認內容後將與您聯絡。":locale==="ko"?"한국어, 일본어, 영어, 번체 중국어로 문의해 주세요. 내용을 확인한 뒤 연락드리겠습니다.":"Enquiries in Japanese, English, Traditional Chinese and Korean. We will review your enquiry and contact you."} <a href="mailto:riot.training.base@gmail.com">riot.training.base@gmail.com</a></p><div className={styles.actions}><a className={styles.primary} href={form} target="_blank" rel="noopener noreferrer">{mode==="visit"?v.request:d.cta}<ArrowRight size={17}/></a><a className={styles.secondary} href={url(locale,target)}>{d.other}</a></div>{mode==="visit"&&<p className={styles.heroNote}>{v.free}</p>}</section>
+ {mode==="business"&&<AcademyPartnershipLink locale={locale}/>}
  {mode==="visit"&&<JapanExperienceEntry locale={locale}/>} 
  <section className={styles.section}><div className={styles.sectionHead}><span className={styles.kicker}>01 / {labels[0]}</span><h2>{d.intro}</h2></div>{mode==="visit"&&<p><a href={locale==="en"?"/international/japan-court-exchange":"/"+locale+"/international/japan-court-exchange"}>JAPAN COURT EXCHANGE →</a></p>}<div className={styles.cardsFour}>{d.items.map(([title,body],i)=><article className={styles.card} key={title}><span className={styles.cardNo}>0{i+1}</span><h3>{title}</h3><p>{body}</p></article>)}</div></section>
  {mode==="visit"&&<div className={styles.section}><ProgrammeBrandChooser locale={locale} compact/></div>}
