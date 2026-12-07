@@ -70,9 +70,9 @@ test("hosted links expose ten Saga plans with bounded launch inventory and check
   assert.ok(hosted.includes("prefilled_promo_code"));assert.ok(hosted.includes("2026-12-21T00:00:00+09:00"));assert.ok(hosted.includes("2026-12-07T00:00:00+09:00"));
   assert.ok(saga.includes("SagaRegistrationPicker"));assert.ok(!saga.includes("sagaHostedCheckoutUrl"));
   assert.ok(!united.includes("rizehopeUnitedHostedCheckoutUrl"));
-  // 2026-12-02 organizer approved integrated, refundable conditional deposits only.
-  assert.deepEqual([...united.matchAll(/https:\/\/buy\.stripe\.com\/[A-Za-z0-9]+/g)].map(m=>m[0]),["https://buy.stripe.com/28E3cx0PRbHK3Ux8cn7EQ1S","https://buy.stripe.com/4gMfZj9mnfY01Mp9gr7EQ2w"]);
-  assert.ok(united.includes("33,000円でチーム申込・前金決済へ"));assert.ok(united.includes('early?"11,000円":"12,400円"'));assert.ok(united.includes("prefilled_promo_code=RIZEUNITED1400"));assert.ok(united.includes("前金全額返金"));assert.ok(united.includes("前金は仮受付"));assert.ok(united.includes("正式承認後の残金"));assert.ok(united.includes("再決済不要"));
+  // 2026-12-07: preserve domestic conditional checkout; individual payment requires documented review.
+  assert.deepEqual([...united.matchAll(/https:\/\/buy\.stripe\.com\/[A-Za-z0-9]+/g)].map(m=>m[0]),["https://buy.stripe.com/28E3cx0PRbHK3Ux8cn7EQ1S"]);
+  assert.ok(united.includes("33,000円でチーム申込・前金決済へ"));assert.ok(united.includes("12,400"));assert.ok(united.includes("https://form.jotform.com/263243952545057"));assert.doesNotMatch(united,/4gMfZj9mnfY01Mp9gr7EQ2w|RIZEUNITED1400/);assert.ok(united.includes("希望登録時に支払いは不要"));assert.ok(united.includes("前金全額返金"));assert.ok(united.includes("前金は仮受付"));assert.ok(united.includes("正式承認後の残金"));assert.ok(united.includes("再決済不要"));
 });
 
 
