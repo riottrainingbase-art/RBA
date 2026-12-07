@@ -10,7 +10,7 @@ const malayRoutes=["/ms","/ms/about","/ms/opportunities","/ms/schedule","/ms/ser
 const routes = [
   ...leagueRoutes,
   ...malayRoutes,
-  "/payments","/services",
+  "/payments","/services","/saga",
   ...locales.flatMap(l=>[l||"/",l+"/international",l+"/international/japan-experience",l+"/international/partner-with-us",l+"/international/japan-court-exchange",l+"/schedule",l+"/opportunities",l+"/my-homecourt"]),
   "/ja/rtb","/ja/rtb/sendai","/ja/rtb/pricing","/ja/rtb/reserve","/ja/rtb/membership","/ja/rtb/payment","/ja/rtb/account","/ja/rtb/staff-console","/ja/rtb/privacy",
   "/backbone","/backbone/chiba","/ja/clinic-request","/ja/d-hub","/ja/d-hub/coaches","/d-hub","/ja/united","/ja/store","/ja/payments",
@@ -18,7 +18,7 @@ const routes = [
   "/ja/events/kagoshima-clinic-2026-11-29","/international/rizehope-japan-2027","/ja/saga","/ja/international/rizehope-japan-2027"
 ];
 const focusedRoutes=["/backbone","/backbone/chiba","/ja/rtb","/ja/rtb/sendai","/ja/rtb/pricing","/ja/rtb/reserve","/ja/rtb/membership","/ja/rtb/payment","/ja/rtb/account","/ja/rtb/staff-console","/ja","/ja/international","/ja/international/japan-experience","/ja/schedule","/ja/opportunities","/ja/d-hub","/ja/d-hub/coaches","/d-hub","/ja/saga","/ja/international/rizehope-japan-2027"];
-focusedRoutes.push(...leagueRoutes,...malayRoutes,"/","/schedule","/payments","/services");
+focusedRoutes.push(...leagueRoutes,...malayRoutes,"/","/schedule","/payments","/services","/saga");
 const screenshotDir=process.env.RBA_VISUAL_PREVIEW_DIR;
 if(screenshotDir)await mkdir(screenshotDir,{recursive:true});
 const browser = await chromium.launch({headless:true});
@@ -84,6 +84,7 @@ try{
         if(!summary.title||!summary.h1||summary.bodyChars<100)issues.push("missing visible content");
         if(summary.scrollWidth>summary.width+4)issues.push("horizontal overflow");
         if(summary.brokenImages)issues.push("broken local images");
+        if(path==="/saga"&&(summary.h1!==1||summary.eventPayments!==0||await page.locator('form[action="/api/clinics/saga-winter-20261228/checkout"]').count()))issues.push("English Saga offline gate regression");
         if(["/","/schedule","/payments"].includes(path)){
           if(summary.h1!==1||summary.eventPayments!==0||await page.locator('main a[href^="https://book.stripe.com/"],main a[href^="/api/commerce/checkout"]').count())issues.push("English discovery exposes direct payment or heading regression");
           if(path==="/"&&(summary.entryCount!==7||summary.entrySizes.some(h=>h<48)))issues.push("English primary navigation regression");
