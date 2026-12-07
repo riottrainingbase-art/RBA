@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { LocalizedHome } from "@/components/localized-home";
+import { SimpleEnglishHome } from "@/components/simple-english-entry";
 
+export const dynamic="force-dynamic";
 export const metadata: Metadata = {
   manifest: "/rba-definitive/manifest.json",
   title: { absolute: "Riot Basketball Academy | Youth Basketball Development Platform" },
@@ -18,5 +19,5 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <LocalizedHome locale="en" />;
+  return <SimpleEnglishHome />;
 }

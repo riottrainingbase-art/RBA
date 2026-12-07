@@ -75,7 +75,7 @@ export function SiteFrame({ children, locale="en", languagePage }: { children:Re
   // Display only four first-level routes in the desktop header. The full index remains in the menu and footer.
   const primaryNav: readonly (readonly [string,string])[] = locale==="ja"
     ? [["開催予定","/ja/schedule"],["スクール・体験","/ja/sendai-school"],["指導者の学び","/ja/coaches"],["海外交流","/ja/international"]]
-    : nav.slice(0,4);
+    : locale==="en"?[["Events","/schedule"],["Register & pay","/payments"],["Services & fees","/services"],["International","/international"]]:nav.slice(0,4);
   const whatsappHref=`https://wa.me/818032483703?text=${encodeURIComponent(c.message)}`;
   const governanceHref=localePath(locale,"about/governance");
   const authReady=process.env.RBA_AUTH_EMAIL_READY==="true";

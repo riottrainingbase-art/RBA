@@ -86,6 +86,9 @@ jobs:
       - name: Malay route, payment safety and five-language navigation regression
         run: node --experimental-strip-types --test tests/malay-public-pages.test.mjs
 
+      - name: English registration and payment discovery regression
+        run: node --experimental-strip-types --test tests/simple-english-entry.test.mjs
+
       - name: Commerce source inventory and deferred link classification
         run: |
           node audit/prepublication/commerce-links.mjs
