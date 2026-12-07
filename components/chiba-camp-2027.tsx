@@ -164,7 +164,8 @@ export function ChibaCamp2027({ locale }: { locale: Lang }) {
                 <h3 className="mt-3 text-lg font-bold">{ja ? p.dateJa : p.dateEn}</h3>
                 <p className="mt-4 text-[clamp(2.35rem,4vw,3.2rem)] font-black tracking-[-.04em] tabular-nums">{ja?"¥":"$"}{ja?p.priceJa:p.priceUsd}</p>
                 <p className="mt-1 text-xs font-medium text-[#565e54]">{ja?"税込／選手1名":"USD fixed total / per player"}</p>
-                <a href={ja ? p.hrefJa : p.hrefUsd} target="_blank" rel="noopener noreferrer" className="mt-7 inline-flex min-h-13 items-center justify-center rounded-md bg-[#24554e] px-5 py-3 text-center text-sm font-bold text-white hover:bg-[#163b36]">{ja ? "申込済みの方：この日程を決済 ↗" : "AFTER APPLYING: PAY THIS PLAN ↗"}</a>
+                {!ja&&<a href="#registration" className="mt-5 inline-flex min-h-12 items-center justify-center rounded-md bg-[#24554e] px-5 py-3 text-center text-sm font-bold text-white">Register first →</a>}
+                <details className="mt-4 rounded border border-[#d5c9b4] p-3" open={ja||undefined}><summary className="cursor-pointer py-2 text-sm font-bold">{ja?"申込済み・未決済の方":"Already applied and not yet paid?"}</summary><p className="mt-2 text-xs leading-6">{ja?"申込と同じプラン・メールで1回のみ決済してください。":"Use only the plan and guardian email from your submitted application. If unsure or already paid, do not pay again."}</p><a href={ja ? p.hrefJa : p.hrefUsd} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex min-h-12 w-full items-center justify-center rounded-md border-2 border-[#24554e] px-4 py-3 text-center text-sm font-bold text-[#24554e]">{ja ? "申込済みの方：この日程を決済 ↗" : "Pay this plan once ↗"}</a></details>
               </article>)}
             </div>
             <div className="mt-7 grid gap-5 rounded-lg border border-[#d5c9b4] bg-[#f3eee4] p-5 sm:grid-cols-[1fr_auto] sm:items-center sm:p-7">

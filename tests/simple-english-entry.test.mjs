@@ -16,6 +16,8 @@ test("English public entry uses one programme action and never exposes direct ch
  const source=read("components/simple-english-entry.tsx");
  assert.doesNotMatch(source,/buy\.stripe\.com|book\.stripe\.com|\/api\/commerce\/checkout/);
  assert.match(source,/publicProgrammeCatalogue\("en"\)/);
- for(const [path,component] of [["app/page.tsx","SimpleEnglishHome"],["app/schedule/page.tsx","SimpleEnglishSchedule"],["app/payments/page.tsx","SimpleEnglishPayments"]])assert.ok(read(path).includes(component));
+ for(const [path,component] of [["app/page.tsx","SimpleEnglishHome"],["app/schedule/page.tsx","SimpleEnglishSchedule"],["app/payments/page.tsx","SimpleEnglishPayments"],["app/services/page.tsx","SimpleEnglishServices"]])assert.ok(read(path).includes(component));
  assert.match(read("components/public-programme-catalogue.ts"),/free interest registration first; payment invitation only after eligibility/);
 });
+
+test("Chiba overseas first-time registration precedes payment; no alternate USD or travel product",()=>{const camp=read("components/chiba-camp-2027.tsx");assert.match(camp,/Already applied and not yet paid\?/);assert.match(camp,/Register first/);assert.match(camp,/If unsure or already paid, do not pay again/);assert.match(camp,/263253268053052/);});
