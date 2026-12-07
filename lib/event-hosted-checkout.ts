@@ -19,10 +19,9 @@ export function sagaHostedCheckoutUrl(plan: keyof typeof sagaAllOffers, early: b
   url.searchParams.set("locale", "ja");
   return url.toString();
 }
-export function rizehopeUnitedHostedCheckoutUrl(now = Date.now()): string | null {
-  if (now >= Date.parse("2027-02-27T00:00:00+09:00")) return null;
-  const url = new URL("https://buy.stripe.com/4gMfZj9mnfY01Mp9gr7EQ2w");
-  if (now < Date.parse("2026-12-07T00:00:00+09:00")) url.searchParams.set("prefilled_promo_code", "RIZEUNITED1400");
-  url.searchParams.set("locale", "ja");
-  return url.toString();
+// Legacy public individual payment link must never be returned, even if reactivated upstream.
+// Approved individual Checkout sessions are issued against a reviewed application only.
+export function rizehopeUnitedHostedCheckoutUrl(_now = Date.now()): string | null {
+  void _now;
+  return null;
 }

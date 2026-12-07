@@ -80,7 +80,7 @@ export default function RizehopeInternational(){
     <section style={{marginTop:18,background:navy,color:"#fff",padding:"28px 26px"}} aria-labelledby="next">
       <h2 id="next" style={{fontSize:27,marginTop:0}}>Still exploring a visit?</h2>
       <p style={{lineHeight:1.85,maxWidth:740}}>An adult club representative can share the country and city, estimated U12 birth years, number of players and adult chaperones, travel window, preferred airport and whether your group prefers more games, training or cultural experiences. We will discuss a tailored plan once we know your priorities.</p>
-      <a href="https://form.jotform.com/263221234159047" target="_blank" rel="noopener noreferrer" style={{display:"inline-block",padding:"14px 20px",background:"#fff",color:navy,fontWeight:800,textDecoration:"none",margin:"10px 0"}}>Register interest / 登記意願</a>
+      <a href="https://form.jotform.com/263325036938057" target="_blank" rel="noopener noreferrer" style={{display:"inline-block",padding:"14px 20px",background:"#fff",color:navy,fontWeight:800,textDecoration:"none",margin:"10px 0"}}>International team enquiry / 海外球隊諮詢</a>
       <p style={{fontSize:13,opacity:.87,lineHeight:1.7}}>Do not submit children&apos;s names, passports or medical records in ordinary email or public messaging. For group enquiries: <a style={{color:"#fff"}} href="mailto:riot.training.base@gmail.com">riot.training.base@gmail.com</a>. No deposit is requested.</p>
     </section>
    </div>

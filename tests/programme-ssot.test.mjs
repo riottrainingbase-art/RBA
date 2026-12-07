@@ -35,9 +35,15 @@ test("SSOT U12 fees match the U12 school page", () => {
 test("SSOT RIZEHOPE fees and deposits match the event page", () => {
   const page = root("app/ja/international/rizehope-japan-2027/page.tsx");
   const r = programmeSsot["rizehope-2027"];
-  for (const amount of [r.fees.teamTotal, r.fees.individualEarlyBird, r.fees.individualRegular, r.deposit.team, r.deposit.individualEarlyBird, r.deposit.individualRegular]) {
+  for (const amount of [r.fees.teamTotal, r.fees.individualRegular, r.deposit.team, r.deposit.individualRegular]) {
     assert.ok(page.includes(amount.toLocaleString("ja-JP")), `rizehope amount ${amount}`);
   }
+  assert.equal(r.fees.individualEarlyBird, 22000); // historical terms, not an active offer
+  assert.equal(r.deposit.individualEarlyBird, 11000);
+  assert.equal(r.fees.individualRegular, r.deposit.individualRegular * 2);
+  assert.equal(r.fees.teamTotal, r.deposit.team * 2);
+  assert.doesNotMatch(page, /RIZEUNITED1400|4gMfZj9mnfY01Mp9gr7EQ2w|22,000|11,000/);
+  assert.match(page, /263243952545057/);
 });
 
 test("SSOT D-HUB monthly fee matches the coaches page", () => {
