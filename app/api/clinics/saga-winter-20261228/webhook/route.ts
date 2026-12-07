@@ -15,7 +15,7 @@ export async function POST(request:Request){
   try {
     const response=await fetch("https://api.stripe.com/v1/account",{headers:{Authorization:"Bearer "+key},cache:"no-store"});
     const account=response.ok?await response.json():null;
-    if(!account||account.id!=="acct_1UGdxZRXDnnSs6XN")return NextResponse.json({error:"wrong_stripe_account"},{status:503});
+    if(typeof account!=="object"||account===null||!("id" in account)||account.id!=="acct_1UGdxZRXDnnSs6XN")return NextResponse.json({error:"wrong_stripe_account"},{status:503});
   } catch { return NextResponse.json({error:"account_verification_unavailable"},{status:503}); }
   // Subsequent refunds/disputes are review events, never an automatic seat release or a new invoice.
   if(["charge.refunded","charge.dispute.created","charge.dispute.updated","charge.dispute.closed"].includes(event.type)){
