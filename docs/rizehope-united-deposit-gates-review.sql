@@ -89,7 +89,7 @@ ALTER TABLE public.rizehope_2027_united_players
  ADD COLUMN balance_due_at timestamptz,
  ADD CONSTRAINT rizehope_united_final_approval_complete CHECK (
  (final_approved_at IS NULL AND final_approval_evidence IS NULL AND balance_due_at IS NULL)
- OR (final_approved_at IS NOT NULL AND length(final_approval_evidence)>=10 AND balance_due_at>final_approved_at));
+ OR (final_approved_at IS NOT NULL AND final_approval_evidence IS NOT NULL AND balance_due_at IS NOT NULL AND length(final_approval_evidence)>=10 AND balance_due_at>final_approved_at));
 CREATE FUNCTION public.rizehope_2027_united_approve_balance(p_player_id uuid,p_evidence text,p_due timestamptz)
  RETURNS jsonb LANGUAGE plpgsql SECURITY DEFINER SET search_path TO '' AS $$
  DECLARE v public.rizehope_2027_united_players;
