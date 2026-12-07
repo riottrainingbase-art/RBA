@@ -35,7 +35,7 @@ export default function RizehopeJapan2027() {
       {!open&&<p className={styles.note}>オンラインでの新規受付は終了しました。詳細はRBAへお問い合わせください。</p>}
       <section id="choose" className={styles.section}>
         <h2>参加方法を選ぶ</h2>
-        {open&&<p className={styles.note}><strong>参加区分ごとに手続きが異なります</strong><br/>国内チームはStripeで前金を支払う仮受付、UNITED個人は無料希望登録、海外チームは無料参加相談から開始します。個人は資格・編成・規約の確認と書面同意後にのみ個別決済をご案内します。すでに支払済みの方は再決済不要です。</p>}<p className={styles.small}>該当する参加方法を1つ選んでください。旅行費は参加費に含まれません。</p>
+        {open&&<p className={styles.note}><strong>参加区分ごとに手続きが異なります</strong><br/>国内チームはStripeで前金を支払う仮受付、UNITED個人は無料希望登録、海外チームは無料参加相談から開始します。前金は仮受付であり、正式出場は審査後にご案内します。個人は資格・編成・規約の確認と書面同意後にのみ個別決済をご案内します。すでに支払済みの方は再決済不要です。</p>}<p className={styles.small}>該当する参加方法を1つ選んでください。旅行費は参加費に含まれません。</p>
         <nav className={styles.audience} aria-label="参加方法">
           <a href="#domestic"><div><strong>国内チーム</strong><span>U12・チーム代表者</span></div><b>前金33,000円 ›</b></a>
           <a href="#individual"><div><strong>個人参加</strong><span>東北・小学6年生の保護者</span></div><b>無料希望登録 ›</b></a>
