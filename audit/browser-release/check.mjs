@@ -6,8 +6,10 @@ const { chromium } = await import(pathToFileURL(resolve(process.env.RBA_BROWSER_
 const base = new URL("http://127.0.0.1:3100");
 const locales = ["", "/ja", "/zh-tw", "/ko"];
 const leagueRoutes=locales.map(l=>l+"/events/chiba-development-league-2027-01-24");
+const malayRoutes=["/ms","/ms/about","/ms/opportunities","/ms/schedule","/ms/services","/ms/payments","/ms/international","/ms/international/japan-experience","/ms/international/rizehope-japan-2027","/ms/partners","/ms/policies","/ms/contact"];
 const routes = [
   ...leagueRoutes,
+  ...malayRoutes,
   ...locales.flatMap(l=>[l||"/",l+"/international",l+"/international/japan-experience",l+"/international/partner-with-us",l+"/international/japan-court-exchange",l+"/schedule",l+"/opportunities",l+"/my-homecourt"]),
   "/ja/rtb","/ja/rtb/sendai","/ja/rtb/pricing","/ja/rtb/reserve","/ja/rtb/membership","/ja/rtb/payment","/ja/rtb/account","/ja/rtb/staff-console","/ja/rtb/privacy",
   "/backbone","/backbone/chiba","/ja/clinic-request","/ja/d-hub","/ja/d-hub/coaches","/d-hub","/ja/united","/ja/store","/ja/payments",
@@ -15,7 +17,7 @@ const routes = [
   "/ja/events/kagoshima-clinic-2026-11-29","/international/rizehope-japan-2027","/ja/saga","/ja/international/rizehope-japan-2027"
 ];
 const focusedRoutes=["/backbone","/backbone/chiba","/ja/rtb","/ja/rtb/sendai","/ja/rtb/pricing","/ja/rtb/reserve","/ja/rtb/membership","/ja/rtb/payment","/ja/rtb/account","/ja/rtb/staff-console","/ja","/ja/international","/ja/international/japan-experience","/ja/schedule","/ja/opportunities","/ja/d-hub","/ja/d-hub/coaches","/d-hub","/ja/saga","/ja/international/rizehope-japan-2027"];
-focusedRoutes.push(...leagueRoutes);
+focusedRoutes.push(...leagueRoutes,...malayRoutes);
 const screenshotDir=process.env.RBA_VISUAL_PREVIEW_DIR;
 if(screenshotDir)await mkdir(screenshotDir,{recursive:true});
 const browser = await chromium.launch({headless:true});
@@ -81,6 +83,12 @@ try{
         if(!summary.title||!summary.h1||summary.bodyChars<100)issues.push("missing visible content");
         if(summary.scrollWidth>summary.width+4)issues.push("horizontal overflow");
         if(summary.brokenImages)issues.push("broken local images");
+        if(malayRoutes.includes(path)){
+          if(summary.h1!==1||await page.locator("html").getAttribute("lang")!=="ms"||response?.headers()["content-language"]!=="ms")issues.push("Malay language or document heading regression");
+          if(summary.eventPayments!==0||await page.locator('form, a[href^="https://book.stripe.com/"], a[href^="https://checkout.stripe.com/"]').count())issues.push("Malay summary exposed an unreviewed direct payment");
+          if(await page.locator('nav[aria-label="Pilihan bahasa"] a').count()!==5)issues.push("Malay five-language selector");
+          if(await page.locator('nav[aria-label="Pilihan bahasa"] a[href="/ms"][aria-current="true"]').count()!==1)issues.push("Malay language selection");
+        }
         if(errors.length)issues.push("client runtime error");
         if(path.startsWith("/ja/rtb")&&summary.eventPayments!==0)issues.push("RTB checkout exposed in anonymous offline audit");
         if(path==="/ja"&&(summary.entryCount!==7||summary.entryColumns!==(viewport.width<=340?1:viewport.width<=700?2:3)||summary.entrySizes.some(h=>h<48)))issues.push("homepage choice grid or touch target regression");
