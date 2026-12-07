@@ -1,4 +1,5 @@
 import { pageMetadata } from "@/components/page-metadata";
-import { LocalizedPayments } from "@/components/localized-payments";
+import { SimpleEnglishPayments } from "@/components/simple-english-entry";
+export const dynamic="force-dynamic";
 export const metadata=pageMetadata("en","payments");
-export default function Page(){return <LocalizedPayments locale="en"/>}
+export default function Page(){return <SimpleEnglishPayments/>}

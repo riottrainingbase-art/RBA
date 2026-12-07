@@ -53,7 +53,7 @@
   }
   .header :global(.mobile-menu-member svg:last-child){margin-left:auto}
   .header :global(.mobile-menu-languages){
-    display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;
+    display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;
     border-top:1px solid #4b504b;padding:19px 0 0;margin-top:18px;
   }
   .header :global(.mobile-menu-languages a){

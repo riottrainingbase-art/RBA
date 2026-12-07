@@ -11,6 +11,12 @@ export async function POST(request:Request){
   const stripe=new Stripe(key);let event:Stripe.Event;
   try{event=stripe.webhooks.constructEvent(await request.text(),signature,secret);}catch{return NextResponse.json({error:"invalid_signature"},{status:400});}
   if(!event.livemode||(event.account&&event.account!=="acct_1UGdxZRXDnnSs6XN"))return NextResponse.json({error:"wrong_account_or_mode"},{status:422});
+  // Direct-account events can omit event.account; verify the configured server credential itself.
+  try {
+    const response=await fetch("https://api.stripe.com/v1/account",{headers:{Authorization:"Bearer "+key},cache:"no-store"});
+    const account=response.ok?await response.json():null;
+    if(typeof account!=="object"||account===null||!("id" in account)||account.id!=="acct_1UGdxZRXDnnSs6XN")return NextResponse.json({error:"wrong_stripe_account"},{status:503});
+  } catch { return NextResponse.json({error:"account_verification_unavailable"},{status:503}); }
   // Subsequent refunds/disputes are review events, never an automatic seat release or a new invoice.
   if(["charge.refunded","charge.dispute.created","charge.dispute.updated","charge.dispute.closed"].includes(event.type)){
     try{
@@ -55,7 +61,7 @@ export async function POST(request:Request){
     try{
       const intent=await stripe.paymentIntents.retrieve(piId,{expand:["latest_charge"]});
       const charge=intent.latest_charge;
-      if(!intent.livemode||intent.status!=="succeeded"||intent.currency!=="jpy"||intent.amount_received!==row.amount||intent.metadata.registration_ref!==row.id||intent.metadata.plan!==row.plan||!charge||typeof charge==="string"||!charge.paid||charge.status!=="succeeded"||charge.amount!==row.amount||charge.currency!=="jpy"||charge.refunded||charge.amount_refunded!==0||charge.disputed)return NextResponse.json({error:"payment_verification_failed"},{status:422});
+      if(!intent.livemode||intent.status!=="succeeded"||intent.currency!=="jpy"||intent.amount_received!==row.amount||intent.metadata.event!==sagaWinterEarlybird.event||intent.metadata.ledger_version!=="saga-v2"||intent.metadata.registration_ref!==row.id||intent.metadata.plan!==row.plan||!charge||typeof charge==="string"||!charge.livemode||!charge.paid||!charge.captured||charge.status!=="succeeded"||charge.amount!==row.amount||charge.amount_captured!==row.amount||charge.payment_intent!==intent.id||charge.currency!=="jpy"||charge.refunded||charge.amount_refunded!==0||charge.disputed)return NextResponse.json({error:"payment_verification_failed"},{status:422});
       verifiedChargeId=charge.id;
       chargeCreated=charge.created;
       const offer=sagaAllOffers[plan as keyof typeof sagaAllOffers];
