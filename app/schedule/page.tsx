@@ -1,5 +1,5 @@
-export const revalidate = 3600;
+export const dynamic = "force-dynamic";
 import { pageMetadata } from "@/components/page-metadata";
 export const metadata = pageMetadata("en","schedule");
-import { LocalizedSchedule } from "@/components/localized-schedule";
-export default function Page(){return <LocalizedSchedule locale="en"/>}
+import { SimpleEnglishSchedule } from "@/components/simple-english-entry";
+export default function Page(){return <SimpleEnglishSchedule/>}

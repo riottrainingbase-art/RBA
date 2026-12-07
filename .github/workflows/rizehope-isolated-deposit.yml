@@ -1,0 +1,59 @@
+name: RIZEHOPE isolated deposit gates
+on:
+  pull_request:
+    paths:
+      - 'docs/rizehope-united-deposit-gates-review.sql'
+      - 'tests/rizehope-deposit-*.sql'
+      - '.github/workflows/rizehope-isolated-deposit.yml'
+permissions:
+  contents: read
+jobs:
+  isolated-deposit:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: ci_disposable_only
+          POSTGRES_DB: rizehope_ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PGHOST: 127.0.0.1
+      PGUSER: postgres
+      PGDATABASE: rizehope_ci
+      PGPASSWORD: ci_disposable_only
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply snapshot and candidate in disposable database
+        run: |
+          psql -v ON_ERROR_STOP=1 -f tests/rizehope-deposit-fixture.sql
+          psql -v ON_ERROR_STOP=1 -f docs/rizehope-united-deposit-gates-review.sql
+          psql -v ON_ERROR_STOP=1 -f tests/rizehope-deposit-gates-isolated.sql
+      - name: Concurrent selection must reserve exactly one final slot
+        shell: bash
+        run: |
+          set -euo pipefail
+          race() {
+            psql -v ON_ERROR_STOP=1 -v applicant="$1" <<'SQL'
+          BEGIN;
+          SET LOCAL rba_test.admin='yes';
+          SELECT public.rizehope_2027_united_select_player(id,'10000000-0000-4000-8000-000000000001','test-v1',24800,12400,12400)
+            FROM public.rizehope_2027_united_players WHERE source_submission_id=:'applicant';
+          SELECT pg_sleep(1);
+          COMMIT;
+          SQL
+          }
+          set +e
+          race fixture-race-a > /tmp/race-a.log 2>&1 & a=$!
+          race fixture-race-b > /tmp/race-b.log 2>&1 & b=$!
+          wait "$a"; a_status=$?
+          wait "$b"; b_status=$?
+          set -e
+          if [ "$a_status" = 0 ] && [ "$b_status" != 0 ]; then grep -q united_player_capacity_reached /tmp/race-b.log;
+          elif [ "$b_status" = 0 ] && [ "$a_status" != 0 ]; then grep -q united_player_capacity_reached /tmp/race-a.log;
+          else cat /tmp/race-a.log /tmp/race-b.log; exit 1; fi
+          test "$(psql -At -v ON_ERROR_STOP=1 -c "select count(*) from public.rizehope_2027_united_players where status in ('selected','approved_pending_deposit','deposit_paid','balance_requested','confirmed')")" = 12
+          echo "Concurrent 12-player limit verified"

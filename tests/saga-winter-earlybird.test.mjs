@@ -114,3 +114,30 @@ test("direct cutover requires independent release approval and never reopens ret
  assert.equal(sagaEntryMode({...e,SAGA_DIRECT_RELEASE_APPROVED:"",SAGA_MANUAL_LINKS_RETIRED:""},true),"manual");
  assert.equal(sagaEntryMode(e,false),"maintenance");
 });
+
+test("direct checkout reuses the ten verified existing one-time JPY prices and validates the Stripe response before binding",()=>{
+ const route=readFileSync(new URL("../app/api/clinics/saga-winter-20261228/checkout/route.ts",import.meta.url),"utf8");
+ const ids=Object.fromEntries([...route.matchAll(/^\s+(am|pm|evening|daytime|full|day2am|day2pm|day2full|bothdaytime|bothfull): "(price_[A-Za-z0-9]+)",$/gm)].map(m=>[m[1],m[2]]));
+ assert.deepEqual(Object.keys(ids).sort(),Object.keys(sagaAllOffers).sort());
+ assert.equal(new Set(Object.values(ids)).size,10);
+ assert.match(route,/stripe\.prices\.retrieve\(priceId,\{expand:\["product"\]\}\)/);
+ assert.ok(route.includes('price.tax_behavior!=="inclusive"'));
+ assert.ok(route.includes('price.unit_amount!==plan.amount'));
+ assert.ok(route.includes('product.metadata.plan!==choice'));
+ assert.ok(route.includes('line_items:[{quantity:1,price:priceId}]'));
+ assert.doesNotMatch(route,/price_data:|product_data:/);
+ assert.ok(route.indexOf('session.amount_total!==expectedAmount')<route.indexOf('update({status:"open",stripe_session_id:session.id})'));
+ assert.ok(route.includes('session.client_reference_id!==registrationId'));
+ assert.ok(route.includes('session.metadata?.plan!==choice'));
+ assert.ok(route.includes('idempotencyKey:`saga-v2-${registrationId}`'));
+});
+test("signed Saga webhook requires correct RBA credential, captured funds and matching payment metadata",()=>{
+ const webhook=readFileSync(new URL("../app/api/clinics/saga-winter-20261228/webhook/route.ts",import.meta.url),"utf8");
+ assert.ok(webhook.includes('https://api.stripe.com/v1/account'));
+ assert.ok(webhook.includes('wrong_stripe_account'));
+ assert.ok(webhook.includes('!charge.captured'));
+ assert.ok(webhook.includes('charge.amount_captured!==row.amount'));
+ assert.ok(webhook.includes('charge.payment_intent!==intent.id'));
+ assert.ok(webhook.includes('intent.metadata.ledger_version!=="saga-v2"'));
+ assert.ok(webhook.includes('charge.amount_refunded!==0||charge.disputed'));
+});

@@ -25,7 +25,7 @@ const issues=[];
 const ensure=(when,kind,message)=>{if(!when)issues.push({kind,message});};
 ensure(pages.length>=300,"route-coverage","Expected at least 300 route pages; inventory seems incomplete.");
 ensure(routes.size===pages.length,"duplicate-routes","Distinct page files resolve to duplicate routes.");
-for(const lang of ["ja","ko","zh-tw"]) {
+for(const lang of ["ja","ko","zh-tw","ms"]) {
   ensure(pages.some(x=>x.startsWith("app/"+lang+"/")),"locale-coverage","Missing page group: "+lang);
 }
 
@@ -113,7 +113,8 @@ const report={
   routePages:pages.length,
   byLocale:{
     japanese:pages.filter(p=>p.startsWith("app/ja/")).length,
-    englishOrNeutral:pages.filter(p=>!/^app\/(ja|ko|zh-tw)\//.test(p)).length,
+    englishOrNeutral:pages.filter(p=>!/^app\/(ja|ko|zh-tw|ms)\//.test(p)).length,
+    malay:pages.filter(p=>p.startsWith("app/ms/")).length,
     traditionalChinese:pages.filter(p=>p.startsWith("app/zh-tw/")).length,
     korean:pages.filter(p=>p.startsWith("app/ko/")).length
   },

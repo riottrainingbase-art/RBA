@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { malayPaths } from "@/lib/malay-public-pages";
 import { getPublicJournalPosts, type ContentLocale } from "@/lib/public-content";
 import { journalLearningPaths } from "@/lib/journal-learning-paths";
 
@@ -64,6 +65,8 @@ export default async function sitemap():Promise<MetadataRoute.Sitemap>{
     {path:"/ja/my-homecourt/fukuoka-u13-2027",lastModified:"2026-11-30T00:00:00Z"},
     {path:"/ja/international/rizehope-japan-2027",lastModified:"2026-11-30T00:00:00Z"},
     {path:"/international/rizehope-japan-2027",lastModified:"2026-11-30T00:00:00Z"},
+    ...malayPaths.map(key=>({path:"/ms"+(key?"/"+key:""),lastModified:"2026-12-07T00:00:00Z"})),
+    {path:"/saga",lastModified:"2026-12-07T00:00:00Z"},
     ...journalPosts,
   ];
 

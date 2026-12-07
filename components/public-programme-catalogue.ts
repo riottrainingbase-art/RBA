@@ -143,7 +143,7 @@ export function publicProgrammeCatalogue(locale:Locale,now=new Date()):CalendarP
     place:t("Shibata Town Gymnasium, Miyagi","宮城県・柴田町総合体育館","宮城縣・柴田町綜合體育館","미야기현 시바타초 종합체육관"),
     audience:t("U12 teams (Japan & overseas) and individual players","国内・海外U12チーム／東北の小学6年生","國內・海外U12球隊／個人球員","국내·해외 U12 팀 / 개인 선수"),
     price:t("Japan teams: JPY 66,000 total / JPY 33,000 deposit. Tohoku grade-6 individual: see current domestic rate. Overseas teams: individual written quotation.",(jp.find(p=>p.id==="rizehope-2027")?.price[1]??""),"日本球隊總額66,000日圓／訂金33,000日圓；東北小六個人請確認現行國內費用。海外球隊個別書面報價。","일본 팀 총 66,000엔 / 계약금 33,000엔. 도호쿠 초6 개인은 국내 요금 확인. 해외 팀은 개별 서면 견적."),
-    payment:t("Japan teams and eligible domestic individuals: application and conditional deposit on the Japanese official page; final admission follows review. Overseas teams: individual written terms before payment. Do not pay twice.","国内チーム・個人は申込と前金決済を一画面で受付。正式参加は審査後。海外は個別書面で確認。","日本球隊及符合資格的國內個人可於日文官方頁報名並支付附條件訂金，審查後才正式確認。海外球隊先確認書面條件。勿重複付款。","국내 팀·자격을 갖춘 개인은 일본어 공식 페이지에서 신청과 조건부 계약금을 결제할 수 있으며, 심사 후 확정됩니다. 해외 팀은 서면 조건을 먼저 확인합니다."),
+    payment:t("Japan-based teams: conditional deposit and review. Eligible Tohoku grade-6 individuals: free interest registration first; payment invitation only after eligibility, roster and written terms are agreed. Overseas teams: free enquiry, written terms before payment. Do not pay twice.","国内チームは前金で仮受付。個人は無料希望登録後に資格・編成・規約を確認して個別前金案内。正式参加は審査後。海外は個別書面で確認。","日本球隊可支付附條件訂金；符合資格的東北小六個人先免費登記，確認資格、編組與書面條件後才發送付款通知。海外球隊先確認書面條件。勿重複付款。","일본 국내 팀은 조건부 계약금, 도호쿠 초6 개인은 무료 의향 등록 후 자격·편성·서면 조건 확인 뒤 개별 결제를 안내합니다. 해외 팀은 서면 조건을 먼저 확인합니다."),
     applicationUrl:"/international/rizehope-japan-2027",japaneseInfoPath:undefined
   });
   localized("kobe-guam-u14-2027",{
