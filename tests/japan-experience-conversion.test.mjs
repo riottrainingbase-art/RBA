@@ -38,3 +38,19 @@ test("all four locales retain reciprocal canonical visit and business entry rout
  assert.match(read("components/japan-experience-landing.tsx"),/languagePage=\{mode==="visit"\?/);
  assert.match(read("app/sitemap.ts"),/const japanExperiencePages=locales/);
 });
+
+test("academy partnership has four reciprocal locales and enquiry only",()=>{
+ const c=read("components/academy-partnership.tsx");
+ for(const [locale,prefix] of [["en",""],["ja","/ja"],["zh-tw","/zh-tw"],["ko","/ko"]]){
+  const p=read("app"+prefix+"/international/academy-partnership/page.tsx");
+  assert.ok(p.includes('academyMetadata("'+locale+'")'));
+  assert.ok(p.includes('locale="'+locale+'"'));
+ }
+ for(const age of ["U10","U12","U15"])assert.equal(c.split('["'+age+'"').length-1,4);
+ for(const lang of ["en","ja","zh-Hant-TW","ko","x-default"])assert.ok(c.includes('academyPartnershipPath('));
+ assert.match(c,/mailto:riot.training.base@gmail.com/);
+ assert.doesNotMatch(c,/stripe\\.com|<form|payment_intent/);
+ assert.match(read("components/international-platform.tsx"),/<AcademyPartnershipLink locale=\\{locale\\}/);
+ assert.match(read("components/japan-experience-landing.tsx"),/mode==="business"&&<AcademyPartnershipLink/);
+ assert.match(read("app/sitemap.ts"),/international\\/academy-partnership/);
+});
