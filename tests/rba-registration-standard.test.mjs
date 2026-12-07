@@ -23,7 +23,7 @@ test("old individual checkout is blocked and the approved camp hosted link prese
  assert.equal(new URL(early.url).pathname,new URL(normal.url).pathname);
  assert.equal(new URL(early.url).searchParams.get("prefilled_promo_code"),"SHIZUGAWA3200");
  assert.equal(getShizugawaHostedCheckout(new Date("2027-02-06T00:00:00+09:00")).open,false);
- const rize=read("../app/ja/international/rizehope-japan-2027/page.tsx");assert.match(rize,/"11,000":"12,400"/);assert.match(rize,/前金だけでは出場確定しません/);
+ const rize=read("../app/ja/international/rizehope-japan-2027/page.tsx");assert.match(rize,/24,800/);assert.match(rize,/12,400/);assert.match(rize,/263243952545057/);assert.doesNotMatch(rize,/4gMfZj9mnfY01Mp9gr7EQ2w|RIZEUNITED1400/);assert.match(rize,/保護者の同意後に個別/);assert.match(rize,/前金だけでは出場確定しません/);
 });
 test("public entrances point at directory and Saga listing does not offer legacy payment",()=>{
  for(const path of ["../app/ja/links/page.tsx","../app/ja/schedule/page.tsx","../components/localized-payments.tsx"])assert.match(read(path),/\/ja\/registration/);

@@ -22,7 +22,7 @@ export function MiyagiUnitedProgramme({shizugawaPayable=false}:{shizugawaPayable
       <h1>仲間と学び、<br/>国際試合へ。</h1>
       <p>今の所属チームを続けながら、一人から参加できる育成・交流プログラム。</p>
       <a className={styles.button} href="#join">参加企画を選ぶ ↓</a>
-      <p className={styles.status}>志津川・{shizugawaPayable?"申込・決済受付中":"受付終了"}｜RIZEHOPE前金受付中</p>
+      <p className={styles.status}>志津川・{shizugawaPayable?"申込・決済受付中":"受付終了"}｜RIZEHOPE個人希望登録（無料）</p>
     </header>
     <section className={styles.section} aria-labelledby="pathway-title">
       <h2 id="pathway-title">2月の挑戦</h2>
@@ -45,7 +45,7 @@ export function MiyagiUnitedProgramme({shizugawaPayable=false}:{shizugawaPayable
           <p>宮城県柴田町のU12国際交流。東北の小学6年生向けにUNITED個人参加を計画しています。海外の選手との試合で学んだことを実践する機会です。</p>
           <p><strong>個人参加定員12名｜早期22,000円・通常24,800円（税込）</strong></p>
           <p>早期価格は12月6日（日）23:59まで。志津川への参加は出場条件ではありません。</p>
-          <p className={styles.notice}>前金は申込時にお支払いいただけます。出場資格・チーム編成・競技条件は決済後に確認し、正式承認後に残金をご案内します。</p>
+          <p className={styles.notice}>無料希望登録後、出場資格・チーム編成・規約を確認し、書面で条件を提示します。保護者の同意後に前金12,400円を個別案内し、正式承認後に残金12,400円をご案内します。既に支払済みの場合は再決済不要です。</p>
           <a className={styles.button} href={rizehopeApply}>RIZEHOPE｜参加条件・申込案内 →</a>
           <p className={styles.credit}>地域写真：<a href="https://commons.wikimedia.org/wiki/File:Funaoka_view.jpg">Kumamushi / Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>（春の風景・トリミング表示）</p>
         </div>
@@ -53,7 +53,7 @@ export function MiyagiUnitedProgramme({shizugawaPayable=false}:{shizugawaPayable
       <aside className={styles.bridge}><h3>中学生・高校生にも、次の国際交流を。</h3><p>U15・U18向けの別企画を検討しています。日程・会場・対象カテゴリーは決定後にご案内します。</p></aside>
     </section>
     <section id="join" className={styles.section}><h2>保護者の方へ｜参加の流れ</h2>
-      <ol className={styles.flow}><li>参加したい企画を選ぶ（両方でも、単独でも可）</li><li>志津川はStripeで選手・保護者情報を入力。RIZEHOPEは公式募集ページから申込・前金決済</li><li>志津川はそのまま事前決済。RIZEHOPEは前金決済後に審査・正式承認・残金のご案内へ</li></ol>
+      <ol className={styles.flow}><li>参加したい企画を選ぶ（両方でも、単独でも可）</li><li>志津川はStripeで選手・保護者情報を入力。RIZEHOPEは公式募集ページから無料希望登録</li><li>志津川はそのまま事前決済。RIZEHOPEは資格・編成・規約確認と同意後に個別前金案内、入金照合・正式承認後に残金のご案内へ</li></ol>
       <p>RBAの会員登録・ログインは不要です。支払済みの方は再決済不要です。</p>
       <div className={styles.actions}><a className={styles.button} href={shizugawaApply}>志津川（小4〜中3）</a><a className={styles.button} href={rizehopeApply}>RIZEHOPE（小学6年生）</a></div>
       <p>ご質問は <a href="mailto:riot.training.base@gmail.com">RBAへメール</a>でご相談ください。</p>
