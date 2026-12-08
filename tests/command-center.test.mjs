@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {reconcile} from "../lib/command-center.ts";
+import {reconcile,canonicalEvent,metadataEvent} from "../lib/command-center.ts";
+import {countFormRows,costCoverage,budgetProfit,formSources,sourceStates} from "../lib/command-center-operations.ts";
 const payment=(overrides={})=>({session:"cs_1",intent:"pi_1",charge:"ch_1",event:"okinawa_camp_2026",intentEvent:null,currency:"jpy",amount:1000,received:1000,captured:1000,refunded:0,paid:true,valid:true,disputed:false,...overrides});
 test("legacy aliases collapse but currencies do not",()=>{
  const r=reconcile([payment(),payment({session:"cs_2",intent:"pi_2",charge:"ch_2",event:"okinawa_20261222",currency:"usd",amount:36000,received:36000,captured:36000})],[],new Set());
@@ -12,3 +13,10 @@ test("matching both IDs and paid state required",()=>{const ref={source:"db",eve
 test("unavailable DB does not become unmatched zero",()=>assert.equal(reconcile([payment()],[],new Set()).groups[0].dbUnknown,1));
 test("invalid capture and event conflict excluded",()=>{assert.equal(reconcile([payment({captured:999})],[],new Set()).groups.length,0);assert.equal(reconcile([payment({intentEvent:"shizugawa_camp_2027"})],[],new Set()).groups.length,0);});
 test("complete unpaid and unidentified event excluded",()=>{assert.equal(reconcile([payment({paid:false})],[],new Set()).groups.length,0);assert.equal(reconcile([payment({event:null})],[],new Set()).groups.length,0);});
+
+test("current backbone and league keys resolve, ambiguous events do not",()=>{assert.equal(canonicalEvent("backbone_chiba_2027_round1"),"backbone-chiba-2027");assert.equal(canonicalEvent(metadataEvent({programme_id:"chiba-development-league-2027-01-24"})),"chiba-league-2027");assert.equal(canonicalEvent(metadataEvent({event:"rba_miyagi_united_2027",programme:"shizugawa"})),"shizugawa-2027");assert.equal(canonicalEvent(metadataEvent({event:"rba_miyagi_united_2027",programme:"rizehope"})),null);});
+test("different verified aliases of same event are not conflicts",()=>assert.equal(reconcile([payment({intentEvent:"okinawa_20261222"})],[],new Set()).groups[0].count,1));
+test("form counts isolate non-active rows, reject duplicates and wrong forms",()=>{const a={id:"100",form_id:"1",status:"ACTIVE"};assert.deepEqual(countFormRows("1",[a,{id:"101",form_id:"1",status:"DELETED"}]),{active:1,other:1});assert.throws(()=>countFormRows("1",[a,a]));assert.throws(()=>countFormRows("2",[a]));assert.throws(()=>countFormRows("1",[{...a,status:null}]));});
+test("form catalog unique IDs and separate interest/condition",()=>{assert.equal(new Set(formSources.map(f=>f.id)).size,formSources.length);assert.equal(formSources.find(f=>f.id==="263243952545057").kind,"interest");assert.equal(formSources.find(f=>f.id==="263343705170048").kind,"planning");});
+test("unknown costs are never zero profit",()=>{assert.equal(costCoverage(null),"未確認");assert.equal(costCoverage(0),"明細未登録");assert.equal(budgetProfit(1000,null),null);assert.equal(budgetProfit(1000,200),800);assert.equal(budgetProfit(-1,200),null);});
+test("status counts not assumed to be verified payment",()=>assert.deepEqual(sourceStates([{status:"paid"},{status:"reviewing"},{status:"paid"},{}],"status"),{paid:2,reviewing:1,unknown:1}));

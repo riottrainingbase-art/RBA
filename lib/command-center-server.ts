@@ -1,37 +1,42 @@
 import "server-only";
 import {miyagiAccount,miyagiAdmin} from "@/lib/miyagi-united-server";
 import Stripe from "stripe";
-import {reconcile,type Payment,type LedgerRef} from "./command-center";
+import {reconcile,metadataEvent,canonicalEvent,type Payment,type LedgerRef} from "./command-center";
+import {readJotform,readManagement} from "./command-center-sources";
+import {sourceStates} from "./command-center-operations";
 export const sourceSpecs=[
- {table:"clinic_registrations",key:"id",event:"unify-okinawa-2026",select:"id,event_slug,checkout_session_id,paid_at",filter:["event_slug","okinawa-clinic-2026-12-21"],pairs:[["checkout_session_id",null,"paid_at"]]},
- {table:"okinawa_camp_bookings",key:"checkout_session_id",event:"okinawa-camp-2026",select:"checkout_session_id,payment_intent_id,paid_at",pairs:[["checkout_session_id","payment_intent_id","paid_at"]]},
- {table:"okinawa_2026_day_pass_payments",key:"id",event:"okinawa-camp-2026",select:"id,checkout_session_id,payment_intent_id,paid_at",pairs:[["checkout_session_id","payment_intent_id","paid_at"]]},
- {table:"saga_winter_applications",key:"id",event:"saga-winter-2026",select:"id,stripe_session_id,stripe_payment_intent_id,paid_at",pairs:[["stripe_session_id","stripe_payment_intent_id","paid_at"]]},
- {table:"aichi_clinic_applications",key:"id",event:"aichi-2027",select:"id,stripe_session_id,stripe_payment_intent_id,paid_at",pairs:[["stripe_session_id","stripe_payment_intent_id","paid_at"]]},
- {table:"rizehope_2027_team_entries",key:"id",event:"rizehope-2027",select:"id,stripe_deposit_checkout_session_id,stripe_deposit_payment_intent_id,deposit_paid_at,stripe_balance_checkout_session_id,stripe_balance_payment_intent_id,balance_paid_at",pairs:[["stripe_deposit_checkout_session_id","stripe_deposit_payment_intent_id","deposit_paid_at"],["stripe_balance_checkout_session_id","stripe_balance_payment_intent_id","balance_paid_at"]]},
- {table:"rizehope_2027_united_players",key:"id",event:"rizehope-2027",select:"id,stripe_deposit_checkout_session_id,stripe_deposit_payment_intent_id,deposit_paid_at,stripe_balance_checkout_session_id,stripe_balance_payment_intent_id,balance_paid_at",pairs:[["stripe_deposit_checkout_session_id","stripe_deposit_payment_intent_id","deposit_paid_at"],["stripe_balance_checkout_session_id","stripe_balance_payment_intent_id","balance_paid_at"]]},
- {table:"backbone_chiba_2027_registrations",key:"id",event:"backbone-chiba-2027",select:"id,checkout_session_id,payment_intent_id,paid_at",pairs:[["checkout_session_id","payment_intent_id","paid_at"]]},
+ {table:"clinic_registrations",key:"id",event:"unify-okinawa-2026",select:"id,event_slug,checkout_session_id,paid_at,status",filter:["event_slug","okinawa-clinic-2026-12-21"],pairs:[["checkout_session_id",null,"paid_at"]]},
+ {table:"okinawa_camp_bookings",key:"checkout_session_id",event:"okinawa-camp-2026",select:"checkout_session_id,payment_intent_id,paid_at,booking_status",pairs:[["checkout_session_id","payment_intent_id","paid_at"]]},
+ {table:"okinawa_2026_day_pass_payments",key:"id",event:"okinawa-camp-2026",select:"id,checkout_session_id,payment_intent_id,paid_at,status",pairs:[["checkout_session_id","payment_intent_id","paid_at"]]},
+ {table:"saga_winter_applications",key:"id",event:"saga-winter-2026",select:"id,stripe_session_id,stripe_payment_intent_id,paid_at,status",pairs:[["stripe_session_id","stripe_payment_intent_id","paid_at"]]},
+ {table:"aichi_clinic_applications",key:"id",event:"aichi-2027",select:"id,stripe_session_id,stripe_payment_intent_id,paid_at,status",pairs:[["stripe_session_id","stripe_payment_intent_id","paid_at"]]},
+ {table:"rizehope_2027_team_entries",key:"id",event:"rizehope-2027",select:"id,stripe_deposit_checkout_session_id,stripe_deposit_payment_intent_id,deposit_paid_at,stripe_balance_checkout_session_id,stripe_balance_payment_intent_id,balance_paid_at,status",pairs:[["stripe_deposit_checkout_session_id","stripe_deposit_payment_intent_id","deposit_paid_at"],["stripe_balance_checkout_session_id","stripe_balance_payment_intent_id","balance_paid_at"]]},
+ {table:"rizehope_2027_united_players",key:"id",event:"rizehope-2027",select:"id,stripe_deposit_checkout_session_id,stripe_deposit_payment_intent_id,deposit_paid_at,stripe_balance_checkout_session_id,stripe_balance_payment_intent_id,balance_paid_at,status",pairs:[["stripe_deposit_checkout_session_id","stripe_deposit_payment_intent_id","deposit_paid_at"],["stripe_balance_checkout_session_id","stripe_balance_payment_intent_id","balance_paid_at"]]},
+ {table:"backbone_chiba_2027_registrations",key:"id",event:"backbone-chiba-2027",select:"id,checkout_session_id,payment_intent_id,paid_at,status",pairs:[["checkout_session_id","payment_intent_id","paid_at"]]},
+ {table:"kobe_u14_united_payments",key:"id",event:"kobe-u14-2027",select:"id,deposit_checkout_session_id,deposit_payment_intent_id,deposit_paid_at,balance_checkout_session_id,balance_payment_intent_id,balance_paid_at,status",pairs:[["deposit_checkout_session_id","deposit_payment_intent_id","deposit_paid_at"],["balance_checkout_session_id","balance_payment_intent_id","balance_paid_at"]]},
+ {table:"kobe_u14_deposit_applications",key:"id",event:"kobe-u14-2027",select:"id,stripe_deposit_session_id,stripe_deposit_payment_intent_id,deposit_paid_at,stripe_balance_session_id,stripe_balance_payment_intent_id,balance_paid_at,status",pairs:[["stripe_deposit_session_id","stripe_deposit_payment_intent_id","deposit_paid_at"],["stripe_balance_session_id","stripe_balance_payment_intent_id","balance_paid_at"]]},
+ {table:"miyagi_united_applications",key:"id",event:"shizugawa-2027",select:"id,programme,stripe_session_id,stripe_payment_intent_id,paid_at,status",filter:["programme","shizugawa"],pairs:[["stripe_session_id","stripe_payment_intent_id","paid_at"]]},
 ] as const;
-type Source={table:string;event:string;rows:number|null};
+type Source={table:string;event:string;rows:number|null;states:Record<string,number>|null};
 const str=(v:unknown)=>typeof v==="string"&&v.length?v:null;
 async function readLedgers(){
  const admin=miyagiAdmin();const sources:Source[]=[];const refs:LedgerRef[]=[];
  for(const spec of sourceSpecs){
-  if(!admin){sources.push({table:spec.table,event:spec.event,rows:null});continue;}
-  const local:LedgerRef[]=[];const seen=new Set<string>();let finished=false;
+  if(!admin){sources.push({table:spec.table,event:spec.event,rows:null,states:null});continue;}
+  const local:LedgerRef[]=[];const seen=new Set<string>();let finished=false;const stateRows:Record<string,unknown>[]=[];let expected:number|null=null;
   try{
    for(let offset=0;offset<20000;offset+=500){
-    let q=admin.from(spec.table).select(spec.select).order(spec.key).range(offset,offset+499);
+    let q=admin.from(spec.table).select(spec.select,{count:"exact"}).order(spec.key).range(offset,offset+499);
     if("filter" in spec)q=q.eq(spec.filter[0],spec.filter[1]);
-    const {data,error}=await q;if(error||!data)break;
+    const {data,error,count}=await q;if(error||!data||count===null||!Number.isSafeInteger(count)||count<0||(expected!==null&&count!==expected))break;expected=count;
     for(const raw of data){
-     const row=raw as unknown as Record<string,unknown>;const id=str(row[spec.key]);if(!id||seen.has(id))throw Error("unstable pagination");seen.add(id);
+     const row=raw as unknown as Record<string,unknown>;const id=str(row[spec.key]);if(!id||seen.has(id))throw Error("unstable pagination");seen.add(id);stateRows.push(row);
      for(const [s,p,paid] of spec.pairs){const session=str(row[s]);const intent=p?str(row[p]):null;if(session||intent)local.push({source:spec.table,event:spec.event,session,intent,paid:!!row[paid]});}
     }
-    if(data.length<500){finished=true;break;}
+    if(seen.size===expected){finished=true;break;}if(data.length<500||seen.size>expected)break;
    }
   }catch{finished=false;}
-  sources.push({table:spec.table,event:spec.event,rows:finished?seen.size:null});if(finished)refs.push(...local);
+  sources.push({table:spec.table,event:spec.event,rows:finished?seen.size:null,states:finished?sourceStates(stateRows,spec.table==="okinawa_camp_bookings"?"booking_status":"status"):null});if(finished)refs.push(...local);
  }
  const available=new Set(sources.filter(s=>sources.filter(x=>x.event===s.event).every(x=>x.rows!==null)).map(s=>s.event));
  return {sources,refs,available};
@@ -47,15 +52,41 @@ async function readStripe(){
   const page=await stripe.checkout.sessions.list({status:"complete",limit:100,expand:["data.payment_intent.latest_charge"],...(cursor?{starting_after:cursor}:{})});
   for(const s of page.data){
    const p=typeof s.payment_intent==="object"?s.payment_intent:null;const c=p&&typeof p.latest_charge==="object"?p.latest_charge:null;
-   rows.push({session:s.id,intent:p?.id??(typeof s.payment_intent==="string"?s.payment_intent:null),charge:c?.id??null,event:s.metadata?.event??null,intentEvent:p?.metadata?.event??null,currency:s.currency,amount:s.amount_total,received:p?.amount_received??null,captured:c?.amount_captured??null,refunded:c?.amount_refunded??null,paid:s.payment_status==="paid"&&s.mode==="payment",valid:!!(s.livemode&&p?.livemode&&c?.livemode&&p.status==="succeeded"&&c.status==="succeeded"&&c.paid&&c.captured&&p.currency===s.currency&&c.currency===s.currency&&(typeof c.payment_intent==="string"?c.payment_intent:c.payment_intent?.id)===p.id),disputed:c?.disputed??null});
+   rows.push({session:s.id,intent:p?.id??(typeof s.payment_intent==="string"?s.payment_intent:null),charge:c?.id??null,event:metadataEvent(s.metadata),intentEvent:metadataEvent(p?.metadata),currency:s.currency,amount:s.amount_total,received:p?.amount_received??null,captured:c?.amount_captured??null,refunded:c?.amount_refunded??null,paid:s.payment_status==="paid"&&s.mode==="payment",valid:!!(s.livemode&&p?.livemode&&c?.livemode&&p.status==="succeeded"&&c.status==="succeeded"&&c.paid&&c.captured&&p.currency===s.currency&&c.currency===s.currency&&(typeof c.payment_intent==="string"?c.payment_intent:c.payment_intent?.id)===p.id),disputed:c?.disputed??null});
   }
   if(!page.has_more)return rows;
   const next=page.data.at(-1)?.id;if(!next||next===cursor)throw Error("pagination_incomplete");cursor=next;
  }
  throw Error("pagination_limit");
 }
+/** Successful PaymentIntents outside the complete Checkout set are review-only,
+ * never silently added to receipts or treated as participants. */
+async function readOutsideCheckout(checkouts:Payment[]){
+ const key=process.env.RBA_COMMAND_CENTER_STRIPE_READ_KEY;
+ if(!key||!/^rk_live_/.test(key))return null;
+ try{
+  const stripe=new Stripe(key,{timeout:10000,maxNetworkRetries:0});
+  const matched=new Set(checkouts.map(c=>c.intent).filter(Boolean));
+  const groups:Record<string,{count:number;amount:number}>={};const seen=new Set<string>();let cursor:string|undefined;
+  for(let i=0;i<20;i++){
+   const page=await stripe.paymentIntents.list({limit:100,expand:["data.latest_charge"],...(cursor?{starting_after:cursor}:{})});
+   for(const p of page.data){
+    if(seen.has(p.id))return null;seen.add(p.id);
+    if(matched.has(p.id)||!p.livemode||p.status!=="succeeded")continue;
+    const event=canonicalEvent(metadataEvent(p.metadata));if(!event)continue;
+    const c=typeof p.latest_charge==="object"?p.latest_charge:null;
+    if(!c||!c.livemode||!c.paid||!c.captured||c.status!=="succeeded"||c.currency!==p.currency||c.amount_captured!==p.amount_received||!Number.isSafeInteger(p.amount_received)||p.amount_received<=0)continue;
+    const k=event+"|"+p.currency;const g=groups[k]??{count:0,amount:0};g.count++;g.amount+=p.amount_received;groups[k]=g;
+   }
+   if(!page.has_more)return groups;
+   const next=page.data.at(-1)?.id;if(!next||next===cursor)return null;cursor=next;
+  }
+ }catch{/* partial data not returned */}
+ return null;
+}
 export async function loadCommandCenter(){
  const startedAt=new Date().toISOString();
- const [stripe,db]=await Promise.all([readStripe().then(rows=>({rows,ok:true as const})).catch(()=>({rows:[],ok:false as const})),readLedgers()]);
- return {startedAt,finishedAt:new Date().toISOString(),stripeOK:stripe.ok,sources:db.sources,checked:stripe.ok?stripe.rows.length:null,result:stripe.ok?reconcile(stripe.rows,db.refs,db.available):null};
+ const [stripe,db,jotform,management]=await Promise.all([readStripe().then(rows=>({rows,ok:true as const})).catch(()=>({rows:[],ok:false as const})),readLedgers(),readJotform(),readManagement()]);
+ const outsideCheckout=stripe.ok?await readOutsideCheckout(stripe.rows):null;
+ return {jotform,management,outsideCheckout,startedAt,finishedAt:new Date().toISOString(),stripeOK:stripe.ok,sources:db.sources,checked:stripe.ok?stripe.rows.length:null,result:stripe.ok?reconcile(stripe.rows,db.refs,db.available):null};
 }
