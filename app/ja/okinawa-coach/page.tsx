@@ -16,9 +16,9 @@ import { SiteFrame } from "@/components/site-frame";
 const APPLY_URL = "https://form.jotform.com/262765305419057";
 
 export const metadata: Metadata = {
-  title: { absolute: "RBA沖縄｜育成年代バスケットボール コーチ募集" },
+  title: { absolute: "GREAM OKINAWA｜育成年代バスケットボール コーチ募集" },
   description:
-    "Riot Basketball Academy（RBA）は、沖縄で育成年代の選手に継続して学べる環境をつくるため、現地で指導に関わっていただけるコーチを募集しています。まずは月2〜4回程度から相談できます。",
+    "GREAM OKINAWAは、沖縄で育成年代の選手に継続して学べる環境をつくるため、現地で指導に関わっていただけるコーチを募集しています。まずは月2〜4回程度から相談できます。",
   keywords: [
     "沖縄 バスケットボール コーチ 募集",
     "沖縄 バスケ 指導者",
@@ -27,12 +27,14 @@ export const metadata: Metadata = {
     "沖縄 U15 バスケ",
     "バスケットボール 指導 沖縄",
     "Riot Basketball Academy",
+    "GREAM OKINAWA",
+    "GREAM沖縄 コーチ募集",
     "RBA 沖縄",
   ],
   alternates: { canonical: "https://riotbasketballacademy.com/ja/okinawa-coach" },
   robots: { index: true, follow: true },
   openGraph: {
-    title: "RBA沖縄｜コーチ募集",
+    title: "GREAM OKINAWA｜コーチ募集",
     description:
       "沖縄で、子どもたちの育成に一緒に関わってくれるコーチを募集しています。まずは月2〜4回程度から。",
     url: "https://riotbasketballacademy.com/ja/okinawa-coach",
@@ -43,7 +45,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "RBA沖縄｜コーチ募集",
+    title: "GREAM OKINAWA｜コーチ募集",
     description:
       "沖縄で、子どもたちの育成に一緒に関わってくれるコーチを募集しています。",
     images: ["https://riotbasketballacademy.com/rba-court-hero.png"],
@@ -199,7 +201,7 @@ export default function OkinawaCoachPage() {
               itemListElement: [
                 { "@type": "ListItem", position: 1, name: "RBA", item: "https://riotbasketballacademy.com/ja" },
                 { "@type": "ListItem", position: 2, name: "コーチ・指導者", item: "https://riotbasketballacademy.com/ja/coaches" },
-                { "@type": "ListItem", position: 3, name: "RBA沖縄 コーチ募集", item: "https://riotbasketballacademy.com/ja/okinawa-coach" },
+                { "@type": "ListItem", position: 3, name: "GREAM OKINAWA コーチ募集", item: "https://riotbasketballacademy.com/ja/okinawa-coach" },
               ],
             }),
           }}
@@ -207,14 +209,14 @@ export default function OkinawaCoachPage() {
 
         <section className="inner-hero section-pad">
           <a className="back-link" href="/ja">← RBA</a>
-          <p className="section-index">RBA OKINAWA / COACH RECRUITMENT</p>
+          <p className="section-index">GREAM OKINAWA / COACH RECRUITMENT</p>
           <h1>
             沖縄で、
             <br />
             子どもたちの育成に関わる。
           </h1>
           <p>
-            Riot Basketball Academyでは、沖縄で継続的な育成活動をつくっていくため、
+            GREAM OKINAWAは、Riot Basketball Academy（RBA）の沖縄における育成プロジェクトです。継続的な育成活動をつくっていくため、
             現地で指導に関わっていただけるコーチを探しています。
             月2〜4回程度からの関わりを想定しています。曜日・会場・契約条件は調整中です。
           </p>
@@ -334,7 +336,7 @@ export default function OkinawaCoachPage() {
           <div>
             <h2>今あるチームや地域の活動を尊重する。</h2>
             <p>
-              RBA沖縄には、チームとしての活動と、所属を問わず参加できるクリニックや育成の機会があります。
+              GREAM OKINAWAの育成活動には、チームとしての活動と、所属を問わず参加できるクリニックや育成の機会があります。
               参加・登録条件は活動ごとに異なります。既存の学校・クラブでの活動を尊重し、必要な登録・移籍・大会資格は事前に確認します。
             </p>
           </div>
@@ -510,7 +512,7 @@ export default function OkinawaCoachPage() {
         </section>
 
         <section className="closing-cta section-pad">
-          <p className="eyebrow">RBA OKINAWA</p>
+          <p className="eyebrow">GREAM OKINAWA</p>
           <h2>
             沖縄に、
             <br />

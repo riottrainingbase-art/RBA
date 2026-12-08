@@ -20,7 +20,7 @@ export default function Page(){return <GreamRegionalPage
  ]}
  actions={[
   {label:"現在の沖縄活動・会員向け案内",href:"/ja/okinawa",primary:true},
-  {label:"指導者・会場協力を相談",href:"/ja/okinawa-coach"},
+  {label:"GREAM OKINAWA コーチ募集・応募相談",href:"/ja/okinawa-coach"},
   {label:"保護者から問い合わせる",href:"/ja/contact"}
  ]}
  focuses={[
@@ -34,7 +34,7 @@ export default function Page(){return <GreamRegionalPage
   {question:"男女どちらも対象ですか？",answer:"対象カテゴリーはU15です。男女別の募集枠や実際の受け入れ体制は現地の正式案内で確認してください。"},
   {question:"練習会場やスタッフは決まっていますか？",answer:"新体制に向けて指導者・会場・安全管理の確認を進めています。正式に確認できていないスタッフ名・会場名・曜日は確定事項として掲載しません。"},
   {question:"GREAM仙台と同じ料金・練習日ですか？",answer:"いいえ。各地域の運営・料金・募集条件は独立して確認します。仙台の会費や活動日を沖縄へ自動適用しません。"},
-  {question:"指導者として協力したい場合は？",answer:"沖縄のコーチ・地域協力の相談ページからご連絡ください。応募だけで採用や契約が成立することはありません。"}
+  {question:"指導者として協力したい場合は？",answer:"GREAM OKINAWAのコーチ募集ページにある応募・相談フォームからご連絡ください。応募だけで採用や契約が成立することはありません。"}
  ]}
  note="公開情報はRBAが確認できる範囲を記載しています。新規募集、会場利用許可、資格、入金状態などが未確認の項目について推測した案内は行いません。"
  otherRegionHref="/ja/gream-sendai"
