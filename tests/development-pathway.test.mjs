@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import {forecastDevelopment,cohortRate} from "../lib/continuous-development-model.ts";
 const read=(path)=>fs.readFileSync(new URL("../"+path,import.meta.url),"utf8");
 const source=read("components/development-pathway.tsx");
 const services=read("app/ja/services/page.tsx");
@@ -72,4 +73,38 @@ test("PLUS positions existing learning tools around customer needs and optional 
 test("continuous-development protocol is additive, bounded and preserves release holds",()=>{
  const doc=read("docs/master-protocol-growth-addendum-2026-12-09.md");
  for(const phrase of ["凍結を解除しない","非会員の締め出し","無制限対応を約束しない","月額2,000円（税別）は検討用仮説","有効有料会員100/300/500/1,000名","未取得の数値をゼロにしない","CD-06","公開HOLD"])assert.ok(doc.includes(phrase),phrase);
+});
+
+test("existing clinic and PLUS routes connect both ways without forced membership",()=>{
+ const plus=read("components/homecourt-plus-page.tsx"),domestic=read("components/domestic-growth.tsx");
+ const next=plus.slice(plus.indexOf('id="next-action"'),plus.indexOf('<section className="hc-plus-terms'));
+ for(const phrase of ["/ja/my-homecourt/guide","/ja/my-homecourt","/ja/clinic-interest","再購入せず","各企画の正式案内","結果は保証しません"])assert.ok(next.includes(phrase),phrase);
+ const loop=domestic.slice(domestic.indexOf('id="clinic-learning-loop"'),domestic.indexOf('<section className="dg-section"><h2>開催希望について'));
+ for(const phrase of ["/ja/my-homecourt/guide","/ja/homecourt-plus","一般参加に加入は不要","無料RBA IDは任意","別契約"])assert.ok(loop.includes(phrase),phrase);
+ for(const fragment of [next,loop])for(const forbidden of ["stripe.com","/api/checkout","<form","localStorage","sessionStorage"])assert.ok(!fragment.includes(forbidden),forbidden);
+ assert.ok(read("app/ja/my-homecourt/guide/page.tsx"));
+ assert.ok(read("app/ja/clinic-interest/page.tsx"));
+ assert.ok(read("app/ja/homecourt-plus/page.tsx"));
+});
+const plan={openingMembers:100,monthlyNew:10,churnBps:500,monthlyFeeJpy:3300,paymentFeeBps:360,monthlyFixedJpy:50000,variableCostPerMemberJpy:100,supportUseBps:2000,requestsPerUser:1,minutesPerRequest:10,monthlyPreparationMinutes:60,monthlyAvailableMinutes:240};
+test("forecast separates scenario cash, contribution and capacity; it never authorizes sales",()=>{
+ const r=forecastDevelopment(plan);assert.equal(r.calculable,true);
+ assert.deepEqual(r.months[0],{month:1,members:105,lost:5,grossJpy:346500,processingJpy:12474,costJpy:60500,contributionBeforeTaxAllocationJpy:273526,supportMinutes:270,capacityOk:false});
+ assert.equal(r.months.length,12);
+ assert.equal(r.annualGrossJpy,r.months.reduce((sum,m)=>sum+m.grossJpy,0));
+ assert.equal(r.capacityOk,false);
+ assert.equal(r.commercialAuthorization,false);
+});
+test("missing, invalid, zero cohort denominator and impossible counts fail closed",()=>{
+ for(const patch of [{monthlyFixedJpy:null},{monthlyAvailableMinutes:null},{churnBps:10001},{monthlyFeeJpy:0},{monthlyNew:1.5},{requestsPerUser:-1}]){
+  assert.equal(forecastDevelopment({...plan,...patch}).calculable,false);
+ }
+ assert.equal(cohortRate(null,100),null);
+ assert.equal(cohortRate(0,0),null);
+ assert.equal(cohortRate(101,100),null);
+ assert.equal(cohortRate(0,100),0);
+ assert.equal(cohortRate(19,100),1900);
+ const zero=forecastDevelopment({...plan,openingMembers:0,monthlyNew:0,supportUseBps:0,monthlyPreparationMinutes:0});
+ assert.equal(zero.calculable,true);
+ assert.equal(zero.annualGrossJpy,0);
 });
