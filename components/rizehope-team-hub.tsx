@@ -1,14 +1,9 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
 import styles from "@/components/event-registration.module.css";
+import {getRizehopePublicRegister, registrationOpen} from "@/lib/rizehope-public-register";
 
-type PublicTeam = { name: string; region: string; country: string };
 type Locale = "ja" | "en";
-// Deliberately curated, not a public read of private registration/payment tables.
-// Add a name only after formal acceptance and documented organization publication permission.
-// Logos require separate authorization. Never include player/guardian names or payment identifiers.
-const approvedTeams: readonly PublicTeam[] = [];
-const snapshot = { asOf: "2026-12-10 JST", limit: 10, reviewing: 2, accepted: 0 };
 const jp = "/ja/international/rizehope-japan-2027";
 const en = "/international/rizehope-japan-2027";
 const forms = {
@@ -20,11 +15,11 @@ function Panel({ children }: { children: ReactNode }) {
 }
 // Server-rendered request status, consistent with the existing festival landing page.
 function registrationStatus(now = Date.now()) {
-  return { open: now < Date.parse("2027-02-27T00:00:00+09:00") };
+  return { open: registrationOpen(now), register: getRizehopePublicRegister(now) };
 }
 export function RizehopeTeamHub({ locale }: { locale: Locale }) {
   const ja = locale === "ja";
-  const { open } = registrationStatus();
+  const { open, register } = registrationStatus();
   return <div className={styles.event} lang={locale}>
     <header className={styles.hero}>
       <Image src="/rba-logo-original.jpg" alt="Riot Basketball Academy" width={76} height={76} style={{objectFit:"contain",borderRadius:4}}/>
@@ -46,14 +41,15 @@ export function RizehopeTeamHub({ locale }: { locale: Locale }) {
       <h2>{ja?"出場チーム・受付状況":"Teams and registration status"}</h2>
       <p>{ja?"正式承認を受け、公開許諾を得た団体のみ掲載します。":"Only formally accepted organizations with publication permission are listed."}</p>
       <div className={styles.grid}>
-        <Panel><h3>{ja?"大会計画上限":"Planned team cap"}</h3><div className={styles.total}><strong>{snapshot.limit}</strong><span>{ja?"国内・海外・UNITED共通":"Domestic, overseas and UNITED combined"}</span></div></Panel>
-        <Panel><h3>{ja?"前金記録あり・審査中":"Under review with deposit recorded"}</h3><div className={styles.total}><strong>{snapshot.reviewing}</strong></div></Panel>
-        <Panel><h3>{ja?"正式承認済み（本番台帳）":"Formally accepted in production register"}</h3><div className={styles.total}><strong>{snapshot.accepted}</strong></div></Panel>
+        <Panel><h3>{ja?"大会計画上限":"Planned team cap"}</h3><div className={styles.total}><strong>{register.maxTeams ?? "—"}</strong><span>{ja?"国内・海外・UNITED共通":"Domestic, overseas and UNITED combined"}</span></div></Panel>
+        <Panel><h3>{ja?"前金記録あり・審査中":"Under review with deposit recorded"}</h3><div className={styles.total}><strong>{register.counts?.reviewing ?? "—"}</strong></div></Panel>
+        <Panel><h3>{ja?"正式承認済み（本番台帳）":"Formally accepted in production register"}</h3><div className={styles.total}><strong>{register.counts?.accepted ?? "—"}</strong></div></Panel>
       </div>
-      <p className={styles.note}>{ja?"確認日":"Snapshot"}: {snapshot.asOf} · {ja?"受付台帳の確認値でありリアルタイムの残席・全申込数ではありません。前金は出場確定ではありません。":"Register snapshot only; not real-time availability or a count of all applications. A deposit does not confirm entry."}</p>
+      <p className={styles.note}>{ja?"確認日":"Snapshot"}: {register.checkedAt} · {ja?"受付台帳の確認値でありリアルタイムの残席・全申込数ではありません。前金は出場確定ではありません。":"Register snapshot only; not real-time availability or a count of all applications. A deposit does not confirm entry."}</p>
+      {!register.counts && <p className={styles.note}>{ja?"最新照合待ちのため、審査・承認数の表示を一時停止しています。":"Registration figures are temporarily withheld pending a fresh review."}</p>}
       <div className={styles.grid}>
-        {approvedTeams.map(team=><Panel key={team.country+"/"+team.region+"/"+team.name}><p className={styles.kicker}>{team.country} / {team.region}</p><h3>{team.name}</h3><p>{ja?"正式参加・公開許諾済み":"Accepted · publication authorized"}</p></Panel>)}
-        {approvedTeams.length===0&&<Panel><h3>{ja?"出場チーム発表準備中":"Official team announcements in preparation"}</h3><p>{ja?"条件が確定したチームを順次紹介します。子どもの個人情報は公開しません。":"Team profiles will be added as approvals are completed. Children's personal details are not published."}</p></Panel>}
+        {register.teams.map(team=><Panel key={team.country+"/"+team.region+"/"+team.name}><p className={styles.kicker}>{team.country} / {team.region}</p><h3>{team.name}</h3><p>{ja?"正式参加・公開許諾済み":"Accepted · publication authorized"}</p></Panel>)}
+        {register.teams.length===0&&<Panel><h3>{ja?"出場チーム発表準備中":"Official team announcements in preparation"}</h3><p>{ja?"条件が確定したチームを順次紹介します。子どもの個人情報は公開しません。":"Team profiles will be added as approvals are completed. Children's personal details are not published."}</p></Panel>}
       </div>
     </section>
     <section id="join" className={styles.section}>

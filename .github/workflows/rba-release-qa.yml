@@ -200,6 +200,9 @@ jobs:
       - name: D-HUB member toolkit, free practice and network integration
         run: node --test tests/dhub-member-toolkit.test.mjs tests/dhub-free-practice-funnel.test.mjs tests/dhub-network-integration.test.mjs
 
+      - name: RIZEHOPE public register, media and participation safety
+        run: node --experimental-strip-types --test tests/rizehope-public-register.test.mjs tests/rizehope-festival-guards.test.mjs
+
       - name: ESLint changed files
         if: github.event_name == 'pull_request'
         env:
