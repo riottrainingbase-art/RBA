@@ -136,3 +136,13 @@ test("BACKBONE canonical page keeps free interest available only before the cuto
  assert.match(gate,/chibaInterestOpen\(now=Date\.now\(\)\)/);
  assert.match(gate,/2027-02-21T09:00:00\+09:00/);
 });
+
+test("Miyagi payment bridge never presents RIZEHOPE individual registration as immediate payment",()=>{
+ const page=read("../app/ja/events/shizugawa-united-2027/payment/page.tsx");
+ assert.match(page,/個人の希望登録は無料/);
+ assert.match(page,/条件確認前の支払いは不要/);
+ assert.match(page,/保護者の書面同意後に個別の前金案内/);
+ assert.match(page,/海外チームは料金・条件の書面合意前に支払いは不要/);
+ assert.doesNotMatch(page,/国内チーム・個人参加は申込時に前金を決済できます/);
+ assert.match(page,/getShizugawaHostedCheckout\(\)/);
+});
