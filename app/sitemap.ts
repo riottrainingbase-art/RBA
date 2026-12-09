@@ -8,7 +8,7 @@ export const revalidate=300;
 const base="https://riotbasketballacademy.com";
 const locales=["","/ja","/zh-tw","/ko"] as const;
 const core=["/regional-program","","/players","/families","/coaches","/home-court","/my-homecourt","/my-homecourt/players","/my-homecourt/families","/my-homecourt/coaches","/community","/impact","/d-hub","/united","/connect","/organizer","/about","/approach","/schedule","/payments","/clinic-request","/events/torsten-loibl-online-clinic","/asia","/partners","/contact","/social","/policies","/camp","/faq","/international","/network","/opportunities","/platform","/regional-host","/sponsor","/team","/verified","/journal","/journal/coaches"] as const;
-const japanExperiencePages=locales.flatMap(locale=>[`${locale}/international/japan-experience`,`${locale}/international/partner-with-us`]);
+const japanExperiencePages=locales.flatMap(locale=>[`${locale}/international/japan-experience`,`${locale}/international/partner-with-us`,`${locale}/international/academy-partnership`]);
 const japanCourtExchangePages=locales.map(locale=>`${locale}/international/japan-court-exchange`);
 const taiwanPages=locales.flatMap(locale=>[`${locale}/taiwan`,`${locale}/taiwan/exchange`]);
 const governancePages=locales.map(locale=>`${locale}/about/governance`);
@@ -67,6 +67,8 @@ export default async function sitemap():Promise<MetadataRoute.Sitemap>{
     {path:"/international/rizehope-japan-2027",lastModified:"2026-11-30T00:00:00Z"},
     ...malayPaths.map(key=>({path:"/ms"+(key?"/"+key:""),lastModified:"2026-12-07T00:00:00Z"})),
     {path:"/saga",lastModified:"2026-12-07T00:00:00Z"},
+    {path:"/ja/network/hbc-wolves",lastModified:"2026-12-09T00:00:00Z"},
+    {path:"/ja/network/biildact",lastModified:"2026-12-09T00:00:00Z"},
     ...journalPosts,
   ];
 

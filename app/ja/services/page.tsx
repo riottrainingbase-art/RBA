@@ -3,6 +3,7 @@ import Image from "next/image";
 import { SiteFrame } from "@/components/site-frame";
 import { GrowthClickTracking } from "@/components/growth-click-tracking";
 import styles from "./services.module.css";
+import { DevelopmentPathway } from "@/components/development-pathway";
 
 export const metadata: Metadata = {
   title: "RBA公式サービス案内｜選手・指導者・チーム・企業",
@@ -89,6 +90,7 @@ export default function ServicesPage() {
           </div>
         </section>
 
+        <DevelopmentPathway />
         <section className={styles.section}>
           <div className={styles.wrap}>
             <div className={styles.sectionIntro}>

@@ -1,3 +1,4 @@
+import { RegionalClubNetwork } from "./regional-club-network";
 import { ui } from "./ui-copy";
 import { ContactForm, contactFormUrl } from "./contact-form";
 import { ArrowRight, ArrowUpRight, Mail, MessageCircle } from "lucide-react";
@@ -46,7 +47,7 @@ export function LocalizedCorePage({locale,kind}:{locale:Locale;kind:Kind}){
   const whatsapp="https://wa.me/818032483703?text="+encodeURIComponent(message);
   const primaryHref=kind==="about"?localePath(locale,"approach"):kind==="approach"?localePath(locale,"clinic-request"):kind==="partners"?localePath(locale,"contact"):kind==="contact"?contactFormUrl:whatsapp;
   const secondaryHref=kind==="about"?localePath(locale,"contact"):kind==="approach"?localePath(locale,"schedule"):kind==="partners"?localePath(locale,"about"):kind==="contact"?whatsapp:"mailto:riot.training.base@gmail.com";
-  return <div lang={locale==="zh-tw"?"zh-Hant-TW":locale}><SiteFrame locale={locale} languagePage={languagePage[kind]}>{kind==="partners"?<SponsorPartnerPage locale={locale}/>:<>
+  return <div lang={locale==="zh-tw"?"zh-Hant-TW":locale}><SiteFrame locale={locale} languagePage={languagePage[kind]}>{kind==="partners"?<><SponsorPartnerPage locale={locale}/>{locale==="ja"&&<RegionalClubNetwork />}</>:<>
     <section className="inner-hero section-pad"><a className="back-link" href={localePath(locale)}>← RBA</a><p className="section-index">{c.kicker}</p><h1>{c.title[0]}<br/>{c.title[1]}</h1><p>{c.intro}</p></section>
     <section className="access-promise section-pad"><p className="section-index">{c.section}</p><div><h2>{c.sectionTitle}</h2><p>{c.sectionCopy}</p></div></section>
     <section className="access-grid section-pad">{c.cards.map(([n,t,b])=><article key={n}><span>{n} / {t}</span><p>{b}</p></article>)}</section>

@@ -16,9 +16,9 @@ import { SiteFrame } from "@/components/site-frame";
 const APPLY_URL = "https://form.jotform.com/262765305419057";
 
 export const metadata: Metadata = {
-  title: { absolute: "RBA沖縄｜育成年代バスケットボール コーチ募集" },
+  title: { absolute: "GREAM OKINAWA｜育成年代バスケットボール コーチ募集" },
   description:
-    "Riot Basketball Academy（RBA）は、沖縄で育成年代の選手に継続して学べる環境をつくるため、現地で指導に関わっていただけるコーチを募集しています。まずは月2〜4回程度から相談できます。",
+    "GREAM OKINAWAは、沖縄で育成年代の選手に継続して学べる環境をつくるため、現地で指導に関わっていただけるコーチを募集しています。まずは月2〜4回程度から相談できます。",
   keywords: [
     "沖縄 バスケットボール コーチ 募集",
     "沖縄 バスケ 指導者",
@@ -27,12 +27,14 @@ export const metadata: Metadata = {
     "沖縄 U15 バスケ",
     "バスケットボール 指導 沖縄",
     "Riot Basketball Academy",
+    "GREAM OKINAWA",
+    "GREAM沖縄 コーチ募集",
     "RBA 沖縄",
   ],
   alternates: { canonical: "https://riotbasketballacademy.com/ja/okinawa-coach" },
   robots: { index: true, follow: true },
   openGraph: {
-    title: "RBA沖縄｜コーチ募集",
+    title: "GREAM OKINAWA｜コーチ募集",
     description:
       "沖縄で、子どもたちの育成に一緒に関わってくれるコーチを募集しています。まずは月2〜4回程度から。",
     url: "https://riotbasketballacademy.com/ja/okinawa-coach",
@@ -43,7 +45,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "RBA沖縄｜コーチ募集",
+    title: "GREAM OKINAWA｜コーチ募集",
     description:
       "沖縄で、子どもたちの育成に一緒に関わってくれるコーチを募集しています。",
     images: ["https://riotbasketballacademy.com/rba-court-hero.png"],
@@ -137,8 +139,8 @@ const welcome = [
 
 const flow = [
   ["01", "フォームから連絡", "正式応募だけでなく「まず話を聞きたい」でも大丈夫です。2〜3分程度のフォームから送ってください。"],
-  ["02", "オンラインで話す", "これまでの経験、現在の活動、沖縄でどんな関わり方ができそうかをお互いに確認します。"],
-  ["03", "必要に応じて現場で確認", "現場での観察や指導をお願いする場合は、本人の同意と安全管理、必要な報酬・条件を確認したうえで実施します。観察・対話・安全への配慮を大切にします。"],
+  ["02", "オンラインで話す", "経験と活動可能な日時に加え、練習の目標をどう決めるか、選手の反応に合わせて何を変えるかを、具体例をもとに話します。"],
+  ["03", "必要に応じて現場で確認", "現場での観察や指導をお願いする場合は、本人の同意と安全管理、必要な報酬・条件を確認したうえで実施します。練習の狙い、選手への声かけ、安全への配慮、指導後の振り返りを確認します。"],
   ["04", "条件を確認してスタート", "役割、頻度、報酬、交通費、契約条件などを確認し、双方が納得したうえで始めます。"],
 ];
 
@@ -199,7 +201,7 @@ export default function OkinawaCoachPage() {
               itemListElement: [
                 { "@type": "ListItem", position: 1, name: "RBA", item: "https://riotbasketballacademy.com/ja" },
                 { "@type": "ListItem", position: 2, name: "コーチ・指導者", item: "https://riotbasketballacademy.com/ja/coaches" },
-                { "@type": "ListItem", position: 3, name: "RBA沖縄 コーチ募集", item: "https://riotbasketballacademy.com/ja/okinawa-coach" },
+                { "@type": "ListItem", position: 3, name: "GREAM OKINAWA コーチ募集", item: "https://riotbasketballacademy.com/ja/okinawa-coach" },
               ],
             }),
           }}
@@ -207,14 +209,14 @@ export default function OkinawaCoachPage() {
 
         <section className="inner-hero section-pad">
           <a className="back-link" href="/ja">← RBA</a>
-          <p className="section-index">RBA OKINAWA / COACH RECRUITMENT</p>
+          <p className="section-index">GREAM OKINAWA / COACH RECRUITMENT</p>
           <h1>
             沖縄で、
             <br />
             子どもたちの育成に関わる。
           </h1>
           <p>
-            Riot Basketball Academyでは、沖縄で継続的な育成活動をつくっていくため、
+            GREAM OKINAWAは、Riot Basketball Academy（RBA）の沖縄における育成プロジェクトです。継続的な育成活動をつくっていくため、
             現地で指導に関わっていただけるコーチを探しています。
             月2〜4回程度からの関わりを想定しています。曜日・会場・契約条件は調整中です。
           </p>
@@ -334,7 +336,7 @@ export default function OkinawaCoachPage() {
           <div>
             <h2>今あるチームや地域の活動を尊重する。</h2>
             <p>
-              RBA沖縄には、チームとしての活動と、所属を問わず参加できるクリニックや育成の機会があります。
+              GREAM OKINAWAの育成活動には、チームとしての活動と、所属を問わず参加できるクリニックや育成の機会があります。
               参加・登録条件は活動ごとに異なります。既存の学校・クラブでの活動を尊重し、必要な登録・移籍・大会資格は事前に確認します。
             </p>
           </div>
@@ -479,13 +481,36 @@ export default function OkinawaCoachPage() {
           </div>
         </section>
 
+        <section className="homecourt-product-preview section-pad" aria-labelledby="coaching-expectations">
+          <div className="section-head">
+            <div>
+              <h2 id="coaching-expectations">GREAM OKINAWAでお願いする指導</h2>
+            </div>
+            <p>練習で育てたい力を明確にし、選手が試合で自分で見て、判断し、実行できるように支えます。</p>
+          </div>
+          <div className="homecourt-preview-grid">
+            <article>
+              <h3>練習前に目標を共有する</h3>
+              <p>選手の年齢と経験に合わせ、その日に身につけたいことと安全面の注意点を決めます。活動開始前に、本部と育成方針や日々の共有方法もすり合わせます。</p>
+            </article>
+            <article>
+              <h3>練習や試合で学ぶ機会をつくる</h3>
+              <p>選手が判断できる場面をつくり、反応を見ながら課題や声かけを調整します。試合を担当する場合は、起用・交代の考え方を共有します。</p>
+            </article>
+            <article>
+              <h3>振り返りを次の練習に生かす</h3>
+              <p>実施内容、選手に見えた変化、次回に試すことを短く共有します。RBA本部と記録を振り返る頻度は、担当と活動頻度に合わせて開始前に決めます。</p>
+            </article>
+          </div>
+        </section>
+
         <section className="access-promise section-pad">
           <p className="section-index">OPERATIONS</p>
           <div>
             <h2>現場と運営の役割は、始める前に確認します。</h2>
             <p>
               募集・申込・決済・会員管理などの運営はRBA本部が担当します。
-              現地コーチには、合意した範囲で指導と現場対応をお願いします。
+              現地コーチには、合意した範囲で指導と現場対応をお願いします。会場の確認、当日の安全管理、けがや緊急時の連絡、保護者への案内は、担当者と連絡経路を活動前に明確にします。
               報酬、交通費、活動頻度、担当範囲、連絡方法などは、実際の役割に合わせて開始前に確認します。
             </p>
           </div>
@@ -510,7 +535,7 @@ export default function OkinawaCoachPage() {
         </section>
 
         <section className="closing-cta section-pad">
-          <p className="eyebrow">RBA OKINAWA</p>
+          <p className="eyebrow">GREAM OKINAWA</p>
           <h2>
             沖縄に、
             <br />

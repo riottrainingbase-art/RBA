@@ -66,6 +66,37 @@ jobs:
       - name: RTB verified checkout and billing policy unit tests
         run: node --experimental-strip-types --test tests/rtb-checkout-policy.test.mjs tests/rtb-billing-policy.test.mjs tests/rtb-pricing-catalog.test.mjs tests/rtb-sendai-day.test.mjs tests/rtb-private-invoice.test.mjs
 
+      - name: COMMAND CENTER reconciliation and missing-data regression
+        run: node --experimental-strip-types --test tests/command-center.test.mjs
+
+      - name: Development pathway and master protocol regression
+        run: node --test tests/development-pathway.test.mjs
+
+      - name: Regional partner and expired event regression
+        run: node --test tests/regional-club-network.test.mjs
+
+      - name: Legacy integration audit unit test
+        run: node --test tests/legacy-integration-audit.test.mjs
+
+      - name: Exact legacy integration inventory
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          LEGACY_SHA: 81304acf8f4a6df57cdbdae6ecbfd4c5ebc8699d
+        run: |
+          git cat-file -e "$LEGACY_SHA^{commit}" || git fetch --no-tags origin "$LEGACY_SHA"
+          git cat-file -e "$BASE_SHA^{commit}" || git fetch --no-tags origin "$BASE_SHA"
+          node audit/legacy-integration/check.mjs --main "$BASE_SHA" --legacy "$LEGACY_SHA" --candidate HEAD --out "$RUNNER_TEMP/rba-legacy-inventory.json"
+
+      - name: Archive legacy integration inventory
+        if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: rba-legacy-integration-inventory
+          path: ${{ runner.temp }}/rba-legacy-inventory.json
+          if-no-files-found: error
+          retention-days: 14
+
       - name: HOME COURT Japanese + iPhone regression audit
         run: pnpm run audit:homecourt-ja
 

@@ -1,3 +1,4 @@
+import { RegionalClubNetwork } from "./regional-club-network";
 import { HomeServiceEntry } from "./home-service-entry";
 import Link from "next/link";
 import { GrowthClickTracking } from "./growth-click-tracking";
@@ -63,6 +64,7 @@ export async function SimpleJapaneseHome() {
               <a href="/ja/events/torsten-loibl-online-clinic">トーステン・ロイブル氏の講習・録画案内</a>
               <a href="/ja/d-hub/coaches">D-HUB COACH LABの内容・料金</a>
               <a href="/ja/services" data-growth-id="home-revenue-services">選手・指導者・チーム・企業向けのサービスと料金</a>
+              <a href="/ja/services#development-pathway" data-growth-id="home-development-pathway">目的から、次の育成ステップを探す</a>
               <Link href="/ja/journal">育成記事を読む</Link>
             </nav>
           </section>
@@ -79,6 +81,7 @@ export async function SimpleJapaneseHome() {
               <a href="/ja/about/governance">運営体制・会則</a>
             </nav>
           </section>
+          <RegionalClubNetwork />
           <div id="home-partners" className={styles.sponsorAnchor}>
             <CorporateSupportStrip locale="ja" directoryOnly />
           </div>
