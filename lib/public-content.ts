@@ -1,4 +1,5 @@
 import "server-only";
+import { archiveClosedIyibsPost, isIyibsArchiveHref, iyibsArchiveCopy } from "./overseas-archive";
 import { createClient } from "@supabase/supabase-js";
 
 // Bound public CMS reads so a slow external response cannot stall page generation.
@@ -30,6 +31,8 @@ export type PublicJournalPost={
 
 // Preserve CMS data and replace only the known unavailable reference in the public read model.
 function withVerifiedJournalReferences(post:PublicJournalPost):PublicJournalPost{
+  const archived=archiveClosedIyibsPost(post);
+  if(archived!==post)return archived;
   if(post.locale!=="ja"||post.slug!=="philippines-jong-uichico-coaching-exchange-20261023")return post;
   return {...post,source_references:(post.source_references||[]).map(ref=>ref.url==="https://www.pna.gov.ph/articles/1122407"?{
     title:"PBA: NLEX fortifies coaching staff after adding Jong Uichico",
@@ -45,7 +48,13 @@ export async function getLatestPublicUpdate(locale:ContentLocale){
     .select("kind,locale,title,summary,href,published_at")
     .eq("locale",locale).eq("is_active",true)
     .order("published_at",{ascending:false}).limit(1).maybeSingle();
-  return error?null:data as PublicUpdate|null;
+  if(error||!data)return null;
+  const update=data as PublicUpdate;
+  if(isIyibsArchiveHref(update.href)){
+    const archive=iyibsArchiveCopy(locale);
+    return {...update,title:archive.title,summary:archive.summary};
+  }
+  return update;
   }catch{return null;}
 }
 
