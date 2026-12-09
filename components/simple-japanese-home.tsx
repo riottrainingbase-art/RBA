@@ -1,3 +1,4 @@
+import { RegionalClubNetwork } from "./regional-club-network";
 import { HomeServiceEntry } from "./home-service-entry";
 import Link from "next/link";
 import { GrowthClickTracking } from "./growth-click-tracking";
@@ -79,6 +80,7 @@ export async function SimpleJapaneseHome() {
               <a href="/ja/about/governance">運営体制・会則</a>
             </nav>
           </section>
+          <RegionalClubNetwork />
           <div id="home-partners" className={styles.sponsorAnchor}>
             <CorporateSupportStrip locale="ja" directoryOnly />
           </div>
