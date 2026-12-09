@@ -65,3 +65,15 @@ test("programme links preselect only a valid option and never bypass consent",()
  assert.ok(f.includes("<fieldset disabled={locked}"));
  assert.ok(f.includes('setDraft(null);setError(false);setNativeStatus("sending")'));
 });
+
+test("priority outbound candidates are distinct from regional generic enquiries",()=>{
+ const c=read("components/overseas-recruitment.tsx");
+ for(const id of ["china-haikou-2027","usa-development-2027"]){
+  assert.equal(c.split('id:"'+id+'"').length-1,1,id);
+  assert.ok(isOverseasEnquiryOpen(id));
+ }
+ assert.ok(c.includes("2027年5月13〜16日（大会日程）"));
+ assert.ok(c.includes("2027年8月2〜8日（候補）"));
+ assert.ok(c.includes("総費用、宿泊、取消条件は確認中"));
+ assert.ok(c.includes("安全管理、総額は未確定"));
+});
