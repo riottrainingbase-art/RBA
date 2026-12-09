@@ -67,6 +67,8 @@ export default async function sitemap():Promise<MetadataRoute.Sitemap>{
     {path:"/international/rizehope-japan-2027",lastModified:"2026-11-30T00:00:00Z"},
     ...malayPaths.map(key=>({path:"/ms"+(key?"/"+key:""),lastModified:"2026-12-07T00:00:00Z"})),
     {path:"/saga",lastModified:"2026-12-07T00:00:00Z"},
+    {path:"/ja/network/hbc-wolves",lastModified:"2026-12-09T00:00:00Z"},
+    {path:"/ja/network/biildact",lastModified:"2026-12-09T00:00:00Z"},
     ...journalPosts,
   ];
 
