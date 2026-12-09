@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
 import styles from "@/components/event-registration.module.css";
+import {AkitaRizehopePathway} from "@/components/akita-rizehope-pathway";
 import {getRizehopePublicRegister, registrationOpen} from "@/lib/rizehope-public-register";
 
 type Locale = "ja" | "en";
@@ -61,6 +62,7 @@ export function RizehopeTeamHub({ locale }: { locale: Locale }) {
         <Panel><h3>RBA UNITED</h3><p>{ja?"東北在住の小学6年生の保護者向け無料希望登録。通常24,800円、正式条件同意後のみ個別前金案内。早割終了・選考や出場枠の保証なし。":"Free interest registration for guardians of eligible Grade 6 players living in Tohoku. Standard JPY 24,800, payment only after written terms. Early rate ended; no guaranteed selection."}</p>{open&&<a className={styles.primary} href={jp+"#individual"}>{ja?"個人参加の正式案内":"Individual entry instructions"}</a>}</Panel>
       </div>
     </section>
+    {ja && open && <AkitaRizehopePathway compact/>}
     <section id="partner" className={styles.section}>
       <p className={styles.kicker}>03 / PARTNERS FOR THE NEXT GENERATION</p>
       <h2>{ja?"子どもたちの挑戦を、地域と企業で支える。":"Support the next generation."}</h2>
