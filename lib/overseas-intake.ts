@@ -30,3 +30,39 @@ export function reviewOverseasQuote(q:OverseasQuoteEvidence){
  const depositJpy=Math.ceil(q.totalJpy/2);
  return {eligible:true as const,totalJpy:q.totalJpy,depositJpy,balanceJpy:q.totalJpy-depositJpy,quoteVersion:q.quoteVersion};
 }
+
+/** Internal planning only. Null means unknown, never zero. No third-party travel
+ * turnover, customer identities, payment links or booking side effects. */
+export type OverseasEconomicsInput = {
+ programme:string;
+ minimum:number|null; capacity:number|null; plannedPlayers:number|null;
+ rbaFeeJpy:number|null; fixedCostsJpy:number|null; staffCostsJpy:number|null;
+ staffTravelJpy:number|null; variableCostPerPlayerJpy:number|null; contingencyJpy:number|null;
+ receivedSponsorJpy:number|null; verifiedNetRbaReceiptsJpy:number|null;
+ paymentFeeBps:number|null; targetMarginBps:number|null;
+};
+export function reviewOverseasEconomics(input:OverseasEconomicsInput){
+ const keys=["minimum","capacity","plannedPlayers","rbaFeeJpy","fixedCostsJpy","staffCostsJpy","staffTravelJpy","variableCostPerPlayerJpy","contingencyJpy","receivedSponsorJpy","verifiedNetRbaReceiptsJpy","paymentFeeBps","targetMarginBps"] as const;
+ const missing:string[]=keys.filter(k=>input[k]===null||!Number.isSafeInteger(input[k])||Number(input[k])<0||Number(input[k])>100_000_000);
+ if(!isOverseasEnquiryOpen(input.programme))missing.push("programme");
+ if(missing.length)return {calculable:false as const,missing};
+ const n=Number(input.plannedPlayers),min=Number(input.minimum),cap=Number(input.capacity);
+ const price=Number(input.rbaFeeJpy),fee=Number(input.paymentFeeBps)/10000,target=Number(input.targetMarginBps)/10000;
+ const fixed=Number(input.fixedCostsJpy)+Number(input.staffCostsJpy)+Number(input.staffTravelJpy)+Number(input.contingencyJpy);
+ const variable=Number(input.variableCostPerPlayerJpy),sponsor=Number(input.receivedSponsorJpy),net=Number(input.verifiedNetRbaReceiptsJpy);
+ if(min<1||cap<min||cap>100||n<min||n>cap||price<2||fee+target>=1||net>n*price)return {calculable:false as const,missing:["invalid economic assumptions"]};
+ const scenario=(players:number)=>{
+  const sports=players*price,revenue=sports+sponsor,cost=fixed+players*variable;
+  const processing=Math.ceil(sports*fee),profit=revenue-cost-processing;
+  const minimumPrice=Math.max(2,Math.ceil((cost-sponsor*(1-target))/(players*(1-fee-target))));
+  return {players,rbaServiceRevenueJpy:sports,totalRevenueJpy:revenue,costJpy:cost,processingJpy:processing,profitJpy:profit,
+   marginBps:Math.floor(profit/revenue*10000),minimumPriceJpy:minimumPrice,
+   depositPerPlayerJpy:Math.ceil(price/2),balancePerPlayerJpy:Math.floor(price/2)};
+ };
+ const rows=[...new Set([min,n,cap])].map(scenario);
+ const planned=scenario(n),unit=price*(1-fee)-variable;
+ return {calculable:true as const,rows,planned,breakEvenPlayers:unit>0?Math.max(0,Math.ceil((fixed-sponsor)/unit)):null,
+  cashCoverageGapJpy:Math.max(0,planned.costJpy-net-sponsor),
+  targetMetAtMinimum:scenario(min).marginBps>=Number(input.targetMarginBps),
+  paymentAuthorized:false as const};
+}
