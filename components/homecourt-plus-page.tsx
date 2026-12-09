@@ -24,6 +24,26 @@ export function HomecourtPlusPage(){
         <p className="hc-plus-small">今のチームに所属したまま使えます。決済にはRBA IDでのログインが必要です。</p>
       </section>
 
+      <section className="hc-plus-tools section-pad" id="development-needs">
+        <div className="section-head"><div><p className="section-index">DEVELOPMENT PATH / YOUR NEEDS</p><h2>所属を変えずに、もう一つの育成環境を。</h2></div><p>今のチームで学ぶことを大切にしながら、自分に必要な課題と次の実践機会を選べる場所です。</p></div>
+        <div className="hc-plus-tool-grid">
+          <article><Target/><span>PLAYERS / 選手</span><h3>練習を試合につなげたい。</h3><p>自分のテーマを一つ選び、相手や仲間を見て判断する練習を試し、できた場面を振り返ります。</p></article>
+          <article><Users/><span>FAMILIES / 保護者</span><h3>成長をどう支えたらいい？</h3><p>出場機会、練習量、家庭での関わりや進路の考え方を、保護者向けガイドで整理します。</p></article>
+          <article><BookOpen/><span>COACHES / 指導者</span><h3>選手が考える練習を設計したい。</h3><p>練習の意図と観察点を学び、所属チームの現場で一つ試します。必要に応じて別契約のD-HUBも検討できます。</p></article>
+        </div>
+      </section>
+
+      <section className="hc-plus-method section-pad" id="court-to-court">
+        <div className="section-head"><div><p className="section-index">ONLINE → COURT → REVIEW</p><h2>オンラインで学ぶ。コートで試す。</h2></div><p>日々の練習と、全国のクリニックや実戦機会を、自分の課題でつなげます。</p></div>
+        <div className="hc-plus-method-grid">
+          <article><span>01</span><Target/><h3>課題を決める</h3><p>今週のテーマと、試してみることを記録します。</p></article>
+          <article><span>02</span><BookOpen/><h3>普段の練習へ</h3><p>ガイドを読み、今のチームで一つ試します。</p></article>
+          <article><span>03</span><CalendarDays/><h3>実践機会を探す</h3><p>クリニック・BACKBONE・大会などから目的に合う機会を検討できます。</p><Link href="/ja/opportunities">活動一覧を見る <ArrowRight size={16}/></Link></article>
+          <article><span>04</span><History/><h3>次につなげる</h3><p>気づいたことを月次レビューに残し、次のテーマを選びます。</p></article>
+        </div>
+        <p className="hc-plus-small">クリニックや大会などは月額会費に含まれない別プログラムです。参加費・対象・選考・開催状況は各案内でご確認ください。PLUSへの加入は一般参加の条件ではありません。個別動画添削・個別面談、出場・進学・海外参加の保証はありません。</p>
+      </section>
+
       <section className="hc-plus-method section-pad">
         <div className="section-head"><div><p className="section-index">WEEKLY LOOP</p><h2>毎週やることは、4つだけ。</h2></div><p>全部の機能を使う必要はありません。1週間に一つテーマを決め、必要な機能から使ってみましょう。</p></div>
         <div className="hc-plus-method-grid">
