@@ -66,6 +66,12 @@ jobs:
       - name: RTB verified checkout and billing policy unit tests
         run: node --experimental-strip-types --test tests/rtb-checkout-policy.test.mjs tests/rtb-billing-policy.test.mjs tests/rtb-pricing-catalog.test.mjs tests/rtb-sendai-day.test.mjs tests/rtb-private-invoice.test.mjs
 
+      - name: COMMAND CENTER reconciliation and missing-data regression
+        run: node --experimental-strip-types --test tests/command-center.test.mjs
+
+      - name: Development pathway and master protocol regression
+        run: node --test tests/development-pathway.test.mjs
+
       - name: HOME COURT Japanese + iPhone regression audit
         run: pnpm run audit:homecourt-ja
 
