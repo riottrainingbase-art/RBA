@@ -46,7 +46,7 @@ export default function AdvancedPaidServicesPage(){
   <p className={styles.kicker}>CONTINUOUS LEARNING × REAL COACHING</p>
   <h1>単発で終わらない、<br/><em>本当に続く育成を。</em></h1>
   <p className={styles.lead}>現在利用できる有料会員・訪問指導と、これから検討する個別サポートを、料金・提供範囲・申込状態まで分けてご案内します。</p>
-  <nav className={styles.pills} aria-label="ページ内の案内"><a href="#memberships">月額会員・企業広告</a><a href="#visits">チーム訪問</a><a href="#new-programmes">個別支援の新提案</a><a href="#faq">よくある質問</a></nav>
+  <nav className={styles.pills} aria-label="ページ内の案内"><a href="#memberships">月額会員・企業広告</a><a href="#visits">チーム訪問</a><a href="#new-programmes">個別支援の新提案</a><a href="#pilot">継続支援の進め方</a><a href="#faq">よくある質問</a></nav>
  </div></section>
  <section className={styles.section} id="memberships"><div className={styles.wrap}>
    <p className={styles.kicker}>01 / EXISTING PAID SERVICES</p><h2>すでにある有料サービスを、<br/>きちんと使い切る。</h2>
@@ -67,7 +67,7 @@ export default function AdvancedPaidServicesPage(){
  <section className={styles.section} id="new-programmes"><div className={styles.wrap}>
    <p className={styles.kicker}>03 / CONCEPTS FOR CUSTOM PAID SUPPORT</p><h2>新しい有料サービスは、<br/>まず相談から設計する。</h2>
    <p className={styles.intro}>以下は企画・個別見積段階のサービス案です。料金・提供日時・担当人数は未確定です。フォーム提出だけで契約や課金、指導枠の確保は発生しません。</p>
-   <div className={styles.proposalGrid}>{proposals.map(item=><article key={item.id} className={styles.proposal}>
+   <div className={styles.proposalGrid}>{proposals.map(item=><article key={item.id} id={item.id} className={styles.proposal}>
      <div className={styles.cardTop}><span>{item.code}</span><b>個別見積・相談のみ</b></div>
      <h3>{item.title}</h3><p className={styles.label}>{item.tag}</p><p>{item.body}</p>
      <p className={styles.term}>{item.term}</p><h4>相談時に整理する内容</h4><ol>{item.flow.map(s=><li key={s}>{s}</li>)}</ol>
@@ -76,8 +76,20 @@ export default function AdvancedPaidServicesPage(){
    </article>)}</div>
    <div className={styles.notice}><strong>最初に費用は発生しません。</strong><p>問い合わせ→提供可能な体制の確認→正式見積→契約条件への同意→必要に応じて決済案内の順に進めます。新プランの自動課金・決済リンクは公開していません。</p></div>
  </div></section>
+ <section className={styles.section} id="pilot"><div className={styles.wrap}>
+   <p className={styles.kicker}>04 / DEVELOPMENT PARTNERSHIP</p><h2>変化を確認できる、<br/>約90日の継続支援モデル。</h2>
+   <p className={styles.intro}>クラブ・学校・地域主催者向けの個別見積モデルです。以下の期間・成果物は設計例であり、料金・実施回数・納品物・担当者を契約で合意してから提供します。</p>
+   <div className={styles.proposalGrid}>{[
+     {title:"開始前｜目的と条件を共有",detail:"対象年代、本人の意思、現場責任者、施設・保険・安全管理、費用の範囲を確認。",output:"合意した課題・練習テーマ・観察方法・実施計画"},
+     {title:"1か月目｜現場で試す",detail:"選手が見て選ぶ機会を確保する練習設計。チーム指導者に進め方と観察点を共有。",output:"練習設計例・指導者向け引継ぎメモ"},
+     {title:"2か月目｜日常へ戻す",detail:"所属チームの練習で試し、機会・判断・振り返りの記録から調整する。",output:"現場担当者との振り返り・次の改善案"},
+     {title:"3か月目｜確認して選ぶ",detail:"開始時の課題を再確認。継続・変更・終了を双方で判断。",output:"実施内容と観察結果の報告・次の選択肢"}
+   ].map(x=><article key={x.title} className={styles.proposal}><h3>{x.title}</h3><p>{x.detail}</p><h4>成果物の例</h4><p>{x.output}</p></article>)}</div>
+   <div className={styles.notice}><strong>育成成果を保証するのではなく、確認できる取り組みを残す。</strong><p>出場機会は主催者・チームの責任範囲で確認し、競技力の数値改善や選抜・進学の結果は保証しません。未成年の映像・個人情報は同意・目的・保存期間・閲覧権限を確認するまで収集しません。RBAと地域側の役割、費用、責任、解約条件は書面で定めます。</p></div>
+   <div className={styles.pair}><a className={styles.action} href="/ja/team-development" data-growth-id="advanced-pilot-team-model">既存のチーム支援モデルを見る →</a><a className={styles.plain} href="/ja/clinic-request" data-growth-id="advanced-pilot-enquiry">開催・継続支援の条件を相談する →</a></div>
+ </div></section>
  <section className={styles.alt} id="faq"><div className={styles.wrap}>
-  <p className={styles.kicker}>04 / BEFORE YOU PAY</p><h2>購入前によくある質問</h2>
+  <p className={styles.kicker}>05 / BEFORE YOU PAY</p><h2>購入前によくある質問</h2>
   <div className={styles.faq}>{faq.map(x=><details key={x.q}><summary>{x.q}</summary><p>{x.a}</p></details>)}</div>
   <p className={styles.small}>新しい提案を含め、通信販売で有料申込を行う場合は、提供量・対価・支払時期・提供時期・取消条件・申込期間等を最終確認画面で表示する必要があります。個別見積を経るサービスでも、成立前に必要事項を文書化します。</p>
  </div></section>
