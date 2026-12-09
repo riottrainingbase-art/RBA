@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import {archiveClosedIyibsPost,isIyibsArchiveHref,iyibsArchiveSlug} from "../lib/overseas-archive.ts";
 import { readFileSync } from "node:fs";
 import { isOverseasEnquiryOpen, prepareOverseasEnquiry, overseasProgrammeState } from "../lib/overseas-enquiry.ts";
 const read=p=>readFileSync(new URL("../"+p,import.meta.url),"utf8");
@@ -76,4 +77,22 @@ test("priority outbound candidates are distinct from regional generic enquiries"
  assert.ok(c.includes("2027年8月2〜8日（候補）"));
  assert.ok(c.includes("総費用、宿泊、取消条件は確認中"));
  assert.ok(c.includes("安全管理、総額は未確定"));
+});
+
+test("closed IYIBS public article and summaries cannot advertise stale fees or registrations",()=>{
+ const original={slug:iyibsArchiveSlug,locale:"ja",title:"無料参加意向受付中",standfirst:"238,000円",sections:[{heading:"申込",paragraphs:["248,000円 https://form.jotform.com/263207310187047"]}],source_references:[{url:"https://form.jotform.com/263207310187047"}],hero_image_url:"/old-recruitment-poster.png",cta_title:"申し込む"};
+ for(const locale of ["ja","en","zh-tw","ko"]){
+  const archived=archiveClosedIyibsPost({...original,locale});
+  assert.notEqual(archived.title,original.title);
+  assert.equal(archived.hero_image_url,null);
+  assert.deepEqual(archived.source_references,[]);
+  assert.doesNotMatch(JSON.stringify(archived),/238,000|248,000|263207310187047|無料参加意向受付中|old-recruitment-poster/);
+ }
+ assert.equal(original.title,"無料参加意向受付中");
+ const other={...original,slug:"other-article"};
+ assert.equal(archiveClosedIyibsPost(other),other);
+ for(const prefix of ["","/ja","/ko","/zh-tw"])assert.ok(isIyibsArchiveHref(prefix+"/journal/"+iyibsArchiveSlug));
+ assert.equal(isIyibsArchiveHref("/ja/journal/other"),false);
+ assert.match(read("lib/public-content.ts"),/archiveClosedIyibsPost\(post\)/);
+ assert.match(read("lib/public-content.ts"),/isIyibsArchiveHref\(update.href\)/);
 });
