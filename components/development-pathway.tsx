@@ -39,7 +39,7 @@ export function DevelopmentPathway() {
           </div>
           <aside className={styles.evidence}><h4>何を振り返るか</h4><p>{current.proof}</p><h4>費用・契約</h4><p>{current.fee}</p></aside>
         </div>
-        <p className={styles.note}>この案内は選択内容を保存・送信しません。リンク先では正式な利用条件をご確認ください。相談やページ閲覧だけで、契約・課金・参加枠の確保は発生しません。</p>
+        <p className={styles.note}>選択するだけでは内容を保存・送信しません。リンクのクリックは既存の匿名CTA計測対象です。リンク先では正式な利用条件をご確認ください。相談やページ閲覧だけで、契約・課金・参加枠の確保は発生しません。</p>
       </div>
     </section>
   );
