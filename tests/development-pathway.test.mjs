@@ -27,3 +27,21 @@ test("pilot is a conditional service model, with no outcomes or collection guara
  for(const marker of ["個別見積モデル","契約で合意してから提供","選抜・進学の結果は保証しません","閲覧権限","解約条件"])assert.ok(advanced.includes(marker),marker);
  assert.ok(advanced.includes("新プランの自動課金・決済リンクは公開していません。"));
 });
+
+test("existing team model and 90-day option are mutually discoverable",()=>{
+ const domestic=read("components/domestic-growth.tsx");
+ assert.ok(domestic.includes('href="/ja/services/advanced#pilot"'));
+ assert.ok(domestic.includes("3回の訪問が必須ではなく"));
+ assert.ok(advanced.includes('href="/ja/team-development"'));
+ assert.ok(advanced.includes('href="/ja/family-basketball"'));
+});
+test("pathway does not duplicate mutable prices or suggest duplicate subscription",()=>{
+ for(const price of ["3,300円","33,000円","11,000円"])assert.ok(!source.includes(price),price);
+ assert.ok(advanced.includes("既存契約の再決済は不要です"));
+ assert.ok(!advanced.includes("Stripe会員とは別サービスです"));
+ assert.ok(source.includes("固定CTA識別子"));
+});
+test("growth addendum preserves current operational and release gates",()=>{
+ const doc=read("docs/master-protocol-growth-addendum-2026-12-09.md");
+ for(const phrase of ["原本を置換しない","二重計上しない","強制マージを禁止","毎時決済受付照合との担当分離","代表の公開承認","本番公開 | HOLD"])assert.ok(doc.includes(phrase),phrase);
+});
