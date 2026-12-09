@@ -57,3 +57,19 @@ test("BACKBONE connects learning themes to existing growth tools without new int
  const plus=read("components/homecourt-plus-page.tsx");
  assert.ok(plus.includes("得点や順位で子どもを比較するためではなく"));
 });
+
+test("PLUS positions existing learning tools around customer needs and optional court practice",()=>{
+ const plus=read("components/homecourt-plus-page.tsx");
+ const start=plus.indexOf('id="development-needs"');
+ const end=plus.indexOf('<section className="hc-plus-method section-pad">',start);
+ assert.ok(start>=0&&end>start);
+ const section=plus.slice(start,end);
+ for(const phrase of ["PLAYERS / 選手","FAMILIES / 保護者","COACHES / 指導者","別契約のD-HUB","/ja/opportunities","月額会費に含まれない別プログラム","加入は一般参加の条件ではありません","個別動画添削・個別面談","保証はありません"])assert.ok(section.includes(phrase),phrase);
+ for(const forbidden of ["stripe.com","/api/checkout","<form","localStorage","sessionStorage"])assert.ok(!section.includes(forbidden),forbidden);
+ for(const phrase of ["¥3,300","税込・月額","解約後も利用期間までは使えます","/ja/my-homecourt/app/plus"])assert.ok(plus.includes(phrase),phrase);
+ assert.ok(read("app/ja/opportunities/page.tsx"));
+});
+test("continuous-development protocol is additive, bounded and preserves release holds",()=>{
+ const doc=read("docs/master-protocol-growth-addendum-2026-12-09.md");
+ for(const phrase of ["凍結を解除しない","非会員の締め出し","無制限対応を約束しない","月額2,000円（税別）は検討用仮説","有効有料会員100/300/500/1,000名","未取得の数値をゼロにしない","CD-06","公開HOLD"])assert.ok(doc.includes(phrase),phrase);
+});
