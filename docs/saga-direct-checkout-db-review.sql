@@ -57,8 +57,7 @@ begin
  -- Expired or failed checkout is not cancellation. Only documented release frees a hold.
  if exists(select 1 from public.saga_winter_applications where identity_hash=p_identity and slots && expected and release_approved_at is null)
  or exists(select 1 from public.saga_winter_legacy_holds where identity_hash=p_identity and slots && expected and release_approved_at is null) then return null; end if;
- if ((select count(*) from public.saga_winter_applications where plan=p_plan and release_approved_at is null)
- + (select count(*) from public.saga_winter_legacy_holds where plan=p_plan and release_approved_at is null))>=5 then return null; end if;
+ -- Direct checkout uses shared slot capacity only; legacy hosted-link quotas must remain until retired.
  foreach slot in array expected loop
   if ((select count(*) from public.saga_winter_applications where slot=any(slots) and release_approved_at is null)
   + (select count(*) from public.saga_winter_legacy_holds where slot=any(slots) and release_approved_at is null))>=25 then return null; end if;

@@ -22,11 +22,12 @@ begin
  for i in 2..4 loop
   if public.reserve_saga_winter_direct('ci-'||i,'am',array['28am'],'Synthetic','ci@example.invalid','0000000000','Synthetic','小6',5500,cap) is null then raise exception 'valid capacity rejected'; end if;
  end loop;
- if public.reserve_saga_winter_direct('ci-6','am',array['28am'],'Synthetic','ci@example.invalid','0000000000','Synthetic','小6',5500,cap) is not null then raise exception 'plan cap exceeded'; end if;
+ if public.reserve_saga_winter_direct('ci-6','am',array['28am'],'Synthetic','ci@example.invalid','0000000000','Synthetic','小6',5500,cap) is null then raise exception 'obsolete five-per-plan cap still enforced'; end if;
  -- Unknown-plan holds still consume every affected slot.
- for i in 1..20 loop
+ for i in 1..18 loop
   insert into public.saga_winter_legacy_holds(source_ref,slots) values('ci-other-'||i,array['28am']);
  end loop;
+ if public.reserve_saga_winter_direct('ci-last','full',array['28am','28pm','28eve'],'Synthetic','ci@example.invalid','0000000000','Synthetic','小6',12100,cap) is null then raise exception '25th shared slot should be available'; end if;
  if public.reserve_saga_winter_direct('ci-over','full',array['28am','28pm','28eve'],'Synthetic','ci@example.invalid','0000000000','Synthetic','小6',12100,cap) is not null then raise exception 'shared slot cap exceeded'; end if;
  if public.reserve_saga_winter_direct('ci-sibling','day2am',array['29am'],'Synthetic','ci@example.invalid','0000000000','Synthetic','小6',5500,cap) is null then raise exception 'unrelated slot incorrectly blocked'; end if;
  -- Post-payment outbox is idempotent, and a refund blocks unsent notices.
