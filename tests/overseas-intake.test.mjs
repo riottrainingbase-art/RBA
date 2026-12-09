@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {validateOverseasIntake,reviewOverseasQuote,overseasConsentVersion} from "../lib/overseas-intake.ts";
+import {validateOverseasIntake,reviewOverseasQuote,reviewOverseasEconomics,overseasConsentVersion} from "../lib/overseas-intake.ts";
 const v={programme:"penang-camp-planning",role:"guardian",age:"U12",count:2,month:"2027-07",locale:"ja",adultConfirmed:true,alreadyEnquired:false,consentVersion:overseasConsentVersion};
 test("native intake validates minimal fields and rejects closed programme, PII fields and duplicates",()=>{
  assert.ok(validateOverseasIntake(v));
@@ -14,3 +14,28 @@ test("quote review fails closed if any evidence is missing; rounds half in yen o
 });
 
 test("closed Malaysia winter and IYIBS are never native intake or quote eligible",()=>{for(const programme of ["malaysia-winter-2026","korea-iyibs-2027"])assert.equal(validateOverseasIntake({...v,programme}),null);});
+
+const economics={programme:"china-haikou-2027",minimum:10,capacity:15,plannedPlayers:12,rbaFeeJpy:66000,fixedCostsJpy:0,staffCostsJpy:150000,staffTravelJpy:100000,variableCostPerPlayerJpy:5000,contingencyJpy:50000,receivedSponsorJpy:0,verifiedNetRbaReceiptsJpy:0,paymentFeeBps:360,targetMarginBps:4000};
+test("overseas economics: minimum, target and capacity, cash coverage and no authorization",()=>{
+ const out=reviewOverseasEconomics(economics);
+ assert.equal(out.calculable,true);
+ assert.deepEqual(out.rows.map(r=>r.players),[10,12,15]);
+ assert.equal(out.planned.rbaServiceRevenueJpy,792000);
+ assert.equal(out.planned.costJpy,360000);
+ assert.equal(out.planned.processingJpy,28512);
+ assert.equal(out.planned.profitJpy,403488);
+ assert.equal(out.planned.depositPerPlayerJpy,33000);
+ assert.equal(out.cashCoverageGapJpy,360000);
+ assert.equal(out.paymentAuthorized,false);
+});
+test("unknown costs or cash cannot silently become zero and closed programmes cannot be evaluated",()=>{
+ for(const patch of [{staffTravelJpy:null},{verifiedNetRbaReceiptsJpy:null},{receivedSponsorJpy:null},{plannedPlayers:9},{paymentFeeBps:7000},{programme:"malaysia-winter-2026"}]){
+ assert.equal(reviewOverseasEconomics({...economics,...patch}).calculable,false);
+ }
+});
+test("cash coverage uses reconciled net receipts and banked sponsorship only",()=>{
+ const out=reviewOverseasEconomics({...economics,verifiedNetRbaReceiptsJpy:200000,receivedSponsorJpy:50000});
+ assert.equal(out.cashCoverageGapJpy,110000);
+ assert.equal(out.planned.totalRevenueJpy,842000);
+ assert.equal(out.paymentAuthorized,false);
+});
