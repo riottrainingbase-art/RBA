@@ -18,9 +18,13 @@ const forms = {
 function Panel({ children }: { children: ReactNode }) {
   return <article className={styles.panel}>{children}</article>;
 }
-export function RizehopeTeamHub({ locale, now = Date.now() }: { locale: Locale; now?: number }) {
+// Server-rendered request status, consistent with the existing festival landing page.
+function registrationStatus(now = Date.now()) {
+  return { open: now < Date.parse("2027-02-27T00:00:00+09:00") };
+}
+export function RizehopeTeamHub({ locale }: { locale: Locale }) {
   const ja = locale === "ja";
-  const open = now < Date.parse("2027-02-27T00:00:00+09:00");
+  const { open } = registrationStatus();
   return <div className={styles.event} lang={locale}>
     <header className={styles.hero}>
       <Image src="/rba-logo-original.jpg" alt="Riot Basketball Academy" width={76} height={76} style={{objectFit:"contain",borderRadius:4}}/>
@@ -29,7 +33,7 @@ export function RizehopeTeamHub({ locale, now = Date.now() }: { locale: Locale; 
       <p className={styles.date}>{ja?"2027年2月27日（土）・28日（日）":"27–28 February 2027"}</p>
       <p className={styles.meta}>{ja?"宮城県柴田町総合体育館｜U12国際育成交流":"Shibata Town Gymnasium, Miyagi, Japan · U12 youth exchange"}</p>
       <a className={styles.secondary} href={ja?en+"/teams":jp+"/teams"}>{ja?"English":"日本語"}</a>
-      {open && <a className={styles.primary} href={ja?"#join":en+"#next"}>{ja?"参加方法を見る":"Explore participation"}</a>}
+      {open && <a className={styles.primary} href="#join">{ja?"参加方法を見る":"Explore participation"}</a>}
     </header>
     <nav className={styles.nav} aria-label={ja?"大会ナビゲーション":"Event navigation"}>
       <a href="#teams">{ja?"出場チーム":"Teams"}</a>
