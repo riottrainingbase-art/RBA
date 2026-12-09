@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { AkitaRizehopePathway } from "@/components/akita-rizehope-pathway";
 import { GreamAnnualPlan } from "@/components/gream-annual-plan";
 import { ShizugawaCampReport } from "@/components/shizugawa-camp-report";
 import { GreamRegionalPage } from "@/components/gream-regional-page";
@@ -48,6 +49,7 @@ export default function Page(){return <GreamRegionalPage
  note="チーム登録・運営主体・練習施設・参加費等の条件は、現地側と確認してから正式案内します。企業協賛も相談段階では料金・契約・決済は発生しません。"
  otherRegionHref="/ja/gream-sendai"
  >
+  <AkitaRizehopePathway/>
   <section id="akita-u15-results-2026" aria-labelledby="akita-u15-results-heading" style={{ background: "#f4f6f7", borderBottom: "1px solid #dce2e4", padding: "clamp(40px,6vw,76px) max(20px,6vw)" }}>
     <div style={{ maxWidth: 1120, margin: "0 auto" }}>
       <p style={{ color: "#526169", fontSize: 12, fontWeight: 900, letterSpacing: 2, margin: "0 0 12px" }}>

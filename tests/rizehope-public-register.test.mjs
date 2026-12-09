@@ -34,3 +34,14 @@ test("both English parent-page application links honor the existing cutoff",()=>
  assert.equal(links.length,2);
  assert.ok(links.every(line=>line.trimStart().startsWith("{open&&<a")));
 });
+
+test("Akita conversion uses only the existing free UNITED form and keeps unconfirmed camp separate",()=>{
+ const source=readFileSync(new URL("../components/akita-rizehope-pathway.tsx",import.meta.url),"utf8");
+ assert.ok(source.includes("263243952545057"));
+ assert.ok(source.includes("24,800円") && source.includes("12,400円") && source.includes("小学6年生"));
+ assert.ok(source.includes("現在はキャンプの正式募集・決済を行っていません"));
+ assert.ok(source.includes("キャンプ参加は大会の出場条件ではなく"));
+ assert.ok(source.includes("if (!open) return null"));
+ assert.ok(source.includes("保証しません"));
+ assert.ok(!source.includes("buy.stripe.com"));
+});
