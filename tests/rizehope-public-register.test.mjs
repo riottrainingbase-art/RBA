@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
 import {publicRegister, registrationOpen, REGISTER_MAX_AGE_MS} from "../lib/rizehope-public-register.ts";
 const now = Date.parse("2026-12-10T01:05:00+09:00");
 const team = {key:"public-team-1",name:"Example fixture club",country:"Japan",region:"Miyagi",accepted:true,publicationApproved:true,withdrawn:false};
@@ -25,4 +26,11 @@ test("existing JST intake deadline is exclusive",()=>{
  const cutoff=Date.parse("2027-02-27T00:00:00+09:00");
  assert.equal(registrationOpen(cutoff-1),true);assert.equal(registrationOpen(cutoff),false);
  assert.equal(registrationOpen(NaN),false);
+});
+
+test("both English parent-page application links honor the existing cutoff",()=>{
+ const source=readFileSync(new URL("../app/international/rizehope-japan-2027/page.tsx",import.meta.url),"utf8");
+ const links=source.split("\n").filter(line=>line.includes('<a href="https://form.jotform.com/263325036938057"'));
+ assert.equal(links.length,2);
+ assert.ok(links.every(line=>line.trimStart().startsWith("{open&&<a")));
 });
