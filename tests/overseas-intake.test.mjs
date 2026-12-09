@@ -10,7 +10,7 @@ test("quote review fails closed if any evidence is missing; rounds half in yen o
  const q={programme:v.programme,approved:true,host:true,dates:true,venue:true,eligibility:true,capacity:true,supervision:true,safeguarding:true,emergency:true,insurance:true,travelContract:true,writtenTerms:true,consent:true,existingPaymentsReconciled:true,quoteVersion:"fixture",totalJpy:50001};
  assert.deepEqual(reviewOverseasQuote(q),{eligible:true,totalJpy:50001,depositJpy:25001,balanceJpy:25000,quoteVersion:"fixture"});
  for(const k of Object.keys(q).filter(k=>typeof q[k]==="boolean"))assert.equal(reviewOverseasQuote({...q,[k]:false}).eligible,false,k);
- for(const p of [{programme:"korea-iyibs-2027"},{programme:"other-overseas-enquiry"},{programme:"europe-development"},{totalJpy:0},{totalJpy:1.5},{quoteVersion:""}])assert.equal(reviewOverseasQuote({...q,...p}).eligible,false);
+ for(const p of [{programme:"korea-iyibs-2027"},{programme:"other-overseas-enquiry"},{programme:"europe-development"},{totalJpy:0},{totalJpy:1},{totalJpy:1.5},{quoteVersion:""}])assert.equal(reviewOverseasQuote({...q,...p}).eligible,false);
 });
 
 test("closed Malaysia winter and IYIBS are never native intake or quote eligible",()=>{for(const programme of ["malaysia-winter-2026","korea-iyibs-2027"])assert.equal(validateOverseasIntake({...v,programme}),null);});
@@ -38,4 +38,13 @@ test("cash coverage uses reconciled net receipts and banked sponsorship only",()
  assert.equal(out.cashCoverageGapJpy,110000);
  assert.equal(out.planned.totalRevenueJpy,842000);
  assert.equal(out.paymentAuthorized,false);
+});
+
+test("generic enquiries are not eligible for a revenue quote, and fee rounding preserves target",()=>{
+ assert.equal(reviewOverseasEconomics({...economics,programme:"other-overseas-enquiry"}).calculable,false);
+ const out=reviewOverseasEconomics({...economics,plannedPlayers:10,paymentFeeBps:361,targetMarginBps:4000});
+ assert.equal(out.calculable,true);
+ const recalculated=reviewOverseasEconomics({...economics,plannedPlayers:10,paymentFeeBps:361,targetMarginBps:4000,rbaFeeJpy:out.planned.minimumPriceJpy});
+ assert.equal(recalculated.calculable,true);
+ assert.ok(recalculated.planned.marginBps>=4000);
 });
