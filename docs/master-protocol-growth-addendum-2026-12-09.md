@@ -52,3 +52,6 @@
 | 地域/国際連携 | 既存PRの統合待ち | 契約・役割・多言語・公開ゲート |
 | COMMAND CENTER | #678の統合待ち | 認可、実データ検算、全経路照合 |
 | 本番公開 | HOLD | 最新headの全検証・明示承認 |
+
+## H. RIZEHOPE GLOBAL FESTIVAL SYSTEM
+RIZEHOPEの営業・公開・協賛・申込・決済・運営・精算・継続育成は [2026-12-10 RIZEHOPE統合追補](./master-protocol-rizehope-global-festival-2026-12-10.md) に従う。原本の料金・個別承認・役割分担を維持し、コード・検証・本番稼働を区別する。既存の前金・返金条件を変更しない。
