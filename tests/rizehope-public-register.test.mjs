@@ -1,0 +1,28 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {publicRegister, registrationOpen, REGISTER_MAX_AGE_MS} from "../lib/rizehope-public-register.ts";
+const now = Date.parse("2026-12-10T01:05:00+09:00");
+const team = {key:"public-team-1",name:"Example fixture club",country:"Japan",region:"Miyagi",accepted:true,publicationApproved:true,withdrawn:false};
+const snapshot = {checkedAt:new Date(now).toISOString(),maxTeams:10,reviewing:2,accepted:1,teams:[team]};
+test("accepted + permission only; private fields never projected",()=>{
+ const r=publicRegister({...snapshot,teams:[{...team,guardianEmail:"fixture@example.invalid"}]},now);
+ assert.deepEqual(r.teams,[{name:team.name,country:team.country,region:team.region}]);
+ for(const change of [{accepted:false},{publicationApproved:false},{withdrawn:true},{key:""}])
+   assert.equal(publicRegister({...snapshot,teams:[{...team,...change}]},now).teams.length,0);
+});
+test("stale, future, invalid and contradictory counts are withheld",()=>{
+ for(const n of [now-1,now+REGISTER_MAX_AGE_MS+1,NaN]) {
+   const r=publicRegister(snapshot,n); assert.equal(r.counts,null); assert.equal(r.teams.length,0);
+ }
+ for(const s of [{...snapshot,accepted:-1},{...snapshot,maxTeams:11},{...snapshot,reviewing:10}])
+   assert.equal(publicRegister(s,now).counts,null);
+ assert.equal(publicRegister({...snapshot,accepted:0},now).teams.length,0);
+});
+test("duplicate keys and contradictory rows fail closed",()=>{
+ assert.equal(publicRegister({...snapshot,teams:[team,{...team,withdrawn:true}]},now).teams.length,0);
+});
+test("existing JST intake deadline is exclusive",()=>{
+ const cutoff=Date.parse("2027-02-27T00:00:00+09:00");
+ assert.equal(registrationOpen(cutoff-1),true);assert.equal(registrationOpen(cutoff),false);
+ assert.equal(registrationOpen(NaN),false);
+});
