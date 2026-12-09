@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 const INQUIRY="https://form.jotform.com/263261461105044";
 const existing = [
   { id:"homecourt", label:"継続会員", title:"RBA HOMECOURT", price:"月額 3,300円", target:"選手・保護者・指導者", focus:"今のチームに所属したまま、育成情報を学び、自分の成長を記録できるサービスです。", included:["RBA IDでMY HOME COURTを利用","目標・振り返り・次の活動を探すための育成環境","有料契約はStripeの明示的な申込後に開始"], excludes:"D-HUBの有料カリキュラム、スクール・クリニック参加費、個別指導は自動的に含まれません。", href:"/ja/home-court", cta:"HOMECOURTの正式条件を見る", pay:"Stripeの月額契約。無料のRBA IDとは別です。" },
-  { id:"coaches", label:"継続会員", title:"D-HUB COACH LAB", price:"月額 3,300円", target:"現場で指導しているコーチ", focus:"48週の指導カリキュラムを軸に、学ぶ→試す→振り返る流れを継続。", included:["公開済み48レッスンのカリキュラムへの会員専用アクセス","実践課題、進捗記録、指導者同士で学ぶ機会","RBA IDでログインし利用権限を確認"], excludes:"代表による1対1面談、録画講習の別販売商品、訪問指導は自動的に含まれません。", href:"/ja/d-hub", cta:"COACH LABの正式案内を見る", pay:"既存のSquare月額契約を確認。Stripe会員とは別サービスです。" },
+  { id:"coaches", label:"継続会員", title:"D-HUB COACH LAB", price:"月額 3,300円", target:"現場で指導しているコーチ", focus:"48週の指導カリキュラムを軸に、学ぶ→試す→振り返る流れを継続。", included:["公開済み48レッスンのカリキュラムへの会員専用アクセス","実践課題、進捗記録、指導者同士で学ぶ機会","RBA IDでログインし利用権限を確認"], excludes:"代表による1対1面談、録画講習の別販売商品、訪問指導は自動的に含まれません。", href:"/ja/d-hub", cta:"COACH LABの正式案内を見る", pay:"すでにSquare等で契約中の方は既存の利用権限を確認してください。新規申込の正式条件はD-HUBの案内を優先し、既存契約の再決済は不要です。" },
   { id:"players", label:"継続会員", title:"D-HUB PLAYERS", price:"月額 3,300円", target:"選手と保護者", focus:"選手の課題を整理し、実践・試合経験・振り返りにつなぐ会員プログラム。", included:["会員向け育成モジュール、課題・進捗の記録","学習記事や振り返りにつながる選手向けページ","年齢と利用権限に応じたRBA IDでのアクセス"], excludes:"オンライン個人指導、動画解析、診断行為、遠征参加権は料金に含みません。", href:"/ja/d-hub/players", cta:"PLAYERSの正式案内を見る", pay:"既存会員やGREAM所属選手は、利用権限を確認してから新規決済を判断してください。" },
   { id:"advertising", label:"継続契約", title:"RBA企業広告", price:"月額 11,000円（税込）", target:"地域企業・法人", focus:"RBA公式サイトでの企業紹介と月次活動レポートを通じた広告掲載。", included:["社名・公式URL・許諾済みロゴと紹介文の掲載","月次活動・掲載状況の共通レポート","Stripeの請求・更新・解約管理"], excludes:"冠協賛、独占権、ウェア掲出、個別SNS投稿、成果保証は契約に含まれません。", href:"/ja/support", cta:"企業広告の契約条件を見る", pay:"既存の広告契約がある企業は、重複して申し込まないでください。" },
 ] as const;
@@ -94,8 +94,8 @@ export default function AdvancedPaidServicesPage(){
   <p className={styles.small}>新しい提案を含め、通信販売で有料申込を行う場合は、提供量・対価・支払時期・提供時期・取消条件・申込期間等を最終確認画面で表示する必要があります。個別見積を経るサービスでも、成立前に必要事項を文書化します。</p>
  </div></section>
  <section className={styles.bottom}><div className={styles.wrap}>
- <p className={styles.kicker}>MAKE THE NEXT STEP CLEAR</p><h2>いま必要な支援から。</h2><p>新しいサービスは準備できる範囲から個別に設計します。既存サービスへの申込と、新しい個別支援の無料相談は別の窓口です。</p>
- <div className={styles.pair}><a className={styles.action} href={INQUIRY} data-growth-id="advanced-bottom-inquiry" target="_blank" rel="noopener noreferrer">新サービスについて無料相談 ↗</a><a className={styles.plain} href="/ja/services">既存サービス一覧へ戻る →</a></div>
+ <p className={styles.kicker}>MAKE THE NEXT STEP CLEAR</p><h2>いま必要な支援から。</h2><p>新しいサービスは準備できる範囲から個別に設計します。企業の親子向け企画は、既存の専用案内からも相談できます。既存サービスへの申込と、新しい個別支援の無料相談は別の窓口です。</p>
+ <div className={styles.pair}><a className={styles.action} href={INQUIRY} data-growth-id="advanced-bottom-inquiry" target="_blank" rel="noopener noreferrer">新サービスについて無料相談 ↗</a><a className={styles.plain} href="/ja/services">既存サービス一覧へ戻る →</a><a className={styles.plain} href="/ja/family-basketball" data-growth-id="advanced-family-corporate">企業・団体の親子企画を見る →</a></div>
  <p className={styles.small}>主催・指導・コーチングの実施可能性、動画等の権利、未成年者の安全管理は受注前に確認します。相談フォームにカード番号や未成年の健康情報を入力しないでください。</p>
  </div></section>
  </main></SiteFrame>;
