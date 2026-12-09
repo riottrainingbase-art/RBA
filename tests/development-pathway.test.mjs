@@ -45,3 +45,15 @@ test("growth addendum preserves current operational and release gates",()=>{
  const doc=read("docs/master-protocol-growth-addendum-2026-12-09.md");
  for(const phrase of ["原本を置換しない","二重計上しない","強制マージを禁止","毎時決済受付照合との担当分離","代表の公開承認","本番公開 | HOLD"])assert.ok(doc.includes(phrase),phrase);
 });
+
+test("BACKBONE connects learning themes to existing growth tools without new intake",()=>{
+ const b=read("app/backbone/backbone-experience.tsx");
+ const start=b.indexOf('id="development-cycle"');
+ const end=b.indexOf('id="next-chiba"',start);
+ assert.ok(start>=0&&end>start);
+ const section=b.slice(start,end);
+ for(const marker of ["PERCEPTION","DECISION","ADVANTAGE","EXECUTION","COMPETITION","REFLECTION","/ja/development-projects","/ja/homecourt-plus","年間参加契約","公開ランキング"])assert.ok(section.includes(marker),marker);
+ for(const blocked of ["stripe.com","<form","localStorage","sessionStorage"])assert.ok(!section.includes(blocked),blocked);
+ const plus=read("components/homecourt-plus-page.tsx");
+ assert.ok(plus.includes("得点や順位で子どもを比較するためではなく"));
+});
