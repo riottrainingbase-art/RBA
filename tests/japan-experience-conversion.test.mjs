@@ -38,3 +38,20 @@ test("all four locales retain reciprocal canonical visit and business entry rout
  assert.match(read("components/japan-experience-landing.tsx"),/languagePage=\{mode==="visit"\?/);
  assert.match(read("app/sitemap.ts"),/const japanExperiencePages=locales/);
 });
+
+test("academy partnership uses four reciprocal official routes and consultation only",()=>{
+ const c=read("components/academy-partnership.tsx");
+ for(const [locale,prefix] of [["en",""],["ja","/ja"],["zh-tw","/zh-tw"],["ko","/ko"]]){
+  const p=read("app"+prefix+"/international/academy-partnership/page.tsx");
+  assert.ok(p.includes('academyMetadata("'+locale+'")'));
+  assert.ok(p.includes('locale="'+locale+'"'));
+ }
+ for(const age of ["U10","U12","U15"])assert.equal(c.split('["'+age+'"').length-1,4);
+ for(const token of ['en:origin+academyPartnershipPath("en")','ja:origin+academyPartnershipPath("ja")','"zh-Hant-TW":origin+academyPartnershipPath("zh-tw")','ko:origin+academyPartnershipPath("ko")','"x-default":origin+academyPartnershipPath("en")'])assert.ok(c.includes(token),token);
+ assert.ok(c.includes("mailto:riot.training.base@gmail.com"));
+ for(const blocked of ["buy.stripe.com","checkout.stripe.com","payment_intent","<form"])assert.ok(!c.includes(blocked),blocked);
+ assert.ok(read("components/international-platform.tsx").includes("<AcademyPartnershipLink locale={locale}/>"));
+ assert.ok(read("components/japan-experience-landing.tsx").includes('mode==="business"&&<AcademyPartnershipLink'));
+ assert.ok(read("app/sitemap.ts").includes("international/academy-partnership"));
+ assert.ok(read("audit/browser-release/check.mjs").includes("international/academy-partnership"));
+});
