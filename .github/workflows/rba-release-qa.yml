@@ -72,6 +72,9 @@ jobs:
       - name: Development pathway and master protocol regression
         run: node --test tests/development-pathway.test.mjs
 
+      - name: Regional partner and expired event regression
+        run: node --test tests/regional-club-network.test.mjs
+
       - name: HOME COURT Japanese + iPhone regression audit
         run: pnpm run audit:homecourt-ja
 
