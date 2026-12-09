@@ -136,6 +136,20 @@ export function HomecourtPlusPage(){
         </div>
       </section>
 
+      <section className="hc-plus-tools section-pad" id="next-action">
+        <div className="section-head"><div><p className="section-index">YOUR NEXT ACTION</p><h2>今の状況から、一つだけ始めよう。</h2></div><p>必要なサービスだけを選べます。すでに契約している方は再購入せず、既存のアカウントからご利用ください。</p></div>
+        <div className="hc-plus-tool-grid">
+          <article><Users/><h3>初めての方</h3><p>まず無料RBA IDの使い方を確認。カード登録や有料契約は不要です。</p><Link href="/ja/my-homecourt/guide">無料の始め方を見る <ArrowRight size={16}/></Link></article>
+          <article><Target/><h3>PLUSを利用中の方</h3><p>いつものアカウントで、今週のテーマと月次レビューを見直しましょう。</p><Link href="/ja/my-homecourt">MY HOME COURTへ <ArrowRight size={16}/></Link></article>
+          <article><CalendarDays/><h3>近くに開催がない方</h3><p>地域の開催希望を無料で伝えられます。登録だけでは開催・参加は確定しません。</p><Link href="/ja/clinic-interest">地域の開催希望について <ArrowRight size={16}/></Link></article>
+        </div>
+        <div className="hc-plus-tool-grid" aria-label="よくある質問">
+          <article><h3>チームを移籍する必要は？</h3><p>ありません。今の所属先の予定や参加ルールを確認しながら、必要な学びを取り入れてください。</p></article>
+          <article><h3>月額会費だけで遠征に行けますか？</h3><p>いいえ。遠征や大会の費用、選考、参加条件、旅行契約は各企画の正式案内に従います。</p></article>
+          <article><h3>上達や進路を約束してもらえますか？</h3><p>結果は保証しません。学習・実践・振り返りを支える教材とツールを提供します。個別指導の契約とは異なります。</p></article>
+        </div>
+      </section>
+
       <section className="hc-plus-terms section-pad">
         <div><Clock3/><span>MONTHLY</span><strong>月額3,300円</strong><p>月額制です。契約内容・カード変更・解約手続きはStripeの会員ページから行えます。</p></div>
         <div><ShieldCheck/><span>CANCEL</span><strong>解約後も利用期間までは使えます</strong><p>月途中で解約した場合の日割り返金はありません。反映に少し時間がかかる場合があります。</p></div>
