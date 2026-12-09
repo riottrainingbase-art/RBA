@@ -11,6 +11,7 @@ export type DevelopmentForecast = {
 };
 const safeCount=(x:unknown):x is number=>typeof x==="number"&&Number.isSafeInteger(x)&&x>=0&&x<=1_000_000;
 const safeBps=(x:unknown):x is number=>safeCount(x)&&x<=10000;
+const ceilBpsProduct=(...values:number[])=>Number((values.reduce((a,b)=>a*BigInt(b),BigInt(1))+BigInt(9999))/BigInt(10000));
 export function forecastDevelopment(input:DevelopmentForecast){
   const required=["openingMembers","monthlyNew","churnBps","monthlyFeeJpy","paymentFeeBps","monthlyFixedJpy","variableCostPerMemberJpy","supportUseBps","requestsPerUser","minutesPerRequest","monthlyPreparationMinutes","monthlyAvailableMinutes"] as const;
   const missing=required.filter(k=>!safeCount(input[k]));
@@ -21,13 +22,15 @@ export function forecastDevelopment(input:DevelopmentForecast){
     const lost=Math.min(members,Math.round(members*Number(input.churnBps)/10000));
     members=members-lost+Number(input.monthlyNew);
     const gross=members*Number(input.monthlyFeeJpy);
-    const fees=Math.ceil(gross*Number(input.paymentFeeBps)/10000);
+    const fees=ceilBpsProduct(gross,Number(input.paymentFeeBps));
     const cost=Number(input.monthlyFixedJpy)+members*Number(input.variableCostPerMemberJpy);
-    const supportMinutes=Math.ceil(members*Number(input.supportUseBps)*Number(input.requestsPerUser)*Number(input.minutesPerRequest)/10000)+Number(input.monthlyPreparationMinutes);
+    const supportMinutes=ceilBpsProduct(members,Number(input.supportUseBps),Number(input.requestsPerUser),Number(input.minutesPerRequest))+Number(input.monthlyPreparationMinutes);
     return {month:i+1,members,lost,grossJpy:gross,processingJpy:fees,costJpy:cost,contributionBeforeTaxAllocationJpy:gross-fees-cost,supportMinutes,capacityOk:supportMinutes<=Number(input.monthlyAvailableMinutes)};
   });
   if(months.some(m=>Object.values(m).some(v=>typeof v==="number"&&!Number.isSafeInteger(v))))return {calculable:false as const,missing:["unsafe arithmetic"]};
-  return {calculable:true as const,months,annualGrossJpy:months.reduce((a,m)=>a+m.grossJpy,0),capacityOk:months.every(m=>m.capacityOk),commercialAuthorization:false as const};
+  const annualGrossJpy=months.reduce((a,m)=>a+m.grossJpy,0);
+  if(!Number.isSafeInteger(annualGrossJpy))return {calculable:false as const,missing:["unsafe arithmetic"]};
+  return {calculable:true as const,months,annualGrossJpy,capacityOk:months.every(m=>m.capacityOk),commercialAuthorization:false as const};
 }
 /** Counts must describe the same eligible cohort, period and unique adult account/contract.
  * Unknown, zero denominator, or impossible counts do not produce a percentage. */
