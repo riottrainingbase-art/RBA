@@ -26,7 +26,7 @@ export const annualDevelopmentOutlook = [
 type PlanRow={month:string;date:string;title:string;area:string;state:string;calendarId?:string;note?:string};
 const domesticPlan:PlanRow[]=[
   {month:"1月",date:"1/23",title:"岩手・宮古クリニック",area:"東北",state:"候補",note:"施設調整中"},
-  {month:"1月",date:"1/24",title:"千葉育成リーグ",area:"関東",state:"調整中",calendarId:"chiba-development-league-2027"},
+  {month:"1月",date:"1/24",title:"千葉育成リーグ",area:"関東",state:"調整中",calendarId:"chiba-development-league-2027-01-24"},
   {month:"2月",date:"2/6–7",title:"東北育成合宿",area:"東北",state:"調整中",note:"志津川・代替会場を調整。新規受付は最新正式案内を確認"},
   {month:"2月",date:"2/14",title:"山形・新庄 ND CLINIC",area:"東北",state:"所属者限定",note:"ND所属選手向け。一般募集ではありません"},
   {month:"2月",date:"2/21",title:"BACKBONE CHIBA ROUND 1",area:"関東",state:"公式案内確認",calendarId:"backbone-chiba-2027"},
@@ -52,7 +52,7 @@ const globalPlan:PlanRow[]=[
   {month:"8月",date:"8/2–8",title:"米国・オハイオ育成研修",area:"米国",state:"見積中",note:"移動・引率・費用等を確認中"},
   {month:"通年",date:"時期調整",title:"中国 年間提携／豪州 双方向交流／マレーシア 継続連携",area:"国際連携",state:"構想"},
 ];
-const domesticNodes=[{label:"東北",x:223,y:88},{label:"関東",x:206,y:145},{label:"中部",x:160,y:178},{label:"関西",x:113,y:204},{label:"九州",x:58,y:245},{label:"沖縄",x:48,y:309}] as const;
+const domesticNodes=[{label:"東北",x:223,y:88},{label:"関東",x:206,y:145},{label:"中部",x:160,y:178},{label:"関西",x:113,y:204},{label:"九州",x:58,y:245},{label:"沖縄",x:48,y:295}] as const;
 const globalNodes=[{label:"中国",x:87,y:55},{label:"台湾",x:91,y:112},{label:"マレーシア",x:70,y:202},{label:"フィリピン",x:205,y:205},{label:"グアム",x:261,y:156},{label:"豪州",x:260,y:270},{label:"米国",x:280,y:40}] as const;
 function RegionDiagram({global=false}:{global?:boolean}){
   const nodes=global?globalNodes:domesticNodes;
@@ -75,7 +75,7 @@ function PlanBoard({global=false,events}:{global?:boolean;events:ReturnType<type
     <header className={styles.boardHeader}><p>{global?"INTERNATIONAL ACTIVITY PLAN":"JAPAN ANNUAL PLAN"} 2027</p><h3 id={global?"annual-global-title":"annual-domestic-title"}>{global?"海外・国際交流計画":"国内年間計画"}</h3><span>{global?rbaBrand.global:"地方をつなぐ。育成をつなぐ。"}</span></header>
     <div className={styles.boardLayout}><RegionDiagram global={global}/><div className={styles.timeline}>
       {months.map(month=><section className={styles.monthGroup} key={month}><h4>{month}</h4><ul>{rows.filter(r=>r.month===month).map(row=>{
-        const event=row.calendarId?events.find(e=>e.id===row.calendarId):row.title==="千葉育成リーグ"?events.find(e=>e.title[1].includes("育成リーグ")):undefined;
+        const event=row.calendarId?events.find(e=>e.id===row.calendarId):undefined;
         const state=event?(event.registrationClosed?"新規受付終了":event.status||row.state):row.calendarId?"最新案内確認":row.state;
         const tone=state.includes("決済受付中")?"open":state.includes("終了")?"closed":state.includes("調整")||state.includes("見積")?"review":"planned";
         return <li key={row.title}><div className={styles.eventLabel}><span className={styles.eventArea}>{row.area}</span><strong>{row.title}</strong>{row.note&&<small>{row.note}</small>}</div><div className={styles.eventMeta}><span>{row.date}</span><span className={styles.planStatus} data-tone={tone}>{state}</span>{event&&<a href={"#event-"+event.id}>正式案内</a>}</div></li>;
