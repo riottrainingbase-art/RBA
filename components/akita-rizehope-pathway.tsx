@@ -6,8 +6,8 @@ const event = "/ja/international/rizehope-japan-2027";
 const sponsor = "https://form.jotform.com/263222129730046";
 function currentOpen(now = Date.now()) { return registrationOpen(now); }
 
-export function AkitaRizehopePathway({ compact = false }: { compact?: boolean }) {
-  const open = currentOpen();
+export function AkitaRizehopePathway({ compact = false, now = Date.now() }: { compact?: boolean; now?: number }) {
+  const open = currentOpen(now);
   if (!open) return null;
   return <section id="akita-rizehope" className={styles.section} lang="ja" aria-labelledby="akita-rizehope-title">
     <div className={styles.panel}>
