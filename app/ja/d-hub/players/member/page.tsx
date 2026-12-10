@@ -1,3 +1,4 @@
+import { getDhubReportTime } from "@/lib/dhub-activity-summary";
 import { DhubMemberMomentum } from "@/components/dhub-member-momentum";
 import type {Metadata} from "next";
 import Link from "next/link";
@@ -94,7 +95,7 @@ export default async function Page(){
       <div className="dhub-player-status"><span>MEMBERSHIP</span><strong>ACCESS VERIFIED</strong><small>{grade} / {activeGreamTeam?activeGreamTeam.name+" 在籍特典（追加月額なし）":"D-HUB PLAYERS 利用権限確認済み"}</small></div>
     </section>
 
-    <DhubMemberMomentum program="players" activity={progressError || !prog || !mods ? null : prog.filter(row=>list.some(module=>module.id===row.module_id))} next={next && !done.has(next.id) ? {title:next.title,href:"/ja/d-hub/players/member/modules/"+next.module_order} : {title:"今の課題から選手教材を選ぶ",href:"/ja/d-hub/players/articles"}} />
+    <DhubMemberMomentum referenceTime={getDhubReportTime()} program="players" activity={progressError || !prog || !mods ? null : prog.filter(row=>list.some(module=>module.id===row.module_id))} next={next && !done.has(next.id) ? {title:next.title,href:"/ja/d-hub/players/member/modules/"+next.module_order} : {title:"今の課題から選手教材を選ぶ",href:"/ja/d-hub/players/articles"}} />
 
     <section className="dhub-player-home-actions section-pad">
       <Link href="/ja/d-hub/players/member/toolkit">
