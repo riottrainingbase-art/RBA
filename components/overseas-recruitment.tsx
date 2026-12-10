@@ -1,3 +1,4 @@
+import { UnitedStrengths } from "./united-strengths";
 import { ArrowRight } from "lucide-react";
 import { type Locale, localePath } from "./site-frame";
 import styles from "./international-pathways.module.css";
@@ -72,6 +73,7 @@ export function OverseasRecruitment({locale,compact=false,nativeEnabled=false,in
  return <section id="overseas-recruitment" className={`section-pad ${styles.intentSection}`} aria-labelledby="overseas-recruitment-title">
   <div className="section-head"><div><p className="section-index">RBA UNITED / INTERNATIONAL DEVELOPMENT</p><h2 id="overseas-recruitment-title">{c.title[lang]}</h2></div></div>
   <p className={styles.intentLead}>{c.lead[lang]}</p><p>{c.noPay[lang]}</p>
+  <UnitedStrengths locale={locale} showLink={false}/>
   <div className={styles.pathGrid}>{candidates.map(p=><article key={p.id} className={styles.pathCard}><span className={styles.pathTag}>{p.status[lang]}</span><h3>{p.title[lang]}</h3><p><strong>{p.date[lang]}</strong></p><p>{p.description[lang]}</p>{isOverseasEnquiryOpen(p.id)?<a className={styles.pathAction} href={localePath(locale,"international/overseas")+"?programme="+encodeURIComponent(p.id)+"#overseas-enquiry"}>{c.enquiry[lang]} <ArrowRight size={18} aria-hidden="true"/></a>:<p className={intakeStyles.closed}>{closed[lang]}</p>}</article>)}</div>
   <section className={intakeStyles.faq} aria-labelledby="overseas-regional-heading"><h3 id="overseas-regional-heading">{regionalHeading[lang]}</h3><p>{regionalNote[lang]}</p><ul className={intakeStyles.regionList}>{regionalChoices.map(p=><li key={p.id}><a href={localePath(locale,"international/overseas")+"?programme="+encodeURIComponent(p.id)+"#overseas-enquiry"}>{p.label[lang]}</a></li>)}</ul><p className={intakeStyles.closed}>{winterClosed[lang]}</p></section>
   <OverseasEnquiryForm locale={locale} options={options} policyHref={localePath(locale,"policies")} nativeEnabled={nativeEnabled} initialProgramme={initialProgramme}/>
