@@ -1,3 +1,4 @@
+import { getDhubReportTime } from "@/lib/dhub-activity-summary";
 import { DhubMemberMomentum } from "@/components/dhub-member-momentum";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -92,7 +93,7 @@ export default async function Page() {
           </div>
         </section>
 
-        <DhubMemberMomentum program="coach_lab" activity={progressError || !progressRows || !lessonRows ? null : progressRows.filter(row=>lessons.some(lesson=>lesson.id===row.lesson_id))} next={nextLesson && !completed.has(nextLesson.id) ? {title:nextLesson.title,href:`/ja/d-hub/coaches/member/lessons/${nextLesson.week_no}`} : {title:"今の課題から会員教材を選ぶ",href:"/ja/d-hub/coaches/articles"}} />
+        <DhubMemberMomentum referenceTime={getDhubReportTime()} program="coach_lab" activity={progressError || !progressRows || !lessonRows ? null : progressRows.filter(row=>lessons.some(lesson=>lesson.id===row.lesson_id))} next={nextLesson && !completed.has(nextLesson.id) ? {title:nextLesson.title,href:`/ja/d-hub/coaches/member/lessons/${nextLesson.week_no}`} : {title:"今の課題から会員教材を選ぶ",href:"/ja/d-hub/coaches/articles"}} />
 
         <section className="dhub-progress-strip section-pad">
           <div><span>CURRICULUM</span><strong>48</strong><small>WEEKLY LESSONS</small></div>
