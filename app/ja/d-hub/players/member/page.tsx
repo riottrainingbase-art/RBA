@@ -1,3 +1,4 @@
+import { DhubMemberMomentum } from "@/components/dhub-member-momentum";
 import type {Metadata} from "next";
 import Link from "next/link";
 import {redirect} from "next/navigation";
@@ -38,7 +39,7 @@ export default async function Page(){
 
   const [
     {data:mods},
-    {data:prog},
+    {data:prog,error:progressError},
     {count:articleCount},
     {data:profile},
     {data:pathArticles},
@@ -46,7 +47,7 @@ export default async function Page(){
     {count:diaryCount}
   ]=await Promise.all([
     s.from("dhub_player_modules").select("*").eq("published",true).order("module_order"),
-    s.from("dhub_player_progress").select("module_id,status").eq("user_id",user.id),
+    s.from("dhub_player_progress").select("module_id,status,updated_at").eq("user_id",user.id),
     s.from("dhub_paid_articles").select("id",{count:"exact",head:true}).eq("program_type","players").eq("locale","ja").eq("published",true),
     s.from("dhub_player_profiles").select("*").eq("user_id",user.id).maybeSingle(),
     s.from("dhub_paid_articles").select("id,slug,title,summary,editorial_note").eq("program_type","players").eq("locale","ja").eq("category","小6→中1 年間カリキュラム").eq("published",true),
@@ -92,6 +93,8 @@ export default async function Page(){
       <p>見る。選ぶ。実行する。ゲームで試す。振り返る。次の練習を決める。D-HUB PLAYERSは、その循環を自分で回せる選手になるための場所です。</p>
       <div className="dhub-player-status"><span>MEMBERSHIP</span><strong>ACCESS VERIFIED</strong><small>{grade} / {activeGreamTeam?activeGreamTeam.name+" 在籍特典（追加月額なし）":"D-HUB PLAYERS 利用権限確認済み"}</small></div>
     </section>
+
+    <DhubMemberMomentum program="players" activity={progressError || !prog || !mods ? null : prog.filter(row=>list.some(module=>module.id===row.module_id))} next={next && !done.has(next.id) ? {title:next.title,href:"/ja/d-hub/players/member/modules/"+next.module_order} : {title:"今の課題から選手教材を選ぶ",href:"/ja/d-hub/players/articles"}} />
 
     <section className="dhub-player-home-actions section-pad">
       <Link href="/ja/d-hub/players/member/toolkit">
