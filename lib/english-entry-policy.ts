@@ -11,7 +11,7 @@ export const englishEntryPolicy:Record<string,EntryPolicy>={
  "kobe-guam-u14-2027":{state:"enquiry",href:"/events/kobe-boys-u14-exchange-2027",label:"Register interest",note:"Free enquiry; venue and competition arrangements are not final."},
  "jan16-17-clinic-hold":{state:"information",label:"Dates provisional",note:"No formal registration or payment."},
  "chiba-development-league-2027-01-24":{state:"enquiry",href:"/events/chiba-development-league-2027-01-24",label:"Apply for a team place",note:"Free team application; payment follows organiser approval."},
- "korea-iyibs-2027":{state:"information",label:"Trip under consideration",note:"Participation and travel arrangements are not confirmed. No payment."},
+ "korea-iyibs-2027":{state:"closed",label:"RBA will not participate",note:"This trip is cancelled for RBA. No registration or payment."},
  "shizugawa-2027":{state:"enquiry",href:"/ja/events/shizugawa-united-2027",label:"Check eligibility & entry",note:"Confirm current venue, registration status and prepayment conditions.",language:"Japanese"},
  "backbone-chiba-2027":{state:"enquiry",href:"/ja/events/backbone-chiba-2027-round1",label:"Check registration status",note:"Free interest registration only until paid entry opens.",language:"Japanese"},
  "aichi-2027":{state:"registration",href:"/ja/events/aichi-clinic-2027/apply",label:"Choose a plan & apply",note:"Check the current price and registration status on the official page.",language:"Japanese"},
