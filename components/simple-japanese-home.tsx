@@ -1,3 +1,4 @@
+import { rbaBrand } from "@/lib/rba-brand-copy";
 import { RegionalClubNetwork } from "./regional-club-network";
 import { HomeServiceEntry } from "./home-service-entry";
 import Link from "next/link";
@@ -20,9 +21,9 @@ export async function SimpleJapaneseHome() {
 
           <header className={styles.hero}>
             <p className={styles.label}>RIOT BASKETBALL ACADEMY / JAPAN × WORLD</p>
-            <h1>子どもの可能性を、<br/>今いる環境だけで決めない。</h1><p className={styles.manifesto}>MORE THAN BASKETBALL.</p>
-            <p className={styles.intro}>もっと上手くなりたい。もっと試合に出たい。もっとバスケットボールを楽しみたい。そんな子どもの気持ちを、応援したい保護者の皆さまへ。</p>
-            <p className={styles.intro}>所属チームや住んでいる地域、今の実力だけで、子どもの未来は決まりません。RBAは、全国各地のクリニックとオンラインでの学びを通じて、自分で考え、失敗を恐れずに挑戦できる機会を広げます。家庭の負担にも配慮しながら、専門的な育成指導を、もっと身近に。</p>
+            <h1>{rbaBrand.philosophy[0]}<br/>{rbaBrand.philosophy[1]}</h1><p className={styles.manifesto}>{rbaBrand.signature}</p>
+            <p className={styles.intro}><strong>{rbaBrand.family.introduction}</strong><br/>{rbaBrand.family.empathy}</p>
+            <p className={styles.intro}>{rbaBrand.family.value}</p>
             <nav className={styles.actions} aria-label="目的別のご案内" data-home-entry="primary">
               <a className={styles.primary} href="#home-programmes">開催予定・参加申込</a>
               <a className={styles.secondary} href="/ja/sendai-school">スクール・体験</a>
