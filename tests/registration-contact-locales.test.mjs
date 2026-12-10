@@ -4,7 +4,8 @@ test("official payment directory and restored canonical registration page preser
  const p=root("components/localized-payments.tsx"),d=root("components/programme-payment-directory.tsx"),c=root("components/public-programme-catalogue.ts");
  assert.match(p,/href="\/ja\/registration"/);assert.ok(root("app/ja/registration/page.tsx"));assert.match(p,/<ProgrammePaymentDirectory locale=\{locale\}/);
  assert.match(c,/for\(const item of jp\)if\(!source.some/);
- for(const id of ["okinawa-unify-dec21","fukuoka-dec27-2026","jan16-17-clinic-hold","korea-iyibs-2027"])assert.ok(c.includes('localized("'+id+'"'));
+ for(const id of ["okinawa-unify-dec21","fukuoka-dec27-2026","jan16-17-clinic-hold"])assert.ok(c.includes('localized("'+id+'"'));
+ assert.ok(!c.includes('localized("korea-iyibs-2027"'));assert.ok(!root("components/japanese-calendar-data.ts").includes('event("korea-iyibs-2027"'));assert.match(root("lib/english-entry-policy.ts"),/"korea-iyibs-2027":\{state:"closed"/);
  assert.match(c,/isSagaWinterEarlybirdOpen\(now.getTime\(\)\)/);assert.match(c,/aichiFee\("half",now.getTime\(\)\)/);
  assert.doesNotMatch(d,/buy\.stripe\.com|book\.stripe\.com|square\.link/);
  assert.match(d,/language==="ja"&&locale!=="ja"/);
