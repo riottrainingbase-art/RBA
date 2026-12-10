@@ -200,3 +200,13 @@ test("English annual plan is tied to canonical catalogue and non-payment entry",
  assert.ok(!read("components/public-programme-catalogue.ts").includes('localized("korea-iyibs-2027"'));
  assert.ok(read("audit/browser-release/check.mjs").includes("English annual roadmap language"));
 });
+
+test("Chinese annual plan uses the shared inventory, explicit scripts and no new payment routes",()=>{
+ const annual=read("components/annual-development-outlook.tsx");
+ for(const marker of ["ChineseAnnualDevelopmentOutlook",'publicProgrammeCatalogue("zh-tw")','"zh-Hans":"zh-Hant"',"simplified-chinese-plan","韓國仁川 IYIBS 2027：RBA確定不參賽。","韩国仁川 IYIBS 2027：RBA确定不参赛。","僅限 NEW DIRECTIONS","仅限 NEW DIRECTIONS"])assert.ok(annual.includes(marker),marker);
+ const section=annual.slice(annual.indexOf("const chineseTitles:"));
+ for(const blocked of ["buy.stripe.com","jotform.com","/api/","<form"])assert.ok(!section.includes(blocked),blocked);
+ assert.ok(read("components/localized-schedule.tsx").includes("<ChineseAnnualDevelopmentOutlook/>"));
+ for(const p of ["components/localized-home.tsx","components/international-platform.tsx"])assert.ok(read(p).includes("/zh-tw/schedule#simplified-chinese-plan"));
+ assert.ok(read("docs/master-protocol-growth-addendum-2026-12-09.md").includes("## Q. 中国語"));
+});
