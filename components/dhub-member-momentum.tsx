@@ -31,7 +31,7 @@ export function DhubMemberMomentum({ program, activity, next, locale = "ja" }: P
   const base = en ? "/d-hub" : "/ja/d-hub";
   const root = base + (coach ? "/coaches" : "/players");
   const short = coach
-    ? { href: root + "/member/toolkit", title: "練習前に、観察項目を一つ選ぶ", label: "3分 / 準備" }
+    ? { href: root + "/member/toolkit#practice-builder", title: "次の練習を組み立てる", label: "3分 / 準備" }
     : en
       ? { href: root + "/articles/game-theme-one-only", title: "Choose one game theme", label: "3 MIN / PREPARE" }
       : { href: root + "/articles/game-theme-one-only", title: "試合前のテーマを一つ決める", label: "3分 / 準備" };
