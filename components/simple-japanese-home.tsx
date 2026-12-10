@@ -21,6 +21,7 @@ export async function SimpleJapaneseHome() {
 
           <header className={styles.hero}>
             <p className={styles.label}>RIOT BASKETBALL ACADEMY / JAPAN × WORLD</p>
+            <p className={styles.brandCategory}>{rbaBrand.category}</p>
             <h1>{rbaBrand.philosophy[0]}<br/>{rbaBrand.philosophy[1]}</h1><p className={styles.manifesto}>{rbaBrand.signature}</p>
             <p className={styles.intro}><strong>{rbaBrand.family.introduction}</strong><br/>{rbaBrand.family.empathy}</p>
             <p className={styles.intro}>{rbaBrand.family.value}</p>
