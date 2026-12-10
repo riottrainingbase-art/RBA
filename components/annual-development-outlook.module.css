@@ -70,3 +70,8 @@
 .legend span[data-tone="closed"]{background:#eee;color:#454545;border-color:#bbb}
 .legend p{flex-basis:100%;font-size:12px;color:#4c463c;margin:0;line-height:1.6}
 @media print{.boardLayout{grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:12px}.diagram{position:static}.monthGroup,.card,.cancelled{break-inside:avoid}.boardHeader,.monthGroup h4,.planStatus{-webkit-print-color-adjust:exact;print-color-adjust:exact}.boardNav,.actions{display:none}}
+
+.section[lang="en"] .monthGroup{grid-template-columns:96px minmax(0,1fr)}
+.section[lang="en"] .monthGroup h4{font-size:12px;line-height:1.5}
+.section[lang="en"] .eventMeta{max-width:44%}
+@media(max-width:530px){.section[lang="en"] .monthGroup{grid-template-columns:minmax(0,1fr)}.section[lang="en"] .eventMeta{max-width:none}}
