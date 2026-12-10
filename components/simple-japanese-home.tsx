@@ -40,6 +40,7 @@ export async function SimpleJapaneseHome() {
           <RbaServiceShowcase/>
           <section className={styles.section} id="home-programmes" aria-labelledby="home-calendar-heading">
             <div className={styles.heading}><div><h2 id="home-calendar-heading">開催予定</h2><p>クリニック、キャンプ、大会、国際交流の予定を日付順に掲載しています。開催が決まった活動と、参加希望を受け付けている調整中の企画を分けてご案内します。</p></div><a className={styles.textLink} href="/ja/opportunities">地域・年代で絞り込む →</a></div>
+            <p className="mb-4"><a className={styles.textLink} href="/ja/schedule#annual-plan-2027">2027年 年間育成計画を見る →</a></p>
             <JapaneseEventCalendar/>
           </section>
 
