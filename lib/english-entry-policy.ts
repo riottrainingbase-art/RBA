@@ -23,6 +23,7 @@ export const englishEntryPolicy:Record<string,EntryPolicy>={
 };
 export function resolveEnglishEntry(id:string,infoOnly=false,closed=false):EntryPolicy{
  const p=Object.hasOwn(englishEntryPolicy,id)?englishEntryPolicy[id]:undefined;
+ if(p?.state==="closed")return p;
  if(closed)return {state:"closed",label:"Registration closed",note:"Already registered or paid? Contact RBA for assistance."};
  if(infoOnly)return {state:"information",label:p?.state==="information"?p.label:"Information only",note:p?.state==="information"?p.note:"Registration or payment is not available through this listing."};
  return p??{state:"information",label:"Check with RBA",note:"Contact RBA to confirm the current programme conditions."};
