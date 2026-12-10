@@ -179,3 +179,12 @@ test("annual outlook separates 12 month editorial plans from authoritative event
  const doc=read("docs/master-protocol-growth-addendum-2026-12-09.md");
  for(const marker of ["K-01","K-02","K-03","K-04","公開HOLD"])assert.ok(doc.includes(marker));
 });
+
+test("annual boards retain official calendar links and cancellation separation",()=>{
+ const annual=read("components/annual-development-outlook.tsx");
+ for(const marker of ["annual-domestic-2027","annual-global-2027","annual-learning-2027","RegionDiagram","概念図","韓国・仁川 IYIBS 2027：RBAは不参加","ND所属選手向け","開催や参加の確約ではありません","japaneseCalendar()","event.registrationClosed","千葉・神崎 育成キャンプ","同じ企画","見積中"])assert.ok(annual.includes(marker),marker);
+ assert.ok(!read("components/japanese-calendar-data.ts").includes('event("korea-iyibs-2027"'));
+ assert.ok(read("components/international-platform.tsx").includes("/ja/schedule#annual-global-2027"));
+ const css=read("components/annual-development-outlook.module.css");
+ for(const marker of [".boardLayout",".planStatus[data-tone=", "max-width:530px","focus-visible"])assert.ok(css.includes(marker),marker);
+});
