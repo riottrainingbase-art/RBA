@@ -1,3 +1,4 @@
+import { rbaBrand } from "@/lib/rba-brand-copy";
 import { RegionalClubNetwork } from "./regional-club-network";
 import { HomeServiceEntry } from "./home-service-entry";
 import Link from "next/link";
@@ -20,8 +21,10 @@ export async function SimpleJapaneseHome() {
 
           <header className={styles.hero}>
             <p className={styles.label}>RIOT BASKETBALL ACADEMY / JAPAN × WORLD</p>
-            <h1>バスケットボールの<br/>次の一歩を。</h1><p className={styles.manifesto}>MORE THAN BASKETBALL.</p>
-            <p className={styles.intro}>仙台から全国へ、そして世界へ。選手、保護者、指導者の皆さんが、バスケットボールを通じて学び、成長できる機会を届けます。</p>
+            <p className={styles.brandCategory}>{rbaBrand.category}</p>
+            <h1>{rbaBrand.philosophy[0]}<br/>{rbaBrand.philosophy[1]}</h1><p className={styles.manifesto}>{rbaBrand.signature}</p>
+            <p className={styles.intro}><strong>{rbaBrand.family.introduction}</strong><br/>{rbaBrand.family.empathy}</p>
+            <p className={styles.intro}>{rbaBrand.family.value}</p>
             <nav className={styles.actions} aria-label="目的別のご案内" data-home-entry="primary">
               <a className={styles.primary} href="#home-programmes">開催予定・参加申込</a>
               <a className={styles.secondary} href="/ja/sendai-school">スクール・体験</a>
@@ -37,6 +40,7 @@ export async function SimpleJapaneseHome() {
           <RbaServiceShowcase/>
           <section className={styles.section} id="home-programmes" aria-labelledby="home-calendar-heading">
             <div className={styles.heading}><div><h2 id="home-calendar-heading">開催予定</h2><p>クリニック、キャンプ、大会、国際交流の予定を日付順に掲載しています。開催が決まった活動と、参加希望を受け付けている調整中の企画を分けてご案内します。</p></div><a className={styles.textLink} href="/ja/opportunities">地域・年代で絞り込む →</a></div>
+            <p className="mb-4"><a className={styles.textLink} href="/ja/schedule#annual-plan-2027">2027年 年間育成計画を見る →</a></p>
             <JapaneseEventCalendar/>
           </section>
 

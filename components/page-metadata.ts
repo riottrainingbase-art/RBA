@@ -62,7 +62,7 @@ const descriptions:Partial<Record<LanguagePage,Record<Locale,string>>>={
   ko:"D-HUB는 매주 화요일 20:00–21:30, 짧은 온라인 학습과 현장 실천·성찰을 연결하는 RBA의 지속형 코치 교육 프로그램입니다."
  },
  schedule:{
-  en:"Find current RBA clinics, camps, 3x3, games, coach education and international opportunities by date, place and audience.",
+  en:"Explore the 2027 RBA domestic and international development roadmap, regional clinics, camps and coach education. Check current dates, eligibility, fees and registration status before applying.",
   ja:"募集中のクリニック、キャンプ、3x3、ゲーム、指導者講習、海外交流を、日程・地域・対象から探せます。",
   "zh-tw":"依日期、地區與對象尋找RBA正在招募的訓練營、營隊、3x3、比賽、教練課程與國際交流。",
   ko:"모집 중인 클리닉, 캠프, 3x3, 경기, 코치 교육과 국제 교류를 일정·지역·대상으로 찾을 수 있습니다."

@@ -1,3 +1,4 @@
+import { rbaBrand } from "@/lib/rba-brand-copy";
 import Link from "next/link";
 import {ArrowRight, BookOpen, CalendarDays, Check, ClipboardCheck, Clock3, FileText, HeartPulse, History, ShieldCheck, Sparkles, Target, Users} from "lucide-react";
 import {SiteFrame} from "@/components/site-frame";
@@ -15,13 +16,33 @@ export function HomecourtPlusPage(){
       <section className="hc-plus-hero section-pad">
         <p className="section-index inverse">MY HOME COURT / PLUS</p>
         <h1>学んだことを、<br/>その週のバスケで使う。</h1>
-        <p>HOMECOURT PLUSは、RBA DEVELOPMENT LIBRARYの教科書・研究整理と、週次・月次の実践ツールを一つにした月額プランです。深く理解するだけで終わらず、今週やることを一つ決め、試し、振り返り、次を決めるところまでつなげます。</p>
+        <p>{rbaBrand.online} HOMECOURT PLUSは、RBA DEVELOPMENT LIBRARYの教科書・研究整理と、週次・月次の実践ツールを一つにした月額プランです。深く理解するだけで終わらず、今週やることを一つ決め、試し、振り返り、次を決めるところまでつなげます。</p>
         <div className="hc-plus-price"><strong>¥3,300</strong><span>/ 月</span><small>税込・月額</small></div>
         <div className="hc-plus-actions">
           <Link className="button button-member" href="/ja/my-homecourt/app/plus">HOMECOURT PLUSを始める <ArrowRight size={17}/></Link>
           <a className="button button-light" href="#difference">無料版との違いを見る <ArrowRight size={17}/></a>
         </div>
         <p className="hc-plus-small">今のチームに所属したまま使えます。決済にはRBA IDでのログインが必要です。</p>
+      </section>
+
+      <section className="hc-plus-tools section-pad" id="development-needs">
+        <div className="section-head"><div><p className="section-index">DEVELOPMENT PATH / YOUR NEEDS</p><h2>所属を変えずに、もう一つの育成環境を。</h2></div><p>今のチームで学ぶことを大切にしながら、自分に必要な課題と次の実践機会を選べる場所です。</p></div>
+        <div className="hc-plus-tool-grid">
+          <article><Target/><span>PLAYERS / 選手</span><h3>練習を試合につなげたい。</h3><p>自分のテーマを一つ選び、相手や仲間を見て判断する練習を試し、できた場面を振り返ります。</p></article>
+          <article><Users/><span>FAMILIES / 保護者</span><h3>成長をどう支えたらいい？</h3><p>出場機会、練習量、家庭での関わりや進路の考え方を、保護者向けガイドで整理します。</p></article>
+          <article><BookOpen/><span>COACHES / 指導者</span><h3>選手が考える練習を設計したい。</h3><p>練習の意図と観察点を学び、所属チームの現場で一つ試します。必要に応じて別契約のD-HUBも検討できます。</p></article>
+        </div>
+      </section>
+
+      <section className="hc-plus-method section-pad" id="court-to-court">
+        <div className="section-head"><div><p className="section-index">ONLINE → COURT → REVIEW</p><h2>オンラインで学ぶ。コートで試す。</h2></div><p>日々の練習と、全国のクリニックや実戦機会を、自分の課題でつなげます。</p></div>
+        <div className="hc-plus-method-grid">
+          <article><span>01</span><Target/><h3>課題を決める</h3><p>今週のテーマと、試してみることを記録します。</p></article>
+          <article><span>02</span><BookOpen/><h3>普段の練習へ</h3><p>ガイドを読み、今のチームで一つ試します。</p></article>
+          <article><span>03</span><CalendarDays/><h3>実践機会を探す</h3><p>クリニック・BACKBONE・大会などから目的に合う機会を検討できます。</p><Link href="/ja/opportunities">活動一覧を見る <ArrowRight size={16}/></Link></article>
+          <article><span>04</span><History/><h3>次につなげる</h3><p>気づいたことを月次レビューに残し、次のテーマを選びます。</p></article>
+        </div>
+        <p className="hc-plus-small">クリニックや大会などは月額会費に含まれない別プログラムです。参加費・対象・選考・開催状況は各案内でご確認ください。PLUSへの加入は一般参加の条件ではありません。個別動画添削・個別面談、出場・進学・海外参加の保証はありません。</p>
       </section>
 
       <section className="hc-plus-method section-pad">
@@ -113,6 +134,20 @@ export function HomecourtPlusPage(){
         <div className="hc-plus-compare-grid">
           <article><span>HOMECOURT PLUS</span><h3>調べる・学ぶ・記録する</h3><ul><li><Check/>DEVELOPMENT LIBRARY</li><li><Check/>WEEKLY DEVELOPMENT</li><li><Check/>試合・遠征準備 / CONDITION</li><li><Check/>MONTHLY REVIEW</li></ul></article>
           <article className="is-plus"><span>D-HUB</span><h3>順番に学び、現場で試す</h3><ul><li><Check/>COACH LAB / 指導者</li><li><Check/>PLAYERS / 選手</li><li><Check/>課題 → 実践 → 振り返り</li><li><Check/>順番のある継続育成</li></ul><Link className="button button-member" href="/ja/d-hub">D-HUBを見る <ArrowRight size={16}/></Link></article>
+        </div>
+      </section>
+
+      <section className="hc-plus-tools section-pad" id="next-action">
+        <div className="section-head"><div><p className="section-index">YOUR NEXT ACTION</p><h2>今の状況から、一つだけ始めよう。</h2></div><p>必要なサービスだけを選べます。すでに契約している方は再購入せず、既存のアカウントからご利用ください。</p></div>
+        <div className="hc-plus-tool-grid">
+          <article><Users/><h3>初めての方</h3><p>まず無料RBA IDの使い方を確認。カード登録や有料契約は不要です。</p><Link href="/ja/my-homecourt/guide">無料の始め方を見る <ArrowRight size={16}/></Link></article>
+          <article><Target/><h3>PLUSを利用中の方</h3><p>いつものアカウントで、今週のテーマと月次レビューを見直しましょう。</p><Link href="/ja/my-homecourt">MY HOME COURTへ <ArrowRight size={16}/></Link></article>
+          <article><CalendarDays/><h3>近くに開催がない方</h3><p>地域の開催希望を無料で伝えられます。登録だけでは開催・参加は確定しません。</p><Link href="/ja/clinic-interest">地域の開催希望について <ArrowRight size={16}/></Link></article>
+        </div>
+        <div className="hc-plus-tool-grid" aria-label="よくある質問">
+          <article><h3>チームを移籍する必要は？</h3><p>ありません。今の所属先の予定や参加ルールを確認しながら、必要な学びを取り入れてください。</p></article>
+          <article><h3>月額会費だけで遠征に行けますか？</h3><p>いいえ。遠征や大会の費用、選考、参加条件、旅行契約は各企画の正式案内に従います。</p></article>
+          <article><h3>上達や進路を約束してもらえますか？</h3><p>結果は保証しません。学習・実践・振り返りを支える教材とツールを提供します。個別指導の契約とは異なります。</p></article>
         </div>
       </section>
 
