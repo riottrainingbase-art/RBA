@@ -1,3 +1,4 @@
+import { rbaBrand } from "@/lib/rba-brand-copy";
 import { OkinawaCampPartner } from "./okinawa-camp-partner";
 import {ArrowRight,ArrowUpRight,CheckCircle2,Globe2,HeartPulse,ShieldCheck,Users2} from "lucide-react";
 import type {Locale} from "./site-frame";
@@ -9,7 +10,7 @@ import {localePath} from "./site-frame";
 const c={
  ja:{
   kicker:"CORPORATE PARTNERSHIP / BASKETBALL",
-  title:"子どもたちの「次の挑戦」を、企業と一緒につくる。",
+  title:rbaBrand.partner,
   lead:"RBAは、全国のバスケットボールクリニック、キャンプ、指導者教育、国際交流と、MY HOME COURTをつなぐ育成プラットフォームです。企業のご支援を、ロゴ掲出だけでなく、実際の育成機会へ変えていきます。",
   metrics:[["3,000+","延べ参加者"],["25","国内活動地域"],["4","対応言語"]],
   section:"WHY RBA",sectionTitle:"広告枠ではなく、バスケットボールの育成環境を支える。",
