@@ -57,15 +57,6 @@ export function publicProgrammeCatalogue(locale:Locale,now=new Date()):CalendarP
     payment:t("No formal registration or payment.","正式申込・決済未開始","尚無正式報名或付款。","공식 신청·결제 미개시."),
     japaneseInfoPath:undefined
   });
-  localized("korea-iyibs-2027",{
-    title:t("Incheon IYIBS International Tournament (candidate)","韓国・仁川 IYIBS 国際大会","韓國仁川 IYIBS 國際賽（候選）","인천 IYIBS 국제대회(후보)"),
-    date:t("28–31 Jan 2027 travel proposal; tournament 29–31 Jan","1月28〜31日（候補）","2027年1月28至31日遠征候選；比賽29至31日","2027년 1월 28~31일 원정 후보; 대회 29~31일"),
-    place:t("Incheon, South Korea","韓国・仁川","韓國仁川","대한민국 인천"),
-    audience:t("Boys U15 (planned)","U15男子（予定）","U15男子（預定）","U15 남자(예정)"),
-    price:t("Fees and travel terms pending","参加費・渡航条件未確定","費用及旅行條件未定","참가비·여행 조건 미정"),
-    payment:t("Participation and travel contracts are unconfirmed; no formal registration or payment.","正式申込・決済なし","參賽及旅行合約未確認；無正式報名或付款。","참가·여행 계약 미확정; 공식 신청·결제 없음."),
-    japaneseInfoPath:undefined
-  });
   localized("taipei-dec2026",{
     title:t("RBA × SPARTANS Taipei Development Clinics","台北クリニック","RBA × SPARTANS 台北籃球培育課程","RBA × SPARTANS 타이베이 클리닉"),
     date:t("11–13 Dec 2026","12月11〜13日","2026年12月11至13日","2026년 12월 11~13일"),
