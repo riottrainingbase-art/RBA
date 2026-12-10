@@ -24,6 +24,7 @@ export function RizehopeFestivalExperience({locale, open}: {locale:"ja"|"en";ope
  return <section id="festival-experience" className={styles.section} lang={locale}>
    <p className={styles.kicker}>RIOT BASKETBALL ACADEMY / FESTIVAL EXPERIENCE</p>
    <h2>{ja?"試合の先に、次の成長を。":"More than a game."}</h2>
+   <p><a className={styles.primary} href={ja?"/ja/international/rizehope-japan-2027/teams":"/international/rizehope-japan-2027/teams"}>{ja?"出場チーム・受付状況・協賛専用ページ":"Teams, entry status and partner hub"}</a></p>
    <div className={styles.grid}>{cards.map(([tag,title,body])=><article key={tag} className={styles.panel}><p className={styles.kicker}>{tag}</p><h3>{title}</h3><p>{body}</p></article>)}</div>
    <div id="shibata-community-festival" className={styles.panel}>
      <p className={styles.kicker}>SHIBATA / SENNAN COMMUNITY FESTIVAL</p>

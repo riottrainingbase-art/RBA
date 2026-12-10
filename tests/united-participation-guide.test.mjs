@@ -20,7 +20,9 @@ function load(source, mocks={}) {
 const locales=['ja','en','zh-tw','ko'];
 const prefix=locale=>locale==='en'?'':`/${locale}`;
 const miyagi=load(read('components/united-miyagi.tsx'),{'./united-miyagi.module.css':new Proxy({}, {get:(_,key)=>String(key)})});
-const {UnitedParticipationGuide,UnitedMemberEntry}=load(guide,{'./site-frame':{localePath:(locale,page)=>`${prefix(locale)}/${page}`},'./united-miyagi':miyagi});
+const register=load(read('lib/rizehope-public-register.ts'));
+const akita=load(read('components/akita-rizehope-pathway.tsx'),{'@/components/event-registration.module.css':new Proxy({}, {get:(_,key)=>String(key)}),'@/lib/rizehope-public-register':register});
+const {UnitedParticipationGuide,UnitedMemberEntry}=load(guide,{'./site-frame':{localePath:(locale,page)=>`${prefix(locale)}/${page}`},'./united-miyagi':miyagi,'./akita-rizehope-pathway':akita});
 const routeExists=path=>existsSync(new URL(`../app${path}/page.tsx`,import.meta.url));
 const render=(Component,props)=>renderToStaticMarkup(React.createElement(Component,props));
 test('UNITED guide connects the member home to a public anchor in four locales',()=>{
@@ -90,4 +92,16 @@ test('member entry requires authentication and PLUS checks active entitlement',a
   const member=read('components/member-app.tsx');
   assert.match(member,/active==="plus"\?<>{hasPaidMembership\?<HomecourtPlusMemberHub/);
   assert.match(member,/active==="report"\?<>{hasPaidMembership\?<HomecourtDevelopmentReport/);
+});
+
+ test('Akita free interest is Japanese only and stops at the RIZEHOPE deadline',()=>{
+  const cutoff=Date.parse('2027-02-27T00:00:00+09:00');
+  for(const locale of locales){
+    const before=render(UnitedParticipationGuide,{locale,now:new Date(cutoff-1)});
+    const after=render(UnitedParticipationGuide,{locale,now:new Date(cutoff)});
+    assert.equal(before.includes('id="akita-rizehope"'),locale==='ja');
+    assert.equal(before.includes('https://form.jotform.com/263243952545057'),locale==='ja');
+    assert.ok(!after.includes('id="akita-rizehope"'));
+    assert.ok(!after.includes('https://form.jotform.com/263243952545057'));
+  }
 });
