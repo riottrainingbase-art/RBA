@@ -112,12 +112,13 @@ test("missing, invalid, zero cohort denominator and impossible counts fail close
 test("parent-first copy preserves the existing application and information routes",()=>{
  const landing=read("components/simple-japanese-home.tsx");
  const hero=landing.slice(landing.indexOf("<header"),landing.indexOf("</header>"));
- assert.ok(hero.includes("子どもの可能性を、<br/>今いる環境だけで決めない。"));
- assert.ok(hero.includes("家庭の負担にも配慮"));
+ assert.ok(hero.includes("rbaBrand.philosophy[0]")&&hero.includes("rbaBrand.philosophy[1]"));
+ assert.ok(hero.includes("rbaBrand.family.introduction")&&hero.includes("rbaBrand.family.value"));
+ assert.ok(read("lib/rba-brand-copy.ts").includes("家庭の負担にも配慮"));
  for(const link of ["#home-programmes","/ja/sendai-school","/ja/coaches","/ja/team-training","/ja/international","/ja/my-homecourt","/ja/partners"])assert.ok(hero.includes('href="'+link+'"'),link);
  const explorer=read("components/opportunity-explorer.tsx");
- assert.ok(explorer.includes("子どもの次の挑戦を、もっと身近に。"));
- assert.ok(explorer.includes("参加費、募集状況をご確認ください"));
+ assert.ok(explorer.includes("title:rbaBrand.field,lead:rbaBrand.opportunitiesLead"));
+ assert.ok(read("lib/rba-brand-copy.ts").includes("参加費、募集状況をご確認ください"));
  assert.ok(explorer.includes('href="#opportunity-list"'));
  assert.ok(explorer.includes("publicProgrammeCatalogue(locale)"));
  assert.ok(explorer.includes("japaneseCalendar()"));
@@ -132,6 +133,20 @@ test("brand identity protocol preserves the legacy signature, palette and commer
  const section=doc.slice(doc.indexOf("## J. RBAブランドアイデンティティ"));
  assert.ok(section.startsWith("## J. RBAブランドアイデンティティ"));
  for(const marker of ["育成に、品格を。可能性に、自由を。","THE ART OF DEVELOPMENT.","MORE THAN BASKETBALL.","その可能性に、世界という選択肢を。","子どもの可能性を、今いる環境だけで決めない。","上質な育成を、もっと身近に。","可能性に、国境はない。","学びに、境界線はない。","#121110","#F5F2EA","#E76D30","#B39A62","承認済み原本","4.5:1","44px","現行料金表への自動反映はしない","返金準備金","BR-07","代表の公開承認","公開HOLD"])assert.ok(section.includes(marker),marker);
- assert.ok(read("components/simple-japanese-home.tsx").includes("MORE THAN BASKETBALL."));
+ assert.ok(read("components/simple-japanese-home.tsx").includes("rbaBrand.signature"));
+ assert.ok(read("lib/rba-brand-copy.ts").includes("MORE THAN BASKETBALL."));
  assert.ok(section.includes("全接点へのコード反映・翻訳・商標確認・実画面監査・本番公開を完了したとは扱わない"));
+});
+
+test("shared brand copy is connected without replacing eligibility, checkout, or programme data",()=>{
+ const b=read("lib/rba-brand-copy.ts");
+ for(const marker of ["育成に、品格を。","可能性に、自由を。","その可能性に、世界という選択肢を。","上質な育成を、もっと身近に。","学びに、境界線はない。","可能性に、国境はない。","MORE THAN BASKETBALL."])assert.ok(b.includes(marker),marker);
+ for(const forbidden of ["stripe.com","jotform.com","/api/","localStorage","3,300円"])assert.ok(!b.includes(forbidden),forbidden);
+ const plus=read("components/homecourt-plus-page.tsx"),domestic=read("components/domestic-growth.tsx"),metadata=read("app/ja/page.tsx");
+ assert.ok(plus.includes("rbaBrand.online")&&plus.includes("¥3,300")&&plus.includes("/ja/my-homecourt/app/plus"));
+ assert.ok(domestic.includes("kicker:rbaBrand.field")&&domestic.includes("予約・参加確約・支払いはありません。"));
+ assert.equal((metadata.match(/title: rbaBrand.socialTitle/g)||[]).length,2);
+ assert.ok(metadata.includes('canonical: "https://riotbasketballacademy.com/ja/"'));
+ const doc=read("docs/master-protocol-growth-addendum-2026-12-09.md");
+ for(const marker of ["BR-08","BR-09","BR-10","320/390/768/1280px"])assert.ok(doc.includes(marker),marker);
 });
