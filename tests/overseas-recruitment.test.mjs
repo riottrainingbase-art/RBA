@@ -96,3 +96,14 @@ test("closed IYIBS public article and summaries cannot advertise stale fees or r
  assert.match(read("lib/public-content.ts"),/archiveClosedIyibsPost\(post\)/);
  assert.match(read("lib/public-content.ts"),/isIyibsArchiveHref\(update.href\)/);
 });
+
+test("UNITED value proposition is shared, localized and does not alter intake or payment",()=>{
+ const s=read("components/united-strengths.tsx");
+ for(const headline of ["才能に、国境はいらない。","Talent Has No Borders.","天賦，不受國界限制。","재능에는 국경이 없습니다."])assert.ok(s.includes(headline),headline);
+ for(const n of ["01","02","03","04","05"])assert.equal(s.split('["'+n+'"').length-1,4,n);
+ assert.ok(s.includes("MY HOME COURT"));
+ assert.ok(s.includes("無料相談は予約・参加確定・決済ではありません"));
+ assert.doesNotMatch(s,/stripe\.com|\/api\/checkout|jotform\.com/);
+ assert.ok(read("components/platform-business-pages.tsx").includes('{kind==="united"?<UnitedStrengths locale={locale}/>:null}'));
+ assert.ok(read("components/overseas-recruitment.tsx").includes('<UnitedStrengths locale={locale} showLink={false}/>'));
+});
