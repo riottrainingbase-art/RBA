@@ -1,26 +1,19 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
-type Activity = { updated_at?: string | null; status?: string | null };
+import { summarizeDhubActivity, type DhubActivity } from "@/lib/dhub-activity-summary";
 type Props = {
   program: "coach_lab" | "players";
-  activity: Activity[] | null;
+  activity: DhubActivity[] | null;
+  referenceTime: number;
   next: { title: string; href: string };
   locale?: "ja" | "en";
 };
 
-export function DhubMemberMomentum({ program, activity, next, locale = "ja" }: Props) {
+export function DhubMemberMomentum({ program, activity, next, referenceTime, locale = "ja" }: Props) {
   const coach = program === "coach_lab";
   const en = locale === "en";
-  const now = Date.now();
-  const timestamps = activity?.flatMap(row => {
-    const value = Date.parse(row.updated_at || "");
-    return Number.isFinite(value) && value <= now ? [value] : [];
-  }) ?? [];
-  const recent = timestamps.filter(value => value >= now - 7 * 86400000).length;
-  const month = timestamps.filter(value => value >= now - 30 * 86400000).length;
-  const hasRecord = (activity?.length ?? 0) > 0;
-  const incompleteData = activity === null || (hasRecord && timestamps.length === 0);
+  const {incompleteData,hasRecord,recent,month,previous,completed}=summarizeDhubActivity(activity,referenceTime);
   const heading = incompleteData
     ? (en ? "Choose one next action." : "今できることを、一つ選ぶ。")
     : !hasRecord
@@ -57,7 +50,9 @@ export function DhubMemberMomentum({ program, activity, next, locale = "ja" }: P
       <div style={{marginTop:20,padding:18,borderRadius:12,border:"1px solid #c9d3df",background:"#f5f8fb",color:"#132238"}}>
         <h3>{en?"Your own learning record":"自分の学びの記録"}</h3>
         {incompleteData ? <p>{en?"Activity records are not available right now. You can still use the learning materials.":"記録を確認できない状態です。教材は引き続き利用できます。"}</p> : <p>{en?"Progress records last updated":"最終更新が直近の進捗記録"}：<strong>{recent}</strong>{en?" in 7 days":"件／7日"} · <strong>{month}</strong>{en?" in 30 days":"件／30日"}</p>}
-        <p style={{fontSize:13}}>{en?"These are updated curriculum records, not visits, practice time, or a measure of ability. There are no streak penalties or rankings.":"カリキュラムの進捗記録の更新件数です。ログイン回数・練習時間・能力評価ではありません。連続記録の罰則や順位付けはありません。"}</p>
+        {!incompleteData&&<div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(120px,1fr))",gap:10,margin:"14px 0"}}>{[{label:en?"Previous 30 days":"その前の30日",value:previous},{label:en?"Latest status: completed":"現在の完了記録",value:completed}].map(x=><div key={x.label} style={{background:"#fff",padding:12,borderRadius:8,border:"1px solid #d1dbe4"}}><small>{x.label}</small><br/><strong style={{fontSize:24}}>{x.value}</strong></div>)}</div>}
+        <details style={{margin:"16px 0"}}><summary style={{fontWeight:700,cursor:"pointer"}}>{en?"Monthly review: choose your next step":"月末の振り返り：次の課題を決める"}</summary><ol style={{paddingLeft:22}}>{(coach?["選手の行動で変わったことは？","自分の介入や練習設計で減らしたいことは？","次の4週間、どの課題を一つ試す？"]:en?["What did I notice on court?","What did I try, and what happened?","What is one next action?"]:["コートで新しく気づいたことは？","試したことと、その結果は？","次に取り組むことを一つ選ぶとしたら？"]).map(q=><li key={q}>{q}</li>)}</ol><Link href={review.href}>{review.title} <ArrowRight size={15}/></Link></details>
+        <p style={{fontSize:13}}>{en?"Counts use each record’s latest update, not historical activity, improvement, visits, practice time, or a measure of ability. There are no streak penalties or rankings.":"カリキュラムの進捗記録の更新件数です。各記録の最終更新日時による集計で、過去の更新履歴や成長量を表すものではありません。ログイン回数・練習時間・能力評価ではありません。連続記録の罰則や順位付けはありません。"}</p>
         <p><strong>{en?"A four-week learning cycle":"4週間で一つの変化を試す"}</strong><br/>{en?"Week 1: observe → Week 2: try → Week 3: review → Week 4: choose the next step. Move at your own pace.":"1週目：観察 → 2週目：実践 → 3週目：振り返り → 4週目：次の課題。順番やペースは自由です。"}</p>
         <p style={{fontSize:14}}>{en?"Need help with your access, renewal, or cancellation?":"使い方・会費・更新・解約の相談はいつでもできます。"} <Link href={en?"/contact":"/ja/contact"}>{en?"Contact RBA":"RBAへのお問い合わせ"}</Link>{!en&&"。相談は解約の条件ではありません。契約時の案内に従って手続きできます。"}</p>
       </div>
