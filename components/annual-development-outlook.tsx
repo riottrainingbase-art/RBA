@@ -1,5 +1,6 @@
 import { rbaBrand } from "@/lib/rba-brand-copy";
 import styles from "./annual-development-outlook.module.css";
+import { japaneseCalendar } from "./japanese-calendar-data";
 
 // Editorial outlook, NOT programme inventory, reservations or payment authority.
 // Keep exact dates, availability, fees and application URLs in japaneseCalendar.
@@ -18,7 +19,75 @@ export const annualDevelopmentOutlook = [
   {month:12, area:"沖縄／佐賀・九州", activity:"冬季クリニック・キャンプ構想", player:"一年の成長を振り返る", coach:"年間指導レビュー"},
 ] as const;
 
+
+// Annual editorial snapshot supplied by the representative, 2026-12-10.
+// Exact dates are candidates unless the authoritative calendar confirms a current listing.
+// This is not a registration catalogue or a source of payment authorisation.
+type PlanRow={month:string;date:string;title:string;area:string;state:string;calendarId?:string;note?:string};
+const domesticPlan:PlanRow[]=[
+  {month:"1月",date:"1/23",title:"岩手・宮古クリニック",area:"東北",state:"候補",note:"施設調整中"},
+  {month:"1月",date:"1/24",title:"千葉育成リーグ",area:"関東",state:"調整中",calendarId:"chiba-development-league-2027"},
+  {month:"2月",date:"2/6–7",title:"東北育成合宿",area:"東北",state:"調整中",note:"志津川・代替会場を調整。新規受付は最新正式案内を確認"},
+  {month:"2月",date:"2/14",title:"山形・新庄 ND CLINIC",area:"東北",state:"所属者限定",note:"ND所属選手向け。一般募集ではありません"},
+  {month:"2月",date:"2/21",title:"BACKBONE CHIBA ROUND 1",area:"関東",state:"公式案内確認",calendarId:"backbone-chiba-2027"},
+  {month:"2月",date:"2/23",title:"愛知・豊田 1DAY CLINIC",area:"中部",state:"公式案内確認",calendarId:"aichi-2027"},
+  {month:"2月",date:"2/27–28",title:"RIZEHOPE JAPAN 2027",area:"東北",state:"審査・受付",calendarId:"rizehope-2027"},
+  {month:"3月",date:"3/27–28",title:"千葉・神崎 育成キャンプ",area:"関東",state:"公式案内確認",calendarId:"chiba-camp-2027"},
+  {month:"4月",date:"4/4",title:"東京クリニック",area:"関東",state:"構想",note:"会場未確保"},
+  {month:"4月",date:"4/11",title:"秋田・にかほクリニック",area:"東北",state:"構想",calendarId:"nikaho-2027"},
+  {month:"4月",date:"4月下旬",title:"福岡・日比 U13交流",area:"九州",state:"調整中",calendarId:"fukuoka-u13-2027"},
+  {month:"7–8月",date:"7/29–8/1",title:"沖縄夏季国際キャンプ",area:"沖縄",state:"優先候補",note:"国際交流計画にも掲載する同一企画"},
+  {month:"通年",date:"年間",title:"仙台拠点／全国巡回／オンライン育成",area:"全国",state:"継続活動"},
+];
+const globalPlan:PlanRow[]=[
+  {month:"1月",date:"1/6–7",title:"神戸・グアム U14交流",area:"日本・グアム",state:"調整中",calendarId:"kobe-guam-u14-2027"},
+  {month:"1月",date:"1月",title:"豪州チームの関西交流",area:"日本・豪州",state:"候補"},
+  {month:"1–2月",date:"1月下旬／2月上旬",title:"台湾 × 沖縄 冬季交流",area:"台湾・沖縄",state:"候補",note:"2/2–5を優先検討。代替日は択一、開催未確定"},
+  {month:"2月",date:"2/11–16",title:"中国・深圳 JAPAN EXPERIENCE",area:"中国・日本",state:"調整中",note:"受入条件・担当者確認中"},
+  {month:"2月",date:"2/15–19",title:"上海 U12 日本交流",area:"中国・日本",state:"候補"},
+  {month:"2月",date:"2月上旬",title:"ペナン 個人日本研修",area:"マレーシア・日本",state:"調整中",note:"個別相談・日程未確定"},
+  {month:"3月",date:"3月",title:"マレーシア育成・交流",area:"マレーシア",state:"構想",note:"個別の開催・募集は正式案内で確認"},
+  {month:"5月",date:"5/13–16",title:"海南島 HAWKS INVITATIONAL",area:"中国",state:"候補",note:"RBAの出場は未確定"},
+  {month:"7–8月",date:"7/29–8/1",title:"沖縄夏季国際キャンプ",area:"日本・台湾",state:"優先候補",note:"国内計画と同じ企画。日程・会場未確定"},
+  {month:"8月",date:"8/2–8",title:"米国・オハイオ育成研修",area:"米国",state:"見積中",note:"移動・引率・費用等を確認中"},
+  {month:"通年",date:"時期調整",title:"中国 年間提携／豪州 双方向交流／マレーシア 継続連携",area:"国際連携",state:"構想"},
+];
+const domesticNodes=[{label:"東北",x:223,y:88},{label:"関東",x:206,y:145},{label:"中部",x:160,y:178},{label:"関西",x:113,y:204},{label:"九州",x:58,y:245},{label:"沖縄",x:48,y:309}] as const;
+const globalNodes=[{label:"中国",x:87,y:55},{label:"台湾",x:91,y:112},{label:"マレーシア",x:70,y:202},{label:"フィリピン",x:205,y:205},{label:"グアム",x:261,y:156},{label:"豪州",x:260,y:270},{label:"米国",x:280,y:40}] as const;
+function RegionDiagram({global=false}:{global?:boolean}){
+  const nodes=global?globalNodes:domesticNodes;
+  const hub=global?{x:178,y:86}:{x:235,y:52};
+  return <figure className={styles.diagram}>
+    <svg viewBox="0 0 330 340" role="img" aria-label={global?"日本を中心とした国際交流の概念図":"仙台を中心とした国内巡回の地域概念図"}>
+      <rect x="0" y="0" width="330" height="340" rx="12" fill="#F5F2EA"/>
+      {nodes.map(n=><path key={n.label} d={`M${hub.x} ${hub.y} Q${(hub.x+n.x)/2+18} ${(hub.y+n.y)/2-18} ${n.x} ${n.y}`} stroke="#82692f" strokeWidth="1.4" strokeDasharray="5 5" fill="none"/>)}
+      {!global&&<path d="M248 27 L224 76 L222 110 L201 145 L161 181 L119 207 L66 246 L48 290" fill="none" stroke="#B39A62" strokeWidth="13" opacity=".25" strokeLinecap="round" strokeLinejoin="round"/>}
+      {nodes.map(n=><g key={n.label}><circle cx={n.x} cy={n.y} r="8" fill="#E76D30" stroke="#fff" strokeWidth="2"/><rect x={n.x-43} y={n.y+12} width="86" height="24" rx="3" fill="#121110"/><text x={n.x} y={n.y+28} textAnchor="middle" fill="#F5F2EA" fontSize="11" fontWeight="700">{n.label}</text></g>)}
+      <circle cx={hub.x} cy={hub.y} r="12" fill="#B39A62" stroke="#121110" strokeWidth="2"/><text x={hub.x} y={hub.y-18} fontSize="13" fontWeight="800" textAnchor="middle" fill="#121110">{global?"日本":"仙台拠点"}</text>
+    </svg>
+    <figcaption>{global?"国際交流の対象地域":"国内展開エリア"}｜概念図（位置・経路・開催確約を示す地図ではありません）</figcaption>
+  </figure>;
+}
+function PlanBoard({global=false,events}:{global?:boolean;events:ReturnType<typeof japaneseCalendar>}){
+  const rows=global?globalPlan:domesticPlan;
+  const months=[...new Set(rows.map(r=>r.month))];
+  return <section id={global?"annual-global-2027":"annual-domestic-2027"} className={styles.board} aria-labelledby={global?"annual-global-title":"annual-domestic-title"}>
+    <header className={styles.boardHeader}><p>{global?"INTERNATIONAL ACTIVITY PLAN":"JAPAN ANNUAL PLAN"} 2027</p><h3 id={global?"annual-global-title":"annual-domestic-title"}>{global?"海外・国際交流計画":"国内年間計画"}</h3><span>{global?rbaBrand.global:"地方をつなぐ。育成をつなぐ。"}</span></header>
+    <div className={styles.boardLayout}><RegionDiagram global={global}/><div className={styles.timeline}>
+      {months.map(month=><section className={styles.monthGroup} key={month}><h4>{month}</h4><ul>{rows.filter(r=>r.month===month).map(row=>{
+        const event=row.calendarId?events.find(e=>e.id===row.calendarId):row.title==="千葉育成リーグ"?events.find(e=>e.title[1].includes("育成リーグ")):undefined;
+        const state=event?(event.registrationClosed?"新規受付終了":event.status||row.state):row.calendarId?"最新案内確認":row.state;
+        const tone=state.includes("決済受付中")?"open":state.includes("終了")?"closed":state.includes("調整")||state.includes("見積")?"review":"planned";
+        return <li key={row.title}><div className={styles.eventLabel}><span className={styles.eventArea}>{row.area}</span><strong>{row.title}</strong>{row.note&&<small>{row.note}</small>}</div><div className={styles.eventMeta}><span>{row.date}</span><span className={styles.planStatus} data-tone={tone}>{state}</span>{event&&<a href={"#event-"+event.id}>正式案内</a>}</div></li>;
+      })}</ul></section>)}
+    </div></div>
+    {global&&<p className={styles.cancelled}><strong>韓国・仁川 IYIBS 2027：RBAは不参加</strong> — 今回の遠征は中止。今後の日韓育成交流とは別案件です。</p>}
+    <p className={styles.boardNote}>2026年12月10日時点の計画。候補・調整中・見積中は開催や参加の確約ではありません。日程・会場・募集状況は各公式案内を優先します。</p>
+  </section>;
+}
+
 export function AnnualDevelopmentOutlook() {
+  const events=japaneseCalendar();
   return <section id="annual-plan-2027" className={styles.section} aria-labelledby="annual-plan-2027-title">
     <header className={styles.header}>
       <p className={styles.kicker}>RBA / 2027 DEVELOPMENT ROADMAP</p>
@@ -32,6 +101,10 @@ export function AnnualDevelopmentOutlook() {
         <a href="/ja/homecourt-plus">オンラインでの学びを知る</a>
       </nav>
     </header>
+    <nav className={styles.boardNav} aria-label="国内と海外の年間計画"><a href="#annual-domestic-2027">国内年間計画</a><a href="#annual-global-2027">海外・国際交流計画</a><a href="#annual-learning-2027">月別の育成テーマ</a></nav>
+    <PlanBoard events={events}/>
+    <PlanBoard global events={events}/>
+    <h3 id="annual-learning-2027" className={styles.learningTitle}>12か月の育成テーマ・巡回構想</h3>
     <div className={styles.grid}>
       {annualDevelopmentOutlook.map(item=><article key={item.month} className={styles.card}>
         <p className={styles.month}><span>{String(item.month).padStart(2,"0")}</span>月</p>
