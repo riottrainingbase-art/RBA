@@ -201,7 +201,7 @@ export async function PublicJournalHub({locale}:{locale:Locale}){
         <div className="homecourt-role-grid">
           <article><span>PLAYER</span><h3>選手</h3><p>練習、試合、次のクリニック。今の自分に必要な情報をまとめて探せます。</p><Link href="/ja/my-homecourt/players">選手向けHOME <ArrowRight size={16}/></Link></article>
           <article><span>PARENT</span><h3>保護者</h3><p>チーム選び、出場時間、移籍、練習量。迷ったときに、感情だけで決めず整理できる記事をまとめています。</p><Link href="/ja/journal/families">保護者JOURNALへ <ArrowRight size={16}/></Link><Link href="/ja/my-homecourt/families">保護者向けHOME <ArrowRight size={16}/></Link></article>
-          <article><span>COACH</span><h3>指導者</h3><p>D-HUB、Torsten、練習設計。毎週の指導をアップデートする学びをまとめます。</p><Link href="/ja/my-homecourt/coaches">指導者向けHOME <ArrowRight size={16}/></Link></article>
+          <article><span>COACH</span><h3>指導者</h3><p>D-HUB、Torsten、練習設計。毎週の指導をアップデートする学びをまとめます。</p><Link href="/ja/my-homecourt/coaches">指導者向けHOME <ArrowRight size={16}/></Link><Link href="/ja/d-hub#free-sample">D-HUBの無料実践 <ArrowRight size={16}/></Link></article>
         </div>
         <div className="homecourt-launch-actions">{authReady?<Link className="button button-member" href="/ja/my-homecourt/login">無料でRBA IDをつくる<ArrowRight size={17}/></Link>:<a className="button button-member" href="https://lin.ee/5l1YG8N" target="_blank" rel="noreferrer">登録再開のお知らせを受け取る<ArrowRight size={17}/></a>}<Link className="button button-dark" href="/ja/homecourt-plus">教科書・PLUSを見る<ArrowRight size={17}/></Link><Link className="button button-light" href="/ja/opportunities">募集中の活動を見る<ArrowRight size={17}/></Link></div>
       </section>:null}
@@ -470,7 +470,7 @@ export async function PublicCoachJournalHub({locale}:{locale:Locale}){
       </section>})}
       <section className="journal-exchange-cta section-pad">
         <div><p className="section-index inverse">CONTINUE LEARNING</p><h2>{locale==="ja"?"読んだことを、次の練習につなげよう。":"Continue beyond the article."}</h2><p>{locale==="ja"?"RBA IDは無料で作成できます。指導者向けの情報を探す入口として、MY HOME COURTもご利用ください。D-HUBの有料コンテンツとは別のサービスです。":"Connect Journal, D-HUB and coach education."}</p></div>
-        <div>{locale==="ja"?<Link className="button button-light" href="/ja/my-homecourt/login">無料でRBA IDをつくる <ArrowRight size={16}/></Link>:null}<Link className="button button-dark" href={`${prefix}/my-homecourt/coaches`}>{locale==="ja"?"指導者向けHOME":"Coach home"} <ArrowRight size={16}/></Link><Link className="button button-light" href={`${prefix}/d-hub`}>D-HUB <ArrowRight size={16}/></Link></div>
+        <div>{locale==="ja"?<Link className="button button-light" href="/ja/my-homecourt/login">無料でRBA IDをつくる <ArrowRight size={16}/></Link>:null}<Link className="button button-dark" href={`${prefix}/my-homecourt/coaches`}>{locale==="ja"?"指導者向けHOME":"Coach home"} <ArrowRight size={16}/></Link><Link className="button button-light" href={`${prefix}/d-hub`}>D-HUB <ArrowRight size={16}/></Link>{locale==="ja"?<Link className="button button-light" href="/ja/d-hub/coaches#free-sample">無料の練習計画を試す <ArrowRight size={16}/></Link>:null}</div>
       </section>
     </div>
   </SiteFrame>;
