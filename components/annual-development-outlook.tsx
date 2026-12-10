@@ -36,7 +36,9 @@ const domesticPlan:PlanRow[]=[
   {month:"4月",date:"4/4",title:"東京クリニック",area:"関東",state:"構想",note:"会場未確保"},
   {month:"4月",date:"4/11",title:"秋田・にかほクリニック",area:"東北",state:"構想",calendarId:"nikaho-2027"},
   {month:"4月",date:"4月下旬",title:"福岡・日比 U13交流",area:"九州",state:"調整中",calendarId:"fukuoka-u13-2027"},
+  {month:"5–6月",date:"日程未定",title:"地域巡回・チーム支援",area:"東北・北海道・中部・関西",state:"構想",note:"月別テーマの企画構想。開催地・日程は未確定"},
   {month:"7–8月",date:"7/29–8/1",title:"沖縄夏季国際キャンプ",area:"沖縄",state:"優先候補",note:"国際交流計画にも掲載する同一企画"},
+  {month:"9–12月",date:"日程未定",title:"秋冬の地域クリニック・育成キャンプ",area:"東北・関東・中部・関西・九州",state:"構想",note:"年間の方向性。正式募集は個別案内"},
   {month:"通年",date:"年間",title:"仙台拠点／全国巡回／オンライン育成",area:"全国",state:"継続活動"},
 ];
 const globalPlan:PlanRow[]=[
@@ -47,6 +49,7 @@ const globalPlan:PlanRow[]=[
   {month:"2月",date:"2/15–19",title:"上海 U12 日本交流",area:"中国・日本",state:"候補"},
   {month:"2月",date:"2月上旬",title:"ペナン 個人日本研修",area:"マレーシア・日本",state:"調整中",note:"個別相談・日程未確定"},
   {month:"3月",date:"3月",title:"マレーシア育成・交流",area:"マレーシア",state:"構想",note:"個別の開催・募集は正式案内で確認"},
+  {month:"4月",date:"4月下旬",title:"福岡・日比 U13交流",area:"日本・フィリピン",state:"調整中",calendarId:"fukuoka-u13-2027",note:"国内計画と同じ企画"},
   {month:"5月",date:"5/13–16",title:"海南島 HAWKS INVITATIONAL",area:"中国",state:"候補",note:"RBAの出場は未確定"},
   {month:"7–8月",date:"7/29–8/1",title:"沖縄夏季国際キャンプ",area:"日本・台湾",state:"優先候補",note:"国内計画と同じ企画。日程・会場未確定"},
   {month:"8月",date:"8/2–8",title:"米国・オハイオ育成研修",area:"米国",state:"見積中",note:"移動・引率・費用等を確認中"},
@@ -69,16 +72,24 @@ function RegionDiagram({global=false}:{global?:boolean}){
   </figure>;
 }
 function PlanBoard({global=false,events}:{global?:boolean;events:ReturnType<typeof japaneseCalendar>}){
-  const rows=global?globalPlan:domesticPlan;
+  const sourceRows=global?globalPlan:domesticPlan;
+  const rows=sourceRows.map(row=>{
+    const event=row.calendarId?events.find(e=>e.id===row.calendarId):undefined;
+    // Never describe a missing canonical event as still accepting applications.
+    const state=event?(event.registrationClosed?"新規受付終了":event.status||"公式案内確認"):row.calendarId?"最新案内確認":row.state;
+    const tone=state.includes("終了")?"closed":state.includes("決済受付中")?"open":state.includes("調整")||state.includes("見積")||state.includes("審査")||state.includes("条件")||state.includes("無料")||state.includes("限定")||state.includes("申込受付")?"review":"planned";
+    // Use the current canonical dates (not a stale editorial copy) whenever available.
+    const date=event?event.date[1]:row.date;
+    const month=event?Number(event.startDate.slice(5,7))+"月":row.month;
+    return {...row,event,state,tone,date,month};
+  }).sort((a,b)=>(parseInt(a.month,10)||99)-(parseInt(b.month,10)||99));
   const months=[...new Set(rows.map(r=>r.month))];
   return <section id={global?"annual-global-2027":"annual-domestic-2027"} className={styles.board} aria-labelledby={global?"annual-global-title":"annual-domestic-title"}>
     <header className={styles.boardHeader}><p>{global?"INTERNATIONAL ACTIVITY PLAN":"JAPAN ANNUAL PLAN"} 2027</p><h3 id={global?"annual-global-title":"annual-domestic-title"}>{global?"海外・国際交流計画":"国内年間計画"}</h3><span>{global?rbaBrand.global:"地方をつなぐ。育成をつなぐ。"}</span></header>
+    <div className={styles.legend} aria-label="開催状況の凡例"><span data-tone="open">申込・決済受付中</span><span data-tone="review">審査・意向・条件調整</span><span data-tone="planned">構想・候補・公式案内確認</span><span data-tone="closed">受付終了</span><p>色と文字で区別しています。受付状態と開催・参加の確約は別です。</p></div>
     <div className={styles.boardLayout}><RegionDiagram global={global}/><div className={styles.timeline}>
       {months.map(month=><section className={styles.monthGroup} key={month}><h4>{month}</h4><ul>{rows.filter(r=>r.month===month).map(row=>{
-        const event=row.calendarId?events.find(e=>e.id===row.calendarId):undefined;
-        const state=event?(event.registrationClosed?"新規受付終了":event.status||row.state):row.calendarId?"最新案内確認":row.state;
-        const tone=state.includes("決済受付中")?"open":state.includes("終了")?"closed":state.includes("調整")||state.includes("見積")?"review":"planned";
-        return <li key={row.title}><div className={styles.eventLabel}><span className={styles.eventArea}>{row.area}</span><strong>{row.title}</strong>{row.note&&<small>{row.note}</small>}</div><div className={styles.eventMeta}><span>{row.date}</span><span className={styles.planStatus} data-tone={tone}>{state}</span>{event&&<a href={"#event-"+event.id}>正式案内</a>}</div></li>;
+        return <li key={row.title}><div className={styles.eventLabel}><span className={styles.eventArea}>{row.area}</span><strong>{row.title}</strong>{row.note&&<small>{row.note}</small>}</div><div className={styles.eventMeta}><span>{row.date}</span><span className={styles.planStatus} data-tone={row.tone}>{row.state}</span>{row.event&&<a href={"#event-"+row.event.id} aria-label={row.title+"の正式な開催情報"}>正式案内</a>}</div></li>;
       })}</ul></section>)}
     </div></div>
     {global&&<p className={styles.cancelled}><strong>韓国・仁川 IYIBS 2027：RBAは不参加</strong> — 今回の遠征は中止。今後の日韓育成交流とは別案件です。</p>}
