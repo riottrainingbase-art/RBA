@@ -45,7 +45,7 @@ const copy={
     contactLabel:"育成の違和感を、そのままにしない",contactTitle:["いまの環境から、","次の一歩をつくる。"],contactCopy:"選手育成、チーム環境、指導者学習、S&C、海外交流。まだ整理できていない段階から相談できます。",contact:"RBAに相談する",whatsapp:"WhatsAppで相談"
   },
   "zh-tw":{
-    title:["扎根球場，","連結亞洲。"],lede:"RBA是以日本仙台為基地的青少年籃球培育機構。我們整合現代球員發展、科學化體能訓練、教練學習與有明確目的的國際交流。",
+    title:["以專業與尊重培育，","讓每個孩子自由成長。"],lede:"RBA以日本仙台為基地，透過全國巡迴課程、科學化體能訓練、教練學習與國際交流，陪伴球員及家庭探索長期成長的可能。",
     primary:"查看活動日程",secondary:"邀請RBA",proof:[["3,000+","2025年中以來累計參與人次"],["25","日本全國活動地區"],["4語言","EN・日本語・繁中・한국어"]],image:"哨聲結束後，成長仍在繼續。",
     clinicLabel:"國際線上教練講座 · 2026年11月25日",clinicTitle:"現代籃球中的射手培養與運用",clinicCopy:"11月25日講座已結束。錄影觀看與條件請洽RBA。",clinicDetail:"查看講座詳情",clinicApply:"錄影資訊",clinicHero:"11月25日 · TORSTEN LOIBL線上講座",clinicAchievements:[["B.PREMIER","Levanga Hokkaido 主教練"],["FIBA WABC","Level 3 Coach Instructor Status · 2026 RPL認定"],["WABC","執行委員會委員"],["3x3 世界冠軍","2019 女子U23 · Director Coach"]],
     routesLabel:"從這裡開始",routesTitle:"參加。培育。挑戰。合作。",routesCopy:"清楚區分 Development Camp 與 RBA UNITED，依目的選擇入口。",routes:[["球員與家庭","尋找目前開放的培育機會","opportunities"],["DEVELOPMENT CAMP","透過訓練、比賽與反思深化成長","camp"],["RBA UNITED","以期間限定團隊挑戰大會、遠征與交流","united"],["教練","參加Torsten Loibl線上教練講座","events/torsten-loibl-online-clinic"],["主辦單位","邀請RBA到您的城市或球隊","clinic-request"],["球隊赴日","洽詢日本訓練營及籃球交流","international/japan-experience"]],
@@ -84,6 +84,7 @@ export function LocalizedHome({locale}:{locale:Locale}){
   return <div className={locale === "ja" ? homeStyles.home : undefined} lang={locale==="zh-tw"?"zh-Hant-TW":locale}><SiteFrame locale={locale}>
     <CorporateSupportStrip locale={locale} />
     <section className="hero-grid"><div className="hero-copy"><p className="eyebrow">RIOT BASKETBALL ACADEMY · JAPAN</p><h1><span>{c.title[0]}</span><span>{c.title[1]}</span></h1><p className="hero-lede">{c.lede}</p><PlatformQuickFinder locale={locale}/>{locale==="ja"&&<a className="hero-clinic-alert" href={localePath(locale,"events/torsten-loibl-online-clinic")}><span>開催済み</span><strong>{c.clinicHero}</strong><ArrowRight size={18}/></a>}<div className="hero-actions"><a className="button button-light" href={localePath(locale,"opportunities")}>{c.primary}<ArrowRight size={17}/></a><a className="button button-member" href={localePath(locale,"my-homecourt")}><House size={17}/>{locale==="ja"?"MY HOME COURTを見る":hc.open}<ArrowRight size={17}/></a></div><div className="hero-proof">{c.proof.map(([n,l])=><div key={n}><strong>{n}</strong><span>{l}</span></div>)}</div></div><div className="hero-image" role="img" aria-label={c.image}><div className="image-note">{c.image}</div><MoveDown className="scroll-mark" size={19}/></div></section>
+    {locale==="zh-tw"&&<section className="section-pad"><p className="section-index">2027 DEVELOPMENT ROADMAP</p><h2>日本國內與國際交流年度計畫</h2><p>查看各地活動、候選日期及報名狀態。未確定的活動不代表已開放報名。</p><p><a className="button button-dark" href="/zh-tw/schedule#annual-plan-2027">年度計畫・繁體中文 <ArrowRight size={17}/></a></p><p><a className="text-link" href="/zh-tw/schedule#simplified-chinese-plan" lang="zh-Hans">简体中文年度计划 <ArrowRight size={17}/></a></p></section>}
     <SendaiCommunity locale={locale} />
     <OkinawaDecemberCampCallout locale={locale} />
     {locale === "zh-tw" && isTaipeiClinicUpcoming() &&
