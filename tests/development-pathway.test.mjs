@@ -188,3 +188,15 @@ test("annual boards retain official calendar links and cancellation separation",
  const css=read("components/annual-development-outlook.module.css");
  for(const marker of [".boardLayout",".planStatus[data-tone=", "max-width:530px","focus-visible"])assert.ok(css.includes(marker),marker);
 });
+
+test("English annual plan is tied to canonical catalogue and non-payment entry",()=>{
+ const annual=read("components/annual-development-outlook.tsx"),entry=read("components/simple-english-entry.tsx"),intl=read("components/international-platform.tsx"),policy=read("lib/english-entry-policy.ts");
+ for(const marker of ["EnglishAnnualDevelopmentOutlook","englishPlanText","publicProgrammeCatalogue(\"en\")","englishCanonicalDate(event)","resolveEnglishEntry(event.id","Programme status legend","RBA will not participate","Planning guide — not a booking confirmation","Twelve months of learning"])assert.ok(annual.includes(marker),marker);
+ assert.ok(entry.includes("<EnglishAnnualDevelopmentOutlook/>"));
+ for(const link of ["/schedule#annual-domestic-2027","/schedule#annual-global-2027"])assert.ok(entry.includes(link),link);
+ assert.ok(intl.includes('href="/schedule#annual-global-2027"'));
+ assert.ok(read("components/opportunity-explorer.tsx").includes('href="/schedule#annual-plan-2027"'));
+ assert.ok(policy.includes('"korea-iyibs-2027":{state:"closed"'));
+ assert.ok(!read("components/public-programme-catalogue.ts").includes('localized("korea-iyibs-2027"'));
+ assert.ok(read("audit/browser-release/check.mjs").includes("English annual roadmap language"));
+});
