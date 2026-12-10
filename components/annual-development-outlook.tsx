@@ -303,3 +303,53 @@ export function EnglishAnnualDevelopmentOutlook(){
     <footer className={styles.footer}><strong>Choose the next step that suits your family or team.</strong><p>No annual contract or membership is required to view this plan. General events do not require a paid membership unless their individual eligibility rules say otherwise. A preliminary enquiry does not reserve a place or require payment.</p><a href="/opportunities">Browse official opportunities →</a></footer>
   </section>;
 }
+
+const chineseTitles:Record<string,[string,string]>={"岩手・宮古クリニック":["岩手・宮古籃球培育課程","岩手・宫古篮球训练营"],"千葉育成リーグ":["千葉青少年培育聯賽","千叶青少年发展联赛"],"東北育成合宿":["東北地區住宿式培育營","东北地区住宿式训练营"],"山形・新庄 ND CLINIC":["山形・新庄 ND 專屬培育課程","山形・新庄 ND 专属训练营"],"BACKBONE CHIBA ROUND 1":["BACKBONE CHIBA 第一站","BACKBONE CHIBA 第一站"],"愛知・豊田 1DAY CLINIC":["愛知・豐田一日培育課程","爱知・丰田一日训练营"],"RIZEHOPE JAPAN 2027":["RIZEHOPE JAPAN 2027","RIZEHOPE JAPAN 2027"],"千葉・神崎 育成キャンプ":["千葉・神崎培育營","千叶・神崎训练营"],"東京クリニック":["東京籃球培育課程","东京篮球训练营"],"秋田・にかほクリニック":["秋田・仁賀保培育課程","秋田・仁贺保训练营"],"福岡・日比 U13交流":["福岡・日本與菲律賓 U13 交流","福冈・日本与菲律宾 U13 交流"],"地域巡回・チーム支援":["地方巡迴培育與球隊支援","地方巡回训练与球队支持"],"沖縄夏季国際キャンプ":["沖繩夏季國際籃球營","冲绳夏季国际篮球营"],"秋冬の地域クリニック・育成キャンプ":["秋冬地方巡迴培育營","秋冬地方巡回训练营"],"仙台拠点／全国巡回／オンライン育成":["仙台基地／日本全國巡迴／線上學習","仙台基地／日本全国巡回／线上学习"],"神戸・グアム U14交流":["神戶・關島 U14 交流","神户・关岛 U14 交流"],"豪州チームの関西交流":["澳洲青少年球隊關西交流","澳大利亚青少年球队关西交流"],"台湾 × 沖縄 冬季交流":["台灣 × 沖繩冬季交流","台湾 × 冲绳冬季交流"],"中国・深圳 JAPAN EXPERIENCE":["中國深圳青少年赴日交流","中国深圳青少年赴日交流"],"上海 U12 日本交流":["上海 U12 赴日交流","上海 U12 赴日交流"],"ペナン 個人日本研修":["馬來西亞檳城球員個別赴日研習","马来西亚槟城球员个人赴日研修"],"マレーシア育成・交流":["馬來西亞籃球培育與交流","马来西亚篮球培养与交流"],"海南島 HAWKS INVITATIONAL":["海南島 HAWKS INVITATIONAL","海南岛 HAWKS INVITATIONAL"],"米国・オハイオ育成研修":["美國俄亥俄州培育研習","美国俄亥俄州篮球研修"],"中国 年間提携／豪州 双方向交流／マレーシア 継続連携":["中國年度合作／澳洲雙向交流／馬來西亞持續合作","中国年度合作／澳大利亚双向交流／马来西亚持续合作"]};
+const chineseStatus:Record<string,[string,string]>={"候補":["候選方案","候选方案"],"調整中":["籌備協調中","筹备协调中"],"所属者限定":["限指定球隊成員","限指定球队成员"],"公式案内確認":["請確認官方公告","请确认官方公告"],"審査・受付":["須審核","须审核"],"構想":["規劃構想","规划构想"],"優先候補":["優先候選日期","优先候选日期"],"継続活動":["持續活動","持续活动"],"見積中":["報價確認中","报价确认中"]};
+const chineseNotes:Record<string,[string,string]>={
+ "東北育成合宿":["場地與替代方案仍在確認，請先查閱最新公告。","场地与替代方案仍在确认，请先查阅最新公告。"],
+ "山形・新庄 ND CLINIC":["僅限 NEW DIRECTIONS 所屬球員，並非公開招生。","仅限 NEW DIRECTIONS 所属球员，并非公开招生。"],
+ "RIZEHOPE JAPAN 2027":["須審核資格；海外球隊須先取得個別書面報價及條件。","须审核资格；海外球队须先取得单独书面报价及条件。"],
+ "台湾 × 沖縄 冬季交流":["優先評估2月2日至5日；其他日期僅為替代方案。","优先评估2月2日至5日；其他日期仅为备选方案。"],
+ "沖縄夏季国際キャンプ":["與國內計畫為同一活動，場地與日期尚未確定。","与国内计划为同一活动，场地与日期尚未确定。"],
+ "福岡・日比 U13交流":["與國內／國際計畫為同一活動。","与国内／国际计划为同一活动。"],
+ "ペナン 個人日本研修":["個別諮詢，日期尚未確定。","个人咨询，日期尚未确定。"],
+ "海南島 HAWKS INVITATIONAL":["RBA尚未確認參賽。","RBA尚未确认参赛。"],
+ "米国・オハイオ育成研修":["報價、交通及隨隊監督安排仍在確認。","报价、交通及随队监护安排仍在确认。"]
+};
+const chineseThemes=[
+ ["個人學習目標","个人学习目标"],["一對一與判斷","一对一与判断"],["空間運用與決策","空间运用与决策"],["無球跑動","无球跑动"],["傳球與切入","传球与切入"],["防守判斷","防守判断"],["攻守轉換","攻守转换"],["不同環境中的學習","不同环境中的学习"],["動作與體能準備","动作与体能准备"],["比賽回顧","比赛回顾"],["主動性與團隊合作","主动性与团队合作"],["年度成長回顧","年度成长回顾"]
+] as const;
+function ChinesePlanBoard({simplified=false,global=false,events}:{simplified?:boolean;global?:boolean;events:ReturnType<typeof japaneseCalendar>}){
+ const n=simplified?1:0;
+ const t=(a:string,b:string)=>simplified?b:a;
+ const rows=(global?globalPlan:domesticPlan).map(row=>{
+  const event=row.calendarId?events.find(e=>e.id===row.calendarId):undefined;
+  const policy=event?resolveEnglishEntry(event.id,!!event.infoOnly,!!event.registrationClosed):undefined;
+  const state=policy?.state==="closed"?t("報名已結束","报名已结束"):policy?.state==="registration"?t("查看正式報名資訊","查看正式报名信息"):policy?.state==="enquiry"?t("先諮詢／審核","先咨询／审核"):policy?t("查看官方公告","查看官方公告"):row.calendarId?t("請確認最新公告","请确认最新公告"):chineseStatus[row.state]?.[n]||t("待確認","待确认");
+  const tone=policy?.state==="closed"?"closed":policy?.state==="registration"?"open":policy?.state==="enquiry"||row.state==="調整中"||row.state==="見積中"?"review":"planned";
+  const date=event?event.startDate+(event.endDate&&event.endDate!==event.startDate?" ～ "+event.endDate:""):row.date.replace("日程未定",t("日期待定","日期待定")).replace("時期調整",t("時間待定","时间待定")).replace("年間","全年");
+  const month=event?Number(event.startDate.slice(5,7))+"月":row.month==="通年"?"全年":row.month;
+  return {...row,month,date,state,tone,title:chineseTitles[row.title]?.[n]||t("活動待確認","活动待确认"),note:chineseNotes[row.title]?.[n],order:parseInt(month,10)||99};
+ }).sort((a,b)=>a.order-b.order);
+ const months=[...new Set(rows.map(r=>r.month))];
+ const nodes=global?globalNodes:domesticNodes;
+ const hub=global?{x:178,y:86}:{x:235,y:52};
+ const labels:Record<string,[string,string]>={"東北":["東北","东北"],"関東":["關東","关东"],"中部":["中部","中部"],"関西":["關西","关西"],"九州":["九州","九州"],"沖縄":["沖繩","冲绳"],"中国":["中國","中国"],"台湾":["台灣","台湾"],"マレーシア":["馬來西亞","马来西亚"],"フィリピン":["菲律賓","菲律宾"],"グアム":["關島","关岛"],"豪州":["澳洲","澳大利亚"],"米国":["美國","美国"]};
+ const id=(simplified?"zh-hans":"zh-hant")+(global?"-global":"-domestic");
+ return <section id={id} className={styles.board} aria-labelledby={id+"-title"}>
+ <header className={styles.boardHeader}><p>{global?"GLOBAL ACTIVITY PLAN 2027":"JAPAN ANNUAL PLAN 2027"}</p><h3 id={id+"-title"}>{global?t("國際交流年度計畫","国际交流年度计划"):t("日本國內年度計畫","日本国内年度计划")}</h3><span>{global?t("潛能，不受國界限制。","潜能，不受国界限制。"):t("連結地方，陪伴成長。","连接地方，陪伴成长。")}</span></header>
+ <div className={styles.legend}><span data-tone="open">{t("正式報名資訊","正式报名信息")}</span><span data-tone="review">{t("諮詢／審核／協調","咨询／审核／协调")}</span><span data-tone="planned">{t("候選／規劃","候选／规划")}</span><span data-tone="closed">{t("報名結束","报名结束")}</span></div>
+ <div className={styles.boardLayout}><figure className={styles.diagram}><svg viewBox="0 0 330 340" role="img" aria-label={t("區域交流概念圖","区域交流示意图")}><rect width="330" height="340" rx="12" fill="#F5F2EA"/>{nodes.map(node=><g key={node.label}><path d={`M${hub.x} ${hub.y} L${node.x} ${node.y}`} stroke="#82692f" strokeDasharray="5 5" fill="none"/><circle cx={node.x} cy={node.y} r="8" fill="#E76D30" stroke="#fff" strokeWidth="2"/><rect x={node.x-43} y={node.y+12} width="86" height="24" rx="3" fill="#121110"/><text x={node.x} y={node.y+28} fill="#F5F2EA" textAnchor="middle" fontSize="11">{labels[node.label]?.[n]}</text></g>)}<circle cx={hub.x} cy={hub.y} r="12" fill="#B39A62"/><text x={hub.x} y={hub.y-18} textAnchor="middle" fontSize="12" fill="#121110">{global?"日本":"仙台"}</text></svg><figcaption>{t("區域概念圖，非實際航線或已確認場地。","区域示意图，并非实际航线或已确认场地。")}</figcaption></figure><div className={styles.timeline}>{months.map(month=><section key={month} className={styles.monthGroup}><h4>{month}</h4><ul>{rows.filter(row=>row.month===month).map(row=><li key={row.title}><div className={styles.eventLabel}><strong>{row.title}</strong>{row.note&&<small>{row.note}</small>}</div><div className={styles.eventMeta}><span>{row.date}</span><span className={styles.planStatus} data-tone={row.tone}>{row.state}</span></div></li>)}</ul></section>)}</div></div>
+ {global&&<p className={styles.cancelled}><strong>{t("韓國仁川 IYIBS 2027：RBA確定不參賽。","韩国仁川 IYIBS 2027：RBA确定不参赛。")}</strong> {t("本次遠征已取消，未來日韓交流另行規劃。","本次远征已取消，未来日韩交流另行规划。")}</p>}
+ <p className={styles.boardNote}>{t("規劃基準日：2026年12月10日。候選及籌備活動不代表預約或參加資格已確認。","规划基准日：2026年12月10日。候选及筹备活动不代表预订或参加资格已确认。")}</p>
+ </section>;
+}
+export function ChineseAnnualDevelopmentOutlook(){
+ const events=publicProgrammeCatalogue("zh-tw").filter(p=>!p.ongoing);
+ const render=(simplified:boolean)=>{
+  const t=(a:string,b:string)=>simplified?b:a;
+  return <div lang={simplified?"zh-Hans":"zh-Hant"}><header className={styles.header}><p className={styles.kicker}>RIOT BASKETBALL ACADEMY / 2027 DEVELOPMENT ROADMAP</p><h2>{t("以專業與尊重培育，讓每個孩子自由成長。","以专业与尊重培养，让每个孩子自由成长。")}</h2><p>{t("以日本仙台為基地，連結日本各地的籃球培育、國際交流與持續學習。","以日本仙台为基地，连接日本各地的篮球培养、国际交流与持续学习。")}</p><p className={styles.notice}>{t("年度計畫僅供規劃參考。報名前請確認年齡、場地、費用、名額、安全安排及取消條件；初次諮詢免費，不等於預約或參加承諾。","年度计划仅供规划参考。报名前请确认年龄、场地、费用、名额、安全安排及取消条件；首次咨询免费，不等于预订或参加承诺。")}</p><nav className={styles.actions}><a className={styles.primary} href="/zh-tw/opportunities">{t("查看官方活動資訊（繁體中文）","查看官方活动信息（繁体中文）")}</a><a href="/zh-tw/international/japan-experience">{t("赴日球隊交流（繁體中文）","赴日球队交流（繁体中文）")}</a><a href="/zh-tw/contact">{t("聯絡 RBA","联系 RBA（繁体中文）")}</a></nav></header><ChinesePlanBoard simplified={simplified} events={events}/><ChinesePlanBoard simplified={simplified} global events={events}/><h3 className={styles.learningTitle}>{t("12個月的學習主題","12个月的学习主题")}</h3><div className={styles.grid}>{chineseThemes.map((theme,i)=><article className={styles.card} key={i}><p className={styles.month}><span>{i+1}</span>月</p><h4>{theme[simplified?1:0]}</h4><p>{t("主題構想，課程日期與費用尚未確定。","主题构想，课程日期与费用尚未确定。")}</p></article>)}</div><footer className={styles.footer}><strong>{t("先確認，再決定。","先确认，再决定。")}</strong><p>{t("RBA將與您確認訓練目標、教練、場地、兒少安全、監督責任、保險、語言協助、費用明細及付款／取消條件。正式書面條件確定前，不要求支付未確定項目。交通、住宿等由適當服務商另行確認。","RBA将与您确认训练目标、教练、场地、未成年人安全、监护责任、保险、语言协助、费用明细及付款／取消条件。正式书面条件确定前，不要求支付未确定项目。交通、住宿等由适当服务商另行确认。")}</p></footer></div>;
+ };
+ return <section id="annual-plan-2027" className={styles.section} aria-label="2027 年度培育計畫"><nav className={styles.boardNav}><a href="#zh-hant-domestic">日本國內計畫</a><a href="#zh-hant-global">國際交流計畫</a><a href="#simplified-chinese-plan">简体中文版</a></nav>{render(false)}<details id="simplified-chinese-plan" className={styles.chineseDetails}><summary lang="zh-Hans">简体中文｜2027 年度培养与国际交流计划</summary>{render(true)}</details></section>;
+}
