@@ -1,3 +1,5 @@
+import { getDhubReportTime } from "@/lib/dhub-activity-summary";
+import { DhubMemberMomentum } from "@/components/dhub-member-momentum";
 import type {Metadata} from "next";
 import Link from "next/link";
 import {redirect} from "next/navigation";
@@ -33,9 +35,9 @@ export default async function Page(){
     </main>
   </SiteFrame>;
 
-  const [{data:mods},{data:prog},{count:articleCount}]=await Promise.all([
+  const [{data:mods},{data:prog,error:progressError},{count:articleCount}]=await Promise.all([
     s.from("dhub_player_modules").select("*").eq("published",true).order("module_order"),
-    s.from("dhub_player_progress").select("module_id,status").eq("user_id",user.id),
+    s.from("dhub_player_progress").select("module_id,status,updated_at").eq("user_id",user.id),
     s.from("dhub_paid_articles").select("id",{count:"exact",head:true}).eq("program_type","players").eq("locale","en").eq("published",true)
   ]);
 
@@ -53,6 +55,8 @@ export default async function Page(){
         <p>See. Decide. Execute. Test it in games. Review what happened. Choose the next step. D-HUB PLAYERS is built to support that development cycle. Submit individual video only via an approved private channel through your guardian; do not share identifying footage publicly.</p>
         <div className="dhub-player-status"><span>MEMBERSHIP</span><strong>ACCESS VERIFIED</strong><small>PLAYERS access confirmed; billing status is separate.</small></div>
       </section>
+
+      <DhubMemberMomentum referenceTime={getDhubReportTime()} program="players" locale="en" activity={progressError || !prog || !mods ? null : prog.filter(row=>list.some(module=>module.id===row.module_id))} next={next && !done.has(next.id) ? {title:next.title,href:"/d-hub/players/member/modules/"+next.module_order} : {title:"Choose a player article",href:"/d-hub/players/articles"}} />
 
       <section className="dhub-player-progress section-pad">
         <div><span>MODULES</span><strong>{list.length}</strong><small>DEVELOPMENT STEPS</small></div>
