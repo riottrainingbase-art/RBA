@@ -108,3 +108,21 @@ test("missing, invalid, zero cohort denominator and impossible counts fail close
  assert.equal(zero.calculable,true);
  assert.equal(zero.annualGrossJpy,0);
 });
+
+test("parent-first copy preserves the existing application and information routes",()=>{
+ const landing=read("components/simple-japanese-home.tsx");
+ const hero=landing.slice(landing.indexOf("<header"),landing.indexOf("</header>"));
+ assert.ok(hero.includes("子どもの可能性を、<br/>今いる環境だけで決めない。"));
+ assert.ok(hero.includes("家庭の負担にも配慮"));
+ for(const link of ["#home-programmes","/ja/sendai-school","/ja/coaches","/ja/team-training","/ja/international","/ja/my-homecourt","/ja/partners"])assert.ok(hero.includes('href="'+link+'"'),link);
+ const explorer=read("components/opportunity-explorer.tsx");
+ assert.ok(explorer.includes("子どもの次の挑戦を、もっと身近に。"));
+ assert.ok(explorer.includes("参加費、募集状況をご確認ください"));
+ assert.ok(explorer.includes('href="#opportunity-list"'));
+ assert.ok(explorer.includes("publicProgrammeCatalogue(locale)"));
+ assert.ok(explorer.includes("japaneseCalendar()"));
+ const doc=read("docs/master-protocol-growth-addendum-2026-12-09.md");
+ assert.ok(doc.includes("## I. 保護者向けメッセージと参加導線"));
+ assert.ok(doc.includes("個別承認前に現行価格・Stripe・Jotform"));
+ assert.ok(doc.includes("公開HOLD"));
+});
