@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { ages,durations,themes,buildDhubPlan } from "../lib/dhub-practice-plan.ts";
+import { ages,durations,themes,levels,wabcSources,buildDhubPlan } from "../lib/dhub-practice-plan.ts";
 import { summarizeDhubActivity } from "../lib/dhub-activity-summary.ts";
 const read=(path)=>readFileSync(new URL("../"+path,import.meta.url),"utf8");
 const component=read("components/dhub-member-momentum.tsx");
@@ -42,10 +42,10 @@ test("retention surface is supportive, not a billing or cancellation gate",()=>{
  assert.doesNotMatch(component,/service_role|stripe\.|\.insert\(|\.update\(|localStorage|sendEmail|fetch\(/i);
 });
 
-test("all 2688 combinations have exact duration, fair non-overlapping slots and complete roster coverage",()=>{
+test("all 10080 combinations have exact duration, fair non-overlapping slots and complete roster coverage",()=>{
  let checked=0;
- for(const age of ages)for(let players=4;players<=24;players++)for(const minutes of durations)for(const courts of [1,2])for(const theme of Object.keys(themes)){
-  const plan=buildDhubPlan({age,players,minutes,courts,theme});
+ for(const age of ages)for(let players=4;players<=24;players++)for(const minutes of durations)for(const courts of [1,2])for(const theme of Object.keys(themes))for(const level of levels){
+  const plan=buildDhubPlan({age,players,minutes,courts,theme,level});
   assert.equal(plan.blocks.reduce((s,b)=>s+b.minutes,0),minutes);
   assert.ok(plan.blocks.every((b,i)=>b.minutes>0&&b.start===plan.blocks.slice(0,i).reduce((s,p)=>s+p.minutes,0)));
   assert.ok(plan.minSlots>=1);
@@ -65,11 +65,11 @@ test("all 2688 combinations have exact duration, fair non-overlapping slots and 
   assert.equal(plan.rotation.length*3,plan.blocks[4].minutes);
   checked++;
  }
- assert.equal(checked,2688);
+ assert.equal(checked,10080);
 });
 test("bad inputs are rejected",()=>{
  const valid={age:"U12",players:12,minutes:60,courts:1,theme:"decision"};
- for(const patch of [{players:3},{players:25},{players:4.5},{courts:3},{minutes:61},{age:"bad"},{theme:"constructor"}])assert.throws(()=>buildDhubPlan({...valid,...patch}));
+ for(const patch of [{players:3},{players:25},{players:4.5},{courts:3},{minutes:61},{age:"bad"},{theme:"constructor"},{level:"invalid"}])assert.throws(()=>buildDhubPlan({...valid,...patch}));
 });
 test("activity buckets distinguish no records, stale records, errors, malformed and future data",()=>{
  const now=Date.parse("2026-12-11T00:00:00Z");
@@ -89,4 +89,23 @@ test("practice builder stays inside the existing coach-only toolkit",()=>{
  const builder=read("components/dhub-practice-builder.tsx");
  assert.doesNotMatch(builder,/localStorage|sessionStorage|\.from\(|fetch\(/);
  assert.match(builder,/readOnly/);
+});
+
+test("WABC-referenced practice distinguishes game-based learning, age, ability and RBA prescriptions",()=>{
+ const input={age:"U8",players:12,minutes:60,courts:1,theme:"shooting",level:"intro"};
+ const p=buildDhubPlan(input);
+ assert.match(p.blocks[1].title,/GAME 1/);
+ assert.match(p.blocks[2].title,/QUESTION & ADAPT/);
+ assert.match(p.blocks[4].title,/GAME 2/);
+ assert.match(p.blocks[5].detail,/心理/);
+ assert.match(p.adjustment,/5〜7歳/);
+ assert.match(p.blocks[2].detail,/近い安全な目標/);
+ assert.match(p.rules,/各ハーフ/);
+ assert.match(p.rules,/U16未満/);
+ assert.notEqual(buildDhubPlan({...input,level:"challenge"}).levelAdjustment,p.levelAdjustment);
+ assert.notEqual(buildDhubPlan({...input,age:"U12"}).blocks[2].detail,p.blocks[2].detail);
+ assert.equal(wabcSources.length,4);
+ const builder=read("components/dhub-practice-builder.tsx");
+ assert.match(builder,/WABC公認・監修教材ではありません/);
+ assert.match(builder,/RBA独自の設計/);
 });
