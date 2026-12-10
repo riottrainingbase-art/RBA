@@ -165,3 +165,17 @@ test("brand refinement keeps the existing international and partner conditions a
  const d=read("docs/master-protocol-growth-addendum-2026-12-09.md");
  for(const marker of ["BR-11","BR-12","BR-13","BR-14","翻訳レビュー待ち・公開未承認","Bahasa Melayu","今回の原稿は内部レビュー用","公開HOLD"])assert.ok(d.includes(marker),marker);
 });
+
+test("annual outlook separates 12 month editorial plans from authoritative event registration",()=>{
+ const annual=read("components/annual-development-outlook.tsx");
+ const months=[...annual.matchAll(/\{month:(\d+), area:/g)].map(m=>Number(m[1]));
+ assert.deepEqual(months,Array.from({length:12},(_,i)=>i+1));
+ for(const marker of ["企画構想・日程未確定","開催確約ではありません","選手の学びのテーマ案","指導者の学びのテーマ案","年間計画への参加義務や一括契約はありません","一般参加に有料会員登録は不要","/ja/clinic-interest","/ja/homecourt-plus",'href="#official-event-calendar"'])assert.ok(annual.includes(marker),marker);
+ for(const blocked of ["buy.stripe.com","jotform.com","/api/","<form","720万円","960万円","300万円"])assert.ok(!annual.includes(blocked),blocked);
+ const schedule=read("app/ja/schedule/page.tsx");
+ assert.ok(schedule.includes("<AnnualDevelopmentOutlook/>")&&schedule.includes('<JapaneseEventCalendar showOngoing showMonthGrid/>')&&schedule.includes('id="official-event-calendar"'));
+ for(const p of ["components/simple-japanese-home.tsx","components/opportunity-explorer.tsx"])assert.ok(read(p).includes("/ja/schedule#annual-plan-2027"));
+ assert.ok(read("components/annual-development-outlook.module.css").includes("max-width:530px"));
+ const doc=read("docs/master-protocol-growth-addendum-2026-12-09.md");
+ for(const marker of ["K-01","K-02","K-03","K-04","公開HOLD"])assert.ok(doc.includes(marker));
+});
