@@ -31,7 +31,7 @@ export function DhubPracticeBuilder(){
     <p>WABCの公開指導者教育資料を参照したRBA独自の計画案です。ゲームで観察し、問いかけと技能の調整を行い、再びゲームで試します。WABC公認・監修教材ではありません。</p>
     <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,160px),1fr))",gap:14,margin:"20px 0"}}>
       <label style={fieldStyle}>年代<select style={inputStyle} value={age} onChange={e=>{setAge(e.target.value as Age);resetCopy()}}>{ages.map(x=><option key={x}>{x}</option>)}</select></label>
-      <label style={fieldStyle}>参加人数<select style={inputStyle} value={players} onChange={e=>{setPlayers(Number(e.target.value));resetCopy()}}>{Array.from({length:21},(_,i)=>i+4).map(x=><option key={x} value={x}>{x}人</option>)}</select></label>
+      <label style={fieldStyle}>参加人数<select style={inputStyle} value={players} onChange={e=>{setPlayers(Number(e.target.value));resetCopy()}}>{[...Array(21).keys()].map(i=>i+4).map(x=><option key={x} value={x}>{x}人</option>)}</select></label>
       <label style={fieldStyle}>時間<select style={inputStyle} value={minutes} onChange={e=>{setMinutes(Number(e.target.value) as Duration);resetCopy()}}>{durations.map(x=><option key={x} value={x}>{x}分</option>)}</select></label>
       <label style={fieldStyle}>安全に使える半面<select style={inputStyle} value={courts} onChange={e=>{setCourts(Number(e.target.value) as 1|2);resetCopy()}}><option value={1}>1面</option><option value={2}>2面</option></select></label>
       <label style={fieldStyle}>経験・技能の目安<select style={inputStyle} value={level} onChange={e=>{setLevel(e.target.value as Level);resetCopy()}}>{levels.map(x=><option key={x} value={x}>{({intro:"導入・初めて",developing:"発展中",challenge:"応用・挑戦"})[x]}</option>)}</select></label>
