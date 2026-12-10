@@ -150,3 +150,18 @@ test("shared brand copy is connected without replacing eligibility, checkout, or
  const doc=read("docs/master-protocol-growth-addendum-2026-12-09.md");
  for(const marker of ["BR-08","BR-09","BR-10","320/390/768/1280px"])assert.ok(doc.includes(marker),marker);
 });
+
+test("brand refinement keeps the existing international and partner conditions and mobile CTA",()=>{
+ const b=read("lib/rba-brand-copy.ts");
+ assert.ok(b.includes("バスケットボール育成｜全国巡回・オンライン・国際交流"));
+ const home=read("components/simple-japanese-home.tsx");
+ assert.ok(home.includes("rbaBrand.category"));
+ const css=read("components/simple-japanese-home.module.css").split("/* Brand protocol J9")[1];
+ assert.ok(css);
+ for(const marker of ["var(--ink,#121110)","var(--paper,#F5F2EA)","var(--orange,#E76D30)","var(--gold,#B39A62)","min-height:52px","focus-visible","max-width:340px","grid-template-columns:minmax(0,1fr)"])assert.ok(css.includes(marker),marker);
+ const intl=read("components/international-platform.tsx"),partner=read("components/sponsor-partner-page.tsx");
+ assert.ok(intl.includes("title:rbaBrand.global")&&intl.includes("協議中")&&intl.includes("役割と費用を確認"));
+ assert.ok(partner.includes("title:rbaBrand.partner")&&partner.includes("税込11,000円／月")&&partner.includes("263089038431054")&&partner.includes("トップページ掲出は個別契約"));
+ const d=read("docs/master-protocol-growth-addendum-2026-12-09.md");
+ for(const marker of ["BR-11","BR-12","BR-13","BR-14","翻訳レビュー待ち・公開未承認","Bahasa Melayu","今回の原稿は内部レビュー用","公開HOLD"])assert.ok(d.includes(marker),marker);
+});
