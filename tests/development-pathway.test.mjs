@@ -126,3 +126,12 @@ test("parent-first copy preserves the existing application and information route
  assert.ok(doc.includes("個別承認前に現行価格・Stripe・Jotform"));
  assert.ok(doc.includes("公開HOLD"));
 });
+
+test("brand identity protocol preserves the legacy signature, palette and commercial gates",()=>{
+ const doc=read("docs/master-protocol-growth-addendum-2026-12-09.md");
+ const section=doc.slice(doc.indexOf("## J. RBAブランドアイデンティティ"));
+ assert.ok(section.startsWith("## J. RBAブランドアイデンティティ"));
+ for(const marker of ["育成に、品格を。可能性に、自由を。","THE ART OF DEVELOPMENT.","MORE THAN BASKETBALL.","その可能性に、世界という選択肢を。","子どもの可能性を、今いる環境だけで決めない。","上質な育成を、もっと身近に。","可能性に、国境はない。","学びに、境界線はない。","#121110","#F5F2EA","#E76D30","#B39A62","承認済み原本","4.5:1","44px","現行料金表への自動反映はしない","返金準備金","BR-07","代表の公開承認","公開HOLD"])assert.ok(section.includes(marker),marker);
+ assert.ok(read("components/simple-japanese-home.tsx").includes("MORE THAN BASKETBALL."));
+ assert.ok(section.includes("全接点へのコード反映・翻訳・商標確認・実画面監査・本番公開を完了したとは扱わない"));
+});
