@@ -24,9 +24,11 @@ export function buildDhubPlan(input: Inputs) {
   const rotation=Array.from({length:rounds},(_,round)=>{
     const active=Array.from({length:capacity},(_,index)=>(round*capacity+index)%players+1);
     for(const id of active) appearances[id-1]++;
+    const shift=round%capacity;
+    const ordered=active.slice(shift).concat(active.slice(0,shift));
     const groups=Array.from({length:usedCourts},(_,court)=>{
       const start=court*sideSize*2;
-      return {court:court+1,a:active.slice(start,start+sideSize),b:active.slice(start+sideSize,start+sideSize*2)};
+      return {court:court+1,a:ordered.slice(start,start+sideSize),b:ordered.slice(start+sideSize,start+sideSize*2)};
     });
     return {round:round+1,groups,rest:Array.from({length:players},(_,i)=>i+1).filter(id=>!active.includes(id))};
   });
