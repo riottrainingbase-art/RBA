@@ -242,6 +242,7 @@ jobs:
           psql -h 127.0.0.1 -U postgres -d saga_ci -v ON_ERROR_STOP=1 -f supabase/migrations/20261130152000_saga_winter_checkout.sql
           psql -h 127.0.0.1 -U postgres -d saga_ci -v ON_ERROR_STOP=1 -f supabase/migrations/20261201100729_saga_direct_checkout_inactive_capacity_foundation.sql
           psql -h 127.0.0.1 -U postgres -d saga_ci -v ON_ERROR_STOP=1 -f supabase/migrations/20261209071402_saga_direct_shared_slot_capacity_only.sql
+          psql -h 127.0.0.1 -U postgres -d saga_ci -v ON_ERROR_STOP=1 -f docs/saga-legacy-duplicate-alias-review.sql
           psql -h 127.0.0.1 -U postgres -d saga_ci -v ON_ERROR_STOP=1 -f docs/saga-confirmation-outbox-review.sql
           psql -h 127.0.0.1 -U postgres -d saga_ci -v ON_ERROR_STOP=1 -f tests/saga-reservation-isolated.sql
 
