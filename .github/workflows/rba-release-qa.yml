@@ -153,7 +153,7 @@ jobs:
         run: node audit/national-clinic-funnel/check.mjs
 
       - name: Saga winter earlybird price and checkout cutoff regression
-        run: node --experimental-strip-types --test tests/saga-winter-earlybird.test.mjs tests/rba-registration-standard.test.mjs
+        run: node --experimental-strip-types --test tests/saga-winter-earlybird.test.mjs tests/rba-registration-standard.test.mjs tests/saga-cutover-preflight.test.mjs
 
       - name: Chiba 2027 schedule, bilingual registration and venue privacy audit
         run: node --test tests/chiba-camp-2027-funnel.test.mjs
