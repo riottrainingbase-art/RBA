@@ -1,3 +1,4 @@
+import { KobeGamesRecruitment } from "@/components/kobe-games-recruitment";
 import { rbaBrand } from "@/lib/rba-brand-copy";
 import Link from "next/link";
 import {ArrowRight, BookOpen, CalendarDays, Check, ClipboardCheck, Clock3, FileText, HeartPulse, History, ShieldCheck, Sparkles, Target, Users} from "lucide-react";
@@ -25,6 +26,7 @@ export function HomecourtPlusPage(){
         <p className="hc-plus-small">今のチームに所属したまま使えます。決済にはRBA IDでのログインが必要です。</p>
       </section>
 
+      <KobeGamesRecruitment audience="family" source="homecourt_plus" />
       <section className="hc-plus-tools section-pad" id="development-needs">
         <div className="section-head"><div><p className="section-index">DEVELOPMENT PATH / YOUR NEEDS</p><h2>所属を変えずに、もう一つの育成環境を。</h2></div><p>今のチームで学ぶことを大切にしながら、自分に必要な課題と次の実践機会を選べる場所です。</p></div>
         <div className="hc-plus-tool-grid">
