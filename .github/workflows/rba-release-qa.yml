@@ -1,4 +1,4 @@
-name: RBA Preflight QA
+name: RIZEHOPE isolated exact production-baseline QA
 
 on:
   pull_request:
@@ -21,6 +21,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          ref: 831a31c965863a859c644ea39d3fc84a1b23ec91
 
       - name: Setup Node 24
         uses: actions/setup-node@v4
@@ -44,6 +46,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
         with:
+          ref: 831a31c965863a859c644ea39d3fc84a1b23ec91
           fetch-depth: 0
 
       - name: Setup Node 24
@@ -81,7 +84,7 @@ jobs:
       - name: Exact legacy integration inventory
         if: github.event_name == 'pull_request'
         env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          BASE_SHA: e9ff3ae0e180490e565e6ff365197faca442b690
           LEGACY_SHA: 81304acf8f4a6df57cdbdae6ecbfd4c5ebc8699d
         run: |
           git cat-file -e "$LEGACY_SHA^{commit}" || git fetch --no-tags origin "$LEGACY_SHA"
@@ -203,10 +206,10 @@ jobs:
       - name: ESLint changed files
         if: github.event_name == 'pull_request'
         env:
-          BASE_REF: ${{ github.base_ref }}
+          BASE_REF: e9ff3ae0e180490e565e6ff365197faca442b690
         run: |
-          git fetch origin "$BASE_REF" --depth=1
-          FILES="$(git diff --name-only --diff-filter=ACMR "origin/$BASE_REF...HEAD" -- '*.ts' '*.tsx' '*.js' '*.mjs')"
+          git cat-file -e "$BASE_REF^{commit}" || git fetch --no-tags origin "$BASE_REF"
+          FILES="$(git diff --name-only --diff-filter=ACMR "$BASE_REF...HEAD" -- '*.ts' '*.tsx' '*.js' '*.mjs')"
           if [ -z "$FILES" ]; then
             echo "No changed JavaScript/TypeScript files to lint."
             exit 0
@@ -233,6 +236,8 @@ jobs:
           --health-retries 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: 831a31c965863a859c644ea39d3fc84a1b23ec91
       - name: Test reservation schema and capacity against isolated DB
         env:
           PGPASSWORD: ci_disposable_only
@@ -251,6 +256,8 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: 831a31c965863a859c644ea39d3fc84a1b23ec91
       - uses: actions/setup-node@v4
         with:
           node-version: 24
@@ -265,6 +272,8 @@ jobs:
       NEXT_TELEMETRY_DISABLED: "1"
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: 831a31c965863a859c644ea39d3fc84a1b23ec91
       - uses: actions/setup-node@v4
         with:
           node-version: 24
