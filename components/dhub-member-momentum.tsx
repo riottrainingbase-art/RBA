@@ -1,3 +1,4 @@
+import { KobeGamesRecruitment } from "@/components/kobe-games-recruitment";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
@@ -36,6 +37,7 @@ export function DhubMemberMomentum({ program, activity, next, referenceTime, loc
   const cards = [short, { ...next, label: en ? "10–15 MIN / LEARN & TRY" : "10〜15分 / 学びと実践" }, review];
   return (
     <section className={coach ? "dhub-member-section section-pad" : "dhub-player-toolkit section-pad"} aria-labelledby="dhub-momentum-heading">
+      <KobeGamesRecruitment audience={coach ? "coach" : "player"} locale={locale} source={coach ? "dhub_coach" : "dhub_player"} />
       <div className="section-head">
         <div><p className="section-index">MY NEXT STEP / D-HUB</p><h2 id="dhub-momentum-heading">{heading}</h2></div>
         <p>{en ? "No catch-up requirement. Pick one task that fits your time and energy; rest when you need to." : "未消化の教材を取り戻す必要はありません。今の生活や体調に合う課題を一つ。休む日も大切にします。"}</p>
