@@ -1,3 +1,4 @@
+import { DhubPracticeBuilder } from "@/components/dhub-practice-builder";
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
@@ -61,6 +62,7 @@ export default async function CoachToolkit(){
     <p>48週カリキュラムの内容を、自分の練習に置き換えるためのオリジナル実践ツールです。印刷や個人の指導準備に利用できます。</p>
     <p className={styles.notice}>個人の指導メモ用です。RBAサイトには入力・保存しません。選手の氏名・健康情報・写真・動画を、このページや一般の問い合わせフォームへ送信しないでください。</p>
   </header>
+  <DhubPracticeBuilder/>
   <div className={styles.sheets}>{sheets.map(sheet=><section key={sheet.number} className={styles.sheet}>
     <div className={styles.top}><span>{sheet.number} / PRACTICAL SHEET</span><strong>D-HUB MEMBER ONLY</strong></div>
     <h2>{sheet.title}</h2><p>{sheet.subtitle}</p>
