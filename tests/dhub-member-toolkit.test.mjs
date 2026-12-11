@@ -33,6 +33,3 @@ test("new toolkits avoid collecting sensitive data in the browser",()=>{
   assert.ok(!s.includes("setState"));
  }
 });
-
-// Run the extended member-retention regression suite through the existing CI entry point.
-import "./dhub-member-momentum.test.mjs";

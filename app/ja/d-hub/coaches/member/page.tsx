@@ -1,5 +1,3 @@
-import { getDhubReportTime } from "@/lib/dhub-activity-summary";
-import { DhubMemberMomentum } from "@/components/dhub-member-momentum";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -57,7 +55,7 @@ export default async function Page() {
     );
   }
 
-  const [{ data: membershipRows }, { data: lessonRows }, { data: progressRows, error: progressError }] = await Promise.all([
+  const [{ data: membershipRows }, { data: lessonRows }, { data: progressRows }] = await Promise.all([
     supabase.from("dhub_memberships").select("member_name,status,provider,last_payment_at,access_until").eq("program_type","coach_lab").eq("linked_user_id",user.id).limit(1),
     supabase.from("dhub_lessons").select("id,week_no,module_no,module_title,title,guiding_question,purpose").eq("published",true).order("week_no"),
     supabase.from("dhub_lesson_progress").select("lesson_id,status,updated_at").eq("user_id",user.id),
@@ -92,8 +90,6 @@ export default async function Page() {
             <Link className="button button-member" href="/ja/d-hub/coaches/member/toolkit">新特典：実践ワークシート4種類を見る <ArrowRight size={16}/></Link>
           </div>
         </section>
-
-        <DhubMemberMomentum referenceTime={getDhubReportTime()} program="coach_lab" activity={progressError || !progressRows || !lessonRows ? null : progressRows.filter(row=>lessons.some(lesson=>lesson.id===row.lesson_id))} next={nextLesson && !completed.has(nextLesson.id) ? {title:nextLesson.title,href:`/ja/d-hub/coaches/member/lessons/${nextLesson.week_no}`} : {title:"今の課題から会員教材を選ぶ",href:"/ja/d-hub/coaches/articles"}} />
 
         <section className="dhub-progress-strip section-pad">
           <div><span>CURRICULUM</span><strong>48</strong><small>WEEKLY LESSONS</small></div>

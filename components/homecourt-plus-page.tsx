@@ -133,7 +133,7 @@ export function HomecourtPlusPage(){
         <div className="section-head"><div><p className="section-index">PLUS / D-HUB</p><h2>PLUSで学ぶ。D-HUBで実践する。</h2></div><p>HOMECOURT PLUSは、必要なときに戻れる教科書と育成ツール。D-HUBは、テーマに沿って現場で試し、振り返りを続けるプログラムです。</p></div>
         <div className="hc-plus-compare-grid">
           <article><span>HOMECOURT PLUS</span><h3>調べる・学ぶ・記録する</h3><ul><li><Check/>DEVELOPMENT LIBRARY</li><li><Check/>WEEKLY DEVELOPMENT</li><li><Check/>試合・遠征準備 / CONDITION</li><li><Check/>MONTHLY REVIEW</li></ul></article>
-          <article className="is-plus"><span>D-HUB</span><h3>順番に学び、現場で試す</h3><ul><li><Check/>COACH LAB / 指導者</li><li><Check/>PLAYERS / 選手</li><li><Check/>課題 → 実践 → 振り返り</li><li><Check/>順番のある継続育成</li></ul><Link className="button button-member" href="/ja/d-hub">D-HUBを見る <ArrowRight size={16}/></Link><Link className="button button-light" href="/ja/d-hub#free-sample">登録不要の実践例を試す <ArrowRight size={16}/></Link></article>
+          <article className="is-plus"><span>D-HUB</span><h3>順番に学び、現場で試す</h3><ul><li><Check/>COACH LAB / 指導者</li><li><Check/>PLAYERS / 選手</li><li><Check/>課題 → 実践 → 振り返り</li><li><Check/>順番のある継続育成</li></ul><Link className="button button-member" href="/ja/d-hub">D-HUBを見る <ArrowRight size={16}/></Link></article>
         </div>
       </section>
 
