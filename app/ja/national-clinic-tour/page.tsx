@@ -1,3 +1,4 @@
+import { ClinicEntryGuide } from "@/components/clinic-entry-guide";
 import type { Metadata } from "next";
 import Image from "next/image";
 import {
@@ -124,7 +125,7 @@ export default function NationalClinicTourPage() {
                   rel="noopener noreferrer"
                   data-cta="national-tour-hero-host-enquiry"
                 >
-                  地域開催について無料相談 <ArrowUpRight size={19} aria-hidden="true" />
+                  希望日を選んで無料開催相談 <ArrowUpRight size={19} aria-hidden="true" />
                 </a>
                 <a href="#formats" className="inline-flex min-h-14 items-center justify-between gap-4 border border-white/50 px-6 py-4 text-sm font-bold text-white hover:bg-white/10">
                   3つの開催方法を見る <ArrowDown size={19} aria-hidden="true" />
@@ -147,6 +148,8 @@ export default function NationalClinicTourPage() {
             </div>
           ))}
         </section>
+
+        <ClinicEntryGuide />
 
         <section id="formats" className="mx-auto max-w-6xl px-5 py-16 sm:px-9 sm:py-24" aria-labelledby="formats-title">
           <p className="text-xs font-black tracking-[.16em] text-neutral-600">3 WAYS TO HOST</p>
