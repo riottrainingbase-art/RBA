@@ -114,6 +114,9 @@ jobs:
       - name: Global website enquiry and safety regression
         run: node --test tests/japan-experience-conversion.test.mjs tests/japan-court-exchange.test.mjs
 
+      - name: Inbound Japan Experience financial and payment review reference
+        run: node --test tests/japan-experience-review.test.mjs
+
       - name: Site Japanese regression audit
         run: pnpm run audit:site-ja
       - name: Site-wide route sitemap and expired registration audit
