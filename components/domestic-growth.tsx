@@ -6,13 +6,13 @@ const demandForm = "https://form.jotform.com/262981896878081";
 const corporateForm = "https://form.jotform.com/262981949108066";
 const hostForm = "https://form.jotform.com/262648437888073";
 const choices = [
-  { n:"01", title:"あなたの地域で、開催してほしい。", body:"近くに開催がなくても、参加希望から始められます。保護者・地域の担当者向け。", href:"/ja/clinic-interest", cta:"無料で開催希望を登録する" },
+  { n:"01", title:"近くでクリニックを開催してほしい", body:"近くで開催予定がない方も、今後の開催を希望する地域をお知らせください。", href:"/ja/clinic-interest", cta:"無料で開催希望を登録する" },
   { n:"02", title:"会社の親子企画に、バスケを。", body:"社員ご家族の交流、地域の体験会、施設イベントの一企画として。企業・団体向け。", href:"/ja/family-basketball", cta:"親子企画の内容を見る" },
   { n:"03", title:"次の練習まで、つながる指導を。", body:"チームの課題に合わせて、訪問・日常での実践・再確認を組み合わせます。", href:"/ja/team-development", cta:"3回の継続モデルを見る" },
 ];
 const content = {
   hub: { kicker:"RBA / YOUR COURT, YOUR NEXT STEP", title:<>RBAを、<br/>あなたのコートへ。</>, lead:"参加したいという声から、地域の開催へ。会社の親子企画から、チームの継続支援まで。目的に合った相談先をお選びください。", cta:"目的から選ぶ", href:"#choose", note:"相談・開催希望登録は無料です。開催・契約・参加費は条件を確認してから決まります。" },
-  interest: { kicker:rbaBrand.field, title:<>「近くでもやってほしい」<br/>から、始めよう。</>, lead:"まだ日程がない地域でも、クリニックへの参加希望を受け付けています。集まった地域・年代・時期の希望をもとに、会場や主催者と開催を検討します。", cta:"無料で開催希望を登録する", href:demandForm, note:"開催希望の登録です。予約・参加確約・支払いはありません。希望が集まっても開催を保証するものではありません。" },
+  interest: { kicker:rbaBrand.field, title:<>「近くでも開催してほしい」<br/>という声をお聞かせください。</>, lead:"近くでRBAのクリニックが開催されていなくても、お住まいの地域やお子さまの年代、ご希望の時期をお知らせください。皆さまの声をもとに、会場や地域の主催者と開催を検討します。", cta:"無料で開催希望を登録する", href:demandForm, note:"登録は無料です。参加申込や予約ではなく、参加する義務もありません。希望が集まった場合でも、開催をお約束するものではありません。" },
   family: { kicker:"企業・団体向け / 親子バスケットボール", title:<>一緒に動くと、<br/>会話が生まれる。</>, lead:"初めてのバスケットボールを、親子で。社員ご家族の交流や、地域の親子向けイベントとして、会場と年齢に合う体験を設計します。", cta:"親子企画を無料で相談する", href:corporateForm, note:"企業・団体の担当者向けの企画相談です。個人の参加申込ではありません。相談・初回見積は無料です。" },
   team: { kicker:"チーム・地域主催者向け / 継続支援", title:<>教わったことを、<br/>普段の練習へ。</>, lead:"一つの課題を、訪問指導だけで終わらせず、日常の練習で試して確かめる。選手への指導と、指導者への引き継ぎを組み合わせる継続モデルです。", cta:"チームの継続支援を相談する", href:hostForm, note:"初回のみの開催も相談できます。3回の契約や自動更新を前提とした受付ではありません。" },
 };
@@ -29,10 +29,10 @@ export function DomesticGrowth({mode}:{mode:GrowthMode}) {
     <div className="dg-wrap">
       {mode==="hub"&&<section id="choose" className="dg-section"><h2>あなたの目的から、選べます。</h2><div className="dg-grid">{choices.map(x=><article className="dg-card" key={x.n}><span className="dg-number">{x.n}</span><h3>{x.title}</h3><p>{x.body}</p><a href={x.href} data-cta={`domestic-hub-${x.n}`}>{x.cta} →</a></article>)}</div><p>すでに地域・日程・会場候補がある主催者の方は、<a href="/ja/clinic-request">通常の開催相談</a>へ。すでに募集している開催への参加は、<a href="/ja/opportunities">活動一覧</a>からお選びください。</p></section>}
       {mode==="interest"&&<>
-        <section className="dg-section"><h2>開催がなくても、声を届けられる。</h2><StepCards items={[["希望を登録する","都道府県・市区町村、年代、時期をお知らせください。同じ家庭からは1回答で大丈夫です。"],["地域の条件を整理する","希望のある地域・年代を整理し、会場や成人の主催窓口、移動・運営条件を確認します。"],["条件を確認して申し込む","開催を計画できる場合は日程・会場・対象・参加費をご案内します。参加はその内容を見てから決められます。"]]}/></section>
+        <section className="dg-section"><h2>開催希望の登録から、その後の流れまで</h2><StepCards items={[["希望を登録する","都道府県・市区町村、年代、時期をお知らせください。同じ家庭からは1回答で大丈夫です。"],["RBAが開催できるか確認する","ご希望の地域や年代を確認し、体育館や地域の協力者、移動や運営に必要な条件を調べます。"],["条件を確認して申し込む","開催が決まった場合は、日程や会場、対象年代、参加費をご案内します。内容をご確認のうえ、参加するかどうかお決めいただけます。"]]}/></section>
         <section className="dg-section"><h2>練習の意味が分かる。<br/>ゲームで試せる。</h2><p>相手や仲間を見てプレーを選ぶこと、止まる・方向を変えること。年代と経験に合わせてテーマを絞り、練習とゲームを行き来します。開催内容は対象と会場に合わせてご案内します。</p><div className="dg-note">「体育館の候補がある」「地域の窓口になれる」という方も歓迎です。会場の確保や募集を保護者の方へ一律にお願いする受付ではありません。</div><p>地域のお仲間へ共有する場合は、このページのURLをお伝えください。他の家庭の名簿や連絡先を集めて送る必要はありません。</p></section>
         <section id="clinic-learning-loop" className="dg-section"><h2>クリニックの前も、後も。<br/>普段の練習につなげる。</h2><StepCards items={[["開催前｜テーマを選ぶ","無料の育成情報から、次の練習で試したいことを一つ考えます。"],["開催当日｜コートで試す","開催内容に合わせて、判断と技術を実践します。気づいたことを自分の言葉で整理します。"],["開催後｜次の練習へ","所属チームの日常で試し、MY HOME COURTで参加履歴や振り返りを残せます。"]]} /><div className="dg-note">MY HOME COURTの無料RBA IDは任意です。HOMECOURT PLUSは別契約の月額サービスで、クリニックへの一般参加に加入は不要です。開催・個別指導・個別添削をこの案内で確約するものではありません。</div><p><a href="/ja/my-homecourt/guide" data-cta="domestic-interest-learning-free">無料RBA IDの使い方を見る →</a>　<a href="/ja/homecourt-plus" data-cta="domestic-interest-learning-plus">継続して学ぶ方法を見る →</a></p></section>
-        <section className="dg-section"><h2>開催希望について</h2><details><summary>登録したら必ず参加しないといけませんか？</summary><p>いいえ。参加義務はありません。正式な内容を確認してから判断できます。開催希望の変更・取消はRBAへメールでお知らせください。</p></details><details><summary>希望が集まれば必ず開催されますか？</summary><p>会場、日程、年代別の人数、指導体制、費用等がそろう必要があります。開催や一定期間内の実施を保証する受付ではありません。</p></details><details><summary>チームを辞める必要はありますか？</summary><p>所属チームを続けながらの参加を想定しています。所属先の予定や参加ルールがある場合は、ご家庭で確認してご相談ください。</p></details></section>
+        <section className="dg-section"><h2>開催希望について</h2><details><summary>登録したら必ず参加しないといけませんか？</summary><p>いいえ。参加義務はありません。正式な内容を確認してから判断できます。開催希望の変更・取消はRBAへメールでお知らせください。</p></details><details><summary>希望が集まれば必ず開催されますか？</summary><p>会場、日程、年代別の人数、指導体制、費用等がそろう必要があります。希望をいただいても、必ず開催できるわけではありません。</p></details><details><summary>チームを辞める必要はありますか？</summary><p>所属チームを続けながらの参加を想定しています。所属先の予定や参加ルールがある場合は、ご家庭で確認してご相談ください。</p></details></section>
       </>}
       {mode==="family"&&<>
         <section className="dg-section"><h2>こんな企画に。</h2><StepCards items={[["社員ご家族の交流","部署や拠点を越えて、一緒にボールを使い、親子で挑戦する時間をつくります。"],["地域の親子向け体験会","スポーツを始めるきっかけとして、初心者も取り組める内容を相談できます。"],["施設イベントの一企画","屋内コートや使用許可のある会場で、年齢とスペースに合うプログラムを設計します。"]]}/></section>
