@@ -34,6 +34,6 @@ test("Japanese copy keeps the three audience paths and consent boundaries clear"
   const interest=read("components/domestic-growth.tsx");
   assert.ok(clinic.includes("書面で合意してから正式に開催を決定"));
   assert.ok(tour.includes("お支払いの前に総額と内訳"));
-  assert.ok(interest.includes("参加申込や予約ではなく、参加する義務もありません"));
+  assert.ok(interest.includes("参加申込や予約が成立することはなく、お支払いも不要です。") && interest.includes("参加する義務もありません。"));
   assert.ok(interest.includes("開催をお約束するものではありません"));
 });
