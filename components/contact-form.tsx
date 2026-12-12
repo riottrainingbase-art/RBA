@@ -13,20 +13,20 @@ export function ContactForm({ locale, formPurpose = "general" }: { locale: Local
   const c = copy[locale];
   const isHostEnquiry = formPurpose === "clinic-host" && locale === "ja";
   const hostFields = [
-    "成人の主催担当者・チーム／団体名・連絡先",
-    "開催を希望する都道府県・時期と候補日",
-    "対象年代・想定選手数・解決したい育成課題",
-    "チーム訪問／合同公開／3回継続などの希望",
-    "地域でできる協力（体育館・募集・受付）",
-    "会場の有料利用可否・費用は後日確認でも可",
-    "未成年者の個人情報を送らないこと・料金は書面合意後に確定",
+    "成人のご担当者のお名前と連絡先、チーム・団体名",
+    "開催したい地域と希望日（未定でも可）",
+    "選手の年代・おおよその人数・練習で取り組みたいこと",
+    "チームへの訪問、合同クリニック、継続指導などのご希望",
+    "体育館の手配や参加者の募集など、ご協力いただけること",
+    "体育館の利用条件や費用（後から確認でも構いません）",
+    "お子さまの個人情報は不要。料金は書面で合意してから確定します",
   ];
-  const title = isHostEnquiry ? "全国クリニック・地域主催者の無料開催相談" : c[0];
+  const title = isHostEnquiry ? "全国クリニックの開催についてご相談ください" : c[0];
   const description = isHostEnquiry
-    ? "まずは開催の希望を教えてください。チーム訪問・地域合同・継続3回のどの形でも相談できます。専用フォームから送信しても予約や支払いは発生しません。"
+    ? "まずは、どの地域でどんなクリニックを開催したいかお聞かせください。内容が決まっていなくても大丈夫です。フォームを送っただけで予約や支払いが発生することはありません。"
     : c[2];
   const url = isHostEnquiry ? regionalHostEnquiryUrl : contactFormUrl;
-  const button = isHostEnquiry ? "地域主催者専用の無料相談フォームを開く" : c[1];
+  const button = isHostEnquiry ? "無料の開催相談フォームへ" : c[1];
   return (
     <section className="contact-online section-pad" id="request-form">
       <h2>{title}</h2>
