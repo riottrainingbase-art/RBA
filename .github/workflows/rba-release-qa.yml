@@ -72,6 +72,9 @@ jobs:
       - name: Development pathway and master protocol regression
         run: node --test tests/development-pathway.test.mjs
 
+      - name: RBA ACCESS funding isolation and public HOLD regression
+        run: node --test tests/rba-access-funding.test.mjs
+
       - name: Regional partner and expired event regression
         run: node --test tests/regional-club-network.test.mjs
 
