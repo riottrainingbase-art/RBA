@@ -148,9 +148,9 @@ export async function readClinicTravel(management:{events:TravelEventRow[]|null}
  // Return only verified public labels, event IDs, aggregate source states and travel computations.
  const placeLabels=Object.fromEntries(planned.map(e=>[e.id,e.venue.label]));
  const teamLabels=new Map(teamRows.map(r=>[r.id,r.base?.label??null]));
- return {now,horizon,registryReady:!!registry,eventsSourceReady:management.events!==null,unverified,planned:planned.length,formStates,routeStatus:routing.status,routeRequests:routing.requested,bufferMinutes,placeLabels,
+ return {now,horizon,registryReady:!!registry&&registry.places.size>0,eventsSourceReady:management.events!==null,unverified,planned:registry&&registry.places.size>0&&management.events!==null?planned.length:null,formStates,routeStatus:routing.status,routeRequests:routing.requested,bufferMinutes,placeLabels,
   teamLegs:report.teamLegs.map((r,i)=>({number:i+1,eventId:r.eventId,base:teamLabels.get(r.teamId??"")??null,status:r.status,leg:r.leg})),
   coachLegs:report.coachLegs.map(r=>({...r,fuelEstimate:estimateFuelCost(r.leg.routeKm,fuelKm,fuelYen)})),conflicts:report.conflicts,
-  candidates:report.candidates.map((r,i)=>({number:i+1,date:r.date,place:r.place,status:r.status,reason:r.reason,before:r.before,after:r.after,beforeEvent:r.beforeEvent,afterEvent:r.afterEvent,extraKm:r.extraKm,extraMinutes:r.extraMinutes}))
+  candidates:report.candidates.map((r,i)=>({number:i+1,requestNumber:hostRows.findIndex(h=>h.id===r.requestId)+1,date:r.date,place:r.place,status:r.status,reason:r.reason,before:r.before,after:r.after,beforeEvent:r.beforeEvent,afterEvent:r.afterEvent,extraKm:r.extraKm,extraMinutes:r.extraMinutes}))
  };
 }
