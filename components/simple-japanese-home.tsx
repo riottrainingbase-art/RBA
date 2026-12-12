@@ -43,9 +43,9 @@ export async function SimpleJapaneseHome() {
             <p className="mb-4"><a className={styles.textLink} href="/ja/schedule#annual-plan-2027">2027年 年間育成計画を見る →</a></p>
             <JapaneseEventCalendar/>
             <nav className={styles.aboutLinks} aria-label="クリニックの参加・開催相談">
-              <a href="/ja/opportunities">開催予定から参加申込を探す</a>
-              <a href="/ja/national-clinic-tour">主催者の方｜全国クリニック開催相談</a>
-              <a href="/ja/clinic-interest">保護者の方｜近くでの開催希望を登録（無料）</a>
+              <a href="/ja/opportunities">クリニックを探して参加する</a>
+              <a href="/ja/national-clinic-tour">チーム・地域でRBAを招いて開催する</a>
+              <a href="/ja/clinic-interest">近くでの開催を希望する（無料）</a>
             </nav>
           </section>
 
