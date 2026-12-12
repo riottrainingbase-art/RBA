@@ -1,0 +1,2 @@
+import type {Registry,RoutePair,RouteEvidence} from "./clinic-travel-operations.mjs";
+export function calculateDrivingEvidence(options:{registry:Registry|null;pairs?:RoutePair[];known?:RouteEvidence[];approval?:boolean;quotaConfirmed?:boolean;key?:string;limit?:number;now:string;fetcher?:typeof fetch}):Promise<{routes:RouteEvidence[];requested:number;status:"not_enabled"|"partial"|"estimated"|"no_eligible_pairs";failed?:number;skipped?:number}>;

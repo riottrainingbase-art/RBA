@@ -35,6 +35,7 @@ export default async function Page(){
  <p style={{letterSpacing:2,fontSize:12}}>RIOT BASKETBALL ACADEMY / OWNER ONLY</p><h1 style={{fontSize:32,margin:"10px 0"}}>RBA COMMAND CENTER</h1>
  <p>受付・決済・台帳の整合性｜統合監査・読み取り専用</p><small>取得：{jst(snapshot.startedAt)} 〜 {jst(snapshot.finishedAt)} JST</small></header>
  <p><Link href="/ja/my-homecourt/app">MY HOME COURTに戻る</Link></p>
+ <p><Link href="/ja/my-homecourt/app/command-center/travel" prefetch={false} style={{display:"inline-flex",alignItems:"center",minHeight:48,fontWeight:700}}>クリニック移動距離・巡回日程の分析 →</Link></p>
  {!snapshot.stripeOK?<p role="alert" style={{border:"1px solid #b71930",padding:16}}>Stripe原本を完全取得できません。受領額・件数は未確認です。決済や受付の状態を変更しないでください。</p>:null}
  <section><h2>対象イベントのStripe受領額</h2><p>完了Checkoutのうち、PaymentIntent・Charge・金額・通貨を検証できた既知イベントのみ。返金控除後は入金額であり利益・銀行着金ではありません。</p>
  <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(220px,1fr))",gap:12}}>
