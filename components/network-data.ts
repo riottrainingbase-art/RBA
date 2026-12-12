@@ -33,7 +33,8 @@ export const japanLocationProfiles:Record<string,JapanLocationProfile>={
   yuzawa:{region:"tohoku",prefecture:["Akita","秋田県","秋田縣","아키타현"],municipality:["Yuzawa","湯沢市","湯澤市","유자와시"],coordinateLevel:"city"},
   sendai:{region:"tohoku",prefecture:["Miyagi","宮城県","宮城縣","미야기현"],municipality:["Sendai","仙台市","仙台市","센다이시"],coordinateLevel:"city"},
   shizugawa:{region:"tohoku",prefecture:["Miyagi","宮城県","宮城縣","미야기현"],municipality:["Shizugawa / Minamisanriku","南三陸町・志津川","南三陸町・志津川","미나미산리쿠・시즈가와"],coordinateLevel:"area"},
-  "yamagata-planned":{region:"tohoku",prefecture:["Yamagata","山形県","山形縣","야마가타현"],municipality:["Yamagata","山形市周辺","山形市周邊","야마가타시 일대"],coordinateLevel:"area"},
+  kaminoyama:{region:"tohoku",prefecture:["Yamagata","山形県","山形縣","야마가타현"],municipality:["Kaminoyama","上山市","上山市","가미노야마시"],coordinateLevel:"city"},
+  miyako:{region:"tohoku",prefecture:["Iwate","岩手県","岩手縣","이와테현"],municipality:["Miyako","宮古市","宮古市","미야코시"],coordinateLevel:"city"},
   niigata:{region:"koshinetsu-hokuriku",prefecture:["Niigata","新潟県","新潟縣","니가타현"],coordinateLevel:"prefecture"},
   ibaraki:{region:"kanto",prefecture:["Ibaraki","茨城県","茨城縣","이바라키현"],coordinateLevel:"prefecture"},
   tochigi:{region:"kanto",prefecture:["Tochigi","栃木県","栃木縣","도치기현"],coordinateLevel:"prefecture"},
@@ -47,9 +48,10 @@ export const japanLocationProfiles:Record<string,JapanLocationProfile>={
   ise:{region:"tokai",prefecture:["Mie","三重県","三重縣","미에현"],municipality:["Ise","伊勢市","伊勢市","이세시"],coordinateLevel:"city"},
   osaka:{region:"kansai",prefecture:["Osaka","大阪府","大阪府","오사카부"],municipality:["Osaka","大阪市周辺","大阪市周邊","오사카시 일대"],coordinateLevel:"area"},
   kobe:{region:"kansai",prefecture:["Hyogo","兵庫県","兵庫縣","효고현"],municipality:["Kobe","神戸市","神戶市","고베시"],coordinateLevel:"city"},
-  "tatsuno-planned":{region:"kansai",prefecture:["Hyogo","兵庫県","兵庫縣","효고현"],municipality:["Tatsuno","たつの市","龍野市","다쓰노시"],coordinateLevel:"city"},
+  tatsuno:{region:"kansai",prefecture:["Hyogo","兵庫県","兵庫縣","효고현"],municipality:["Tatsuno","たつの市","龍野市","다쓰노시"],coordinateLevel:"city"},
   saga:{region:"kyushu",prefecture:["Saga","佐賀県","佐賀縣","사가현"],municipality:["Saga","佐賀市周辺","佐賀市周邊","사가시 일대"],coordinateLevel:"area",page:{ja:"/ja/saga"}},
   okawa:{region:"kyushu",prefecture:["Fukuoka","福岡県","福岡縣","후쿠오카현"],municipality:["Okawa","大川市","大川市","오카와시"],coordinateLevel:"city",page:{ja:"/ja/fukuoka"}},
+  kagoshima:{region:"kyushu",prefecture:["Kagoshima","鹿児島県","鹿兒島縣","가고시마현"],municipality:["Kagoshima City","鹿児島市","鹿兒島市","가고시마시"],coordinateLevel:"city"},
   okinawa:{region:"okinawa",prefecture:["Okinawa","沖縄県","沖繩縣","오키나와현"],municipality:["Okinawa City","沖縄市","沖繩市","오키나와시"],coordinateLevel:"city"},
   tomigusuku:{region:"okinawa",prefecture:["Okinawa","沖縄県","沖繩縣","오키나와현"],municipality:["Tomigusuku","豊見城市","豐見城市","도미구스쿠시"],coordinateLevel:"city"},
   itoman:{region:"okinawa",prefecture:["Okinawa","沖縄県","沖繩縣","오키나와현"],municipality:["Itoman","糸満市","糸滿市","이토만시"],coordinateLevel:"city"},
@@ -88,14 +90,17 @@ export const japanPoints:MapPoint[]=[
  record("itoman",127.67,26.12,["Itoman · Okinawa","沖縄・糸満","沖繩・糸滿","오키나와・이토만"],["3x3"],["BACKBONE 3x3 Chapter Round 1.","BACKBONE 3x3 CHAPTER Round1を開催。","BACKBONE 3x3 CHAPTER Round1。","BACKBONE 3x3 CHAPTER Round1."]),
  record("ishigaki",124.16,24.34,["Ishigaki Island","石垣島","石垣島","이시가키섬"],["clinic","camp"],["Clinics and camps on Ishigaki Island.","石垣島でクリニック、キャンプを開催。","石垣島訓練營與培育營。","이시가키섬 클리닉 및 캠프."]),
  record("nanjo",127.77,26.16,["Nanjo · Okinawa","沖縄・南城","沖繩・南城","오키나와・난조"],["camp"],["On-ball defence specialised camp.","オンボールディフェンス特化キャンプを開催。","持球防守專項培育營。","온볼 디펜스 특화 캠프."]),
+
+ // Completed events supported by dated post-event feedback or settlement records.
+ {id:"kaminoyama",lon:140.27,lat:38.15,name:["Kaminoyama · Yamagata","山形・上山","山形・上山","야마가타・가미노야마"],status:"activity",activities:["clinic"],detail:["24 Oct 2026: youth clinic at ZAO Tairagura; post-event feedback received.","2026年10月24日、ZAOたいらぐらで育成年代クリニックを実施。参加後アンケートあり。","2026年10月24日於ZAO Tairagura舉辦青少年培訓，收集活動後回饋。","2026년 10월 24일 ZAO Tairagura에서 유소년 클리닉 실시 및 피드백 수집."]},
+ {id:"miyako",lon:141.95,lat:39.64,name:["Miyako · Iwate","岩手・宮古","岩手・宮古","이와테・미야코"],status:"activity",activities:["clinic"],detail:["31 Oct 2026: youth clinic with BiilDact Basketball Academy.","2026年10月31日、BiilDact Basketball Academyと育成クリニックを実施。","2026年10月31日與BiilDact Basketball Academy合作舉辦青少年培訓。","2026년 10월 31일 BiilDact Basketball Academy와 유소년 클리닉 실시."]},
+ {id:"tatsuno",lon:134.55,lat:34.86,name:["Tatsuno · Hyogo","兵庫・たつの","兵庫・龍野","효고・다쓰노"],status:"activity",activities:["camp"],detail:["November 2026: development camp; post-event follow-up recorded.","2026年11月、育成キャンプを実施。開催後の振り返り記録あり。","2026年11月舉辦培育營，留有活動後紀錄。","2026년 11월 육성 캠프 실시 및 행사 후 회고 기록."]},
+ {id:"kagoshima",lon:130.56,lat:31.60,name:["Kagoshima City","鹿児島市","鹿兒島市","가고시마시"],status:"activity",activities:["clinic"],detail:["29 Nov 2026: BASTET × RBA clinic at Kinkowan High School; settlement recorded.","2026年11月29日、錦江湾高校でBASTET × RBAクリニックを実施。開催後精算記録あり。","2026年11月29日於錦江灣高中舉辦BASTET × RBA培訓，留有結算紀錄。","2026년 11월 29일 긴코완 고교에서 BASTET × RBA 클리닉 실시 및 정산 기록."]},
 ];
-export const plannedJapanPoints:MapPoint[]=[
- {id:"yamagata-planned",lon:140.34,lat:38.25,name:["Yamagata · planned","山形・開催予定","山形・預定活動","야마가타・개최 예정"],status:"planned",activities:["clinic"],detail:["1Day Clinic planned for 24 October 2026; not included in the 25-location record.","2026年10月24日に1Day Clinicを予定。活動実績25地点には含めていません。","預定2026年10月24日一日訓練營；不計入25個活動地點。","2026년 10월 24일 1Day Clinic 예정. 25개 활동 실적에는 미포함."]},
- {id:"tatsuno-planned",lon:134.55,lat:34.86,name:["Tatsuno · Hyogo · planned","兵庫・たつの・開催予定","兵庫・龍野・預定活動","효고・다쓰노・개최 예정"],status:"planned",activities:["camp"],detail:["Development Camp planned for 20–23 November 2026; not included in the 25-location record.","2026年11月20〜23日にDevelopment Campを予定。活動実績25地点には含めていません。","預定2026年11月20日至23日舉辦培育營；不計入25個活動地點。","2026년 11월 20~23일 Development Camp 예정. 25개 활동 실적에는 미포함."]}
-];
+export const plannedJapanPoints:MapPoint[]=[];
 export const worldPoints:MapPoint[]=[
- {id:"taiwan",lon:121.56,lat:25.08,name:["Taipei · Taiwan","台湾・台北","台灣・台北","대만・타이베이"],status:"partner",detail:["Spartan Academy · verified youth basketball collaboration.","Spartan Academyと育成年代で連携しています。","Spartan Academy；已確認的青少年籃球合作。","Spartan Academy. 확인된 유소년 농구 협력."]},
- {id:"malaysia",lon:101.69,lat:3.14,name:["Malaysia","マレーシア","馬來西亞","말레이시아"],status:"discussion",statusLabel:["In discussion","連携内容を調整中","協議中","협의 중"],detail:["MVP Basketball Academy · curriculum, technical-advisor and event collaboration discussions.","MVP Basketball Academyと、カリキュラム、技術アドバイザー、イベント連携について協議中。","MVP Basketball Academy；正洽談課程、技術顧問與活動合作。","MVP Basketball Academy. 커리큘럼, 기술 자문과 이벤트 협력 협의 중."]},
+ {id:"taiwan",lon:121.56,lat:25.08,name:["Taipei · Taiwan","台湾・台北","台灣・台北","대만・타이베이"],status:"partner",detail:["SPARTANS Academy: partnership announcement, Taipei U14 exchange and Linkou youth clinic in 2026.","SPARTANS Academyとの連携発表、台北U14女子交流、新北市林口クリニックを2026年に実施。","2026年SPARTANS Academy合作公告、台北U14女子交流及新北市林口培訓。","2026년 SPARTANS Academy 협력 발표, 타이베이 U14 여자 교류 및 린커우 클리닉."]},
+ {id:"malaysia",lon:101.69,lat:3.14,name:["Malaysia","マレーシア","馬來西亞","말레이시아"],status:"discussion",statusLabel:["Sessions delivered / further talks","現地指導実施・追加連携協議中","已執教・後續合作洽談中","현지 지도 실시·추가 협의 중"],detail:["October 2026: seven Penang clinics and six Kuala Lumpur sessions with MVP Basketball Academy (two coach workshops and four player clinics). Further collaboration remains under discussion.","2026年10月、ペナン7回、クアラルンプールでMVP Basketball Academyとの指導者講習2回・選手クリニック4回を実施。追加の連携は協議中。","2026年10月檳城7場培訓、吉隆坡與MVP Basketball Academy合作2場教練研習及4場球員培訓。後續合作仍在洽談。","2026년 10월 페낭 7회, 쿠알라룸푸르 MVP Basketball Academy와 코치 교육 2회 및 선수 클리닉 4회 실시. 추가 협력은 협의 중."]},
  {id:"indonesia",lon:106.85,lat:-6.21,name:["Indonesia","インドネシア","印尼","인도네시아"],status:"discussion",statusLabel:["Initial meeting complete","初回面談済み","已完成首次會談","첫 미팅 완료"],detail:["AirOne Basketball Club · initial online meeting completed.","AirOne Basketball Clubと初回オンライン面談を実施済み。","AirOne Basketball Club；已完成首次線上會談。","AirOne Basketball Club. 첫 온라인 미팅 완료."]},
  {id:"korea",lon:126.98,lat:37.57,name:["South Korea","韓国","韓國","대한민국"],status:"discussion",statusLabel:["In discussion","連携を協議中","協議中","협의 중"],detail:["HIGH RAISE and PLAYGROUND · coach and youth-development relationship discussions.","HIGH RAISE、PLAYGROUNDと、指導者・育成年代の連携について協議中。","HIGH RAISE、PLAYGROUND；洽談教練與青少年培育合作。","HIGH RAISE, PLAYGROUND. 코치 및 유소년 육성 협력 협의 중."]},
  {id:"philippines",lon:120.98,lat:14.60,name:["Philippines","フィリピン","菲律賓","필리핀"],status:"discussion",statusLabel:["Exchange discussion started","交流を検討中","已展開交流討論","교류 협의 시작"],detail:["Youth basketball representatives · exchange discussions started.","育成年代のバスケットボール関係者と、交流に向けた協議を開始。","已與青少年籃球相關人士展開交流討論。","유소년 농구 관계자와 교류 협의 시작."]},

@@ -75,9 +75,11 @@ export async function SimpleJapaneseHome() {
 
           <section className={styles.section} id="home-host">
             <h2>RBAについて</h2>
-            <p>仙台を拠点に、小中学生の練習会、指導者講習、海外チームとの交流試合を企画しています。</p>
+            <p>仙台を拠点に全国で育成活動を展開し、台湾・マレーシアで現地指導と国際交流を実施しています。2025〜2026年度のRBA活動報告では、延べ4,000名以上、国内22地域、5クラブの運営実績を記録しています。</p>
             <nav className={styles.aboutLinks} aria-label="団体・開催相談">
-              <a href="/ja/about">代表・西尾優人の経歴と指導方針</a>
+              <a href="/ja/about#coaching-record">代表・西尾優人の経歴と国内外の指導実績</a>
+              <a href="/ja/regions">全国活動マップ・地域別の記録</a>
+              <a href="/ja/taiwan">台湾の指導・育成交流実績</a>
               <a href="/ja/clinic-request" data-growth-id="home-host-clinic">地域でのクリニック開催を相談する</a>
               <a href="/ja/international/japan-experience">海外チームの来日相談</a>
               <a href="/ja/store" data-growth-id="home-performance-tee">RBA公式ウェア</a>
