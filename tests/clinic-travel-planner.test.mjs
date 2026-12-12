@@ -1,0 +1,14 @@
+import {test} from "node:test";
+import assert from "node:assert/strict";
+import {straightKm,routeLeg,dateJst,clinicTravel,insertionDelta} from "../lib/clinic-travel-planner.mjs";
+const A={id:"A",kind:"venue",lat:35,lng:139};
+const B={id:"B",kind:"venue",lat:35.1,lng:139.1};
+const C={id:"C",kind:"team-base",lat:35.05,lng:139};
+const r=(from,to,km,minutes)=>({from,to,km,minutes,mode:"driving",source:"fixture",checkedAt:"2026-12-12T00:00:00Z"});
+const events=[{id:"E1",coachId:"C1",status:"confirmed",start:"2027-01-16T09:00:00+09:00",end:"2027-01-16T17:00:00+09:00",venue:A},{id:"E2",coachId:"C1",status:"confirmed",start:"2027-01-17T09:00:00+09:00",end:"2027-01-17T12:00:00+09:00",venue:B}];
+test("straight line and road route remain distinct; missing is not zero",()=>{assert.ok(straightKm(A,B)>0);assert.equal(straightKm(null,B),null);assert.equal(routeLeg(A,B,[]).routeKm,null);assert.equal(routeLeg(A,B,[r("A","B",0,0)]).minutes,null);assert.equal(routeLeg(A,B,[r("A","B",20,40),r("A","B",21,41)]).reason,"ambiguous_route");});
+test("JST midnight, team travel and same-coach next day with safety buffer",()=>{assert.equal(dateJst("2027-01-16T16:00:00Z"),"2027-01-17");const x=clinicTravel({events,teams:[{id:"T",eventId:"E1",status:"confirmed",base:C}],routes:[r("A","B",20,40),r("C","A",10,20)],bufferMinutes:600});assert.equal(x.coachLegs[0].kind,"next_day");assert.equal(x.coachLegs[0].slackMinutes,320);assert.equal(x.teamLegs[0].leg.routeKm,10);});
+test("missing route, city estimate, duplicate, unconfirmed and overlap never imply feasibility",()=>{assert.equal(clinicTravel({events,bufferMinutes:600}).coachLegs[0].status,"review");assert.equal(clinicTravel({events,routes:[r("A","B",20,40)],bufferMinutes:950}).coachLegs[0].status,"conflict");assert.equal(clinicTravel({events,routes:[r("A","B",20,40)]}).coachLegs[0].status,"review");assert.ok(clinicTravel({events:[...events,events[0]]}).excludedEvents.includes("E1"));assert.equal(clinicTravel({events,teams:[{id:"T",eventId:"E1",status:"interest",base:C}]}).teamLegs[0].status,"review");assert.equal(routeLeg({...A,kind:"municipality"},B,[r("A","B",20,40)]).quality,"reference");assert.equal(clinicTravel({events:[events[0],{...events[1],start:"2027-01-16T16:00:00+09:00"}]}).coachLegs[0].status,"conflict");});
+test("insertion delta uses comparable route evidence only",()=>{assert.equal(insertionDelta(A,C,B,[r("A","C",10,20),r("C","B",15,30),r("A","B",20,40)]).extraKm,5);assert.equal(insertionDelta(A,C,B,[r("A","C",10,20)]).extraKm,null);});
+
+test("pending applications and candidate venues show estimates for review only",()=>{const x=clinicTravel({events:[{...events[0],status:"candidate"}],teams:[{id:"T",eventId:"E1",status:"applied",base:C}],routes:[r("C","A",10,20)]});assert.equal(x.teamLegs[0].leg.routeKm,10);assert.equal(x.teamLegs[0].status,"review");assert.equal(x.coachLegs.length,0);});

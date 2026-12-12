@@ -60,6 +60,9 @@ jobs:
       - name: Deployment policy
         run: pnpm run audit:deploy-policy
 
+      - name: Clinic travel and registration regression
+        run: node --test tests/clinic-entry-guide.test.mjs tests/clinic-travel-planner.test.mjs tests/clinic-travel-operations.test.mjs
+
       - name: TypeScript
         run: pnpm exec tsc --noEmit --pretty false
 
