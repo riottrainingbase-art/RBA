@@ -144,7 +144,7 @@ test("shared brand copy is connected without replacing eligibility, checkout, or
  for(const forbidden of ["stripe.com","jotform.com","/api/","localStorage","3,300円"])assert.ok(!b.includes(forbidden),forbidden);
  const plus=read("components/homecourt-plus-page.tsx"),domestic=read("components/domestic-growth.tsx"),metadata=read("app/ja/page.tsx");
  assert.ok(plus.includes("rbaBrand.online")&&plus.includes("¥3,300")&&plus.includes("/ja/my-homecourt/app/plus"));
- assert.ok(domestic.includes("kicker:rbaBrand.field")&&domestic.includes("予約・参加確約・支払いはありません。"));
+ assert.ok(domestic.includes("kicker:rbaBrand.field")&&domestic.includes("参加申込や予約が成立することはなく、お支払いも不要です。")&&domestic.includes("参加する義務もありません。"));
  assert.equal((metadata.match(/title: rbaBrand.socialTitle/g)||[]).length,2);
  assert.ok(metadata.includes('canonical: "https://riotbasketballacademy.com/ja/"'));
  const doc=read("docs/master-protocol-growth-addendum-2026-12-09.md");
