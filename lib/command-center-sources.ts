@@ -1,5 +1,5 @@
 import "server-only";
-import {readRegistry,hostFormID,teamForms,parseFormRows,reconcileEvents,verifiedRouteEvidence,requiredPairs,buildTravelReport} from "./clinic-travel-operations.mjs";
+import {readRegistry,hostFormID,teamForms,parseFormRows,reconcileEvents,verifiedRouteEvidence,requiredPairs,buildTravelReport,estimateFuelCost} from "./clinic-travel-operations.mjs";
 import {calculateDrivingEvidence} from "./clinic-travel-route-provider.mjs";
 import {miyagiAdmin} from "@/lib/miyagi-united-server";
 import {formSources,countFormRows,budgetProfit,costCoverage,yen,sourceStates,type FormRead} from "./command-center-operations";
@@ -87,7 +87,12 @@ export async function readManagement(){
 
 
 /** Read-only, owner-gated by the Command Center caller. Raw Jotform answers are not returned. */
-export async function readClinicTravel(management:Awaited<ReturnType<typeof readManagement>>){
+type TravelEventRow={slug:string;date:string;endDate:string;status:string};
+export async function readClinicTravelEventSource(){
+ const read=await readDB("events","id","id,slug,starts_at,ends_at,status");
+ return {events:read.rows?.map(e=>({slug:cleanString(e.slug),date:cleanString(e.starts_at),endDate:cleanString(e.ends_at),status:cleanString(e.status)}))??null,completedAt:read.completedAt};
+}
+export async function readClinicTravel(management:{events:TravelEventRow[]|null}){
  const now=new Date().toISOString();
  const registry=readRegistry(process.env.RBA_CLINIC_TRAVEL_REGISTRY_JSON);
  const {events,unverified}=reconcileEvents(management.events,registry);
@@ -126,7 +131,10 @@ export async function readClinicTravel(management:Awaited<ReturnType<typeof read
  const rawBuffer=process.env.RBA_CLINIC_TRAVEL_BUFFER_MINUTES;
  const bufferMinutes=rawBuffer&&/^\d+$/.test(rawBuffer)&&Number(rawBuffer)>0&&Number(rawBuffer)<=2880?Number(rawBuffer):null;
  const known=verifiedRouteEvidence(process.env.RBA_CLINIC_TRAVEL_EVIDENCE_JSON,registry,now);
- const pairs=requiredPairs(planned,teamRows,hostRows,coachId);
+ const windowStart=new Date(Date.parse(now)+9*3600000).toISOString().slice(0,10);
+ const windowEnd=new Date(Date.parse(horizon)+9*3600000).toISOString().slice(0,10);
+ const inWindowHosts=hostRows.map(h=>({...h,candidateDates:h.candidateDates.filter(d=>d>=windowStart&&d<windowEnd)}));
+ const pairs=requiredPairs(planned,teamRows,inWindowHosts,coachId);
  const routeKey=process.env.RBA_CLINIC_TRAVEL_GOOGLE_ROUTES_KEY;
  const rawLimit=process.env.RBA_CLINIC_TRAVEL_ROUTE_REQUEST_LIMIT;
  const limit=rawLimit&&/^\d+$/.test(rawLimit)?Number(rawLimit):0;
@@ -135,13 +143,14 @@ export async function readClinicTravel(management:Awaited<ReturnType<typeof read
   approval:process.env.RBA_CLINIC_TRAVEL_PAID_ROUTING_APPROVED==="true",
   quotaConfirmed:process.env.RBA_CLINIC_TRAVEL_PROVIDER_QUOTA_CONFIRMED==="true",
  });
- const report=buildTravelReport({events:planned,teamRows,hostRows,routes:[...known,...routing.routes],bufferMinutes,coachId});
+ const report=buildTravelReport({events:planned,teamRows,hostRows,routes:[...known,...routing.routes],bufferMinutes,coachId,windowStart,windowEnd});
+ const fuelKm=Number(process.env.RBA_CLINIC_TRAVEL_KM_PER_LITRE||NaN),fuelYen=Number(process.env.RBA_CLINIC_TRAVEL_YEN_PER_LITRE||NaN);
  // Return only verified public labels, event IDs, aggregate source states and travel computations.
  const placeLabels=Object.fromEntries(planned.map(e=>[e.id,e.venue.label]));
  const teamLabels=new Map(teamRows.map(r=>[r.id,r.base?.label??null]));
  return {now,horizon,registryReady:!!registry,eventsSourceReady:management.events!==null,unverified,planned:planned.length,formStates,routeStatus:routing.status,routeRequests:routing.requested,bufferMinutes,placeLabels,
   teamLegs:report.teamLegs.map((r,i)=>({number:i+1,eventId:r.eventId,base:teamLabels.get(r.teamId??"")??null,status:r.status,leg:r.leg})),
-  coachLegs:report.coachLegs,conflicts:report.conflicts,
-  candidates:report.candidates.map((r,i)=>({number:i+1,date:r.date,place:r.place,status:r.status,reason:r.reason,before:r.before,after:r.after,extraKm:r.extraKm,extraMinutes:r.extraMinutes}))
+  coachLegs:report.coachLegs.map(r=>({...r,fuelEstimate:estimateFuelCost(r.leg.routeKm,fuelKm,fuelYen)})),conflicts:report.conflicts,
+  candidates:report.candidates.map((r,i)=>({number:i+1,date:r.date,place:r.place,status:r.status,reason:r.reason,before:r.before,after:r.after,beforeEvent:r.beforeEvent,afterEvent:r.afterEvent,extraKm:r.extraKm,extraMinutes:r.extraMinutes}))
  };
 }
