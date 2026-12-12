@@ -1,3 +1,4 @@
+import {AkitaRizehopePathway} from "@/components/akita-rizehope-pathway";
 import type { Metadata } from "next";
 import { SiteFrame } from "@/components/site-frame";
 import { RizehopeFestivalExperience } from "@/components/rizehope-festival-experience";
@@ -81,6 +82,7 @@ export default function RizehopeJapan2027() {
         <p className={styles.small}>全員の出場機会、適切な休息、保護者同意、撮影・音楽の権利、安全な観客動線を大切にします。参加チーム・プログラム・出演内容は調整中です。</p>
       </section>
       <RizehopeFestivalExperience locale="ja" open={open}/>
+      <AkitaRizehopePathway compact/>
       <section id="partners" className={styles.section}>
         <h2>企業・地域の皆さまとつくる大会</h2>
         <div className={styles.panel}><h3>企業協賛</h3><p>子どもたちの参加機会と安全な運営を支えるパートナーを募集しています。</p>
