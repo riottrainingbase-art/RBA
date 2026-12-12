@@ -43,9 +43,9 @@ export async function SimpleJapaneseHome() {
             <p className="mb-4"><a className={styles.textLink} href="/ja/schedule#annual-plan-2027">2027年 年間育成計画を見る →</a></p>
             <JapaneseEventCalendar/>
             <nav className={styles.aboutLinks} aria-label="クリニックの参加・開催相談">
-              <a href="/ja/opportunities">開催予定から参加申込を探す</a>
-              <a href="/ja/national-clinic-tour">主催者の方｜全国クリニック開催相談</a>
-              <a href="/ja/clinic-interest">保護者の方｜近くでの開催希望を登録（無料）</a>
+              <a href="/ja/opportunities">クリニックを探して参加する</a>
+              <a href="/ja/national-clinic-tour">チーム・地域でRBAを招いて開催する</a>
+              <a href="/ja/clinic-interest">近くでの開催を希望する（無料）</a>
             </nav>
           </section>
 
@@ -83,7 +83,7 @@ export async function SimpleJapaneseHome() {
             <p>仙台を拠点に、小中学生の練習会、指導者講習、海外チームとの交流試合を企画しています。</p>
             <nav className={styles.aboutLinks} aria-label="団体・開催相談">
               <a href="/ja/about">代表・西尾優人の経歴と指導方針</a>
-              <a href="/ja/clinic-request" data-growth-id="home-host-clinic">地域でのクリニック開催を相談する</a>
+              <a href="/ja/clinic-request" data-growth-id="home-host-clinic">自分の地域にRBAを呼ぶ</a>
               <a href="/ja/international/japan-experience">海外チームの来日相談</a>
               <a href="/ja/store" data-growth-id="home-performance-tee">RBA公式ウェア</a>
               <a href="/ja/updates">開催状況・運営からのお知らせ</a>
