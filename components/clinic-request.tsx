@@ -15,12 +15,12 @@ const copy={
     contactLabel:"CONTACT",contactTitle:"The official route is the enquiry form.",contactBody:"After submission, RBA reviews the conditions and replies by email. WhatsApp is available for a quick question, but the final scope and quote are confirmed in writing.",formCta:"Open the enquiry form",direct:"Direct contact",whatsapp:"Ask a quick question on WhatsApp"
   },
   ja:{
-    kicker:"RBAクリニックを開催する",title:["あなたのチームに、","RBAを呼ぶ。"],intro:"いつもの体育館でのチーム練習にも、近隣チームとの合同開催にも伺います。会場・日程・人数は未定のままご相談ください。",heroCta:"開催について相談する",heroSub:"相談フォームを送信した時点では、開催確定や料金の発生はありません。",
-    flowLabel:"開催までの流れ",flowTitle:"ご相談から開催当日まで、5つのステップで進めます。",flowIntro:"日程、費用、役割分担などの条件を双方で確認し、書面で合意した時点で正式決定となります。",steps:[["01","開催相談を送る","成人のご担当者名・返信先メール・開催地域を入力し、同意事項をご確認ください。ほかの項目は分かる範囲でご記入ください。"],["02","15〜30分の事前相談","育成の目的、会場やコートの状況、移動条件、主催者とRBAの役割分担を確認します。通常はオンラインで完結します。"],["03","内容と見積もりをご案内","練習内容、指導体制、当日の流れ、費用の内訳をご案内します。条件を確認しながら、開催に必要な内容を一緒に整理します。"],["04","日程・会場を正式に決定","日程、会場、支払条件、募集方法、安全管理、キャンセル条件を書面で確認します。"],["05","参加者を募集して開催","地域での参加者募集は主催者が、プログラムの準備と当日の指導はRBAが担当します。開催後は、次の育成機会についてもご案内します。"]],
-    priceLabel:"開催費用について",priceTitle:"開催条件に合わせて、事前にお見積りします。",priceLead:"全国一律の料金ではなく、開催地域、時間、人数、指導内容などに応じてお見積りします。開催確定前に総額と内訳をご案内し、内容に合意いただいてから進めます。",free:"開催相談・初回見積り",freeValue:"無料",formula:"開催費用",plus:"＋",items:[["企画・指導料","実施時間、回数、担当コーチ数、事前準備の内容で算定"],["交通・宿泊実費","仙台からの移動費と、必要な場合のみ宿泊費"],["現地運営費","会場、備品、保険、通訳など、必要な項目だけを計上"]],priceNote:"会場や移動手段を主催者側で用意できる場合は、その分を重ねて請求しません。見積書で項目を分けて確認できます。",
-    readyLabel:"最初に必要な情報",readyTitle:"分かる範囲で、この5項目をご相談ください。",ready:["開催したい地域・会場候補","希望日または開催時期","対象年代・予定人数","解決したい育成課題","ご予算の目安"],
-    rolesLabel:"役割分担",rolesTitle:"主催者とRBAの役割を、事前に明確にします。",organiser:"地域の主催者",organiserItems:["体育館の確保または候補提示","地域での募集・参加者連絡","責任者・緊急連絡先の設定","会場ルールや地域事情の共有"],rba:"RBA",rbaItems:["育成プログラムの設計","担当コーチの調整・共有","募集文面と必要情報の提供","当日の指導と次の育成機会の提案"],
-    contactLabel:"連絡方法",contactTitle:"開催のご相談は、専用フォームから受け付けています。",contactBody:"フォーム送信後、内容を確認してメールでご連絡します。簡単なご質問はWhatsAppでも受け付けていますが、開催内容と見積りは書面で確認したうえで確定します。",formCta:"開催相談フォームを開く",direct:"直接連絡",whatsapp:"WhatsAppで簡単に質問する"
+    kicker:"RBAクリニックを開催する",title:["いつもの体育館に、","RBAを。"],intro:"普段のチーム練習に伺う出張指導から、近隣のチームが集まる合同クリニックまで。選手の年代や課題に合わせて、練習内容を一緒に考えます。体育館や日程、人数が決まっていなくてもご相談ください。",heroCta:"開催について相談する",heroSub:"ご相談と初回のお見積もりは無料です。フォームを送っただけで予約が確定したり、料金が発生したりすることはありません。",
+    flowLabel:"開催までの流れ",flowTitle:"お問い合わせから開催までの流れ",flowIntro:"日程や費用、当日の役割を一緒に確認し、書面で合意してから正式に開催を決定します。",steps:[["01","フォームから相談する","成人のご担当者のお名前、メールアドレス、開催希望地域を入力し、同意事項をご確認ください。その他の項目は分かる範囲で構いません。"],["02","15〜30分の事前相談","選手にどんなことを学んでほしいか、普段の練習や体育館の状況をお聞きします。移動や当日の役割分担もご相談します。通常はオンラインでお話しできます。"],["03","内容と見積もりをご案内","ご希望に合わせて練習内容や担当コーチ、当日の流れをご提案し、費用の内訳をお伝えします。"],["04","日程・会場を正式に決定","日程、会場、支払い方法、募集方法、安全管理、キャンセル条件を書面で確認します。"],["05","参加者を募集して開催","地域での参加者募集は主催者が、プログラムの準備と当日の指導はRBAが担当します。開催後は、次の育成機会についてもご案内します。"]],
+    priceLabel:"開催費用について",priceTitle:"開催条件に合わせて、事前に費用をご案内します。",priceLead:"地域や指導時間、人数によって費用は異なります。正式に開催を決める前に、総額と内訳をお見積もりします。内容にご納得いただいてから準備を進めます。",free:"開催相談・初回見積り",freeValue:"無料",formula:"開催費用",plus:"＋",items:[["企画・指導料","指導時間や回数、担当コーチの人数、事前準備に応じた費用"],["交通・宿泊実費","仙台からの交通費と、宿泊が必要な場合の実費"],["現地運営費","会場費、備品、保険、通訳など、開催に必要な費用"]],priceNote:"会場や移動手段を主催者側で用意できる場合は、その分を重ねて請求しません。見積書で項目を分けて確認できます。",
+    readyLabel:"最初に必要な情報",readyTitle:"分かる範囲で、教えてください。",ready:["開催したい地域・会場候補","希望日または開催時期","対象年代・予定人数","選手に身につけてほしいこと","ご予算の目安"],
+    rolesLabel:"役割分担",rolesTitle:"主催者とRBAの役割を、事前に明確にします。",organiser:"地域の主催者",organiserItems:["体育館の手配や候補のご紹介","地域での募集・参加者連絡","当日の責任者と緊急連絡先の確認","会場ルールや地域事情の共有"],rba:"RBA",rbaItems:["選手に合わせた練習内容の準備","担当コーチの調整とご案内","募集に使う案内文や必要な情報のご提供","当日の指導と次の育成機会の提案"],
+    contactLabel:"連絡方法",contactTitle:"まずは、開催のご希望をお聞かせください。",contactBody:"フォームを確認した後、RBAからメールでご連絡します。ちょっとしたご質問はWhatsAppでもお受けします。開催内容や費用は、正式に決める前に書面で確認します。",formCta:"開催相談フォームを開く",direct:"直接連絡",whatsapp:"WhatsAppで簡単に質問する"
   },
   "zh-tw":{
     kicker:"舉辦RBA訓練營",title:["從第一次聯絡，","到活動當天。"],intro:"即使企劃尚未完成也沒關係。告訴我們城市、對象與目的，RBA會與您整理培育內容、報價和準備順序。",heroCta:"開始免費諮詢",heroSub:"提交諮詢不代表預約成立，也不會產生費用。",
@@ -66,8 +66,8 @@ export function ClinicRequest({locale}:{locale:Locale}){
             1回で終わらせず、<br />地域に学びを残す。
           </h2>
           <p className="mt-4 max-w-3xl text-sm leading-8 text-neutral-700">
-            全国の地域ホストやクラブと協力し、チーム訪問、合同公開クリニック、3回の継続シリーズを開催条件に合わせて設計します。
-            初回の学びを普段の練習で試し、希望があれば次回に変化を確かめる仕組みです。継続開催は自動契約ではありません。
+            地域の指導者やクラブの皆さまと相談しながら、チームへの訪問、合同クリニック、複数回の継続指導をご提案します。
+            その日に学んだことを普段の練習で試し、希望があれば次の訪問で変化を一緒に振り返ります。継続開催は希望される場合のみ、改めてご相談します。
           </p>
           <div className="mt-6 grid gap-3 md:grid-cols-3">
             {[
@@ -89,7 +89,7 @@ export function ClinicRequest({locale}:{locale:Locale}){
     )}
     {locale === "ja" && <DomesticGrowthLinks/>}
     <ContactForm locale={locale} formPurpose={locale==="ja" ? "clinic-host" : "general"}/>
-    {locale==="ja"&&<div className="fixed inset-x-0 bottom-0 z-50 border-t border-[#e5e5e5] bg-white/95 px-4 py-3 shadow-[0_-8px_24px_rgba(0,0,0,.12)] backdrop-blur md:hidden"><a href="https://form.jotform.com/262648437888073" target="_blank" rel="noopener noreferrer" className="flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#a53d0c] px-4 font-black text-white">無料で開催相談する <ArrowRight size={18}/></a><p className="mt-1 text-center text-[10px] text-neutral-600">日程未定OK・相談無料・送信だけでは予約になりません</p></div>}
+    {locale==="ja"&&<div className="fixed inset-x-0 bottom-0 z-50 border-t border-[#e5e5e5] bg-white/95 px-4 py-3 shadow-[0_-8px_24px_rgba(0,0,0,.12)] backdrop-blur md:hidden"><a href="https://form.jotform.com/262648437888073" target="_blank" rel="noopener noreferrer" className="flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#a53d0c] px-4 font-black text-white">無料で開催相談する <ArrowRight size={18}/></a><p className="mt-1 text-center text-[10px] text-neutral-600">日程が未定でも大丈夫です。ご相談は無料です。</p></div>}
     {locale==="ja"&&<div className="h-24 md:hidden" aria-hidden="true"/>}
     <section className="request-fallback section-pad"><p className="section-index">{c.direct}</p><div><a href={"mailto:riot.training.base@gmail.com?subject="+encodeURIComponent(subject)}><Mail size={19}/>riot.training.base@gmail.com</a><a href="https://wa.me/818032483703" target="_blank" rel="noreferrer"><MessageCircle size={19}/>{c.whatsapp}</a></div></section>
   </SiteFrame></div>;
