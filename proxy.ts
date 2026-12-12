@@ -1,9 +1,19 @@
 import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
 import { updateSession } from "@/lib/supabase/proxy";
+import { cleanChatGPTSearch, isPublicCleanUrlPath } from "@/lib/clean-public-url.mjs";
 
 export async function proxy(request:NextRequest){
   const host=request.headers.get("host")?.split(":")[0].toLowerCase();
+  const publicGet=(request.method==="GET"||request.method==="HEAD")&&isPublicCleanUrlPath(request.nextUrl.pathname);
+  const cleanSearch=publicGet?cleanChatGPTSearch(request.nextUrl.search):request.nextUrl.search;
+  if((host==="riotbasketballacademy.com"||host==="www.riotbasketballacademy.com")&&publicGet&&cleanSearch!==request.nextUrl.search){
+    const url=request.nextUrl.clone();
+    url.hostname="riotbasketballacademy.com";
+    url.port="";
+    url.search=cleanSearch;
+    return NextResponse.redirect(url,307);
+  }
   if(host==="www.riotbasketballacademy.com"){
     const url=request.nextUrl.clone();
     url.hostname="riotbasketballacademy.com";

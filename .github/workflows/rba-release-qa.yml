@@ -60,6 +60,11 @@ jobs:
       - name: Deployment policy
         run: pnpm run audit:deploy-policy
 
+      - name: Clean public URLs and ChatGPT attribution policy
+        run: |
+          node --test tests/clean-public-url.test.mjs
+          node scripts/audit-clean-public-links.mjs
+
       - name: Clinic travel and registration regression
         run: node --test tests/clinic-entry-guide.test.mjs tests/clinic-travel-planner.test.mjs tests/clinic-travel-operations.test.mjs
 
