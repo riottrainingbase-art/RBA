@@ -19,6 +19,17 @@ begin
  if public.reserve_saga_winter_direct('ci-bad','am',array['28pm'],'Synthetic','ci@example.invalid','0000000000','Synthetic','小6',5500,cap) is not null then raise exception 'wrong slots accepted'; end if;
  if public.reserve_saga_winter_direct('ci-bad','am',array['28am'],'Synthetic','ci@example.invalid','0000000000','Synthetic','小6',1,cap) is not null then raise exception 'wrong amount accepted'; end if;
  insert into public.saga_winter_legacy_holds(source_ref,identity_hash,plan,slots) values('ci-legacy','ci-legacy','am',array['28am']);
+ insert into public.saga_winter_legacy_holds(source_ref,identity_hash,plan,slots,release_approved_at,duplicate_of_source_ref,duplicate_evidence_ref)
+ values('ci-legacy-alias','ci-legacy-alias','am',array['28am'],now(),'ci-legacy','CI_SYNTHETIC_ONLY');
+ if public.reserve_saga_winter_direct('ci-legacy-alias','am',array['28am'],'Synthetic','ci@example.invalid','0000000000','Synthetic','小6',5500,cap) is not null then raise exception 'duplicate name variant permitted a second payment'; end if;
+ if public.reserve_saga_winter_direct('ci-legacy','am',array['28am'],'Synthetic','ci@example.invalid','0000000000','Synthetic','小6',5500,cap) is not null then raise exception 'canonical paid hold permitted a second payment'; end if;
+ if (select count(*) from public.saga_winter_legacy_holds where '28am'=any(slots) and release_approved_at is null)<>1 then raise exception 'duplicate aliases consume extra capacity'; end if;
+ begin
+  insert into public.saga_winter_legacy_holds(source_ref,identity_hash,plan,slots,release_approved_at,duplicate_of_source_ref) values('ci-no-evidence','ci-no-evidence','am',array['28am'],now(),'ci-legacy');
+  raise exception 'duplicate release without evidence accepted';
+ exception when check_violation then null;
+ end;
+
  for i in 2..4 loop
   if public.reserve_saga_winter_direct('ci-'||i,'am',array['28am'],'Synthetic','ci@example.invalid','0000000000','Synthetic','小6',5500,cap) is null then raise exception 'valid capacity rejected'; end if;
  end loop;
