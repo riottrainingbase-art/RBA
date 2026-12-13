@@ -72,7 +72,7 @@ export default async function Page(){
     {pendingRequests.length?<section className="dhub-admin-requests section-pad">
       <div className="section-head"><div><p className="section-index">ACCESS MATCHING</p><h2>決済済み会員の照合依頼。</h2></div><p>Square側のメールと既存の有料会員台帳が一致する場合だけ、RBA IDへアクセスを紐づけます。</p></div>
       <div className="dhub-admin-request-list">{pendingRequests.map(req=><article key={req.id}>
-        <div><span>{req.program_type==="players"?"PLAYERS":"COACH LAB"}</span><strong>{req.rba_email}</strong></div>
+        <div><span>{req.program_type==="players"?"PLAYERS":req.program_type==="coach_lab_premium"?"COACH LAB PREMIUM":"COACH LAB"}</span><strong>{req.rba_email}</strong></div>
         <div><span>SQUARE</span><strong>{req.square_email||"—"}</strong><small>{req.square_invoice_no?"請求書 #"+req.square_invoice_no:"請求書番号なし"}</small></div>
         <div><span>NOTE</span><p>{req.note||"補足なし"}</p></div>
         <form action={approveRequest}><input type="hidden" name="request_id" value={req.id}/><button className="button button-member" type="submit"><UserCheck size={15}/> Square会員と照合して承認</button></form>

@@ -54,6 +54,8 @@ export default async function sitemap():Promise<MetadataRoute.Sitemap>{
     ...locales.map(locale=>({path:`${locale}/events/okinawa-unify-clinic-2026-12-21`,lastModified:"2026-12-03T00:00:00Z"})),
     {path:"/ja/registration",lastModified:"2026-12-05T00:00:00Z"},
     {path:"/ja/events/chiba-development-league-2027-01-24",lastModified:"2026-12-05T00:00:00Z"},
+    {path:"/ja/events/chiba-development-camp-2027",lastModified:"2026-12-13T00:00:00Z"},
+    {path:"/events/chiba-development-camp-2027",lastModified:"2026-12-13T00:00:00Z"},
     {path:"/events/chiba-development-league-2027-01-24",lastModified:"2026-12-05T00:00:00Z"},
     {path:"/zh-tw/events/chiba-development-league-2027-01-24",lastModified:"2026-12-05T00:00:00Z"},
     {path:"/ko/events/chiba-development-league-2027-01-24",lastModified:"2026-12-05T00:00:00Z"},

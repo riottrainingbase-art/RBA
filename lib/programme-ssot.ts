@@ -87,8 +87,8 @@ export const programmeSsot: Record<string, ProgrammeSsot> = {
     brand: "D-HUB",
     flowType: "C",
     audience: "指導者（COACH LAB）／選手（PLAYERS）",
-    fees: { monthly: 3300 },
-    earlyBirdNote: "毎週火曜20:00〜21:30に開催。開始・開催の案内は毎月行う（開始日は固定しない）。PREMIUM ¥5,980は予定・準備中。",
+    fees: { monthly: 3300, premiumMonthly: 5980 },
+    earlyBirdNote: "毎週火曜20:00〜21:30に開催。開始・開催の案内は毎月行う（開始日は固定しない）。PREMIUM ¥5,980（税込・通常会費を含む総額）は販売ゲート（lib/dhub-premium.ts、既定OFF）設定時のみ受付。",
     languages: ["ja", "en", "zh-tw", "ko"],
   },
   "homecourt-plus": {
@@ -119,7 +119,7 @@ export const programmeSsot: Record<string, ProgrammeSsot> = {
     endDate: "2026-12-24",
     audience: "7〜18歳",
     fees: { residentDay: 27500, residentStay: 39600, nonResidentDay: 30250, nonResidentStay: 43560 },
-    earlyBirdNote: "海外参加は宿泊 $360／通い $240（早割）。2名割引 $324／$216 は決済導線が未整備。",
+    earlyBirdNote: "海外参加は宿泊 $360／通い $240（早割。定価は宿泊 $450／通い $300で、詳細ページに併記）。2名割引 $324／$216 は決済導線が未整備。",
     languages: ["ja", "en", "zh-tw", "ko"],
   },
   "backbone-chiba-2027": {

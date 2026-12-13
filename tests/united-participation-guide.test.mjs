@@ -40,7 +40,7 @@ test('pending Kobe programme links to the official details and not payment',()=>
 });
 test('confirmed programme list uses shared Japan-date activity logic without truncation',()=>{
   const page=read('components/platform-business-pages.tsx');
-  assert.match(page,/programme.pathway==="united"&&isProgrammeActive\(programme\)/);
+  assert.match(page,/programme.pathway==="united"&&!programme.interestOnly&&isProgrammeActive\(programme\)/);
   assert.doesNotMatch(page,/\.slice\(0,3\)/);
 });
 test('rendered member and public routes resolve for all four languages; expired interest disappears at JST midnight',()=>{

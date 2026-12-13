@@ -53,6 +53,28 @@ export default function SendaiU12SchoolPage() {
         <p style={{lineHeight:1.85,color:"#536174",marginTop:24}}>基本の活動枠は金曜日18:00〜19:30を計画しています。会場の利用許可や学校行事・体育館の条件により変更・見送りとなる可能性があります。具体的な開催日・体験受入れ・開始時期は確認中です。{u12Fees.ja}決済システムに新料金が反映されるまでは新規の決済を行わず、受入れ確定後に案内する正式な料金と契約条件をご確認ください。</p>
       </div>
     </section>
+    <section style={{padding:"clamp(40px,6vw,76px) 6vw",background:"#fff",color:"#10233f"}}>
+      <div style={{maxWidth:1060,margin:"0 auto"}}>
+        <p style={{fontSize:12,letterSpacing:2,fontWeight:800}}>TOTAL COST</p>
+        <h2 style={{fontSize:"clamp(27px,3vw,38px)",margin:"12px 0 18px"}}>初年度の総額で比べる。</h2>
+        <p style={{lineHeight:1.85,color:"#536174",maxWidth:820}}>月謝だけでは比べられません。RBAのU12スクールは年会費がなく、初年度の総額は入会金と月謝の合計が目安になります。全国チェーンのスクールでは、月会費のほかに年会費やウエア代が別にかかる場合があります。</p>
+        <div style={{overflowX:"auto",marginTop:22}}>
+          <table style={{borderCollapse:"collapse",minWidth:560,width:"100%",fontSize:15}}>
+            <thead><tr>{["項目","RBA U12スクール","全国チェーンのスクール（一例）"].map(h=><th key={h} style={{textAlign:"left",borderBottom:"2px solid #10233f",padding:"10px 8px"}}>{h}</th>)}</tr></thead>
+            <tbody>
+              {[
+                ["入会金","11,500円","8,300円"],
+                ["月謝 × 12か月","8,900円 × 12 ＝ 106,800円","7,270〜8,290円 × 12 ＝ 87,240〜99,480円"],
+                ["年会費","なし","8,080円"],
+                ["ウエア一式","必要に応じて別途","約18,000円（別途）"],
+                ["初年度総額の目安","118,300円＋ウエア","約121,620〜133,860円"],
+              ].map(([a,b,c])=><tr key={a}><td style={{borderBottom:"1px solid #d8dfe7",padding:"10px 8px",fontWeight:700}}>{a}</td><td style={{borderBottom:"1px solid #d8dfe7",padding:"10px 8px"}}>{b}</td><td style={{borderBottom:"1px solid #d8dfe7",padding:"10px 8px"}}>{c}</td></tr>)}
+            </tbody>
+          </table>
+        </div>
+        <p style={{fontSize:13,color:"#536174",lineHeight:1.7,marginTop:14}}>※ 金額は税込。全国チェーンのスクール（一例）の金額は公開情報に基づく目安で、地域・教室により異なります。RBAの金額は2026年12月1日以降の新規入会の料金です。</p>
+      </div>
+    </section>
     <section style={{padding:"clamp(44px,7vw,84px) 6vw",background:"#fff",color:"#10233f"}}>
       <div style={{maxWidth:1060,margin:"0 auto"}}>
         <p style={{fontSize:12,letterSpacing:2,fontWeight:800}}>SEE · DECIDE · ACT</p>
