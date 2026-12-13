@@ -13,7 +13,7 @@ const frame="#D8DEDE";
 
 export default function PartnerBrief() {
   const list = [
-    ["01", "月額企業広告", "月額10,000円＋税（11,000円税込）。1社1口。公式サイト内の応援ページ、月次活動レポートに、許諾済みの企業情報を掲載。定型の利用条件に従います。"],
+    ["01", "月額企業広告", "月額11,000円（税込）。1社1口。公式サイト内の応援ページ、月次活動レポートに、許諾済みの企業情報を掲載。定型の利用条件に従います。"],
     ["02", "地域クリニック・キャンプ協賛", "会場、用具、指導・移動費や参加機会への支援。対象、金額、掲載媒体、報告内容は個別見積と契約で決めます。"],
     ["03", "全国育成・国際交流パートナー", "指導者教育、全国育成ツアー、海外の育成年代との交流など。企業の目的に合わせて共同企画を具体化します。"],
   ] as const;
@@ -52,12 +52,12 @@ export default function PartnerBrief() {
           <article style={{background:"#f5f7f6",border:"1px solid "+frame,padding:24}}>
             <p style={{fontSize:12,color:dark,fontWeight:850}}>ENTRY</p>
             <h3 style={{fontSize:21,lineHeight:1.48,margin:"13px 0"}}>応援パートナー（年額）</h3>
-            <p style={{lineHeight:1.85,color:dark,fontSize:15}}>年110,000円（税込）または月10,000円＋税。公式サイト内の企業パートナーページへの社名掲載、対象イベントのプログラムへの社名掲載、月次活動レポートの送付が含まれます。まずは名前で応援したい地域企業のための入口の枠です。</p>
+            <p style={{lineHeight:1.85,color:dark,fontSize:15}}>年110,000円（税込）または月10,000円＋税。公式サイト内の企業パートナーページへの社名掲載、対象イベントのプログラムへの社名掲載、月次活動レポートの送付が含まれます。まずは社名掲載から応援したい地域企業のための入門プランです。</p>
           </article>
           <article style={{background:"#f5f7f6",border:"1px solid "+frame,padding:24}}>
             <p style={{fontSize:12,color:dark,fontWeight:850}}>PREMIUM</p>
             <h3 style={{fontSize:21,lineHeight:1.48,margin:"13px 0"}}>プレミアムパートナー（月額）</h3>
-            <p style={{lineHeight:1.85,color:dark,fontSize:15}}>月110,000円（税込・案）。応援パートナーの内容に加え、SNS投稿等の露出、イベントでの露出、共同企画の協議を含みます。内容は企業の目的に合わせて個別に設計し、正式契約で確定します。</p>
+            <p style={{lineHeight:1.85,color:dark,fontSize:15}}>月110,000円（税込・案）。応援パートナーの内容に加え、SNSでの紹介、イベント会場での掲出、共同企画の協議を含みます。内容は企業の目的に合わせて個別に設計し、正式契約で確定します。</p>
           </article>
           <article style={{background:"#f5f7f6",border:"1px solid "+frame,padding:24}}>
             <p style={{fontSize:12,color:dark,fontWeight:850}}>EVENT</p>

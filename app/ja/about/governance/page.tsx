@@ -88,7 +88,7 @@ export default function GovernancePage() {
         <section className={styles.section} id="legal-notes" aria-labelledby="legal-heading">
           <p className={styles.sectionNo}>04 / LEGAL POSITION & NEXT STEPS</p>
           <h2 id="legal-heading">法的位置付けと確認事項</h2>
-          <p>現行会則があることと、法人登記・非営利型法人該当性・公益認定等が成立していることは同義ではありません。現時点で法的主体、議決権を持つ構成員の確定、会計と契約名義の区分、監査体制については、公開できる確証を得ていないため、未確認事項として扱います。</p>
+          <p>現行会則があることと、法人登記・非営利型法人該当性・公益認定等が成立していることは同義ではありません。現時点で法的主体、議決権を持つ構成員の確定、会計と契約名義の区分、監査体制については、確認が取れていないため、確定した情報としては掲載していません。</p>
           <div className={styles.checks}>
             <p><strong>構成員・機関</strong>　正会員名簿、意思決定記録、代表・監査担当者の正式な選任と権限</p>
             <p><strong>資金・契約</strong>　RBAと他の事業主体の収支区分、資産管理、寄付と広告対価の区別、適正報酬</p>

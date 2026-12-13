@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [{ url: "https://riotbasketballacademy.com/rba-definitive/assets/og-platform.png" }],
   },
-  twitter: { card: "summary_large_image", title: "西尾優人｜創設者・ミッション・ビジョン", description: "Riot Basketball AcademyのPurpose、Mission、育成方針と、日本・アジアで取り組む活動を紹介します。", images: ["https://riotbasketballacademy.com/rba-definitive/assets/og-platform.png"] },
+  twitter: { card: "summary_large_image", title: "西尾優人｜創設者・ミッション・ビジョン", description: "創設者・西尾優人の歩みと、RBAが大切にする育成のかたち。", images: ["https://riotbasketballacademy.com/rba-definitive/assets/og-platform.png"] },
 };
 
 export default function Page() {

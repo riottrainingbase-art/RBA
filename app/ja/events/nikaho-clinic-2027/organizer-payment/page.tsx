@@ -29,7 +29,7 @@ export default function NikahoOrganizerPaymentPage() {
             <div className="flex justify-between gap-4 border-b pb-3"><dt>会場費・運営費</dt><dd className="font-black">地域主催者と別途確認</dd></div>
             <div className="flex justify-between gap-4"><dt>選手1人あたりの参加料</dt><dd className="font-black">地域ホスト側で調整</dd></div>
           </dl>
-          <p className="mt-5 text-xs leading-7 text-neutral-600">主催者との金額合意、交通費の取扱い、会場利用許可、請求先、キャンセル・返金条件を確認するまで決済を解禁しません。費用の二重請求を避けるため、すでに支払済みの場合は再決済しないでください。</p>
+          <p className="mt-5 text-xs leading-7 text-neutral-600">主催者との金額合意、交通費の取扱い、会場利用許可、請求先、キャンセル・返金条件を確認するまで決済を解禁しません。費用の二重請求を避けるため、すでにお支払い済みの方は、そのまま主催者へご連絡ください。</p>
         </div>
         {paymentReady ?
           <div className="mt-6 border-2 border-black bg-white p-6">

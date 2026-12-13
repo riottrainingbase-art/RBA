@@ -16,7 +16,7 @@ const outline = {...primary,background:"#fff",color:ink,border:"1px solid #b9c9d
 
 export const metadata: Metadata = {
   title: "仙台のバスケットボールスクール・U15クラブ｜RBA・太白区",
-  description: "仙台市太白区のRBA。U12スクール、U15 SKILL UP、男子U15クラブGREAM SENDAI、2027年女子U15準備。活動・料金・申込先を比較して保護者から無料相談できます。相談だけで入会・決済は成立しません。",
+  description: "仙台市太白区のRBA。U12スクール、U15 SKILL UP、男子U15クラブGREAM SENDAI、2027年女子U15準備。活動・料金・申込先を比較して保護者から無料相談できます。",
   alternates: {canonical: pageUrl},
   openGraph: {title:"仙台で、自分に合うバスケの学びを。｜RBA",description:"U12スクール・U15 SKILL UP・GREAM仙台クラブを一つのページで比較。相談無料・入会は条件確認後。",url:pageUrl,type:"website",siteName:"Riot Basketball Academy"}
 };
@@ -110,7 +110,7 @@ export default function RbaSendaiPage() {
     <section style={{maxWidth:1100,margin:"auto",padding:"63px 22px"}}>
       <p style={{fontSize:12,letterSpacing:2,color:"#526880",fontWeight:800}}>LOCAL DEVELOPMENT / TAIHAKU</p>
       <h2 style={{fontSize:"clamp(28px,4vw,42px)",lineHeight:1.25}}>太白区から、バスケットボールの選択肢を。</h2>
-      <p style={{fontSize:16,lineHeight:1.9,color:subdued,maxWidth:920}}>茂庭台・長町・富沢・八木山など仙台市太白区とその周辺から参加を検討するご家庭へ。学校・所属チームと無理なく両立できるか、実際の曜日や会場を確認してからお申し込みください。女子選手の着地・減速・筋力づくりなども、年齢や体調に配慮した育成の一部として考えています。けがを完全に予防できるという保証ではありません。</p>
+      <p style={{fontSize:16,lineHeight:1.9,color:subdued,maxWidth:920}}>茂庭台・長町・富沢・八木山など仙台市太白区とその周辺から参加を検討するご家庭へ。学校・所属チームと無理なく両立できるか、実際の曜日や会場を確認してからお申し込みください。女子選手の着地・減速・筋力づくりなども、年齢や体調に配慮した育成の一部として考えています。けがの予防を保証するものではありません。</p>
       <div style={{display:"flex",flexWrap:"wrap",gap:12,marginTop:20}}>
         <a href={boysForm} target="_blank" rel="noopener noreferrer" data-growth-id="sendai-hub-boys-club-intake" style={outline}>男子GREAM参加相談 ↗</a>
         <a href={girlsForm} target="_blank" rel="noopener noreferrer" data-growth-id="sendai-hub-girls-2027-intake" style={outline}>女子U15準備・参加希望 ↗</a>
@@ -145,7 +145,7 @@ export default function RbaSendaiPage() {
     <section style={{background:ink,color:"#fff",padding:"48px 22px 70px"}}>
       <div style={{maxWidth:1100,margin:"auto"}}>
         <h2 style={{fontSize:"clamp(27px,4vw,40px)",margin:"0 0 14px"}}>次の練習を、仙台で。</h2>
-        <p style={{lineHeight:1.9,maxWidth:790,color:"#d7e5f4"}}>入会を決める前に、通いやすさ、目指すこと、必要な費用を相談できます。無料相談の回答が、そのまま正式申込・課金になることはありません。</p>
+        <p style={{lineHeight:1.9,maxWidth:790,color:"#d7e5f4"}}>入会を決める前に、通いやすさ、目指すこと、必要な費用を相談できます。無料相談のあと、正式な申込はご家庭の判断で進めます。</p>
         <div style={{display:"flex",flexWrap:"wrap",gap:12,marginTop:23}}>
           <a href={schoolForm} target="_blank" rel="noopener noreferrer" data-growth-id="sendai-hub-final-school-form" style={{...primary,color:ink,background:"#fff"}}>保護者の無料相談フォーム ↗</a>
           <a href="mailto:riot.training.base@gmail.com?subject=RBA%E4%BB%99%E5%8F%B0%E3%82%B9%E3%82%AF%E3%83%BC%E3%83%AB%E7%9B%B8%E8%AB%87" data-growth-id="sendai-hub-mail-contact" style={{...outline,background:"transparent",borderColor:"#90a8c1",color:"#fff"}}>メールで相談する ↗</a>

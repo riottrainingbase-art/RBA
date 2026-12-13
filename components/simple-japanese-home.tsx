@@ -39,7 +39,7 @@ export async function SimpleJapaneseHome() {
           <ProgrammeBrandChooser locale="ja"/>
           <RbaServiceShowcase/>
           <section className={styles.section} id="home-programmes" aria-labelledby="home-calendar-heading">
-            <div className={styles.heading}><div><h2 id="home-calendar-heading">開催予定</h2><p>クリニック、キャンプ、大会、国際交流の予定を日付順に掲載しています。開催が決まった活動と、参加希望を受け付けている調整中の企画を分けてご案内します。</p></div><a className={styles.textLink} href="/ja/opportunities">地域・年代で絞り込む →</a></div>
+            <div className={styles.heading}><div><h2 id="home-calendar-heading">開催予定</h2><p>クリニック、キャンプ、大会、国際交流の予定を日付順に掲載しています。開催が決まった活動と、開催を検討中の企画は、分けて掲載しています。</p></div><a className={styles.textLink} href="/ja/opportunities">地域・年代で絞り込む →</a></div>
             <p className="mb-4"><a className={styles.textLink} href="/ja/schedule#annual-plan-2027">2027年 年間育成計画を見る →</a></p>
             <JapaneseEventCalendar/>
             <nav className={styles.aboutLinks} aria-label="クリニックの参加・開催相談">
@@ -52,7 +52,7 @@ export async function SimpleJapaneseHome() {
           <section className={styles.schoolSpotlight} id="rba-for-you" aria-labelledby="home-sendai-school">
             <div className={styles.schoolSpotlightIntro}>
               <h2 id="home-sendai-school">仙台のスクール・チーム</h2>
-              <p>太白区のU15スクールは木曜・月3回。U12スクールは日程調整中です。</p>
+              <p>太白区のU15スクールは木曜・月3回。U12スクールは日程を調整中です。決まり次第、このページとスクール案内でお知らせします。</p>
             </div>
             <nav className={styles.schoolSpotlightActions} aria-label="仙台の体験・年代別案内">
               <a href="/ja/sendai-school">スクールの日程・体験</a>
@@ -64,7 +64,7 @@ export async function SimpleJapaneseHome() {
           </section>
 
           <section className={styles.regional} aria-labelledby="home-rtb-heading">
-            <div><p className={styles.label}>RIOT TRAINING BASE / BASKETBALL PERFORMANCE</p><h2 id="home-rtb-heading">バスケットボールのための身体能力開発。</h2><p>筋力・加速・減速・ジャンプ。所属チームを変えずに、仙台・全国の選手とチームが専門的なS&Cを相談できます。RTBはRBAとは別のトレーニング事業です。</p></div><div className={styles.regionalActions}><a href="/ja/rtb" data-growth-id="home-rtb-feature">RTBの専門指導を見る →</a></div>
+            <div><p className={styles.label}>RIOT TRAINING BASE / BASKETBALL PERFORMANCE</p><h2 id="home-rtb-heading">バスケットボールのための身体能力開発。</h2><p>筋力・加速・減速・ジャンプ。所属チームを変えずに、仙台をはじめ全国の選手・チームが、専門的なS&Cについて相談できます。RTBはRBAとは別のトレーニング事業です。</p></div><div className={styles.regionalActions}><a href="/ja/rtb" data-growth-id="home-rtb-feature">RTBの専門指導を見る →</a></div>
           </section>
 
           <section className={styles.section}>

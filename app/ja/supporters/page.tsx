@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "https://riotbasketballacademy.com/ja/supporters" },
   openGraph: {
     title: "RBA応援メンバー｜次の育成機会を、ともに",
-    description: "育成活動の応援は月500円から。無料で読む、月額で支える、学びを続ける。違いがわかる公式案内です。",
+    description: "育成活動の応援は月500円から。無料で読む、月額で支える、学びを続ける。月500円の活動応援と月1,000円の育成記事プランの違いを案内します。",
     url: "https://riotbasketballacademy.com/ja/supporters",
     type: "website",
   },
@@ -54,14 +54,14 @@ export default function SupportersPage() {
                 <span className={styles.planLabel}>02 / 応援メンバー</span>
                 <p className={styles.price}><strong>500</strong>円 <span>/ 月</span></p>
                 <h3>RBAの活動を応援する</h3>
-                <p>育成の機会を継続して支えたい方向け。正式な特典と提供条件はnoteの該当プランをご確認ください。</p>
+                <p>育成の機会を継続して支えたい方向け。</p>
                 <a href={noteJoinUrl} target="_blank" rel="noopener noreferrer" data-growth-id="supporters-500-note">月500円プランを確認 ↗</a>
               </article>
               <article className={styles.plan}>
                 <span className={styles.planLabel}>03 / 育成記事プラン</span>
                 <p className={styles.price}><strong>1,000</strong>円 <span>/ 月</span></p>
                 <h3>育成を継続して学ぶ</h3>
-                <p>指導者・保護者向けの育成記事をより深く読みたい方へ。閲覧できる記事と条件はnoteで確認できます。</p>
+                <p>指導者・保護者向けの育成記事をより深く読みたい方へ。</p>
                 <a href={noteJoinUrl} target="_blank" rel="noopener noreferrer" data-growth-id="supporters-1000-note">月1,000円プランを確認 ↗</a>
               </article>
             </div>
@@ -93,10 +93,10 @@ export default function SupportersPage() {
                 <p>クリニックに合わせた交流企画を検討しています。開催の有無、日時、場所、参加条件は決まり次第案内します。すべての回で実施することは確約していません。</p>
               </details>
               <details><summary>月500円と月1,000円の違いは？</summary>
-                <p>月500円はRBAの活動を応援する入口、月1,000円は育成記事をより深く読みたい方向けの案内です。実際の閲覧権限や特典はnoteでのプラン説明を優先してください。</p>
+                <p>月500円はRBAの活動を応援する入口、月1,000円は育成記事をより深く読みたい方向けの案内です。</p>
               </details>
               <details><summary>支払い・更新・退会の手続きは？</summary>
-                <p>月額プランの申込・更新・解約はnote側で管理されます。加入前に、noteの最新の規約と各プランの条件をご確認ください。</p>
+                <p>月額プランの申込・更新・解約はnote側で管理されます。</p>
               </details>
             </div>
             <div className={styles.bottomActions}>

@@ -31,7 +31,7 @@ const faqs = [
   { jaQ: "1日だけの参加はできますか？", enQ: "Can my child attend for one day?", jaA: "できます。3月27日または28日のどちらかを選べます。両日とも、その日だけの参加者にも分かる導入を設けています。", enA: "Yes. Select March 27 or March 28. Each day's programme is designed to welcome first-time and day-only players." },
   { jaQ: "集合時刻と体育館の場所はどこで確認できますか？", enQ: "When will we receive the exact venue and meeting time?", jaA: "公開ページには学校名・詳細住所を載せていません。申込情報と入金をRBAで照合した後、保護者へ個別にご連絡します。9:15受付・16:15頃解散は現時点の予定です。", enA: "Exact school address and final meeting times are sent privately to guardians after RBA matches registration and payment. The 09:15–16:15 schedule is provisional." },
   { jaQ: "昼食や宿泊、送迎は参加費に含まれますか？", enQ: "Are meals, accommodation or transfers included?", jaA: "含まれません。昼食・飲料は各自でご準備ください。宿泊、航空券、交通、空港送迎などはご家庭で別途手配・精算してください。", enA: "No. Bring lunch and water. Accommodation, flights, local transport, airport transfers and personal insurance are not included." },
-  { jaQ: "申込したら、その場で参加確定になりますか？", enQ: "Does registration alone confirm a place?", jaA: "いいえ。保護者が申込フォームを送信し、同じメールアドレスで該当プランを1回だけ決済してください。RBAによる照合後、参加確定の案内をお送りします。", enA: "No. Submit one guardian form per player, pay for the matching plan once using the same email, and wait for RBA's confirmation." },
+  { jaQ: "申込したら、その場で参加確定になりますか？", enQ: "Does registration alone confirm a place?", jaA: "申込フォームの送信と決済の両方がそろい、RBAで照合できてから参加確定となります", enA: "No. Submit one guardian form per player, pay for the matching plan once using the same email, and wait for RBA's confirmation." },
   { jaQ: "持ち物とキャンセル規定を教えてください。", enQ: "What should players bring, and what about refunds?", jaA: "室内シューズ、運動着、飲料、昼食、タオルなどをご準備ください。キャンセル・返金条件は決済前に公式規定をご確認ください。", enA: "Bring indoor basketball shoes, sportswear, water, lunch and a towel. Please read the refund and cancellation policy before paying." },
 ] as const;
 
@@ -156,7 +156,7 @@ export function ChibaCamp2027({ locale }: { locale: Lang }) {
         <section id="payment" aria-labelledby="payment-title" className="scroll-mt-20 border-t border-[#d7cbb8] bg-[#fffdf7] px-5 py-14 sm:py-20">
           <div className="mx-auto max-w-6xl">
             <p className="text-xs font-black tracking-[.2em] text-[#8b6839]">FEES / PAYMENT</p>
-            <h2 id="payment-title" className="mt-3 text-[clamp(2rem,4.7vw,3.5rem)] font-black">{ja ? "参加費は、ここだけで確認。" : "Clear prices. Camp training only."}</h2>
+            <h2 id="payment-title" className="mt-3 text-[clamp(2rem,4.7vw,3.5rem)] font-black">{ja ? "参加費と、含まれないもの" : "Clear prices. Camp training only."}</h2>
             <p className="mt-3 max-w-3xl text-base leading-8">{ja ? "選手1名の料金です。まず保護者用フォームで参加日を選び、その後、同じプランをStripeで1回だけ決済してください。" : "Prices are per player. First select dates in the international guardian form, then make one payment for the matching Stripe plan."}</p>
             <div className="mt-8 grid gap-4 lg:grid-cols-3">
               {plans.map(p=><article key={p.id} className={"flex flex-col rounded-xl border-2 bg-[#f7f3eb] p-6 "+(p.id==="two"?"border-[#26554c] shadow-sm":"border-[#d5c9b4]")}>

@@ -5,7 +5,7 @@ import { GrowthClickTracking } from "@/components/growth-click-tracking";
 export const metadata: Metadata = {
   manifest: "/rba-definitive/manifest.json",
   title: "仙台・太白区のU15バスケットボールスクール｜RBA U15 SKILL UP SCHOOL",
-  description: "仙台市太白区のU15バスケットボールスクール。小学6年生・中学生が対象。毎週木曜日・原則月3回、18:00〜19:30。所属チームはそのままで、見る・判断する・実行する力をゲームの中で育てます。定員25名。",
+  description: "仙台市太白区のU15バスケットボールスクール。小学6年生・中学生が対象。毎週木曜日・原則月3回、18:00〜19:30。見る・判断する・実行する力をゲームの中で育てます。定員25名。",
   alternates: { canonical: "https://riotbasketballacademy.com/ja/u15-skill-up" },
   openGraph: {
     title: "RBA U15 SKILL UP SCHOOL｜仙台",
@@ -39,7 +39,7 @@ const months = [
 ] as const;
 
 const focus = [
-  ["SEE","相手・味方・スペースを観る"],
+  ["SEE","相手・味方・スペースを見る"],
   ["DECIDE","状況に応じて選択する"],
   ["ACT","技術をゲームの中で実行する"],
   ["ADAPT","失敗から修正し、次へつなぐ"],
@@ -145,11 +145,11 @@ export default function Page(){
       <section style={{padding:"64px 6vw",background:"#f5f5f2"}}>
         <p style={{fontSize:12,letterSpacing:3,fontWeight:700,color:"#666"}}>SENDAI · TAIHAKU</p>
         <h2 style={{fontSize:"clamp(30px,4vw,48px)",margin:"10px 0 18px"}}>仙台で中学生のバスケスクールを探している方へ。</h2>
-        <p style={{maxWidth:900,lineHeight:1.85,fontSize:17,color:"#444"}}>RBA U15 SKILL UP SCHOOLは、仙台市太白区で開催する小学6年生・中学生向けの定期育成スクールです。部活動やクラブチームの所属を変える必要はありません。普段のチーム活動を続けながら、個人として「見る・判断する・実行する」を整理し、ゲームの中で試す時間をつくります。</p>
+        <p style={{maxWidth:900,lineHeight:1.85,fontSize:17,color:"#444"}}>RBA U15 SKILL UP SCHOOLは、仙台市太白区で開催する小学6年生・中学生向けの定期育成スクールです。普段のチーム活動を続けながら、個人として「見る・判断する・実行する」を整理し、ゲームの中で試す時間をつくります。</p>
         <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(230px,1fr))",gap:12,marginTop:24}}>
           <article style={{background:"#fff",border:"1px solid #dddcd6",padding:22}}><strong>仙台市太白区</strong><p style={{lineHeight:1.7,color:"#4b4b47"}}>毎週木曜日・18:00〜19:30。学校や所属チームと両立しやすい平日夜の90分です。</p></article>
           <article style={{background:"#fff",border:"1px solid #dddcd6",padding:22}}><strong>小学6年生から参加可</strong><p style={{lineHeight:1.7,color:"#4b4b47"}}>中学バスケへ進む前に、ゲーム理解と個人のFundamentalsを整理できます。</p></article>
-          <article style={{background:"#fff",border:"1px solid #dddcd6",padding:22}}><strong>所属変更は不要</strong><p style={{lineHeight:1.7,color:"#4b4b47"}}>RBAは所属クラブの代替ではなく、選手一人ひとりが、今のチーム以外でも学べる場を提供しています。</p></article>
+          <article style={{background:"#fff",border:"1px solid #dddcd6",padding:22}}><strong>個人の学びの場</strong><p style={{lineHeight:1.7,color:"#4b4b47"}}>RBAは所属クラブの代替ではなく、選手一人ひとりが、今のチーム以外でも学べる場を提供しています。</p></article>
         </div>
       </section>
 
@@ -167,8 +167,8 @@ export default function Page(){
         <p style={{fontSize:12,letterSpacing:3,color:"#aaa",fontWeight:700}}>REGISTRATION FLOW</p>
         <h2 style={{fontSize:"clamp(30px,4vw,48px)",margin:"10px 0 26px"}}>無料相談 → 条件確認 → 体験・入会</h2>
         <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(220px,1fr))",gap:12}}>
-          <div style={{border:"1px solid #444",padding:24}}><strong style={{fontSize:26}}>01</strong><h3>保護者の無料相談</h3><p style={{color:"#d8d8d3",lineHeight:1.7}}>希望する学年・曜日・通学エリアを相談フォームからお知らせください。送信のみで費用は発生しません。</p><a href="https://form.jotform.com/263053122067044" data-growth-id="u15-free-intake-step" target="_blank" rel="noopener noreferrer" style={{color:"#fff",fontWeight:800}}>無料相談へ →</a></div>
-          <div style={{border:"1px solid #444",padding:24}}><strong style={{fontSize:26}}>02</strong><h3>会場・体験条件の確認</h3><p style={{color:"#d8d8d3",lineHeight:1.7}}>RBAが有料スクールとしての施設利用許可、体験日時、参加可能人数と安全管理を確認してからご案内します。</p></div>
+          <div style={{border:"1px solid #444",padding:24}}><strong style={{fontSize:26}}>01</strong><h3>保護者の無料相談</h3><p style={{color:"#d8d8d3",lineHeight:1.7}}>希望する学年・曜日・通学エリアを相談フォームからお知らせください。送るだけでは費用はかかりません。</p><a href="https://form.jotform.com/263053122067044" data-growth-id="u15-free-intake-step" target="_blank" rel="noopener noreferrer" style={{color:"#fff",fontWeight:800}}>無料相談へ →</a></div>
+          <div style={{border:"1px solid #444",padding:24}}><strong style={{fontSize:26}}>02</strong><h3>会場・体験条件の確認</h3><p style={{color:"#d8d8d3",lineHeight:1.7}}>会場の利用条件が整ってから、日時をご案内します。</p></div>
           <div style={{border:"1px solid #444",padding:24}}><strong style={{fontSize:26}}>03</strong><h3>体験・入会の判断</h3><p style={{color:"#d8d8d3",lineHeight:1.7}}>本人と保護者が指導内容・料金・契約条件を確認します。受入れ確定後に、正式申込・決済方法を個別にご案内します。</p></div>
           <div style={{border:"1px solid #444",padding:24}}><strong style={{fontSize:26}}>04</strong><h3>MY HOME COURT</h3><p style={{color:"#d8d8d3",lineHeight:1.7}}>希望する方は、参加予定や練習の振り返りをRBA IDでまとめられます。RBA IDは無料です。</p><a href="/ja/my-homecourt" style={{color:"#fff",fontWeight:800}}>MY HOME COURTを見る →</a></div>
         </div>

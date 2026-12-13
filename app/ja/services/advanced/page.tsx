@@ -60,7 +60,7 @@ export default function AdvancedPaidServicesPage(){
  </div></section>
  <section className={styles.alt} id="visits"><div className={styles.wrap}>
    <p className={styles.kicker}>02 / EXISTING TEAM TRAINING</p><h2>チーム訪問指導は、<br/>目的と時間から選ぶ。</h2>
-   <p className={styles.intro}>RBAの商品台帳に登録されている指導料の参考額です。開始前に、競技年代・人数・時間配分・施設費・交通費・税区分・保険・キャンセル条件を個別見積で確認します。</p>
+   <p className={styles.intro}>現在の正式料金に基づく参考額です。開始前に、競技年代・人数・時間配分・施設費・交通費・税区分・保険・キャンセル条件を個別見積で確認します。</p>
    <div className={styles.visitGrid}>{visit.map(x=><article key={x.duration} className={styles.visit}><span>{x.duration}</span><strong>{x.amount}</strong><p>{x.detail}</p></article>)}</div>
    <div className={styles.pair}><a className={styles.action} href="/ja/clinic-request" data-growth-id="advanced-visit-enquiry">無料でチーム指導を相談する →</a><a className={styles.plain} href="/ja/team-training">練習設計の考え方を見る →</a></div>
  </div></section>
@@ -91,7 +91,6 @@ export default function AdvancedPaidServicesPage(){
  <section className={styles.alt} id="faq"><div className={styles.wrap}>
   <p className={styles.kicker}>05 / BEFORE YOU PAY</p><h2>購入前によくある質問</h2>
   <div className={styles.faq}>{faq.map(x=><details key={x.q}><summary>{x.q}</summary><p>{x.a}</p></details>)}</div>
-  <p className={styles.small}>新しい提案を含め、通信販売で有料申込を行う場合は、提供量・対価・支払時期・提供時期・取消条件・申込期間等を最終確認画面で表示する必要があります。個別見積を経るサービスでも、成立前に必要事項を文書化します。</p>
  </div></section>
  <section className={styles.bottom}><div className={styles.wrap}>
  <p className={styles.kicker}>MAKE THE NEXT STEP CLEAR</p><h2>いま必要な支援から。</h2><p>新しいサービスは準備できる範囲から個別に設計します。企業の親子向け企画は、既存の専用案内からも相談できます。既存サービスへの申込と、新しい個別支援の無料相談は別の窓口です。</p>
