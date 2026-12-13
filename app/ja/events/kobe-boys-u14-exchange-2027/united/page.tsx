@@ -18,11 +18,8 @@ const checklist=[
  "事前に各家庭へ参加費総額・返金条件・残金期限を説明し同意取得",
  "選抜対象の保護者にのみ有効期限付きの個別決済案内を発行",
 ];
-const checkoutReady = process.env.KOBE_U14_DEPOSIT_ENABLED==="true" &&
- Boolean(process.env.STRIPE_SECRET_KEY) &&
- Boolean(process.env.SUPABASE_SERVICE_ROLE_KEY) &&
- Boolean(process.env.KOBE_U14_STRIPE_WEBHOOK_SECRET) &&
- Boolean(process.env.KOBE_U14_TERMS_VERSION);
+// Safety lock: separate code-reviewed release required after venue, eligibility, safeguarding, written terms and guardian consent.
+const checkoutReady = false;
 export default async function Page({searchParams}:{searchParams:Promise<{token?:string}>}) {
  const params=await searchParams;
  const token=typeof params.token==="string" && /^[a-f0-9]{64}$/.test(params.token) ? params.token : "";

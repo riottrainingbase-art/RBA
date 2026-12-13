@@ -1,0 +1,222 @@
+{
+  "version": "KG-2027-P01",
+  "status": "provisional",
+  "timezone": "Asia/Tokyo",
+  "venueStatus": "provisional",
+  "paymentEnabled": false,
+  "days": [
+    {
+      "date": "2027-01-06",
+      "labelJa": "1月6日（水）",
+      "labelEn": "6 January (Wed)",
+      "start": "10:00",
+      "end": "12:00",
+      "notesJa": "10:00–10:15 ウォームアップ／10:55–11:15 休息／11:55–12:00 退館。2面の同時利用はスタッフと安全条件が揃った場合のみ。",
+      "notesEn": "10:00–10:15 warm-up; 10:55–11:15 recovery; 11:55–12:00 exit. Parallel courts only with sufficient staff and safety approval."
+    },
+    {
+      "date": "2027-01-07",
+      "labelJa": "1月7日（木）",
+      "labelEn": "7 January (Thu)",
+      "start": "10:00",
+      "end": "14:00",
+      "notesJa": "10:00–10:15 準備／10:55–11:15 休息／11:55–12:30 休憩。12:30以降はフィードバック・任意の軽い練習。豪州U11は適正リング高を確保した別枠でのみ調整（時間・会場未定）。",
+      "notesEn": "10:00–10:15 preparation; 10:55–11:15 recovery; 11:55–12:30 break. Feedback and optional light practice after 12:30. Australia U11 requires a separate suitable-height hoop session; venue and time TBD."
+    },
+    {
+      "date": "2027-01-08",
+      "labelJa": "1月8日（金）",
+      "labelEn": "8 January (Fri)",
+      "start": "10:00",
+      "end": "12:00",
+      "notesJa": "10:00–10:15 準備／10:55–11:15 休息／11:15–11:55 合同練習・振り返り候補／11:55–12:00 退館。",
+      "notesEn": "10:00–10:15 preparation; 10:55–11:15 recovery; 11:15–11:55 possible joint practice and reflection; exit by 12:00."
+    }
+  ],
+  "teams": {
+    "GU14": {
+      "ja": "グアム男子U14",
+      "en": "Guam Boys U14",
+      "category": "U14",
+      "status": "provisional"
+    },
+    "J6A": {
+      "ja": "日本U14 A（調整中）",
+      "en": "Japan U14 A (pending)",
+      "category": "U14",
+      "status": "provisional"
+    },
+    "J6B": {
+      "ja": "日本U14 B（調整中）",
+      "en": "Japan U14 B (pending)",
+      "category": "U14",
+      "status": "provisional"
+    },
+    "JU6": {
+      "ja": "RBA UNITED U14（編成未確定）",
+      "en": "RBA UNITED U14 (roster pending)",
+      "category": "U14",
+      "status": "provisional"
+    },
+    "J7A": {
+      "ja": "日本U14 C（調整中）",
+      "en": "Japan U14 C (pending)",
+      "category": "U14",
+      "status": "provisional"
+    },
+    "J7B": {
+      "ja": "日本U14 D（調整中）",
+      "en": "Japan U14 D (pending)",
+      "category": "U14",
+      "status": "provisional"
+    },
+    "AU13": {
+      "ja": "豪州U13（参加調整中）",
+      "en": "Australia U13 (pending)",
+      "category": "U13",
+      "status": "provisional"
+    },
+    "J13A": {
+      "ja": "日本U13 A（調整中）",
+      "en": "Japan U13 A (pending)",
+      "category": "U13",
+      "status": "provisional"
+    },
+    "J13B": {
+      "ja": "日本U13 B（調整中）",
+      "en": "Japan U13 B (pending)",
+      "category": "U13",
+      "status": "provisional"
+    },
+    "J8A": {
+      "ja": "日本U14 E（調整中）",
+      "en": "Japan U14 E (pending)",
+      "category": "U14",
+      "status": "provisional"
+    }
+  },
+  "matches": [
+    {
+      "id": "G01",
+      "date": "2027-01-06",
+      "start": "10:15",
+      "end": "10:55",
+      "court": "A",
+      "category": "U14",
+      "home": "GU14",
+      "away": "J6A",
+      "priority": "core",
+      "status": "provisional"
+    },
+    {
+      "id": "G02",
+      "date": "2027-01-06",
+      "start": "10:15",
+      "end": "10:55",
+      "court": "B",
+      "category": "U14",
+      "home": "J6B",
+      "away": "JU6",
+      "priority": "optional",
+      "status": "provisional"
+    },
+    {
+      "id": "G03",
+      "date": "2027-01-06",
+      "start": "11:15",
+      "end": "11:55",
+      "court": "A",
+      "category": "U14",
+      "home": "GU14",
+      "away": "J6B",
+      "priority": "optional",
+      "status": "provisional"
+    },
+    {
+      "id": "G04",
+      "date": "2027-01-06",
+      "start": "11:15",
+      "end": "11:55",
+      "court": "B",
+      "category": "U14",
+      "home": "J6A",
+      "away": "JU6",
+      "priority": "optional",
+      "status": "provisional"
+    },
+    {
+      "id": "G05",
+      "date": "2027-01-07",
+      "start": "10:15",
+      "end": "10:55",
+      "court": "A",
+      "category": "U14",
+      "home": "GU14",
+      "away": "J7A",
+      "priority": "core",
+      "status": "provisional"
+    },
+    {
+      "id": "G06",
+      "date": "2027-01-07",
+      "start": "10:15",
+      "end": "10:55",
+      "court": "B",
+      "category": "U13",
+      "home": "AU13",
+      "away": "J13A",
+      "priority": "conditional",
+      "status": "provisional"
+    },
+    {
+      "id": "G07",
+      "date": "2027-01-07",
+      "start": "11:15",
+      "end": "11:55",
+      "court": "A",
+      "category": "U14",
+      "home": "GU14",
+      "away": "J7B",
+      "priority": "optional",
+      "status": "provisional"
+    },
+    {
+      "id": "G08",
+      "date": "2027-01-07",
+      "start": "11:15",
+      "end": "11:55",
+      "court": "B",
+      "category": "U13",
+      "home": "AU13",
+      "away": "J13B",
+      "priority": "conditional",
+      "status": "provisional"
+    },
+    {
+      "id": "G09",
+      "date": "2027-01-08",
+      "start": "10:15",
+      "end": "10:55",
+      "court": "A",
+      "category": "U14",
+      "home": "GU14",
+      "away": "J8A",
+      "priority": "core",
+      "status": "provisional"
+    }
+  ],
+  "format": {
+    "quarters": 4,
+    "minutesPerQuarter": 6,
+    "minimumRecoveryMinutes": 20,
+    "maxGamesPerTeamPerDay": 2,
+    "maxPlayerGameMinutesPerDay": 36,
+    "minimumAvailablePlayersForTwoGames": 8,
+    "slotMinutes": 40
+  },
+  "u11": {
+    "status": "conditional",
+    "requiresSuitableHoop": true,
+    "confirmedSlot": null
+  }
+}
