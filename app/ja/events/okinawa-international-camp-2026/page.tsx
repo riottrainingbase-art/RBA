@@ -33,7 +33,7 @@ export default function Page() {
     </section>
     <OkinawaCampGrowthPanel placement="event" />
     <section className={styles.section} id="family-guide"><p className={styles.label}>FOR FAMILIES / 日本語・ENGLISH・繁體中文・한국어</p><h2>宿泊・食事・送迎。参加前の疑問を、一つのガイドに。</h2><p>糸満青少年の家の体育館利用は正式に許可されています。兄弟の部屋、保護者の同行、言語のサポート、アレルギー、空港からの移動など、ご家族が参加を考えるときに知りたいことをまとめました。</p><a className={styles.primary} href="/okinawa-family-guide-2026.html">保護者ガイドを読む / Family guide →</a><p><a href="/okinawa-international-guide-2026.html">海外から参加するご家族へ / English・繁體中文・한국어 →</a></p><p className={styles.small}>ご相談だけでも歓迎します。最初は選手の年齢・人数、出発地、宿泊希望、同行保護者の人数をお知らせください。</p></section>
-    <section className={styles.section} id="cancellation"><h2>キャンセル・中止・返金について</h2><p>申込直後から一律20％を差し引く規定や、20日前以降は一律返金しない規定は設けていません。主催者都合・不可抗力による開催前の中止は参加費を全額返金します。開始後の一部中止は未提供分を返金します。最終確定前の辞退・最終条件への不同意は全額返金します。最終確定後の参加者都合の取消は共通規定（開催8日前まで100％、7〜4日前50％、3日前〜当日・無断欠席は原則返金なし。宿泊等の返金不能な外部実費の取扱いは同規定）に従います。</p><a className={styles.primary} href="/ja/cancellation">キャンセル・返金規定を読む →</a><p><a href="/ja/legal">特定商取引法に基づく表記</a>　<a href="/ja/privacy">プライバシーポリシー</a></p><p>スタッフ配置と保険の詳細は確認後にご案内します。施設の賠償責任保険と、選手のけがに備える傷害保険は補償内容が異なります。</p></section>
+    <section className={styles.section} id="cancellation"><h2>キャンセル・中止・返金について</h2><p>申込直後から一律20％を差し引く規定や、20日前以降は一律返金しない規定は設けていません。</p><ul><li>主催者都合・不可抗力による中止：開催前の中止は参加費を全額返金します。開始後の一部中止は未提供分を返金します。</li><li>最終確定前：辞退・最終条件への不同意は全額返金します。</li><li>最終確定後：参加者都合の取消は共通規定に従います（開催8日前まで100％、7〜4日前50％、3日前〜当日・無断欠席は原則返金なし。宿泊等の返金不能な外部実費の取扱いは同規定）。</li></ul><a className={styles.primary} href="/ja/cancellation">キャンセル・返金規定を読む →</a><p><a href="/ja/legal">特定商取引法に基づく表記</a>　<a href="/ja/privacy">プライバシーポリシー</a></p><p>施設の賠償責任保険と、選手のけがに備える傷害保険は補償内容が異なります。</p></section>
     <section className={styles.section} id="after-school" aria-labelledby="after-school-heading">
       <p className={styles.label}>LOCAL / AFTER SCHOOL</p>
       <h2 id="after-school-heading">学校が終わってから、1日だけでも。</h2>
@@ -92,7 +92,7 @@ export default function Page() {
     </div><h3>RBA 1対1チャンピオンシップ</h3><p>初日の予選、2日目の順位リーグ・決勝を予定。同じくらいのレベルの選手と対戦する機会をつくり、3日目の閉会時に表彰する計画です。進行は人数・施設利用時間に合わせて調整します。</p></section>
     <section className={styles.section} id="schedule" aria-labelledby="schedule-heading">
       <p className={styles.label}>3-DAY SCHEDULE / 日本時間</p><h2 id="schedule-heading">3日間の詳細スケジュール（予定）</h2>
-      <div className={scheduleStyles.notice}><strong>12月24日も練習を実施します（施設確認済み）。</strong><p>体育館を利用できる時間に合わせて、集合・解散や食事の時間を調整しています。最終日は練習と交流ゲームを実施します。15:00まで活動、15:30解散を目安に調整しています。昼食や退室後の荷物の保管などの詳細は、決まり次第お知らせします。航空券や送迎の手配・変更は、集合・解散時間と施設の正式受入条件の確定後にお願いいたします。返金不可の航空券を先に予約しないでください。</p></div>
+      <div className={scheduleStyles.notice}><strong>12月24日も練習を実施します（施設確認済み）。</strong><p>体育館を利用できる時間に合わせて、集合・解散や食事の時間を調整しています。最終日は練習と交流ゲームを実施します。15:00まで活動、15:30解散を目安に調整しています。昼食や退室後の荷物の保管などの詳細は、決まり次第お知らせします。航空券や送迎の手配・変更は、集合・解散時間と施設の正式受入条件の確定後にお願いいたします。集合・解散時刻が確定するまで、変更できない航空券のご予約はお控えください。</p></div>
       {[
         { date: "12月22日（火）", theme: "CONNECT｜出会い、基礎をつくる", note: "午前中に受付とオリエンテーションを行い、午後からコートでの活動を始める予定です。体育館の利用時間は14:00〜18:00で調整しています。", rows: [
           ["9:00〜11:00", "受付・健康確認（予定）"], ["11:00〜12:00", "オリエンテーション・仲間との顔合わせ"], ["12:00〜14:00", "昼食・休憩・練習の準備（食事の時間・手配は調整中）"], ["14:00〜15:15", "体の動かし方・ボールの扱い方・ゴール近くでのシュート練習"], ["15:15〜15:30", "休憩・給水"], ["15:30〜16:30", "1対1の練習・チャンピオンシップ予選"], ["16:30〜17:30", "チームに分かれて、少人数でのゲーム"], ["17:30〜18:00", "振り返り・片付け・通いで参加する選手のお迎え（予定）"], ["活動終了後", "宿泊参加者：夕食・入浴・交流・就寝準備（施設の生活時間に合わせて調整）"]
@@ -108,8 +108,8 @@ export default function Page() {
       <aside className={scheduleStyles.prizes}><p className={styles.label}>PARTNER SUPPORT</p><h3>スポンサーの皆さまからの景品も準備中です</h3><p>子どもたちの挑戦を応援してくださるスポンサーの皆さまと、景品の準備を進めています。どんな景品が届くか、誰にどのようにお渡しするかなど、詳しい内容は決まり次第、このページでお知らせします。</p></aside>
     </section>
     <section className={styles.section} id="entry"><p className={styles.label}>PRICING / USD</p><h2>海外参加者向け料金とお申し込み</h2><p>以下は海外からの参加者向け料金です。日本国内の参加者は、上の日本円プランから申込・決済へお進みください。</p><dl className={styles.facts}>
-      <div><dt>宿泊・食事付き</dt><dd>通常<strong>450米ドル／1名</strong>（現在は早割<strong>360米ドル／1名</strong>を適用中）<br/>2名同時申込：<strong>324米ドル／1名</strong></dd></div>
-      <div><dt>宿泊なし</dt><dd>通常<strong>300米ドル／1名</strong>（現在は早割<strong>240米ドル／1名</strong>を適用中）<br/>2名同時申込：<strong>216米ドル／1名</strong></dd></div>
+      <div><dt>宿泊・食事付き</dt><dd>通常<strong>US$450／1名</strong>（早割<strong>US$360</strong>）<br/>2名同時申込：<strong>US$324／1名</strong></dd></div>
+      <div><dt>宿泊なし</dt><dd>通常<strong>US$300／1名</strong>（早割<strong>US$240</strong>）<br/>2名同時申込：<strong>US$216／1名</strong></dd></div>
       <div><dt>オンライン受付期限</dt><dd>2026年12月22日9:00（日本時間）。適用条件・最終金額は申込画面でご確認ください。</dd></div>
       <div><dt>別途・要確認</dt><dd>航空券は別途手配。空港送迎の時間・条件・費用、宿泊なしプランの食事の扱いは、お支払い前にご確認ください。</dd></div>
     </dl><p>海外向け料金は米ドル建てです。日本円の定額料金ではありません。</p>

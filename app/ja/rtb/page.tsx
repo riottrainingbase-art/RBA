@@ -25,10 +25,10 @@ const services = [
 ] as const;
 
 const methods = [
-  ["ASSESS","把握する","現在の運動経験、練習量、目標、利用できる設備を確認する。"],
-  ["DEVELOP","積み上げる","動作を習得し、個人に合う負荷から段階的に強度を高める。"],
-  ["TRANSFER","競技を考える","加速・減速・着地など、バスケットボールで必要な力発揮を意識する。"],
-  ["REVIEW","見直す","実施状況と測定結果から次の計画を調整する。"],
+  ["ASSESS","把握する","いまの運動経験や練習量、目標、使える設備を聞きます。"],
+  ["DEVELOP","積み上げる","動作を身につけ、自分に合う負荷から少しずつ強度を上げていきます。"],
+  ["TRANSFER","競技を考える","加速・減速・着地など、バスケットボールで必要な力の出し方を練習します。"],
+  ["REVIEW","見直す","実施状況と測定結果を見て、次の計画を組み直します。"],
 ];
 const evidence = [
   {title:"育成年代のレジスタンストレーニング",text:"年齢だけでなく成長・運動経験・技術習熟度を考慮し、適切な監督の下で負荷を段階的に調整します。",reference:"NSCA · Youth Resistance Training / Long-Term Athletic Development",href:"https://www.nsca.com/about-us/position-statements/"},
@@ -46,8 +46,8 @@ const faq = [
   ["予約変更・休会はできますか？","契約・予約の条件に沿って個別にご案内します。変更の希望はRTB受付へお知らせください。"],
   ["未成年でも利用できますか？","保護者の同意を確認し、年齢・運動経験・安全な実施環境に合わせて指導します。"],
   ["すぐにジャンプ力が上がりますか？","特定の数値や期間での成果を保証することはできません。成長、練習量、運動経験、測定誤差を考慮して長期的に評価します。"],
-  ["オンラインでは動画教材だけが届くのですか？","オンラインは相談受付段階です。指導者による評価、負荷調整、フィードバックの範囲を契約前に明示し、動画教材だけで代替できない内容を区別します。"],
-  ["怪我や痛みがある場合は？","医療行為や診断は行いません。痛みや負傷、運動制限がある場合は医療機関に相談し、必要に応じて運動の可否を確認してください。"],
+  ["オンラインでは動画教材だけが届くのですか？","オンラインはまだ相談の受付だけです。動画だけでは代われない部分は、契約前にきちんとお伝えします。"],
+  ["けがや痛みがある場合は？","医療行為や診断は行いません。痛みや負傷、運動制限がある場合は医療機関に相談し、必要に応じて運動の可否を確認してください。"],
 ];
 
 export default function RTBPage() {
@@ -110,7 +110,7 @@ export default function RTBPage() {
         <div className={styles.sectionHead}><p className={styles.eyebrow}>04 / PRICING &amp; RESERVATIONS</p><h2>まずは、今の自分を知る。</h2><p>初めての方は、無料相談または身体の状態を確認するMOVE CHECK 90から。入会を前提にした相談ではありません。</p></div>
         <div className={styles.priceGrid}>
           <article><p className={styles.eyebrow}>INTRO 15</p><h3>無料相談・施設見学</h3><p className={styles.amount}>無料<span> / 15分</span></p><p>目的、運動経験、希望する通い方を確認します。</p><a className={styles.dark} href={individual} data-growth-id="rtb-price-intro">無料相談を予約 ↗</a></article>
-          <article><p className={styles.eyebrow}>MOVE CHECK 90</p><h3>初回評価・個別トレーニング</h3><p className={styles.amount}>¥11,000<span> / 90分・税込</span></p><p>今の状態を把握し、今後のトレーニング方針を整理します。医療診断ではありません。</p><a className={styles.dark} href={moveCheck} data-growth-id="rtb-price-movecheck">希望日時を送る ↗</a></article>
+          <article><p className={styles.eyebrow}>MOVE CHECK 90</p><h3>初回評価・個別トレーニング</h3><p className={styles.amount}>11,000円<span> / 90分・税込</span></p><p>今の状態を把握し、今後のトレーニング方針を整理します。医療診断ではありません。</p><a className={styles.dark} href={moveCheck} data-growth-id="rtb-price-movecheck">希望日時を送る ↗</a></article>
           <article><p className={styles.eyebrow}>PERSONAL / TEAM</p><h3>継続指導・チームS&amp;C</h3><p className={styles.amount}>個別見積</p><p>頻度・指導時間・人数・提供形式に合わせて、総額と契約条件をご案内します。</p><a className={styles.dark} href={team} data-growth-id="rtb-price-team">チーム指導を相談 ↗</a><a className={styles.textLink} href={individual}>個人の継続指導を相談 ↗</a></article>
         </div>
         <div className={styles.offerOverview}><p className={styles.eyebrow}>TRAINING &amp; MEMBERSHIP</p><h3>継続指導の料金・内容</h3><p>育成年代、マンツーマン、遠隔指導、チーム支援。料金は正式価格を表示し、ご契約前に内容・受入枠を確認します。</p><div className={styles.offerLinks}>{rtbGroups.filter(g=>g.id!=="assessment").map(g=>{const p=rtbOffers.find(o=>o.group===g.id&&o.focus);return p?<Link key={g.id} href={"/ja/rtb/pricing#"+g.id}><span><small>{g.english}</small><strong>{g.title}</strong></span><span>{rtbOfferPrice(p)}<small>詳しい料金 ↗</small></span></Link>:null;})}</div></div><div className={styles.bookingLinks}><Link className={styles.dark} href="/ja/rtb/pricing">料金プランを比較 ↗</Link><Link className={styles.dark} href="/ja/rtb/reserve">すべての予約・申込 ↗</Link><Link className={styles.textLink} href="/ja/rtb/membership">月額メンバーシップ ↗</Link><Link className={styles.textLink} href="/ja/rtb/payment">お支払いについて ↗</Link></div><div className={styles.payment}><p className={styles.eyebrow}>BOOKING &amp; PAYMENT</p><h3>ご予約からお支払いまで。</h3><ol><li><strong>希望日時・内容を送信</strong><p>無料で希望をお知らせください。</p></li><li><strong>内容・料金を確認</strong><p>担当者・予約枠・キャンセル条件・総額を確認します。</p></li><li><strong>予約確定・お支払い</strong><p>予約日時・担当者・契約条件の確認後、個別にご案内する方法でお支払いください。</p></li><li><strong>トレーニング開始</strong><p>実施内容と次の目標を共有します。</p></li></ol><p className={styles.note}>新規オンライン決済・月額プランは準備中です。申込フォーム送信だけで課金されることはありません。RBAの既存決済リンクは使用しません。</p></div>

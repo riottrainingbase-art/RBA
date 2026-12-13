@@ -6,7 +6,7 @@ export const dynamic = "force-dynamic";
 
 const path = "/ja/events/kagoshima-clinic-2026-11-29";
 const title = "11/29 BASTET × RBA 鹿児島クリニック｜錦江湾高校体育館";
-const description = "2026年11月29日（日）、錦江湾高校体育館で開催。小・中・高校生（男女）対象。午前9:30〜12:00／午後13:00〜15:30。通し4,000円・1部のみ3,000円。新規受付は終了しました。既にお支払い済みの方は再決済不要です。";
+const description = "2026年11月29日（日）、錦江湾高校体育館で開催。小・中・高校生（男女）対象。午前9:30〜12:00／午後13:00〜15:30。通し4,000円・1部のみ3,000円。新規受付は終了しました。お支払い済みの方は、そのままお越しください。";
 export const metadata: Metadata = {
   title, description,
   alternates: { canonical: `https://riotbasketballacademy.com${path}` },

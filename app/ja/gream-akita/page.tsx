@@ -28,8 +28,8 @@ export default function Page(){return <GreamRegionalPage
   {label:"活動エリア",value:"大仙・仙北・美郷"},
   {label:"ヘッドコーチ",value:"高橋 雄作"},
   {label:"RBAアドバイザー",value:"西尾 優人"},
-  {label:"練習会場・曜日",value:"要確認"},
-  {label:"募集・料金・登録条件",value:"正式案内時に確認"}
+  {label:"練習会場・曜日",value:"まだ決まっていません"},
+  {label:"募集・料金・登録条件",value:"まだ決まっていません"}
  ]}
  actions={[{label:"秋田の練習体験を申し込む",href:trialFormUrl,primary:true},{label:"年間計画・遠征費を見る",href:"#annual-plan-2027"},{label:"活動について問い合わせる",href:"/ja/contact"},{label:"企業・お店としてDSM GREAMを支える",href:"/ja/gream/support"},{label:"GREAM全国のチームを見る",href:"/ja/gream"}]}
  focuses={[
@@ -39,8 +39,8 @@ export default function Page(){return <GreamRegionalPage
   {en:"DEVELOPMENT",ja:"次へつなぐ",description:"U15年代の成長とその先の競技環境を考える。"}
  ]}
  faqs={[
-  {question:"DSM GREAMはRBA直営のチームですか？",answer:"RBAはDSMとの育成連携を行います。地域の登録・運営・協賛契約の主体は確認中で、RBA直営と断定するものではありません。"},
-  {question:"どこで、いつ練習しますか？",answer:"正式な会場・曜日・時間は要確認です。現地の確定情報が整ってから公開します。"},
+  {question:"DSM GREAMはRBA直営のチームですか？",answer:"RBAが直接運営するチームではありません。地域のクラブと連携しています。地域の登録・運営・協賛契約の主体は確認中です。"},
+  {question:"どこで、いつ練習しますか？",answer:"正式な会場・曜日・時間はまだ決まっていません。決まり次第公開します。"},
   {question:"月会費はいくらですか？",answer:"秋田の会費は未確認です。仙台の会費を秋田に当てはめず、決定した金額と支払手順を別途ご案内します。"},
   {question:"体験・入団の申し込みはできますか？",answer:"練習体験は、保護者の方から秋田専用フォームでお申し込みいただけます。送信後に日程や参加条件をご案内します。"},
   {question:"チーム登録や大会参加は決まっていますか？",answer:"2026年度の秋田県U15選手権大会の結果は、このページの大会結果をご覧ください。2027年度の参加候補は年間活動計画でご覧いただけます。"}

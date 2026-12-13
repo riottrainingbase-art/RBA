@@ -31,7 +31,7 @@ const sample = [
   ["10–25", "FUNDAMENTALS IN CONTEXT", "技術を単独で反復せず、見る・判断する条件を加えて行う。"],
   ["25–45", "SMALL-SIDED GAME", "2on2・3on3でスペース、数的優位、タイミングを経験する。"],
   ["45–65", "TEAM CONCEPT", "その日のテーマを5on5やチーム状況へつなげる。"],
-  ["65–80", "COMPETE", "制約を減らし、実際のゲームに近い中で選手自身に解決させる。"],
+  ["65–80", "COMPETE", "制約を減らし、実際のゲームに近い中で選手自身に考えさせます。"],
   ["80–90", "REFLECT", "何が見えたか、何を選んだか、次に何を試すかを整理する。"],
 ] as const;
 
@@ -41,7 +41,7 @@ export default function Page(){
       <a className="back-link" href="/ja">← RBA</a>
       <p className="section-index">RBA TEAM TRAINING</p>
       <h1>練習を、<br/>選手の学びが残る時間に。</h1>
-      <p>TEAM TRAININGは、メニューを並べるための機能ではありません。何を見て、どう判断し、どんなプレーを試し、次の練習へ何を残すかまでを一つの流れで設計します。</p>
+      <p>TEAM TRAININGは、練習メニューの一覧ではありません。何を見て、どう判断し、どんなプレーを試し、次の練習へ何を残すかまでを一つの流れで設計します。</p>
       <div className="closing-actions">
         <a className="button button-orange" href="/ja/minibasket-support">ミニバス育成支援を見る<ArrowRight size={17}/></a>
         <a className="button button-dark" href="/ja/team-visit-clinic">訪問トレーニングを見る<ArrowRight size={17}/></a>
