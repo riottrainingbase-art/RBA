@@ -1,7 +1,6 @@
 import type {Metadata} from "next";
-import {notFound,redirect} from "next/navigation";
 import Link from "next/link";
-import {createClient} from "@/lib/supabase/server";
+import {requireCommandCenterOwner} from "@/lib/command-center-owner";
 import {eventCatalog} from "@/lib/command-center";
 import {loadCommandCenter} from "@/lib/command-center-server";
 import {formKindLabels} from "@/lib/command-center-operations";
@@ -13,16 +12,7 @@ const money=(amount:number,currency:string)=>{
 };
 const jst=(iso:string)=>new Date(iso).toLocaleString("ja-JP",{timeZone:"Asia/Tokyo"});
 export default async function Page(){
- // Fail closed: verified session, existing server-side role, and explicit owner UUID. Never use user-editable claims.
- if(process.env.RBA_COMMAND_CENTER_ENABLED!=="true")notFound();
- const owner=process.env.RBA_COMMAND_CENTER_OWNER_UUID;
- if(!owner||!/^[0-9a-f-]{36}$/i.test(owner))notFound();
- const supabase=await createClient();
- const {data:{user},error}=await supabase.auth.getUser();
- if(error||!user)redirect("/ja/my-homecourt/login?next=%2Fja%2Fmy-homecourt%2Fapp%2Fcommand-center");
- if(user.id!==owner)notFound();
- const {data:profile,error:roleError}=await supabase.from("profiles").select("role").eq("id",user.id).maybeSingle();
- if(roleError||profile?.role!=="admin")notFound();
+ await requireCommandCenterOwner("/ja/my-homecourt/app/command-center");
  const snapshot=await loadCommandCenter();
  const groups=snapshot.result?.groups||[];
  const currencies=[...new Set(groups.map(g=>g.currency))];

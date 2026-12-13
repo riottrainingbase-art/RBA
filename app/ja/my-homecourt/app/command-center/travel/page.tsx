@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import { notFound, redirect } from "next/navigation";
 import Link from "next/link";
-import { createClient } from "@/lib/supabase/server";
+import {requireCommandCenterOwner} from "@/lib/command-center-owner";
 import { readClinicTravel, readClinicTravelEventSource } from "@/lib/command-center-sources";
 
 export const dynamic = "force-dynamic";
@@ -21,16 +20,7 @@ function LegDetails({leg}:{leg:Leg|null}){
 const statusText=(s:string)=>s==="hold"?"保留":s==="conflict"?"時間不足・衝突":s==="estimated"?"参考値あり":"要確認";
 const statusColor=(s:string)=>s==="hold"||s==="conflict"?"border-red-300 bg-red-50 text-red-900":"border-neutral-300 bg-white text-neutral-800";
 export default async function Page(){
- // Same fail-closed identity checks as the existing owner-only Command Center.
- if(process.env.RBA_COMMAND_CENTER_ENABLED!=="true")notFound();
- const owner=process.env.RBA_COMMAND_CENTER_OWNER_UUID;
- if(!owner||!/^[0-9a-f-]{36}$/i.test(owner))notFound();
- const supabase=await createClient();
- const {data:{user},error}=await supabase.auth.getUser();
- if(error||!user)redirect("/ja/my-homecourt/login?next=%2Fja%2Fmy-homecourt%2Fapp%2Fcommand-center%2Ftravel");
- if(user.id!==owner)notFound();
- const {data:profile,error:roleError}=await supabase.from("profiles").select("role").eq("id",user.id).maybeSingle();
- if(roleError||profile?.role!=="admin")notFound();
+ await requireCommandCenterOwner("/ja/my-homecourt/app/command-center/travel");
  const report=await readClinicTravel(await readClinicTravelEventSource());
  const label=(id:string|null)=>id?(report.placeLabels[id]??id):"未確認";
  const formLabel=(id:string)=>id==="262648437888073"?"開催相談":id==="263223566035050"?"RIZEHOPE国内チーム":"千葉育成リーグ";
