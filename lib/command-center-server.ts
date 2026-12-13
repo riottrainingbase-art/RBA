@@ -4,6 +4,7 @@ import Stripe from "stripe";
 import {reconcile,metadataEvent,canonicalEvent,type Payment,type LedgerRef} from "./command-center";
 import {readJotform,readManagement} from "./command-center-sources";
 import {sourceStates} from "./command-center-operations";
+import {aggregateHostedLinks,hostedEvents,type LinkEvidence} from "./command-center-payment-gates";
 export const sourceSpecs=[
  {table:"clinic_registrations",key:"id",event:"unify-okinawa-2026",select:"id,event_slug,checkout_session_id,paid_at,status",filter:["event_slug","okinawa-clinic-2026-12-21"],pairs:[["checkout_session_id",null,"paid_at"]]},
  {table:"okinawa_camp_bookings",key:"checkout_session_id",event:"okinawa-camp-2026",select:"checkout_session_id,payment_intent_id,paid_at,booking_status",pairs:[["checkout_session_id","payment_intent_id","paid_at"]]},
@@ -84,10 +85,37 @@ async function readOutsideCheckout(checkouts:Payment[]){
  }catch{/* partial data not returned */}
  return null;
 }
+/** Separate GET-only configuration evidence. Never return link URLs, metadata, or application identifiers. */
+async function readHostedLinks(){
+ const key=process.env.RBA_COMMAND_CENTER_STRIPE_READ_KEY;
+ if(!key||!/^rk_live_/.test(key))return null;
+ try{
+  const response=await fetch("https://api.stripe.com/v1/account",{headers:{Authorization:"Bearer "+key},cache:"no-store",signal:AbortSignal.timeout(5000)});
+  if(!response.ok||(await response.json() as {id?:string}).id!==miyagiAccount)return null;
+  const stripe=new Stripe(key,{timeout:10000,maxNetworkRetries:0});
+  const rows:LinkEvidence[]=[];const seen=new Set<string>();let cursor:string|undefined;
+  for(let i=0;i<20;i++){
+   const page=await stripe.paymentLinks.list({limit:100,expand:["data.line_items"],...(cursor?{starting_after:cursor}:{})});
+   for(const l of page.data){
+    if(seen.has(l.id))return null;seen.add(l.id);
+    const m=l.metadata||{};
+    if(!(hostedEvents as readonly string[]).includes(m.event))continue;
+    const lines=l.line_items;const complete=!!lines&&!lines.has_more;
+    const line=complete&&lines.data.length===1?lines.data[0]:null;
+    const quota=l.restrictions?.completed_sessions;
+    rows.push({event:m.event,plan:m.plan||"",form:m.application_form||m.form_id||"",audience:m.audience||"",stage:m.stage||"",tier:m.tier||"",active:l.active,live:l.livemode,limit:quota?.limit??null,count:quota?.count??null,required:l.custom_fields.filter(f=>!f.optional).map(f=>f.key),amount:line?.price?.unit_amount??null,currency:line?.price?.currency??null,quantity:line?.quantity??null,oneTime:line?.price?.type==="one_time",taxInclusive:line?.price?.tax_behavior==="inclusive",complete});
+   }
+   if(!page.has_more)return {count:seen.size,groups:aggregateHostedLinks(rows,Date.now()),completedAt:new Date().toISOString()};
+   const next=page.data.at(-1)?.id;if(!next||next===cursor)return null;cursor=next;
+  }
+ }catch{/* no partial or private provider data */}
+ return null;
+}
+
 export async function loadCommandCenter(){
  if(process.env.RBA_COMMAND_CENTER_ENABLED!=="true")throw Error("command_center_disabled");
  const startedAt=new Date().toISOString();
- const [stripe,db,jotform,management]=await Promise.all([readStripe().then(rows=>({rows,ok:true as const})).catch(()=>({rows:[],ok:false as const})),readLedgers(),readJotform(),readManagement()]);
+ const [stripe,db,jotform,management,hostedLinks]=await Promise.all([readStripe().then(rows=>({rows,ok:true as const})).catch(()=>({rows:[],ok:false as const})),readLedgers(),readJotform(),readManagement(),readHostedLinks()]);
  const outsideCheckout=stripe.ok?await readOutsideCheckout(stripe.rows):null;
- return {jotform,management,outsideCheckout,startedAt,finishedAt:new Date().toISOString(),stripeOK:stripe.ok,sources:db.sources,checked:stripe.ok?stripe.rows.length:null,result:stripe.ok?reconcile(stripe.rows,db.refs,db.available):null};
+ return {jotform,management,outsideCheckout,hostedLinks,startedAt,finishedAt:new Date().toISOString(),stripeOK:stripe.ok,sources:db.sources,checked:stripe.ok?stripe.rows.length:null,result:stripe.ok?reconcile(stripe.rows,db.refs,db.available):null};
 }
