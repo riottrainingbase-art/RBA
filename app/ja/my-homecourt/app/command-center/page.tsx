@@ -1,7 +1,6 @@
 import type {Metadata} from "next";
-import {notFound,redirect} from "next/navigation";
 import Link from "next/link";
-import {createClient} from "@/lib/supabase/server";
+import {requireCommandCenterOwner} from "@/lib/command-center-owner";
 import {eventCatalog} from "@/lib/command-center";
 import {loadCommandCenter} from "@/lib/command-center-server";
 import {formKindLabels} from "@/lib/command-center-operations";
@@ -13,16 +12,7 @@ const money=(amount:number,currency:string)=>{
 };
 const jst=(iso:string)=>new Date(iso).toLocaleString("ja-JP",{timeZone:"Asia/Tokyo"});
 export default async function Page(){
- // Fail closed: verified session, existing server-side role, and explicit owner UUID. Never use user-editable claims.
- if(process.env.RBA_COMMAND_CENTER_ENABLED!=="true")notFound();
- const owner=process.env.RBA_COMMAND_CENTER_OWNER_UUID;
- if(!owner||!/^[0-9a-f-]{36}$/i.test(owner))notFound();
- const supabase=await createClient();
- const {data:{user},error}=await supabase.auth.getUser();
- if(error||!user)redirect("/ja/my-homecourt/login?next=%2Fja%2Fmy-homecourt%2Fapp%2Fcommand-center");
- if(user.id!==owner)notFound();
- const {data:profile,error:roleError}=await supabase.from("profiles").select("role").eq("id",user.id).maybeSingle();
- if(roleError||profile?.role!=="admin")notFound();
+ await requireCommandCenterOwner("/ja/my-homecourt/app/command-center");
  const snapshot=await loadCommandCenter();
  const groups=snapshot.result?.groups||[];
  const currencies=[...new Set(groups.map(g=>g.currency))];
@@ -41,10 +31,13 @@ export default async function Page(){
  <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(220px,1fr))",gap:12}}>
  {snapshot.stripeOK?currencies.map(currency=>{const rs=groups.filter(g=>g.currency===currency);return <article key={currency} style={{border:"1px solid #ccc",padding:18}}><small>{currency.toUpperCase()} 検証済み受領</small><h2>{money(rs.reduce((n,g)=>n+g.gross,0),currency)}</h2><p>返金 {money(rs.reduce((n,g)=>n+g.refund,0),currency)} ／ 純受領 {money(rs.reduce((n,g)=>n+g.net,0),currency)}</p><p>異議申立て {rs.reduce((n,g)=>n+g.disputed,0)}件（純受領とは別管理）</p></article>}):<p>未確認</p>}
  </div><p>Checkout取得数：{snapshot.checked??"未確認"} ／ 分類外・検証例外：{snapshot.stripeOK?unknown:"未確認"}</p></section>
- <section style={{marginTop:30}}><h2>イベント別｜申込と決済を混同しない</h2><p>台帳ID一致は参加確定ではありません。未反映や片側参照は例外として扱い、再請求・残席確定をしません。</p>
- <div style={{overflowX:"auto"}}><table style={{width:"100%",borderCollapse:"collapse",minWidth:850}}><thead><tr>{["イベント","通貨","成功決済","総受領","返金","台帳ID一致","未一致","DB取得不明"].map(h=><th key={h} style={{textAlign:"left",padding:12,background:"#eee"}}>{h}</th>)}</tr></thead><tbody>
- {eventCatalog.flatMap(e=>{const rows=groups.filter(g=>g.event===e.key);return (rows.length?rows:[null]).map(g=><tr key={e.key+"-"+(g?.currency??"none")} style={{borderBottom:"1px solid #ddd"}}><td style={{padding:12}}><strong>{e.label}</strong><br/><small>{e.date}</small></td><td>{g?.currency.toUpperCase()??"—"}</td><td>{g?.count??(snapshot.stripeOK?"検証済みの該当決済なし":"未確認")}</td><td>{g?money(g.gross,g.currency):"—"}</td><td>{g?money(g.refund,g.currency):"—"}</td><td>{g?.dbIdMatched??"—"}</td><td>{g?.unmatched??"—"}</td><td>{g?.dbUnknown??"—"}</td></tr>);})}
+ <section style={{marginTop:30}}><h2>イベント別｜申込と決済を混同しない</h2><p>台帳ID一致は参加確定ではありません。未反映や片側参照は例外として扱い、再請求・残席確定をしません。各状態の返金控除後金額を表示し、既受領の未反映額と請求可能未収を混同しません。異議申立額は純受領の内数であり加算しません。</p>
+ <div style={{overflowX:"auto"}}><table style={{width:"100%",borderCollapse:"collapse",minWidth:1120}}><thead><tr>{["イベント","通貨","成功決済","総受領","返金","台帳ID一致（件／純受領）","未一致（件／純受領）","DB取得不明（件／純受領）","異議申立（純受領の内数）"].map(h=><th key={h} style={{textAlign:"left",padding:12,background:"#eee"}}>{h}</th>)}</tr></thead><tbody>
+ {eventCatalog.flatMap(e=>{const rows=groups.filter(g=>g.event===e.key);return (rows.length?rows:[null]).map(g=><tr key={e.key+"-"+(g?.currency??"none")} style={{borderBottom:"1px solid #ddd"}}><td style={{padding:12}}><strong>{e.label}</strong><br/><small>{e.date}</small></td><td>{g?.currency.toUpperCase()??"—"}</td><td>{g?.count??(snapshot.stripeOK?"検証済みの該当決済なし":"未確認")}</td><td>{g?money(g.gross,g.currency):"—"}</td><td>{g?money(g.refund,g.currency):"—"}</td><td>{g?`${g.dbIdMatched}件 ／ ${money(g.dbMatchedNet,g.currency)}`:"—"}</td><td>{g?`${g.unmatched}件 ／ ${money(g.unmatchedNet,g.currency)}`:"—"}</td><td>{g?`${g.dbUnknown}件 ／ ${money(g.dbUnknownNet,g.currency)}`:"—"}</td><td>{g?`${g.disputed}件 ／ ${money(g.disputedNet,g.currency)}`:"—"}</td></tr>);})}
  </tbody></table></div></section>
+ <section style={{marginTop:30}}><h2>既存決済リンク｜価格・必須項目・上限</h2><p>Stripe本番の全リンク一覧と明細の取得範囲を検査します。リンク別完了数は参加人数ではなく、複合プラン・海外・個別条件を含むため全体残席にも換算しません。受付原本、規約、返金・異議、他経路、共通定員、署名Webhookを別途確認するまで、この表示は請求・公開の許可になりません。</p>
+ {snapshot.hostedLinks===null?<p role="alert">リンク取得未確認。新規案内可否は判断できません。</p>:<><small>Stripe全リンク：{snapshot.hostedLinks.count}件 ／ 取得：{jst(snapshot.hostedLinks.completedAt)} JST</small><div style={{overflowX:"auto"}}><table style={{minWidth:760,width:"100%",borderCollapse:"collapse"}}><thead><tr>{["経路","リンク数／有効数","価格明細（税込）","リンク上限／完了数","確認事項"].map(h=><th key={h} style={{padding:10,background:"#eee",textAlign:"left"}}>{h}</th>)}</tr></thead><tbody>{snapshot.hostedLinks.groups.map(g=><tr key={g.group} style={{borderBottom:"1px solid #ddd"}}><td style={{padding:10}}>{g.group}</td><td>{g.links} ／ {g.active}</td><td>{g.amounts.length?g.amounts.map(a=>jpy(a)).join(" ／ "):"未確認"}</td><td>{g.limit??"未確認"} ／ {g.completed??"未確認"}</td><td>{Object.keys(g.issues).length?Object.entries(g.issues).map(([s,n])=>s+"（"+n+"）").join(" ／ "):"設定上の検出事項なし・個別審査は別"}</td></tr>)}</tbody></table></div></>}
+ </section>
  <section style={{marginTop:30}}><h2>受付・審査・未決済の確認</h2><p>各経路の回答や登録行は、参加者数ではありません。複数フォームや旧経路を加算せず、正式受付と希望を区別します。未決済行は請求可能な未収額とは異なります。</p>
  <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(275px,1fr))",gap:12}}>
  {eventCatalog.map(e=>{const forms=snapshot.jotform.forms.filter(f=>f.event===e.key);const sources=snapshot.sources.filter(s=>s.event===e.key);return <article key={e.key} style={{border:"1px solid #ddd",padding:16}}><strong>{e.label}</strong><p><small>{e.date}</small></p>
