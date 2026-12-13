@@ -18,7 +18,7 @@ const afterSchoolContact = "https://form.jotform.com/263095015591053";
 const overseasEmail = "mailto:hi@spartans.com.tw?subject=Okinawa%20Camp%202026";
 export const metadata: Metadata = {
   title: { absolute: "沖縄国際ユースバスケットボールキャンプ｜2026年12月22〜24日｜RBA" },
-  description: "沖縄で世界の仲間と練習・ゲーム・共同生活。糸満青少年の家での開催は施設側の了承を得ています（RBA確認）。宿泊手続き・体育館の時間・集合解散時刻は調整中。沖縄県民割引：通い27,500円・宿泊39,600円（税込）。料金・早割・日程・申込方法と、送迎やスタッフの調整状況をご案内します。",
+  description: "沖縄で世界の仲間と練習・ゲーム・共同生活。糸満青少年の家の体育館利用は、提出した計画のとおり施設から正式に許可されています（許可書はチェックイン時に交付）。宿泊手続き・集合解散時刻は調整中。沖縄県民割引：通い27,500円・宿泊39,600円（税込）。料金・早割・日程・申込方法と、送迎やスタッフの調整状況をご案内します。",
   alternates: { canonical: "https://riotbasketballacademy.com/ja/events/okinawa-international-camp-2026" },
 };
 
@@ -32,7 +32,7 @@ export default function Page() {
       <aside className={styles.card}><Image src="/rba-logo-original.jpg" alt="Riot Basketball Academy 公式ロゴ" width={102} height={157}/><h2>糸満青少年の家</h2><p>{OKINAWA_CAMP_LOGISTICS_COPY.ja.summary}</p><p><strong>{OKINAWA_CAMP_LOGISTICS_COPY.ja.status}</strong><br/>{OKINAWA_CAMP_LOGISTICS.address}</p><p>{OKINAWA_CAMP_LOGISTICS_COPY.ja.departure}</p><a href="https://www.itoman.nikkei.okinawa/" target="_blank" rel="noopener noreferrer">施設の公式サイト ↗</a></aside>
     </section>
     <OkinawaCampGrowthPanel placement="event" />
-    <section className={styles.section} id="family-guide"><p className={styles.label}>FOR FAMILIES / 日本語・ENGLISH・繁體中文・한국어</p><h2>宿泊・食事・送迎。参加前の疑問を、一つのガイドに。</h2><p>糸満青少年の家から受入れ可能との回答を得ています。兄弟の部屋、保護者の同行、言語のサポート、アレルギー、空港からの移動など、ご家族が参加を考えるときに知りたいことをまとめました。</p><a className={styles.primary} href="/okinawa-family-guide-2026.html">保護者ガイドを読む / Family guide →</a><p><a href="/okinawa-international-guide-2026.html">海外から参加するご家族へ / English・繁體中文・한국어 →</a></p><p className={styles.small}>ご相談だけでも歓迎します。最初は選手の年齢・人数、出発地、宿泊希望、同行保護者の人数をお知らせください。</p></section>
+    <section className={styles.section} id="family-guide"><p className={styles.label}>FOR FAMILIES / 日本語・ENGLISH・繁體中文・한국어</p><h2>宿泊・食事・送迎。参加前の疑問を、一つのガイドに。</h2><p>糸満青少年の家の体育館利用は正式に許可されています。兄弟の部屋、保護者の同行、言語のサポート、アレルギー、空港からの移動など、ご家族が参加を考えるときに知りたいことをまとめました。</p><a className={styles.primary} href="/okinawa-family-guide-2026.html">保護者ガイドを読む / Family guide →</a><p><a href="/okinawa-international-guide-2026.html">海外から参加するご家族へ / English・繁體中文・한국어 →</a></p><p className={styles.small}>ご相談だけでも歓迎します。最初は選手の年齢・人数、出発地、宿泊希望、同行保護者の人数をお知らせください。</p></section>
     <section className={styles.section} id="cancellation"><h2>キャンセル・中止・返金について</h2><p>申込直後から一律20％を差し引く規定や、20日前以降は一律返金しない規定は設けていません。主催者都合・不可抗力による開催前の中止は参加費を全額返金します。開始後の一部中止は未提供分を返金します。最終確定前の辞退・最終条件への不同意は全額返金します。最終確定後の参加者都合の取消は共通規定（開催8日前まで100％、7〜4日前50％、3日前〜当日・無断欠席は原則返金なし。宿泊等の返金不能な外部実費の取扱いは同規定）に従います。</p><a className={styles.primary} href="/ja/cancellation">キャンセル・返金規定を読む →</a><p><a href="/ja/legal">特定商取引法に基づく表記</a>　<a href="/ja/privacy">プライバシーポリシー</a></p><p>スタッフ配置と保険の詳細は確認後にご案内します。施設の賠償責任保険と、選手のけがに備える傷害保険は補償内容が異なります。</p></section>
     <section className={styles.section} id="after-school" aria-labelledby="after-school-heading">
       <p className={styles.label}>LOCAL / AFTER SCHOOL</p>
@@ -108,8 +108,8 @@ export default function Page() {
       <aside className={scheduleStyles.prizes}><p className={styles.label}>PARTNER SUPPORT</p><h3>スポンサーの皆さまからの景品も準備中です</h3><p>子どもたちの挑戦を応援してくださるスポンサーの皆さまと、景品の準備を進めています。どんな景品が届くか、誰にどのようにお渡しするかなど、詳しい内容は決まり次第、このページでお知らせします。</p></aside>
     </section>
     <section className={styles.section} id="entry"><p className={styles.label}>PRICING / USD</p><h2>海外参加者向け料金とお申し込み</h2><p>以下は海外からの参加者向け料金です。日本国内の参加者は、上の日本円プランから申込・決済へお進みください。</p><dl className={styles.facts}>
-      <div><dt>宿泊・食事付き</dt><dd><strong>360米ドル／1名</strong><br/>2名同時申込：<strong>324米ドル／1名</strong></dd></div>
-      <div><dt>宿泊なし</dt><dd><strong>240米ドル／1名</strong><br/>2名同時申込：<strong>216米ドル／1名</strong></dd></div>
+      <div><dt>宿泊・食事付き</dt><dd>通常<strong>450米ドル／1名</strong>（現在は早割<strong>360米ドル／1名</strong>を適用中）<br/>2名同時申込：<strong>324米ドル／1名</strong></dd></div>
+      <div><dt>宿泊なし</dt><dd>通常<strong>300米ドル／1名</strong>（現在は早割<strong>240米ドル／1名</strong>を適用中）<br/>2名同時申込：<strong>216米ドル／1名</strong></dd></div>
       <div><dt>オンライン受付期限</dt><dd>2026年12月22日9:00（日本時間）。適用条件・最終金額は申込画面でご確認ください。</dd></div>
       <div><dt>別途・要確認</dt><dd>航空券は別途手配。空港送迎の時間・条件・費用、宿泊なしプランの食事の扱いは、お支払い前にご確認ください。</dd></div>
     </dl><p>海外向け料金は米ドル建てです。日本円の定額料金ではありません。</p>

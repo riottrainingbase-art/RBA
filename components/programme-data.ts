@@ -90,13 +90,13 @@ export const programmes: readonly Programme[] = [
 
   {
     id:"okinawa-december-camp",startDate:"2026-12-22",endDate:"2026-12-24",
-    date:["22–24 DEC 2026 · facility agreement received","2026.12.22〜24・施設から受入可能との回答あり","2026.12.22–24・已收到場地方同意回覆","2026.12.22–24 · 시설 이용 동의 회신 확인"],
+    date:["22–24 DEC 2026 · gym use formally permitted","2026.12.22〜24・体育館利用は正式許可済み","2026.12.22–24・體育館使用已獲正式許可","2026.12.22–24 · 체육관 사용 정식 허가 완료"],
     datePrimary:["22–24 DEC","12月22〜24日","12月22–24日","12월 22–24일"],dateSecondary:["2 nights","2泊3日","三天兩夜","2박 3일"],
     title:["Okinawa International Youth Basketball Camp","沖縄国際ユースバスケットボールキャンプ","沖繩國際青少年籃球營","오키나와 국제 유소년 농구 캠프"],
-    place:["Itoman Youth Center · operational details pending","糸満青少年の家（利用条件は最終調整中）","糸滿青少年之家（使用細節協調中）","이토만 청소년의 집 · 운영 조건 조율 중"],
+    place:["Itoman Youth Center · gym use formally permitted","糸満青少年の家（体育館利用は正式許可済み）","糸滿青少年之家（體育館使用已獲正式許可）","이토만 청소년의 집 · 체육관 사용 정식 허가 완료"],
     price:[`International early rate: USD ${intlFees.housing.early} with housing / USD ${intlFees.day.early} without (standard USD ${intlFees.housing.regular} / ${intlFees.day.regular}); confirm availability`,"沖縄県民：通い27,500円／宿泊39,600円（税込）・県外：通い30,250円／宿泊43,560円（税込）・詳細ページから申込可",`海外早鳥價：含住宿${intlFees.housing.early}美元／不含住宿${intlFees.day.early}美元（原價${intlFees.housing.regular}／${intlFees.day.regular}美元），請確認報名狀態`,`해외 조기 신청: 숙박 포함 USD ${intlFees.housing.early} / 숙박 제외 USD ${intlFees.day.early} (정상 USD ${intlFees.housing.regular} / ${intlFees.day.regular}), 접수 상태 확인`],
     audience:["Players aged 7–18","7〜18歳の選手","7–18歲球員","만 7–18세 선수"],
-    payment:["Facility has agreed to host the programme. Two-night paperwork, the responsible supervising adult, gym slots, transfers and inclusions are being finalized; confirm terms before booking non-refundable travel.","施設から利用可能との回答を受領。2泊3日の日数確認・引率責任者・体育館時間・送迎は最終調整中（参加料金は税込で確定）です。返金不可の交通手配の前に詳細をご確認ください。","場地方已回覆可受理，兩晚住宿手續、帶隊成人、體育館時段與接駁仍在協調中。預訂不可退款機票前請先確認條件。","시설 이용 가능 회신을 받았습니다. 2박 숙박 서류, 성인 인솔 책임자, 체육관 시간과 교통편은 최종 조율 중입니다. 환불 불가 항공권 예약 전 조건을 확인하세요."],
+    payment:["Gym use has been formally permitted for this camp, as per the submitted plan. Two-night paperwork, the responsible supervising adult, transfers and inclusions are being finalized; confirm terms before booking non-refundable travel.","体育館利用は提出した計画のとおり正式に許可済み（許可書はチェックイン時に交付）。2泊3日の日数確認・引率責任者・送迎は最終調整中（参加料金は税込で確定）です。返金不可の交通手配の前に詳細をご確認ください。","體育館使用已依提交計畫獲正式許可（許可文件於報到時交付）。兩晚住宿手續、帶隊成人與接駁仍在協調中。預訂不可退款機票前請先確認條件。","체육관 사용은 제출한 계획대로 정식 허가를 받았습니다(허가서는 체크인 시 교부). 2박 숙박 서류, 성인 인솔 책임자와 교통편은 최종 조율 중입니다. 환불 불가 항공권 예약 전 조건을 확인하세요."],
     japaneseInfoPath:"/ja/events/okinawa-international-camp-2026",
     applicationUrl:"https://okinawa.camp/",region:"okinawa",category:"TRAIN",pathway:"development-camp",ageGroups:["U8","U10","U12","U15"],
   },

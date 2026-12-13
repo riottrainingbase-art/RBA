@@ -45,6 +45,28 @@ export default function PartnerBrief() {
           </article>)}
         </div>
       </section>
+      <section aria-labelledby="brief-tiers" style={{paddingTop:45}}>
+        <p style={{fontSize:12,color:dark,fontWeight:900,letterSpacing:1.7}}>PARTNERSHIP MENU</p>
+        <h2 id="brief-tiers" style={{fontSize:27,margin:"12px 0 20px"}}>協賛メニュー（2層）</h2>
+        <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(250px,1fr))",gap:13}}>
+          <article style={{background:"#f5f7f6",border:"1px solid "+frame,padding:24}}>
+            <p style={{fontSize:12,color:dark,fontWeight:850}}>ENTRY</p>
+            <h3 style={{fontSize:21,lineHeight:1.48,margin:"13px 0"}}>応援パートナー（年額）</h3>
+            <p style={{lineHeight:1.85,color:dark,fontSize:15}}>年110,000円（税込）または月10,000円＋税。公式サイト内の企業パートナーページへの社名掲載、対象イベントのプログラムへの社名掲載、月次活動レポートの送付が含まれます。まずは名前で応援したい地域企業のための入口の枠です。</p>
+          </article>
+          <article style={{background:"#f5f7f6",border:"1px solid "+frame,padding:24}}>
+            <p style={{fontSize:12,color:dark,fontWeight:850}}>PREMIUM</p>
+            <h3 style={{fontSize:21,lineHeight:1.48,margin:"13px 0"}}>プレミアムパートナー（月額）</h3>
+            <p style={{lineHeight:1.85,color:dark,fontSize:15}}>月110,000円（税込・案）。応援パートナーの内容に加え、SNS投稿等の露出、イベントでの露出、共同企画の協議を含みます。内容は企業の目的に合わせて個別に設計し、正式契約で確定します。</p>
+          </article>
+          <article style={{background:"#f5f7f6",border:"1px solid "+frame,padding:24}}>
+            <p style={{fontSize:12,color:dark,fontWeight:850}}>EVENT</p>
+            <h3 style={{fontSize:21,lineHeight:1.48,margin:"13px 0"}}>イベントプログラム広告</h3>
+            <p style={{lineHeight:1.85,color:dark,fontSize:15}}>RIZEHOPE JAPAN、BACKBONE等の主催イベントのプログラム広告枠（10,000円／30,000円／50,000円・税込）です。開催地の地元企業にもご利用いただけます。募集時期・対象イベントは個別にご案内します。</p>
+          </article>
+        </div>
+        <p style={{fontSize:13,color:dark,lineHeight:1.85,marginTop:14}}>各メニューの価格・権益の詳細は、正式なご案内と契約で確定します。月額企業広告（月額10,000円＋税・1社1口）は従来どおり<a href="/ja/support#apply">応援ページ</a>からお申し込みいただけます。</p>
+      </section>
       <section aria-labelledby="brief-visibility" style={{paddingTop:45}}>
         <h2 id="brief-visibility" style={{fontSize:27,marginBottom:16}}>企業名・ロゴの掲載について</h2>
         <p style={{fontSize:16,lineHeight:1.9,color:dark}}>定型の月額企業広告は、RBA公式サイト内の応援ページと月次活動レポートへの掲載です。<strong style={{color:ink}}>トップページ上部への企業ロゴ掲出は自動的には含まれず、掲載位置・媒体・期間等を定める別途スポンサー契約でご相談</strong>します。企業名・ロゴや写真・動画は、利用許諾を得た範囲でのみ使用します。</p>

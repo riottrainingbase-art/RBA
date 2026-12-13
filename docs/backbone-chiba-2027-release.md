@@ -16,3 +16,21 @@ Before enabling:
 
 ## 2026-12-05 integration guard
 Preserve the currently published BACKBONE CHIBA canonical route and free interest form. New paid checkout activation requires separately approved signed webhook, capacity and delivery E2E. Do not replace the live route with an untested alternate during integration.
+
+## 2026-12-04 sell-everything decision — preparation status
+
+On 2026-12-04 the representative decided 「全て販売」 (make everything sellable, including payments still in preparation). For BACKBONE Chiba the price (JPY 6,600) and capacity (60) were already approved on 2026-12-03, the dedicated tables/RPC are applied to RBA HOMECOURT, and the checkout/webhook/page flow is complete in the release candidate. Production release (merge/deploy and the settings below) remains a separate representative decision; nothing in this section enables a charge by itself.
+
+Done in the candidate on 2026-12-04:
+
+- Checkout route: when a Stripe session cannot be created, cannot be verified as live, or cannot be saved, the reserved registration row is now released (`creating` -> `cancelled`) so a failed attempt no longer strands the seat or blocks the guardian's identity as a false duplicate. Webhook handling of `cancelled` rows is unchanged (a paid session can never exist for a released row because the session is expired first, or was never created).
+
+Still required before `BACKBONE_CHIBA_2027_PAYMENTS_ENABLED=true` in production:
+
+- Set the production env: `BACKBONE_CHIBA_2027_TERMS_VERSION` (the version string of the published participation/cancellation terms the checkout form references), `BACKBONE_CHIBA_2027_IDENTITY_SECRET`, `BACKBONE_CHIBA_2027_STRIPE_SECRET_KEY`, `BACKBONE_CHIBA_2027_STRIPE_WEBHOOK_SECRET`, `BACKBONE_CHIBA_2027_SUPABASE_SERVICE_ROLE_KEY`, `NEXT_PUBLIC_SUPABASE_URL`, `BACKBONE_CHIBA_2027_APPROVED_PRICE=6600`, `BACKBONE_CHIBA_2027_APPROVED_CAPACITY=60`, `BACKBONE_CHIBA_2027_RECONCILED=true`, and `BACKBONE_CHIBA_2027_PAYMENTS_ENABLED=true` last.
+- Register the Stripe webhook endpoint for `/api/backbone/chiba-2027/webhook` on the RBA live account and complete the signed success/expiry/refund/dispute end-to-end checks on the approved preview.
+- Confirmation email: the migration's outbox exists but no delivery worker is connected yet. Either implement atomic claiming + Gmail send with message-ID recording before launch, or operate the first release with a documented manual-send procedure reconciled against the outbox. Do not let the page copy promise an automatic email until one of these is in place.
+- Anti-abuse rate limiting on the checkout endpoint: the repository has no shared rate-limit helper yet. Decide at the release gate whether launch proceeds with the existing origin/identity/capacity protections plus monitoring, or a limiter is implemented first. Record the decision in the release ticket.
+
+## 2026-12-03 production continuity
+Production deployment dpl_CYiarpneELLjk6vACxVTQvmRFjAn (04ed654) READY; public /backbone, /backbone/chiba and /ja/schedule checked, event 2027-02-21 / JPY 6,600 / capacity 60. The existing Jotform 263337712679063 is publicly reachable and free only; its price/capacity copy was updated and the edit verified completed. No payment or guaranteed reservation is offered. Keep the verified interest link visible only before the published cutoff and only when checkout is disabled; do not regress it on global integration. Direct preview promotion was rejected by Vercel, so one production build of the same tested tree was used. Native Stripe credentials, dedicated signed webhook, end-to-end verification, delivery worker, and payment activation remain pending.

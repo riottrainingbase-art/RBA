@@ -1,5 +1,5 @@
 // RTB's existing Jotform intake routes, verified 2026-12-01.
-// New monthly prices remain proposed until independently approved for sale.
+// The five monthly prices below were approved as formal prices by the representative on 2026-12-10.
 export const rtbForms = {
  intro:"https://form.jotform.com/262724288973067",
  move:"https://form.jotform.com/262707928656067",
