@@ -1,0 +1,353 @@
+// Translations keyed to canonical registration directory IDs. Prices, links, modes and cutoffs remain in rba-registration-directory.ts.
+export const registrationTranslations={
+  "taipei": [
+    [
+      "Taipei development clinic",
+      "11–13 December | Confirm official registration with local organiser SPARTANS."
+    ],
+    [
+      "台北籃球培育訓練課程",
+      "12月11日至13日｜正式報名請向當地主辦單位SPARTANS確認。"
+    ],
+    [
+      "타이베이 농구 육성 클리닉",
+      "12월 11~13일 | 현지 주최자 SPARTANS에 공식 신청 방법을 확인하세요."
+    ]
+  ],
+  "nago": [
+    [
+      "Nago, Okinawa development clinic",
+      "21 December, 18:00–20:30 | Grade 4 to junior high year 3; ¥3,850 per player (tax included)."
+    ],
+    [
+      "沖繩名護籃球培育訓練課程",
+      "12月21日18:00–20:30｜小學四年級至國中三年級，每位球員3,850日圓（含稅）。"
+    ],
+    [
+      "오키나와 나고 육성 클리닉",
+      "12월 21일 18:00~20:30 | 초등 4학년~중등 3학년, 선수 1인 3,850엔(세금 포함)."
+    ]
+  ],
+  "saga": [
+    [
+      "SAGA WINTER CLINIC",
+      "28–29 December | Choose from ten participation plans."
+    ],
+    [
+      "佐賀冬季籃球訓練課程",
+      "12月28、29日｜可從10種參加方案中選擇。"
+    ],
+    [
+      "사가 WINTER CLINIC",
+      "12월 28~29일 | 10가지 참가 옵션 중 선택."
+    ]
+  ],
+  "okinawa": [
+    [
+      "Okinawa International Youth Basketball Camp",
+      "22–24 December | Check day attendance, residential options and terms based on residence."
+    ],
+    [
+      "沖繩國際青少年籃球營",
+      "12月22日至24日｜請確認不住宿、住宿及依居住地區分的報名條件。"
+    ],
+    [
+      "오키나와 국제 유소년 농구 캠프",
+      "12월 22~24일 | 통학형·숙박형 및 거주지별 조건을 확인하세요."
+    ]
+  ],
+  "aichi": [
+    [
+      "Toyota, Aichi one-day clinic",
+      "23 February | Morning, afternoon or full-day participation."
+    ],
+    [
+      "愛知豐田一日訓練課程",
+      "2月23日｜上午、下午或全天參加。"
+    ],
+    [
+      "아이치 도요타 원데이 클리닉",
+      "2월 23일 | 오전·오후·종일 참가."
+    ]
+  ],
+  "chiba": [
+    [
+      "Kozaki, Chiba development camp",
+      "27–28 March | Domestic and international participants."
+    ],
+    [
+      "千葉神崎籃球培育營",
+      "3月27、28日｜日本國內及海外參加者。"
+    ],
+    [
+      "치바 고자키 육성 캠프",
+      "3월 27~28일 | 일본 국내 및 해외 참가자."
+    ]
+  ],
+  "chiba-development-league-2027-01-24": [
+    [
+      "Chiba development league",
+      "24 January, 09:00–13:00 | U10/U12 team entry, ¥3,000 per category (tax included); payment after approval."
+    ],
+    [
+      "千葉籃球培育聯賽",
+      "1月24日9:00–13:00｜U10、U12球隊報名，每組3,000日圓（含稅），審核通過後付款。"
+    ],
+    [
+      "치바 육성 리그",
+      "1월 24일 09:00~13:00 | U10·U12 팀 신청, 부문당 3,000엔(세금 포함), 승인 후 결제."
+    ]
+  ],
+  "shizugawa": [
+    [
+      "Tohoku development camp",
+      "6–7 February | Check the official notice for venue and acceptance conditions."
+    ],
+    [
+      "東北籃球培育營",
+      "2月6、7日｜場地及受理條件以正式通知為準。"
+    ],
+    [
+      "도호쿠 육성 합숙",
+      "2월 6~7일 | 장소 및 참가 조건은 공식 안내를 확인하세요."
+    ]
+  ],
+  "rizehope": [
+    [
+      "RIZEHOPE JAPAN 2027",
+      "Separate entry routes for Japanese domestic teams, Tohoku grade-six individuals and overseas teams."
+    ],
+    [
+      "RIZEHOPE JAPAN 2027",
+      "日本國內球隊、東北地區小學六年級個人及海外球隊分別受理。"
+    ],
+    [
+      "RIZEHOPE JAPAN 2027",
+      "일본 국내 팀, 도호쿠 초등 6학년 개인, 해외 팀 신청 절차가 각각 다릅니다."
+    ]
+  ],
+  "backbone": [
+    [
+      "BACKBONE CHIBA 2027 ROUND 1",
+      "21 February | Development clinic and 3x3, ¥6,600 (tax included); check the official page for registration status."
+    ],
+    [
+      "BACKBONE CHIBA 2027 ROUND 1",
+      "2月21日｜培育訓練與3x3，6,600日圓（含稅），請至官方頁面確認報名狀況。"
+    ],
+    [
+      "BACKBONE CHIBA 2027 ROUND 1",
+      "2월 21일 | 육성 클리닉과 3x3, 6,600엔(세금 포함). 공식 페이지에서 접수 상태 확인."
+    ]
+  ],
+  "kobe": [
+    [
+      "Kobe–Guam boys’ U14 exchange",
+      "6–7 January proposed | Confirm event conditions; free expression of interest."
+    ],
+    [
+      "神戶・關島男子U14國際交流",
+      "暫定1月6、7日｜確認舉辦條件，免費登記參加意願。"
+    ],
+    [
+      "고베·괌 남자 U14 국제 교류",
+      "1월 6~7일 예정 | 개최 조건 확인 및 무료 참가 의향 등록."
+    ]
+  ],
+  "fukuoka-u13": [
+    [
+      "Fukuoka U13 Japan–Philippines exchange",
+      "24–25 April proposed | Free registration of interest in participation or collaboration."
+    ],
+    [
+      "福岡U13日菲國際交流",
+      "暫定4月24、25日｜免費登記參加或合作意願。"
+    ],
+    [
+      "후쿠오카 U13 일본·필리핀 국제 교류",
+      "4월 24~25일 예정 | 무료 참가·협력 의향 등록."
+    ]
+  ],
+  "nikaho": [
+    [
+      "Nikaho development clinic",
+      "11 April planned | Confirm the event and official entry conditions."
+    ],
+    [
+      "仁賀保籃球培育訓練課程",
+      "預定4月11日｜請確認舉辦及正式報名條件。"
+    ],
+    [
+      "니카호 육성 클리닉",
+      "4월 11일 예정 | 개최 및 공식 접수 조건 확인."
+    ]
+  ],
+  "united": [
+    [
+      "RBA UNITED",
+      "International exchanges and domestic/overseas trips | Team composition, eligibility and conditions must be confirmed."
+    ],
+    [
+      "RBA UNITED",
+      "國際交流及日本國內外遠征｜須確認編隊、資格及參加條件。"
+    ],
+    [
+      "RBA UNITED",
+      "국제 교류 및 국내외 원정 | 팀 구성·자격·참가 조건 확인 필요."
+    ]
+  ],
+  "school": [
+    [
+      "Sendai U12 and U15 basketball school",
+      "Trial and participation enquiries | Formal contract after confirming schedule and admission conditions."
+    ],
+    [
+      "仙台U12、U15籃球學校",
+      "體驗與參加諮詢｜確認時間與受理條件後正式締約。"
+    ],
+    [
+      "센다이 U12·U15 농구 스쿨",
+      "체험 및 참가 상담 | 일정과 수용 조건 확인 후 정식 계약."
+    ]
+  ],
+  "gream": [
+    [
+      "GREAM U15",
+      "Regional club and trial information."
+    ],
+    [
+      "GREAM U15",
+      "各地區球隊及體驗資訊。"
+    ],
+    [
+      "GREAM U15",
+      "지역별 클럽 및 체험 안내."
+    ]
+  ],
+  "dhub": [
+    [
+      "D-HUB",
+      "Coach education and monthly programmes | Check contract and renewal conditions."
+    ],
+    [
+      "D-HUB",
+      "教練教育與月費方案｜請確認契約及續訂條件。"
+    ],
+    [
+      "D-HUB",
+      "지도자 교육 및 월간 프로그램 | 계약·갱신 조건 확인."
+    ]
+  ],
+  "homecourt": [
+    [
+      "MY HOME COURT",
+      "Free RBA ID and paid PLUS membership are separate agreements."
+    ],
+    [
+      "MY HOME COURT",
+      "免費RBA ID與付費PLUS會員為不同契約。"
+    ],
+    [
+      "MY HOME COURT",
+      "무료 RBA ID와 유료 PLUS는 별도 계약입니다."
+    ]
+  ],
+  "torsten": [
+    [
+      "Torsten Loibl online clinic",
+      "Live session ended | Confirm recording availability and access period. Do not repurchase if already paid."
+    ],
+    [
+      "Torsten Loibl 線上教練講座",
+      "直播已結束｜請確認錄影是否提供及觀看期限；已付款者無須重複購買。"
+    ],
+    [
+      "Torsten Loibl 온라인 클리닉",
+      "라이브 종료 | 녹화 제공 여부와 시청 기한 확인. 결제 완료자는 재구매 불필요."
+    ]
+  ],
+  "rtb": [
+    [
+      "Riot Training Base",
+      "Trial, assessment, individual/small-group and team enquiries | Payment after schedule and contract confirmation."
+    ],
+    [
+      "Riot Training Base",
+      "體驗、評估、個人、小團體及球隊諮詢｜確認時間及契約後付款。"
+    ],
+    [
+      "Riot Training Base",
+      "체험·평가·개인·소그룹·팀 상담 | 일정 및 계약 확정 후 결제."
+    ]
+  ],
+  "host": [
+    [
+      "Host an RBA regional clinic",
+      "Free enquiry and quotation."
+    ],
+    [
+      "邀請RBA在當地舉辦訓練課程",
+      "免費諮詢及報價。"
+    ],
+    [
+      "지역 개최·RBA 클리닉 초청",
+      "무료 상담 및 견적."
+    ]
+  ],
+  "japan": [
+    [
+      "Bring an overseas team to Japan",
+      "Schedule, group size, sporting conditions and travel quotations are confirmed individually."
+    ],
+    [
+      "海外球隊赴日交流",
+      "日程、人數、競賽條件及旅遊報價個別確認。"
+    ],
+    [
+      "해외 팀 일본 원정 유치",
+      "일정·인원·경기 조건·여행 견적을 개별 확인합니다."
+    ]
+  ],
+  "partner": [
+    [
+      "Corporate and community partners",
+      "Enquiries about sponsorship, co-hosting and advertising."
+    ],
+    [
+      "企業及地方合作夥伴",
+      "贊助、共同主辦及廣告合作諮詢。"
+    ],
+    [
+      "기업·지역 파트너",
+      "후원·공동 개최·광고 상담."
+    ]
+  ],
+  "store": [
+    [
+      "Official RBA apparel",
+      "Check sizes, prices, shipping and return conditions before buying."
+    ],
+    [
+      "RBA官方服飾",
+      "購買前請確認尺寸、價格、配送及退換貨條件。"
+    ],
+    [
+      "RBA 공식 의류",
+      "사이즈·가격·배송·반품 조건 확인 후 구매."
+    ]
+  ],
+  "supporters": [
+    [
+      "RBA supporter membership",
+      "Voluntary support, separate from event participation fees."
+    ],
+    [
+      "RBA支持會員",
+      "自願支持方案，與活動參加費分開。"
+    ],
+    [
+      "RBA 응원 멤버십",
+      "자발적 후원이며 행사 참가비와 별도입니다."
+    ]
+  ]
+} as const;
