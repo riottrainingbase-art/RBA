@@ -9,7 +9,7 @@ test("Malay phase-one routes have explicit language labels and valid internal de
  for(const [key,page] of Object.entries(malayPages)){
   assert.ok(page.title&&page.intro&&page.sections.length>0,key);
   for(const link of [page.primary,...page.sections.flatMap(s=>s.links??[])]){
-   if(link.href.startsWith("/ms"))assert.ok(Object.hasOwn(malayPages,link.href.slice(3).replace(/^\//,""))||link.href==="/ms/registration",link.href);
+   if(link.href.startsWith("/ms"))assert.ok(Object.hasOwn(malayPages,link.href.slice(3).replace(/^\//,""))||["/ms/registration","/ms/d-hub","/ms/d-hub/coaches","/ms/d-hub/players"].includes(link.href),link.href);
    else if(link.href.startsWith("/")){assert.ok(link.language,link.href);assert.ok(existsSync(new URL("../app"+(link.href==="/"?"":link.href)+"/page.tsx",import.meta.url)),link.href);}
   }
  }

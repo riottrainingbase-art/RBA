@@ -69,7 +69,7 @@ jobs:
         run: node --test tests/clinic-entry-guide.test.mjs tests/clinic-travel-planner.test.mjs tests/clinic-travel-operations.test.mjs
 
       - name: Multilingual official registration regression
-        run: node --experimental-strip-types --test tests/i18n-registration-live.test.mjs tests/registration-contact-locales.test.mjs tests/design-services-parity.test.mjs
+        run: node --experimental-strip-types --test tests/i18n-registration-live.test.mjs tests/i18n-dhub-public.test.mjs tests/registration-contact-locales.test.mjs tests/design-services-parity.test.mjs
 
       - name: TypeScript
         run: pnpm exec tsc --noEmit --pretty false
