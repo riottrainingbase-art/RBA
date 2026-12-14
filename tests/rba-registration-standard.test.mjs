@@ -146,3 +146,17 @@ test("Miyagi payment bridge never presents RIZEHOPE individual registration as i
  assert.doesNotMatch(page,/国内チーム・個人参加は申込時に前金を決済できます/);
  assert.match(page,/getShizugawaHostedCheckout\(\)/);
 });
+
+test("BACKBONE webhook readiness diagnostics preserve fail-closed signature and account checks",()=>{
+ const hook=read("../app/api/backbone/chiba-2027/webhook/route.ts");
+ assert.match(hook,/console\.warn\("backbone_chiba_webhook:initialization_failed"\)/);
+ assert.match(hook,/console\.warn\("backbone_chiba_webhook:not_configured",\{adminConfigured:Boolean\(admin\),stripeConfigured:Boolean\(stripe\),webhookSecretConfigured:Boolean\(secret\)\}\)/);
+ assert.match(hook,/console\.warn\("backbone_chiba_webhook:account_unverified",\{liveEvent:event\.livemode\}\)/);
+ assert.match(hook,/if\(!admin\|\|!stripe\|\|!secret\)\{/);
+ assert.match(hook,/reply\(\{error:"not_configured"\},503\)/);
+ assert.match(hook,/constructEvent\(await req\.text\(\),signature,secret\)/);
+ assert.match(hook,/if\(!event\.livemode\|\|!await chibaAccountVerified\(\)\)/);
+ assert.ok(hook.indexOf("constructEvent(")<hook.indexOf("if(!event.livemode"));
+ assert.ok(hook.indexOf("if(!event.livemode")<hook.indexOf("admin.from("));
+ assert.equal((hook.match(/console\.warn\(/g)||[]).length,3);
+});
