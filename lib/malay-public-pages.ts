@@ -1,4 +1,4 @@
-import {cancellationCopy} from './cancellation-locales';
+import {cancellationCopy} from './cancellation-locales.ts';
 // Malay public entry routes. Untranslated details remain explicitly labelled.
 export type MalayLink={label:string;href:string;language?:"English"|"日本語"};
 export type MalayPage={title:string;eyebrow:string;intro:string;sections:{title:string;body:string;links?:MalayLink[]}[];primary:MalayLink};
