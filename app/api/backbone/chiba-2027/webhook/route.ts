@@ -5,11 +5,23 @@ export const runtime="nodejs";
 export const dynamic="force-dynamic";
 const reply=(data:object,status=200)=>NextResponse.json(data,{status,headers:{"Cache-Control":"no-store"}});
 export async function POST(req:Request){
- const admin=chibaAdmin(),stripe=chibaStripe(),secret=process.env.BACKBONE_CHIBA_2027_STRIPE_WEBHOOK_SECRET;
- if(!admin||!stripe||!secret)return reply({error:"not_configured"},503);
+ const secret=process.env.BACKBONE_CHIBA_2027_STRIPE_WEBHOOK_SECRET;
+ let admin:ReturnType<typeof chibaAdmin>,stripe:ReturnType<typeof chibaStripe>;
+ try{admin=chibaAdmin();stripe=chibaStripe();}catch{
+  // Fixed diagnostic codes only: never log credentials, request bodies or customer data.
+  console.warn("backbone_chiba_webhook:initialization_failed");
+  return reply({error:"not_configured"},503);
+ }
+ if(!admin||!stripe||!secret){
+  console.warn("backbone_chiba_webhook:not_configured",{adminConfigured:Boolean(admin),stripeConfigured:Boolean(stripe),webhookSecretConfigured:Boolean(secret)});
+  return reply({error:"not_configured"},503);
+ }
  const signature=req.headers.get("stripe-signature");if(!signature)return reply({error:"signature_missing"},400);
  let event:Stripe.Event;try{event=stripe.webhooks.constructEvent(await req.text(),signature,secret);}catch{return reply({error:"signature_invalid"},400);}
- if(!event.livemode||!await chibaAccountVerified())return reply({error:"account_unverified"},503);
+ if(!event.livemode||!await chibaAccountVerified()){
+  console.warn("backbone_chiba_webhook:account_unverified",{liveEvent:event.livemode});
+  return reply({error:"account_unverified"},503);
+ }
  if(event.type==="checkout.session.completed"||event.type==="checkout.session.async_payment_succeeded"||event.type==="checkout.session.expired"){
   const s=event.data.object as Stripe.Checkout.Session;if(s.metadata?.event!==CHIBA_EVENT)return reply({received:true});
   const id=s.client_reference_id;
