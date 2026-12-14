@@ -55,6 +55,7 @@ jobs:
         run: corepack enable && corepack prepare pnpm@11.25.0 --activate
 
       - name: Install dependencies
+        id: dependencies
         run: pnpm install --frozen-lockfile
 
       - name: Deployment policy
@@ -149,70 +150,91 @@ jobs:
         run: node --test tests/gream-category-hubs.test.mjs
 
       - name: RBA network partnerships and safety gates
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
         run: node --test tests/rba-network-partners.test.mjs
 
       - name: RBA Performance Tee launch and safe checkout verification
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
         run: node --test tests/rba-performance-tee-launch.test.mjs
 
       - name: RBA Performance Tee profit calculator and seller-only access
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
         run: node --test tests/performance-tee-economics.test.mjs
 
       - name: Torsten Japan signup conversion regression audit
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
         run: node audit/torsten-japan-landing/check.mjs
 
       - name: National clinic hosting and payment gate audit
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
         run: node audit/national-clinic-funnel/check.mjs
 
       - name: Saga winter earlybird price and checkout cutoff regression
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
         run: node --experimental-strip-types --test tests/saga-winter-earlybird.test.mjs tests/rba-registration-standard.test.mjs tests/saga-cutover-preflight.test.mjs
 
       - name: Chiba 2027 schedule, bilingual registration and venue privacy audit
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
         run: node --test tests/chiba-camp-2027-funnel.test.mjs
 
       - name: Taipei SPARTANS three-language session and safe payment audit
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
         run: node --test tests/taipei-dec-2026-spartans.test.mjs
 
       - name: Member onboarding audit
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
         run: node audit/member-experience/onboarding-check.mjs
 
       - name: Email registration and safe-return audit
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
         run: node audit/email-registration/check.mjs
 
       - name: MVP partner signup and route access audit
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
         run: node audit/mvp-partner-room/check.mjs
 
       - name: Member learning access audit
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
         run: node audit/member-learning/check.mjs
 
       - name: Member experience route/render audit
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
         run: node audit/member-experience/check.mjs
 
       - name: Brand support publishing approval gate
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
         run: node --test tests/361-homepage-partner-approval.test.mjs
 
       - name: Corporate partner link, accessibility, and historical status checks
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
         run: node --test tests/corporate-support-link-targets.test.mjs
 
       - name: Okinawa camp live funnel and pricing CTA regression
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
         run: node --test tests/okinawa-camp-conversion.test.mjs
 
       - name: RBA revenue service destinations and payment safety
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
         run: pnpm run audit:revenue-services
 
       - name: RBA sport-programme margin and launch gates
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
         run: node --experimental-strip-types --test tests/rba-margin-model.test.mjs
 
       - name: Completed Torsten event safety
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
         run: node --test tests/torsten-vol2-post-event.test.mjs
 
       - name: D-HUB coach cases
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
         run: node --test tests/dhub-coach-case-lab.test.mjs
 
       - name: D-HUB member toolkit, free practice and network integration
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
         run: node --test tests/dhub-member-toolkit.test.mjs tests/dhub-free-practice-funnel.test.mjs tests/dhub-network-integration.test.mjs
 
       - name: ESLint changed files
-        if: github.event_name == 'pull_request'
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' && github.event_name == 'pull_request' }}
         env:
           BASE_REF: ${{ github.base_ref }}
         run: |
