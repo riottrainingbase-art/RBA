@@ -351,3 +351,106 @@ export const registrationTranslations={
     ]
   ]
 } as const;
+
+export const malayRegistrationTranslations={
+  "taipei": [
+    "Klinik pembangunan Taipei",
+    "11–13 Disember | Sahkan pendaftaran rasmi dengan penganjur tempatan SPARTANS."
+  ],
+  "nago": [
+    "Klinik pembangunan Nago, Okinawa",
+    "21 Disember, 18:00–20:30 | Tahun 4 sekolah rendah hingga tahun 3 sekolah menengah rendah; ¥3,850 setiap pemain (termasuk cukai)."
+  ],
+  "saga": [
+    "SAGA WINTER CLINIC",
+    "28–29 Disember | Pilih daripada 10 pilihan penyertaan."
+  ],
+  "okinawa": [
+    "Kem Bola Keranjang Belia Antarabangsa Okinawa",
+    "22–24 Disember | Semak pilihan tanpa penginapan, dengan penginapan dan syarat mengikut tempat tinggal."
+  ],
+  "aichi": [
+    "Klinik sehari Toyota, Aichi",
+    "23 Februari | Sesi pagi, petang atau sehari penuh."
+  ],
+  "chiba": [
+    "Kem pembangunan Kozaki, Chiba",
+    "27–28 Mac | Peserta domestik Jepun dan luar negara."
+  ],
+  "chiba-development-league-2027-01-24": [
+    "Liga pembangunan Chiba",
+    "24 Januari, 09:00–13:00 | Pasukan U10/U12, ¥3,000 setiap kategori (termasuk cukai); bayaran selepas kelulusan."
+  ],
+  "shizugawa": [
+    "Kem pembangunan Tohoku",
+    "6–7 Februari | Semak notis rasmi untuk venue dan syarat penerimaan."
+  ],
+  "rizehope": [
+    "RIZEHOPE JAPAN 2027",
+    "Laluan berasingan untuk pasukan domestik Jepun, individu tahun 6 dari Tohoku dan pasukan luar negara."
+  ],
+  "backbone": [
+    "BACKBONE CHIBA 2027 ROUND 1",
+    "21 Februari | Klinik pembangunan dan 3x3, ¥6,600 (termasuk cukai); semak status pendaftaran pada halaman rasmi."
+  ],
+  "kobe": [
+    "Pertukaran U14 lelaki Kobe–Guam",
+    "6–7 Januari dicadangkan | Sahkan syarat acara; pendaftaran minat percuma."
+  ],
+  "fukuoka-u13": [
+    "Pertukaran U13 Jepun–Filipina, Fukuoka",
+    "24–25 April dicadangkan | Pendaftaran minat penyertaan atau kerjasama secara percuma."
+  ],
+  "nikaho": [
+    "Klinik pembangunan Nikaho",
+    "11 April dirancang | Sahkan acara dan syarat pendaftaran rasmi."
+  ],
+  "united": [
+    "RBA UNITED",
+    "Pertukaran antarabangsa dan lawatan dalam serta luar Jepun | Komposisi pasukan, kelayakan dan syarat perlu disahkan."
+  ],
+  "school": [
+    "Sekolah bola keranjang U12 dan U15 Sendai",
+    "Pertanyaan sesi percubaan dan penyertaan | Kontrak rasmi selepas jadual serta syarat penerimaan disahkan."
+  ],
+  "gream": [
+    "GREAM U15",
+    "Maklumat kelab dan sesi percubaan mengikut wilayah."
+  ],
+  "dhub": [
+    "D-HUB",
+    "Pendidikan jurulatih dan program bulanan | Semak syarat kontrak dan pembaharuan."
+  ],
+  "homecourt": [
+    "MY HOME COURT",
+    "RBA ID percuma dan keahlian PLUS berbayar ialah kontrak berasingan."
+  ],
+  "torsten": [
+    "Klinik dalam talian Torsten Loibl",
+    "Sesi langsung telah tamat | Sahkan ketersediaan rakaman dan tempoh tontonan. Jangan beli semula jika sudah membayar."
+  ],
+  "rtb": [
+    "Riot Training Base",
+    "Percubaan, penilaian dan pertanyaan individu, kumpulan kecil atau pasukan | Bayaran selepas jadual dan kontrak disahkan."
+  ],
+  "host": [
+    "Anjurkan klinik RBA di wilayah anda",
+    "Pertanyaan dan sebut harga percuma."
+  ],
+  "japan": [
+    "Bawa pasukan luar negara ke Jepun",
+    "Jadual, bilangan peserta, syarat sukan dan sebut harga perjalanan disahkan secara individu."
+  ],
+  "partner": [
+    "Rakan kongsi korporat dan komuniti",
+    "Pertanyaan penajaan, penganjuran bersama dan pengiklanan."
+  ],
+  "store": [
+    "Pakaian rasmi RBA",
+    "Semak saiz, harga, penghantaran dan syarat pemulangan sebelum membeli."
+  ],
+  "supporters": [
+    "Keahlian penyokong RBA",
+    "Sokongan sukarela, berasingan daripada yuran penyertaan acara."
+  ]
+} as const;
