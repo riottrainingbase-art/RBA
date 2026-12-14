@@ -17,6 +17,7 @@ export function SagaRegistrationPicker({groups,formUrl,early,direct=false}:{grou
   return <div className={styles.flow} data-event-picker="saga">
     <p className={styles.note}><strong>初めてのお申込みはこちら</strong><br/>{direct?"参加日とプランを選び、選手1名分の情報を入力。そのままStripe決済へ進めます。":"日程と料金を確認し、フォームを選手1名につき1回送信。空き枠と申込内容の確認後、RBAから届くメールのボタン1つでお支払い画面に進めます。"}</p>
     <div className={styles.panel}><h3>お申し込み済み・お支払い済みの方</h3><p>新規申込フォームから再登録しないでください。決済案内が未着の場合や支払状況が分からない場合は、RBA公式窓口で確認します。</p><a className={styles.secondary} href="mailto:riot.training.base@gmail.com?subject=佐賀WINTER%20CLINIC%20申込・決済確認">既存の申込・決済を確認する</a></div>
+    <div className={styles.panel} id="multiple-sessions"><h3>午後＋夜など、選択肢にない組み合わせで参加したい方</h3><p>12月28日（月）の午後（13:00〜16:00）と夜（17:00〜19:00）の2部は、通常合計9,900円（税込）{early?"、12月20日23:59まで各部に早割が適用された場合は合計7,900円（税込）":""}です。</p>{direct?<><p>複数部を個別に希望する場合は、重複決済を防ぐため、決済前に公式LINEでご相談ください。受付状況を確認して手続き方法をご案内します。</p><a className={styles.secondary} href="https://lin.ee/5l1YG8N">複数部参加について相談する</a></>:<><p><strong>選手1名につき申込は1回です。</strong> 下の公式フォームで「第2部（午後）」を選び、「追加参加希望（選択肢にない組み合わせのみ）」に「12/28 第3部（夜）」と記入してください。他の組み合わせも、最初の部を選び残りを記入してください。</p><p>RBAが各部の空き枠と申込内容を確認後、申込確認番号付きの個別決済案内をお送りします。フォーム送信時の支払いは不要です。既に申込済みの方は再申込しないでください。</p><a className={styles.primary} href={formUrl}>複数部参加の申込フォームへ</a></>}</div>
     <p className={styles.step}>1. 参加日を選ぶ</p>
     <div className={styles.dayChoices} role="group" aria-label="参加日">
       {groups.map((g,i)=><button type="button" key={g.short} aria-pressed={day===i} disabled={submitting} onClick={()=>{setDay(i);setChosen("")}}>{g.short}</button>)}
