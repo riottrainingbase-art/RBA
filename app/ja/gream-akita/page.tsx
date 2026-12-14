@@ -29,7 +29,7 @@ export default function Page(){return <GreamRegionalPage
   {label:"ヘッドコーチ",value:"高橋 雄作"},
   {label:"RBAアドバイザー",value:"西尾 優人"},
   {label:"練習会場・曜日",value:"まだ決まっていません"},
-  {label:"募集・料金・登録条件",value:"まだ決まっていません"}
+  {label:"募集・料金・登録条件",value:"要確認（確定後にご案内）"}
  ]}
  actions={[{label:"秋田の練習体験を申し込む",href:trialFormUrl,primary:true},{label:"年間計画・遠征費を見る",href:"#annual-plan-2027"},{label:"活動について問い合わせる",href:"/ja/contact"},{label:"企業・お店としてDSM GREAMを支える",href:"/ja/gream/support"},{label:"GREAM全国のチームを見る",href:"/ja/gream"}]}
  focuses={[
