@@ -7,7 +7,9 @@ const base = new URL("http://127.0.0.1:3100");
 const locales = ["", "/ja", "/zh-tw", "/ko"];
 const leagueRoutes=locales.map(l=>l+"/events/chiba-development-league-2027-01-24");
 const malayRoutes=["/ms","/ms/about","/ms/opportunities","/ms/schedule","/ms/services","/ms/payments","/ms/international","/ms/international/japan-experience","/ms/international/rizehope-japan-2027","/ms/partners","/ms/policies","/ms/contact"];
+const newLanguageRoutes=["/registration","/ja/registration","/zh-tw/registration","/ko/registration","/ms/registration","/d-hub/coaches","/d-hub/players","/zh-tw/d-hub/coaches","/zh-tw/d-hub/players","/ko/d-hub/coaches","/ko/d-hub/players","/ms/d-hub","/ms/d-hub/coaches","/ms/d-hub/players"];
 const routes = [
+  ...newLanguageRoutes,
   ...leagueRoutes,
   ...malayRoutes,
   "/payments","/services","/saga",
@@ -18,7 +20,7 @@ const routes = [
   "/ja/events/kagoshima-clinic-2026-11-29","/international/rizehope-japan-2027","/ja/saga","/ja/international/rizehope-japan-2027"
 ];
 const focusedRoutes=["/backbone","/backbone/chiba","/ja/rtb","/ja/rtb/sendai","/ja/rtb/pricing","/ja/rtb/reserve","/ja/rtb/membership","/ja/rtb/payment","/ja/rtb/account","/ja/rtb/staff-console","/ja","/ja/international","/ja/international/japan-experience","/ja/schedule","/ja/opportunities","/ja/d-hub","/ja/d-hub/coaches","/d-hub","/ja/saga","/ja/international/rizehope-japan-2027"];
-focusedRoutes.push(...leagueRoutes,...malayRoutes,"/","/schedule","/payments","/services","/saga");
+focusedRoutes.push(...newLanguageRoutes,...leagueRoutes,...malayRoutes,"/","/schedule","/payments","/services","/saga");
 const screenshotDir=process.env.RBA_VISUAL_PREVIEW_DIR;
 if(screenshotDir)await mkdir(screenshotDir,{recursive:true});
 const browser = await chromium.launch({headless:true});
@@ -91,6 +93,11 @@ try{
           if(summary.h1!==1||summary.eventPayments!==0||await page.locator('main a[href^="https://book.stripe.com/"],main a[href^="/api/commerce/checkout"]').count())issues.push("English discovery exposes direct payment or heading regression");
           if(path==="/"&&(summary.entryCount!==7||summary.entrySizes.some(h=>h<48)))issues.push("English primary navigation regression");
           if(await page.locator('[data-entry-state="information"] a,[data-entry-state="closed"] a').count())issues.push("English informational event exposes an application action");
+        }
+        if(newLanguageRoutes.includes(path)){
+          if(summary.h1!==1||await page.locator('a[href^="https://buy.stripe.com/"],a[href^="https://book.stripe.com/"],a[href^="https://square.link/"]').count())issues.push("Localized public heading or direct payment regression");
+          if(path.startsWith("/ms/")&&(await page.locator("html").getAttribute("lang")!=="ms"||response?.headers()["content-language"]!=="ms"))issues.push("Localized Malay language regression");
+          if(path.startsWith("/zh-tw/")&&(await page.locator("html").getAttribute("lang"))!=="zh-Hant-TW")issues.push("Traditional Chinese language regression");
         }
         if(malayRoutes.includes(path)){
           if(summary.h1!==1||await page.locator("html").getAttribute("lang")!=="ms"||response?.headers()["content-language"]!=="ms")issues.push("Malay language or document heading regression");
