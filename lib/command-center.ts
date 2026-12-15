@@ -33,7 +33,7 @@ export function metadataEvent(metadata:Record<string,string>|null|undefined){
 }
 export type ReceiptStage = "full"|"deposit"|"balance"|"unknown";
 export type StageBucket={count:number;gross:number;refund:number;net:number};
-export function receiptStage(value:string|null|undefined):ReceiptStage{return value==="full"||value==="deposit"||value==="balance"?value:"unknown";}
+export function receiptStage(value:string|null|undefined):ReceiptStage{return value==="full_prepay"?"full":value==="full"||value==="deposit"||value==="balance"?value:"unknown";}
 export type Payment = {session:string;intent:string|null;charge:string|null;event:string|null;intentEvent:string|null;currency:string|null;amount:number|null;received:number|null;captured:number|null;refunded:number|null;paid:boolean;valid:boolean;disputed:boolean|null;stage?:ReceiptStage;intentStage?:ReceiptStage};
 export type LedgerRef = {source:string;event:string;session:string|null;intent:string|null;paid:boolean;stage?:ReceiptStage};
 type Bucket={event:string;currency:string;count:number;gross:number;refund:number;net:number;disputed:number;dbIdMatched:number;unmatched:number;dbUnknown:number;dbMatchedNet:number;unmatchedNet:number;dbUnknownNet:number;disputedNet:number;reviewCount:number;reviewNet:number;stages:Record<ReceiptStage,StageBucket>};

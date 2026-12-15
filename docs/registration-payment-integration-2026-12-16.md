@@ -16,3 +16,6 @@ The receipt verifier consumes a previously verified account, authoritative appli
 
 ## Cross-event operational reconciliation
 The existing owner-only COMMAND CENTER now separates gross, refunds, net, deposit, balance, full and unresolved-stage receipt candidates across all existing event ledger adapters. A partially read event cannot establish a unique candidate; conflicting stage metadata and duplicate owners remain unresolved. Refund and dispute review is a non-additive subset. Outside-Checkout candidates independently reverify the fixed account and captured amount, and display refunds/disputes separately. No participant is automatically confirmed; no payment, transaction or notification is created. Existing source identity, approval and live-release gates remain unchanged. The new fixture tests are included in the existing CI workflow.
+
+## BACKBONE direct route candidate
+The existing signed webhook now re-reads current Checkout, checks the exact existing registration/terms/full-prepay metadata and captured Charge with the common verifier, and retains refund/dispute review. Ambiguous Checkout creation or expiry no longer releases the reservation. This candidate intentionally leaves such holds for existing reconciliation, without an automatic new charge. No direct-route flag, legacy route, price, capacity, terms or live release is changed.

@@ -36,3 +36,15 @@ test("operational status preserves unknown, notice and eligibility boundaries",(
  assert.equal(status({existingReceipt:"matched",expiredDeadlineVerified:true}),"receipt_matched_confirmation_pending");
  assert.equal(status({cancelled:true}),"cancelled_review");
 });
+
+test("Backbone uses its own existing metadata schema with exact terms and participant reference",()=>{
+ const f=fixture();f.e.metadataScheme="backbone-full";f.e.plan="full_prepay";f.e.ledgerVersion="terms-fixture";
+ const metadata={event:f.e.event,registration_id:f.e.reference,payment_stage:f.e.plan,terms_version:f.e.ledgerVersion};
+ f.s.metadata={...metadata};f.i.metadata={...metadata};assert.equal(verify(f).ok,true);
+ f.i.metadata.terms_version="old";assert.equal(verify(f).ok,false);
+ f.i.metadata={...metadata};f.c.amount_refunded=100;assert.deepEqual(verify(f),{ok:false,reason:"refund_or_dispute"});
+ f.c.amount_refunded=0;delete f.c.disputed;assert.deepEqual(verify(f),{ok:false,reason:"charge_mismatch"});
+});
+
+import {readFileSync} from "node:fs";
+test("Backbone signed flow uses current evidence and retains ambiguous reservations",()=>{const w=readFileSync(new URL("../app/api/backbone/chiba-2027/webhook/route.ts",import.meta.url),"utf8"),c=readFileSync(new URL("../app/api/backbone/chiba-2027/checkout/route.ts",import.meta.url),"utf8");assert.match(w,/constructEvent/);assert.match(w,/stripe\.checkout\.sessions\.retrieve/);assert.match(w,/verifyRegistrationReceipt/);assert.doesNotMatch(w,/update\(\{status:"expired"\}\)/);assert.match(c,/chibaPaymentsEnabled\(\)/);assert.match(c,/session\.amount_total!==CHIBA_PRICE/);assert.doesNotMatch(c,/status:"cancelled"|await release\(/);});

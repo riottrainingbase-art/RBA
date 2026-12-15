@@ -6,6 +6,7 @@ export type RegistrationExpected = {
   account: string; event: string; reference: string; plan: string; email: string;
   amount: number; sessionId: string; ledgerVersion: string;
   paymentLink?: string;
+  metadataScheme?: "saga-v2"|"backbone-full";
 };
 type Metadata = Record<string, string> | null;
 type Id = string | {id: string} | null;
@@ -20,7 +21,9 @@ type Charge = {id:string; livemode:boolean; status:string; currency:string; amou
   refunded:boolean; disputed:boolean; payment_intent:Id};
 const id=(value:Id|undefined)=>typeof value==="string"?value:value?.id;
 const metaMatches=(m:Metadata,e:RegistrationExpected)=>!!m&&m.event===e.event&&
-  m.registration_ref===e.reference&&m.plan===e.plan&&m.ledger_version===e.ledgerVersion;
+  (e.metadataScheme==="backbone-full"?
+    m.registration_id===e.reference&&m.payment_stage===e.plan&&m.terms_version===e.ledgerVersion:
+    m.registration_ref===e.reference&&m.plan===e.plan&&m.ledger_version===e.ledgerVersion);
 export function verifyRegistrationReceipt(e:RegistrationExpected,s:Session,i:Intent,c:Charge|null) {
   if(e.account!=="acct_1UGdxZRXDnnSs6XN"||!e.reference||!e.event||!e.plan||!e.email||
      !e.sessionId||!e.ledgerVersion||!Number.isSafeInteger(e.amount)||e.amount<=0)
@@ -37,7 +40,8 @@ export function verifyRegistrationReceipt(e:RegistrationExpected,s:Session,i:Int
   if(!c||!c.id||id(i.latest_charge)!==c.id||id(c.payment_intent)!==i.id||!c.livemode||
     !c.paid||!c.captured||c.status!=="succeeded"||c.currency!=="jpy"||
     c.amount!==e.amount||c.amount_captured!==e.amount)return {ok:false,reason:"charge_mismatch"} as const;
-  if(c.refunded!==false||c.amount_refunded!==0||c.disputed!==false)
+  if(typeof c.refunded!=="boolean"||typeof c.disputed!=="boolean"||!Number.isSafeInteger(c.amount_refunded)||c.amount_refunded<0||c.amount_refunded>e.amount||c.refunded!==(c.amount_refunded===e.amount))return {ok:false,reason:"charge_mismatch"} as const;
+  if(c.refunded||c.amount_refunded!==0||c.disputed)
     return {ok:false,reason:"refund_or_dispute"} as const;
   return {ok:true,sessionId:s.id,paymentIntentId:i.id,chargeId:c.id,amount:e.amount} as const;
 }
