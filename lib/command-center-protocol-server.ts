@@ -1,7 +1,7 @@
 import "server-only";
 import {miyagiAdmin} from "@/lib/miyagi-united-server";
 import {rtbDataConfig,rtbDatabase} from "@/app/ja/rtb/data";
-import {buildProtocolOverview,readProtocolCounts,type CountReader} from "./command-center-protocol";
+import {buildProtocolOverview,readProtocolCounts,summarizeProtocolSources,type CountReader} from "./command-center-protocol";
 /** Existing clients only; never create/modify grants or expose keys, IDs or row bodies. */
 export async function loadProtocolCoverage(){
  if(process.env.RBA_COMMAND_CENTER_ENABLED!=="true")throw Error("command_center_disabled");
@@ -18,5 +18,5 @@ export async function loadProtocolCoverage(){
  };
  // RTB and RBA clients are independently verified by the existing server helpers.
  const results=await readProtocolCounts({...(rba?{RBA:reader(rba)}:{}),...(rtb?{RTB:reader(rtb)}:{})});
- return {startedAt,completedAt:new Date().toISOString(),areas:buildProtocolOverview(results)};
+ return {startedAt,completedAt:new Date().toISOString(),areas:buildProtocolOverview(results),sources:summarizeProtocolSources(results)};
 }
