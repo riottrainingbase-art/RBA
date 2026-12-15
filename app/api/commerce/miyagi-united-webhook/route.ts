@@ -17,7 +17,9 @@ export async function POST(request:Request){
  if(!event.livemode||(event.account&&event.account!==miyagiAccount))return NextResponse.json({error:"unexpected_account"},{status:422});
  try{
   const accountResponse=await fetch("https://api.stripe.com/v1/account",{headers:{Authorization:`Bearer ${process.env.STRIPE_SECRET_KEY}`},cache:"no-store",signal:AbortSignal.timeout(5000)});
-  if(!accountResponse.ok||(await accountResponse.json()).id!==miyagiAccount)return NextResponse.json({error:"account_unverified"},{status:503});
+  if(!accountResponse.ok)return NextResponse.json({error:"account_unverified"},{status:503});
+  const verifiedAccount=await accountResponse.json() as {id?:string};
+  if(verifiedAccount.id!==miyagiAccount)return NextResponse.json({error:"account_unverified"},{status:503});
   const session=await stripe.checkout.sessions.retrieve(snapshot.id);
   if(!session.livemode||session.metadata?.event!==miyagiEvent||!session.client_reference_id||session.metadata.terms_version!==miyagiTermsVersion)return NextResponse.json({error:"unexpected_session"},{status:422});
   const {data:row,error}=await admin.from("miyagi_united_applications").select("id,programme,email,amount,status,terms_version,stripe_session_id,stripe_payment_intent_id").eq("id",session.client_reference_id).eq("stripe_session_id",session.id).maybeSingle();
