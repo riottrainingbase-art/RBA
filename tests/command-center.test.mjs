@@ -34,3 +34,49 @@ test("domestic mandatory application number and inclusive price verified, separa
 test("disabled old individual route preserved, unknown amounts and quotas never zero",()=>{assert.deepEqual(inspectHostedLink(link({audience:"united_individual",active:false}),Date.now()).issues,[]);assert.ok(inspectHostedLink(link({audience:"united_individual"}),Date.now()).issues.length);const g=aggregateHostedLinks([link(),link({complete:false,limit:null,count:null})],Date.now())[0];assert.equal(g.limit,null);assert.equal(g.completed,null);assert.equal(g.issues["明細未取得"],1);assert.doesNotMatch(JSON.stringify(g),/applicationref|263223566035050/);});
 test("Shinjo and Backbone require correct price and distinct ID fields",()=>{const s=link({event:"shinjo-2027-02-14",plan:"am",amount:3850,limit:1,count:0,required:["applicationref","playername","guardianconsent"]});assert.deepEqual(inspectHostedLink(s,Date.now()).issues,[]);assert.ok(inspectHostedLink({...s,event:"backbone_chiba_2027_round1",amount:6600,limit:60},Date.now()).issues.includes("千葉必須欄不一致"));});
 test("Saga and Aichi early expiry is not a new price authorization",()=>{const t=Date.parse("2027-02-02T00:00:00+09:00");assert.ok(inspectHostedLink(link({event:"rba_aichi_clinic_2027",tier:"early",plan:"full",amount:11000,limit:30,required:["guardian","player","grade"]}),t).issues.includes("早割期限経過後の有効リンク"));assert.ok(inspectHostedLink(link({event:"rba_saga_fukuoka_winter_2026",plan:"pm",amount:4500,limit:1,count:0,required:["applicationref","playername","applicationconsent"]}),t).issues.includes("早割専用経路の期限確認"));});
+
+import {buildProtocolOverview,protocolAreas,protocolSources,readProtocolCounts,safeCount} from "../lib/command-center-protocol.ts";
+test("protocol inventory unique and covers RBA, RTB, separate business and common governance",()=>{
+ assert.equal(new Set(protocolAreas.map(a=>a.id)).size,protocolAreas.length);
+ assert.equal(new Set(protocolSources.map(s=>s[1])).size,protocolSources.length);
+ for(const a of protocolAreas) for(const k of a.keys) assert.ok(protocolSources.some(s=>s[1]===k));
+ for(const id of ["web","payment","domestic","homecourt","dhub","journal","recordings","international","gpd","team","partners","store","rtb","independent","finance","automation","governance"]) assert.ok(protocolAreas.some(a=>a.id===id));
+});
+test("zero counts are evidence of a read only; missing, malformed, wrong-project or repeated rows stay unknown",()=>{
+ for(const v of [-1,NaN,Infinity,0.2,undefined,"0",null]) assert.equal(safeCount(v),null);
+ assert.equal(safeCount(0),0);
+ const results=protocolSources.map(([business,table])=>({business,table,count:0}));
+ const all=buildProtocolOverview(results);
+ assert.equal(all.find(a=>a.id==="rtb").coverage,"指定台帳取得");
+ assert.equal(all.find(a=>a.id==="independent").coverage,"独立原本未接続");
+ assert.ok(all.every(a=>a.release==="個別検証・承認待ち"));
+ const rba=results.find(r=>r.table==="profiles");
+ const wrong=[...results.filter(r=>r!==rba),{...rba,business:"RTB"}];
+ assert.equal(buildProtocolOverview(wrong).find(a=>a.id==="homecourt").coverage,"一部取得");
+ assert.equal(buildProtocolOverview([...results,rba]).find(a=>a.id==="homecourt").coverage,"一部取得");
+ assert.ok(buildProtocolOverview([]).filter(a=>a.keys.length).every(a=>a.coverage==="未確認"));
+});
+test("independent readers never cross businesses; failures do not turn into zeros",async()=>{
+ const seen=[];
+ const rows=await readProtocolCounts({RBA:async table=>{seen.push(table);if(table==="profiles")throw Error("unavailable");return 0;}});
+ assert.ok(seen.every(k=>!k.startsWith("rtb_")));
+ assert.ok(rows.filter(r=>r.business==="RTB").every(r=>r.count===null));
+ assert.equal(rows.find(r=>r.table==="profiles").count,null);
+ assert.equal(rows.find(r=>r.table==="service_offers").count,0);
+ const rtb=await readProtocolCounts({RTB:async table=>{assert.ok(table.startsWith("rtb_"));return 1;}});
+ assert.ok(rtb.filter(r=>r.business==="RBA").every(r=>r.count===null));
+});
+test("protocol page is owner and admin gated before reads, no public link or new credential",()=>{
+ const page=fs.readFileSync(new URL("../app/ja/my-homecourt/app/command-center/protocol/page.tsx",import.meta.url),"utf8");
+ const server=fs.readFileSync(new URL("../lib/command-center-protocol-server.ts",import.meta.url),"utf8");
+ const parent=fs.readFileSync(new URL("../app/ja/my-homecourt/app/command-center/page.tsx",import.meta.url),"utf8");
+ assert.ok(page.includes("index:false,follow:false"));
+ assert.ok(page.indexOf('if(process.env.RBA_COMMAND_CENTER_ENABLED!=="true")notFound()')<page.indexOf("await createClient()"));
+ assert.ok(page.indexOf("if(user.id!==owner)notFound()")<page.indexOf("await loadProtocolCoverage()"));
+ assert.ok(page.indexOf('if(roleError||profile?.role!=="admin")notFound()')<page.indexOf("await loadProtocolCoverage()"));
+ assert.ok(parent.indexOf("if(user.id!==owner)notFound()")<parent.indexOf("/command-center/protocol"));
+ assert.ok(server.includes('import "server-only"'));
+ assert.ok(server.includes('count:"exact",head:true'));
+ assert.ok(server.includes('rtbConfig?.url==="https://hehdpmirvedudejzcuih.supabase.co"'));
+ assert.doesNotMatch(server,/\.insert\(|\.update\(|\.upsert\(|\.delete\(|\.rpc\(/);
+});
