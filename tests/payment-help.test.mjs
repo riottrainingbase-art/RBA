@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { paymentHelpCopy, paymentHelpHref } from "../lib/payment-help.ts";
+import { paymentHelpCopy, paymentHelpHref, journeyCopy, getPaymentJourney, paymentJourney } from "../lib/payment-help.ts";
 
 const source = path => readFileSync(new URL("../"+path, import.meta.url), "utf8");
 const routes = {
@@ -46,4 +46,20 @@ test("five languages and all four public event routes generate distinct subject-
     }
     assert.equal(subjects.size, 15);
   }
+});
+
+test("common registration journey preserves distinct payment gates across five languages", () => {
+  assert.deepEqual(paymentJourney,{saga:"individual",rizehope:"review",backbone:"individual",aichi:"official"});
+  assert.deepEqual(Object.keys(journeyCopy),Object.keys(paymentHelpCopy));
+  for (const locale of Object.keys(journeyCopy)) {
+    assert.equal(journeyCopy[locale].steps.length,3);
+    for (const programme of Object.keys(paymentJourney)) {
+      assert.ok(getPaymentJourney(programme,locale));
+      assert.doesNotMatch(getPaymentJourney(programme,locale), /https?:|plink_|utm_|263\d{12}/);
+    }
+    assert.equal(getPaymentJourney("shinjo",locale),null);
+    assert.ok(journeyCopy[locale].restricted.includes("NEW DIRECTIONS"));
+  }
+  assert.match(source("components/payment-help.tsx"), /<RegistrationJourney programme=\{programme\}/);
+  assert.match(source("components/payment-quick-start.tsx"), /<RegistrationJourney locale=\{locale\}/);
 });
