@@ -73,3 +73,57 @@ export function paymentHelpHref(locale: HelpLocale, issue: number, programme?: H
   const subject = [programme ? programmes[programme] : "RBA", label].join(" / ");
   return "mailto:" + paymentDesk + "?subject=" + encodeURIComponent(subject);
 }
+
+// A single public registration journey; financial and eligibility gates stay in each event's existing server route.
+export const paymentJourney = {
+  saga: "individual",
+  rizehope: "review",
+  backbone: "individual",
+  aichi: "official",
+} as const satisfies Record<HelpProgramme, "individual" | "review" | "official">;
+export const journeyCopy = {
+  ja: {
+    title: "申込から参加確定まで",
+    steps: ["選手・プラン・規約を確認", "指定の方法でStripe決済", "入金・参加条件を照合後、正式案内"],
+    individual: "個別案内方式の場合は、正式申込後に空き枠と既払いを確認し、選手別の決済案内をお送りします。",
+    review: "参加資格・編成・枠・規約を審査します。国内チームは承認対象の前金、個人・海外は条件確認後の案内のみ。前金だけで参加は確約されません。",
+    official: "この公式ページで受付中のプランと金額を確認し、表示された申込・決済手順に従ってください。",
+    restricted: "新庄はNEW DIRECTIONS所属選手限定。一般受付はありません。登録済みの方は所属先の案内、または公式窓口をご利用ください。",
+  },
+  en: {
+    title: "Registration to confirmed participation",
+    steps: ["Check player, plan and terms", "Pay via the designated Stripe route", "Receive confirmation after payment and eligibility checks"],
+    individual: "When individual payment instructions are used, RBA checks the application, availability and prior payments before sending a player-specific link.",
+    review: "Eligibility, roster, capacity and terms are reviewed first. Domestic team deposits do not guarantee entry; individual and overseas payments require separate confirmation.",
+    official: "Check available plans and prices on the official event page and follow its current application and payment instructions.",
+    restricted: "Shinjo is restricted to NEW DIRECTIONS players. No public registration. Registered families can use their team instructions or contact RBA.",
+  },
+  "zh-tw": {
+    title: "從報名到正式確認參加",
+    steps: ["確認球員、方案及規定", "透過指定 Stripe 方式付款", "核對款項與參加條件後正式通知"],
+    individual: "採個別付款通知時，RBA 會先確認正式報名、名額及既有付款，再寄送球員專屬付款通知。",
+    review: "先審核資格、名單、名額及規定。國內隊伍訂金不保證參加；個人及海外隊伍需另行確認條件。",
+    official: "請在活動官方頁面確認開放方案與價格，依目前公布的報名及付款流程辦理。",
+    restricted: "新庄僅限 NEW DIRECTIONS 所屬球員，不對外招募。已報名家庭請依所屬隊伍通知或聯絡 RBA。",
+  },
+  ko: {
+    title: "신청부터 참가 확정까지",
+    steps: ["선수·옵션·규정 확인", "지정된 Stripe 결제 진행", "입금 및 참가 조건 확인 후 공식 안내"],
+    individual: "개별 결제 안내 방식인 경우 정식 신청 후 정원과 기존 결제를 확인하고 선수별 전용 링크를 보내 드립니다.",
+    review: "자격·선수단·정원·규정 심사가 먼저입니다. 국내 팀의 계약금은 참가를 보장하지 않으며 개인과 해외 팀은 별도 확인이 필요합니다.",
+    official: "공식 행사 페이지에서 접수 중인 옵션과 금액을 확인하고 안내된 절차를 따라 주세요.",
+    restricted: "신조는 NEW DIRECTIONS 소속 선수만 참가할 수 있으며 일반 모집은 없습니다. 등록한 가족은 소속 팀 안내 또는 RBA 공식 창구를 이용해 주세요.",
+  },
+  ms: {
+    title: "Daripada pendaftaran hingga pengesahan penyertaan",
+    steps: ["Semak pemain, pelan dan terma", "Bayar melalui laluan Stripe yang ditetapkan", "Terima pengesahan selepas semakan bayaran dan kelayakan"],
+    individual: "Jika arahan bayaran individu digunakan, RBA menyemak permohonan, kekosongan dan bayaran terdahulu sebelum menghantar pautan khusus pemain.",
+    review: "Kelayakan, senarai pemain, kapasiti dan terma mesti disemak dahulu. Deposit pasukan tempatan tidak menjamin penyertaan; individu dan pasukan luar negara memerlukan pengesahan berasingan.",
+    official: "Semak pelan yang dibuka dan harga pada halaman acara rasmi, kemudian ikuti arahan pendaftaran dan bayaran semasa.",
+    restricted: "Shinjo hanya untuk pemain NEW DIRECTIONS; tiada pendaftaran umum. Keluarga berdaftar boleh mengikuti arahan pasukan atau menghubungi RBA.",
+  },
+} as const satisfies Record<HelpLocale, {title:string;steps:readonly string[];individual:string;review:string;official:string;restricted:string}>;
+export function getPaymentJourney(programme: string, locale: HelpLocale) {
+  if (!Object.hasOwn(paymentJourney, programme)) return null;
+  return journeyCopy[locale][paymentJourney[programme as HelpProgramme]];
+}
