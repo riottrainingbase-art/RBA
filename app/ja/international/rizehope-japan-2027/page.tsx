@@ -1,3 +1,4 @@
+import { EventPaymentHelp } from "@/components/payment-help";
 import type { Metadata } from "next";
 import { SiteFrame } from "@/components/site-frame";
 import { RizehopeFestivalExperience } from "@/components/rizehope-festival-experience";
@@ -35,6 +36,7 @@ export default function RizehopeJapan2027() {
       {!open&&<p className={styles.note}>オンラインでの新規受付は終了しました。詳細はRBAへお問い合わせください。</p>}
       <section id="choose" className={styles.section}>
         <h2>参加方法を選ぶ</h2>
+        <EventPaymentHelp programme="rizehope" />
         {open&&<p className={styles.note}><strong>参加区分ごとに手続きが異なります</strong><br/>国内チームは公式申込フォームを送信し、RBAから受付番号付きの個別案内を受けて前金33,000円を決済する方式、UNITED個人は無料希望登録、海外チームは無料参加相談から開始します。前金は仮受付であり、正式出場は審査後にご案内します。個人は資格・編成・規約の確認と書面同意後にのみ個別決済をご案内します。すでに支払済みの方は再決済不要です。</p>}<p className={styles.small}>該当する参加方法を1つ選んでください。旅行費は参加費に含まれません。</p>
         <nav className={styles.audience} aria-label="参加方法">
           <a href="#domestic"><div><strong>国内チーム</strong><span>U12・チーム代表者</span></div><b>前金33,000円 ›</b></a>
@@ -47,9 +49,9 @@ export default function RizehopeJapan2027() {
         <div className={styles.panel}>
           <h3>チームで2日間参加</h3>
           <div className={styles.total}><span>2日間の参加費総額（税込）</span><strong>66,000円</strong></div>
-          <div className={styles.fees}><div><span>申込時のお支払い（前金）</span><strong>33,000円</strong></div><div><span>正式承認後の残金</span><strong>33,000円</strong></div></div>
+          <div className={styles.fees}><div><span>個別案内後のお支払い（前金）</span><strong>33,000円</strong></div><div><span>正式承認後の残金</span><strong>33,000円</strong></div></div>
           <p>国内・海外・UNITEDを含む最大10チームの計画です。</p>
-          {open&&<><span className={styles.step}>正式申込・前金必須</span><p>成人のチーム代表者が、1チームにつき1回、公式申込フォームを送信してください。RBAが申込内容・参加条件・枠を確認し、登録メールへ実在する申込確認番号付きの個別前金案内をお送りします。前金33,000円は必須です。フォーム送信だけでは課金・参加枠確保・出場保証はありません。</p><a className={styles.primary} href={domesticApplication} target="_blank" rel="noopener noreferrer">国内U12チームの正式申込へ（前金33,000円）</a><p className={styles.small}>番号が不明の場合はRBAへお問い合わせください。</p></>}
+          {open&&<><span className={styles.step}>正式申込・前金必須</span><p>成人のチーム代表者が、1チームにつき1回、公式申込フォームを送信してください。RBAが申込内容・参加条件・枠を確認し、登録メールへ申込確認番号付きの個別前金案内をお送りします。前金33,000円は必須です。フォーム送信だけでは課金・参加枠確保・出場保証はありません。</p><a className={styles.primary} href={domesticApplication} target="_blank" rel="noopener noreferrer">国内U12チームの正式申込へ（前金33,000円）</a><p className={styles.small}>番号が不明の場合はRBAへお問い合わせください。</p></>}
           <p>決済時は申込と同じメール・正式チーム名・RBAが案内した申込確認番号を入力してください。前金だけでは出場確定しません。資格・参加枠・運営条件を審査し、正式承認後に書面で残金33,000円と支払期限をご案内します。条件・完済確認後に参加確定となります。重複決済は不要です。</p>
           <details><summary>返金・参加条件</summary><p>資格不適合・満枠・主催者都合中止・安全体制不成立・最終規約に同意できない場合・参加確定前の辞退は前金全額返金です。詳しくは申込フォームと<a href="/ja/policies">RBA参加規約</a>をご確認ください。</p></details>
         </div>
@@ -62,7 +64,7 @@ export default function RizehopeJapan2027() {
           <div className={styles.fees}><div><span>資格・編成・規約確認と同意後の前金</span><strong>12,400円</strong></div><div><span>正式承認後の残金</span><strong>12,400円</strong></div></div>
           <p className={styles.note}>希望登録は無料です。登録だけでは課金も参加確定もありません。早割は終了しました。期限前に成立した既存の合意・お支払いには当初条件を適用し、再決済を求めません。</p>
           {open&&<><span className={styles.step}>無料希望登録</span><p>東北在住の小学6年生の保護者が無料で参加希望を登録してください。RBAが対象資格・編成・規約を確認して正式条件を書面で提示し、保護者の同意後に個別の前金決済をご案内します。</p><a className={styles.primary} href={unitedInterest} target="_blank" rel="noopener noreferrer">個人の無料参加希望を登録する</a><p className={styles.small}>希望登録時に支払いは不要です。前金のみで出場確定とはなりません。</p></>}
-          <p>RBAからの個別案内をご確認ください。前金照合後、正式参加承認と残金をご案内します。宿泊・移動費は別途。</p>
+          <p>RBAからの個別案内をご確認ください。前金の照合と正式承認を経て、残金と支払期限を書面でご案内します。宿泊・移動費は別途。</p>
           <details><summary>全額返金となる場合</summary><p>資格不適合・満枠・編成不可・主催者都合による中止・安全体制不成立・最終規約不同意・正式承認前の辞退は前金全額返金。</p></details>
         </div>
       </section>
