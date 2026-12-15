@@ -15,3 +15,12 @@ const stage=(patch={},f=flags,version="v1")=>payableKobeStage({...row,...patch},
 test("private stage eligible deposit or balance only",()=>{assert.equal(stage(),"deposit");assert.equal(stage({status:"deposit_checkout_open"}),"deposit");assert.equal(stage({status:"balance_approved",deposit_paid_at:"2026-12-15T00:00:00Z"}),"balance");assert.equal(stage({status:"balance_checkout_open",deposit_paid_at:"2026-12-15T00:00:00Z"}),"balance")});
 test("balance requires previous reconciled deposit and independent flag",()=>{assert.equal(stage({status:"balance_approved"}),null);assert.equal(stage({status:"balance_approved",deposit_paid_at:"2026-12-15T00:00:00Z"},{deposit:true,balance:false}),null);assert.equal(stage({status:"balance_approved",deposit_paid_at:"2026-12-15T00:00:00Z"},{deposit:false,balance:true}),"balance");assert.equal(stage({},{deposit:false,balance:true}),null)});
 test("bad version, expiry, eligibility, price, duplicate or refund blocks",()=>{for(const patch of [{total_jpy:99999},{balance_jpy:1},{deposit_jpy:1},{eligibility_verified_at:null},{program_code:"other"},{terms_version:"old"},{invite_expires_at:"invalid"},{invite_expires_at:"2026-12-14"},{status:"deposit_creating"},{status:"paid"},{balance_paid_at:"today"},{deposit_paid_at:"today"},{refund_completed_at:"today"}])assert.equal(stage(patch),null);assert.equal(payableKobeStage(null,"v1",flags,now.getTime()),null)});
+
+test("quick entry only offers existing open intake and exposes paid event first", async()=>{
+ const {quickEntries}=await import("../lib/united-entry.ts");
+ const quick=quickEntries(unitedEvents,now);
+ assert.deepEqual(quick.map(x=>x.event.id),["shizugawa","kansai-guam","shenzhen","rizehope","fukuoka"]);
+ assert.ok(quick.every(x=>x.route.href&&["full","interest"].includes(x.route.kind)));
+ assert.ok(!quick.some(x=>x.event.stage==="中止"));
+ assert.deepEqual(quickEntries(unitedEvents,new Date("2028-01-01T00:00:00+09:00")),[]);
+});
