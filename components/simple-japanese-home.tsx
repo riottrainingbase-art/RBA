@@ -27,7 +27,6 @@ export async function SimpleJapaneseHome() {
             <p className={styles.intro}>{rbaBrand.family.value}</p>
             <nav className={styles.actions} aria-label="目的別のご案内" data-home-entry="primary">
               <a className={styles.primary} href="/ja/registration#pay-entry">申込・お支払い</a>
-              <a className={styles.secondary} href="#home-programmes">開催予定を見る</a>
               <a className={styles.secondary} href="/ja/sendai-school">スクール・体験</a>
               <a className={styles.secondary} href="/ja/coaches" data-growth-id="home-hero-coaches">指導者の学び</a>
               <a className={styles.secondary} href="/ja/team-training" data-growth-id="home-hero-team-training">チーム指導・開催相談</a>

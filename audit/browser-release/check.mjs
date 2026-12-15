@@ -107,6 +107,16 @@ try{
         }
         if(errors.length)issues.push("client runtime error");
         if(path.startsWith("/ja/rtb")&&summary.eventPayments!==0)issues.push("RTB checkout exposed in anonymous offline audit");
+        if(path==="/ja"&&await page.locator('nav[data-home-entry="primary"] a').first().getAttribute("href")!=="/ja/registration#pay-entry")issues.push("homepage checkout shortcut missing");
+        if(/^\/(?:ja\/|zh-tw\/|ko\/|ms\/)?registration$/.test(path)){
+          const quick=page.locator("#pay-entry");
+          if(await quick.count()!==1)issues.push("payment-first directory missing");
+          const cards=await quick.locator("article[data-programme-id]").evaluateAll(es=>es.map(e=>({id:e.getAttribute("data-programme-id"),kind:e.getAttribute("data-payment-kind"),href:e.querySelector("a")?.getAttribute("href"),height:e.querySelector("a")?.getBoundingClientRect().height??0})));
+          if(new Set(cards.map(c=>c.id)).size!==cards.length||cards.some(c=>!c.href?.startsWith("/ja/")||c.height<48))issues.push("payment-first route or touch-target regression");
+          if(cards.some(c=>c.kind==="integrated"&&!["nago","shizugawa"].includes(c.id)))issues.push("unapproved integrated payment route");
+          if(cards.some(c=>c.id==="shizugawa"&&c.href!=="/ja/events/shizugawa-united-2027/payment?programme=shizugawa"))issues.push("incorrect Shizugawa payment handoff");
+          if(await page.locator('#pay-entry a[href*="stripe.com"],#pay-entry form').count())issues.push("payment directory bypasses guarded official destinations");
+        }
         if(path==="/ja"&&(summary.entryCount!==7||summary.entryColumns!==(viewport.width<=340?1:viewport.width<=700?2:3)||summary.entrySizes.some(h=>h<48)))issues.push("homepage choice grid or touch target regression");
         if(/^(?:\/(?:ja|zh-tw|ko))?\/international$/.test(path)&&(summary.pathwayCount!==5||!summary.pathwaysBeforeVisit||summary.pathwaySizes.some(h=>h<48)))issues.push("international pathway order or touch target regression");
         if(path==="/ja/saga"&&(summary.h1!==1||!summary.eventRoot||!pickerPassed||summary.eventPayments!==0||summary.eventPaymentSizes.some(h=>h<44)||!summary.eventEntryBeforeHistory||!summary.eventHistoryClosed))issues.push("Saga event-first registration layout or touch target regression");
