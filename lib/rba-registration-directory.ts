@@ -55,3 +55,6 @@ export function paymentQuickEntries(now=Date.now()){
   return item?[{...item,kind:route.kind,href:route.href??item.href}]:[];
  });
 }
+
+/** One request-time observation for both the quick list and remaining entries. */
+export function registrationRequestTime(){return Date.now();}
