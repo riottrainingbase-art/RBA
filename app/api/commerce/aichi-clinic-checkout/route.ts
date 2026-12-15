@@ -24,12 +24,12 @@ export async function POST(request:Request){
  const {data:id,error}=await admin.rpc("reserve_aichi_clinic",{p_plan:plan,p_identity:identity,p_guardian:guardian,p_email:email,p_phone:phone,p_player:player,p_grade:grade,p_team:team,p_amount:p.amount,p_terms:aichiTermsVersion,p_capacity:p.capacity});
  if(error)return fail("受付状況を確認できません。RBAへお問い合わせください。",503);
  if(!id)return fail("満席または同じ選手のお申し込みがあります。重複決済せずRBAへご確認ください。",409);
- const metadata={event:aichiEvent,plan,terms_version:aichiTermsVersion};
+ const metadata={event:aichiEvent,plan,terms_version:aichiTermsVersion,registration_ref:id};
  try{
   const session=await stripe.checkout.sessions.create({mode:"payment",locale:"ja",adaptive_pricing:{enabled:false},customer_email:email,client_reference_id:id,metadata,payment_intent_data:{metadata,receipt_email:email},line_items:[{quantity:1,price_data:{currency:"jpy",unit_amount:p.amount,product_data:{name:`RBA 愛知クリニック ${p.title}（選手1名・税込）`}}}],success_url:aichiOrigin+aichiPaymentPath+"/complete",cancel_url:aichiOrigin+aichiPaymentPath+"?status=cancelled",expires_at:Math.floor(Date.now()/1000)+3600},{idempotencyKey:`aichi-clinic-${id}`});
-  if(!session.livemode||!session.url||new URL(session.url).hostname!=="checkout.stripe.com")return fail("決済画面を確認できません。RBAへお問い合わせください。",503);
+  if(!session.livemode||session.mode!=="payment"||session.status!=="open"||session.currency!=="jpy"||session.amount_total!==p.amount||session.client_reference_id!==id||session.metadata?.registration_ref!==id||!session.url||new URL(session.url).hostname!=="checkout.stripe.com")return fail("決済画面を確認できません。RBAへお問い合わせください。",503);
   const {data:updated,error:saveError}=await admin.from("aichi_clinic_applications").update({status:"open",stripe_session_id:session.id}).eq("id",id).eq("status","creating").select("id").maybeSingle();
-  if(saveError||!updated){try{await stripe.checkout.sessions.expire(session.id);}catch{}return fail("決済状態を確認できません。再決済せずRBAへお問い合わせください。",503);}
+  if(saveError||!updated){/* Preserve the reservation for reconciliation; an ambiguous save is not a cancellation. */return fail("決済状態を確認できません。再決済せずRBAへお問い合わせください。",503);}
   const response=NextResponse.redirect(session.url,303);response.headers.set("Cache-Control","no-store");response.headers.set("Referrer-Policy","no-referrer");return response;
  }catch{return fail("決済の開始を確認できませんでした。重複決済せずRBAへお問い合わせください。",503);}
 }

@@ -48,3 +48,26 @@ test("Backbone uses its own existing metadata schema with exact terms and partic
 
 import {readFileSync} from "node:fs";
 test("Backbone signed flow uses current evidence and retains ambiguous reservations",()=>{const w=readFileSync(new URL("../app/api/backbone/chiba-2027/webhook/route.ts",import.meta.url),"utf8"),c=readFileSync(new URL("../app/api/backbone/chiba-2027/checkout/route.ts",import.meta.url),"utf8");assert.match(w,/constructEvent/);assert.match(w,/stripe\.checkout\.sessions\.retrieve/);assert.match(w,/verifyRegistrationReceipt/);assert.doesNotMatch(w,/update\(\{status:"expired"\}\)/);assert.match(c,/chibaPaymentsEnabled\(\)/);assert.match(c,/session\.amount_total!==CHIBA_PRICE/);assert.doesNotMatch(c,/status:"cancelled"|await release\(/);});
+
+for(const [scheme,key] of [["aichi-native","plan"],["miyagi-legacy","programme"]]){
+ test(scheme+" exact current registration evidence",()=>{
+  const f=fixture();f.e.metadataScheme=scheme;
+  const metadata={event:f.e.event,registration_ref:f.e.reference,[key]:f.e.plan,terms_version:f.e.ledgerVersion};
+  f.s.metadata={...metadata};f.i.metadata={...metadata};assert.equal(verify(f).ok,true);
+  delete f.i.metadata.registration_ref;assert.equal(verify(f).ok,false);
+  f.i.metadata={...metadata};f.i.metadata[key]="other";assert.equal(verify(f).ok,false);
+  f.i.metadata={...metadata};f.c.amount_refunded=10;assert.equal(verify(f).ok,false);
+ });
+}
+test("Aichi and Miyagi never trust stale webhook snapshots or release on expiration",()=>{
+ for(const slug of ["aichi-clinic","miyagi-united"]){
+  const w=readFileSync(new URL("../app/api/commerce/"+slug+"-webhook/route.ts",import.meta.url),"utf8");
+  assert.match(w,/constructEvent/);assert.match(w,/stripe\.checkout\.sessions\.retrieve/);assert.match(w,/verifyRegistrationReceipt/);
+  assert.match(w,/api\.stripe\.com\/v1\/account/);assert.match(w,/eq\("stripe_session_id",session\.id\)/);
+  assert.doesNotMatch(w,/status:terminal|status:"expired"/);
+ }
+ const c=readFileSync(new URL("../app/api/commerce/aichi-clinic-checkout/route.ts",import.meta.url),"utf8");
+ assert.match(c,/registration_ref:id/);assert.match(c,/aichiLegacyCutoverReady/);assert.doesNotMatch(c,/sessions\.expire/);
+ const old=readFileSync(new URL("../app/api/commerce/miyagi-united-checkout/route.ts",import.meta.url),"utf8");
+ assert.match(old,/if\(programme==="rizehope"\)return fail/);assert.match(old,/if\(programme==="shizugawa"\)return fail/);
+});

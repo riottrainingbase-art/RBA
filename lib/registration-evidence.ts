@@ -6,7 +6,7 @@ export type RegistrationExpected = {
   account: string; event: string; reference: string; plan: string; email: string;
   amount: number; sessionId: string; ledgerVersion: string;
   paymentLink?: string;
-  metadataScheme?: "saga-v2"|"backbone-full";
+  metadataScheme?: "saga-v2"|"backbone-full"|"aichi-native"|"miyagi-legacy";
 };
 type Metadata = Record<string, string> | null;
 type Id = string | {id: string} | null;
@@ -23,7 +23,9 @@ const id=(value:Id|undefined)=>typeof value==="string"?value:value?.id;
 const metaMatches=(m:Metadata,e:RegistrationExpected)=>!!m&&m.event===e.event&&
   (e.metadataScheme==="backbone-full"?
     m.registration_id===e.reference&&m.payment_stage===e.plan&&m.terms_version===e.ledgerVersion:
-    m.registration_ref===e.reference&&m.plan===e.plan&&m.ledger_version===e.ledgerVersion);
+    e.metadataScheme==="aichi-native"||e.metadataScheme==="miyagi-legacy"?
+      m.registration_ref===e.reference&&(e.metadataScheme==="aichi-native"?m.plan:m.programme)===e.plan&&m.terms_version===e.ledgerVersion:
+      m.registration_ref===e.reference&&m.plan===e.plan&&m.ledger_version===e.ledgerVersion);
 export function verifyRegistrationReceipt(e:RegistrationExpected,s:Session,i:Intent,c:Charge|null) {
   if(e.account!=="acct_1UGdxZRXDnnSs6XN"||!e.reference||!e.event||!e.plan||!e.email||
      !e.sessionId||!e.ledgerVersion||!Number.isSafeInteger(e.amount)||e.amount<=0)
