@@ -31,17 +31,23 @@ export function safeCount(v: unknown): number | null {
 }
 /** Reads each source independently. No fallback to another brand/client; failures stay unknown. */
 export async function readProtocolCounts(readers: Partial<Record<Business, CountReader>>): Promise<CountResult[]> {
- const out: CountResult[] = [];
- for (let start = 0; start < protocolSources.length; start += 5) {
-  const batch = protocolSources.slice(start, start + 5);
-  out.push(...await Promise.all(batch.map(async ([business, table]) => {
-   const reader = readers[business];
-   let count: number | null = null;
-   try { if (reader) count = safeCount(await reader(table)); } catch { /* unknown */ }
-   return { business, table, count };
-  })));
- }
- return out;
+ // Give both businesses independent bounded worker pools. A slow RBA read must not
+ // delay the first RTB read until the shared deadline is exhausted.
+ const readBusiness=async (business:Business,limit:number)=>{
+  const sources=protocolSources.filter(s=>s[0]===business);
+  const out:CountResult[]=[];
+  for(let start=0;start<sources.length;start+=limit){
+   out.push(...await Promise.all(sources.slice(start,start+limit).map(async ([,table])=>{
+    const reader=readers[business];
+    let count:number|null=null;
+    try {if(reader)count=safeCount(await reader(table));}catch{/* unknown */}
+    return {business,table,count};
+   })));
+  }
+  return out;
+ };
+ const [rba,rtb]=await Promise.all([readBusiness("RBA",3),readBusiness("RTB",2)]);
+ return [...rba,...rtb];
 }
 type Area = { id: string; business: Business | "独立事業" | "共通"; title: string; priority: "P0"|"P1"; keys: readonly ProtocolSourceKey[]; check: string; next: string };
 export const protocolAreas: readonly Area[] = [
@@ -58,7 +64,7 @@ export const protocolAreas: readonly Area[] = [
  {id:"partners",business:"RBA",title:"営業・協賛・パートナー",priority:"P1",keys:["rba_advertisers","global_partners"],check:"承認済みロゴ・権益、相手別の最新返信、既送、配信停止、契約",next:"正規窓口・相手別提案・書面合意。未承認送信・独占表示なし"},
  {id:"store",business:"RBA",title:"RBA STORE・物販",priority:"P1",keys:["rba_essentials_orders"],check:"価格・在庫・送料・決済・提供状況・返品、権利・住所の保護",next:"原本を照合し、受注・入金・出荷・返品を区別"},
  {id:"rtb",business:"RTB",title:"RTB・体験・PT・会員・請求",priority:"P0",keys:["rtb_intro_slots","rtb_billing_events","rtb_subscriptions","rtb_member_bindings","rtb_private_invoices"],check:"独立DB・認証・Stripe事業区分・既存予約・契約・領収・返金",next:"RTB専用受付と外部予約・決済原本を照合。新規ドメイン・RBAとの顧客統合なし"},
- {id:"independent",business:"独立事業",title:"独立事業の営業・見積・受注",priority:"P0",keys:[],check:"事業別の原本・契約主体・見積・原価・仕入・輸送・通貨・入金",next:"独立した連携先を確認するまでRBA/RTBのデータ・資金を転用しない"},
+ {id:"independent",business:"独立事業",title:"JPNentry・独立事業の営業・見積・受注",priority:"P0",keys:[],check:"事業別の原本・契約主体・見積・原価・仕入・輸送・通貨・入金",next:"独立した連携先を確認するまでRBA/RTBのデータ・資金を転用しない"},
  {id:"finance",business:"RBA",title:"収支・利益・キャッシュフロー",priority:"P0",keys:["event_financials","operating_costs","transaction_ledger"],check:"税込/税抜、通貨、契約・前受・受領・振込・着金・原価・利益",next:"会計/銀行/証憑は別原本。目標と実績を分け、未取得の費用はゼロにしない"},
  {id:"automation",business:"共通",title:"Gmail・自動化・予定",priority:"P0",keys:["automation_dispatch_log"],check:"事業別送信元、公式ロゴ、承認票、最新返信・重複、予定衝突、配信停止",next:"既存ジョブ台帳の原本と照合し、重複タスクを作らない。外部送信は個別承認"},
  {id:"governance",business:"共通",title:"マスタープロトコル・公開・安全",priority:"P0",keys:["governance_documents","go_live_checks"],check:"対象版、必須E2E、権限・個人情報、安全、復旧、個別公開承認",next:"同一候補で検証。公開・取引条件変更・権限変更を自動許可しない"}
@@ -75,5 +81,17 @@ export function buildProtocolOverview(results: readonly CountResult[]) {
   const available = items.filter(i => i.count !== null).length;
   const coverage = items.length === 0 ? "独立原本未接続" : available === 0 ? "未確認" : available < items.length ? "一部取得" : "指定台帳取得";
   return {...area,items,available,coverage,release:"個別検証・承認待ち" as const};
+ });
+}
+
+/** Count unique specified sources, never overlapping area totals or customer records. */
+export function summarizeProtocolSources(results:readonly CountResult[]){
+ return (["RBA","RTB"] as const).map(business=>{
+  const sources=protocolSources.filter(s=>s[0]===business);
+  const counts=sources.map(([,table])=>{
+   const matching=results.filter(r=>r.table===table);
+   return matching.length===1&&matching[0].business===business?safeCount(matching[0].count):null;
+  });
+  return {business,total:sources.length,available:counts.filter(v=>v!==null).length,unknown:counts.filter(v=>v===null).length,empty:counts.filter(v=>v===0).length};
  });
 }
