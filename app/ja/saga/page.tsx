@@ -4,6 +4,7 @@ import { sagaAdmin } from "@/lib/saga-winter-server";
 import { KyushuContact } from "@/components/kyushu-contact";
 import eventStyles from "@/components/event-registration.module.css";
 import { SagaRegistrationPicker } from "@/components/saga-registration-picker";
+import { EventPaymentHelp } from "@/components/payment-help";
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
@@ -331,6 +332,7 @@ export default async function SagaPage() {
 
           <section id="entry" className={eventStyles.section}>
             <h2>参加日・料金・申込</h2>
+            <EventPaymentHelp programme="saga" />
             <p>練習でできることを、試合で使える力に。相手を見て判断する1対1や少人数ゲームを通して、自分で考えてプレーする経験を積みます。初参加・所属チーム不問。</p>
             {accepting&&!maintenance&&<p className={eventStyles.note}><strong>申込から参加確定まで3ステップ</strong><br/>{direct?"① プランを選び申込情報を入力 → ② その場でStripe決済 → ③ 照合後、参加確定のメールを確認。":"① 参加フォームを1回送信 → ② RBAから届くメールの決済ボタンを押す → ③ 支払い照合後、参加確定のメールを確認。"}</p>}
             {accepting&&!maintenance&&earlybirdOpen && <p className={eventStyles.note}><strong>早割適用価格：12月20日（日）23:59まで</strong><br/>{direct?"全プラン1,000円引き。対象期間中は決済画面に早割を適用します。金額をご確認ください。":"全プラン1,000円引き。早割対象の個別メールではコード SAGA1000 を事前入力した決済URLをご案内します。決済画面で割引後の金額を確認してください。"}</p>}
@@ -367,7 +369,7 @@ export default async function SagaPage() {
             <h2>よくある質問</h2>
             <details><summary>1部だけでも参加できますか？</summary><p>はい。午前、午後、夜（28日のみ）から選べます。全日程への参加は必須ではありません。</p></details>
             <details><summary>今のチームに所属したまま参加できますか？</summary><p>はい。移籍・所属変更は不要です。小学生・中学生の男女が対象で、経験に応じて課題を調整します。</p></details>
-            <details><summary>申込後、いつ支払えばよいですか？</summary><p>{maintenance?"受付方法を切り替えています。既存のお申し込みについては公式窓口へご相談ください。":direct?"初めてのお申込みは、情報入力後すぐにStripeでお支払いください。":"RBAから申込確認番号付きの個別決済案内が届いたらすぐお支払いできます。"}お支払い済みの方は、そのままお越しください。</p></details>
+            <details><summary>申込後、いつ支払えばよいですか？</summary><p>{maintenance?"受付方法を切り替えています。既存のお申し込みについては公式窓口へご相談ください。":direct?"初めてのお申込みは、情報入力後すぐにStripeでお支払いください。":"RBAから申込確認番号付きの個別決済案内が届いたらすぐお支払いできます。"}お支払い済みの方は再決済せず、照合後に届く参加確定のメールをご確認ください。</p></details>
             <details><summary>決済後は何をすればよいですか？</summary><p>入金と申込を照合し、参加確定・集合等の詳細を登録メールへお知らせします。受付できない場合は全額返金します。</p></details>
             <a className={eventStyles.primary} href="#entry">料金・申込に戻る <ArrowRight size={17}/></a>
           </section>
