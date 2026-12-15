@@ -2,6 +2,7 @@ import { ArrowRight, Check, Globe2, ShieldCheck, Trophy, Users } from "lucide-re
 import { Locale, localePath, SiteFrame } from "./site-frame";
 import { isProgrammeActive, programmes } from "./programme-data";
 import { UnitedParticipationGuide } from "./united-participation-guide";
+import { United2027Hub } from "./united-2027-hub";
 import { tr } from "./network-data";
 import { DhubGameEnquiry } from "./dhub-game-enquiry";
 
@@ -30,6 +31,7 @@ function PlatformPage({locale,kind}:{locale:Locale;kind:"united"|"connect"|"orga
   </div>
 </section>
 <UnitedParticipationGuide locale={locale}/>
+<United2027Hub locale={locale}/>
 <section className="homecourt-product-preview section-pad">
   <div className="section-head"><div><p className="section-index">OPEN NOW / VERIFIED</p><h2>{({ja:"今、UNITEDにつながる参加機会。",en:"Open opportunities that connect to UNITED now.","zh-tw":"目前可連到 UNITED 的參加機會。",ko:"현재 UNITED로 이어지는 참가 기회."})[locale]}</h2></div><p>{({ja:"現在の公式データで募集が確認できる企画だけを表示しています。",en:"Only programmes currently verified as open are shown.","zh-tw":"只顯示目前官方資料確認為開放報名的企畫。",ko:"현재 공식 데이터에서 모집 중으로 확인된 프로그램만 표시합니다."})[locale]}</p></div>
   {unitedProgrammes.length?<div className="homecourt-preview-grid">{unitedProgrammes.map(programme=><article key={programme.id}><span>UNITED</span><h3>{tr(programme.title,locale)}</h3><p>{tr(programme.date,locale)} · {tr(programme.place,locale)}</p><p>{tr(programme.audience,locale)}</p><p>{tr(programme.price,locale)}</p><a className="button button-dark" href={programme.applicationUrl} target="_blank" rel="noreferrer">{({ja:"公式申込へ",en:"Official application","zh-tw":"官方報名",ko:"공식 신청"})[locale]}<ArrowRight/></a></article>)}</div>:<div className="homecourt-private-note"><Users/><div><strong>{({ja:"正式募集を確認できる企画はありません。志津川・RIZEHOPEは開催条件を調整中です。",en:"No programmes are confirmed open. Shizugawa and RIZEHOPE arrangements are pending.","zh-tw":"目前沒有確認開放報名的 RBA UNITED 企畫。",ko:"현재 모집이 확인된 RBA UNITED 프로그램이 없습니다."})[locale]}</strong><p>{({ja:"Development Campは別プログラムです。育成キャンプを探す場合はDevelopment Campページをご覧ください。",en:"Development Camp is a separate programme. Use the Development Camp page for learning-focused camps.","zh-tw":"Development Camp 是不同的方案。若要尋找培育營隊，請前往 Development Camp 頁面。",ko:"Development Camp는 별도 프로그램입니다. 성장 중심 캠프는 Development Camp 페이지에서 확인하세요."})[locale]}</p><a className="text-link" href={localePath(locale,"camp")}>Development Camp <ArrowRight/></a></div></div>}
