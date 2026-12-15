@@ -72,3 +72,14 @@
 .audience a b{font-size:16px;white-space:nowrap}
 .audience a:hover{text-decoration:underline;text-underline-offset:3px}
 @media(max-width:360px){.dayChoices button{font-size:13px}.option{gap:7px;padding:9px}.option[data-selected=true]{padding:8px}.option .price strong{font-size:18px}.audience a b{font-size:14px}}
+
+/* Plan selection is not payment; distinguish it from checkout. */
+.planAction,.supportAction{display:flex;align-items:center;justify-content:center;min-height:48px;padding:12px 16px;border-radius:8px;font-size:15px;font-weight:750;line-height:1.4;text-align:center;text-decoration:none;color:#fff}
+.planAction,.planAction:visited{background:#121110;color:#fff}
+.supportAction,.supportAction:visited{background:#526276;color:#fff}
+.planAction:hover,.supportAction:hover{text-decoration:underline;text-underline-offset:3px}
+.dayChoices button{border-color:#a2a8b0;color:#121110}
+.dayChoices button[aria-pressed=true]{background:#121110;border-color:#121110;color:#fff}
+.option{border-color:#a2a8b0}
+.option[data-selected=true]{border-color:#121110;background:#f7f6f2}
+.option input,.check input{accent-color:#121110}

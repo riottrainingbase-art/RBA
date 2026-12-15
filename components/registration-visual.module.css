@@ -1,0 +1,25 @@
+/* Presentation only: never infer payment availability from colour. */
+.quickGroup{margin-top:1.5rem;--entry-accent:#121110;--entry-tint:#f7f6f2}
+.quickGroup[data-route-kind="integrated"]{--entry-accent:#A64A12;--entry-tint:#fff4eb}
+.quickGroup[data-route-kind="plan"]{--entry-accent:#121110;--entry-tint:#f7f6f2}
+.quickGroup[data-route-kind="individual"]{--entry-accent:#10233F;--entry-tint:#edf2f8}
+.groupHeading{border-left:5px solid var(--entry-accent);padding:.7rem .875rem;background:var(--entry-tint);border-radius:0 .5rem .5rem 0}
+.card{display:flex;flex-direction:column;min-width:0;overflow-wrap:anywhere;background:#fff;color:#121110;border:1px solid #a2a8b0;border-top:4px solid var(--entry-accent,#121110);border-radius:12px;padding:1.125rem}
+.cardTitle{font-size:1.0625rem;font-weight:750;line-height:1.45}
+.detail{margin:.55rem 0;font-size:.9375rem;line-height:1.65}
+.price{font-size:clamp(1.375rem,3vw,1.75rem);font-weight:800;font-variant-numeric:tabular-nums;line-height:1.35;margin:.6rem 0 1rem}
+.price span{font-size:.75rem;font-weight:500;white-space:nowrap}
+.action,.helpAction{display:flex;align-items:center;justify-content:center;gap:.5rem;min-height:48px;width:100%;margin-top:auto;padding:.8rem 1rem;border-radius:8px;background:var(--entry-accent,#121110);color:#fff;text-align:center;font-size:.9375rem;font-weight:750;line-height:1.45;text-decoration:none;overflow-wrap:anywhere}
+.action:visited,.helpAction:visited{color:#fff}
+.action:hover,.helpAction:hover{text-decoration:underline;text-underline-offset:3px}
+.action:focus-visible,.helpAction:focus-visible{outline:3px solid #A64A12;outline-offset:3px}
+.helpAction{background:#526276;margin:.75rem 0 0}
+.helpPanel{border:1px solid #a2a8b0;border-radius:12px;background:#f1f4f7;color:#121110;padding:1.25rem}
+.otherCard[data-entry-mode="review"]{--entry-accent:#10233F}
+.otherCard[data-entry-mode="interest"],.otherCard[data-entry-mode="support"]{--entry-accent:#526276}
+.otherCard[data-entry-mode="shop"]{--entry-accent:#A64A12}
+.journey{background:#fff;border:1px solid #a2a8b0;border-radius:12px;padding:1rem;color:#121110}
+.journeyStep{display:flex;align-items:flex-start;gap:.6rem;min-width:0;background:#f7f6f2;border-radius:8px;padding:.75rem;font-size:.9375rem;line-height:1.5}
+.stepNumber{display:grid;place-items:center;flex:0 0 1.75rem;height:1.75rem;background:#121110;color:white;border-radius:50%;font-weight:750}
+@media (min-width:640px){.helpAction{width:fit-content}.card{padding:1.25rem}}
+@media (max-width:639px){.card{padding:1rem}.groupHeading{padding:.65rem .75rem}.journeyStep{align-items:center}}
