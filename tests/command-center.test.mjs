@@ -97,3 +97,15 @@ test("summary counts each source once, distinguishes missing/zero and rejects du
  const changed=[...rows.filter(x=>x!==r),{...r,business:"RBA"},one];
  assert.deepEqual(summarizeProtocolSources(changed),[{business:"RBA",total:30,available:29,unknown:1,empty:29},{business:"RTB",total:5,available:4,unknown:1,empty:4}]);
 });
+
+
+test("registration process is present in all current public locales, no new payment target",()=>{
+ const guide=fs.readFileSync(new URL("../components/registration-process-guide.tsx",import.meta.url),"utf8");
+ const ja=fs.readFileSync(new URL("../app/ja/registration/page.tsx",import.meta.url),"utf8");
+ const localized=fs.readFileSync(new URL("../components/localized-registration.tsx",import.meta.url),"utf8");
+ assert.ok(ja.includes('<RegistrationProcessGuide locale="ja"/>'));
+ assert.ok(localized.includes('<RegistrationProcessGuide locale={locale}/>'));
+ for(const locale of ['ja','en','"zh-tw"','ko','ms']) assert.ok(guide.includes(locale+':{title:'));
+ assert.doesNotMatch(guide,/https?:\/\/|href=|<form\b|onSubmit=|\bStripe\b/);
+ assert.ok(guide.includes("未確定の日程・料金・対戦相手は確約しません"));
+});
