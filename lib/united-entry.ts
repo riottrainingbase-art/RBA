@@ -17,3 +17,11 @@ export function entryRoute(event:UnitedEvent,now=new Date()):EntryRoute{
 }
 export function getEntryEvent(unitedEvents:readonly UnitedEvent[],id:unknown){return typeof id==="string"?unitedEvents.find(event=>event.id===id):undefined;}
 export function entryPath(id:string){return "/ja/united/apply?event="+encodeURIComponent(id);}
+
+// Keep the first screen actionable: only currently open existing intake/payment routes.
+// The complete annual calendar still lists future, cancelled and consultation-only events.
+export function quickEntries(events:readonly UnitedEvent[],now=new Date()){
+ return events.map(event=>({event,route:entryRoute(event,now)}))
+  .filter(item=>item.route.kind==="full"||item.route.kind==="interest")
+  .sort((a,b)=>Number(b.route.kind==="full")-Number(a.route.kind==="full")||a.event.start.localeCompare(b.event.start));
+}
