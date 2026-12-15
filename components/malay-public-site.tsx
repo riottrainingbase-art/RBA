@@ -3,7 +3,7 @@ import Link from "next/link";
 import {DocumentLanguage} from "./document-language";
 import {malayPages,type MalayLink,type MalayPage} from "@/lib/malay-public-pages";
 import styles from "./malay-public-site.module.css";
-const nav=[["Program","/ms/opportunities"],["Jadual","/ms/schedule"],["Yuran","/ms/services"],["Antarabangsa","/ms/international"],["Hubungi","/ms/contact"]] as const;
+const nav=[["Daftar dan bayar","/ms/registration"],["Program","/ms/opportunities"],["Jadual","/ms/schedule"],["Yuran","/ms/services"],["Antarabangsa","/ms/international"],["Hubungi","/ms/contact"]] as const;
 const languages=[["English","/","en"],["日本語","/ja","ja"],["繁中","/zh-tw","zh-Hant-TW"],["한국어","/ko","ko"],["Bahasa Melayu","/ms","ms"]] as const;
 const wa="https://wa.me/818032483703?text="+encodeURIComponent("Salam RBA, saya ingin bertanya tentang program bola keranjang atau kerjasama di Malaysia.");
 function Action({link}:{link:MalayLink}){return <a className={styles.action} href={link.href}>{link.label}{link.language&&<span className={styles.lang}> ({link.language})</span>} <span aria-hidden="true">↗</span></a>;}
