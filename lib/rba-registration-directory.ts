@@ -35,3 +35,23 @@ export function visibleRegistrationEntries(now=Date.now()){return registrationEn
 
 // Shared directory/page cutoff, evaluated on each server request.
 export function isRegistrationEntryVisible(id:string,now=Date.now()){return visibleRegistrationEntries(now).some(entry=>entry.id===id);}
+
+/** Presentation-only shortcuts to the existing official programme pages. The destination remains authoritative for readiness, eligibility and price. Never create a payment or bypass a form. */
+export const paymentQuickKinds=["integrated","plan","individual"] as const;
+export type PaymentQuickKind=typeof paymentQuickKinds[number];
+const quickPaymentRoutes:readonly {id:string;kind:PaymentQuickKind;href?:string}[]=[
+ {id:"nago",kind:"integrated"},
+ {id:"shizugawa",kind:"integrated",href:"/ja/events/shizugawa-united-2027/payment?programme=shizugawa"},
+ {id:"saga",kind:"plan"},
+ {id:"okinawa",kind:"plan"},
+ {id:"aichi",kind:"plan"},
+ {id:"rizehope",kind:"individual",href:"/ja/international/rizehope-japan-2027#choose"},
+ {id:"backbone",kind:"individual"},
+];
+export function paymentQuickEntries(now=Date.now()){
+ const visible=visibleRegistrationEntries(now);
+ return quickPaymentRoutes.flatMap(route=>{
+  const item=visible.find(entry=>entry.id===route.id);
+  return item?[{...item,kind:route.kind,href:route.href??item.href}]:[];
+ });
+}
