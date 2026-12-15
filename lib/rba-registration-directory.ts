@@ -1,3 +1,4 @@
+import {quickKindAllowed} from "./registration-workflows.ts";
 import { chibaDevelopmentLeague } from "./chiba-development-league.ts";
 // Canonical public entry points, not payment links. Individual programme pages own prices,
 // deadlines, capacity, legal terms and readiness; this index cannot authorize charging.
@@ -52,7 +53,7 @@ export function paymentQuickEntries(now=Date.now()){
  const visible=visibleRegistrationEntries(now);
  return quickPaymentRoutes.flatMap(route=>{
   const item=visible.find(entry=>entry.id===route.id);
-  return item?[{...item,kind:route.kind,href:route.href??item.href}]:[];
+  return item&&quickKindAllowed(route.id,route.kind)?[{...item,kind:route.kind,href:route.href??item.href}]:[];
  });
 }
 

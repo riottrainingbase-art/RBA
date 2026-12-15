@@ -1,6 +1,7 @@
 import Stripe from "stripe";
+import {verifyRegistrationReceipt} from "@/lib/registration-evidence";
 import { NextResponse } from "next/server";
-import {CHIBA_EVENT,CHIBA_PRICE,CHIBA_TABLE,chibaAdmin,chibaStripe,chibaAccountVerified} from "@/lib/backbone-chiba-2027";
+import {CHIBA_ACCOUNT,CHIBA_EVENT,CHIBA_PRICE,CHIBA_TABLE,chibaAdmin,chibaStripe,chibaAccountVerified} from "@/lib/backbone-chiba-2027";
 export const runtime="nodejs";
 export const dynamic="force-dynamic";
 const reply=(data:object,status=200)=>NextResponse.json(data,{status,headers:{"Cache-Control":"no-store"}});
@@ -9,9 +10,11 @@ export async function POST(req:Request){
  if(!admin||!stripe||!secret)return reply({error:"not_configured"},503);
  const signature=req.headers.get("stripe-signature");if(!signature)return reply({error:"signature_missing"},400);
  let event:Stripe.Event;try{event=stripe.webhooks.constructEvent(await req.text(),signature,secret);}catch{return reply({error:"signature_invalid"},400);}
- if(!event.livemode||!await chibaAccountVerified())return reply({error:"account_unverified"},503);
+ if(!event.livemode||(event.account&&event.account!==CHIBA_ACCOUNT)||!await chibaAccountVerified())return reply({error:"account_unverified"},503);
  if(event.type==="checkout.session.completed"||event.type==="checkout.session.async_payment_succeeded"||event.type==="checkout.session.expired"){
-  const s=event.data.object as Stripe.Checkout.Session;if(s.metadata?.event!==CHIBA_EVENT)return reply({received:true});
+  const notified=event.data.object as Stripe.Checkout.Session;if(notified.metadata?.event!==CHIBA_EVENT)return reply({received:true});
+  let s:Stripe.Checkout.Session;try{s=await stripe.checkout.sessions.retrieve(notified.id);}catch{return reply({error:"session_lookup_failed"},503);}
+  if(s.metadata?.event!==CHIBA_EVENT)return reply({error:"session_event_mismatch"},422);
   const id=s.client_reference_id;
   if(!id||!s.livemode||s.mode!=="payment"||s.currency!=="jpy"||s.amount_total!==CHIBA_PRICE||s.metadata.registration_id!==id||s.metadata.payment_stage!=="full_prepay")return reply({error:"unexpected_session"},422);
   const {data:r,error}=await admin.from(CHIBA_TABLE).select("id,status,amount_jpy,terms_version,guardian_email,checkout_session_id").eq("id",id).eq("checkout_session_id",s.id).maybeSingle();
@@ -20,10 +23,9 @@ export async function POST(req:Request){
   if(["paid","refunded","payment_review"].includes(r.status))return reply({received:true});
   if(r.status==="expired")return s.payment_status==="paid"?reply({error:"paid_after_expiry_review_required"},503):reply({received:true});
   if(r.status!=="checkout_open")return reply({error:"state_conflict"},503);
-  if(event.type==="checkout.session.expired"){
-   if(s.payment_status==="paid")return reply({error:"paid_expiry_conflict"},503);
-   const {error:e}=await admin.from(CHIBA_TABLE).update({status:"expired"}).eq("id",id).eq("status","checkout_open");return e?reply({error:"update_failed"},503):reply({received:true});
-  }
+  // Session expiry alone is not authorization to release a participant or reissue a charge.
+  if(event.type==="checkout.session.expired"&&s.payment_status!=="paid")return reply({received:true});
+  if(s.status!=="complete")return reply({error:"session_not_complete"},422);
   if(s.payment_status!=="paid"||typeof s.payment_intent!=="string")return reply({error:"not_paid"},422);
   // Re-read the authoritative payment and charge rather than trusting an older event
   // to release a confirmation. A refund/dispute may arrive before the session event.
@@ -33,14 +35,20 @@ export async function POST(req:Request){
   if(!pi.livemode||pi.status!=="succeeded"||pi.currency!=="jpy"||pi.amount_received!==CHIBA_PRICE||pi.metadata.event!==CHIBA_EVENT||pi.metadata.registration_id!==id||pi.metadata.terms_version!==r.terms_version||pi.metadata.payment_stage!=="full_prepay")return reply({error:"payment_mismatch"},422);
   const charge=pi.latest_charge;
   if(!charge||typeof charge==="string"||!charge.paid||charge.status!=="succeeded"||charge.currency!=="jpy"||charge.amount!==CHIBA_PRICE)return reply({error:"charge_unverified"},503);
-  const held=charge.disputed||charge.refunded||charge.amount_refunded>0;
+  const evidence=verifyRegistrationReceipt({account:CHIBA_ACCOUNT,event:CHIBA_EVENT,reference:id,
+    plan:"full_prepay",email:r.guardian_email,amount:r.amount_jpy,sessionId:r.checkout_session_id,
+    ledgerVersion:r.terms_version,metadataScheme:"backbone-full"},s,pi,charge);
+  if(!evidence.ok&&evidence.reason!=="refund_or_dispute")return reply({error:"payment_evidence_mismatch"},422);
+  const held=!evidence.ok;
   const next=held?(charge.refunded?"refunded":"payment_review"):"paid";
-  const {error:e}=await admin.from(CHIBA_TABLE).update({status:next,paid_at:new Date().toISOString(),payment_intent_id:s.payment_intent}).eq("id",id).eq("status","checkout_open");
-  return e?reply({error:"update_failed"},503):reply({received:true});
+  const {error:e,data:saved}=await admin.from(CHIBA_TABLE).update({status:next,paid_at:new Date(charge.created*1000).toISOString(),payment_intent_id:s.payment_intent}).eq("id",id).eq("status","checkout_open").select("id").maybeSingle();
+  return e||!saved?reply({error:"update_failed_or_concurrent"},503):reply({received:true});
  }
  if(event.type==="charge.refunded"){
-  const c=event.data.object as Stripe.Charge; if(c.metadata?.event!==CHIBA_EVENT)return reply({received:true});
-  if(typeof c.payment_intent!=="string")return reply({error:"missing_intent"},422);
+  const notified=event.data.object as Stripe.Charge;
+  let c:Stripe.Charge;try{c=await stripe.charges.retrieve(notified.id);}catch{return reply({error:"charge_lookup_failed"},503);}
+  if(c.metadata?.event!==CHIBA_EVENT)return reply({received:true});
+  if(!c.livemode||c.currency!=="jpy"||typeof c.payment_intent!=="string"||!c.metadata.registration_id)return reply({error:"missing_intent"},422);
   const {error}=await admin.from(CHIBA_TABLE).update({status:c.refunded?"refunded":"payment_review"}).eq("id",c.metadata.registration_id).eq("payment_intent_id",c.payment_intent).in("status",["paid","payment_review"]);
   return error?reply({error:"update_failed"},503):reply({received:true});
  }
@@ -49,7 +57,7 @@ export async function POST(req:Request){
   const chargeId=typeof d.charge==="string"?d.charge:d.charge.id;
   let charge:Stripe.Charge;try{charge=await stripe.charges.retrieve(chargeId);}catch{return reply({error:"charge_lookup_failed"},503);}
   if(charge.metadata?.event!==CHIBA_EVENT)return reply({received:true});
-  if(typeof charge.payment_intent!=="string"||!charge.metadata.registration_id)return reply({error:"missing_intent"},422);
+  if(!charge.livemode||charge.currency!=="jpy"||typeof charge.payment_intent!=="string"||!charge.metadata.registration_id)return reply({error:"missing_intent"},422);
   // Never re-enable attendance automatically on dispute closure; manual review.
   const {error}=await admin.from(CHIBA_TABLE).update({status:"payment_review"}).eq("id",charge.metadata.registration_id).eq("payment_intent_id",charge.payment_intent).in("status",["paid","payment_review"]);
   return error?reply({error:"update_failed"},503):reply({received:true});

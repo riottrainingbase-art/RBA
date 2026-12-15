@@ -109,3 +109,35 @@ test("registration process is present in all current public locales, no new paym
  assert.doesNotMatch(guide,/https?:\/\/|href=|<form\b|onSubmit=|\bStripe\b/);
  assert.ok(guide.includes("未確定の日程・料金・対戦相手は確約しません"));
 });
+
+test("partial event source never accepts a unique ledger candidate",()=>{
+ const row={source:"team",event:"okinawa-camp-2026",session:"cs_1",intent:"pi_1",paid:true,stage:"deposit"};
+ const g=reconcile([payment({stage:"deposit"})],[row],new Set()).groups[0];
+ assert.equal(g.dbIdMatched,0);assert.equal(g.dbUnknown,1);assert.equal(g.stages.unknown.net,1000);
+});
+test("deposit and balance are separated by unique ledger ownership, metadata conflicts stay pending",()=>{
+ const p=(id,stage,amount)=>payment({session:"cs_"+id,intent:"pi_"+id,charge:"ch_"+id,event:"rizehope_japan_2027",intentEvent:"rizehope_japan_2027",stage,intentStage:stage,amount,received:amount,captured:amount});
+ const paymentRows=[p("d","deposit",33000),p("b","balance",33000),p("x","deposit",33000)];
+ const ref=(id,stage)=>({source:"team",event:"rizehope-2027",session:"cs_"+id,intent:"pi_"+id,paid:true,stage});
+ const refs=[ref("d","deposit"),ref("b","balance"),ref("x","balance")];
+ const r=reconcile(paymentRows,refs,new Set(["rizehope-2027"]));const g=r.groups[0];
+ assert.equal(g.stages.deposit.net,33000);assert.equal(g.stages.balance.net,33000);assert.equal(g.stages.unknown.net,33000);
+ assert.equal(r.anomalies.payment_stage_conflict,1);assert.equal(g.reviewNet,33000);
+ assert.equal(Object.values(g.stages).reduce((sum,x)=>sum+x.net,0),g.net);
+});
+test("refund and dispute stay under review even with both identifiers and stage matching",()=>{
+ const ref={source:"db",event:"okinawa-camp-2026",session:"cs_1",intent:"pi_1",paid:true,stage:"full"};
+ const g=reconcile([payment({refunded:100,disputed:true,stage:"full"})],[ref],new Set(["okinawa-camp-2026"])).groups[0];
+ assert.equal(g.dbIdMatched,1);assert.equal(g.stages.full.net,900);assert.equal(g.reviewCount,1);assert.equal(g.reviewNet,900);
+});
+test("duplicate owner rows across adapters cannot establish stage or confirmation",()=>{
+ const ref={source:"db",event:"okinawa-camp-2026",session:"cs_1",intent:"pi_1",paid:true,stage:"full"};
+ const g=reconcile([payment()],[ref,{...ref,source:"legacy"}],new Set(["okinawa-camp-2026"])).groups[0];
+ assert.equal(g.dbIdMatched,0);assert.equal(g.unmatched,1);assert.equal(g.stages.unknown.net,1000);
+});
+test("payment stages preserve gross, refund, net and count without hidden currencies",()=>{
+ const g=reconcile([payment({refunded:100})],[],new Set()).groups[0];
+ for(const key of ["gross","net","count"])assert.equal(Object.values(g.stages).reduce((sum,x)=>sum+x[key],0),g[key]);
+ assert.equal(Object.values(g.stages).reduce((sum,x)=>sum+x.refund,0),g.refund);
+ assert.equal(g.reviewCount,1);
+});
