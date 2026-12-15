@@ -24,3 +24,16 @@ test("quick entry only offers existing open intake and exposes paid event first"
  assert.ok(!quick.some(x=>x.event.stage==="中止"));
  assert.deepEqual(quickEntries(unitedEvents,new Date("2028-01-01T00:00:00+09:00")),[]);
 });
+
+test("conversion UI prioritizes real payment, then quoted deposit, then unpriced plans",async()=>{
+ const {paymentPriority}=await import("../lib/united-entry.ts");
+ const tier=id=>paymentPriority(getEntryEvent(unitedEvents,id),entry(id));
+ assert.equal(tier("shizugawa"),"pay-now");
+ assert.equal(tier("rizehope"),"quote-deposit");
+ assert.equal(tier("kansai-guam"),"quote-deposit");
+ assert.equal(tier("fukuoka"),"pending");
+ assert.equal(tier("shenzhen"),"pending");
+ assert.equal(tier("incheon"),"pending");
+ assert.equal(entry("rizehope").kind,"interest");
+ assert.match(entry("rizehope").label,/12,400/);
+});
