@@ -35,7 +35,7 @@ test("disabled old individual route preserved, unknown amounts and quotas never 
 test("Shinjo and Backbone require correct price and distinct ID fields",()=>{const s=link({event:"shinjo-2027-02-14",plan:"am",amount:3850,limit:1,count:0,required:["applicationref","playername","guardianconsent"]});assert.deepEqual(inspectHostedLink(s,Date.now()).issues,[]);assert.ok(inspectHostedLink({...s,event:"backbone_chiba_2027_round1",amount:6600,limit:60},Date.now()).issues.includes("千葉必須欄不一致"));});
 test("Saga and Aichi early expiry is not a new price authorization",()=>{const t=Date.parse("2027-02-02T00:00:00+09:00");assert.ok(inspectHostedLink(link({event:"rba_aichi_clinic_2027",tier:"early",plan:"full",amount:11000,limit:30,required:["guardian","player","grade"]}),t).issues.includes("早割期限経過後の有効リンク"));assert.ok(inspectHostedLink(link({event:"rba_saga_fukuoka_winter_2026",plan:"pm",amount:4500,limit:1,count:0,required:["applicationref","playername","applicationconsent"]}),t).issues.includes("早割専用経路の期限確認"));});
 
-import {buildProtocolOverview,protocolAreas,protocolSources,readProtocolCounts,safeCount} from "../lib/command-center-protocol.ts";
+import {buildProtocolOverview,protocolAreas,protocolSources,readProtocolCounts,safeCount,summarizeProtocolSources} from "../lib/command-center-protocol.ts";
 test("protocol inventory unique and covers RBA, RTB, separate business and common governance",()=>{
  assert.equal(new Set(protocolAreas.map(a=>a.id)).size,protocolAreas.length);
  assert.equal(new Set(protocolSources.map(s=>s[1])).size,protocolSources.length);
@@ -79,4 +79,18 @@ test("protocol page is owner and admin gated before reads, no public link or new
  assert.ok(server.includes('count:"exact",head:true'));
  assert.ok(server.includes('rtbConfig?.url==="https://hehdpmirvedudejzcuih.supabase.co"'));
  assert.doesNotMatch(server,/\.insert\(|\.update\(|\.upsert\(|\.delete\(|\.rpc\(/);
+});
+
+test("independent RTB reads start even when every RBA worker is delayed",async()=>{
+ let unblock;const blocked=new Promise(resolve=>{unblock=resolve;});
+ const seen=[];const pending=readProtocolCounts({RBA:async()=>{await blocked;return 1;},RTB:async table=>{seen.push(table);return 0;}});
+ try{await new Promise(resolve=>setImmediate(resolve));assert.equal(seen.length,5);assert.ok(seen.every(t=>t.startsWith("rtb_")));}finally{unblock();}
+ const rows=await pending;assert.equal(rows.length,35);assert.equal(new Set(rows.map(r=>r.table)).size,35);
+});
+test("summary counts each source once, distinguishes missing/zero and rejects duplicates or wrong business",()=>{
+ const rows=protocolSources.map(([business,table])=>({business,table,count:0}));
+ assert.deepEqual(summarizeProtocolSources(rows),[{business:"RBA",total:30,available:30,unknown:0,empty:30},{business:"RTB",total:5,available:5,unknown:0,empty:5}]);
+ const one=rows.find(r=>r.table==="profiles"),r=rows.find(r=>r.table==="rtb_intro_slots");
+ const changed=[...rows.filter(x=>x!==r),{...r,business:"RBA"},one];
+ assert.deepEqual(summarizeProtocolSources(changed),[{business:"RBA",total:30,available:29,unknown:1,empty:29},{business:"RTB",total:5,available:4,unknown:1,empty:4}]);
 });
