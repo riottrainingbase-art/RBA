@@ -1,0 +1,27 @@
+// Public route registry. Not payment or availability authority.
+// Existing intake and hosted checkout only; no generic payment links.
+import type {UnitedEvent} from "./united-2027";
+export type EntryRoute = {kind:"full"|"interest"|"consult"|"closed"; href:string|null; label:string; explanation:string};
+const confirmedInterestRoutes:Record<string,string>={
+ "kansai-guam":"https://form.jotform.com/263188088558069",
+ "rizehope":"https://form.jotform.com/263243952545057",
+ "shenzhen":"https://form.jotform.com/263237260217048",
+ "fukuoka":"/ja/my-homecourt/fukuoka-u13-2027",
+};
+export function entryRoute(event:UnitedEvent,now=new Date()):EntryRoute{
+ if(event.stage==="中止"||(event.kind!=="候補"&&now.getTime()>=Date.parse(event.start+"T00:00:00+09:00")))return {kind:"closed",href:null,label:"新規受付なし",explanation:"中止・日程経過のため新規登録と決済はできません。"};
+ if(event.id==="shizugawa")return {kind:"full",href:"/ja/events/shizugawa-united-2027/payment?programme=shizugawa",label:"公式申込・決済へ",explanation:"選手と保護者情報の入力・規約同意・全額事前決済を同じStripe画面で行います。料金と受付状況は公式決済ページでご確認ください。"};
+ const href=Object.hasOwn(confirmedInterestRoutes,event.id)?confirmedInterestRoutes[event.id]:null;
+ if(href)return {kind:"interest",href,label:"無料参加希望を登録する",explanation:"希望登録時の決済は不要です。参加資格・見積・提供条件確定後、保護者へ個別の支払案内を行います。"};
+ return {kind:"consult",href:"/ja/contact",label:"日程・個別見積を相談する",explanation:"正式募集前です。希望大会名を添えてご相談ください。参加枠や予約の確約・決済はありません。"};
+}
+export function getEntryEvent(unitedEvents:readonly UnitedEvent[],id:unknown){return typeof id==="string"?unitedEvents.find(event=>event.id===id):undefined;}
+export function entryPath(id:string){return "/ja/united/apply?event="+encodeURIComponent(id);}
+
+// Keep the first screen actionable: only currently open existing intake/payment routes.
+// The complete annual calendar still lists future, cancelled and consultation-only events.
+export function quickEntries(events:readonly UnitedEvent[],now=new Date()){
+ return events.map(event=>({event,route:entryRoute(event,now)}))
+  .filter(item=>item.route.kind==="full"||item.route.kind==="interest")
+  .sort((a,b)=>Number(b.route.kind==="full")-Number(a.route.kind==="full")||a.event.start.localeCompare(b.event.start));
+}
