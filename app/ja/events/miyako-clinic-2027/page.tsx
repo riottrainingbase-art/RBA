@@ -1,3 +1,4 @@
+import { registrationRequestTime } from "@/lib/rba-registration-directory";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { SiteFrame } from "@/components/site-frame";
@@ -52,7 +53,7 @@ const slots = [
   }
 ] as const;
 export default function Page(){
-  const now = Date.now();
+  const now = registrationRequestTime();
   const open = slots.some(s => now < Date.parse(s.start));
   return <SiteFrame locale="ja" languagePage="schedule">
     <article className={styles.wrap}>
