@@ -10,7 +10,7 @@ const env = Object.fromEntries(Object.entries({
 }).map(([key, value]) => ["BACKBONE_CHIBA_2027_" + key, value]));
 
 function fixture({ account = "acct_1UGdxZRXDnnSs6XN", wrongPrice = false,
-  disabled = false, manual = false, databaseDenied = false } = {}) {
+  disabled = false, manual = false, openManual = false, incompleteSessions = false, databaseDenied = false } = {}) {
   const calls = [];
   const fetcher = async (url, options) => {
     const { pathname } = new URL(url);
@@ -22,6 +22,16 @@ function fixture({ account = "acct_1UGdxZRXDnnSs6XN", wrongPrice = false,
       return { ok: !databaseDenied };
     }
     assert.equal(options.method, "GET");
+    if (pathname.endsWith("/checkout/sessions")) {
+      const params = new URL(url).searchParams;
+      assert.equal(params.get("payment_link"), "plink_1Ul2hMRXDnnSs6XNl8PNExRO");
+      assert.equal(params.get("status"), "open");
+      assert.equal(params.get("limit"), "1");
+      return { ok: true, json: async () => ({
+        data: openManual ? [{ id: "cs_fixture" }] : [],
+        has_more: incompleteSessions,
+      }) };
+    }
     const data = pathname.endsWith("/account") ? { id: account } :
       pathname.includes("/prices/") ? {
         active: true, livemode: true, currency: "jpy", unit_amount: wrongPrice ? 6500 : 6600, type: "one_time",
@@ -61,7 +71,8 @@ test("other Stripe accounts cannot be queried for payment data", async () => {
 test("wrong price, disabled webhook, active manual link and inaccessible database block readiness", async () => {
   const cases = {
     wrongPrice: "live_price_6600_jpy", disabled: "live_webhook_event_coverage",
-    manual: "manual_checkout_retired", databaseDenied: "registration_and_confirmation_tables_accessible",
+    manual: "manual_checkout_retired", openManual: "no_open_manual_checkout_sessions",
+    incompleteSessions: "no_open_manual_checkout_sessions", databaseDenied: "registration_and_confirmation_tables_accessible",
   };
   for (const [option, name] of Object.entries(cases)) {
     const report = await inspect(env, fixture({ [option]: true }).fetcher);
