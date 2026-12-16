@@ -3,7 +3,7 @@ export type WorkflowMode="existing_integrated"|"existing_plan"|"individual"|"rev
 export const workflows={
  "miyako-jan23":"existing_integrated",
  taipei:"external",nago:"existing_integrated",saga:"individual",okinawa:"existing_plan",
- aichi:"existing_plan",chiba:"review","chiba-development-league-2027-01-24":"review",
+ aichi:"existing_plan",chiba:"existing_plan","chiba-development-league-2027-01-24":"review",
  shizugawa:"existing_integrated",rizehope:"review",backbone:"individual",kobe:"review",
  "fukuoka-u13":"review",nikaho:"interest",united:"review",school:"interest",gream:"interest",
  dhub:"membership",homecourt:"membership",torsten:"support",rtb:"review",host:"interest",
