@@ -1,7 +1,7 @@
 "use server";
 import {redirect} from "next/navigation";
 import {revalidatePath} from "next/cache";
-import {ownerDb,issueDeposit,FORM,PATH,TOTAL,DEPOSIT,BALANCE} from "@/lib/rizehope-individual-ops";
+import {ownerDb,issueDeposit,diagnoseDeposit,FORM,PATH,TOTAL,DEPOSIT,BALANCE} from "@/lib/rizehope-individual-ops";
 function value(f:FormData,k:string,max=250){const v=f.get(k);if(typeof v!=="string"||!v.trim()||v.length>max)throw Error("invalid_input");return v.trim();}
 function confirmed(f:FormData,k:string){if(f.get(k)!=="yes")throw Error("confirmation_required");}
 function uuid(f:FormData,k:string){const x=value(f,k,36);if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(x))throw Error("invalid_id");return x;}
@@ -44,6 +44,8 @@ export async function operate(f:FormData){
    const evidence=value(f,"evidence",200);if(evidence.length<10)throw Error("evidence_required");
    const out=await db.rpc("rizehope_2027_united_record_guardian_terms",{p_player_id:uuid(f,"player"),p_terms_version:value(f,"terms",80),p_evidence_reference:evidence});
    if(out.error)throw Error("consent_failed");
+  }else if(op==="diagnose"){
+   await diagnoseDeposit();result="diagnostic_ready";
   }else if(op==="issue"){
    confirmed(f,"duplicates_verified");confirmed(f,"issue_approved");
    await issueDeposit(uuid(f,"player"));
@@ -51,7 +53,7 @@ export async function operate(f:FormData){
  }catch(e){const reason=e instanceof Error?e.message:"unknown";
   // No provider errors, credentials, personal data or payment URL in query strings.
   const safe=new Set(["invalid_input","confirmation_required","invalid_id","region_ineligible","invalid_source","import_failed","evidence_required","team_lookup_failed","team_duplicate_review","existing_team_review","team_import_failed","team_accept_failed","terms_required","selection_failed","consent_failed","missing_player","eligibility_gate","team_gate","release_gate","webhook_gate","stripe_account","price_gate","prior_checkout_review","incomplete_reconciliation","existing_session_review","checkout_mismatch","claim_review"]);
-  result=safe.has(reason)?reason:"operation_review";
+  result=safe.has(reason)||reason==="stripe_config"||/^provider_(account|webhook|price|history|line_items|create)_(permission|limit|request|remote|unknown)$/.test(reason)?reason:"operation_review";
  }
  revalidatePath(PATH);
  redirect(PATH+"?result="+encodeURIComponent(result));
