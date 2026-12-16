@@ -171,7 +171,7 @@ jobs:
 
       - name: Saga winter earlybird price and checkout cutoff regression
         if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
-        run: node --experimental-strip-types --test tests/saga-winter-earlybird.test.mjs tests/rba-registration-standard.test.mjs tests/saga-cutover-preflight.test.mjs tests/registration-evidence.test.mjs tests/registration-workflows.test.mjs
+        run: node --experimental-strip-types --test tests/saga-winter-earlybird.test.mjs tests/rba-registration-standard.test.mjs tests/saga-cutover-preflight.test.mjs tests/backbone-chiba-cutover-preflight.test.mjs tests/registration-evidence.test.mjs tests/registration-workflows.test.mjs
 
       - name: Chiba 2027 schedule, bilingual registration and venue privacy audit
         if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
