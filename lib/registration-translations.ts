@@ -15,9 +15,9 @@ export const registrationTranslations={
     ]
   ],
   "miyako-jan23": [
-    ["Miyako clinic, Iwate","23 January | Grades 5–9. Choose one session per player. 18 places per session, ¥3,850 including tax. Registration in Japanese."],
-    ["岩手縣宮古市籃球訓練營","1月23日｜小五至國三，每人限選一場。每場18人，每人3,850日圓（含稅）。日文報名頁。"],
-    ["이와테현 미야코 농구 클리닉","1월 23일｜초5~중3, 1인 1회차. 회차별 18명, 1인 3,850엔(세금 포함). 일본어 신청 페이지."]
+    ["Miyako clinic, Iwate","23 January | Grades 5–9. 25 players per session. Choose one session (¥3,850) or the full day (¥11,550). Tax included. Registration in Japanese."],
+    ["岩手縣宮古市籃球訓練營","1月23日｜小五至國三，每場限25人，單場（3,850日圓）或全日（11,550日圓），二選一，均含稅。日文報名頁。"],
+    ["이와테현 미야코 농구 클리닉","1월 23일｜초5~중3, 회차당 25명. 한 회차(3,850엔) 또는 종일(11,550엔) 중 택일. 세금 포함. 일본어 신청 페이지."]
   ],
   "nago": [
     [
@@ -362,7 +362,7 @@ export const malayRegistrationTranslations={
     "Klinik pembangunan Taipei",
     "11–13 Disember | Sahkan pendaftaran rasmi dengan penganjur tempatan SPARTANS."
   ],
-  "miyako-jan23": ["Klinik bola keranjang Miyako, Iwate","23 Januari | Tahun 5 hingga Tingkatan 3. Satu sesi bagi setiap pemain, 18 tempat setiap sesi. ¥3,850 termasuk cukai. Pendaftaran dalam bahasa Jepun."],
+  "miyako-jan23": ["Klinik bola keranjang Miyako, Iwate","23 Januari | Tahun 5 hingga Tingkatan 3. 25 pemain setiap sesi. Pilih satu sesi (¥3,850) atau sehari penuh (¥11,550). Harga termasuk cukai. Pendaftaran dalam bahasa Jepun."],
   "nago": [
     "Klinik pembangunan Nago, Okinawa",
     "21 Disember, 18:00–20:30 | Tahun 4 sekolah rendah hingga tahun 3 sekolah menengah rendah; ¥3,850 setiap pemain (termasuk cukai)."
