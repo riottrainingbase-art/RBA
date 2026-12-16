@@ -48,6 +48,7 @@ const quickPaymentRoutes:readonly {id:string;kind:PaymentQuickKind;href?:string}
  {id:"saga",kind:"plan"},
  {id:"okinawa",kind:"plan"},
  {id:"aichi",kind:"plan"},
+ {id:"chiba",kind:"plan",href:"/ja/events/chiba-development-camp-2027#registration"},
  {id:"rizehope",kind:"individual",href:"/ja/international/rizehope-japan-2027#choose"},
  {id:"backbone",kind:"individual"},
 ];

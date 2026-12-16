@@ -191,7 +191,7 @@ export function ChibaCamp2027({ locale }: { locale: Lang }) {
               <article className="rounded-lg bg-[#f6f0e3] p-6 text-[#1c2925]">
                 <span className="text-xs font-black tracking-[.13em] text-[#7f6037]">STEP 02 / PAYMENT</span>
                 <h3 className="mt-4 text-xl font-black">{ja ? "同じ日程を決済" : "Pay for those dates"}</h3>
-                <p className="mt-2 text-sm leading-7">{ja ? "フォーム送信後、選択した日程のStripeリンクで1回だけ決済。同じ保護者メールを使用します。" : "After submitting, use the matching Stripe link once and the same guardian email."}</p>
+                <p className="mt-2 text-sm leading-7">{ja ? "フォーム送信直後の完了画面から、申込と同じ日程のStripe決済へ進めます。同じ保護者メールで1回だけお支払いください。" : "After submitting, use the Stripe button for your selected dates on the confirmation screen. Pay once using the same guardian email."}</p>
               </article>
               <article className="rounded-lg bg-[#f6f0e3] p-6 text-[#1c2925]">
                 <span className="text-xs font-black tracking-[.13em] text-[#7f6037]">STEP 03 / CONFIRMATION</span>
