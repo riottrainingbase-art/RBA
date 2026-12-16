@@ -34,6 +34,7 @@ export async function SimpleJapaneseHome() {
               <a className={styles.secondary} href="/ja/my-homecourt">MY HOME COURT</a>
               <a className={styles.secondary} href="/ja/partners">協賛・連携</a>
             </nav>
+            <p className="mt-4"><a className={styles.textLink} href="/ja/clinic-request" data-growth-id="home-hero-clinic-request">クリニック開催相談（無料） →</a></p>
           </header>
           <HomeServiceEntry locale="ja"/>
           <ProgrammeBrandChooser locale="ja"/>
