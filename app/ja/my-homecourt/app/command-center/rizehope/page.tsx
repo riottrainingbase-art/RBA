@@ -9,7 +9,7 @@ const input={display:"block",width:"100%",padding:8,border:"1px solid #aaa",marg
 function Check({name,children}:{name:string;children:React.ReactNode}){return <label style={{display:"block",margin:"8px 0"}}><input type="checkbox" name={name} value="yes" required/> {children}</label>;}
 function Field({name,label,max=160,type="text"}:{name:string;label:string;max?:number;type?:string}){return <label style={{display:"block"}}>{label}<input name={name} type={type} maxLength={max} required style={input}/></label>;}
 function Btn({children}:{children:React.ReactNode}){return <button type="submit" style={{padding:"12px 18px",background:"#121110",color:"white",fontWeight:700,borderRadius:6}}>{children}</button>;}
-const reasons:Record<string,string>={ok:"操作を記録しました。決済の受領やメール送信を意味しません。",release_gate:"個別決済は公開前ゲートで停止中です。Webhook・本番試験の承認を確認してください。",webhook_gate:"専用Webhookが正常に稼働していません。",prior_checkout_review:"既存の決済候補があります。重複請求はしません。",existing_session_review:"既存の決済状態・期限を確認してください。再発行は保留中です。",claim_review:"台帳とStripeの照合が必要です。リンクは送信しないでください。"};
+const reasons:Record<string,string>={diagnostic_ready:"Stripeアカウント・専用Webhook・前金価格の確認に合格しました。決済発行はしていません。",stripe_config:"本番Stripe接続が未設定です。既存の決済は変更しません。",ok:"操作を記録しました。決済の受領やメール送信を意味しません。",release_gate:"個別決済は公開前ゲートで停止中です。Webhook・本番試験の承認を確認してください。",webhook_gate:"専用Webhookが正常に稼働していません。",prior_checkout_review:"既存の決済候補があります。重複請求はしません。",existing_session_review:"既存の決済状態・期限を確認してください。再発行は保留中です。",claim_review:"台帳とStripeの照合が必要です。リンクは送信しないでください。"};
 export default async function Page({searchParams}:{searchParams:Promise<{result?:string}>}){
  const {db}=await ownerDb();
  const {result}=await searchParams;
@@ -28,9 +28,9 @@ export default async function Page({searchParams}:{searchParams:Promise<{result?
  <header style={{background:"#121110",color:"#fff",padding:20,borderTop:"5px solid #e76d30"}}><p>RBA COMMAND CENTER / OWNER ONLY</p><h1>RIZEHOPE JAPAN 2027｜個人受付・前金管理</h1><p>2027年2月27–28日・柴田町総合体育館</p></header>
  <p><Link href="/ja/my-homecourt/app/command-center" prefetch={false}>COMMAND CENTERへ戻る</Link></p>
  <p>個人参加費24,800円（税込）／前金12,400円／残金12,400円。前金は正式出場確定ではありません。国内チーム・海外チームの決済は変更しません。</p>
- {result?<p role="status" style={box}>{reasons[result]??"操作未完了。原本・権限・既存受付を再確認してください。"}</p>:null}
+ {result?<p role="status" style={box}>{reasons[result]??(/^provider_(account|webhook|price|history|line_items|create)_(permission|limit|request|remote|unknown)$/.test(result)?"Stripe接続確認が必要です（"+result+"）。決済を再発行しないでください。":"操作未完了。原本・権限・既存受付を再確認してください。")}</p>:null}
  {!known?<p role="alert">台帳取得失敗 — 新規操作を行わないでください。</p>:<>
- <section style={box}><h2>定員・現状</h2><p>全体確保枠：{held} / {cap.data!.max_teams} ／ UNITED選考済：{selected} / 12</p><p>確保枠・選考済数は参加確定人数ではありません。</p><ul>{ts.map(t=><li key={t.id}>{t.team_name}：{t.status}</li>)}</ul></section>
+ <section style={box}><h2>決済接続診断（無課金）</h2><form action={operate}><input type="hidden" name="op" value="diagnose"/><Btn>Stripe接続を確認（発行なし）</Btn></form></section><section style={box}><h2>定員・現状</h2><p>全体確保枠：{held} / {cap.data!.max_teams} ／ UNITED選考済：{selected} / 12</p><p>確保枠・選考済数は参加確定人数ではありません。</p><ul>{ts.map(t=><li key={t.id}>{t.team_name}：{t.status}</li>)}</ul></section>
  <section style={box}><h2>1. 原本から個人希望登録を取り込む</h2><p>現行Jotform {FORM}。再登録を求めない。既存原本の値のみ入力。</p>
  <form action={operate}><input type="hidden" name="op" value="import"/><Field name="submission" label="原本Submission ID"/><Field name="submitted_at" label="原本受付日時（ISO 8601・時差必須）"/><Field name="guardian" label="保護者名"/><Field name="email" label="保護者メール" type="email" max={250}/><label>地域<select name="region" required style={input}>{["青森県","岩手県","宮城県","秋田県","山形県","福島県"].map(r=><option key={r}>{r}</option>)}</select></label><Check name="source_verified">原本・本人・重複を確認済み</Check><Btn>原本を登録</Btn></form></section>
  <section style={box}><h2>2. UNITEDチームの枠確保</h2><p>内部運営承認の実在する証跡を使用します。架空のJotform回答を作成しません。</p><form action={operate}><input type="hidden" name="op" value="team"/><Field name="representative" label="成人責任者名"/><Field name="terms" label="承認済み規約版"/><Field name="evidence" label="代表承認の原本参照ID"/><Check name="team_verified">編成・資格・開催条件・共通10枠・安全を代表が確認済み</Check><Btn>UNITED枠を確保</Btn></form></section>
