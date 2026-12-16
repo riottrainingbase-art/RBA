@@ -68,7 +68,7 @@ export async function inspect(env = process.env, fetcher = fetch) {
       const root = databaseOrigin + "/rest/v1/";
       await Promise.all([
         read(fetcher, root + "backbone_chiba_2027_registrations?select=id&limit=0", headers, "HEAD"),
-        read(fetcher, root + "backbone_chiba_2027_confirmation_outbox?select=id&limit=0", headers, "HEAD"),
+        read(fetcher, root + "backbone_chiba_2027_confirmation_outbox?select=registration_id&limit=0", headers, "HEAD"),
       ]);
       check("registration_and_confirmation_tables_accessible", true);
     } catch {
