@@ -45,16 +45,22 @@ export async function inspect(env = process.env, fetcher = fetch) {
       const account = await read(fetcher, stripeOrigin + "account", headers);
       check("correct_stripe_account", account.id === accountId);
       if (account.id === accountId) {
-        const [price, webhook, manualLink] = await Promise.all([
+        const openSessionsUrl = new URL(stripeOrigin + "checkout/sessions");
+        // One result is sufficient to block cutover. Do not fetch or print a roster.
+        openSessionsUrl.search = new URLSearchParams({ payment_link: manualLinkId, status: "open", limit: "1" });
+        const [price, webhook, manualLink, openSessions] = await Promise.all([
           read(fetcher, stripeOrigin + "prices/" + priceId, headers),
           read(fetcher, stripeOrigin + "webhook_endpoints/" + webhookId, headers),
           read(fetcher, stripeOrigin + "payment_links/" + manualLinkId, headers),
+          read(fetcher, openSessionsUrl.toString(), headers),
         ]);
         check("live_price_6600_jpy", price.active && price.livemode &&
           price.currency === "jpy" && price.unit_amount === 6600 && price.type === "one_time");
         check("live_webhook_event_coverage", webhook.livemode && webhook.status === "enabled" &&
           webhook.url === webhookUrl && events.every(event => webhook.enabled_events?.includes(event)));
         check("manual_checkout_retired", manualLink.livemode && manualLink.active === false);
+        check("no_open_manual_checkout_sessions", Array.isArray(openSessions.data) &&
+          openSessions.data.length === 0 && openSessions.has_more === false);
       }
     } catch {
       check("stripe_read_complete", false);
