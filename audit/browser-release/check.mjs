@@ -113,7 +113,8 @@ try{
           if(await quick.count()!==1)issues.push("payment-first directory missing");
           const cards=await quick.locator("article[data-programme-id]").evaluateAll(es=>es.map(e=>({id:e.getAttribute("data-programme-id"),kind:e.getAttribute("data-payment-kind"),href:e.querySelector("a")?.getAttribute("href"),height:e.querySelector("a")?.getBoundingClientRect().height??0})));
           if(new Set(cards.map(c=>c.id)).size!==cards.length||cards.some(c=>!c.href?.startsWith("/ja/")||c.height<48))issues.push("payment-first route or touch-target regression");
-          if(cards.some(c=>c.kind==="integrated"&&!["nago","shizugawa"].includes(c.id)))issues.push("unapproved integrated payment route");
+          if(cards.some(c=>c.kind==="integrated"&&!["nago","shizugawa","miyako-jan23"].includes(c.id)))issues.push("unapproved integrated payment route");
+          if(cards.some(c=>c.id==="miyako-jan23"&&(c.kind!=="integrated"||c.href!=="/ja/events/miyako-clinic-2027#entry")))issues.push("incorrect Miyako registration handoff");
           if(cards.some(c=>c.id==="shizugawa"&&c.href!=="/ja/events/shizugawa-united-2027/payment?programme=shizugawa"))issues.push("incorrect Shizugawa payment handoff");
           if(await page.locator('#pay-entry a[href*="stripe.com"],#pay-entry form').count())issues.push("payment directory bypasses guarded official destinations");
         }

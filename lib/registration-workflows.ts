@@ -1,6 +1,7 @@
 /** Public routing policy. Deliberately not a payment authorization or a live readiness flag. */
 export type WorkflowMode="existing_integrated"|"existing_plan"|"individual"|"review"|"interest"|"membership"|"support"|"shop"|"external";
 export const workflows={
+ "miyako-jan23":"existing_integrated",
  taipei:"external",nago:"existing_integrated",saga:"individual",okinawa:"existing_plan",
  aichi:"existing_plan",chiba:"review","chiba-development-league-2027-01-24":"review",
  shizugawa:"existing_integrated",rizehope:"review",backbone:"individual",kobe:"review",
