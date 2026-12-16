@@ -6,8 +6,8 @@ import styles from "./page.module.css";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
-  title: "1月23日 岩手・宮古クリニック｜Riot Basketball Academy",
-  description: "田老公民館で小学5年生から中学3年生までの育成クリニック。各部25名、単発3,850円、全通し11,550円（税込）。",
+  title: "岩手・宮古クリニック｜現代バスケットボールのファンダメンタル",
+  description: "2027年1月23日、田老公民館で小5〜中3がスペーシングと状況判断を学び、年代別3対3で実践。各部25名、単発3,850円、全通し11,550円（税込）。",
   alternates: { canonical: "https://riotbasketballacademy.com/ja/events/miyako-clinic-2027" }
 };
 const slots = [
@@ -18,13 +18,13 @@ const slots = [
     "time": "10:00〜17:00",
     "grades": "小学5年生〜中学3年生",
     "start": "2027-01-23T10:00:00+09:00",
-    "focus": "第1〜3部すべてに参加。第1・2部は学年をまたいで練習します。昼食をご用意ください。",
+    "focus": "スペーシング、ドライブとパスの判断、年代別3対3までを一日で体験。第1・2部は学年をまたいで練習します。昼食をご用意ください。",
     "href": "https://book.stripe.com/3cIfZj8ij9zC0IleAL7EQ3p"
   },
   {
     "time": "10:00〜12:00",
     "grades": "小学5・6年生",
-    "focus": "ドライブと味方の動きに合わせた位置取り",
+    "focus": "スペーシング｜味方のドライブを妨げず、パスを受けられる場所へ動こう。",
     "href": "https://book.stripe.com/4gM3cx0PReTWbmZ64f7EQ3o",
     "start": "2027-01-23T10:00:00+09:00",
     "label": "第1部",
@@ -34,7 +34,7 @@ const slots = [
   {
     "time": "12:30〜14:30",
     "grades": "中学1〜3年生",
-    "focus": "守備を見て選ぶドライブとパス",
+    "focus": "ドライブとパス｜ゴールへの道が空けば攻める。守備が寄ったら、誰が空いたかを見つけよう。",
     "href": "https://book.stripe.com/9B66oJeGHcLO8aN9gr7EQ3q",
     "start": "2027-01-23T12:30:00+09:00",
     "label": "第2部",
@@ -44,7 +44,7 @@ const slots = [
   {
     "time": "15:00〜17:00",
     "grades": "小学5年生〜中学3年生",
-    "focus": "年代別3対3",
+    "focus": "年代別3対3｜パスを出した後、どこへ動けばもう一度チャンスをつくれるか、ゲームで試そう。",
     "href": "https://book.stripe.com/4gM7sN7ef13676J2S37EQ3r",
     "start": "2027-01-23T15:00:00+09:00",
     "label": "第3部",
@@ -59,11 +59,15 @@ export default function Page(){
     <article className={styles.wrap}>
       <header className={styles.hero}>
         <Image src="/rba-logo-original.jpg" alt="Riot Basketball Academy" width={48} height={67} />
-        <p>IWATE　/　MIYAKO　　2027.01.23 SAT</p>
-        <h1>岩手・宮古<br/>バスケットボール<br/>クリニック</h1>
-        <strong>味方が仕掛けた。そのとき、自分はどこへ動く？</strong>
+        <p>2027.01.23 SAT　岩手・宮古クリニック</p>
+        <h1>現代バスケットボールの<br/>ファンダメンタル</h1>
+        <strong>技術を、ゲームで使える力へ。</strong>
       </header>
-      <p className={styles.lead}>パスを受けたいのに、間に相手がいる。そんなとき、一歩ずれるだけで味方から自分が見えることがあります。ドライブを仕掛ける選手と、パスを受ける選手の両方を経験しながら、守り方に合わせてプレーを選んでみましょう。</p>
+      <div className={styles.lead}>
+        <b>味方がドライブした。あなたなら、どこへ動く？</b>
+        <p>ゴールへ向かう味方のために、攻めるスペースを空ける。自分を守る相手がボールに寄ったら、パスが通る位置へ動く。ボールを持つ側と受ける側の両方を経験しながら、守備の動きに合わせて次のプレーを選びます。</p>
+        <b>WABC公開教材を参考にしたRBA独自プログラム</b>
+      </div>
       <section id="entry" className={styles.entry} aria-labelledby="choose">
         <p><b>2027年1月23日（土）｜田老公民館 体育館</b><br/>岩手県宮古市・各部2時間・各25名</p>
         <h2 id="choose">{open ? "単発または全通しを選ぶ" : "新規受付は終了しました"}</h2>
