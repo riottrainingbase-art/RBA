@@ -55,16 +55,21 @@ export async function guardHistoricalDuplicates(stripe:Stripe,p:Player){
  // Stripe has no email filter on Checkout Sessions. Scan the complete programme-era range;
  // fail closed at a bounded number of pages, including unknown identity for event matches.
  let cursor:string|undefined;
+ let recovery:Stripe.Checkout.Session|null=null;
  for(let i=0;i<100;i++){
   const page=await stripe.checkout.sessions.list({limit:100,created:{gte:1794783600},...(cursor?{starting_after:cursor}:{})});
   for(const s of page.data){
    if(s.status!=="open"&&s.payment_status!=="paid")continue;
-   if(s.metadata?.event!==EVENT&&s.metadata?.programme!=="rizehope")continue;
    const email=s.customer_details?.email??s.customer_email;
-   if(s.client_reference_id===p.id&&s.metadata?.plan===PLAN&&s.metadata?.ledger_version===p.terms_version)continue;
-   if(!email||email.toLowerCase()===p.guardian_email.toLowerCase())throw Error("prior_checkout_review");
+   const eventMatches=s.metadata?.event===EVENT||s.metadata?.programme==="rizehope";
+   const emailMatches=email?.toLowerCase()===p.guardian_email.toLowerCase();
+   if(s.client_reference_id===p.id&&s.metadata?.plan===PLAN&&s.metadata?.ledger_version===p.terms_version){
+    if(recovery||!validOpen(s,p))throw Error("prior_checkout_review"); recovery=s;continue;
+   }
+   if(eventMatches&&(!email||emailMatches))throw Error("prior_checkout_review");
+   if(emailMatches){const items=await stripe.checkout.sessions.listLineItems(s.id,{limit:100});if(items.has_more||items.data.some(x=>x.price?.id===PRICE||x.price?.product===PRODUCT))throw Error("prior_checkout_review");}
   }
-  if(!page.has_more)return;
+  if(!page.has_more)return recovery;
   const next=page.data.at(-1)?.id;if(!next||next===cursor)throw Error("incomplete_reconciliation");cursor=next;
  }
  throw Error("incomplete_reconciliation");
@@ -83,9 +88,9 @@ export async function issueDeposit(id:string){
   if(!validOpen(existing,p))throw Error("existing_session_review");
   return;
  }
- await guardHistoricalDuplicates(stripe,p);
+ const recovery=await guardHistoricalDuplicates(stripe,p);
  const metadata={event:EVENT,plan:PLAN,stage:"deposit",registration_ref:p.id,ledger_version:p.terms_version!};
- const s=await stripe.checkout.sessions.create({mode:"payment",locale:"ja",customer_email:p.guardian_email,client_reference_id:p.id,line_items:[{price:PRICE,quantity:1}],payment_method_types:["card"],metadata,payment_intent_data:{metadata},success_url:miyagiOrigin+"/ja/international/rizehope-japan-2027",cancel_url:miyagiOrigin+"/ja/international/rizehope-japan-2027"},{idempotencyKey:"rizehope-united-deposit-"+p.id+"-v1"});
+ const s=recovery??await stripe.checkout.sessions.create({mode:"payment",locale:"ja",customer_email:p.guardian_email,client_reference_id:p.id,line_items:[{price:PRICE,quantity:1}],payment_method_types:["card"],metadata,payment_intent_data:{metadata},success_url:miyagiOrigin+"/ja/international/rizehope-japan-2027",cancel_url:miyagiOrigin+"/ja/international/rizehope-japan-2027"},{idempotencyKey:"rizehope-united-deposit-"+p.id+"-v1"});
  if(!validOpen(s,p))throw Error("checkout_mismatch");
  const claim=await db.rpc("rizehope_2027_united_claim_checkout",{p_player_id:p.id,p_stage:"deposit",p_session_id:s.id});
  if(claim.error){
@@ -113,7 +118,7 @@ export async function reconcileSignedDeposit(event:Stripe.Event,stripe:Stripe){
  const charge=intent.latest_charge;
  const check=verifyRegistrationReceipt({account:miyagiAccount,event:EVENT,reference:p.id,plan:PLAN,email:p.guardian_email,amount:DEPOSIT,sessionId:session.id,ledgerVersion:p.terms_version},session,intent,charge&&typeof charge!=="string"?charge:null);
  if(!check.ok||session.metadata?.stage!=="deposit"||intent.metadata.stage!=="deposit")throw Error("receipt_review");
- if(p.deposit_paid_at)return p.stripe_deposit_payment_intent_id===check.paymentIntentId?"already_recorded":(()=>{throw Error("intent_conflict");})();
+ if(p.deposit_paid_at){if(p.stripe_deposit_payment_intent_id!==check.paymentIntentId)throw Error("intent_conflict");return "already_recorded";}
  if(!priceGate(p))throw Error("invalid_state");
  const {error:saveError}=await admin.rpc("rizehope_2027_united_record_verified_payment",{p_player_id:p.id,p_stage:"deposit",p_session_id:session.id,p_payment_intent_id:check.paymentIntentId,p_stripe_event_id:event.id,p_amount_jpy:DEPOSIT,p_currency:"jpy",p_livemode:true});
  if(saveError)throw Error("reconciliation_failed");
