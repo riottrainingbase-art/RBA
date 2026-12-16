@@ -19,9 +19,12 @@ export async function ownerDb(){
  if(pe||profile?.role!=="admin")throw Error("admin_required");
  return {db,user};
 }
+function providerFailure(stage:string,e:unknown){const code=typeof e==="object"&&e!==null&&"statusCode" in e&&typeof e.statusCode==="number"?e.statusCode:0;const kind=code===401||code===403?"permission":code===429?"limit":code>=400&&code<500?"request":code>=500?"remote":"unknown";throw Error("provider_"+stage+"_"+kind);}
+async function providerCall<T>(stage:string,task:()=>Promise<T>){try{return await task();}catch(e){return providerFailure(stage,e) as never;}}
 export async function authenticatedStripe(){
  const stripe=miyagiStripe();if(!stripe)throw Error("stripe_config");
- const result=await fetch("https://api.stripe.com/v1/account",{headers:{Authorization:"Bearer "+process.env.STRIPE_SECRET_KEY},cache:"no-store"});
+ const result=await providerCall("account",()=>fetch("https://api.stripe.com/v1/account",{headers:{Authorization:"Bearer "+process.env.STRIPE_SECRET_KEY},cache:"no-store"}));
+ if(result.status===401||result.status===403)throw Error("provider_account_permission");
  if(!result.ok)throw Error("stripe_account");
  const account=await result.json() as {id?:string};
  if(account.id!==miyagiAccount)throw Error("stripe_account");
@@ -30,9 +33,9 @@ export async function authenticatedStripe(){
 export async function readyStripe(){
  if(process.env.RIZEHOPE_INDIVIDUAL_CHECKOUT_ENABLED!=="true"||!process.env.RIZEHOPE_INDIVIDUAL_WEBHOOK_SECRET||!process.env.RIZEHOPE_INDIVIDUAL_WEBHOOK_ENDPOINT_ID)throw Error("release_gate");
  const stripe=await authenticatedStripe();
- const hook=await stripe.webhookEndpoints.retrieve(process.env.RIZEHOPE_INDIVIDUAL_WEBHOOK_ENDPOINT_ID);
+ const hook=await providerCall("webhook",()=>stripe.webhookEndpoints.retrieve(process.env.RIZEHOPE_INDIVIDUAL_WEBHOOK_ENDPOINT_ID!));
  if(!hook.livemode||hook.status!=="enabled"||hook.url!==miyagiOrigin+WEBHOOK_PATH||!hook.enabled_events.includes("checkout.session.completed")||!hook.enabled_events.includes("checkout.session.async_payment_succeeded"))throw Error("webhook_gate");
- const price=await stripe.prices.retrieve(PRICE,{expand:["product"]});
+ const price=await providerCall("price",()=>stripe.prices.retrieve(PRICE,{expand:["product"]}));
  if(!price.livemode||!price.active||price.type!=="one_time"||price.currency!=="jpy"||price.unit_amount!==DEPOSIT||price.tax_behavior!=="inclusive"||typeof price.product==="string"||!("active" in price.product)||!price.product.active||price.product.id!==PRODUCT)throw Error("price_gate");
  return stripe;
 }
@@ -47,7 +50,7 @@ export async function guardHistoricalDuplicates(stripe:Stripe,p:Player){
  let cursor:string|undefined;
  let recovery:Stripe.Checkout.Session|null=null;
  for(let i=0;i<100;i++){
-  const page=await stripe.checkout.sessions.list({limit:100,created:{gte:1794783600},...(cursor?{starting_after:cursor}:{})});
+  const page=await providerCall("history",()=>stripe.checkout.sessions.list({limit:100,created:{gte:1794783600},...(cursor?{starting_after:cursor}:{})}));
   for(const s of page.data){
    if(s.status!=="open"&&s.payment_status!=="paid")continue;
    const email=s.customer_details?.email??s.customer_email;
@@ -57,13 +60,14 @@ export async function guardHistoricalDuplicates(stripe:Stripe,p:Player){
     if(recovery||!validOpen(s,p))throw Error("prior_checkout_review"); recovery=s;continue;
    }
    if(eventMatches&&(!email||emailMatches))throw Error("prior_checkout_review");
-   if(emailMatches){const items=await stripe.checkout.sessions.listLineItems(s.id,{limit:100});if(items.has_more||items.data.some(x=>x.price?.id===PRICE||x.price?.product===PRODUCT))throw Error("prior_checkout_review");}
+   if(emailMatches){const items=await providerCall("line_items",()=>stripe.checkout.sessions.listLineItems(s.id,{limit:100}));if(items.has_more||items.data.some(x=>x.price?.id===PRICE||x.price?.product===PRODUCT))throw Error("prior_checkout_review");}
   }
   if(!page.has_more)return recovery;
   const next=page.data.at(-1)?.id;if(!next||next===cursor)throw Error("incomplete_reconciliation");cursor=next;
  }
  throw Error("incomplete_reconciliation");
 }
+export async function diagnoseDeposit(){await ownerDb();await readyStripe();}
 export async function issueDeposit(id:string){
  const {db}=await ownerDb();
  const {data,error}=await db.from("rizehope_2027_united_players").select(playerFields).eq("id",id).single();
@@ -80,7 +84,7 @@ export async function issueDeposit(id:string){
  }
  const recovery=await guardHistoricalDuplicates(stripe,p);
  const metadata={event:EVENT,plan:PLAN,stage:"deposit",registration_ref:p.id,ledger_version:p.terms_version!};
- const s=recovery??await stripe.checkout.sessions.create({mode:"payment",locale:"ja",customer_email:p.guardian_email,client_reference_id:p.id,line_items:[{price:PRICE,quantity:1}],payment_method_types:["card"],metadata,payment_intent_data:{metadata},success_url:miyagiOrigin+"/ja/international/rizehope-japan-2027",cancel_url:miyagiOrigin+"/ja/international/rizehope-japan-2027"},{idempotencyKey:"rizehope-united-deposit-"+p.id+"-v1"});
+ const s=recovery??await providerCall("create",()=>stripe.checkout.sessions.create({mode:"payment",locale:"ja",customer_email:p.guardian_email,client_reference_id:p.id,line_items:[{price:PRICE,quantity:1}],payment_method_types:["card"],metadata,payment_intent_data:{metadata},success_url:miyagiOrigin+"/ja/international/rizehope-japan-2027",cancel_url:miyagiOrigin+"/ja/international/rizehope-japan-2027"},{idempotencyKey:"rizehope-united-deposit-"+p.id+"-v1"}));
  if(!validOpen(s,p))throw Error("checkout_mismatch");
  const claim=await db.rpc("rizehope_2027_united_claim_checkout",{p_player_id:p.id,p_stage:"deposit",p_session_id:s.id});
  if(claim.error){
