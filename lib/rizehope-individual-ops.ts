@@ -22,7 +22,9 @@ export async function ownerDb(){
 export async function authenticatedStripe(){
  const stripe=miyagiStripe();if(!stripe)throw Error("stripe_config");
  const result=await fetch("https://api.stripe.com/v1/account",{headers:{Authorization:"Bearer "+process.env.STRIPE_SECRET_KEY},cache:"no-store"});
- if(!result.ok||(await result.json()).id!==miyagiAccount)throw Error("stripe_account");
+ if(!result.ok)throw Error("stripe_account");
+ const account=await result.json() as {id?:string};
+ if(account.id!==miyagiAccount)throw Error("stripe_account");
  return stripe;
 }
 export async function readyStripe(){
