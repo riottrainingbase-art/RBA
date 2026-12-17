@@ -5,7 +5,7 @@ import {miyagiAccount,miyagiAdmin,miyagiOrigin} from "@/lib/miyagi-united-server
 import {verifyRegistrationReceipt} from "@/lib/registration-evidence";
 import Stripe from "stripe";
 
-import {EVENT,PLAN,PRICE,FORM,PRODUCT,TOTAL,DEPOSIT,BALANCE,playerFields,priceGate,validOpen,type Player} from "./rizehope-individual-policy";
+import {EVENT,PLAN,PRICE,FORM,PRODUCT,TOTAL,DEPOSIT,BALANCE,playerFields,selectRizehopeLiveKey,priceGate,validOpen,type Player} from "./rizehope-individual-policy";
 export {EVENT,PLAN,PRICE,FORM,PRODUCT,TOTAL,DEPOSIT,BALANCE,playerFields,type Player};
 export const PATH="/ja/my-homecourt/app/command-center/rizehope";
 export const WEBHOOK_PATH="/api/commerce/rizehope-united-webhook";
@@ -24,8 +24,8 @@ async function providerCall<T>(stage:string,task:()=>Promise<T>){try{return awai
 export async function authenticatedStripe(){
  // Use a production-only, least-privilege credential for this workflow without opening unrelated checkout routes.
  // Existing shared credentials remain a compatibility fallback only when the dedicated variable is absent.
- const key=process.env.RIZEHOPE_INDIVIDUAL_STRIPE_SECRET_KEY??process.env.STRIPE_SECRET_KEY;
- if(!key||!/^(?:rk|sk)_live_\S+$/.test(key))throw Error("stripe_config");
+ const key=selectRizehopeLiveKey(process.env.RIZEHOPE_INDIVIDUAL_STRIPE_SECRET_KEY,process.env.STRIPE_SECRET_KEY);
+ if(!key)throw Error("stripe_config");
  const stripe=new Stripe(key);
  const result=await providerCall("account",()=>fetch("https://api.stripe.com/v1/account",{headers:{Authorization:"Bearer "+key},cache:"no-store"}));
  if(result.status===401||result.status===403)throw Error("provider_account_permission");
