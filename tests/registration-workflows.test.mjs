@@ -36,3 +36,43 @@ test("RIZEHOPE write and receipt pathways retain explicit locks, owner authoriza
  assert.ok(hook.includes("constructEvent"));assert.ok(hook.includes("stripe-signature"));
  assert.ok(!actions.includes("service_role"));assert.ok(!ops.includes("paymentLinks.create"));
 });
+
+test("RIZEHOPE webhook accepts only SDK-verified signatures and fails closed on reconciliation errors",async()=>{
+ const {default:Stripe}=await import("stripe");
+ const {stripTypeScriptTypes}=await import("node:module");
+ const stripe=new Stripe("sk_test_fixture_no_network");
+ const secret="whsec_synthetic_ci_only";
+ const original=process.env.RIZEHOPE_INDIVIDUAL_WEBHOOK_SECRET;
+ const calls=[];let fail=false;
+ // Execute the exact route source, replacing only its framework / IO dependencies.
+ // Stripe's real SDK constructs and verifies signatures. No account or network access.
+ const source=readFileSync(new URL("../app/api/commerce/rizehope-united-webhook/route.ts",import.meta.url),"utf8")
+ .replace('import {NextResponse} from "next/server";','const NextResponse={json:(body,opts={})=>Response.json(body,opts)};')
+ .replace('import {authenticatedStripe,reconcileSignedDeposit} from "@/lib/rizehope-individual-ops";','const {authenticatedStripe,reconcileSignedDeposit}=globalThis.__rizehopeCiHooks;');
+ globalThis.__rizehopeCiHooks={authenticatedStripe:async()=>stripe,reconcileSignedDeposit:async(event,client)=>{assert.equal(client,stripe);calls.push(event.id);if(fail)throw Error("ci-reconciliation-failed");}};
+ try{
+  const {POST}=await import("data:text/javascript;base64,"+Buffer.from(stripTypeScriptTypes(source,{mode:"strip"})).toString("base64"));
+  const payload=(type,id)=>JSON.stringify({id,object:"event",type,livemode:false,data:{object:{id:"cs_synthetic",object:"checkout.session"}}});
+  const req=(body,sig)=>new Request("https://example.invalid/api/commerce/rizehope-united-webhook",{method:"POST",body,headers:sig?{"stripe-signature":sig}:{}});
+  const sign=body=>stripe.webhooks.generateTestHeaderString({payload:body,secret});
+  const body=payload("checkout.session.completed","evt_ci_one");
+  delete process.env.RIZEHOPE_INDIVIDUAL_WEBHOOK_SECRET;
+  assert.equal((await POST(req(body,sign(body)))).status,503);
+  process.env.RIZEHOPE_INDIVIDUAL_WEBHOOK_SECRET=secret;
+  assert.equal((await POST(req(body))).status,400);
+  assert.equal((await POST(req(body,sign(body+" ")))).status,400);
+  assert.equal(calls.length,0);
+  const ignored=payload("customer.created","evt_ci_ignored");
+  assert.equal((await POST(req(ignored,sign(ignored)))).status,200);
+  assert.equal(calls.length,0);
+  assert.equal((await POST(req(body,sign(body)))).status,200);
+  assert.deepEqual(calls,["evt_ci_one"]);
+  fail=true;
+  const asyncBody=payload("checkout.session.async_payment_succeeded","evt_ci_two");
+  assert.equal((await POST(req(asyncBody,sign(asyncBody)))).status,503);
+  assert.deepEqual(calls,["evt_ci_one","evt_ci_two"]);
+ }finally{
+  delete globalThis.__rizehopeCiHooks;
+  if(original===undefined)delete process.env.RIZEHOPE_INDIVIDUAL_WEBHOOK_SECRET;else process.env.RIZEHOPE_INDIVIDUAL_WEBHOOK_SECRET=original;
+ }
+});
