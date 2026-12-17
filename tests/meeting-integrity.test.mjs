@@ -1,0 +1,17 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { auditMeetings } from "../scripts/meeting-integrity.mjs";
+const now="2026-12-05T10:30:00Z", start="2026-12-05T20:30:00+09:00", end="2026-12-05T20:50:00+09:00";
+const base={id:"synthetic-1",status:"agreed",start,end,agreedAt:"2026-12-01T10:00:00Z",agreementEvidenceId:"e1",calendar:{id:"c1",status:"confirmed",start,end},conflict:false,online:true,join:{id:"j1",verifiedForMeeting:true,reused:false},invite:{id:"s1",label:"SENT",joinId:"j1",recipientVerified:true,start,sentAt:"2026-12-01T10:05:00Z"}};
+const run=(m,coverage={gmail:true,calendar:true,paginationComplete:true,observedAt:now})=>auditMeetings({coverage,meetings:[m]},now);
+const codes=r=>r.findings.map(f=>f.code);
+test("verified appointment passes",()=>assert.deepEqual(run(base).findings,[]));
+test("draft is not a sent message",()=>assert.ok(codes(run({...base,invite:{...base.invite,label:"DRAFT"}})).includes("INVITE_NOT_VERIFIED_SENT")));
+test("reproduces missed meeting failure modes",()=>{const r=run({...base,status:"change_proposed",calendar:null,join:null,invite:null,change:{label:"DRAFT",originalStart:start},unansweredMessages:[{requiresReply:true}]});for(const c of ["CALENDAR_MISSING","JOIN_LINK_MISSING_OR_UNVERIFIED","INVITE_NOT_VERIFIED_SENT","CHANGE_NOT_SENT","CHANGE_NOT_ACCEPTED","CUSTOMER_MESSAGE_UNANSWERED"])assert.ok(codes(r).includes(c));});
+test("same instant with different offset is valid",()=>assert.deepEqual(run({...base,calendar:{...base.calendar,start:"2026-12-05T11:30:00Z",end:"2026-12-05T11:50:00Z"}}).findings,[]));
+test("one-hour mismatch triggers failure",()=>assert.ok(codes(run({...base,calendar:{...base.calendar,start:"2026-12-05T20:30:00+08:00"}})).includes("CALENDAR_TIME_MISMATCH")));
+test("coverage failure is not a clean bill",()=>assert.equal(run(base,{gmail:false}).complete,false));
+test("old or unverified URL",()=>assert.ok(codes(run({...base,join:{...base.join,reused:true}})).includes("JOIN_LINK_MISSING_OR_UNVERIFIED")));
+test("no timezone rejected",()=>assert.ok(codes(run({...base,start:"2026-12-05T20:30:00"})).includes("INVALID_TIME")));
+test("cancelled without confirmation",()=>assert.ok(codes(run({...base,status:"cancelled"})).includes("CANCELLATION_UNVERIFIED")));
+test("held requires evidence",()=>assert.ok(codes(run({...base,status:"held"})).includes("COMPLETION_UNVERIFIED")));
