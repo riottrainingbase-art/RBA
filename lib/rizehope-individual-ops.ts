@@ -1,9 +1,9 @@
 import "server-only";
 import {createClient} from "@/lib/supabase/server";
 import {requireCommandCenterOwner} from "@/lib/command-center-owner";
-import {miyagiAccount,miyagiAdmin,miyagiStripe,miyagiOrigin} from "@/lib/miyagi-united-server";
+import {miyagiAccount,miyagiAdmin,miyagiOrigin} from "@/lib/miyagi-united-server";
 import {verifyRegistrationReceipt} from "@/lib/registration-evidence";
-import type Stripe from "stripe";
+import Stripe from "stripe";
 
 import {EVENT,PLAN,PRICE,FORM,PRODUCT,TOTAL,DEPOSIT,BALANCE,playerFields,priceGate,validOpen,type Player} from "./rizehope-individual-policy";
 export {EVENT,PLAN,PRICE,FORM,PRODUCT,TOTAL,DEPOSIT,BALANCE,playerFields,type Player};
@@ -22,8 +22,12 @@ export async function ownerDb(){
 function providerFailure(stage:string,e:unknown){const code=typeof e==="object"&&e!==null&&"statusCode" in e&&typeof e.statusCode==="number"?e.statusCode:0;const kind=code===401||code===403?"permission":code===429?"limit":code>=400&&code<500?"request":code>=500?"remote":"unknown";throw Error("provider_"+stage+"_"+kind);}
 async function providerCall<T>(stage:string,task:()=>Promise<T>){try{return await task();}catch(e){return providerFailure(stage,e) as never;}}
 export async function authenticatedStripe(){
- const stripe=miyagiStripe();if(!stripe)throw Error("stripe_config");
- const result=await providerCall("account",()=>fetch("https://api.stripe.com/v1/account",{headers:{Authorization:"Bearer "+process.env.STRIPE_SECRET_KEY},cache:"no-store"}));
+ // Use a production-only, least-privilege credential for this workflow without opening unrelated checkout routes.
+ // Existing shared credentials remain a compatibility fallback only when the dedicated variable is absent.
+ const key=process.env.RIZEHOPE_INDIVIDUAL_STRIPE_SECRET_KEY??process.env.STRIPE_SECRET_KEY;
+ if(!key||!/^(?:rk|sk)_live_\S+$/.test(key))throw Error("stripe_config");
+ const stripe=new Stripe(key);
+ const result=await providerCall("account",()=>fetch("https://api.stripe.com/v1/account",{headers:{Authorization:"Bearer "+key},cache:"no-store"}));
  if(result.status===401||result.status===403)throw Error("provider_account_permission");
  if(!result.ok)throw Error("stripe_account");
  const account=await result.json() as {id?:string};
