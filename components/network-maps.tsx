@@ -35,10 +35,10 @@ const copy = {
     "지도 번호 또는 아래 지역명을 누르면 상세 정보가 표시됩니다. 선의 시작점이 대표 지점 좌표이며 번호는 겹침을 피하기 위해 이동할 수 있습니다.",
   ] as Text4,
   note: [
-    "Map base: GSI pale tiles. Coordinates represent the named city/area where known; prefecture-level records use a representative prefectural coordinate. They are not gym entrances.",
-    "背景地図は国土地理院「淡色地図」を使用しています。市区町村や地域まで確認できる拠点はその代表地点を、都道府県単位の記録は都道府県の代表地点を表示しています。体育館の入口や個人の住所を示すものではありません。",
-    "底圖為國土地理院「淡色地圖」。已知市／地區的據點使用代表座標，僅有都道府縣層級記錄時使用都道府縣代表座標；並非場館入口或私人地址。",
-    "배경 지도는 일본 국토지리원 '옅은색 지도'입니다. 시·지역이 확인되는 거점은 대표 좌표를, 도도부현 단위 기록은 대표 좌표를 표시하며 체육관 입구나 개인 주소가 아닙니다.",
+    "Map base: GSI pale tiles. Coordinates represent the named city/area where known; prefecture-level records use a representative prefectural coordinate. They are not gym entrances. Historical location records do not establish individual event completion or a verified city count.",
+    "背景地図は国土地理院「淡色地図」を使用しています。市区町村や地域まで確認できる拠点はその代表地点を、都道府県単位の記録は都道府県の代表地点を表示しています。体育館の入口や個人の住所を示すものではありません。過去の地域台帳に基づく地点も含み、全地点の個別開催完了や訪問都市数を証明するものではありません。",
+    "底圖為國土地理院「淡色地圖」。已知市／地區的據點使用代表座標，僅有都道府縣層級記錄時使用都道府縣代表座標；並非場館入口或私人地址。歷史地點紀錄並不代表每場活動皆已核實或實際到訪城市總數。",
+    "배경 지도는 일본 국토지리원 '옅은색 지도'입니다. 시·지역이 확인되는 거점은 대표 좌표를, 도도부현 단위 기록은 대표 좌표를 표시하며 체육관 입구나 개인 주소가 아닙니다. 과거 지역 기록은 모든 행사의 개별 실시나 확인된 방문 도시 수를 의미하지 않습니다.",
   ] as Text4,
   worldNote: [
     "A partner relationship does not mean an overseas programme has already taken place. Each location shows its current status.",
@@ -104,8 +104,10 @@ const offsets: Record<string, [number, number]> = {
   itoman: [7, 3],
   nanjo: [-5, 8],
   ishigaki: [-5, 1],
-  "yamagata-planned": [5, -4],
-  "tatsuno-planned": [-5, 4],
+  kaminoyama: [5, -4],
+  miyako: [4, -2],
+  tatsuno: [-5, 4],
+  kagoshima: [-3, 2],
   taiwan: [-3, 4],
   korea: [3, -3],
 };
@@ -215,7 +217,7 @@ function LocationDetail({
 
   const profile = kind === "japan" ? japanLocationProfiles[active.id] : undefined;
   const regionalPage = profile?.page?.[locale];
-  const programme = relatedProgramme[active.id];
+  const programme = active.status === "planned" ? relatedProgramme[active.id] : undefined;
 
   return (
     <aside className="network-detail" id={`network-detail-${kind}`} aria-live="polite">
