@@ -1,4 +1,3 @@
-import { ClinicHostingPlanner } from "./clinic-hosting-planner";
 import { ClinicEntryGuide } from "./clinic-entry-guide";
 import { ClinicParentStandard } from "./clinic-day-schedule";
 import { DomesticGrowthLinks } from "./domestic-growth";
@@ -51,7 +50,6 @@ export function ClinicRequest({locale}:{locale:Locale}){
   } as const)[locale];
   return <div lang={locale==="zh-tw"?"zh-Hant-TW":locale}><SiteFrame locale={locale} languagePage="clinic-request">
     <section className="request-hero request-hero-visual section-pad"><div><p className="section-index">{c.kicker}</p><h1>{c.title[0]}<br/>{c.title[1]}</h1><p>{c.intro}</p><a className="button button-orange" href={locale==="ja"?"https://form.jotform.com/262648437888073":"#request-form"} target={locale==="ja"?"_blank":undefined} rel={locale==="ja"?"noopener noreferrer":undefined}>{locale==="ja"?"無料で開催相談する":c.heroCta}<ArrowRight size={17}/></a><small><ShieldCheck size={16}/>{c.heroSub}</small></div><div className="request-hero-system" aria-label={c.flowTitle}><p>RBA / CLINIC DELIVERY SYSTEM</p>{system.map(([number,title,detail])=><div key={number}><span>{number}</span><strong>{title}</strong><small>{detail}</small></div>)}<b>FROM SENDAI<br/>TO YOUR COURT.</b></div></section>
-    <ClinicHostingPlanner locale={locale}/>
     {locale==="ja" && <ClinicEntryGuide/>}
     <section className="hosting-flow section-pad"><div className="section-head"><div><p className="section-index">{c.flowLabel}</p><h2>{c.flowTitle}</h2></div><p>{c.flowIntro}</p></div><ol>{c.steps.map(([n,title,body],i)=>{const Icon=stepIcons[i];return <li key={n}><div className="flow-icon"><Icon aria-hidden="true"/><span>{n}</span></div><h3>{title}</h3><p>{body}</p>{i<c.steps.length-1&&<ArrowRight className="flow-arrow" aria-hidden="true"/>}</li>})}</ol></section>
     {locale==="ja"&&<nav aria-label="開催前に確認できること" className="flex flex-wrap justify-center gap-x-6 gap-y-3 bg-white px-5 py-5 text-base font-bold text-neutral-900"><a className="underline underline-offset-4" href="#clinic-costs">交通費を含む開催費用</a><a className="underline underline-offset-4" href="#clinic-roles">主催者とRBAの役割</a></nav>}

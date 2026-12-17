@@ -51,6 +51,7 @@ export default async function Page({searchParams}:{searchParams:Promise<{token?:
    <p className="mt-4 max-w-3xl text-lg font-black leading-8">2027年1月｜神戸・関西 男子U14選抜育成プログラム</p>
    <p className="mt-5 max-w-3xl text-sm font-bold leading-8">RBA代表・西尾優人がヘッドコーチを担当する日本側の選抜活動。国内の一般交流試合参加とは別のプログラムです。選考希望の受付は無料です。</p>
   </div></section>
+  <section className="mx-auto max-w-5xl px-5 py-12"><h2 className="text-3xl font-black">10万円の価値は、試合前から試合後まで。</h2><p className="mt-4 text-sm leading-8">約6週間の育成設計案です。以下の指導回数・時間・成果物は最終提供条件として確定する前に書面でご案内します。</p><div className="mt-6 grid gap-4 md:grid-cols-3">{[["事前準備","初期個別評価、選手ごとの課題設定、オンライン戦術セッション45分×2回を計画。"],["国際交流・実践","異なる相手と競技する中で判断・スペーシング・役割遂行を実践。選手の課題を観察する。"],["振り返り・成長支援","映像レビュー（別途同意）、個別フィードバック20分×2回、個人別育成レポートとフォローを計画。"]].map(([title,body])=><article key={title} className="border border-black/30 bg-white p-5"><h3 className="text-xl font-black">{title}</h3><p className="mt-3 text-sm leading-7">{body}</p></article>)}</div><div className="mt-6 border-l-4 border-[#f2691b] bg-white p-5"><p className="font-black">まず国際交流を経験したい方へ</p><p className="mt-2 text-sm leading-7">一般交流は選抜応募・合格不要です。個人1日8,800円、1月6日＋7日15,400円（予定）。選抜育成の購入によって出場機会や出場時間が優遇されることはありません。</p><Link href="/ja/events/kobe-boys-u14-exchange-2027/checkout" className="mt-4 inline-flex min-h-12 items-center bg-[#f2691b] px-5 py-3 font-black">一般交流の料金と参加手順へ →</Link></div></section>
   <section className="mx-auto max-w-5xl px-5 py-12">
    <p className="text-xs font-black tracking-[.2em] text-[#da570a]">PROGRAMME FEE / CURRENT PROPOSAL</p>
    <h2 className="mt-3 text-3xl font-black">選抜プログラム料金</h2>
@@ -58,13 +59,13 @@ export default async function Page({searchParams}:{searchParams:Promise<{token?:
    <p className="mt-4 text-sm leading-8">すべて税込の現時点の料金案です。前金50,000円は総額100,000円に全額充当し、重複請求しません。男子U14一般個人参加料金（1日8,800円／2日15,400円）や一般チーム料金は、選抜プログラムの費用には加算しません。</p>
    <div className="mt-6 border-l-4 border-[#f2691b] bg-white p-5 text-sm leading-8">
     <strong>重要：宿泊・送迎のスポンサーは交渉中です。</strong>
-    <p>企業による宿泊費や移動費の無償提供・割引が成立しても、契約と対象範囲が確定するまでは参加費に含めません。交通・宿泊・食事、1月9日の追加交流が実施される場合の追加実費は、正式な案内を確認してください。</p>
+    <p>企業による宿泊費や移動費の無償提供・割引が成立しても、契約と対象範囲が確定するまでは参加費に含めません。交通・宿泊・食事などの追加実費は、正式な案内を確認してください。</p>
    </div>
   </section>
   <section className="bg-[#17191f] px-5 py-12 text-white"><div className="mx-auto max-w-5xl">
    <h2 className="text-3xl font-black">予定している活動</h2>
    <div className="mt-6 grid gap-3 md:grid-cols-2">
-    {[["JAN 05 / TUE","日本側RBA UNITED事前練習（午後・会場調整中）"],["JAN 06 / WED","グアムを中心とする国際交流試合・合同練習（会場調整中）"],["JAN 07 / THU","学校の始業日を考慮した交流日程（調整中）"],["JAN 08–09","追加交流の可能性を検討（実施・料金未確定）"]].map(([date,body])=><div className="border border-white/30 p-5" key={date}><p className="text-[#ffae7d] font-black text-sm">{date}</p><p className="mt-2 text-sm leading-7">{body}</p></div>)}
+    {[["JAN 05 / TUE","日本側RBA UNITED事前練習（午後・会場調整中）"],["JAN 06 / WED","グアムを中心とする国際交流試合・合同練習（会場調整中）"],["JAN 07 / THU","学校の始業日を考慮した交流日程（調整中）"],["JAN 08 / FRI","グアム側は1試合を希望（実施・料金未確定）"]].map(([date,body])=><div className="border border-white/30 p-5" key={date}><p className="text-[#ffae7d] font-black text-sm">{date}</p><p className="mt-2 text-sm leading-7">{body}</p></div>)}
    </div>
    <p className="mt-6 text-sm leading-8 text-white/80">事前オンライン指導、映像レビュー、個別フィードバックは提供内容を検討中であり、現時点では実施確約ではありません。グアム以外の参加国・地域も交渉中です。</p>
   </div></section>
