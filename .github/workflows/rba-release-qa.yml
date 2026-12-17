@@ -71,6 +71,8 @@ jobs:
       - name: TypeScript
         run: pnpm exec tsc --noEmit --pretty false
 
+      - name: Kobe selected payment stage and source parity regression
+        run: node --experimental-strip-types --test tests/kobe-united-stage.test.mjs
       - name: RTB verified checkout and billing policy unit tests
         run: node --experimental-strip-types --test tests/rtb-checkout-policy.test.mjs tests/rtb-billing-policy.test.mjs tests/rtb-pricing-catalog.test.mjs tests/rtb-sendai-day.test.mjs tests/rtb-private-invoice.test.mjs
 
