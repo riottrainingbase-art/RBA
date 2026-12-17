@@ -1,4 +1,4 @@
-name: RBA Preflight QA
+name: Kobe #741 exact release candidate QA
 
 on:
   pull_request:
@@ -21,6 +21,10 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          ref: 42f59c188e6efb26a7e100abcf3bce58fa5e1e88
+      - name: Assert exact release source
+        run: test "$(git rev-parse HEAD)" = 42f59c188e6efb26a7e100abcf3bce58fa5e1e88
 
       - name: Setup Node 24
         uses: actions/setup-node@v4
@@ -44,7 +48,10 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
         with:
+          ref: 42f59c188e6efb26a7e100abcf3bce58fa5e1e88
           fetch-depth: 0
+      - name: Assert exact release source
+        run: test "$(git rev-parse HEAD)" = 42f59c188e6efb26a7e100abcf3bce58fa5e1e88
 
       - name: Setup Node 24
         uses: actions/setup-node@v4
@@ -93,7 +100,7 @@ jobs:
       - name: Exact legacy integration inventory
         if: github.event_name == 'pull_request'
         env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          BASE_SHA: 7d1e65ce18aa0543a8b5e580b696b78587c9c719
           LEGACY_SHA: 81304acf8f4a6df57cdbdae6ecbfd4c5ebc8699d
         run: |
           git cat-file -e "$LEGACY_SHA^{commit}" || git fetch --no-tags origin "$LEGACY_SHA"
@@ -236,10 +243,10 @@ jobs:
       - name: ESLint changed files
         if: ${{ !cancelled() && steps.dependencies.outcome == 'success' && github.event_name == 'pull_request' }}
         env:
-          BASE_REF: ${{ github.base_ref }}
+          BASE_REF: 7d1e65ce18aa0543a8b5e580b696b78587c9c719
         run: |
-          git fetch origin "$BASE_REF" --depth=1
-          FILES="$(git diff --name-only --diff-filter=ACMR "origin/$BASE_REF...HEAD" -- '*.ts' '*.tsx' '*.js' '*.mjs')"
+          git cat-file -e "$BASE_REF^{commit}" || git fetch --no-tags origin "$BASE_REF"
+          FILES="$(git diff --name-only --diff-filter=ACMR "$BASE_REF...HEAD" -- '*.ts' '*.tsx' '*.js' '*.mjs')"
           if [ -z "$FILES" ]; then
             echo "No changed JavaScript/TypeScript files to lint."
             exit 0
@@ -266,6 +273,10 @@ jobs:
           --health-retries 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: 42f59c188e6efb26a7e100abcf3bce58fa5e1e88
+      - name: Assert exact release source
+        run: test "$(git rev-parse HEAD)" = 42f59c188e6efb26a7e100abcf3bce58fa5e1e88
       - name: Test reservation schema and capacity against isolated DB
         env:
           PGPASSWORD: ci_disposable_only
@@ -285,6 +296,10 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: 42f59c188e6efb26a7e100abcf3bce58fa5e1e88
+      - name: Assert exact release source
+        run: test "$(git rev-parse HEAD)" = 42f59c188e6efb26a7e100abcf3bce58fa5e1e88
       - uses: actions/setup-node@v4
         with:
           node-version: 24
@@ -299,6 +314,10 @@ jobs:
       NEXT_TELEMETRY_DISABLED: "1"
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: 42f59c188e6efb26a7e100abcf3bce58fa5e1e88
+      - name: Assert exact release source
+        run: test "$(git rev-parse HEAD)" = 42f59c188e6efb26a7e100abcf3bce58fa5e1e88
       - uses: actions/setup-node@v4
         with:
           node-version: 24
