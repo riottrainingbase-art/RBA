@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { createClient } from "@supabase/supabase-js";
+import { payableKobeStage, type KobeStage } from "@/lib/kobe-united-stage";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
@@ -8,6 +10,7 @@ export const metadata: Metadata = {
  description: "選抜育成プログラム参加費10万円、選考・正式条件承認後に前金5万円、残金5万円。一般交流参加とは別商品。宿泊・移動の協賛は交渉中で、現時点で無料提供は確約していません。",
  alternates: {canonical:"/ja/events/kobe-boys-u14-exchange-2027/united"},
  robots: {index:false,follow:false},
+ referrer:"no-referrer",
 };
 const form="https://form.jotform.com/263188088558069";
 const prices=[["選抜プログラム・総参加費","100,000円"],["前金（選考通過・正式条件同意後）","50,000円"],["残金（指定期日）","50,000円"]];
@@ -18,15 +21,25 @@ const checklist=[
  "事前に各家庭へ参加費総額・返金条件・残金期限を説明し同意取得",
  "選抜対象の保護者にのみ有効期限付きの個別決済案内を発行",
 ];
-const checkoutReady = process.env.KOBE_U14_DEPOSIT_ENABLED==="true" &&
- Boolean(process.env.STRIPE_SECRET_KEY) &&
- Boolean(process.env.SUPABASE_SERVICE_ROLE_KEY) &&
- Boolean(process.env.KOBE_U14_STRIPE_WEBHOOK_SECRET) &&
- Boolean(process.env.KOBE_U14_TERMS_VERSION);
+async function getPrivateStage(token:string):Promise<KobeStage|null>{
+ const url=process.env.NEXT_PUBLIC_SUPABASE_URL;
+ const key=process.env.SUPABASE_SERVICE_ROLE_KEY;
+ if(!token||!url||!key||!process.env.STRIPE_SECRET_KEY||!process.env.KOBE_U14_STRIPE_WEBHOOK_SECRET||!process.env.KOBE_U14_TERMS_VERSION)return null;
+ try{
+  if(new URL(url).hostname!=="ctngdzzorhzpdxswahzl.supabase.co")return null;
+  const hash=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(token));
+  const sha=Array.from(new Uint8Array(hash)).map(x=>x.toString(16).padStart(2,"0")).join("");
+  const admin=createClient(url,key,{auth:{persistSession:false,autoRefreshToken:false}});
+  const {data,error}=await admin.from("kobe_u14_united_payments").select("program_code,total_jpy,deposit_jpy,balance_jpy,status,eligibility_verified_at,terms_version,invite_expires_at,deposit_paid_at,balance_paid_at,refund_completed_at").eq("invite_token_sha256",sha).maybeSingle();
+  if(error||!data)return null;
+  return payableKobeStage(data,process.env.KOBE_U14_TERMS_VERSION,{deposit:process.env.KOBE_U14_DEPOSIT_ENABLED==="true",balance:process.env.KOBE_U14_BALANCE_ENABLED==="true"});
+ }catch{return null;}
+}
 export default async function Page({searchParams}:{searchParams:Promise<{token?:string}>}) {
  const params=await searchParams;
  const token=typeof params.token==="string" && /^[a-f0-9]{64}$/.test(params.token) ? params.token : "";
- const canPay=checkoutReady && Boolean(token);
+ const stage=await getPrivateStage(token);
+ const stageLabel=stage==="balance"?"残金":"前金";
  return <main className="min-h-screen bg-[#faf4ea] text-black">
   <header className="border-b border-black/20 bg-white"><div className="mx-auto flex max-w-5xl items-center justify-between px-5 py-4">
    <Link href="/ja/events/kobe-boys-u14-exchange-2027" className="flex items-center gap-3"><Image src="/rba-logo-original.jpg" width={42} height={58} alt="RBA公式ロゴ" className="h-14 w-11 object-contain"/><span className="text-xs font-black leading-5">RIOT BASKETBALL<br/>ACADEMY</span></Link>
@@ -59,16 +72,17 @@ export default async function Page({searchParams}:{searchParams:Promise<{token?:
   <section className="mx-auto max-w-5xl px-5 py-12">
    <h2 className="text-3xl font-black">前金のお支払いまで</h2>
    <ol className="mt-5 list-decimal space-y-2 pl-6 text-sm leading-8">{checklist.map(x=><li key={x}>{x}</li>)}</ol>
-   {canPay?<form className="mt-7 border-2 border-black bg-white p-6" method="POST" action="/api/commerce/kobe-u14-united-payment">
+   {stage?<form className="mt-7 border-2 border-black bg-white p-6" method="POST" action="/api/commerce/kobe-u14-united-payment">
      <input type="hidden" name="token" value={token}/>
-     <h3 className="text-2xl font-black">選考通過者専用｜Stripe決済</h3>
+     <input type="hidden" name="stage" value={stage}/>
+     <h3 className="text-2xl font-black">選考通過者専用｜{stageLabel} Stripe決済</h3>
      <p className="mt-3 text-sm leading-8">支払前に書面で届いた最新の参加条件をお読みください。この画面は専用の案内を受け取った保護者のみ利用できます。既に支払済みの場合は再度決済しないでください。</p>
-     <label className="mt-4 flex items-start gap-3 text-sm leading-7"><input type="checkbox" name="terms_accepted" value="yes" required className="mt-2"/><span>私は対象選手の保護者として、個別に案内された正式な提供内容・総額100,000円・今回の支払額50,000円・取消返金条件・追加実費の取扱いを確認し、同意します。</span></label>
-     <button type="submit" className="mt-6 w-full min-h-14 bg-[#f2691b] px-6 py-4 font-black">Stripeで50,000円の支払い手続きへ</button>
+     <label className="mt-4 flex items-start gap-3 text-sm leading-7"><input type="checkbox" name="terms_accepted" value="yes" required className="mt-2"/><span>私は対象選手の保護者として、個別に案内された正式な提供内容・総額100,000円・今回の{stageLabel}50,000円・取消返金条件・追加実費の取扱いを確認し、同意します。</span></label>
+     <button type="submit" className="mt-6 w-full min-h-14 bg-[#f2691b] px-6 py-4 font-black">Stripeで{stageLabel}50,000円の支払い手続きへ</button>
     </form>:<div className="mt-7 border-2 border-black/25 bg-white p-6">
-     <h3 className="text-xl font-black">現在は参加意向登録のみ受付中</h3>
+     <h3 className="text-xl font-black">{params.token?"専用決済の状態をご確認ください":"現在は参加意向登録のみ受付中"}</h3>
      <p className="mt-3 text-sm leading-8">選考通過、体育館の正式な使用許可、参加条件・キャンセル規定の確定、保護者同意が揃うまでカード決済を開始しません。選考通過者にはRBAが個別の専用決済案内を送ります。</p>
-     <a href={form} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex min-h-12 items-center bg-black px-5 py-3 font-black text-white">男子U14選抜希望を無料登録 ↗</a>
+     {!params.token?<a href={form} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex min-h-12 items-center bg-black px-5 py-3 font-black text-white">男子U14選抜希望を無料登録 ↗</a>:<p className="mt-4 text-sm font-bold">専用案内の期限・承認状態または入金照合をご確認ください。再登録・再決済は不要です。</p>}
     </div>}
    <p className="mt-6 text-sm leading-8">RBA側の理由で開催できない場合、正式条件を提供できない場合、または最終条件に保護者が同意せず正式参加しない場合は、受領した前金を全額返金する方針です。選手都合での正式契約成立後のキャンセル条件は、支払開始前に個別の正式書面でご提示します。</p>
    <p className="mt-5 text-sm">お問い合わせ：<a href="mailto:riot.training.base@gmail.com" className="underline">riot.training.base@gmail.com</a></p>
