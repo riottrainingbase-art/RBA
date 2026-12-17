@@ -7,16 +7,16 @@ const japanese = "https://form.jotform.com/263188088558069?utm_source=rba_site&u
 
 export const metadata: Metadata = {
   title: "Kobe 2027 Boys U14 International Basketball Exchange — Overseas Team Interest | RBA",
-  description: "Boys U14 international youth basketball exchange being planned in Kobe, Japan, Jan 5-10, 2027. Guam arrival Jan 5 and departure Jan 10; games and joint practices targeted Jan 6-7, with potential additional exchanges Jan 8-9. Teams may register non-binding interest. No payment or venue confirmation yet.",
+  description: "Boys U14 international youth basketball exchange being planned in Kobe, Japan, Jan 5-10, 2027. Guam arrival Jan 5 and departure Jan 10; games targeted Jan 6-8, with Jan 8 subject to confirmation and no Guam games planned on Jan 9. Teams may register non-binding interest. No payment or venue confirmation yet.",
   alternates: { canonical: "/events/kobe-boys-u14-exchange-2027", languages: { "en": "/events/kobe-boys-u14-exchange-2027", "ja-JP": "/ja/events/kobe-boys-u14-exchange-2027" } },
-  openGraph: { title: "Kobe 2027 | Boys U14 International Basketball Exchange | RBA", description: "Expressions of interest: international boys U14 teams; January 6-7 games targeted, January 8-9 additional exchanges possible. Venue and terms subject to confirmation.", url: "/events/kobe-boys-u14-exchange-2027", images: ["/rba-logo-original.jpg"] },
+  openGraph: { title: "Kobe 2027 | Boys U14 International Basketball Exchange | RBA", description: "Expressions of interest: international boys U14 teams; January 6-8 games targeted; January 8 subject to confirmation, no Guam games planned on January 9. Venue and terms subject to confirmation.", url: "/events/kobe-boys-u14-exchange-2027", images: ["/rba-logo-original.jpg"] },
 };
 
 const programme = [
   ["5 JAN / TUE", "Guam Arrival / Japan Team Practice", "Guam arrives at Kansai International Airport at 10:05. Transfer and rest take priority. A Japan-only RBA UNITED Boys U14 practice in Kobe is proposed that afternoon, led by head coach Masato Nishio; venue, times and possible costs are unconfirmed. No competitive game is scheduled for Guam on arrival day."],
   ["6 JAN / WED", "Friendly Games & Joint Practice", "Proposed boys U14 games and development sessions with clubs in Japan; subject to gym and opponent confirmation."],
   ["7 JAN / THU", "Exchange Programme", "Proposed continuation. Local Japanese schools resume classes on this day, so match times need to respect the school schedule."],
-  ["8–9 JAN / FRI–SAT", "Optional Additional Exchanges", "Possible extra games, cultural exchange or joint practice, especially Saturday January 9. These dates are not yet confirmed or priced."],
+  ["8 JAN / FRI", "Additional Guam Game (Proposed)", "Guam has requested one game on January 8. School schedules, opponents and venue are still being coordinated; January 8 is not yet confirmed or priced for general entry. No Guam games are planned on January 9."],
   ["10 JAN / SUN", "Guam Team Departure", "The Guam group's scheduled flight home from Kansai; no tournament games will be planned on this day."],
 ];
 
