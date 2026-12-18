@@ -21,7 +21,7 @@ export const unitedCalendar: UnitedProgramme[] = [
   {id:'malaysia',title:'マレーシア育成・交流',category:'海外研修',period:'3月構想・日付未定',area:'マレーシア',audience:'対象・枠未定',state:'構想',fee:'未定',note:'英語研修を含む場合は教育機関・旅行事業者との契約、保護者同意を別途確認。'},
   {id:'international-network',title:'中国・豪州・マレーシアの年間連携',category:'チーム受入',period:'通年・時期未定',area:'国際連携',audience:'成人チーム代表者',state:'構想',fee:'個別条件',note:'双方向の交流候補。開催確約・一括募集ではない。'},
   {id:'incheon',title:'韓国・仁川 IYIBS',category:'海外研修',period:'今回の遠征は中止',area:'韓国',audience:'対象外',state:'中止',fee:'受付停止',note:'RBAは不参加。申込・決済なし。将来の日韓交流とは別案件。'},
-  {id:'volterra',title:'Italy World Games / Volterra',category:'海外研修',period:'今回の遠征は停止',area:'イタリア',audience:'対象外',state:'中止',fee:'受付停止',note:'3/27〜28の国内活動を優先。今回の遠征募集・見積・決済は停止。'},
+  {id:'volterra',title:'VOLTERRA INTERNATIONAL（3月遠征）',category:'海外研修',period:'3/25〜29の遠征募集は停止',area:'イタリア・Volterra',audience:'対象外',state:'中止',fee:'受付停止',note:'3/27〜28の国内活動を優先。今回の遠征募集・見積・決済は停止。6/29〜7/3のITALY WORLD GAMES候補とは別企画で、そちらも正式募集・決済は未開始。'},
 ];
 export const unitedMonths = Array.from({length:12},(_,i)=>'2027-'+String(i+1).padStart(2,'0'));
 export function eventsOnDay(day:string, events=unitedCalendar){return events.filter(e=>e.state!=='中止' && e.start && e.end && e.start<=day&&day<=e.end);}
