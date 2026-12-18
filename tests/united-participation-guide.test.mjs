@@ -105,3 +105,18 @@ test('HC-UNITED-01 uses only MY HOME COURT for new member entry and preserves op
   assert.match(read('app/ja/united/apply/page.tsx'),/href=\{route.href\}/);
   assert.match(read('components/united-quick-entry.tsx'),/href=\{route.href!\}/);
 });
+
+
+test('Volterra overseas recruitment remains stopped on public entry and calendar routes',()=>{
+  const {unitedEvents,eventEntry}=load(read('lib/united-2027.ts'));
+  const {entryRoute,quickEntries}=load(read('lib/united-entry.ts'));
+  const now=new Date('2026-12-18T14:26:00Z');
+  const event=unitedEvents.find(e=>e.id==='volterra');
+  assert.ok(event);
+  assert.equal(event.stage,'中止');
+  assert.equal(eventEntry(event,now),null);
+  assert.equal(entryRoute(event,now).kind,'closed');
+  assert.equal(entryRoute(event,now).href,null);
+  assert.ok(!quickEntries(unitedEvents,now).some(x=>x.event.id==='volterra'));
+  assert.match(event.fee,/新規受付・見積・決済なし/);
+});
