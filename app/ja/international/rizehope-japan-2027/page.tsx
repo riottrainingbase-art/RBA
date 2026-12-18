@@ -40,7 +40,7 @@ export default function RizehopeJapan2027() {
         {open&&<p className={styles.note}><strong>参加区分ごとに手続きが異なります</strong><br/>国内チームは公式申込フォームを送信し、RBAから受付番号付きの個別案内を受けて前金33,000円を決済する方式、UNITED個人は無料希望登録、海外チームは無料参加相談から開始します。前金は仮受付であり、正式出場は審査後にご案内します。個人は資格・編成・規約の確認と書面同意後にのみ個別決済をご案内します。すでに支払済みの方は再決済不要です。</p>}<p className={styles.small}>該当する参加方法を1つ選んでください。旅行費は参加費に含まれません。</p>
         <nav className={styles.audience} aria-label="参加方法">
           <a href="#domestic"><div><strong>国内チーム</strong><span>U12・チーム代表者</span></div><b>前金33,000円 ›</b></a>
-          <a href="#individual"><div><strong>個人参加</strong><span>東北・小学6年生の保護者</span></div><b>無料希望登録 ›</b></a>
+          <a href="#individual"><div><strong>個人参加</strong><span>東北・小学5・6年生の保護者（小5は資格確認）</span></div><b>無料希望登録 ›</b></a>
           <a href="#international"><div><strong>海外チーム</strong><span>海外U12チームの代表者</span></div><b>参加相談 ›</b></a>
         </nav>
       </section>
@@ -59,12 +59,12 @@ export default function RizehopeJapan2027() {
       <section id="individual" className={styles.section}>
         <h2>02 RBA UNITED 個人参加</h2>
         <div className={styles.panel}>
-          <h3>東北の小学6年生／定員12名</h3>
+          <h3>東北の小学5・6年生／定員12名</h3><p>所属チームを変える必要はありません。普段とは違う仲間とチームを作り、2日間の国際育成交流に挑戦する個人参加プログラムです。小学5年生は大会のU12参加規定と編成条件を確認してから正式受付します。</p>
           <div className={styles.total}><span>通常参加費総額（税込）</span><strong>24,800円</strong></div>
           <div className={styles.fees}><div><span>資格・編成・規約確認と同意後の前金</span><strong>12,400円</strong></div><div><span>正式承認後の残金</span><strong>12,400円</strong></div></div>
           <p className={styles.note}>希望登録は無料です。登録だけでは課金も参加確定もありません。早割は終了しました。期限前に成立した既存の合意・お支払いには当初条件を適用し、再決済を求めません。</p>
-          {open&&<><span className={styles.step}>無料希望登録</span><p>東北在住の小学6年生の保護者が無料で参加希望を登録してください。RBAが対象資格・編成・規約を確認して正式条件を書面で提示し、保護者の同意後に個別の前金決済をご案内します。</p><a className={styles.primary} href={unitedInterest} target="_blank" rel="noopener noreferrer">個人の無料参加希望を登録する</a><p className={styles.small}>希望登録時に支払いは不要です。前金のみで出場確定とはなりません。</p></>}
-          <p>RBAからの個別案内をご確認ください。前金の照合と正式承認を経て、残金と支払期限を書面でご案内します。宿泊・移動費は別途。</p>
+          {open&&<><span className={styles.step}>参加希望・前金のお手続き</span><p>小学6年生の保護者は公式フォームから登録してください。小学5年生は現在のフォーム対象と異なるため、先にRBAへ参加資格をご相談ください。RBAが資格・編成・規約・定員を確認し、正式条件を書面で提示し、保護者の同意後に個別の前金決済（12,400円、申込番号に紐づく）をご案内します。</p><a className={styles.primary} href={unitedInterest} target="_blank" rel="noopener noreferrer">小学6年生の参加希望を登録する</a><p className={styles.small}>小学5年生の参加相談：<a href="mailto:riot.training.base@gmail.com">RBA公式メール</a>。希望登録時に支払いは不要です。前金のみで出場確定とはなりません。</p></>}
+          <h4>大会で取り組む育成テーマ</h4><ul><li>ボールを持つ前の判断、スペーシング、仲間との連携</li><li>攻守の切替、1対1・数的優位の判断、ゲーム中のコミュニケーション</li><li>試合後の振り返りと、次のプレーに活かす課題設定</li></ul><h4>2月の事前練習について</h4><p>2月6日・7日のキャンプを、希望選手の事前練習・チームづくりに活用する計画です。会場・実施条件が確定後に別途案内します。キャンプは任意参加で、大会参加費には含まれません。</p><p>既に登録・支払済みの方は再登録・再決済不要です。RBAからの個別案内をご確認ください。前金の照合と正式承認を経て、残金と支払期限を書面でご案内します。宿泊・移動費は別途。</p>
           <details><summary>全額返金となる場合</summary><p>資格不適合・満枠・編成不可・主催者都合による中止・安全体制不成立・最終規約不同意・正式承認前の辞退は前金全額返金。</p></details>
         </div>
       </section>

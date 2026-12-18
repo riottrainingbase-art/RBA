@@ -15,7 +15,7 @@ export default async function Page({searchParams}:{searchParams:Promise<{event?:
   <div className="mx-auto max-w-4xl">
    <a href="/ja/united#united-2027" className="text-sm font-bold text-[#2454D8] underline">← 大会・年間計画に戻る</a>
    <h1 className="mt-4 text-3xl font-black sm:text-5xl">大会参加・お申し込み</h1>
-   <p className="mt-3 leading-7">初めてでも、1大会から。保護者の方が活動を選び、参加費を確認し、申込・お支払いまたは個別前金案内へ進めます。</p>
+   <p className="mt-3 leading-7">初めてでも、1大会から。保護者の方が活動を選び、参加費を確認し、申込・お支払いまたは個別前金案内へ進めます。会員登録や有料加入は参加の必須条件ではありません。</p><p className="mt-2 text-sm leading-7">活動や成長の記録をご希望の方は<a href="/ja/my-homecourt" className="font-bold text-[#2454D8] underline">MY HOME COURT（無料RBA ID登録・ログイン）</a>をご利用ください。既存会員は再登録不要です。</p>
    {id&&!event&&<p role="alert" className="mt-4 rounded border border-black/20 bg-white p-4">大会を確認できませんでした。下の一覧から選び直してください。</p>}
    {!event&&<UnitedQuickEntry id="united-apply-quick-entry" heading="今、受付している活動"/>}
    {event&&route?<article className="mt-6 rounded-xl border border-black/15 bg-white p-5 sm:p-8">
