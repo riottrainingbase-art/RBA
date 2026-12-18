@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { ArrowRight, BookOpen, ExternalLink, LockKeyhole, MessageCircle, NotebookPen, ShieldCheck } from "lucide-react";
 import { SiteFrame } from "@/components/site-frame";
 import { DhubCoachCaseLab } from "@/components/dhub-coach-case-lab";
+import { DhubOriginalCoachingLibrary } from "@/components/dhub-original-coaching-library";
 import { createClient } from "@/lib/supabase/server";
 
 export const dynamic = "force-dynamic";
@@ -129,6 +130,7 @@ export default async function Page() {
         </section>
 
         <DhubCoachCaseLab />
+        <DhubOriginalCoachingLibrary />
 
         <section className="dhub-curriculum section-pad">
           <div className="section-head">
