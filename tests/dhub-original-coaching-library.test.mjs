@@ -1,0 +1,5 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';
+const member=readFileSync(new URL('../app/ja/d-hub/coaches/member/page.tsx',import.meta.url),'utf8');
+const component=readFileSync(new URL('../components/dhub-original-coaching-library.tsx',import.meta.url),'utf8');
+test('existing auth and access gate precede library rendering',()=>{assert.ok(member.indexOf('await supabase.auth.getUser()')<member.indexOf('<DhubOriginalCoachingLibrary />'));assert.ok(member.indexOf('if (!hasAccess)')<member.indexOf('<DhubOriginalCoachingLibrary />'));assert.match(member,/has_dhub_coach_access/);assert.equal((member.match(/<DhubOriginalCoachingLibrary \/>/g)||[]).length,1)});
+test('original attribution and free sources, no payment or recording links',()=>{assert.match(component,/原資料の全文翻訳/);assert.match(component,/公式監修・認定・推奨/);assert.match(component,/https:\/\/about.fiba.basketball\/en\/wabc-documents/);assert.doesNotMatch(component,/buy.stripe.com|zoom.us|password/);assert.match(component,/12の実践例/);assert.match(component,/import "server-only"/)});
