@@ -1,0 +1,52 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { entryRoute, getEntryEvent, entryPath, quickEntries, paymentPriority } from '../lib/united-entry.ts';
+const now = new Date('2026-12-19T00:00:00+09:00');
+// Fixture fields transcribed from candidate 495474a lib/united-2027.ts.
+// This tests route logic only; no checkout, DB, customer or payment provider.
+const rows = [
+ ['kansai-guam','2027-01-05','国内交流','無料意向','interest','https://form.jotform.com/263188088558069'],
+ ['incheon','2027-01-29','中止','中止','closed',null],
+ ['shizugawa','2027-02-06','育成準備','公式受付確認','full','/ja/events/shizugawa-united-2027/payment?programme=shizugawa'],
+ ['shenzhen','2027-02-11','国内交流','見積調整','interest','https://form.jotform.com/263237260217048'],
+ ['rizehope','2027-02-27','国内交流','無料意向','interest','https://form.jotform.com/263243952545057'],
+ ['volterra','2027-03-25','中止','中止','closed',null],
+ ['fukuoka','2027-04-24','国内交流','無料意向','interest','/ja/my-homecourt/fukuoka-u13-2027'],
+ ['haikou','2027-05-13','海外遠征','見積調整','consult','/ja/contact'],
+ ['italy-world','2027-06-29','海外遠征','見積調整','consult','/ja/contact'],
+ ['okinawa-summer','2027-07-29','育成準備','構想','consult','/ja/contact'],
+ ['ohio','2027-08-02','海外遠征','見積調整','consult','/ja/contact'],
+ ['europe-watch','2027-06-01','候補','構想','consult','/ja/contact'],
+ ['asia-watch','2027-12-01','候補','構想','consult','/ja/contact'],
+];
+const events=rows.map(([id,start,kind,stage])=>({id,start,kind,stage}));
+const event=id=>events.find(e=>e.id===id);
+test('13 existing events retain exact approved route mapping',()=>{
+ for(const [id,, , ,kind,href] of rows){const r=entryRoute(event(id),now);assert.equal(r.kind,kind,id);assert.equal(r.href,href,id);}
+});
+test('actual date cutoff uses JST midnight, not UTC or browser locale',()=>{
+ for(const e of events.filter(e=>e.kind!=='候補'&&e.stage!=='中止')){const cutoff=Date.parse(e.start+'T00:00:00+09:00');assert.notEqual(entryRoute(e,new Date(cutoff-1)).kind,'closed',e.id);assert.equal(entryRoute(e,new Date(cutoff)).kind,'closed',e.id);assert.equal(entryRoute(e,new Date(cutoff+1)).href,null,e.id);}
+});
+test('quick entries are disjoint and remove cutoff-expired events',()=>{
+ assert.deepEqual(quickEntries(events,now).map(x=>x.event.id),['shizugawa','kansai-guam','shenzhen','rizehope','fukuoka']);
+ assert.deepEqual(quickEntries(events,new Date('2027-01-05T00:00:00+09:00')).map(x=>x.event.id),['shizugawa','shenzhen','rizehope','fukuoka']);
+ assert.equal(quickEntries(events,new Date('2027-04-24T00:00:00+09:00')).length,0);
+});
+test('direct payment, conditional deposit and pending routes are never conflated',()=>{
+ for(const e of events){const r=entryRoute(e,now);const p=paymentPriority(e,r);assert.equal(p,e.id==='shizugawa'?'pay-now':['kansai-guam','rizehope'].includes(e.id)?'quote-deposit':'pending',e.id);if(r.kind==='interest')assert.doesNotMatch(r.href,/stripe|\/api\/commerce|263263903074052/);}
+});
+test('malformed IDs and query arrays do not resolve to a programme',()=>{
+ for(const id of [null,undefined,{},['rizehope'],'__proto__','constructor','unknown','RIZEHOPE'])assert.equal(getEntryEvent(events,id),undefined);
+ assert.equal(getEntryEvent(events,'rizehope'),event('rizehope'));
+ assert.equal(entryPath('a&b?c'),'/ja/united/apply?event=a%26b%3Fc');
+});
+test('new synthetic safety: a paid programme moved back to planning cannot advertise immediate payment',()=>{
+ for(const stage of ['構想','見積調整','無料意向']){const r=entryRoute({...event('shizugawa'),stage},now);assert.notEqual(r.kind,'full',stage);assert.doesNotMatch(r.href??'',/\/payment\?|stripe/);}
+});
+test('new synthetic safety: planning stage disables old interest links',()=>{
+ for(const id of ['kansai-guam','rizehope','shenzhen','fukuoka']){const e={...event(id),stage:'構想'};const r=entryRoute(e,now);assert.notEqual(r.kind,'interest',id);assert.equal(r.href,'/ja/contact');}
+});
+test('new synthetic safety: missing, invalid and impossible dates fail closed',()=>{
+ for(const start of ['',undefined,'not-a-date','2027-02-30','2027-2-6','2027-13-01']){for(const id of ['shizugawa','rizehope']){const r=entryRoute({...event(id),start},now);assert.equal(r.kind,'closed',`${id} ${start}`);assert.equal(r.href,null);}}
+ assert.equal(entryRoute(event('shizugawa'),new Date('invalid')).kind,'closed');
+});

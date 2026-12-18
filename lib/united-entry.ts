@@ -8,10 +8,19 @@ const confirmedInterestRoutes:Record<string,string>={
  "shenzhen":"https://form.jotform.com/263237260217048",
  "fukuoka":"/ja/my-homecourt/fukuoka-u13-2027",
 };
+// Treat malformed dates and stale editorial states as non-actionable.
+// This guards presentation only; existing checkout and server-side payment gates are unchanged.
+function validStartDate(start:string){
+ if(typeof start!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(start))return false;
+ const utc=Date.parse(start+"T00:00:00Z");
+ return Number.isFinite(utc)&&new Date(utc).toISOString().slice(0,10)===start;
+}
 export function entryRoute(event:UnitedEvent,now=new Date()):EntryRoute{
- if(event.stage==="中止"||(event.kind!=="候補"&&now.getTime()>=Date.parse(event.start+"T00:00:00+09:00")))return {kind:"closed",href:null,label:"新規受付なし",explanation:"中止・日程経過のため新規登録と決済はできません。"};
- if(event.id==="shizugawa")return {kind:"full",href:"/ja/events/shizugawa-united-2027/payment?programme=shizugawa",label:"公式申込・決済へ",explanation:"選手と保護者情報の入力・規約同意・全額事前決済を同じStripe画面で行います。料金と受付状況は公式決済ページでご確認ください。"};
- const href=Object.hasOwn(confirmedInterestRoutes,event.id)?confirmedInterestRoutes[event.id]:null;
+ if(!validStartDate(event.start)||!Number.isFinite(now.getTime()))return {kind:"closed",href:null,label:"新規受付なし",explanation:"日程を確認できないため、新規登録・決済はご案内できません。"};
+ if(event.stage==="中止"||event.kind==="中止"||(event.kind!=="候補"&&now.getTime()>=Date.parse(event.start+"T00:00:00+09:00")))return {kind:"closed",href:null,label:"新規受付なし",explanation:"中止・日程経過のため新規登録と決済はできません。"};
+ if(event.id==="shizugawa"&&event.stage==="公式受付確認"&&event.kind==="育成準備")return {kind:"full",href:"/ja/events/shizugawa-united-2027/payment?programme=shizugawa",label:"公式申込・決済へ",explanation:"選手と保護者情報の入力・規約同意・全額事前決済を同じStripe画面で行います。料金と受付状況は公式決済ページでご確認ください。"};
+ const expectedStage=event.id==="shenzhen"?"見積調整":"無料意向";
+ const href=event.kind==="国内交流"&&event.stage===expectedStage&&Object.hasOwn(confirmedInterestRoutes,event.id)?confirmedInterestRoutes[event.id]:null;
  if(href)return {kind:"interest",href,label:event.id==="rizehope"?"前金12,400円の参加希望へ":event.id==="kansai-guam"?"参加希望・個別見積へ":"開催・参加条件を確認する",explanation:"希望登録時の決済は不要です。参加資格・見積・提供条件確定後、保護者へ個別の支払案内を行います。"};
  return {kind:"consult",href:"/ja/contact",label:"日程・個別見積を相談する",explanation:"正式募集前です。希望大会名を添えてご相談ください。参加枠や予約の確約・決済はありません。"};
 }
