@@ -29,7 +29,7 @@ export default async function Page({searchParams}:{searchParams:Promise<{event?:
     <details className="mt-4 rounded border border-black/15 p-4"><summary className="cursor-pointer font-bold">活動・試合予定（仮）</summary><ul className="mt-2 list-disc pl-5 text-sm leading-7">{event.plan.map(x=><li key={x}>{x}</li>)}</ul></details>
     <p className="mt-5 text-sm leading-7">{route.explanation}</p>
     {event.id==="rizehope"&&<p className="mt-2 text-sm leading-7">小学5年生は現時点では情報提供・相談のみ（正式参加・決済は資格確認後）。資格不適合・満枠・編成不可・主催中止・安全体制不成立・最終規約不同意・正式承認前の辞退は前金全額返金。<a href="/ja/international/rizehope-japan-2027#individual" className="font-bold underline">公式個人参加規約・料金詳細</a></p>}
-    {event.id==="kansai-guam"&&<p className="mt-2 text-sm leading-7">日本側の追加募集目標は5名です（正式参加の確約ではありません）。一般参加の参考額：1日8,800円（前金4,400円・残金4,400円）／2日15,400円（前金7,700円・残金7,700円）。選抜とは重複しません。正式な提供条件・取消規定・開催の確認前に支払いは不要です。</p>}
+    {event.id==="kansai-guam"&&<p className="mt-2 text-sm leading-7">日本側男子U14個人12名を目安に編成します（残枠・正式参加の確約ではありません）。一般参加の参考額：1日8,800円（前金4,400円・残金4,400円）／2日15,400円（前金7,700円・残金7,700円）。3日22,000円は実施条件確定後の参考案で、現段階では請求しません。選抜とは重複しません。正式な提供条件・取消規定・開催の確認前に支払いは不要です。</p>}
     {event.id==="shizugawa"&&<p className="mt-2 text-sm leading-7">早期割引は終了しました。既に成立した条件は維持します。主催者都合の中止・受入不可・最終確定前の辞退・最終条件への不同意は既存の受付条件に基づく全額返金の対象です。</p>}
     <p className="mt-3 border-l-4 border-[#2454D8] pl-3 text-sm leading-7">既に当該大会へ登録済み・支払済み・専用案内を受領済みの方は、再登録・再決済せず、以前の案内を使用してください。前金や決済完了画面のみで正式出場は確定しません。</p>
 

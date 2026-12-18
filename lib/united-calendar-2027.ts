@@ -26,4 +26,6 @@ export const unitedCalendar: UnitedProgramme[] = [
 export const unitedMonths = Array.from({length:12},(_,i)=>'2027-'+String(i+1).padStart(2,'0'));
 export function eventsOnDay(day:string, events=unitedCalendar){return events.filter(e=>e.state!=='中止' && e.start && e.end && e.start<=day&&day<=e.end);}
 export function eventsInMonth(month:string,events=unitedCalendar){const last=month+'-31';return events.filter(e=>e.state!=='中止'&&e.start&&e.end&&e.start<=last&&e.end>=month+'-01');}
-export function actionFor(event:UnitedProgramme,today:string){return event.state==='参加意向'&&event.href&&event.start&&today<event.start?{href:event.href,label:event.action||'公式案内へ'}:null;}
+export function actionFor(event:UnitedProgramme,today:string){return event.state==='参加意向'&&event.href&&event.start&&today<(event.id==='kobe-guam'?'2027-01-05':event.start)?{href:event.href,label:event.action||'公式案内へ'}:null;}
+
+export function registrationLabel(event:UnitedProgramme,today:string){if(event.state!=='参加意向')return event.state;if(event.start&&today>=event.start)return '日程経過・案内確認';if(event.href&&event.start&&!actionFor(event,today))return '受付終了・案内確認';return '参加意向・条件未確定';}
