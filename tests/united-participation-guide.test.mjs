@@ -91,3 +91,17 @@ test('member entry requires authentication and PLUS checks active entitlement',a
   assert.match(member,/active==="plus"\?<>{hasPaidMembership\?<HomecourtPlusMemberHub/);
   assert.match(member,/active==="report"\?<>{hasPaidMembership\?<HomecourtDevelopmentReport/);
 });
+
+test('HC-UNITED-01 uses only MY HOME COURT for new member entry and preserves optional individual event access',()=>{
+  for(const path of ['components/united-2027-hub.tsx','components/united-quick-entry.tsx','app/ja/united/apply/page.tsx']){
+    const source=read(path);
+    assert.doesNotMatch(source,/263263903074052/);
+    assert.match(source,/href="\/ja\/my-homecourt"/);
+    assert.match(source,/再登録不要|再登録は不要/);
+    assert.match(source,/不要|必須条件ではありません/);
+  }
+  const entry=read('lib/united-entry.ts');
+  for(const form of ['263188088558069','263243952545057','263237260217048'])assert.ok(entry.includes(form));
+  assert.match(read('app/ja/united/apply/page.tsx'),/href=\{route.href\}/);
+  assert.match(read('components/united-quick-entry.tsx'),/href=\{route.href!\}/);
+});
