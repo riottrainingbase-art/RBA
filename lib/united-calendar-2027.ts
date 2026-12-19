@@ -26,6 +26,13 @@ export const unitedCalendar: UnitedProgramme[] = [
 export const unitedMonths = Array.from({length:12},(_,i)=>'2027-'+String(i+1).padStart(2,'0'));
 export function eventsOnDay(day:string, events=unitedCalendar){return events.filter(e=>e.state!=='中止' && e.start && e.end && e.start<=day&&day<=e.end);}
 export function eventsInMonth(month:string,events=unitedCalendar){const last=month+'-31';return events.filter(e=>e.state!=='中止'&&e.start&&e.end&&e.start<=last&&e.end>=month+'-01');}
-export function actionFor(event:UnitedProgramme,today:string){return event.state==='参加意向'&&event.href&&event.start&&today<(event.id==='kobe-guam'?'2027-01-05':event.start)?{href:event.href,label:event.action||'公式案内へ'}:null;}
+// Fail closed if editorial dates are missing, impossible, or reversed.
+function isCalendarDay(day: unknown): day is string {
+  if(typeof day!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(day))return false;
+  const t=Date.parse(day+'T00:00:00Z');
+  return Number.isFinite(t)&&new Date(t).toISOString().slice(0,10)===day;
+}
+function hasValidCalendarRange(event:UnitedProgramme){return isCalendarDay(event.start)&&isCalendarDay(event.end)&&event.start<=event.end;}
+export function actionFor(event:UnitedProgramme,today:string){return event.state==='参加意向'&&event.href&&isCalendarDay(today)&&event.start&&hasValidCalendarRange(event)&&today<(event.id==='kobe-guam'?'2027-01-05':event.start)?{href:event.href,label:event.action||'公式案内へ'}:null;}
 
-export function registrationLabel(event:UnitedProgramme,today:string){if(event.state!=='参加意向')return event.state;if(event.start&&today>=event.start)return '日程経過・案内確認';if(event.href&&event.start&&!actionFor(event,today))return '受付終了・案内確認';return '参加意向・条件未確定';}
+export function registrationLabel(event:UnitedProgramme,today:string){if(event.state!=='参加意向')return event.state;if(!isCalendarDay(today)||!hasValidCalendarRange(event))return '日程要確認・受付なし';if(event.start&&today>=event.start)return '日程経過・案内確認';if(event.href&&event.start&&!actionFor(event,today))return '受付終了・案内確認';return '参加意向・条件未確定';}
