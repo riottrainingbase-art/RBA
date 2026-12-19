@@ -146,6 +146,9 @@ jobs:
       - name: UNITED multilingual participation and membership regression
         run: node --test tests/united-participation-guide.test.mjs
 
+      - name: UNITED entry, Kobe payment stage and annual calendar regression
+        run: node --experimental-strip-types --test tests/united-entry.test.mjs tests/entry-route-safety.test.mjs tests/united-member-calendar.test.mjs
+
       - name: U12 U15 GREAM navigation and regional hubs
         run: node --test tests/gream-category-hubs.test.mjs
 
