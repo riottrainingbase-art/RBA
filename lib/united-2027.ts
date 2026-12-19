@@ -1,0 +1,40 @@
+// Editorial planning snapshot 2026-12-15; not payment, inventory, or roster authority.
+export type UnitedEvent = {
+  id:string; date:string; start:string; end:string; title:string; place:string;
+  kind:"国内交流"|"海外遠征"|"育成準備"|"中止"|"候補"; category:string;
+  stage:"無料意向"|"公式受付確認"|"見積調整"|"構想"|"中止";
+  plan:readonly string[]; fee:string; href?:string; cta?:string;
+  estimate?:{total:number; advance:number; balance:number; label:string};
+};
+export const unitedEvents:readonly UnitedEvent[]=[
+ {id:"kansai-guam",date:"1/5–9",start:"2027-01-05",end:"2027-01-09",title:"KANSAI × GUAM U14",place:"神戸・阪神／関西",kind:"国内交流",category:"男子U14・年齢基準は調整中",stage:"無料意向",plan:["1/5 14:00–17:00 日本側準備練習（候補）","1/6 15:00–17:00 合同練習・ゲーム（照会中）","1/7 16:00–18:00 追加交流（学校予定優先・照会中）","1/8 観光・休養／1/9 交流・振り返り（候補）"],fee:"一般交流：1日8,800円／両日15,400円（税込予定）。選抜プログラムは別料金案で重複請求なし。交通・宿泊・食事別。",estimate:{total:100000,advance:50000,balance:50000,label:"選抜プログラム参考案・請求不可"},href:"/ja/events/kobe-boys-u14-exchange-2027",cta:"既存の無料参加希望・詳細"},
+ {id:"incheon",date:"1/29–31",start:"2027-01-29",end:"2027-01-31",title:"韓国・仁川 IYIBS",place:"韓国・仁川",kind:"中止",category:"旧計画",stage:"中止",plan:["RBAの今回の遠征は中止。旧フォームは停止済み。"],fee:"募集・新規決済なし。"},
+ {id:"shizugawa",date:"2/6–7",start:"2027-02-06",end:"2027-02-07",title:"志津川 育成合宿",place:"宮城・南三陸（詳細個別案内）",kind:"育成準備",category:"小4〜中3 男女／計画30名",stage:"公式受付確認",plan:["2/6 09:30集合・10:00練習・午後ゲーム（案）","2/7 午前合同練習・午後ゲームと振り返り（案）"],fee:"通常33,000円（税込）・既存全額事前決済。早割終了。既存合意維持。宿泊・4食・指導・施設利用の計画、交通等別。",href:"/ja/events/shizugawa-united-2027",cta:"公式の受付・決済状況を見る"},
+ {id:"shenzhen",date:"2/11–16",start:"2027-02-11",end:"2027-02-16",title:"KANTO × 深圳交流",place:"関東（会場・対象調整中）",kind:"国内交流",category:"U12候補・正式年齢条件未確定",stage:"見積調整",plan:["2/12 合同練習・交流ゲーム候補","2/13–14 学校・国内予定との衝突確認後に追加交流を判断"],fee:"日本側個人の参加料・前金は個別見積後。来日チームの受入契約は別。",href:"https://form.jotform.com/263237260217048",cta:"日本側の無料参加意向登録"},
+ {id:"rizehope",date:"2/27–28",start:"2027-02-27",end:"2027-02-28",title:"RIZEHOPE JAPAN 2027",place:"宮城・柴田町総合体育館",kind:"国内交流",category:"東北の小学6年生／個人定員12名",stage:"無料意向",plan:["2/27 09:00集合・10:00開会・交流ゲーム（案）","2/28 09:00交流ゲーム・午後振り返り、閉会（案）"],fee:"税込通常料金。既存早期合意は保護。宿泊・移動別。国内チームの33,000円前金と混同しない。",estimate:{total:24800,advance:12400,balance:12400,label:"既存通常料金・資格・編成・規約確認と同意後の個別前金"},href:"/ja/international/rizehope-japan-2027#individual",cta:"個人の無料希望登録・料金"},
+ {id:"volterra",date:"3/25–29",start:"2027-03-25",end:"2027-03-29",title:"VOLTERRA INTERNATIONAL",place:"イタリア・Volterra",kind:"海外遠征",category:"年代・参加枠調整中",stage:"見積調整",plan:["3/25 現地集合・準備（案）","3/26–28 大会（主催者案は最低4試合、組合せ未発表）","3/29 最終活動・解散候補。延長2案は択一"],fee:"主催者から日程・サービス案取得。航空・現地・指導費・税を分けて見積。前金なし、未予約。"},
+ {id:"fukuoka",date:"4/24–25",start:"2027-04-24",end:"2027-04-25",title:"FUKUOKA × PHILIPPINES",place:"福岡市周辺・会場調整中",kind:"国内交流",category:"2014年生まれ中心 U13",stage:"無料意向",plan:["4/24 午前合同練習・午後親善ゲーム（候補）","4/25 午前・午後交流ゲームと振り返り（候補）"],fee:"参加料・前金未設定。書面条件確定後、個別案内。",href:"/ja/my-homecourt/fukuoka-u13-2027",cta:"選手・保護者の無料意向登録"},
+ {id:"haikou",date:"5/13–16",start:"2027-05-13",end:"2027-05-16",title:"HAIKOU HKIS / HAWKS INVITATIONAL",place:"中国・海南省 海口",kind:"海外遠征",category:"U12中心・男女カテゴリー要確認／12名想定",stage:"見積調整",plan:["5/13 現地集合・準備（案）","5/14–15 予選・交流ゲーム（案）","5/16 大会最終日・解散候補"],fee:"主催者費用・為替・引率・保険を照合。1/22予定の大会登録条件・代表日程の重複解消後に見積確定。受付・決済未開放。"},
+ {id:"italy-world",date:"6/29–7/3",start:"2027-06-29",end:"2027-07-03",title:"ITALY WORLD GAMES",place:"イタリア",kind:"海外遠征",category:"U15男子12名・成人2名の見積条件",stage:"見積調整",plan:["6/29 現地集合・準備（案）","6/30–7/2 大会・交流（組合せ未発表）","7/3 最終活動・解散候補"],fee:"4泊の2案を照合中。1/10主催者見積期限。費用二重計上を除去し、国内の有料サービスと直接旅費を分ける。未予約・決済なし。"},
+ {id:"okinawa-summer",date:"7/29–8/1",start:"2027-07-29",end:"2027-08-01",title:"OKINAWA 夏季国際キャンプ",place:"沖縄",kind:"育成準備",category:"対象・人数調整中",stage:"構想",plan:["7/29 受付・導入／7/30–31 合同練習・交流ゲーム／8/1 振り返り（候補）"],fee:"施設・対象・費用未決定。受付・決済なし。"},
+ {id:"ohio",date:"8/2–8",start:"2027-08-02",end:"2027-08-08",title:"OHIO ISA SUMMER PROGRAM",place:"米国・オハイオ",kind:"海外遠征",category:"育成研修・対象要確認",stage:"見積調整",plan:["8/2 集合・導入／8/3–7 練習・交流（案）／8/8 解散候補"],fee:"指導、施設、引率、保険、移動費を検証。沖縄との移動・担当重複を確認。未予約・決済なし。"},
+ {id:"europe-watch",date:"6–7月候補",start:"2027-06-01",end:"2027-07-31",title:"欧州大会候補",place:"オーストリア・スペイン・ポルトガル等",kind:"候補",category:"United World Games／Euro Youth Basketball Cup／Portugal Basketball Festival",stage:"構想",plan:["主催者へ問い合わせ中。日程・カテゴリー・競技形式の返信待ち。Italy World Games等と択一で検討。"],fee:"正式見積・募集・決済なし。"},
+ {id:"asia-watch",date:"時期調整",start:"2027-12-01",end:"2027-12-31",title:"アジア・グアムほかの交流候補",place:"マレーシア・台湾・グアム・豪州等",kind:"候補",category:"年代・大会未確定",stage:"構想",plan:["マレーシア・台湾・グアム等の大会候補を開拓。具体日程は正式案内待ち。"],fee:"登録・支払いなし。"},
+] as const;
+export function eventEntry(event:UnitedEvent,now=new Date()){
+  if(event.stage==="中止")return null;
+  if(event.kind!=="候補"&&now.getTime()>=Date.parse(event.start+"T00:00:00+09:00"))return null;
+  return event.href??null;
+}
+export type Quote = {total:number; advance:number; balance:number; currency:"JPY"; approved:boolean; version:string; eventId:string; applicationId:string; termsVersion:string; guardianConsent:boolean; selectionApproved:boolean; eventApproved:boolean; duplicateClear:boolean; routeVerified:boolean; paymentApproval:boolean};
+export function quotePayable(q:Quote){
+  return !!q.eventId&&!!q.applicationId&&!!q.version&&!!q.termsVersion&&q.currency==="JPY"&&[q.total,q.advance,q.balance].every(n=>Number.isSafeInteger(n)&&n>=0)&&q.total>0&&q.advance>0&&q.total===q.advance+q.balance&&q.approved&&q.guardianConsent&&q.selectionApproved&&q.eventApproved&&q.duplicateClear&&q.routeVerified&&q.paymentApproval;
+}
+export function rosterConfirmed(q:Quote,receipt:{netReconciled:number;currency:string;verified:boolean;matchedApplication:boolean;finalApproval:boolean;refundedOrDisputed:boolean}){
+  return quotePayable(q)&&receipt.currency===q.currency&&receipt.verified&&receipt.matchedApplication&&receipt.finalApproval&&!receipt.refundedOrDisputed&&receipt.netReconciled===q.total;
+}
+export type PlayerPublic = {displayName:string;region:string;category:string;learningGoal:string;consent:boolean;guardianConsent:boolean;approved:boolean;rosterConfirmed:boolean;withdrawn:boolean};
+export function publicProfile(p:PlayerPublic){
+  if(!p.consent||!p.guardianConsent||!p.approved||!p.rosterConfirmed||p.withdrawn)return null;
+  return {displayName:p.displayName,region:p.region,category:p.category,learningGoal:p.learningGoal};
+}
