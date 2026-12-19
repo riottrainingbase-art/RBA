@@ -154,6 +154,7 @@ function buildSite() {
   require("./malaysia-vehicles.cjs")({out,posts,h,rfq,mail,write,page,cta});
   require("./execution-marketing.cjs")({out,posts,h,rfq,mail,write,page,cta});
   require("./intelligence.cjs")({out,posts,h,rfq,mail,write,page,cta});
+  require("./commercial-trust.cjs")({out,posts,h,rfq,mail,write,page,cta});
   console.log("Built "+urls.length+" routes; preserved "+ids.size+" article URLs.");
 }
 buildSite();
