@@ -24,15 +24,15 @@ export const unitedCalendar: UnitedProgramme[] = [
   {id:'volterra',title:'VOLTERRA INTERNATIONAL（3月遠征）',category:'海外研修',period:'3/25〜29の遠征募集は停止',area:'イタリア・Volterra',audience:'対象外',state:'中止',fee:'受付停止',note:'3/27〜28の国内活動を優先。今回の遠征募集・見積・決済は停止。6/29〜7/3のITALY WORLD GAMES候補とは別企画で、そちらも正式募集・決済は未開始。'},
 ];
 export const unitedMonths = Array.from({length:12},(_,i)=>'2027-'+String(i+1).padStart(2,'0'));
-export function eventsOnDay(day:string, events=unitedCalendar){return events.filter(e=>e.state!=='中止' && e.start && e.end && e.start<=day&&day<=e.end);}
-export function eventsInMonth(month:string,events=unitedCalendar){const last=month+'-31';return events.filter(e=>e.state!=='中止'&&e.start&&e.end&&e.start<=last&&e.end>=month+'-01');}
+export function eventsOnDay(day:string, events=unitedCalendar){if(!isCalendarDay(day))return [];return events.filter(e=>e.state!=='中止'&&hasValidCalendarRange(e)&&e.start<=day&&day<=e.end);}
+export function eventsInMonth(month:string,events=unitedCalendar){if(typeof month!=='string'||!isCalendarDay(month+'-01'))return [];return events.filter(e=>e.state!=='中止'&&hasValidCalendarRange(e)&&e.start.slice(0,7)<=month&&e.end.slice(0,7)>=month);}
 // Fail closed if editorial dates are missing, impossible, or reversed.
 function isCalendarDay(day: unknown): day is string {
   if(typeof day!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(day))return false;
   const t=Date.parse(day+'T00:00:00Z');
   return Number.isFinite(t)&&new Date(t).toISOString().slice(0,10)===day;
 }
-function hasValidCalendarRange(event:UnitedProgramme){return isCalendarDay(event.start)&&isCalendarDay(event.end)&&event.start<=event.end;}
+function hasValidCalendarRange(event:UnitedProgramme): event is UnitedProgramme & {start:string;end:string} {return isCalendarDay(event.start)&&isCalendarDay(event.end)&&event.start<=event.end;}
 export function actionFor(event:UnitedProgramme,today:string){return event.state==='参加意向'&&event.href&&isCalendarDay(today)&&event.start&&hasValidCalendarRange(event)&&today<(event.id==='kobe-guam'?'2027-01-05':event.start)?{href:event.href,label:event.action||'公式案内へ'}:null;}
 
 export function registrationLabel(event:UnitedProgramme,today:string){if(event.state!=='参加意向')return event.state;if(!isCalendarDay(today)||!hasValidCalendarRange(event))return '日程要確認・受付なし';if(event.start&&today>=event.start)return '日程経過・案内確認';if(event.href&&event.start&&!actionFor(event,today))return '受付終了・案内確認';return '参加意向・条件未確定';}

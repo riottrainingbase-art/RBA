@@ -30,3 +30,35 @@ test('all current programme CTA decisions remain unchanged at the editorial snap
  assert.deepEqual(open,['kobe-guam','shizugawa','shenzhen','rizehope','fukuoka']);
  for(const e of unitedCalendar.filter(e=>e.state==='中止'))assert.equal(actionFor(e,'2026-12-19'),null);
 });
+
+test('calendar listings reject invalid query dates and invalid or reversed event ranges',()=>{
+ const r=unitedCalendar.find(e=>e.id==='rizehope');
+ for(const bad of [undefined,null,'','2027-02-29','2027-02-30','2027-13-01','2027-2-01','not-a-date',42]){
+  assert.deepEqual(eventsOnDay(bad,[r]),[]);
+  for(const e of [{...r,start:bad},{...r,end:bad}]){
+   assert.deepEqual(eventsOnDay('2027-02-27',[e]),[]);assert.deepEqual(eventsInMonth('2027-02',[e]),[]);
+   assert.equal(actionFor(e,'2026-12-20'),null);
+  }
+ }
+ const reversed={...r,start:'2027-02-28',end:'2027-02-27'};
+ assert.deepEqual(eventsInMonth('2027-02',[reversed]),[]);
+ for(const bad of [undefined,null,'','2027-00','2027-13','2027-2','2027-02-01',42])assert.deepEqual(eventsInMonth(bad,[r]),[]);
+});
+test('valid single-day and leap-day events remain visible, cancelled events remain hidden',()=>{
+ const r=unitedCalendar.find(e=>e.id==='rizehope');
+ const leap={...r,start:'2028-02-29',end:'2028-02-29'};
+ assert.deepEqual(eventsOnDay('2028-02-29',[leap]),[leap]);assert.deepEqual(eventsInMonth('2028-02',[leap]),[leap]);
+ assert.deepEqual(eventsOnDay('2028-02-29',[{...leap,state:'中止'}]),[]);
+});
+test('all 365 days and 12 months retain current editorial membership',()=>{
+ for(let i=0;i<365;i++){
+  const day=new Date(Date.UTC(2027,0,1+i)).toISOString().slice(0,10);
+  const expected=unitedCalendar.filter(e=>e.state!=='中止'&&e.start&&e.end&&e.start<=day&&day<=e.end);
+  assert.deepEqual(eventsOnDay(day),expected,day);
+ }
+ for(let i=1;i<=12;i++){
+  const month=`2027-${String(i).padStart(2,'0')}`;
+  const expected=unitedCalendar.filter(e=>e.state!=='中止'&&e.start&&e.end&&e.start<=month+'-31'&&e.end>=month+'-01');
+  assert.deepEqual(eventsInMonth(month),expected,month);
+ }
+});
