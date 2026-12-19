@@ -21,8 +21,14 @@ export const unitedEvents:readonly UnitedEvent[]=[
  {id:"europe-watch",date:"6–7月候補",start:"2027-06-01",end:"2027-07-31",title:"欧州大会候補",place:"オーストリア・スペイン・ポルトガル等",kind:"候補",category:"United World Games／Euro Youth Basketball Cup／Portugal Basketball Festival",stage:"構想",plan:["主催者へ問い合わせ中。日程・カテゴリー・競技形式の返信待ち。Italy World Games等と択一で検討。"],fee:"正式見積・募集・決済なし。"},
  {id:"asia-watch",date:"時期調整",start:"2027-12-01",end:"2027-12-31",title:"アジア・グアムほかの交流候補",place:"マレーシア・台湾・グアム・豪州等",kind:"候補",category:"年代・大会未確定",stage:"構想",plan:["マレーシア・台湾・グアム等の大会候補を開拓。具体日程は正式案内待ち。"],fee:"登録・支払いなし。"},
 ] as const;
+function validEntryDay(day: unknown): day is string {
+  if(typeof day!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(day))return false;
+  const utc=Date.parse(day+"T00:00:00Z");
+  return Number.isFinite(utc)&&new Date(utc).toISOString().slice(0,10)===day;
+}
 export function eventEntry(event:UnitedEvent,now=new Date()){
-  if(event.stage==="中止")return null;
+  if(!validEntryDay(event.start)||!validEntryDay(event.end)||event.start>event.end||!Number.isFinite(now.getTime()))return null;
+  if(event.stage==="中止"||event.kind==="中止")return null;
   if(event.kind!=="候補"&&now.getTime()>=Date.parse(event.start+"T00:00:00+09:00"))return null;
   return event.href??null;
 }

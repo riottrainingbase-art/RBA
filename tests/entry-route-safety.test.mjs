@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { eventEntry, unitedEvents } from '../lib/united-2027.ts';
 import { entryRoute, getEntryEvent, entryPath, quickEntries, paymentPriority } from '../lib/united-entry.ts';
 const now = new Date('2026-12-19T00:00:00+09:00');
 // Fixture start/end dates checked against a3e8219 lib/united-2027.ts; preserve existing expected routes.
@@ -64,4 +65,28 @@ test('valid same-day and leap-day ranges remain eligible',()=>{
  for(const [start,end] of [['2027-02-06','2027-02-06'],['2028-02-29','2028-02-29']]){
   assert.equal(entryRoute({...event('shizugawa'),start,end},now).kind,'full');
  }
+});
+
+
+test('legacy event detail route rejects malformed ranges, cancellation and invalid clocks',()=>{
+ const sample={...event('rizehope'),href:'/ja/example'};
+ for(const bad of [undefined,null,'','2027-02-29','2027-02-30','2027-13-01','2027-2-01',42]){
+  for(const key of ['start','end'])assert.equal(eventEntry({...sample,[key]:bad},now),null);
+ }
+ assert.equal(eventEntry({...sample,start:'2027-02-28',end:'2027-02-27'},now),null);
+ assert.equal(eventEntry(sample,new Date(NaN)),null);
+ for(const key of ['stage','kind'])assert.equal(eventEntry({...sample,[key]:'中止'},now),null);
+});
+test('legacy detail route retains all 13 real programme decisions and JST cutoff',()=>{
+ for(const e of unitedEvents){
+  const expected=e.stage==='中止'?null:(e.href??null);
+  assert.equal(eventEntry(e,now),expected,e.id);
+  if(e.kind!=='候補'&&e.kind!=='中止'){
+   const cut=Date.parse(e.start+'T00:00:00+09:00');
+   assert.equal(eventEntry(e,new Date(cut-1)),expected,e.id);
+   assert.equal(eventEntry(e,new Date(cut)),null,e.id);
+  }
+ }
+ const sample={...event('rizehope'),href:'/ja/example'};
+ for(const [start,end] of [['2027-02-27','2027-02-27'],['2028-02-29','2028-02-29']])assert.equal(eventEntry({...sample,start,end},now),sample.href);
 });
