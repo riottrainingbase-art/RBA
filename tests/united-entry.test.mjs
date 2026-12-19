@@ -37,3 +37,5 @@ test("conversion UI prioritizes real payment, then quoted deposit, then unpriced
  assert.equal(entry("rizehope").kind,"interest");
  assert.match(entry("rizehope").label,/12,400/);
 });
+
+ test("Shenzhen personal and team interest forms remain intentionally separate",async()=>{const {unitedCalendar}=await import("../lib/united-calendar-2027.ts");const r=entry("shenzhen");const team=unitedCalendar.find(e=>e.id==="shenzhen");assert.equal(r.kind,"interest");assert.equal(r.href,"https://form.jotform.com/263237260217048");assert.match(r.label,/保護者.*個人.*無料/);assert.match(r.explanation,/決済は不要/);assert.equal(team.href,"https://form.jotform.com/263217708013047");assert.match(team.audience,/チーム代表者/);assert.notEqual(team.href,r.href);assert.match(getEntryEvent(unitedEvents,"shenzhen").cta,/保護者.*個人.*無料/)});

@@ -21,7 +21,7 @@ export function entryRoute(event:UnitedEvent,now=new Date()):EntryRoute{
  if(event.id==="shizugawa"&&event.stage==="公式受付確認"&&event.kind==="育成準備")return {kind:"full",href:"/ja/events/shizugawa-united-2027/payment?programme=shizugawa",label:"公式申込・決済へ",explanation:"選手と保護者情報の入力・規約同意・全額事前決済を同じStripe画面で行います。料金と受付状況は公式決済ページでご確認ください。"};
  const expectedStage=event.id==="shenzhen"?"見積調整":"無料意向";
  const href=event.kind==="国内交流"&&event.stage===expectedStage&&Object.hasOwn(confirmedInterestRoutes,event.id)?confirmedInterestRoutes[event.id]:null;
- if(href)return {kind:"interest",href,label:event.id==="rizehope"?"前金12,400円の参加希望へ":event.id==="kansai-guam"?"参加希望・個別見積へ":"開催・参加条件を確認する",explanation:"希望登録時の決済は不要です。参加資格・見積・提供条件確定後、保護者へ個別の支払案内を行います。"};
+ if(href)return {kind:"interest",href,label:event.id==="rizehope"?"前金12,400円の参加希望へ":event.id==="kansai-guam"?"参加希望・個別見積へ":event.id==="shenzhen"?"保護者向け・個人の無料参加意向登録":"開催・参加条件を確認する",explanation:"希望登録時の決済は不要です。参加資格・見積・提供条件確定後、保護者へ個別の支払案内を行います。"};
  return {kind:"consult",href:"/ja/contact",label:"日程・個別見積を相談する",explanation:"正式募集前です。希望大会名を添えてご相談ください。参加枠や予約の確約・決済はありません。"};
 }
 export function getEntryEvent(unitedEvents:readonly UnitedEvent[],id:unknown){return typeof id==="string"?unitedEvents.find(event=>event.id===id):undefined;}
