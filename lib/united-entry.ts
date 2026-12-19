@@ -10,13 +10,13 @@ const confirmedInterestRoutes:Record<string,string>={
 };
 // Treat malformed dates and stale editorial states as non-actionable.
 // This guards presentation only; existing checkout and server-side payment gates are unchanged.
-function validStartDate(start:string){
+function validCalendarDate(start:string){
  if(typeof start!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(start))return false;
  const utc=Date.parse(start+"T00:00:00Z");
  return Number.isFinite(utc)&&new Date(utc).toISOString().slice(0,10)===start;
 }
 export function entryRoute(event:UnitedEvent,now=new Date()):EntryRoute{
- if(!validStartDate(event.start)||!Number.isFinite(now.getTime()))return {kind:"closed",href:null,label:"新規受付なし",explanation:"日程を確認できないため、新規登録・決済はご案内できません。"};
+ if(!validCalendarDate(event.start)||!validCalendarDate(event.end)||event.start>event.end||!Number.isFinite(now.getTime()))return {kind:"closed",href:null,label:"新規受付なし",explanation:"日程を確認できないため、新規登録・決済はご案内できません。"};
  if(event.stage==="中止"||event.kind==="中止"||(event.kind!=="候補"&&now.getTime()>=Date.parse(event.start+"T00:00:00+09:00")))return {kind:"closed",href:null,label:"新規受付なし",explanation:"中止・日程経過のため新規登録と決済はできません。"};
  if(event.id==="shizugawa"&&event.stage==="公式受付確認"&&event.kind==="育成準備")return {kind:"full",href:"/ja/events/shizugawa-united-2027/payment?programme=shizugawa",label:"公式申込・決済へ",explanation:"選手と保護者情報の入力・規約同意・全額事前決済を同じStripe画面で行います。料金と受付状況は公式決済ページでご確認ください。"};
  const expectedStage=event.id==="shenzhen"?"見積調整":"無料意向";
