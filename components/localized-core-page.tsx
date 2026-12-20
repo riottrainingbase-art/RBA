@@ -4,6 +4,14 @@ import { ContactForm, contactFormUrl } from "./contact-form";
 import { ArrowRight, ArrowUpRight, Mail, MessageCircle } from "lucide-react";
 import { Locale, LanguagePage, SiteFrame, localePath } from "@/components/site-frame";
 import { SponsorPartnerPage } from "./sponsor-partner-page";
+import { PhotoBand } from "./photo-band";
+
+const coreBands:Partial<Record<Kind,{src:string;alt:string;width:number;height:number;en:string;ja:string}>>={
+ about:{src:"/photos/clinic-players.jpg",alt:"RBAのクリニックに参加した選手たちの集合写真",width:1280,height:853,en:"THE ACADEMY",ja:"RBAの育成現場から"},
+ approach:{src:"/photos/coach-guidance.jpg",alt:"練習で選手に声をかけるRBAの指導者",width:874,height:582,en:"THE APPROACH",ja:"指導の現場から"},
+ asia:{src:"/photos/united-exchange.jpg",alt:"海外交流クリニックに参加した選手と指導者の集合写真",width:1280,height:853,en:"WORLD EXCHANGE",ja:"海外交流のクリニックにて"},
+ contact:{src:"/photos/clinic-players.jpg",alt:"RBAのクリニックに参加した選手たちの集合写真",width:1280,height:853,en:"ON THE COURT",ja:"RBAの育成現場から"},
+};
 
 type Kind="about"|"approach"|"asia"|"partners"|"contact";
 type PageCopy={kicker:string;title:string[];intro:string;section:string;sectionTitle:string;sectionCopy:string;cards:readonly (readonly [string,string,string])[];closing:string;closingCopy:string;primary:string;secondary:string};
@@ -49,6 +57,7 @@ export function LocalizedCorePage({locale,kind}:{locale:Locale;kind:Kind}){
   const secondaryHref=kind==="about"?localePath(locale,"contact"):kind==="approach"?localePath(locale,"schedule"):kind==="partners"?localePath(locale,"about"):kind==="contact"?whatsapp:"mailto:riot.training.base@gmail.com";
   return <div lang={locale==="zh-tw"?"zh-Hant-TW":locale}><SiteFrame locale={locale} languagePage={languagePage[kind]}>{kind==="partners"?<><SponsorPartnerPage locale={locale}/>{locale==="ja"&&<RegionalClubNetwork />}</>:<>
     <section className="inner-hero section-pad"><a className="back-link" href={localePath(locale)}>← RBA</a><p className="section-index">{c.kicker}</p><h1>{c.title[0]}<br/>{c.title[1]}</h1><p>{c.intro}</p></section>
+    {coreBands[kind]?<PhotoBand src={coreBands[kind]!.src} alt={coreBands[kind]!.alt} width={coreBands[kind]!.width} height={coreBands[kind]!.height} en={coreBands[kind]!.en} ja={coreBands[kind]!.ja}/>:null}
     <section className="access-promise section-pad"><p className="section-index">{c.section}</p><div><h2>{c.sectionTitle}</h2><p>{c.sectionCopy}</p></div></section>
     <section className="access-grid section-pad">{c.cards.map(([n,t,b])=><article key={n}><span>{n} / {t}</span><p>{b}</p></article>)}</section>
     {kind==="contact"&&<ContactForm locale={locale}/>}

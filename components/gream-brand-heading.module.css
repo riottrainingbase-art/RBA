@@ -7,7 +7,7 @@
   display: block;
   width: min(100%, clamp(245px, 44vw, 464px));
   height: auto;
-  background: #fafafa;
+  background: #f5f2ea;
 }
 
 .label {
@@ -16,7 +16,7 @@
   align-items: center;
   gap: 8px 14px;
   margin-top: 16px;
-  color: #f2f3f3;
+  color: #f5f2ea;
   font-size: clamp(17px, 3.2vw, 35px);
   font-weight: 900;
   line-height: 1.15;
@@ -25,8 +25,8 @@
 
 .label small {
   padding: .35em .6em;
-  border: 1px solid #818a91;
-  color: #e2e7e9;
+  border: 1px solid #8b8884;
+  color: #e9e6e2;
   font-size: .52em;
   letter-spacing: .14em;
 }

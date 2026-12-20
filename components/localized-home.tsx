@@ -93,7 +93,7 @@ export function LocalizedHome({locale}:{locale:Locale}){
           <h2 id="home-taipei-clinic">{taipeiClinicCopy[locale].title}</h2><p>{taipeiClinicCopy[locale].pending}</p></div>
         <a className="button button-light" href={taipeiClinicPath(locale)}>{taipeiClinicCopy[locale].details}<ArrowRight size={17}/></a>
       </section>}
-    {locale==="ko"?<section className="section-pad" style={{background:"#171717",color:"#fff",paddingBlock:"36px"}}><p className="section-index inverse">KOREA × JAPAN / RBA</p><h2 style={{fontSize:"clamp(24px,3vw,38px)",fontWeight:900,margin:"12px 0"}}>한국 클럽과 코치를 위한 협력 창구</h2><p style={{maxWidth:740,lineHeight:1.85}}>지도자 교육, 유소년 캠프, 친선경기와 2027년 한일 교류를 한곳에서 살펴보세요. 참가나 계약은 조건을 함께 확인한 뒤 결정합니다.</p><a className="button button-light" href="/ko/korea">한국과 일본의 교류 프로그램 보기 <ArrowRight size={17}/></a></section>:null}
+    {locale==="ko"?<section className="section-pad" style={{background:"#121110",color:"#fff",paddingBlock:"36px"}}><p className="section-index inverse">KOREA × JAPAN / RBA</p><h2 style={{fontSize:"clamp(24px,3vw,38px)",fontWeight:900,margin:"12px 0"}}>한국 클럽과 코치를 위한 협력 창구</h2><p style={{maxWidth:740,lineHeight:1.85}}>지도자 교육, 유소년 캠프, 친선경기와 2027년 한일 교류를 한곳에서 살펴보세요. 참가나 계약은 조건을 함께 확인한 뒤 결정합니다.</p><a className="button button-light" href="/ko/korea">한국과 일본의 교류 프로그램 보기 <ArrowRight size={17}/></a></section>:null}
     {locale==="ja"?<div className={homeStyles.regional}><RegionalSchoolCallout compact/></div>:null}
 
     {locale==="ja"?<section className="rba-quick-entry section-pad">

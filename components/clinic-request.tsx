@@ -59,7 +59,7 @@ export function ClinicRequest({locale}:{locale:Locale}){
     <section id="clinic-roles" className="hosting-roles section-pad"><div className="section-head"><div><p className="section-index inverse">{c.rolesLabel}</p><h2>{c.rolesTitle}</h2></div></div><div className="role-grid"><article><MapPin aria-hidden="true"/><h3>{c.organiser}</h3><ul>{c.organiserItems.map(x=><li key={x}>{x}</li>)}</ul></article><article><Users aria-hidden="true"/><h3>{c.rba}</h3><ul>{c.rbaItems.map(x=><li key={x}>{x}</li>)}</ul></article></div></section>
     <section className="hosting-contact section-pad"><div><p className="section-index">{c.contactLabel}</p><h2>{c.contactTitle}</h2><p>{c.contactBody}</p></div><a className="button button-orange" href={locale==="ja"?"https://form.jotform.com/262648437888073":"#request-form"} target={locale==="ja"?"_blank":undefined} rel={locale==="ja"?"noopener noreferrer":undefined}>{c.formCta}<ArrowRight size={17}/></a></section>
     {locale === "ja" && (
-      <section className="section-pad bg-[#f5f4f0] text-[#151719]">
+      <section className="section-pad bg-[#f5f3f0] text-[#121110]">
         <div className="mx-auto max-w-6xl">
           <p className="text-xs font-black tracking-[.16em] text-neutral-600">RBA NATIONAL CLINIC NETWORK</p>
           <h2 className="mt-3 text-[clamp(29px,4vw,45px)] font-black leading-tight tracking-[-.05em]">
@@ -89,7 +89,7 @@ export function ClinicRequest({locale}:{locale:Locale}){
     )}
     {locale === "ja" && <DomesticGrowthLinks/>}
     <ContactForm locale={locale} formPurpose={locale==="ja" ? "clinic-host" : "general"}/>
-    {locale==="ja"&&<div className="fixed inset-x-0 bottom-0 z-50 border-t border-[#e5e5e5] bg-white/95 px-4 py-3 shadow-[0_-8px_24px_rgba(0,0,0,.12)] backdrop-blur md:hidden"><a href="https://form.jotform.com/262648437888073" target="_blank" rel="noopener noreferrer" className="flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#a53d0c] px-4 font-black text-white">無料で開催相談する <ArrowRight size={18}/></a><p className="mt-1 text-center text-[10px] text-neutral-600">日程が未定でも大丈夫です。ご相談は無料です。</p></div>}
+    {locale==="ja"&&<div className="fixed inset-x-0 bottom-0 z-50 border-t border-[#e8e5dd] bg-white/95 px-4 py-3 shadow-[0_-8px_24px_rgba(0,0,0,.12)] backdrop-blur md:hidden"><a href="https://form.jotform.com/262648437888073" target="_blank" rel="noopener noreferrer" className="flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#9b4116] px-4 font-black text-white">無料で開催相談する <ArrowRight size={18}/></a><p className="mt-1 text-center text-[10px] text-neutral-600">日程が未定でも大丈夫です。ご相談は無料です。</p></div>}
     {locale==="ja"&&<div className="h-24 md:hidden" aria-hidden="true"/>}
     <section className="request-fallback section-pad"><p className="section-index">{c.direct}</p><div><a href={"mailto:riot.training.base@gmail.com?subject="+encodeURIComponent(subject)}><Mail size={19}/>riot.training.base@gmail.com</a><a href="https://wa.me/818032483703" target="_blank" rel="noreferrer"><MessageCircle size={19}/>{c.whatsapp}</a></div></section>
   </SiteFrame></div>;

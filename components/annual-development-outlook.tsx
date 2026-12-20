@@ -27,9 +27,9 @@ export const annualDevelopmentOutlook = [
 // This is not a registration catalogue or a source of payment authorisation.
 type PlanRow={month:string;date:string;title:string;area:string;state:string;calendarId?:string;note?:string};
 const domesticPlan:PlanRow[]=[
-  {month:"1月",date:"1/23",title:"岩手・宮古クリニック",area:"東北",state:"公式案内確認",calendarId:"iwate-miyako-20270123"},
+  {month:"1月",date:"1/23",title:"岩手・宮古クリニック",area:"東北",state:"候補",note:"施設調整中"},
   {month:"1月",date:"1/24",title:"千葉育成リーグ",area:"関東",state:"調整中",calendarId:"chiba-development-league-2027-01-24"},
-  {month:"2月",date:"2/6–7",title:"東北育成合宿",area:"東北",state:"調整中",note:"志津川・代替会場を調整。新規受付は最新正式案内を確認"},
+  {month:"2月",date:"2/6–7",title:"東北育成合宿",area:"東北",state:"調整中",calendarId:"shizugawa-2027",note:"志津川育成合宿。申込・決済受付中。会場詳細は申込後に個別案内"},
   {month:"2月",date:"2/14",title:"山形・新庄 ND CLINIC",area:"東北",state:"所属者限定",note:"ND所属選手向け。一般募集ではありません"},
   {month:"2月",date:"2/21",title:"BACKBONE CHIBA ROUND 1",area:"関東",state:"公式案内確認",calendarId:"backbone-chiba-2027"},
   {month:"2月",date:"2/23",title:"愛知・豊田 1DAY CLINIC",area:"中部",state:"公式案内確認",calendarId:"aichi-2027"},
@@ -63,7 +63,7 @@ const englishPlanText:Record<string,{title:string;area:string;note:string}>={
   "岩手・宮古クリニック": {
     "title": "Miyako Development Clinic",
     "area": "Iwate · Tohoku",
-    "note": "Taro Community Center, Miyako"
+    "note": "Venue being arranged"
   },
   "千葉育成リーグ": {
     "title": "Chiba Development League",
@@ -73,7 +73,7 @@ const englishPlanText:Record<string,{title:string;area:string;note:string}>={
   "東北育成合宿": {
     "title": "Tohoku Residential Development Camp",
     "area": "Tohoku",
-    "note": "Venue and alternatives under review. Check the latest official notice before applying."
+    "note": "Shizugawa development camp. Registration and prepayment are open; venue details are provided individually after application."
   },
   "山形・新庄 ND CLINIC": {
     "title": "Shinjo ND Development Clinic",
@@ -215,7 +215,7 @@ function RegionDiagram({global=false,english=false}:{global?:boolean;english?:bo
   return <figure className={styles.diagram}>
     <svg viewBox="0 0 330 340" role="img" aria-label={english?(global?"Conceptual diagram of international exchanges centred on Japan":"Conceptual diagram of regional clinics centred on Sendai"):(global?"日本を中心とした国際交流の概念図":"仙台を中心とした国内巡回の地域概念図")}>
       <rect x="0" y="0" width="330" height="340" rx="12" fill="#F5F2EA"/>
-      {nodes.map(n=><path key={n.label} d={`M${hub.x} ${hub.y} Q${(hub.x+n.x)/2+18} ${(hub.y+n.y)/2-18} ${n.x} ${n.y}`} stroke="#82692f" strokeWidth="1.4" strokeDasharray="5 5" fill="none"/>)}
+      {nodes.map(n=><path key={n.label} d={`M${hub.x} ${hub.y} Q${(hub.x+n.x)/2+18} ${(hub.y+n.y)/2-18} ${n.x} ${n.y}`} stroke="#806231" strokeWidth="1.4" strokeDasharray="5 5" fill="none"/>)}
       {!global&&<path d="M248 27 L224 76 L222 110 L201 145 L161 181 L119 207 L66 246 L48 290" fill="none" stroke="#B39A62" strokeWidth="13" opacity=".25" strokeLinecap="round" strokeLinejoin="round"/>}
       {nodes.map(n=><g key={n.label}><circle cx={n.x} cy={n.y} r="8" fill="#E76D30" stroke="#fff" strokeWidth="2"/><rect x={n.x-43} y={n.y+12} width="86" height="24" rx="3" fill="#121110"/><text x={n.x} y={n.y+28} textAnchor="middle" fill="#F5F2EA" fontSize="11" fontWeight="700">{english?labels[n.label]:n.label}</text></g>)}
       <circle cx={hub.x} cy={hub.y} r="12" fill="#B39A62" stroke="#121110" strokeWidth="2"/><text x={hub.x} y={hub.y-18} fontSize="13" fontWeight="800" textAnchor="middle" fill="#121110">{english?(global?"Japan":"Sendai"):(global?"日本":"仙台拠点")}</text>
@@ -307,7 +307,7 @@ export function EnglishAnnualDevelopmentOutlook(){
 const chineseTitles:Record<string,[string,string]>={"岩手・宮古クリニック":["岩手・宮古籃球培育課程","岩手・宫古篮球训练营"],"千葉育成リーグ":["千葉青少年培育聯賽","千叶青少年发展联赛"],"東北育成合宿":["東北地區住宿式培育營","东北地区住宿式训练营"],"山形・新庄 ND CLINIC":["山形・新庄 ND 專屬培育課程","山形・新庄 ND 专属训练营"],"BACKBONE CHIBA ROUND 1":["BACKBONE CHIBA 第一站","BACKBONE CHIBA 第一站"],"愛知・豊田 1DAY CLINIC":["愛知・豐田一日培育課程","爱知・丰田一日训练营"],"RIZEHOPE JAPAN 2027":["RIZEHOPE JAPAN 2027","RIZEHOPE JAPAN 2027"],"千葉・神崎 育成キャンプ":["千葉・神崎培育營","千叶・神崎训练营"],"東京クリニック":["東京籃球培育課程","东京篮球训练营"],"秋田・にかほクリニック":["秋田・仁賀保培育課程","秋田・仁贺保训练营"],"福岡・日比 U13交流":["福岡・日本與菲律賓 U13 交流","福冈・日本与菲律宾 U13 交流"],"地域巡回・チーム支援":["地方巡迴培育與球隊支援","地方巡回训练与球队支持"],"沖縄夏季国際キャンプ":["沖繩夏季國際籃球營","冲绳夏季国际篮球营"],"秋冬の地域クリニック・育成キャンプ":["秋冬地方巡迴培育營","秋冬地方巡回训练营"],"仙台拠点／全国巡回／オンライン育成":["仙台基地／日本全國巡迴／線上學習","仙台基地／日本全国巡回／线上学习"],"神戸・グアム U14交流":["神戶・關島 U14 交流","神户・关岛 U14 交流"],"豪州チームの関西交流":["澳洲青少年球隊關西交流","澳大利亚青少年球队关西交流"],"台湾 × 沖縄 冬季交流":["台灣 × 沖繩冬季交流","台湾 × 冲绳冬季交流"],"中国・深圳 JAPAN EXPERIENCE":["中國深圳青少年赴日交流","中国深圳青少年赴日交流"],"上海 U12 日本交流":["上海 U12 赴日交流","上海 U12 赴日交流"],"ペナン 個人日本研修":["馬來西亞檳城球員個別赴日研習","马来西亚槟城球员个人赴日研修"],"マレーシア育成・交流":["馬來西亞籃球培育與交流","马来西亚篮球培养与交流"],"海南島 HAWKS INVITATIONAL":["海南島 HAWKS INVITATIONAL","海南岛 HAWKS INVITATIONAL"],"米国・オハイオ育成研修":["美國俄亥俄州培育研習","美国俄亥俄州篮球研修"],"中国 年間提携／豪州 双方向交流／マレーシア 継続連携":["中國年度合作／澳洲雙向交流／馬來西亞持續合作","中国年度合作／澳大利亚双向交流／马来西亚持续合作"]};
 const chineseStatus:Record<string,[string,string]>={"候補":["候選方案","候选方案"],"調整中":["籌備協調中","筹备协调中"],"所属者限定":["限指定球隊成員","限指定球队成员"],"公式案内確認":["請確認官方公告","请确认官方公告"],"審査・受付":["須審核","须审核"],"構想":["規劃構想","规划构想"],"優先候補":["優先候選日期","优先候选日期"],"継続活動":["持續活動","持续活动"],"見積中":["報價確認中","报价确认中"]};
 const chineseNotes:Record<string,[string,string]>={
- "東北育成合宿":["場地與替代方案仍在確認，請先查閱最新公告。","场地与替代方案仍在确认，请先查阅最新公告。"],
+ "東北育成合宿":["志津川培育營，報名與付款受理中；場地詳情於報名後個別通知。","志津川训练营，报名与付款受理中；场地详情于报名后单独通知。"],
  "山形・新庄 ND CLINIC":["僅限 NEW DIRECTIONS 所屬球員，並非公開招生。","仅限 NEW DIRECTIONS 所属球员，并非公开招生。"],
  "RIZEHOPE JAPAN 2027":["須審核資格；海外球隊須先取得個別書面報價及條件。","须审核资格；海外球队须先取得单独书面报价及条件。"],
  "台湾 × 沖縄 冬季交流":["優先評估2月2日至5日；其他日期僅為替代方案。","优先评估2月2日至5日；其他日期仅为备选方案。"],
@@ -340,7 +340,7 @@ function ChinesePlanBoard({simplified=false,global=false,events}:{simplified?:bo
  return <section id={id} className={styles.board} aria-labelledby={id+"-title"}>
  <header className={styles.boardHeader}><p>{global?"GLOBAL ACTIVITY PLAN 2027":"JAPAN ANNUAL PLAN 2027"}</p><h3 id={id+"-title"}>{global?t("國際交流年度計畫","国际交流年度计划"):t("日本國內年度計畫","日本国内年度计划")}</h3><span>{global?t("潛能，不受國界限制。","潜能，不受国界限制。"):t("連結地方，陪伴成長。","连接地方，陪伴成长。")}</span></header>
  <div className={styles.legend}><span data-tone="open">{t("正式報名資訊","正式报名信息")}</span><span data-tone="review">{t("諮詢／審核／協調","咨询／审核／协调")}</span><span data-tone="planned">{t("候選／規劃","候选／规划")}</span><span data-tone="closed">{t("報名結束","报名结束")}</span></div>
- <div className={styles.boardLayout}><figure className={styles.diagram}><svg viewBox="0 0 330 340" role="img" aria-label={t("區域交流概念圖","区域交流示意图")}><rect width="330" height="340" rx="12" fill="#F5F2EA"/>{nodes.map(node=><g key={node.label}><path d={`M${hub.x} ${hub.y} L${node.x} ${node.y}`} stroke="#82692f" strokeDasharray="5 5" fill="none"/><circle cx={node.x} cy={node.y} r="8" fill="#E76D30" stroke="#fff" strokeWidth="2"/><rect x={node.x-43} y={node.y+12} width="86" height="24" rx="3" fill="#121110"/><text x={node.x} y={node.y+28} fill="#F5F2EA" textAnchor="middle" fontSize="11">{labels[node.label]?.[n]}</text></g>)}<circle cx={hub.x} cy={hub.y} r="12" fill="#B39A62"/><text x={hub.x} y={hub.y-18} textAnchor="middle" fontSize="12" fill="#121110">{global?"日本":"仙台"}</text></svg><figcaption>{t("區域概念圖，非實際航線或已確認場地。","区域示意图，并非实际航线或已确认场地。")}</figcaption></figure><div className={styles.timeline}>{months.map(month=><section key={month} className={styles.monthGroup}><h4>{month}</h4><ul>{rows.filter(row=>row.month===month).map(row=><li key={row.title}><div className={styles.eventLabel}><strong>{row.title}</strong>{row.note&&<small>{row.note}</small>}</div><div className={styles.eventMeta}><span>{row.date}</span><span className={styles.planStatus} data-tone={row.tone}>{row.state}</span></div></li>)}</ul></section>)}</div></div>
+ <div className={styles.boardLayout}><figure className={styles.diagram}><svg viewBox="0 0 330 340" role="img" aria-label={t("區域交流概念圖","区域交流示意图")}><rect width="330" height="340" rx="12" fill="#F5F2EA"/>{nodes.map(node=><g key={node.label}><path d={`M${hub.x} ${hub.y} L${node.x} ${node.y}`} stroke="#806231" strokeDasharray="5 5" fill="none"/><circle cx={node.x} cy={node.y} r="8" fill="#E76D30" stroke="#fff" strokeWidth="2"/><rect x={node.x-43} y={node.y+12} width="86" height="24" rx="3" fill="#121110"/><text x={node.x} y={node.y+28} fill="#F5F2EA" textAnchor="middle" fontSize="11">{labels[node.label]?.[n]}</text></g>)}<circle cx={hub.x} cy={hub.y} r="12" fill="#B39A62"/><text x={hub.x} y={hub.y-18} textAnchor="middle" fontSize="12" fill="#121110">{global?"日本":"仙台"}</text></svg><figcaption>{t("區域概念圖，非實際航線或已確認場地。","区域示意图，并非实际航线或已确认场地。")}</figcaption></figure><div className={styles.timeline}>{months.map(month=><section key={month} className={styles.monthGroup}><h4>{month}</h4><ul>{rows.filter(row=>row.month===month).map(row=><li key={row.title}><div className={styles.eventLabel}><strong>{row.title}</strong>{row.note&&<small>{row.note}</small>}</div><div className={styles.eventMeta}><span>{row.date}</span><span className={styles.planStatus} data-tone={row.tone}>{row.state}</span></div></li>)}</ul></section>)}</div></div>
  {global&&<p className={styles.cancelled}><strong>{t("韓國仁川 IYIBS 2027：RBA確定不參賽。","韩国仁川 IYIBS 2027：RBA确定不参赛。")}</strong> {t("本次遠征已取消，未來日韓交流另行規劃。","本次远征已取消，未来日韩交流另行规划。")}</p>}
  <p className={styles.boardNote}>{t("規劃基準日：2026年12月10日。候選及籌備活動不代表預約或參加資格已確認。","规划基准日：2026年12月10日。候选及筹备活动不代表预订或参加资格已确认。")}</p>
  </section>;

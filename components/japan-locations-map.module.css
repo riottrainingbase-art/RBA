@@ -1,0 +1,100 @@
+/* Japan locations figure — ivory field, gold hairline outline, serif labels.
+   Same grammar as location-header.module.css. */
+
+.wrap {
+  background: #f5f2ea;
+  color: #121110;
+  text-align: center;
+  padding: clamp(44px, 6vw, 72px) 20px clamp(40px, 5vw, 64px);
+}
+
+.index {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.32em;
+  padding-left: 0.32em;
+  color: #7a6438;
+}
+
+.heading {
+  margin: 16px 0 0;
+  font-family: "Hiragino Mincho ProN", "Hiragino Mincho Pro", "Yu Mincho", "YuMincho", "Noto Serif JP", Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(24px, 3.4vw, 36px);
+  letter-spacing: 0.14em;
+  line-height: 1.5;
+}
+
+.lead {
+  margin: 14px auto 0;
+  max-width: 560px;
+  font-size: 13.5px;
+  line-height: 1.9;
+  color: #51504d;
+}
+
+.figure {
+  margin: clamp(26px, 4vw, 40px) auto 0;
+  max-width: 620px;
+}
+
+.map {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.en {
+  font-family: "Hiragino Mincho ProN", "Hiragino Mincho Pro", "Yu Mincho", "YuMincho", "Noto Serif JP", Georgia, serif;
+  font-size: 19px;
+  letter-spacing: 2.5px;
+  fill: #121110;
+}
+
+.ja {
+  font-family: "Hiragino Mincho ProN", "Hiragino Mincho Pro", "Yu Mincho", "YuMincho", "Noto Serif JP", Georgia, serif;
+  font-size: 14.5px;
+  letter-spacing: 3px;
+  fill: #51504d;
+}
+
+.marker:hover .en,
+.marker:focus-visible .en {
+  fill: #7a6438;
+}
+
+.marker:focus-visible {
+  outline: 2px solid #b39a62;
+  outline-offset: 3px;
+}
+
+.rule {
+  display: block;
+  width: 84px;
+  height: 1px;
+  margin: clamp(24px, 3.5vw, 36px) auto 0;
+  background: #b39a62;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 26px;
+  margin-top: 22px;
+}
+
+.links a {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #121110;
+  text-decoration: none;
+  border-bottom: 1px solid #b39a62;
+  padding-bottom: 3px;
+}
+
+.links a:hover {
+  color: #7a6438;
+}
