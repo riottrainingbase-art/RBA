@@ -9,6 +9,21 @@ test("only matching live monthly price and hosted URL",()=>{assert.equal(verifie
 
 test("shared merchant catalog boundary",()=>{assert.equal(verifiedRtbMonthlyUrl({...link,metadata:{rtb_plan:"base"}},[item],false,expected),null);assert.equal(verifiedRtbMonthlyUrl(link,[{...item,price:{...item.price,metadata:{business_unit:"RBA",rtb_plan:"base"}}}],false,expected),null)});
 
+test("stripe factory-default trial_settings passes; any real trial configuration fails closed",()=>{
+ // Real subscription payment links always carry Stripe's materialised default
+ // trial_settings (verified against the live API 2026-12-20); it cannot be
+ // removed via the update API, so only the exact default may pass.
+ const withDefault={...link,subscription_data:{trial_period_days:null,trial_settings:{end_behavior:{missing_payment_method:"create_invoice"}}}};
+ assert.equal(verifiedRtbMonthlyUrl(withDefault,[item],false,expected),link.url);
+ for(const bad of [
+  {...link,subscription_data:{trial_settings:{end_behavior:{missing_payment_method:"cancel"}}}},
+  {...link,subscription_data:{trial_settings:{end_behavior:{missing_payment_method:"create_invoice",billing_cycle_anchor:"now"}}}},
+  {...link,subscription_data:{trial_settings:{end_behavior:{missing_payment_method:"create_invoice"},extra:true}}},
+  {...link,subscription_data:{trial_settings:{}}},
+  {...link,subscription_data:{trial_period_days:14,trial_settings:{end_behavior:{missing_payment_method:"create_invoice"}}}},
+ ])assert.equal(verifiedRtbMonthlyUrl(bad,[item],false,expected),null);
+});
+
 test("all five monthly prices are isolated and tax remains included",()=>{
  for(const [id,amount] of [["base",3300],["performance",8800],["athlete-2",7700],["athlete-4",13200],["athlete-8",24200]]){
  const p={id,priceId:"price_"+id,amount};const l={...link,metadata:{business_unit:"RTB",rtb_plan:id}};

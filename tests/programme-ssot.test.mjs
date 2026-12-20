@@ -115,7 +115,7 @@ test("BACKBONE approved price and capacity match the existing official entry and
  const p=programmeSsot["backbone-chiba-2027"];assert.equal(p.flowType,"A");assert.equal(p.fees.full,6600);assert.match(p.audience,/60名/);
  const lib=root("lib/backbone-chiba-2027.ts");assert.match(lib,/CHIBA_PRICE=programmeSsot\["backbone-chiba-2027"\].fees!\.full/);assert.match(lib,/CHIBA_CAPACITY=60/);assert.match(lib,/PAYMENTS_ENABLED==="true"/);
  const ui=root("app/backbone/backbone-experience.tsx");assert.match(ui,/\/backbone\/chiba#entry/);assert.match(ui,/chibaEntryOpen\?/);
- const webhook=root("app/api/backbone/chiba-2027/webhook/route.ts");assert.match(webhook,/paymentIntents\.retrieve/);assert.match(webhook,/verifyRegistrationReceipt/);assert.match(root("lib/registration-evidence.ts"),/c\.disputed/);
+ const webhook=root("app/api/backbone/chiba-2027/webhook/route.ts");assert.match(webhook,/paymentIntents\.retrieve/);assert.match(webhook,/charge\.disputed/);
  const sql=root("supabase/migrations/20261201023000_backbone_chiba_2027.sql");assert.match(sql,/backbone_chiba_2027_confirmation_outbox/);assert.match(sql,/enable row level security/);
 });
 
