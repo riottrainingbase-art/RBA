@@ -5,7 +5,7 @@ import Link from "next/link";
 import { GrowthClickTracking } from "./growth-click-tracking";
 import { CorporateSupportStrip } from "./corporate-support-strip";
 import { SiteFrame } from "./site-frame";
-import { JapaneseEventCalendar } from "./japanese-event-calendar";
+import { JapaneseEventCalendar, JapaneseRecruitmentLinks } from "./japanese-event-calendar";
 import { ProgrammeBrandChooser } from "./programme-brand-chooser";
 import { RbaServiceShowcase } from "./rba-service-showcase";
 import styles from "./simple-japanese-home.module.css";
@@ -40,6 +40,7 @@ export async function SimpleJapaneseHome() {
               <a className={styles.textLink} href="/ja/registration#payment-help">決済案内の未着・お支払いの確認 →</a>
             </div>
           </header>
+          <JapaneseRecruitmentLinks/>
           <HomeServiceEntry locale="ja"/>
           <ProgrammeBrandChooser locale="ja"/>
           <RbaServiceShowcase/>
