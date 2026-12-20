@@ -13,9 +13,9 @@ export const metadata: Metadata = {
 };
 
 const programme = [
-  ["5 JAN / TUE", "Guam Arrival / Japan Team Practice", "Guam arrives at Kansai International Airport at 10:05. Transfer and rest take priority. A Japan-only RBA UNITED Boys U14 practice in Kobe is proposed that afternoon, led by head coach Masato Nishio; venue, times and possible costs are unconfirmed. No competitive game is scheduled for Guam on arrival day."],
-  ["6 JAN / WED", "Friendly Games & Joint Practice", "Proposed boys U14 games and development sessions with clubs in Japan; subject to gym and opponent confirmation."],
-  ["7 JAN / THU", "Exchange Programme", "Proposed continuation. Local Japanese schools resume classes on this day, so match times need to respect the school schedule."],
+  ["5 JAN / TUE", "Guam Arrival / Japan Team Practice", "The Guam team is scheduled to arrive at Kansai International Airport that morning. Transfer and rest take priority. A Japan-only RBA UNITED Boys U14 practice in Kobe is proposed that afternoon, led by head coach Masato Nishio; venue, times and possible costs are unconfirmed. No competitive game is scheduled for Guam on arrival day."],
+  ["6 JAN / WED", "Friendly Games & Joint Practice", "Optional light joint practice in the morning, a proposed domestic RBA UNITED game in the afternoon, and a proposed Guam friendly in the evening. An additional domestic game is being explored. All venues, opponents and times remain subject to confirmation."],
+  ["7 JAN / THU", "Exchange Programme", "The Guam team is targeting two games, in the afternoon and evening, subject to venue and opponent confirmation, travel and recovery time. Japanese school schedules take priority. Additional RBA UNITED playing opportunities are being coordinated; game counts are not guaranteed."],
   ["8 JAN / FRI", "Additional Guam Game (Proposed)", "Guam has requested one game on January 8. School schedules, opponents and venue are still being coordinated; January 8 is not yet confirmed or priced for general entry. No Guam games are planned on January 9."],
   ["10 JAN / SUN", "Guam Team Departure", "The Guam group's scheduled flight home from Kansai; no tournament games will be planned on this day."],
 ];

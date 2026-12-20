@@ -120,3 +120,18 @@ test('Volterra overseas recruitment remains stopped on public entry and calendar
   assert.ok(!quickEntries(unitedEvents,now).some(x=>x.event.id==='volterra'));
   assert.match(event.fee,/新規受付・見積・決済なし/);
 });
+
+
+test('Kobe bilingual public and UNITED plan do not advertise stale arrival or game times',()=>{
+ const ja=read('app/ja/events/kobe-boys-u14-exchange-2027/page.tsx');
+ const en=read('app/events/kobe-boys-u14-exchange-2027/page.tsx');
+ const plan=read('lib/united-2027.ts');
+ for(const source of [ja,en])assert.doesNotMatch(source,/10:05/);
+ assert.doesNotMatch(plan,/1\/6 15:00–17:00|1\/7 16:00–18:00/);
+ assert.match(ja,/午前は任意の軽い合同練習、午後はRBA UNITEDの国内交流試合/);
+ assert.match(ja,/会場・対戦相手・時刻はいずれも未確定/);
+ assert.match(en,/All venues, opponents and times remain subject to confirmation/);
+ assert.match(en,/game counts are not guaranteed/);
+ assert.match(plan,/1\/7 午後・夜にグアム2試合を目標/);
+ assert.match(plan,/1\/9 競技なし/);
+});
