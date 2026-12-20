@@ -149,8 +149,8 @@ jobs:
       - name: UNITED entry, Kobe payment stage and annual calendar regression
         run: node --experimental-strip-types --test tests/united-entry.test.mjs tests/entry-route-safety.test.mjs tests/united-member-calendar.test.mjs
 
-      - name: U12 U15 GREAM navigation and regional hubs
-        run: node --test tests/gream-category-hubs.test.mjs
+      - name: U12 U15 GREAM navigation, regional hubs and public recruitment
+        run: node --test tests/gream-category-hubs.test.mjs tests/public-recruitment-navigation.test.mjs tests/sendai-public-intake-navigation.test.mjs
 
       - name: RBA network partnerships and safety gates
         if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
