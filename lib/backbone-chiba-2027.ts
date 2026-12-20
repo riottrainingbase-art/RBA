@@ -6,18 +6,13 @@ export const CHIBA_EVENT="backbone_chiba_2027_round1";
 export const CHIBA_ACCOUNT="acct_1UGdxZRXDnnSs6XN";
 export const CHIBA_PRICE=programmeSsot["backbone-chiba-2027"].fees!.full;
 export const CHIBA_CAPACITY=60;
-const CHIBA_SUPABASE_ORIGIN = "https://ctngdzzorhzpdxswahzl.supabase.co";
 export const CHIBA_TABLE="backbone_chiba_2027_registrations";
 export const CHIBA_TERMS=()=>process.env.BACKBONE_CHIBA_2027_TERMS_VERSION||"";
 export function chibaAdmin(){
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL ?? CHIBA_SUPABASE_ORIGIN;
+  const url=process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key=process.env.BACKBONE_CHIBA_2027_SUPABASE_SERVICE_ROLE_KEY;
-  if (!key) return null;
-  try {
-    if (new URL(url).origin !== CHIBA_SUPABASE_ORIGIN) return null;
-  } catch {
-    return null;
-  }
+  if(!url||!key)return null;
+  try {if(new URL(url).hostname!=="ctngdzzorhzpdxswahzl.supabase.co")return null;}catch{return null;}
   return createClient(url,key,{auth:{persistSession:false,autoRefreshToken:false}});
 }
 export function chibaStripe(){

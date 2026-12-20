@@ -1,4 +1,3 @@
-import {quickKindAllowed} from "./registration-workflows.ts";
 import { chibaDevelopmentLeague } from "./chiba-development-league.ts";
 // Canonical public entry points, not payment links. Individual programme pages own prices,
 // deadlines, capacity, legal terms and readiness; this index cannot authorize charging.
@@ -6,7 +5,6 @@ export type EntryMode="event"|"review"|"interest"|"membership"|"support"|"shop";
 export type RegistrationEntry={id:string;title:string;detail:string;mode:EntryMode;href:string;until?:string};
 export const registrationEntries:readonly RegistrationEntry[]=[
  {id:"taipei",title:"台北育成クリニック",detail:"12月11〜13日｜現地主催SPARTANSへ正式受付を確認",mode:"event",href:"/ja/events/taipei-development-clinic-2026",until:"2026-12-13T16:00:00+08:00"},
- {id:"miyako-jan23",title:"岩手・宮古クリニック",detail:"1月23日｜小5〜中3・各部25名・単発3,850円／全通し11,550円（税込）",mode:"event",href:"/ja/events/miyako-clinic-2027#entry",until:"2027-01-23T15:00:00+09:00"},
  {id:"nago",title:"沖縄・名護 育成クリニック",detail:"12月21日 18:00〜20:30｜小4〜中3・選手1名3,850円（税込）",mode:"event",href:"/ja/events/okinawa-unify-clinic-2026-12-21#entry",until:"2026-12-21T18:00:00+09:00"},
  {id:"saga",title:"佐賀 WINTER CLINIC",detail:"12月28・29日｜10プランから選択",mode:"event",href:"/ja/saga#entry",until:"2026-12-29T16:00:00+09:00"},
  {id:"okinawa",title:"沖縄国際ユースキャンプ",detail:"12月22〜24日｜通い・宿泊・居住地別の条件を確認",mode:"event",href:"/ja/events/okinawa-international-camp-2026/apply",until:"2026-12-22T09:00:00+09:00"},
@@ -37,28 +35,3 @@ export function visibleRegistrationEntries(now=Date.now()){return registrationEn
 
 // Shared directory/page cutoff, evaluated on each server request.
 export function isRegistrationEntryVisible(id:string,now=Date.now()){return visibleRegistrationEntries(now).some(entry=>entry.id===id);}
-
-/** Presentation-only shortcuts to the existing official programme pages. The destination remains authoritative for readiness, eligibility and price. Never create a payment or bypass a form. */
-export const paymentQuickKinds=["integrated","plan","individual"] as const;
-export type PaymentQuickKind=typeof paymentQuickKinds[number];
-const quickPaymentRoutes:readonly {id:string;kind:PaymentQuickKind;href?:string}[]=[
- {id:"nago",kind:"integrated"},
- {id:"miyako-jan23",kind:"integrated"},
- {id:"shizugawa",kind:"integrated",href:"/ja/events/shizugawa-united-2027/payment?programme=shizugawa"},
- {id:"saga",kind:"plan"},
- {id:"okinawa",kind:"plan"},
- {id:"aichi",kind:"plan"},
- {id:"chiba",kind:"plan",href:"/ja/events/chiba-development-camp-2027#registration"},
- {id:"rizehope",kind:"individual",href:"/ja/international/rizehope-japan-2027#choose"},
- {id:"backbone",kind:"individual"},
-];
-export function paymentQuickEntries(now=Date.now()){
- const visible=visibleRegistrationEntries(now);
- return quickPaymentRoutes.flatMap(route=>{
-  const item=visible.find(entry=>entry.id===route.id);
-  return item&&quickKindAllowed(route.id,route.kind)?[{...item,kind:route.kind,href:route.href??item.href}]:[];
- });
-}
-
-/** One request-time observation for both the quick list and remaining entries. */
-export function registrationRequestTime(){return Date.now();}
