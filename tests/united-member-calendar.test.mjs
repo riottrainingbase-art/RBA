@@ -70,3 +70,15 @@ test('date-review group preserves incomplete and malformed events without intake
  for(const e of eventsNeedingDateReview(cases)){assert.equal(actionFor(e,'2026-12-20'),null);assert.deepEqual(eventsOnDay('2027-02-27',[e]),[]);assert.deepEqual(eventsInMonth('2027-02',[e]),[]);}
  assert.deepEqual(eventsNeedingDateReview().map(e=>e.id),unitedCalendar.filter(e=>!e.start&&e.state!=='中止').map(e=>e.id));
 });
+
+// Keep the annual member calendar aligned with the existing programme registry, without inventing dates or opening intake.
+test('Italy World Games appears across June and July, independent of cancelled Volterra',()=>{
+ const e=unitedCalendar.find(x=>x.id==='italy-world');assert.ok(e);assert.equal(e.state,'条件調整');assert.equal(e.href,undefined);
+ for(const m of ['2027-06','2027-07'])assert.ok(eventsInMonth(m).includes(e));
+ for(const d of ['2027-06-29','2027-07-03'])assert.ok(eventsOnDay(d).includes(e));
+ for(const d of ['2027-06-28','2027-07-04'])assert.ok(!eventsOnDay(d).includes(e));
+ assert.equal(actionFor(e,'2026-12-20'),null);
+});
+test('undated Europe and Asia watch plans remain informational and are not fake calendar bookings',()=>{
+ for(const id of ['europe-watch','asia-watch']){const e=unitedCalendar.find(x=>x.id===id);assert.ok(e);assert.equal(e.state,'構想');assert.ok(eventsNeedingDateReview().includes(e));assert.equal(actionFor(e,'2026-12-20'),null);for(let m=1;m<=12;m++)assert.ok(!eventsInMonth('2027-'+String(m).padStart(2,'0')).includes(e));}
+});
