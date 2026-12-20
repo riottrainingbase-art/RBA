@@ -33,6 +33,8 @@ function isCalendarDay(day: unknown): day is string {
   return Number.isFinite(t)&&new Date(t).toISOString().slice(0,10)===day;
 }
 function hasValidCalendarRange(event:UnitedProgramme): event is UnitedProgramme & {start:string;end:string} {return isCalendarDay(event.start)&&isCalendarDay(event.end)&&event.start<=event.end;}
+// Keep incomplete and malformed editorial dates visible outside the dated grid, without opening intake.
+export function eventsNeedingDateReview(events=unitedCalendar){return events.filter(e=>e.state!=='中止'&&!hasValidCalendarRange(e));}
 export function actionFor(event:UnitedProgramme,today:string){return event.state==='参加意向'&&event.href&&isCalendarDay(today)&&event.start&&hasValidCalendarRange(event)&&today<(event.id==='kobe-guam'?'2027-01-05':event.start)?{href:event.href,label:event.action||'公式案内へ'}:null;}
 
 export function registrationLabel(event:UnitedProgramme,today:string){if(event.state!=='参加意向')return event.state;if(!isCalendarDay(today)||!hasValidCalendarRange(event))return '日程要確認・受付なし';if(event.start&&today>=event.start)return '日程経過・案内確認';if(event.href&&event.start&&!actionFor(event,today))return '受付終了・案内確認';return '参加意向・条件未確定';}

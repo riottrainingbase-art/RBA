@@ -1,7 +1,7 @@
 "use client";
 /* eslint-disable @next/next/no-html-link-for-pages -- official forms are existing external or internal entry routes. */
 import { useState } from 'react';
-import { unitedCalendar, unitedMonths, eventsInMonth, eventsOnDay, actionFor, registrationLabel, type UnitedProgramme } from '../lib/united-calendar-2027';
+import { unitedCalendar, unitedMonths, eventsInMonth, eventsOnDay, eventsNeedingDateReview, actionFor, registrationLabel, type UnitedProgramme } from '../lib/united-calendar-2027';
 const categories = ['すべて','個人交流','育成合宿','チーム受入','海外研修'] as const;
 const tones = {'参加意向':'bg-blue-100 text-blue-950','条件調整':'bg-amber-100 text-amber-950','構想':'bg-slate-100 text-slate-800','中止':'bg-red-100 text-red-950'};
 function EventCard({event,today}:{event:UnitedProgramme;today:string}) {
@@ -19,6 +19,7 @@ export function UnitedMemberCalendar(){
  const [day,setDay]=useState<string|null>(null);
  const selected=unitedCalendar.filter(e=>category==='すべて'||e.category===category);
  const monthly=eventsInMonth(month,selected);
+ const dateReview=eventsNeedingDateReview(selected);
  const shown=day?eventsOnDay(day,selected):monthly;
  const [y,m]=month.split('-').map(Number);const offset=new Date(Date.UTC(y,m-1,1)).getUTCDay();const n=new Date(Date.UTC(y,m,0)).getUTCDate();const cells=Math.ceil((offset+n)/7)*7;
  return <section id="united-calendar" className="member-section space-y-4" aria-labelledby="united-calendar-heading">
@@ -28,7 +29,7 @@ export function UnitedMemberCalendar(){
   <div className="grid grid-cols-7 gap-1 text-center text-xs font-bold text-slate-600">{['日','月','火','水','木','金','土'].map(d=><span key={d}>{d}</span>)}</div><div className="mt-1 grid grid-cols-7 gap-1">{Array.from({length:cells},(_,i)=>{const d=i-offset+1;if(d<1||d>n)return <span key={i} aria-hidden="true"/>;const date=month+'-'+String(d).padStart(2,'0');const matches=eventsOnDay(date,selected);return <button type="button" key={i} disabled={!matches.length} aria-pressed={day===date} aria-label={date+(matches.length?' '+matches.map(x=>x.title).join('、'):' 企画なし')} onClick={()=>setDay(day===date?null:date)} className={'min-h-11 rounded text-sm '+(day===date?'bg-[#10233f] text-white':matches.length?'bg-blue-100 font-black text-blue-950':'text-slate-500')}>{d}{matches.length>0&&<span className="block text-[10px]">{matches.length}件</span>}</button>})}</div></div>
   <div className="flex items-center justify-between gap-2"><h3 className="font-bold" aria-live="polite">{day?day.replaceAll('-','/'):'月内の企画'}（{shown.length}件）</h3>{day&&<button type="button" className="min-h-11 text-sm font-bold underline" onClick={()=>setDay(null)}>月全体に戻す</button>}</div>
   {shown.length?<div className="space-y-3">{shown.map(e=><EventCard key={e.id} event={e} today={today}/>)}</div>:<p className="rounded border border-slate-200 bg-white p-4 text-sm">この条件で日程が入っている企画はありません。</p>}
-  <details className="rounded border border-slate-200 p-3"><summary className="cursor-pointer font-bold">日付未定・年間連携（{selected.filter(e=>!e.start&&e.state!=='中止').length}件）</summary><div className="mt-3 space-y-3">{selected.filter(e=>!e.start&&e.state!=='中止').map(e=><EventCard key={e.id} event={e} today={today}/>)}</div></details>
+  <details className="rounded border border-slate-200 p-3"><summary className="cursor-pointer font-bold">日付未定・日程要確認・年間連携（{dateReview.length}件）</summary><div className="mt-3 space-y-3">{dateReview.map(e=><EventCard key={e.id} event={e} today={today}/>)}</div></details>
   <details className="rounded border border-slate-200 p-3"><summary className="cursor-pointer font-bold">中止・受付停止（再募集なし）</summary><div className="mt-3 space-y-3">{unitedCalendar.filter(e=>e.state==='中止').map(e=><EventCard key={e.id} event={e} today={today}/>)}</div></details>
   <p className="text-xs leading-relaxed text-slate-600">日程は日本時間の開催日ベース。会員登録、意向登録、正式受付、決済確認は別です。保護者の同意、参加資格、安全・返金条件を確認後に正式案内します。掲載情報の基準日：2026/12/18。</p><a className="inline-block text-sm font-bold underline" href="/ja/schedule">RBA全体の開催カレンダーを見る →</a>
  </section>;

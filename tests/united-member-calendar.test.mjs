@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { unitedCalendar, eventsOnDay, eventsInMonth, actionFor, registrationLabel } from '../lib/united-calendar-2027.ts';
+import { unitedCalendar, eventsOnDay, eventsInMonth, eventsNeedingDateReview, actionFor, registrationLabel } from '../lib/united-calendar-2027.ts';
 test('unique ids and valid ranges',()=>{assert.equal(new Set(unitedCalendar.map(e=>e.id)).size,unitedCalendar.length); for(const e of unitedCalendar){assert.equal(Boolean(e.start),Boolean(e.end)); if(e.start){assert.match(e.start,/^2027-\d\d-\d\d$/);assert.ok(e.end>=e.start);} }});
 test('Kobe 3 days, no Jan 9; concurrent Australia retained',()=>{assert.ok(eventsOnDay('2027-01-08').some(e=>e.id==='kobe-guam'));assert.ok(!eventsOnDay('2027-01-09').some(e=>e.id==='kobe-guam'));assert.equal(eventsOnDay('2027-01-07').length,2)});
 test('Kobe calendar keeps the existing Jan 5 JST intake cutoff',()=>{const k=unitedCalendar.find(e=>e.id==='kobe-guam');assert.ok(actionFor(k,'2027-01-04'));assert.equal(actionFor(k,'2027-01-05'),null);assert.equal(actionFor(k,'2027-01-06'),null);});
@@ -61,4 +61,12 @@ test('all 365 days and 12 months retain current editorial membership',()=>{
   const expected=unitedCalendar.filter(e=>e.state!=='中止'&&e.start&&e.end&&e.start<=month+'-31'&&e.end>=month+'-01');
   assert.deepEqual(eventsInMonth(month),expected,month);
  }
+});
+
+test('date-review group preserves incomplete and malformed events without intake or double listing',()=>{
+ const r=unitedCalendar.find(e=>e.id==='rizehope');
+ const cases=[{...r,id:'missing-start',start:undefined},{...r,id:'missing-end',end:undefined},{...r,id:'bad-date',start:'2027-02-30'},{...r,id:'reversed',start:'2027-03-01'},{...r,id:'undated',start:undefined,end:undefined},{...r,id:'valid'},{...r,id:'cancelled',state:'中止',start:undefined}];
+ assert.deepEqual(eventsNeedingDateReview(cases).map(e=>e.id),['missing-start','missing-end','bad-date','reversed','undated']);
+ for(const e of eventsNeedingDateReview(cases)){assert.equal(actionFor(e,'2026-12-20'),null);assert.deepEqual(eventsOnDay('2027-02-27',[e]),[]);assert.deepEqual(eventsInMonth('2027-02',[e]),[]);}
+ assert.deepEqual(eventsNeedingDateReview().map(e=>e.id),unitedCalendar.filter(e=>!e.start&&e.state!=='中止').map(e=>e.id));
 });
