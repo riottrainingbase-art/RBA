@@ -28,12 +28,12 @@ const topics=[
 export const dynamic = "force-dynamic";
 export default function RizehopeInternational(){
  const open = new Date().getTime() < Date.parse("2027-02-27T00:00:00+09:00");
- const navy="#132943",line="#d7dbdd";
+ const navy="#2b2a28",line="#dcdad2";
  return <SiteFrame locale="en">
-  <main lang="en" style={{background:"#f8f7f4",color:navy,minHeight:"100vh"}}>
+  <main lang="en" style={{background:"#f8f6f4",color:navy,minHeight:"100vh"}}>
    <div style={{maxWidth:1100,margin:"0 auto",padding:"34px 18px 85px"}}>
-    <a href="/international" style={{fontSize:13,textDecoration:"underline",color:"#425c72"}}>← RBA International</a>
-    <header style={{display:"flex",alignItems:"center",gap:19,padding:"34px 0 30px",borderBottom:"1px solid #d6d9dc"}}>
+    <a href="/international" style={{fontSize:13,textDecoration:"underline",color:"#726042"}}>← RBA International</a>
+    <header style={{display:"flex",alignItems:"center",gap:19,padding:"34px 0 30px",borderBottom:"1px solid #dbd9d1"}}>
       <Image src="/rba-logo-original.jpg" alt="Riot Basketball Academy official logo" width={83} height={83} style={{objectFit:"contain",borderRadius:3}}/>
       <div><p style={{fontSize:12,letterSpacing:".14em",fontWeight:800,margin:"0 0 9px"}}>RBA INTERNATIONAL / MIYAGI, JAPAN</p>
        <h1 style={{fontSize:"clamp(29px,4.6vw,53px)",lineHeight:1.16,margin:0}}>RIZEHOPE JAPAN 2027</h1></div>
@@ -41,9 +41,9 @@ export default function RizehopeInternational(){
     <div style={{padding:"30px 0 22px",maxWidth:820}}>
       <p style={{fontSize:14,fontWeight:700,letterSpacing:".08em",color:"#967650"}}>27–28 FEBRUARY 2027 · SHIBATA / NEAR SENDAI</p>
       <h2 style={{fontSize:"clamp(26px,4.3vw,41px)",lineHeight:1.28,margin:"12px 0"}}>Bring your U12 team to Miyagi.</h2>
-      <p style={{lineHeight:1.9,color:"#3d5065",fontSize:17}}>An international U12 youth basketball exchange is being prepared in Miyagi Prefecture. Visiting clubs may wish to combine the exchange with a longer stay, additional learning and experiences in northern Japan. Tell us what fits your team; we will help plan the basketball side and introduce appropriate travel providers.</p>
+      <p style={{lineHeight:1.9,color:"#65563d",fontSize:17}}>An international U12 youth basketball exchange is being prepared in Miyagi Prefecture. Visiting clubs may wish to combine the exchange with a longer stay, additional learning and experiences in northern Japan. Tell us what fits your team; we will help plan the basketball side and introduce appropriate travel providers.</p>
       <a href="https://form.jotform.com/263325036938057" target="_blank" rel="noopener noreferrer" style={{display:"inline-flex",background:navy,color:"white",padding:"15px 21px",fontWeight:800,textDecoration:"none",marginTop:11}}>International team application / <span lang="zh-Hant">海外球隊申請</span></a>
-      <p style={{fontSize:13,color:"#596b7a",lineHeight:1.8}}>Applying is free. Use the same club name and adult contact email throughout. Select “Apply for a Team Place” to request the fee in JPY, any early-entry rate and its deadline. RBA reviews eligibility and sends terms and payment instructions individually.</p>
+      <p style={{fontSize:13,color:"#7a6d59",lineHeight:1.8}}>Applying is free. Use the same club name and adult contact email throughout. Select “Apply for a Team Place” to request the fee in JPY, any early-entry rate and its deadline. RBA reviews eligibility and sends terms and payment instructions individually.</p>
       <p lang="zh-Hant">申請免費。請用同一球隊名稱及代表人信箱申請，可索取一般費用、早鳥價與截止日期。收到 RBA 書面條件後，可回覆條件；受邀後再登錄或更新名單。</p>
       <p>Returning clubs can respond to a written offer or submit a full replacement roster through the same form. Please enter player details only when RBA invites your team to submit its roster.</p>
     </div>
@@ -55,10 +55,10 @@ export default function RizehopeInternational(){
           <p style={{fontSize:11,fontWeight:800,letterSpacing:".12em",color:"#93734d"}}>{p.label}</p>
           <h3 style={{fontSize:22,margin:"12px 0 8px"}}>{p.nights}</h3>
           <strong style={{fontSize:13}}>{p.dates}</strong>
-          <p style={{fontSize:14,lineHeight:1.85,color:"#4d5e6b"}}>{p.details}</p>
+          <p style={{fontSize:14,lineHeight:1.85,color:"#6b604d"}}>{p.details}</p>
         </article>)}
       </div>
-      <p style={{fontSize:13,lineHeight:1.8,color:"#516579"}}>Possible activities include Sendai, Matsushima Bay and regional Tohoku cultural experiences; all are optional and depend on season, opening hours, weather, budget, child supervision and supplier confirmation.</p>
+      <p style={{fontSize:13,lineHeight:1.8,color:"#796a51"}}>Possible activities include Sendai, Matsushima Bay and regional Tohoku cultural experiences; all are optional and depend on season, opening hours, weather, budget, child supervision and supplier confirmation.</p>
     </section>
     <section style={{padding:"30px 0",borderTop:`1px solid ${line}`}} aria-labelledby="budget">
       <h2 id="budget" style={{fontSize:27}}>Planning budgets, not travel quotations</h2>
@@ -66,15 +66,15 @@ export default function RizehopeInternational(){
       <div style={{overflowX:"auto",border:`1px solid ${line}`,background:"white"}}>
        <table style={{borderCollapse:"collapse",width:"100%",minWidth:670,textAlign:"left",fontSize:14}}>
         <thead style={{background:navy,color:"white"}}><tr><th style={{padding:15}}>Group size</th><th style={{padding:15}}>3 nights</th><th style={{padding:15}}>4 nights</th><th style={{padding:15}}>6 nights</th></tr></thead>
-        <tbody>{budget.map((b,i)=><tr key={b.size} style={{background:i%2===0?"#fff":"#f1f1ed",borderBottom:`1px solid ${line}`}}><td style={{padding:15}}><strong>{b.size}</strong><div style={{fontSize:12,color:"#637180"}}>{b.group}</div></td>{b.amounts.map((a,k)=><td key={k} style={{padding:15,fontWeight:700}}>{a}</td>)}</tr>)}</tbody>
+        <tbody>{budget.map((b,i)=><tr key={b.size} style={{background:i%2===0?"#fff":"#f1efed",borderBottom:`1px solid ${line}`}}><td style={{padding:15}}><strong>{b.size}</strong><div style={{fontSize:12,color:"#807563"}}>{b.group}</div></td>{b.amounts.map((a,k)=><td key={k} style={{padding:15,fontWeight:700}}>{a}</td>)}</tr>)}</tbody>
        </table>
       </div>
-      <p style={{fontSize:13,lineHeight:1.95,color:"#526476",marginTop:14}}>International flights, visa/passport charges, personal travel-medical insurance and individual shopping are excluded. The overseas sports participation fee has not been approved. A local bus operator has provided indicative prices for the two exchange days, but airport transfers, extra-day transport and hotels are not booked or fully quoted. A sports-group lodge used in an earlier estimate ordinarily limits Sunday-night stays; this model does not promise that lodge for the three-night itinerary.</p>
+      <p style={{fontSize:13,lineHeight:1.95,color:"#766852",marginTop:14}}>International flights, visa/passport charges, personal travel-medical insurance and individual shopping are excluded. The overseas sports participation fee has not been approved. A local bus operator has provided indicative prices for the two exchange days, but airport transfers, extra-day transport and hotels are not booked or fully quoted. A sports-group lodge used in an earlier estimate ordinarily limits Sunday-night stays; this model does not promise that lodge for the three-night itinerary.</p>
     </section>
     <section style={{padding:"26px 0",borderTop:`1px solid ${line}`}} aria-labelledby="responsibility">
      <h2 id="responsibility" style={{fontSize:27}}>One clear plan. Separate responsibilities.</h2>
      <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(250px,1fr))",gap:14}}>
-     {topics.map(([h,b])=><article key={h} style={{padding:"18px 20px",background:"#fff",border:`1px solid ${line}`}}><h3 style={{fontSize:17,margin:"0 0 9px"}}>{h}</h3><p style={{fontSize:14,lineHeight:1.8,margin:0,color:"#4f6072"}}>{b}</p></article>)}
+     {topics.map(([h,b])=><article key={h} style={{padding:"18px 20px",background:"#fff",border:`1px solid ${line}`}}><h3 style={{fontSize:17,margin:"0 0 9px"}}>{h}</h3><p style={{fontSize:14,lineHeight:1.8,margin:0,color:"#72654f"}}>{b}</p></article>)}
      </div>
     </section>
     <section style={{marginTop:18,background:navy,color:"#fff",padding:"28px 26px"}} aria-labelledby="next">

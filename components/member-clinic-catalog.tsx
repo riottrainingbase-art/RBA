@@ -47,7 +47,7 @@ export function MemberClinicCatalog({ region = null }: { region?: string | null 
     .sort((a,b) => a.startDate.localeCompare(b.startDate)),[filter,search,localOnly,region]);
   return <div>
     <FukuokaU13Recruitment source="catalog"/>
-    <div className="border-l-4 border-[#e56a18] bg-white p-5 text-sm leading-8">
+    <div className="border-l-4 border-[#e76d30] bg-white p-5 text-sm leading-8">
       <strong>参加・決済は企画ごとの公式窓口で確認してください。</strong>
       <p>RBA IDでログインしていても、各クリニックへの申込・決済は別途必要です。開催終了分を除外し、対象年代・会場・料金と現在案内されている申込先を掲載しています。空き枠やフォームの受付状況は申込先でご確認ください。</p>
       <p className="mt-2">決済はStripe・Square・主催者サイトなど企画により異なります。支払済みの方は再決済しないでください。</p>
@@ -69,7 +69,7 @@ export function MemberClinicCatalog({ region = null }: { region?: string | null 
         const details=p.japaneseInfoPath?safeApplicationUrl(p.japaneseInfoPath):null;
         const external=Boolean(application?.startsWith("https://"));
         return <article key={p.id} className="rounded-md border border-black/20 bg-white p-5 sm:p-7">
-          <p className="text-xs font-black tracking-widest text-[#de6419]">{p.interestOnly?"国際交流・大会｜開催調整中":categoryName[typeOf(p)]}</p>
+          <p className="text-xs font-black tracking-widest text-[#e76d30]">{p.interestOnly?"国際交流・大会｜開催調整中":categoryName[typeOf(p)]}</p>
           <h2 className="mt-3 text-xl font-black leading-snug sm:text-2xl">{p.title[1]}</h2>
           <p className="mt-3 text-sm font-semibold">{p.date[1]}</p>
           <p className="mt-2 text-sm">{p.place[1]}</p>
@@ -79,7 +79,7 @@ export function MemberClinicCatalog({ region = null }: { region?: string | null 
           </div>
           <p className="mt-4 text-xs leading-7 text-black/70">{pay.step}</p>
           <div className="mt-5 flex flex-wrap gap-3">
-            {application?<a className="inline-flex min-h-12 items-center justify-center rounded bg-[#f36b17] px-5 py-3 text-sm font-black"
+            {application?<a className="inline-flex min-h-12 items-center justify-center rounded bg-[#e76d30] px-5 py-3 text-sm font-black"
               data-growth-id={"homecourt-clinic-"+p.id} href={application} target={external?"_blank":undefined} rel={external?"noopener noreferrer":undefined}>
               {pay.cta} →</a>:<span className="text-sm">申込先を調整中</span>}
             {details && details!==application?
@@ -92,7 +92,7 @@ export function MemberClinicCatalog({ region = null }: { region?: string | null 
     </div>
     {!items.length && <p className="mt-7 rounded-md border border-black/20 bg-white px-5 py-7 text-sm leading-7">条件に合う受付対象の企画は現在ありません。絞り込みを解除するか、<Link href="/ja/clinic-interest" data-growth-id="homecourt-clinic-interest" className="font-bold underline">無料の開催希望登録</Link>をご利用ください。</p>}
     <aside className="mt-9 rounded-md border-2 border-black bg-white p-6">
-      <span className="text-xs font-black tracking-widest text-[#de6419]">RBA UNITED / JAPAN × GUAM</span>
+      <span className="text-xs font-black tracking-widest text-[#e76d30]">RBA UNITED / JAPAN × GUAM</span>
       <h2 className="mt-3 text-2xl font-black">神戸2027・男子U14国際交流</h2>
       <p className="mt-3 text-sm leading-8">グアム来日と国内男子U14交流を調整中です。会場・日時・年齢基準・正式受入枠が確定しておらず、前金決済はまだ開始していません。申込や出場を確約しません。</p>
       <Link href="/ja/events/kobe-boys-u14-exchange-2027" className="mt-5 inline-flex min-h-12 items-center rounded bg-black px-5 py-3 text-sm font-bold text-white">神戸交流の最新情報・申込方法 →</Link>

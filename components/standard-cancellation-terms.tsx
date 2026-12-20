@@ -13,8 +13,8 @@ export function StandardCancellationTerms() {
   return (
     <div
       style={{
-        border: "1px solid #d4dce2",
-        background: "#f8f9fa",
+        border: "1px solid #e2ddd4",
+        background: "#faf9f8",
         padding: "14px 16px",
         fontSize: 13,
         lineHeight: 1.8,

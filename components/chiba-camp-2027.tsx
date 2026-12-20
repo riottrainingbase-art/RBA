@@ -40,36 +40,36 @@ export function ChibaCamp2027({ locale }: { locale: Lang }) {
   const registration = ja ? registrationJa : registrationEn;
   return (
     <SiteFrame locale={locale}>
-      <main id="top" className="bg-[#f7f3eb] text-[#1b2925]">
-        <nav aria-label={ja ? "ページ内メニュー" : "On-page navigation"} className="sticky top-0 z-30 border-b border-[#d8d0c0] bg-[#f7f3eb]/95 shadow-sm backdrop-blur-sm">
+      <main id="top" className="bg-[#c9a86a] text-[#222120]">
+        <nav aria-label={ja ? "ページ内メニュー" : "On-page navigation"} className="sticky top-0 z-30 border-b border-[#d8cfc0] bg-[#c9a86a]/95 shadow-sm backdrop-blur-sm">
           <div className="mx-auto flex max-w-6xl items-center gap-5 overflow-x-auto px-5 py-3 text-[13px] font-bold whitespace-nowrap sm:gap-8 sm:text-sm">
-            <a href="#top" className="shrink-0 text-[#27534c]">RBA / KOZAKI</a>
+            <a href="#top" className="shrink-0 text-[#3e3c3a]">RBA / KOZAKI</a>
             <a href="#place" className="shrink-0 hover:underline">{ja ? "神崎町について" : "Kozaki"}</a>
             <a href="#learning" className="shrink-0 hover:underline">{ja ? "学ぶこと" : "Learning"}</a>
             <a href="#timetable" className="shrink-0 hover:underline">{ja ? "時間割" : "Schedule"}</a>
             <a href="#payment" className="shrink-0 hover:underline">{ja ? "料金" : "Prices"}</a>
-            <a href="#registration" className="shrink-0 rounded-full bg-[#24554e] px-5 py-2.5 text-white hover:bg-[#173d38]">{ja ? "申込へ" : "Register"}</a>
+            <a href="#registration" className="shrink-0 rounded-full bg-[#3d3c39] px-5 py-2.5 text-white hover:bg-[#2a2927]">{ja ? "申込へ" : "Register"}</a>
           </div>
         </nav>
 
-        <section id="overview" aria-labelledby="camp-title" className="relative overflow-hidden border-b border-[#d7cbb8] bg-[#f1eadc] px-5 py-10 sm:py-16 lg:py-20">
+        <section id="overview" aria-labelledby="camp-title" className="relative overflow-hidden border-b border-[#c9a86a] bg-[#c9a86a] px-5 py-10 sm:py-16 lg:py-20">
           <div className="mx-auto grid max-w-6xl items-center gap-9 lg:grid-cols-[1.2fr_.8fr] lg:gap-12">
             <div className="relative z-10">
-              <div className="flex flex-wrap items-center gap-4 border-b border-[#bfb3a2] pb-5">
+              <div className="flex flex-wrap items-center gap-4 border-b border-[#c9a86a] pb-5">
                 <Image src="/rba-logo-original.jpg" width={58} height={68} alt="Riot Basketball Academy logo" className="h-[64px] w-[54px] rounded-sm object-contain" />
                 <div>
-                  <p className="text-xs font-black tracking-[.2em] text-[#37665c]">RIOT BASKETBALL ACADEMY</p>
+                  <p className="text-xs font-black tracking-[.2em] text-[#665437]">RIOT BASKETBALL ACADEMY</p>
                   <p className="mt-1 text-sm font-bold">RBA × HBC WOLVES / CHIBA 2027</p>
                 </div>
               </div>
               <p className="mt-8 text-[12px] font-black tracking-[.2em] text-[#7c5733]">{ja ? "千葉県 神崎町（こうざきまち）｜発酵の里こうざき" : "KOZAKI, CHIBA, JAPAN / THE TOWN OF FERMENTATION"}</p>
               <h1 id="camp-title" className="mt-4 max-w-[790px] text-[clamp(2.2rem,7.5vw,5rem)] font-black leading-[1.15] tracking-[-.045em] break-words">
-                {ja ? <>神崎（こうざき）で、<span className="block text-[#28534b]">判断を育てる。</span></> : <>See the game.<span className="block text-[#28534b]">Make the choice.</span></>}
+                {ja ? <>神崎（こうざき）で、<span className="block text-[#3e3d3a]">判断を育てる。</span></> : <>See the game.<span className="block text-[#3e3d3a]">Make the choice.</span></>}
               </h1>
               <p className="mt-5 max-w-2xl text-lg font-bold leading-[1.75] sm:text-xl">
                 {ja ? "練習を、試合の力へ。見て、選んで、仲間とつながる2日間。" : "Two days of basketball learning in Kozaki: notice, decide and connect with teammates."}
               </p>
-              <div className="mt-8 border-y-2 border-[#24554e] py-5">
+              <div className="mt-8 border-y-2 border-[#3d3c39] py-5">
                 <p className="text-[clamp(1.55rem,5vw,3.35rem)] font-black tracking-[-.03em] tabular-nums">2027.03.27 — 03.28</p>
                 <p className="mt-3 text-sm font-semibold leading-7 sm:text-base">
                   {ja ? "土・日 ／ U12・U15 ／ 男女 ／ 他チーム所属選手も歓迎" : "Saturday & Sunday / U12 & U15 / Boys & girls / All clubs welcome"}
@@ -77,10 +77,10 @@ export function ChibaCamp2027({ locale }: { locale: Lang }) {
                 <p className="mt-1 text-sm leading-7">{ja ? "千葉県神崎町（こうざきまち）・会場詳細は申込／入金照合後に個別案内" : "Kozaki, Chiba. Exact venue shared privately after registration and payment verification."}</p>
               </div>
               <div className="mt-7 grid gap-3 sm:grid-cols-3">
-                <a href="#registration" className="inline-flex min-h-14 items-center justify-center rounded-md bg-[#24554e] px-5 py-3 text-base font-bold text-white shadow-sm transition hover:bg-[#163c36] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#24554e]">
+                <a href="#registration" className="inline-flex min-h-14 items-center justify-center rounded-md bg-[#3d3c39] px-5 py-3 text-base font-bold text-white shadow-sm transition hover:bg-[#292826] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3d3c39]">
                   {ja ? "参加申込はこちら →" : "Register →"}
                 </a>
-                <a href="#timetable" className="inline-flex min-h-14 items-center justify-center rounded-md border-2 border-[#24554e] px-5 py-3 text-base font-bold text-[#24554e] transition hover:bg-white">
+                <a href="#timetable" className="inline-flex min-h-14 items-center justify-center rounded-md border-2 border-[#3d3c39] px-5 py-3 text-base font-bold text-[#3d3c39] transition hover:bg-white">
                   {ja ? "時間割を見る ↓" : "Full schedule ↓"}
                 </a>
                 <a href="#payment" className="inline-flex min-h-14 items-center justify-center rounded-md border-2 border-[#ab8652] px-5 py-3 text-base font-bold text-[#624929] transition hover:bg-white">
@@ -88,47 +88,47 @@ export function ChibaCamp2027({ locale }: { locale: Lang }) {
                 </a>
               </div>
             </div>
-            <div className="relative min-h-[220px] overflow-hidden rounded-[24px] border border-[#c5b79e] bg-[#264f4c] p-7 text-[#f7f0df] sm:min-h-[340px] lg:min-h-[440px] lg:p-10" aria-hidden="true">
+            <div className="relative min-h-[220px] overflow-hidden rounded-[24px] border border-[#c9a86a] bg-[#3b3a37] p-7 text-[#f4ede2] sm:min-h-[340px] lg:min-h-[440px] lg:p-10" aria-hidden="true">
               <svg viewBox="0 0 430 360" className="absolute inset-0 h-full w-full" fill="none" preserveAspectRatio="xMidYMid slice">
-                <path d="M-35 58 C85 -4 142 133 265 67 S429 68 490 -8" stroke="#83a6a0" strokeWidth="2"/>
-                <path d="M-50 96 C72 29 145 168 273 100 S432 98 488 28" stroke="#83a6a0" strokeWidth="2"/>
-                <path d="M-50 134 C75 68 150 196 270 139 S440 139 488 70" stroke="#83a6a0" strokeWidth="2"/>
-                <path d="M-50 172 C75 106 160 242 270 180 S445 175 488 108" stroke="#83a6a0" strokeWidth="2"/>
-                <path d="M-50 210 C75 150 160 280 270 217 S435 212 488 151" stroke="#83a6a0" strokeWidth="2"/>
-                <circle cx="330" cy="275" r="112" stroke="#d7ba83" strokeWidth="2"/>
-                <circle cx="330" cy="275" r="83" stroke="#d7ba83" strokeWidth="1" strokeDasharray="7 11"/>
+                <path d="M-35 58 C85 -4 142 133 265 67 S429 68 490 -8" stroke="#a69983" strokeWidth="2"/>
+                <path d="M-50 96 C72 29 145 168 273 100 S432 98 488 28" stroke="#a69983" strokeWidth="2"/>
+                <path d="M-50 134 C75 68 150 196 270 139 S440 139 488 70" stroke="#a69983" strokeWidth="2"/>
+                <path d="M-50 172 C75 106 160 242 270 180 S445 175 488 108" stroke="#a69983" strokeWidth="2"/>
+                <path d="M-50 210 C75 150 160 280 270 217 S435 212 488 151" stroke="#a69983" strokeWidth="2"/>
+                <circle cx="330" cy="275" r="112" stroke="#c9a86a" strokeWidth="2"/>
+                <circle cx="330" cy="275" r="83" stroke="#c9a86a" strokeWidth="1" strokeDasharray="7 11"/>
               </svg>
               <div className="relative z-10 flex h-full min-h-[210px] flex-col justify-between sm:min-h-[295px] lg:min-h-[365px]">
-                <div className="text-[12px] font-bold tracking-[.22em] text-[#e9d4ae]">THE LAND / THE GAME</div>
+                <div className="text-[12px] font-bold tracking-[.22em] text-[#c9a86a]">THE LAND / THE GAME</div>
                 <div>
-                  <div className="text-5xl font-black tracking-[-.06em] sm:text-7xl">KOZAKI<span className="ml-1 text-[#dfbf83]">.</span></div>
+                  <div className="text-5xl font-black tracking-[-.06em] sm:text-7xl">KOZAKI<span className="ml-1 text-[#c9a86a]">.</span></div>
                   <div className="mt-4 max-w-[330px] text-sm font-medium leading-7 sm:text-base">{ja ? "利根川、豊かな土、発酵の文化。受け継がれてきた土地で、一つひとつの判断を学ぶ。" : "A place shaped by river, land and fermentation; a camp built around each player's next decision."}</div>
-                  <p className="mt-7 border-t border-[#acc0b5]/60 pt-4 text-[11px] tracking-[.18em] text-[#e9d4ae]">TONE RIVER / RICE / FERMENTATION</p>
+                  <p className="mt-7 border-t border-[#c0b8ac]/60 pt-4 text-[11px] tracking-[.18em] text-[#c9a86a]">TONE RIVER / RICE / FERMENTATION</p>
                 </div>
               </div>
             </div>
           </div>
         </section>
 
-        <section id="place" className="scroll-mt-20 border-b border-[#d7cbb8] bg-[#fffdf7] px-5 py-14 sm:py-20" aria-labelledby="place-title">
+        <section id="place" className="scroll-mt-20 border-b border-[#c9a86a] bg-[#fdfbf9] px-5 py-14 sm:py-20" aria-labelledby="place-title">
           <div className="mx-auto max-w-6xl">
             <p className="text-xs font-black tracking-[.2em] text-[#8b6839]">ABOUT KOZAKI / 発酵の里こうざき</p>
             <div className="mt-4 grid gap-6 lg:grid-cols-[.9fr_1.1fr] lg:gap-14">
-              <h2 id="place-title" className="text-[clamp(1.9rem,4.8vw,3.5rem)] font-black leading-tight tracking-[-.03em]">{ja ? <>この町で、<span className="block text-[#24554e]">バスケを学ぶ。</span></> : <>A different place.<span className="block text-[#24554e]">A fresh perspective.</span></>}</h2>
+              <h2 id="place-title" className="text-[clamp(1.9rem,4.8vw,3.5rem)] font-black leading-tight tracking-[-.03em]">{ja ? <>この町で、<span className="block text-[#3d3c39]">バスケを学ぶ。</span></> : <>A different place.<span className="block text-[#3d3c39]">A fresh perspective.</span></>}</h2>
               <div className="text-base leading-8">
                 <p>{ja ? "神崎町（こうざきまち）は、利根川の水運と、米・大豆を活かした醸造文化が息づく町。酒や味噌、醤油などの発酵食文化を、今も大切に受け継いでいます。" : "Kozaki is a small town shaped by the Tone River and an enduring tradition of brewing and fermentation using rice, soybeans and local water."}</p>
                 <p className="mt-3">{ja ? "慣れた練習環境を離れ、初めて出会う仲間とプレーする。子どもたちが新しい選択肢を見つける2日間を、ここでつくります。" : "Away from familiar routines, players meet new teammates and discover different options through game-based learning."}</p>
-                <a href={kozakiSource} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex min-h-11 items-center text-sm font-bold text-[#24554e] underline underline-offset-4">{ja ? "出典：神崎町役場 観光・移住情報 ↗" : "Source: Kozaki Town official visitor information ↗"}</a>
+                <a href={kozakiSource} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex min-h-11 items-center text-sm font-bold text-[#3d3c39] underline underline-offset-4">{ja ? "出典：神崎町役場 観光・移住情報 ↗" : "Source: Kozaki Town official visitor information ↗"}</a>
               </div>
             </div>
             <div className="mt-8 grid gap-3 md:grid-cols-3">
-              {stories.map(s=><article key={s.id} className="border-l-[3px] border-[#b89159] bg-[#f5f0e6] p-5 sm:p-6">
+              {stories.map(s=><article key={s.id} className="border-l-[3px] border-[#b89159] bg-[#c9a86a] p-5 sm:p-6">
                 <span className="text-xs font-black text-[#7d5f38]">{s.id} / KOZAKI</span>
                 <h3 className="mt-3 text-xl font-black">{ja?s.titleJa:s.titleEn}</h3>
                 <p className="mt-2 text-sm leading-7">{ja?s.textJa:s.textEn}</p>
               </article>)}
             </div>
-            <p className="mt-5 text-xs leading-6 text-[#5b5e56]">{ja ? "※地域紹介は町の公式資料に基づきます。神崎町の主催・後援・協賛を示すものではありません。" : "Local history is based on Kozaki Town's public sources. This does not imply municipal sponsorship, endorsement or co-hosting."}</p>
+            <p className="mt-5 text-xs leading-6 text-[#5b5956]">{ja ? "※地域紹介は町の公式資料に基づきます。神崎町の主催・後援・協賛を示すものではありません。" : "Local history is based on Kozaki Town's public sources. This does not imply municipal sponsorship, endorsement or co-hosting."}</p>
           </div>
         </section>
 
@@ -138,13 +138,13 @@ export function ChibaCamp2027({ locale }: { locale: Lang }) {
             <h2 id="learning-title" className="mt-4 text-[clamp(1.9rem,4.6vw,3.5rem)] font-black leading-tight">{ja ? "練習を、試合の力へ。" : "From practice to the game."}</h2>
             <p className="mt-3 max-w-3xl text-base leading-8">{ja ? "説明を聞くだけで終わらず、まずプレーする。そこで気づいたことを、もう一度ゲームで試します。" : "Players first experience the game, notice the problem and try again in a new situation."}</p>
             <div className="mt-7 grid gap-3 md:grid-cols-3">
-              {learning.map(item=><article className="border-t-[3px] border-[#28534b] bg-white p-6" key={item.num}>
+              {learning.map(item=><article className="border-t-[3px] border-[#3e3d3a] bg-white p-6" key={item.num}>
                 <p className="text-xs font-black tracking-[.15em] text-[#87633b]">{item.num}</p>
                 <h3 className="mt-5 text-xl font-black">{ja?item.titleJa:item.titleEn}</h3>
                 <p className="mt-3 text-sm leading-7">{ja?item.bodyJa:item.bodyEn}</p>
               </article>)}
             </div>
-            <div className="mt-5 rounded-md border border-[#d9cebc] bg-[#f0e9dd] px-5 py-5">
+            <div className="mt-5 rounded-md border border-[#c9a86a] bg-[#c9a86a] px-5 py-5">
               <h3 className="text-base font-black">{ja ? "成田空港から参加を検討している方へ" : "For families arriving through Narita Airport"}</h3>
               <p className="mt-2 text-sm leading-7">{ja ? "神崎町は成田から約20km圏にありますが、空港送迎や宿泊の手配はキャンプ参加費に含みません。移動・宿泊は保護者・引率者がご手配ください。" : "Kozaki is within roughly 20 km of the Narita area. Airport transfers, accommodation and travel arrangements are not included in the camp fee. Guardians should make their own arrangements."}</p>
             </div>
@@ -153,92 +153,92 @@ export function ChibaCamp2027({ locale }: { locale: Lang }) {
 
         <ChibaCamp2027Timetable locale={locale} />
 
-        <section id="payment" aria-labelledby="payment-title" className="scroll-mt-20 border-t border-[#d7cbb8] bg-[#fffdf7] px-5 py-14 sm:py-20">
+        <section id="payment" aria-labelledby="payment-title" className="scroll-mt-20 border-t border-[#c9a86a] bg-[#fdfbf9] px-5 py-14 sm:py-20">
           <div className="mx-auto max-w-6xl">
             <p className="text-xs font-black tracking-[.2em] text-[#8b6839]">FEES / PAYMENT</p>
             <h2 id="payment-title" className="mt-3 text-[clamp(2rem,4.7vw,3.5rem)] font-black">{ja ? "参加費と、含まれないもの" : "Clear prices. Camp training only."}</h2>
             <p className="mt-3 max-w-3xl text-base leading-8">{ja ? "選手1名の料金です。まず保護者用フォームで参加日を選び、その後、同じプランをStripeで1回だけ決済してください。" : "Prices are per player. First select dates in the international guardian form, then make one payment for the matching Stripe plan."}</p>
             <div className="mt-8 grid gap-4 lg:grid-cols-3">
-              {plans.map(p=><article key={p.id} className={"flex flex-col rounded-xl border-2 bg-[#f7f3eb] p-6 "+(p.id==="two"?"border-[#26554c] shadow-sm":"border-[#d5c9b4]")}>
+              {plans.map(p=><article key={p.id} className={"flex flex-col rounded-xl border-2 bg-[#c9a86a] p-6 "+(p.id==="two"?"border-[#3e3d3a] shadow-sm":"border-[#c9a86a]")}>
                 <p className="text-xs font-black tracking-[.13em] text-[#7a603f]">{p.id==="two"?"FULL CAMP / 2 DAYS":"DAY PASS / 1 DAY"}</p>
                 <h3 className="mt-3 text-lg font-bold">{ja ? p.dateJa : p.dateEn}</h3>
                 <p className="mt-4 text-[clamp(2.35rem,4vw,3.2rem)] font-black tracking-[-.04em] tabular-nums">{ja?"¥":"$"}{ja?p.priceJa:p.priceUsd}</p>
-                <p className="mt-1 text-xs font-medium text-[#565e54]">{ja?"税込／選手1名":"USD fixed total / per player"}</p>
-                {!ja&&<a href="#registration" className="mt-5 inline-flex min-h-12 items-center justify-center rounded-md bg-[#24554e] px-5 py-3 text-center text-sm font-bold text-white">Register first →</a>}
-                <details className="mt-4 rounded border border-[#d5c9b4] p-3" open={ja||undefined}><summary className="cursor-pointer py-2 text-sm font-bold">{ja?"申込済み・未決済の方":"Already applied and not yet paid?"}</summary><p className="mt-2 text-xs leading-6">{ja?"申込と同じプラン・メールで1回のみ決済してください。":"Use only the plan and guardian email from your submitted application. If unsure or already paid, do not pay again."}</p><a href={ja ? p.hrefJa : p.hrefUsd} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex min-h-12 w-full items-center justify-center rounded-md border-2 border-[#24554e] px-4 py-3 text-center text-sm font-bold text-[#24554e]">{ja ? "申込済みの方：この日程を決済 ↗" : "Pay this plan once ↗"}</a></details>
+                <p className="mt-1 text-xs font-medium text-[#5a5855]">{ja?"税込／選手1名":"USD fixed total / per player"}</p>
+                {!ja&&<a href="#registration" className="mt-5 inline-flex min-h-12 items-center justify-center rounded-md bg-[#3d3c39] px-5 py-3 text-center text-sm font-bold text-white">Register first →</a>}
+                <details className="mt-4 rounded border border-[#c9a86a] p-3" open={ja||undefined}><summary className="cursor-pointer py-2 text-sm font-bold">{ja?"申込済み・未決済の方":"Already applied and not yet paid?"}</summary><p className="mt-2 text-xs leading-6">{ja?"申込と同じプラン・メールで1回のみ決済してください。":"Use only the plan and guardian email from your submitted application. If unsure or already paid, do not pay again."}</p><a href={ja ? p.hrefJa : p.hrefUsd} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex min-h-12 w-full items-center justify-center rounded-md border-2 border-[#3d3c39] px-4 py-3 text-center text-sm font-bold text-[#3d3c39]">{ja ? "申込済みの方：この日程を決済 ↗" : "Pay this plan once ↗"}</a></details>
               </article>)}
             </div>
-            <div className="mt-7 grid gap-5 rounded-lg border border-[#d5c9b4] bg-[#f3eee4] p-5 sm:grid-cols-[1fr_auto] sm:items-center sm:p-7">
+            <div className="mt-7 grid gap-5 rounded-lg border border-[#c9a86a] bg-[#f3ede4] p-5 sm:grid-cols-[1fr_auto] sm:items-center sm:p-7">
               <div>
                 <strong className="text-base font-black">{ja ? "参加費に含まれないもの" : "Not included in the camp fee"}</strong>
                 <p className="mt-2 text-sm leading-7">{ja ? "昼食・飲料、宿泊、航空券、交通費、空港送迎、個人の旅行保険など。ご家庭で別途手配・精算してください。" : "Food and drinks, accommodation, airfares, local transport, airport transfers, visas and personal travel/medical insurance. Arrange and pay for these separately."}</p>
               </div>
-              <a href="#registration" className="inline-flex min-h-12 items-center justify-center rounded-md border-2 border-[#24554e] px-5 py-3 text-sm font-bold text-[#24554e] hover:bg-white">{ja?"申込の流れを確認 ↓":"See how to apply ↓"}</a>
+              <a href="#registration" className="inline-flex min-h-12 items-center justify-center rounded-md border-2 border-[#3d3c39] px-5 py-3 text-sm font-bold text-[#3d3c39] hover:bg-white">{ja?"申込の流れを確認 ↓":"See how to apply ↓"}</a>
             </div>
           </div>
         </section>
 
-        <section id="registration" aria-labelledby="register-title" className="scroll-mt-20 bg-[#264e48] px-5 py-14 text-white sm:py-20">
+        <section id="registration" aria-labelledby="register-title" className="scroll-mt-20 bg-[#3b3937] px-5 py-14 text-white sm:py-20">
           <div className="mx-auto max-w-6xl">
-            <p className="text-xs font-black tracking-[.2em] text-[#f0d09c]">HOW TO JOIN / 3 STEPS</p>
+            <p className="text-xs font-black tracking-[.2em] text-[#c9a86a]">HOW TO JOIN / 3 STEPS</p>
             <h2 id="register-title" className="mt-3 text-[clamp(2rem,4.7vw,3.5rem)] font-black leading-tight">{ja ? "参加するまでの、3つの手順。" : "Three simple steps to join."}</h2>
             <div className="mt-8 grid gap-3 md:grid-cols-3">
-              <article className="rounded-lg bg-[#f6f0e3] p-6 text-[#1c2925]">
+              <article className="rounded-lg bg-[#f5eee4] p-6 text-[#232220]">
                 <span className="text-xs font-black tracking-[.13em] text-[#7f6037]">STEP 01 / APPLICATION</span>
                 <h3 className="mt-4 text-xl font-black">{ja ? "保護者が申込" : "Guardian applies"}</h3>
                 <p className="mt-2 text-sm leading-7">{ja ? "選手1名につきフォーム1件。参加日、選手情報、保護者の連絡先を入力します。" : "One form per player. Enter dates, player details and guardian contact information."}</p>
               </article>
-              <article className="rounded-lg bg-[#f6f0e3] p-6 text-[#1c2925]">
+              <article className="rounded-lg bg-[#f5eee4] p-6 text-[#232220]">
                 <span className="text-xs font-black tracking-[.13em] text-[#7f6037]">STEP 02 / PAYMENT</span>
                 <h3 className="mt-4 text-xl font-black">{ja ? "同じ日程を決済" : "Pay for those dates"}</h3>
                 <p className="mt-2 text-sm leading-7">{ja ? "フォーム送信後、選択した日程のStripeリンクで1回だけ決済。同じ保護者メールを使用します。" : "After submitting, use the matching Stripe link once and the same guardian email."}</p>
               </article>
-              <article className="rounded-lg bg-[#f6f0e3] p-6 text-[#1c2925]">
+              <article className="rounded-lg bg-[#f5eee4] p-6 text-[#232220]">
                 <span className="text-xs font-black tracking-[.13em] text-[#7f6037]">STEP 03 / CONFIRMATION</span>
                 <h3 className="mt-4 text-xl font-black">{ja ? "RBAから個別案内" : "RBA confirms by email"}</h3>
                 <p className="mt-2 text-sm leading-7">{ja ? "RBAが申込と入金を照合後、参加確定・会場詳細・集合について保護者にメールします。" : "RBA checks both records, then privately emails confirmation, venue details and arrival instructions."}</p>
               </article>
             </div>
-            <div className="mt-8 rounded-xl border border-[#9bb6ad] bg-[#1c3e39] p-6 sm:p-8">
+            <div className="mt-8 rounded-xl border border-[#b6ac9b] bg-[#2d2c2a] p-6 sm:p-8">
               <h3 className="text-xl font-black">{ja ? "STEP 01：申込フォームはこちら" : "STEP 01: Start with the guardian form"}</h3>
-              <p className="mt-3 max-w-3xl text-sm leading-7 text-[#f2f6f2]">{ja ? "日本国内向けの円建て参加申込フォームです。海外からUSDで参加する方は、英語ページに切り替えてください。" : "This is the international USD registration form. For domestic JPY registration, switch to the Japanese page."}</p>
-              <a href={registration} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex min-h-14 w-full items-center justify-center rounded-md bg-[#f3d6a0] px-6 py-3 text-center text-base font-black text-[#283522] hover:bg-white sm:w-auto">{ja ? "保護者用申込フォームを開く ↗" : "OPEN INTERNATIONAL REGISTRATION ↗"}</a>
-              <p className="mt-3 text-xs leading-6 text-[#e5e7e1]">{ja ? "フォーム送信だけ、または決済だけでは参加確定になりません。二重決済にご注意ください。" : "Submission or payment alone does not confirm attendance. Please avoid duplicate payments."}</p>
+              <p className="mt-3 max-w-3xl text-sm leading-7 text-[#f6f4f2]">{ja ? "日本国内向けの円建て参加申込フォームです。海外からUSDで参加する方は、英語ページに切り替えてください。" : "This is the international USD registration form. For domestic JPY registration, switch to the Japanese page."}</p>
+              <a href={registration} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex min-h-14 w-full items-center justify-center rounded-md bg-[#c9a86a] px-6 py-3 text-center text-base font-black text-[#352e22] hover:bg-white sm:w-auto">{ja ? "保護者用申込フォームを開く ↗" : "OPEN INTERNATIONAL REGISTRATION ↗"}</a>
+              <p className="mt-3 text-xs leading-6 text-[#e7e5e1]">{ja ? "フォーム送信だけ、または決済だけでは参加確定になりません。二重決済にご注意ください。" : "Submission or payment alone does not confirm attendance. Please avoid duplicate payments."}</p>
             </div>
           </div>
         </section>
 
-        <section id="faq" aria-labelledby="faq-title" className="scroll-mt-20 border-b border-[#d7cbb8] bg-[#fffdf7] px-5 py-14 sm:py-20">
+        <section id="faq" aria-labelledby="faq-title" className="scroll-mt-20 border-b border-[#c9a86a] bg-[#fdfbf9] px-5 py-14 sm:py-20">
           <div className="mx-auto max-w-4xl">
             <p className="text-xs font-black tracking-[.2em] text-[#8b6839]">INFORMATION / FAQ</p>
             <h2 id="faq-title" className="mt-3 text-[clamp(1.8rem,4.5vw,3.3rem)] font-black">{ja ? "参加前のよくある質問" : "Before you join"}</h2>
-            <div className="mt-7 divide-y divide-[#d9cebc] border-y border-[#d9cebc]">
+            <div className="mt-7 divide-y divide-[#c9a86a] border-y border-[#c9a86a]">
               {faqs.map((f,i)=><details key={i} className="group py-1">
                 <summary className="flex cursor-pointer items-start justify-between gap-4 py-5 text-base font-bold leading-7 marker:hidden sm:text-lg">
-                  <span>{ja?f.jaQ:f.enQ}</span><span aria-hidden="true" className="shrink-0 text-[#6c765f] transition group-open:rotate-45">＋</span>
+                  <span>{ja?f.jaQ:f.enQ}</span><span aria-hidden="true" className="shrink-0 text-[#766d5f] transition group-open:rotate-45">＋</span>
                 </summary>
-                <p className="pb-5 pr-6 text-sm leading-8 text-[#444e47]">{ja?f.jaA:f.enA}</p>
+                <p className="pb-5 pr-6 text-sm leading-8 text-[#4a4846]">{ja?f.jaA:f.enA}</p>
               </details>)}
             </div>
             <p className="mt-6 text-sm leading-7">
               {ja ? "決済前に必ず" : "Please read the "}
-              <a href={cancellation} target="_blank" rel="noopener noreferrer" className="font-bold text-[#24554e] underline underline-offset-4">{ja?"キャンセル・返金規定 ↗":"cancellation and refund terms ↗"}</a>
+              <a href={cancellation} target="_blank" rel="noopener noreferrer" className="font-bold text-[#3d3c39] underline underline-offset-4">{ja?"キャンセル・返金規定 ↗":"cancellation and refund terms ↗"}</a>
               {ja?"をご確認ください。":". The policy is currently in Japanese; contact RBA for an explanation in English."}
             </p>
           </div>
         </section>
 
-        <footer className="bg-[#f1eadc] px-5 py-9">
+        <footer className="bg-[#c9a86a] px-5 py-9">
           <div className="mx-auto flex max-w-6xl flex-wrap items-end justify-between gap-5">
             <div>
               <p className="text-xs font-black tracking-[.18em] text-[#826039]">RIOT BASKETBALL ACADEMY / KOZAKI 2027</p>
               <p className="mt-2 font-bold">{ja?"神崎（こうざき）育成キャンプ 2027":"CHIBA / KOZAKI DEVELOPMENT CAMP 2027"}</p>
-              <a className="mt-2 inline-block text-sm font-medium text-[#24554e] underline" href="mailto:riot.training.base@gmail.com">riot.training.base@gmail.com</a>
+              <a className="mt-2 inline-block text-sm font-medium text-[#3d3c39] underline" href="mailto:riot.training.base@gmail.com">riot.training.base@gmail.com</a>
             </div>
             <div className="flex flex-wrap items-center gap-5 text-sm font-bold">
-              <Link href={ja?"/ja/camp":"/camp"} className="text-[#24554e] underline">{ja?"RBA CAMP一覧":"All RBA camps"}</Link>
-              <Link href={ja?"/events/chiba-development-camp-2027":"/ja/events/chiba-development-camp-2027"} className="text-[#24554e] underline">{ja?"English":"日本語"}</Link>
-              <a href="#top" className="text-[#24554e] underline">{ja?"ページの先頭へ":"Back to top"} ↑</a>
+              <Link href={ja?"/ja/camp":"/camp"} className="text-[#3d3c39] underline">{ja?"RBA CAMP一覧":"All RBA camps"}</Link>
+              <Link href={ja?"/events/chiba-development-camp-2027":"/ja/events/chiba-development-camp-2027"} className="text-[#3d3c39] underline">{ja?"English":"日本語"}</Link>
+              <a href="#top" className="text-[#3d3c39] underline">{ja?"ページの先頭へ":"Back to top"} ↑</a>
             </div>
           </div>
         </footer>

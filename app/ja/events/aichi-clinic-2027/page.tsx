@@ -17,9 +17,9 @@ export const dynamic="force-dynamic";
 export default async function Page(){
  const payable = isAichiEarlyCheckoutOpen() || await aichiRegistrationReady();
  const early=aichiFee("full")===event.fees.full.early;
- return <SiteFrame locale="ja"><main className="bg-[#F6F1E7] text-[#121110]">
+ return <SiteFrame locale="ja"><main className="bg-[#c9a86a] text-[#121110]">
   <LocationHeader {...locationVisuals.aichi}/>
-  <header className="bg-[#121110] text-[#F6F1E7] px-5 py-14 sm:py-20"><div className="mx-auto max-w-5xl">
+  <header className="bg-[#121110] text-[#c9a86a] px-5 py-14 sm:py-20"><div className="mx-auto max-w-5xl">
    <a className="text-sm font-bold underline" href="/ja/schedule">← 開催日程</a>
    <p className="mt-8 text-xs font-black tracking-widest">RBA / AICHI DEVELOPMENT CLINIC</p>
    <h1 className="mt-3 text-[clamp(2.5rem,7vw,5rem)] font-black leading-tight">技術を、<br/>試合で使える力へ。</h1>

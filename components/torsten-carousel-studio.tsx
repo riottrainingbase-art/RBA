@@ -25,34 +25,34 @@ function fit(c:CanvasRenderingContext2D,lines:string[],size:number,min:number,we
 function draw(slide:Slide,index:number,logo:HTMLImageElement|null){
  const cv=document.createElement("canvas");cv.width=1080;cv.height=1080;
  const c=cv.getContext("2d");if(!c)return cv;
- c.fillStyle="#fcfcfc";c.fillRect(0,0,1080,1080);
- c.strokeStyle="#ddd";c.lineWidth=2;c.strokeRect(35,35,1010,1010);
- c.beginPath();c.lineWidth=7;c.strokeStyle="#171717";c.arc(1051,42,281,0,Math.PI*2);c.stroke();
- c.beginPath();c.lineWidth=2;c.strokeStyle="#999";c.arc(1051,42,202,0,Math.PI*2);c.stroke();
- if(logo)c.drawImage(logo,70,61,75,115);else{c.fillStyle="#111";c.font="900 42px sans-serif";c.fillText("RBA",70,117);}
- c.fillStyle="#111";c.font='900 27px "Noto Sans JP",sans-serif';
+ c.fillStyle="#f5f2ea";c.fillRect(0,0,1080,1080);
+ c.strokeStyle="#e0ddd5";c.lineWidth=2;c.strokeRect(35,35,1010,1010);
+ c.beginPath();c.lineWidth=7;c.strokeStyle="#121110";c.arc(1051,42,281,0,Math.PI*2);c.stroke();
+ c.beginPath();c.lineWidth=2;c.strokeStyle="#9b9993";c.arc(1051,42,202,0,Math.PI*2);c.stroke();
+ if(logo)c.drawImage(logo,70,61,75,115);else{c.fillStyle="#121110";c.font="900 42px sans-serif";c.fillText("RBA",70,117);}
+ c.fillStyle="#121110";c.font='900 27px "Noto Sans JP",sans-serif';
  c.fillText("RIOT BASKETBALL",170,102);c.fillText("ACADEMY",170,137);
  c.font="900 29px sans-serif";c.fillText(String(index+1).padStart(2,"0")+" / 10",864,104);
  c.fillRect(70,209,936,5);
- c.fillStyle="#555";c.font="800 24px sans-serif";c.fillText(slide.theme+" / "+String(index+1).padStart(2,"0"),71,278);
+ c.fillStyle="#565451";c.font="800 24px sans-serif";c.fillText(slide.theme+" / "+String(index+1).padStart(2,"0"),71,278);
  const font=fit(c,slide.headline,index===7?74:82,46,900);
- c.fillStyle="#101010";c.font='900 '+font+'px "Noto Sans JP","Hiragino Kaku Gothic ProN",sans-serif';
+ c.fillStyle="#121110";c.font='900 '+font+'px "Noto Sans JP","Hiragino Kaku Gothic ProN",sans-serif';
  let y=slide.headline.length>=3?375:397;
  for(const line of slide.headline){c.fillText(line,68,y);y+=Math.round(font*1.46);}
  if(index===9){
    c.font='800 31px "Noto Sans JP",sans-serif';c.fillText(slide.body[0],74,723);
-   c.fillStyle="#e9e9e9";c.fillRect(68,745,935,67);
-   c.fillStyle="#111";c.font='700 29px "Noto Sans JP",sans-serif';c.fillText(slide.body[1],77,793);
-   c.fillStyle="#111";c.fillRect(68,824,935,70);c.fillStyle="#fff";
+   c.fillStyle="#ece9e1";c.fillRect(68,745,935,67);
+   c.fillStyle="#121110";c.font='700 29px "Noto Sans JP",sans-serif';c.fillText(slide.body[1],77,793);
+   c.fillStyle="#121110";c.fillRect(68,824,935,70);c.fillStyle="#fff";
    c.font='800 29px "Noto Sans JP",sans-serif';c.fillText(slide.body[2],79,872);
-   c.fillStyle="#111";c.font="700 23px sans-serif";c.fillText("PROFILE LINK → "+site,71,938);
+   c.fillStyle="#121110";c.font="700 23px sans-serif";c.fillText("PROFILE LINK → "+site,71,938);
  }else{
    const size=fit(c,slide.body,35,25,500);
-   c.fillStyle="#555";c.font='500 '+size+'px "Noto Sans JP","Hiragino Kaku Gothic ProN",sans-serif';
+   c.fillStyle="#565451";c.font='500 '+size+'px "Noto Sans JP","Hiragino Kaku Gothic ProN",sans-serif';
    let by=Math.max(y+28,slide.headline.length===3?795:734);
    for(const line of slide.body){c.fillText(line,74,by);by+=size*1.84;}
  }
- c.fillStyle="#111";c.fillRect(35,957,1010,88);
+ c.fillStyle="#121110";c.fillRect(35,957,1010,88);
  c.fillStyle="#fff";c.font="800 25px sans-serif";c.fillText("RBA / BETTER PLAYERS. BETTER TOMORROW.",74,1016);
  c.font="800 23px sans-serif";c.fillText(String(index+1).padStart(2,"0")+"—10",898,1015);
  return cv;
@@ -111,14 +111,14 @@ export function TorstenCarouselStudio(){
   download(zip(files),"RBA_Torsten_Vol2_Instagram_10slides_official_logo.zip");
  }finally{setBusy(false);}};
  const one=async(src:string,i:number)=>download(await(await fetch(src)).blob(),"RBA_Torsten_Vol2_"+String(i+1).padStart(2,"0")+".png");
- return <main className="min-h-screen bg-[#f4f4f2] px-4 py-12 text-[#141414] sm:px-8" lang="ja">
+ return <main className="min-h-screen bg-[#f5f2ea] px-4 py-12 text-[#121110] sm:px-8" lang="ja">
   <div className="mx-auto max-w-[1160px]">
   <a href="/ja/instagram" className="text-sm font-semibold underline underline-offset-4">← Instagram案内ページへ</a>
   <p className="mt-9 text-xs font-black tracking-[.16em] text-neutral-600">RBA / TORSTEN VOL.2 · CREATIVE STUDIO</p>
   <h1 className="mt-3 text-4xl font-black leading-tight sm:text-5xl">Instagram投稿素材<br/>正方形10枚・公式ロゴ入り</h1>
   <p className="mt-5 max-w-3xl text-sm leading-8 text-neutral-700">白黒・1080×1080px・日本語。10枚をZIPで一括保存するか、画像を個別保存できます。画像生成とダウンロード用のページであり、Instagramへの自動投稿は行いません。</p>
   <div className="mt-7 flex flex-wrap gap-3">
-  <button onClick={()=>void all()} disabled={!images.length||busy} className="min-h-12 bg-[#141414] px-5 py-3 text-sm font-bold text-white disabled:opacity-50">{busy?"ZIP作成中…":"公式ロゴ入り10枚をZIP保存 ↓"}</button>
+  <button onClick={()=>void all()} disabled={!images.length||busy} className="min-h-12 bg-[#121110] px-5 py-3 text-sm font-bold text-white disabled:opacity-50">{busy?"ZIP作成中…":"公式ロゴ入り10枚をZIP保存 ↓"}</button>
   <button onClick={()=>void navigator.clipboard.writeText(caption)} className="min-h-12 border border-neutral-400 bg-white px-5 py-3 text-sm font-bold">投稿文をコピー</button>
   <a href={mainLink} className="min-h-12 border border-neutral-400 bg-white px-5 py-3 text-sm font-bold">申込ページを確認 ↗</a>
   </div>

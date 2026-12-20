@@ -37,7 +37,7 @@ export default function Page() {
       <p className={styles.heroLead}>攻めて終わり。守って終わり。その先へ。<br/>攻守が変わった瞬間に、見て、選んで、動き出す。</p>
       <div className={styles.heroFacts}><strong>11.7<span> SAT</span> — 8<span> SUN</span></strong><p>宮城県志津川自然の家<br/>小学4年〜中学3年 ／ 宿泊・日帰りを選べます</p></div>
       <a className={styles.primary} href="#entry">{closed ? "開催・お問い合わせの案内を見る" : "このページから申し込む"} <span aria-hidden="true">↗</span></a>
-      <svg className={styles.coast} viewBox="0 0 1200 280" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 126 80 95 145 115 224 55 305 87 385 61 465 113 560 96 640 145 715 107 800 131 880 62 980 99 1070 50 1200 100V280H0Z" fill="#184b46"/><path d="M0 170Q160 125 320 180T640 180T960 180T1280 180V280H0Z" fill="#0b3542"/><path d="M0 211Q150 177 300 216T600 216T900 216T1200 216M0 249Q150 215 300 254T600 254T900 254T1200 254" stroke="#e6f0e9" strokeWidth="2" fill="none" opacity=".4"/></svg>
+      <svg className={styles.coast} viewBox="0 0 1200 280" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 126 80 95 145 115 224 55 305 87 385 61 465 113 560 96 640 145 715 107 800 131 880 62 980 99 1070 50 1200 100V280H0Z" fill="#32312f"/><path d="M0 170Q160 125 320 180T640 180T960 180T1280 180V280H0Z" fill="#272624"/><path d="M0 211Q150 177 300 216T600 216T900 216T1200 216M0 249Q150 215 300 254T600 254T900 254T1200 254" stroke="#f0ece6" strokeWidth="2" fill="none" opacity=".4"/></svg>
     </section>
     <div className={styles.ribbon}><span>SHIZUGAWA</span><strong>いつもの自分に、新しい選択肢を。</strong><span>COURT / LEARNING / STAY</span></div>
     <LocationHeader {...locationVisuals.shizugawa}/>

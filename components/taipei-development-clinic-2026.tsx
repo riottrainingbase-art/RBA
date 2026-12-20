@@ -68,56 +68,56 @@ const line="https://hbl.tw/line?utm_source=spartans_site&utm_medium=web&utm_cont
 const SPARTANS_EMAIL="hi@spartans.com.tw";
 export function TaipeiClinic2026({locale}:{locale:Lang}) {
  const t=c[locale], langIndex=locale==="ja"?0:locale==="en"?1:2;
- return <SiteFrame locale={locale}><main className="bg-[#f7f4ee] text-[#182e2b]">
+ return <SiteFrame locale={locale}><main className="bg-[#f7f4ee] text-[#232221]">
   <header className="bg-white px-5 py-5"><div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4">
     <div className="flex items-center gap-3"><Image src="/rba-logo-original.jpg" width={52} height={70} alt="Riot Basketball Academy official logo" className="h-[62px] w-[48px] object-contain"/><span className="text-sm font-black leading-5">RIOT BASKETBALL ACADEMY<br/>× SPARTANS TAIPEI</span></div>
-    <nav aria-label="Languages" className="flex flex-wrap gap-2">{localeRoutes.map(a=><Link key={a.locale} href={a.href} aria-current={a.locale===locale?"page":undefined} className={"rounded-lg border px-3 py-2 text-xs font-bold "+(a.locale===locale?"bg-[#28584d] text-white":"bg-white text-[#28584d]")}>{a.name}</Link>)}</nav>
+    <nav aria-label="Languages" className="flex flex-wrap gap-2">{localeRoutes.map(a=><Link key={a.locale} href={a.href} aria-current={a.locale===locale?"page":undefined} className={"rounded-lg border px-3 py-2 text-xs font-bold "+(a.locale===locale?"bg-[#413f3d] text-white":"bg-white text-[#413f3d]")}>{a.name}</Link>)}</nav>
   </div></header>
 
-  <section className="bg-[#dfe9e3] px-5 py-14 sm:py-20"><div className="mx-auto max-w-6xl">
-    <p className="text-xs font-black tracking-[.17em] text-[#365646]">JAPAN × TAIWAN / RBA × SPARTANS</p>
+  <section className="bg-[#e9e5df] px-5 py-14 sm:py-20"><div className="mx-auto max-w-6xl">
+    <p className="text-xs font-black tracking-[.17em] text-[#564a36]">JAPAN × TAIWAN / RBA × SPARTANS</p>
     <h1 className="mt-3 text-[clamp(2.3rem,5.2vw,4.8rem)] font-black leading-[1.14]">{t.title}</h1>
     <p className="mt-4 max-w-3xl text-lg font-semibold leading-8 sm:text-2xl">{t.subtitle}</p>
     <p className="mt-5 border-l-4 border-[#b68b4b] bg-white px-5 py-4 text-base font-black">{t.zone}</p>
-    <div className="mt-6 flex flex-wrap gap-3"><a href="#sessions" className="inline-flex min-h-12 items-center rounded-lg bg-[#28584d] px-5 py-3 text-sm font-bold text-white">{t.timetable} ↓</a><a href="#contact" className="inline-flex min-h-12 items-center rounded-lg border-2 border-[#28584d] bg-white px-5 py-3 text-sm font-bold">{t.contact} ↓</a></div>
+    <div className="mt-6 flex flex-wrap gap-3"><a href="#sessions" className="inline-flex min-h-12 items-center rounded-lg bg-[#413f3d] px-5 py-3 text-sm font-bold text-white">{t.timetable} ↓</a><a href="#contact" className="inline-flex min-h-12 items-center rounded-lg border-2 border-[#413f3d] bg-white px-5 py-3 text-sm font-bold">{t.contact} ↓</a></div>
   </div></section>
 
   <section id="sessions" className="scroll-mt-5 px-5 py-14 sm:py-20"><div className="mx-auto max-w-6xl">
     <p className="text-xs font-black tracking-[.15em] text-[#76502c]">DECEMBER 11–13, 2026 / TAIPEI</p><h2 className="mt-3 text-3xl font-black sm:text-4xl">{t.timetable}</h2>
-    <div className="mt-6 rounded-xl border-l-4 border-[#28584d] bg-[#e4f0e8] p-5"><h3 className="text-lg font-black">{t.status}</h3><p className="mt-2 text-sm leading-7">{t.statusText}</p></div>
-    <div className="mt-6 grid gap-4 lg:grid-cols-3">{sessionData.map(s=><article key={s.date} className="flex flex-col rounded-xl border border-[#ccd9d0] bg-white p-6">
+    <div className="mt-6 rounded-xl border-l-4 border-[#413f3d] bg-[#f0ebe4] p-5"><h3 className="text-lg font-black">{t.status}</h3><p className="mt-2 text-sm leading-7">{t.statusText}</p></div>
+    <div className="mt-6 grid gap-4 lg:grid-cols-3">{sessionData.map(s=><article key={s.date} className="flex flex-col rounded-xl border border-[#d9d4cc] bg-white p-6">
       <p className="text-xs font-black tracking-widest text-[#8a683f]">2026 / DEC {s.day} / {s.weekday[langIndex]}</p>
-      <div className="mt-3 flex items-end gap-4"><strong className="text-6xl font-black text-[#28584d]">{s.day}</strong><div><h3 className="text-2xl font-black">{s.area[langIndex]}</h3><p className="text-lg font-bold tabular-nums">{s.hour}</p></div></div>
-      <p className="mt-4 font-bold">{s.venue}</p><p className={s.soldOut?"mt-2 font-black text-[#9a3428]":"mt-2 font-black text-[#28584d]"}>{s.soldOut?t.soldOut:t.open}</p>{s.capacity!==null?<p className="mt-1 text-sm">{t.capacityLabel}: {s.capacity}</p>:null}
-      <a href={s.map} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex min-h-12 items-center justify-center rounded-lg border-2 border-[#28584d] px-4 py-3 text-sm font-bold text-[#28584d]">{t.maps}</a>
+      <div className="mt-3 flex items-end gap-4"><strong className="text-6xl font-black text-[#413f3d]">{s.day}</strong><div><h3 className="text-2xl font-black">{s.area[langIndex]}</h3><p className="text-lg font-bold tabular-nums">{s.hour}</p></div></div>
+      <p className="mt-4 font-bold">{s.venue}</p><p className={s.soldOut?"mt-2 font-black text-[#9a4a28]":"mt-2 font-black text-[#413f3d]"}>{s.soldOut?t.soldOut:t.open}</p>{s.capacity!==null?<p className="mt-1 text-sm">{t.capacityLabel}: {s.capacity}</p>:null}
+      <a href={s.map} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex min-h-12 items-center justify-center rounded-lg border-2 border-[#413f3d] px-4 py-3 text-sm font-bold text-[#413f3d]">{t.maps}</a>
     </article>)}</div>
-    <p className="mt-5 text-xs leading-6 text-[#566861]">{t.notice}</p>
+    <p className="mt-5 text-xs leading-6 text-[#605e5b]">{t.notice}</p>
   </div></section>
 
-  <section className="bg-[#fffefa] px-5 py-14"><div className="mx-auto max-w-6xl">
+  <section className="bg-[#fefdfb] px-5 py-14"><div className="mx-auto max-w-6xl">
     <h2 className="text-3xl font-black">{t.learning}</h2><p className="mt-3 max-w-3xl text-sm leading-7">{t.learningLead}</p>
     <div className="mt-6 grid gap-3 md:grid-cols-3">{t.pillars.map((p,i)=><article key={p[0]} className="border-t-4 border-[#bd9b62] bg-[#f7f4ee] p-5"><span className="text-xs font-black text-[#76502c]">0{i+1}</span><h3 className="mt-3 text-xl font-black">{p[0]}</h3><p className="mt-2 text-sm leading-7">{p[1]}</p></article>)}</div>
   </div></section>
 
   <section id="registration" className="scroll-mt-5 px-5 py-14"><div className="mx-auto max-w-6xl">
     <h2 className="text-3xl font-black">{t.start}</h2><p className="mt-3 max-w-3xl text-sm leading-7">{t.intro}</p>
-    <div className="mt-6 grid gap-4 md:grid-cols-3">{[t.first,t.second,t.third].map((item,i)=><div key={i} className="rounded-xl border border-[#cdd9d1] bg-white p-6"><p className="text-xs font-black text-[#76502c]">STEP 0{i+1}</p><p className="mt-3 text-base font-bold leading-7">{item}</p></div>)}</div>
-    <div className="mt-6 rounded-xl border-l-4 border-[#af854c] bg-[#f2e8d8] p-6">
+    <div className="mt-6 grid gap-4 md:grid-cols-3">{[t.first,t.second,t.third].map((item,i)=><div key={i} className="rounded-xl border border-[#d9d4cd] bg-white p-6"><p className="text-xs font-black text-[#76502c]">STEP 0{i+1}</p><p className="mt-3 text-base font-bold leading-7">{item}</p></div>)}</div>
+    <div className="mt-6 rounded-xl border-l-4 border-[#af854c] bg-[#c9a86a] p-6">
       <strong className="text-lg">{t.payment}</strong><p className="mt-2 text-sm leading-7">{t.paymentNote}</p>
-      <a href="https://spartans.tw/ma" target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex text-sm font-bold text-[#28584d] underline">{t.generalPayment}</a>
+      <a href="https://spartans.tw/ma" target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex text-sm font-bold text-[#413f3d] underline">{t.generalPayment}</a>
     </div>
   </div></section>
 
-  <section id="contact" className="scroll-mt-5 bg-[#dce9e3] px-5 py-14 sm:py-20"><div className="mx-auto max-w-6xl">
+  <section id="contact" className="scroll-mt-5 bg-[#e9e4dc] px-5 py-14 sm:py-20"><div className="mx-auto max-w-6xl">
     <h2 className="text-3xl font-black">{t.contact}</h2><div className="mt-6 grid gap-5 lg:grid-cols-[1.5fr_1fr]">
      <TaipeiClinicInquiryForm locale={locale}/>
      <aside className="rounded-xl bg-white p-6"><h3 className="text-xl font-black">SPARTANS / Taipei Sports Academy</h3>
-      <a href={line} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex min-h-12 rounded-lg bg-[#28584d] px-5 py-3 text-sm font-bold text-white">{t.line}</a>
-      <p className="mt-4"><a href={"mailto:"+SPARTANS_EMAIL} className="text-sm font-bold text-[#28584d] underline">{SPARTANS_EMAIL}</a></p>
-      <a href="https://www.spartans.com.tw/" target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex text-sm font-bold text-[#28584d] underline">SPARTANS OFFICIAL SITE ↗</a>
-      <p className="mt-5 border-t border-[#d7e1db] pt-4 text-sm leading-7">{t.before}</p>
+      <a href={line} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex min-h-12 rounded-lg bg-[#413f3d] px-5 py-3 text-sm font-bold text-white">{t.line}</a>
+      <p className="mt-4"><a href={"mailto:"+SPARTANS_EMAIL} className="text-sm font-bold text-[#413f3d] underline">{SPARTANS_EMAIL}</a></p>
+      <a href="https://www.spartans.com.tw/" target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex text-sm font-bold text-[#413f3d] underline">SPARTANS OFFICIAL SITE ↗</a>
+      <p className="mt-5 border-t border-[#e1ddd7] pt-4 text-sm leading-7">{t.before}</p>
      </aside></div>
-     <p className="mt-7 text-sm font-bold"><Link href={locale==="en"?"/taiwan":"/"+locale+"/taiwan"} className="text-[#28584d] underline">{t.back} ↗</Link></p>
+     <p className="mt-7 text-sm font-bold"><Link href={locale==="en"?"/taiwan":"/"+locale+"/taiwan"} className="text-[#413f3d] underline">{t.back} ↗</Link></p>
   </div></section>
  </main></SiteFrame>;
 }

@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function ClinicSharePage() {
   return <SiteFrame locale="ja" languagePage="events/torsten-loibl-online-clinic">
-    <section className="section-pad" style={{background:"#f5f4f0"}}>
+    <section className="section-pad" style={{background:"#f5f3f0"}}>
       <a className="back-link" href={clinicPath}>← 講習の詳細へ</a>
       <p className="section-index" style={{marginTop:30}}>チーム・指導者仲間への紹介</p>
       <h1 style={{fontSize:"clamp(32px,5vw,60px)",lineHeight:1.3,margin:"22px 0"}}>必要な人へ、<br/>そのまま届けられる案内文。</h1>

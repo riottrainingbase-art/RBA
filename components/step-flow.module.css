@@ -73,7 +73,7 @@
   margin-top: 7px;
   font-size: 12.5px;
   line-height: 1.75;
-  color: #55534c;
+  color: #51504d;
 }
 
 /* ---- dark tone (on #121110 sections) ---- */
@@ -91,7 +91,7 @@
 }
 
 .dark .body {
-  color: #c9c5b8;
+  color: #c9c2b8;
 }
 
 /* ---- narrow: the line turns vertical ---- */

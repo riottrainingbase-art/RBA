@@ -40,7 +40,7 @@ export function JapanLocationsMap() {
       <p className={styles.lead}>仙台を拠点に、各地でクリニックとキャンプを開いています。地図は概略図です。</p>
       <figure className={styles.figure}>
         <svg className={styles.map} viewBox="0 0 1000 1000" role="img" aria-label="RBAの活動地を示す日本地図（仙台・志津川・愛知・神戸・福岡・佐賀・沖縄糸満）">
-          <g fill="#e9e1cd" stroke="#b39a62" strokeWidth="1.1" strokeLinejoin="round">
+          <g fill="#e9decd" stroke="#b39a62" strokeWidth="1.1" strokeLinejoin="round">
             {japanMapPaths.map((d, i) => (
               <path key={i} d={d} />
             ))}

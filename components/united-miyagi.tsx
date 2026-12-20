@@ -37,7 +37,7 @@ export function MiyagiUnitedProgramme({shizugawaPayable=false,now=new Date()}:{s
           <p><strong>{early?"募集定員30名｜早割29,800円・通常33,000円（税込）":"募集定員30名｜参加費33,000円（税込）"}</strong></p>
           <p>{early?"早割は12月6日（日）23:59までのお支払いが対象です。":"早割は終了しました。期限前に成立した既存の合意・お支払いには当初条件を適用し、再決済を求めません。"}宿泊・4食・指導・施設利用・運営費を含む計画です。交通費・日曜夕食は別途です。</p>
           <p className={styles.notice}>施設側の了承を得ています（主催者確認）。具体的な実技会場・集合解散・宿泊の詳細は参加者へ個別にご案内します。{shizugawaPayable?"保護者・選手情報の入力と事前決済をStripeでまとめて行えます。":"新規受付は終了しました。"} 主催者都合の中止・受入不可・最終確定前の辞退・最終条件に同意できない場合は、既存条件に従い全額返金します。</p>
-          <p><a href="/brochures/shizugawa-2027.pdf" style={{color:"#174e73",textDecoration:"underline",fontWeight:700}}>参考パンフレット（旧会場案を含む）｜最新条件は本ページを優先</a></p>
+          <p><a href="/brochures/shizugawa-2027.pdf" style={{color:"#464442",textDecoration:"underline",fontWeight:700}}>参考パンフレット（旧会場案を含む）｜最新条件は本ページを優先</a></p>
           <details><summary>海外からのアクセス・旅費の目安</summary><p>台北・高雄・ソウル・香港から仙台へ。空港から鉄道で仙台駅、高速バスで志津川へ移動し、会場までは現地車両を利用します。団体送迎は別途見積です。</p><p>2月5日来日・8日帰国の場合、選手1人123,800〜238,800円の試算です。早割参加費、往復航空券、荷物、両国の陸路、追加2泊、食事、保険・通信・予備費を含みます。航空運賃・空席は未確定で、引率者旅費は別です。会場・移動条件の最終案内前に返金不可の航空券を購入しないでください。人数・学年・引率者数をご相談ください。</p></details>
           <a className={styles.button} href={shizugawaApply}>志津川｜{shizugawaPayable?"申込・決済":"受付状況"} →</a>
         </div>

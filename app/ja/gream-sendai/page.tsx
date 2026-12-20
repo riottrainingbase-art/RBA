@@ -4,15 +4,16 @@ import { ShizugawaCampReport } from "@/components/shizugawa-camp-report";
 import { GreamBrandHeading } from "@/components/gream-brand-heading";
 import { SiteFrame } from "@/components/site-frame";
 import { CorporateSupportStrip } from "@/components/corporate-support-strip";
+import { PhotoBand } from "@/components/photo-band";
 
 const formUrl = "https://form.jotform.com/263082418714053";
 const girlsUrl = "https://form.jotform.com/263083176331050";
 const coachUrl = "https://form.jotform.com/263083569407060";
 const pageUrl = "https://riotbasketballacademy.com/ja/gream-sendai";
-const ink = "#131619";
-const muted = "#515b60";
-const border = "#d8dcdd";
-const panel = "#f4f5f3";
+const ink = "#121110";
+const muted = "#595855";
+const border = "#dddad3";
+const panel = "#f5f2ea";
 
 export const metadata: Metadata = {
   title: "仙台市太白区のU15クラブ｜GREAM仙台 メンバー募集",
@@ -72,23 +73,23 @@ const button = { display: "inline-flex", alignItems: "center", justifyContent: "
 export default function GreamSendaiPage() {
   return <SiteFrame locale="ja">
     <main id="main-content" lang="ja" style={{ background: "#fff", color: ink }}>
-      <section style={{ padding: "clamp(32px,5vw,64px) max(20px,6vw) 40px", background: ink, color: "#fff", borderBottom: "6px solid #d6dadd" }}>
+      <section style={{ padding: "clamp(32px,5vw,64px) max(20px,6vw) 40px", background: ink, color: "#fff", borderBottom: "6px solid #dcd9d2" }}>
         <div style={{ maxWidth: 1200, margin: "0 auto" }}>
-          <p style={{ margin: "0 0 18px", fontSize: 12, fontWeight: 800, letterSpacing: 3, color: "#c5cacf" }}>RIOT BASKETBALL ACADEMY / SENDAI · TAIHAKU / U15 BOYS CLUB</p>
+          <p style={{ margin: "0 0 18px", fontSize: 12, fontWeight: 800, letterSpacing: 3, color: "#cccac3" }}>RIOT BASKETBALL ACADEMY / SENDAI · TAIHAKU / U15 BOYS CLUB</p>
           <GreamBrandHeading team="GREAM SENDAI" />
           <h2 style={{ fontSize: "clamp(24px,3.6vw,47px)", lineHeight: 1.25, fontWeight: 900, margin: "0 0 20px" }}>仙台・太白区で、<br/>一緒にバスケを楽しもう。</h2>
-          <p style={{ maxWidth: 800, lineHeight: 1.9, fontSize: "clamp(16px,1.7vw,19px)", color: "#d5dbdf", margin: "0 0 30px" }}>GREAM仙台は、2026年に生まれたU15男子のバスケットボールクラブです。活動の中心は仙台市太白区。現在は中学2・3年生がいない、まだ新しいチームです。まずは仲間とバスケを楽しむこと。そこから一緒に、できることを増やしていきましょう。</p>
+          <p style={{ maxWidth: 800, lineHeight: 1.9, fontSize: "clamp(16px,1.7vw,19px)", color: "#dfdbd5", margin: "0 0 30px" }}>GREAM仙台は、2026年に生まれたU15男子のバスケットボールクラブです。活動の中心は仙台市太白区。現在は中学2・3年生がいない、まだ新しいチームです。まずは仲間とバスケを楽しむこと。そこから一緒に、できることを増やしていきましょう。</p>
           <div style={{ display: "flex", gap: 12, flexWrap: "wrap", alignItems: "center" }}>
             <a href="/ja/gream-sendai/monthly-trial" data-growth-id="gream-sendai-hero-trial" style={{ ...button, background: "#fff", color: ink }}>体験練習の詳細・希望登録 →</a>
-            <a href={formUrl} target="_blank" rel="noopener noreferrer" data-growth-id="gream-sendai-club-hero-intake" style={{ ...button, border: "1px solid #727c82", background: "transparent" }}>入団・参加相談をする ↗</a>
-            <a href="#annual-plan-2027" style={{ ...button, border: "1px solid #727c82", background: "transparent" }}>年間計画・遠征費を見る ↓</a>
-            <a href="#programme" style={{ ...button, border: "1px solid #727c82", background: "transparent" }}>活動内容を詳しく見る ↓</a>
+            <a href={formUrl} target="_blank" rel="noopener noreferrer" data-growth-id="gream-sendai-club-hero-intake" style={{ ...button, border: "1px solid #7b7975", background: "transparent" }}>入団・参加相談をする ↗</a>
+            <a href="#annual-plan-2027" style={{ ...button, border: "1px solid #7b7975", background: "transparent" }}>年間計画・遠征費を見る ↓</a>
+            <a href="#programme" style={{ ...button, border: "1px solid #7b7975", background: "transparent" }}>活動内容を詳しく見る ↓</a>
           </div>
-          <p style={{ margin: "22px 0 0", fontSize: 13, color: "#b9c1c5", lineHeight: 1.8 }}>参加相談は無料です。練習会場は確保しており、練習日や集合場所などの詳細は個別にご案内します。相談だけで入団や支払いは発生しません。</p>
+          <p style={{ margin: "22px 0 0", fontSize: 13, color: "#c1bfb8", lineHeight: 1.8 }}>参加相談は無料です。練習会場は確保しており、練習日や集合場所などの詳細は個別にご案内します。相談だけで入団や支払いは発生しません。</p>
         </div>
       </section>
 
-      <section aria-labelledby="monthly-trial-cta" style={{background:"#f1f3f2",borderBottom:"1px solid #d8dcdd",padding:"38px max(20px,6vw)"}}>
+      <section aria-labelledby="monthly-trial-cta" style={{background:"#f5f2ea",borderBottom:"1px solid #dddad3",padding:"38px max(20px,6vw)"}}>
         <div style={{maxWidth:1200,margin:"auto",display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(280px,1fr))",gap:"18px 34px",alignItems:"center"}}>
           <div>
             <p style={{fontSize:12,letterSpacing:2.5,color:muted,fontWeight:900,margin:"0 0 9px"}}>MONTHLY THURSDAY TRIAL / PLANNING</p>
@@ -98,9 +99,10 @@ export default function GreamSendaiPage() {
           <div><a href="/ja/gream-sendai/monthly-trial" data-growth-id="gream-monthly-trial-intake" style={button}>毎月木曜日の体験希望を登録する →</a></div>
         </div>
       </section>
+      <PhotoBand src="/photos/clinic-players.jpg" alt="RBAのクリニックに参加した選手たちの集合写真" width={1280} height={853} en="ON THE COURT" ja="仙台の育成現場から"/>
       <GreamAnnualPlan team="sendai" />
       <ShizugawaCampReport team="sendai" />
-      <section aria-labelledby="u12-pathway-cta" style={{background:"#fff",borderBottom:"1px solid #d8dcdd",padding:"40px max(20px,6vw)"}}>
+      <section aria-labelledby="u12-pathway-cta" style={{background:"#fff",borderBottom:"1px solid #dddad3",padding:"40px max(20px,6vw)"}}>
         <div style={{maxWidth:1200,margin:"auto",display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(280px,1fr))",alignItems:"center",gap:"20px 40px"}}>
           <div>
             <p style={{fontSize:12,letterSpacing:2.7,fontWeight:900,color:muted,margin:"0 0 10px"}}>2027 / U12 → U15 PATHWAY</p>
@@ -112,7 +114,7 @@ export default function GreamSendaiPage() {
           </div>
         </div>
       </section>
-      <section style={{ background: "#e9ebea", borderBottom: "1px solid "+border, padding: "25px max(20px,6vw)" }}>
+      <section style={{ background: "#edeae2", borderBottom: "1px solid "+border, padding: "25px max(20px,6vw)" }}>
         <div style={{ maxWidth: 1200, margin: "0 auto", display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(230px,1fr))", gap: 22 }}>
           {[
             ["カテゴリー", "U15男子クラブ"],
@@ -123,7 +125,7 @@ export default function GreamSendaiPage() {
         </div>
       </section>
 
-      <section style={{ padding: "36px max(20px,6vw)", background: "#f5f5f3", borderBottom: "1px solid #d8dcdd" }}>
+      <section style={{ padding: "36px max(20px,6vw)", background: "#f5f2ea", borderBottom: "1px solid #dddad3" }}>
         <div style={{ maxWidth: 1200, margin: "0 auto", display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(250px,1fr))", gap: 18, alignItems: "center" }}>
           <div><p style={{ letterSpacing: 3, fontSize: 12, fontWeight: 900, color: muted }}>2026 FIRST SEASON</p><h2 style={{ fontSize: "clamp(28px,4vw,44px)", lineHeight: 1.15, margin: "6px 0 14px" }}>新しいチームを、<br/>一緒に育てていこう。</h2></div>
           <div style={{ fontSize: 16, lineHeight: 1.9, color: muted }}>
@@ -138,7 +140,7 @@ export default function GreamSendaiPage() {
           <p style={{ letterSpacing: 3, fontSize: 12, fontWeight: 900, color: muted }}>OUR DEVELOPMENT PHILOSOPHY</p>
           <h2 style={{ fontSize: "clamp(33px,5vw,64px)", lineHeight: 1.04, letterSpacing: "-.04em", margin: "12px 0 20px" }}>まず、バスケを楽しむ。<br/>その先に、成長と挑戦がある。</h2>
           <p style={{ fontSize: 18, lineHeight: 1.95, color: muted, maxWidth: 850, margin: "0 0 34px" }}>上手な選手だけが楽しめるチームにはしたくありません。初めてできたプレーを喜んだり、失敗した仲間に声をかけたり。練習も試合も、みんなでバスケットボールを楽しみたいと考えています。勝つことも大切にしながら、一人ひとりが成長できる環境をつくります。</p>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(230px,1fr))", gap: 1, background: "#bec4c4" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(230px,1fr))", gap: 1, background: "#c3c1ba" }}>
             {pillars.map(p=><article key={p.num} style={{ background: panel, padding: "28px 24px" }}>
               <span style={{ fontSize: 12, fontWeight: 800, color: muted }}>{p.num} / {p.en}</span>
               <h3 style={{ fontSize: 32, margin: "22px 0 12px", letterSpacing: "-.04em" }}>{p.title}</h3>
@@ -150,7 +152,7 @@ export default function GreamSendaiPage() {
 
       <section style={{ padding: "76px max(20px,6vw)", background: ink, color: "#fff" }}>
         <div style={{ maxWidth: 1200, margin: "0 auto" }}>
-          <p style={{ letterSpacing: 3, fontSize: 12, fontWeight: 800, color: "#bcc5c8" }}>TRAIN / PLAY / ASSESS / ADJUST / CHALLENGE</p>
+          <p style={{ letterSpacing: 3, fontSize: 12, fontWeight: 800, color: "#c4c2bb" }}>TRAIN / PLAY / ASSESS / ADJUST / CHALLENGE</p>
           <h2 style={{ fontSize: "clamp(32px,5vw,61px)", margin: "12px 0 30px", lineHeight: 1.04 }}>クラブ活動だから、<br/>経験を積み重ねられる。</h2>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(230px,1fr))", gap: 13 }}>
             {[
@@ -158,7 +160,7 @@ export default function GreamSendaiPage() {
               ["成長期に合う身体づくり", "減速・着地・方向転換、負荷と回復を考慮したS&Cで、無理なく競技を続ける土台をつくる。"],
               ["試合と交流", "対外試合や交流、合宿を成長の機会にします。実施日や参加条件は決まり次第お知らせします。"],
               ["振り返りと個人課題", "プレーの選択を観察し、良かった場面と改善する場面を次回の練習につなげる。"]
-            ].map(([title,description])=><article key={title} style={{ padding: 24, border: "1px solid #465057" }}><h3 style={{ fontSize: 23, margin: "0 0 13px" }}>{title}</h3><p style={{ lineHeight: 1.85, color: "#c4ced2", margin: 0 }}>{description}</p></article>)}
+            ].map(([title,description])=><article key={title} style={{ padding: 24, border: "1px solid #575046" }}><h3 style={{ fontSize: 23, margin: "0 0 13px" }}>{title}</h3><p style={{ lineHeight: 1.85, color: "#d2cdc4", margin: 0 }}>{description}</p></article>)}
           </div>
         </div>
       </section>
@@ -175,7 +177,7 @@ export default function GreamSendaiPage() {
               <p style={{ color: muted, fontSize: 14, lineHeight: 1.8, margin: 0 }}>{description}</p>
             </article>)}
           </div>
-          <div style={{ marginTop: 20, borderLeft: "4px solid "+ink, background: "#f2f3f2", padding: 20, lineHeight: 1.85, color: muted }}>
+          <div style={{ marginTop: 20, borderLeft: "4px solid "+ink, background: "#f5f2ea", padding: 20, lineHeight: 1.85, color: muted }}>
             2026年にスタートしたチームで、現在は中学2・3年生が在籍していません。これから加わる仲間も歓迎します。選手の氏名や学校などの個人情報は掲載していません。志津川育成キャンプの様子は、このページの開催レポートで紹介しています。
           </div>
         </div>
@@ -221,35 +223,35 @@ export default function GreamSendaiPage() {
         </div>
       </section>
 
-      <section id="2027-fees" aria-labelledby="gream-fee-review-heading" style={{ padding: "55px max(20px,6vw)", background: "#f0f1ef", borderTop: "1px solid #d8dcdd", borderBottom: "1px solid #d8dcdd" }}>
+      <section id="2027-fees" aria-labelledby="gream-fee-review-heading" style={{ padding: "55px max(20px,6vw)", background: "#f3f0e8", borderTop: "1px solid #dddad3", borderBottom: "1px solid #dddad3" }}>
         <div style={{ maxWidth: 1200, margin: "0 auto", display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(280px,1fr))", gap: 22, alignItems: "start" }}>
           <div><p style={{ fontWeight: 900, fontSize: 12, letterSpacing: 2, color: muted, margin: "0 0 8px" }}>FEES / 2027 REVIEW</p><h2 id="gream-fee-review-heading" style={{ fontSize: "clamp(27px,4vw,43px)", margin: "0 0 15px" }}>2027年度の会費が決まりました。</h2><p style={{ fontSize: 16, lineHeight: 1.85, color: muted, margin: 0 }}>指導を続けられる体制をつくり、子どもたちが安心してバスケに取り組める環境を整えるための料金です。入会時の費用や実際の適用時期は、手続きの前にご説明します。</p></div>
-          <div style={{ padding: "25px 24px", background: "#fff", border: "1px solid #d8dcdd", display: "grid", gap: 16 }}>
+          <div style={{ padding: "25px 24px", background: "#fff", border: "1px solid #dddad3", display: "grid", gap: 16 }}>
             <div><p style={{ fontSize: 12, color: muted, margin: "0 0 5px", fontWeight: 800 }}>2026年度の月会費（現行）</p><strong style={{ fontSize: 28 }}>8,800円／月 <span style={{ fontSize: 13 }}>税込</span></strong></div>
-            <div style={{ borderTop: "1px solid #d8dcdd", paddingTop: 15 }}><p style={{ fontSize: 12, color: muted, margin: "0 0 5px", fontWeight: 800 }}>2027年度の月会費（決定）</p><strong style={{ fontSize: 19 }}>9,900円／月（税込）</strong><p style={{ fontSize: 14, lineHeight: 1.8, color: muted, margin: "7px 0 0" }}>月会費9,900円への改定は正式に決定しました。適用開始の具体的な時期や既存会員の変更手続きは、事前に個別案内します。手続き前に現在の契約や決済額を変更することはありません。</p></div>
+            <div style={{ borderTop: "1px solid #dddad3", paddingTop: 15 }}><p style={{ fontSize: 12, color: muted, margin: "0 0 5px", fontWeight: 800 }}>2027年度の月会費（決定）</p><strong style={{ fontSize: 19 }}>9,900円／月（税込）</strong><p style={{ fontSize: 14, lineHeight: 1.8, color: muted, margin: "7px 0 0" }}>月会費9,900円への改定は正式に決定しました。適用開始の具体的な時期や既存会員の変更手続きは、事前に個別案内します。手続き前に現在の契約や決済額を変更することはありません。</p></div>
           </div>
         </div>
       </section>
 
       <section style={{ padding: "76px max(20px,6vw)", background: ink, color: "#fff" }}>
         <div style={{ maxWidth: 1200, margin: "0 auto" }}>
-          <p style={{ fontSize: 12, letterSpacing: 3, color: "#aab4b9", fontWeight: 800 }}>SCHOOL OR CLUB?</p>
+          <p style={{ fontSize: 12, letterSpacing: 3, color: "#b3b1ab", fontWeight: 800 }}>SCHOOL OR CLUB?</p>
           <h2 style={{ fontSize: "clamp(29px,4.5vw,54px)", margin: "12px 0 25px", lineHeight: 1.08 }}>U15スキルアップとの違い。</h2>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(260px,1fr))", gap: 14 }}>
-            <article style={{ border: "1px solid #6c747b", padding: 26 }}>
+            <article style={{ border: "1px solid #75736f", padding: 26 }}>
               <h3 style={{ fontSize: 26, margin: "0 0 10px" }}>GREAM SENDAI U15</h3>
-              <p style={{ color: "#d5dbde", lineHeight: 1.85 }}>男子U15のクラブチーム。仲間と練習・試合・交流を楽しみながら成長します。2027年度の月会費は9,900円（税込）に決定しました。練習場所は確保済みで、詳しい日程は個別にご案内します。</p>
+              <p style={{ color: "#dedbd5", lineHeight: 1.85 }}>男子U15のクラブチーム。仲間と練習・試合・交流を楽しみながら成長します。2027年度の月会費は9,900円（税込）に決定しました。練習場所は確保済みで、詳しい日程は個別にご案内します。</p>
             </article>
-            <article style={{ border: "1px solid #6c747b", padding: 26 }}>
+            <article style={{ border: "1px solid #75736f", padding: 26 }}>
               <h3 style={{ fontSize: 26, margin: "0 0 10px" }}>RBA U15 SKILL UP SCHOOL</h3>
-              <p style={{ color: "#d5dbde", lineHeight: 1.85 }}>所属チームを変えずに追加で学ぶスクール。毎週木曜18:00〜19:30、原則月3回。月額7,700円（税込）の別プログラムです。</p>
+              <p style={{ color: "#dedbd5", lineHeight: 1.85 }}>所属チームを変えずに追加で学ぶスクール。毎週木曜18:00〜19:30、原則月3回。月額7,700円（税込）の別プログラムです。</p>
               <a href="/ja/u15-skill-up" style={{ color: "#fff", fontWeight: 800 }}>スキルアップスクールを見る →</a>
             </article>
           </div>
         </div>
       </section>
 
-      <section id="girls-2027" style={{ padding: "72px max(20px,6vw)", background: "#f4f5f3", color: ink }}>
+      <section id="girls-2027" style={{ padding: "72px max(20px,6vw)", background: "#f5f2ea", color: ink }}>
         <div style={{ maxWidth: 1200, margin: "0 auto", display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(280px,1fr))", gap: "28px 44px", alignItems: "start" }}>
           <div>
             <p style={{ letterSpacing: 3, fontWeight: 900, fontSize: 12, color: muted }}>GREAM SENDAI / GIRLS U15 / 2027</p>
@@ -271,21 +273,21 @@ export default function GreamSendaiPage() {
       <section id="coaches-2027" style={{ padding: "72px max(20px,6vw)", background: ink, color: "#fff" }}>
         <div style={{ maxWidth: 1200, margin: "0 auto", display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(280px,1fr))", gap: "28px 50px", alignItems: "start" }}>
           <div>
-            <p style={{ fontWeight: 900, letterSpacing: 3, fontSize: 12, color: "#bdc5c9" }}>JOIN THE COACHING TEAM</p>
+            <p style={{ fontWeight: 900, letterSpacing: 3, fontSize: 12, color: "#c5c3bc" }}>JOIN THE COACHING TEAM</p>
             <h2 style={{ fontSize: "clamp(31px,4.8vw,58px)", lineHeight: 1.1, margin: "12px 0 20px" }}>一緒に子どもたちを<br/>育てるコーチを募集します。</h2>
-            <p style={{ fontSize: 17, lineHeight: 1.9, color: "#d2dadd" }}>男子U15の活動を支えながら、2027年からの女子指導にも取り組んでいきたいと考えています。経験だけでなく、子どもたちの話を聞き、学び続け、一緒にチームをつくっていけることを大切にしています。</p>
+            <p style={{ fontSize: 17, lineHeight: 1.9, color: "#ddd9d2" }}>男子U15の活動を支えながら、2027年からの女子指導にも取り組んでいきたいと考えています。経験だけでなく、子どもたちの話を聞き、学び続け、一緒にチームをつくっていけることを大切にしています。</p>
           </div>
-          <div style={{ border: "1px solid #586167", padding: 25 }}>
+          <div style={{ border: "1px solid #615f5b", padding: 25 }}>
             <h3 style={{ fontSize: 24, margin: "0 0 13px" }}>募集する役割</h3>
-            <ul style={{ paddingLeft: 22, lineHeight: 2, color: "#dae0e3", fontSize: 16 }}>
+            <ul style={{ paddingLeft: 22, lineHeight: 2, color: "#e3e0da", fontSize: 16 }}>
               <li>男子U15クラブの指導・サポート</li>
               <li>2027年からの女子U15指導の準備・協力</li>
               <li>S&amp;C、選手の身体づくり、安全管理</li>
               <li>活動運営、練習・交流試合のサポート</li>
             </ul>
-            <p style={{ color: "#c6ced2", lineHeight: 1.8, fontSize: 14 }}>活動場所の中心は仙台市太白区です。担当日・役割・報酬・契約条件は、相談と面談を通じて決めます。応募の時点で採用や報酬を確約するものではありません。</p>
+            <p style={{ color: "#d2cdc6", lineHeight: 1.8, fontSize: 14 }}>活動場所の中心は仙台市太白区です。担当日・役割・報酬・契約条件は、相談と面談を通じて決めます。応募の時点で採用や報酬を確約するものではありません。</p>
             <a href={coachUrl} target="_blank" rel="noopener noreferrer" data-growth-id="gream-sendai-coach-interest" style={{ ...button, color: ink, background: "#fff" }}>指導者・スタッフの応募相談をする ↗</a>
-            <p style={{ color: "#c6ced2", lineHeight: 1.75, fontSize: 13, margin: "17px 0 0" }}>メールにはお名前、希望する役割、指導経験、活動できる曜日、連絡先をご記載ください。未成年者の個人情報は送らないでください。</p>
+            <p style={{ color: "#d2cdc6", lineHeight: 1.75, fontSize: 13, margin: "17px 0 0" }}>メールにはお名前、希望する役割、指導経験、活動できる曜日、連絡先をご記載ください。未成年者の個人情報は送らないでください。</p>
           </div>
         </div>
       </section>
@@ -299,7 +301,7 @@ export default function GreamSendaiPage() {
               ["01", "無料で相談する", "保護者の方がフォームで学年・希望曜日・相談内容を送信します。ここでは決済はありません。"],
               ["02", "練習条件と費用を確認", "RBAから活動日時・会場・受入条件・初期費用・規約をご案内。必要に応じ体験日を調整します。"],
               ["03", "納得して正式に入団", "保護者の同意と所定の登録・支払手続きを経て受付確定。フォーム送信だけでは入団になりません。"]
-            ].map(([n,t,d])=><article key={n} style={{ padding: "25px 22px", background: "#f4f5f3", border: "1px solid #d8dcdd" }}><p style={{ fontSize: 12, fontWeight: 900, letterSpacing: 2, color: muted, margin: "0 0 13px" }}>{n} / ENTRY</p><h3 style={{ fontSize: 23, margin: "0 0 12px" }}>{t}</h3><p style={{ lineHeight: 1.85, color: muted, margin: 0 }}>{d}</p></article>)}
+            ].map(([n,t,d])=><article key={n} style={{ padding: "25px 22px", background: "#f5f2ea", border: "1px solid #dddad3" }}><p style={{ fontSize: 12, fontWeight: 900, letterSpacing: 2, color: muted, margin: "0 0 13px" }}>{n} / ENTRY</p><h3 style={{ fontSize: 23, margin: "0 0 12px" }}>{t}</h3><p style={{ lineHeight: 1.85, color: muted, margin: 0 }}>{d}</p></article>)}
           </div>
           <a href={formUrl} target="_blank" rel="noopener noreferrer" data-growth-id="gream-sendai-steps-intake" style={{ ...button, marginTop: 24 }}>無料の参加相談フォームを開く ↗</a>
         </div>
@@ -327,7 +329,7 @@ export default function GreamSendaiPage() {
           <p style={{ fontSize: 14, lineHeight: 1.85 }}>お問い合わせ：<a href="mailto:riot.training.base@gmail.com" style={{ color: ink, fontWeight: 800 }}>riot.training.base@gmail.com</a>　｜　<a href="/ja/policies" style={{ color: ink, fontWeight: 800 }}>参加・安全・個人情報の方針</a></p>
         </div>
       </section>
-      <aside id="sponsor-film" aria-label="地域の企業・お店の皆さまへ" style={{ padding: "28px max(20px,6vw)", borderTop: "1px solid #d8dcdd", background: "#f4f5f3" }}>
+      <aside id="sponsor-film" aria-label="地域の企業・お店の皆さまへ" style={{ padding: "28px max(20px,6vw)", borderTop: "1px solid #dddad3", background: "#f5f2ea" }}>
         <div style={{ maxWidth: 1200, margin: "auto", display: "flex", flexWrap: "wrap", gap: "12px 32px", justifyContent: "space-between", alignItems: "center" }}>
           <div><h2 style={{ fontSize: 19, margin: "0 0 6px" }}>地域の企業・お店の皆さまへ</h2><p style={{ margin: 0, color: muted, lineHeight: 1.7, fontSize: 14 }}>GREAM仙台の活動を支える地域パートナーを募集しています。</p></div>
           <a href="/ja/gream-sendai/partners" data-growth-id="sendai-member-page-partners" style={{ color: ink, fontSize: 14, fontWeight: 800, padding: "12px 0", textUnderlineOffset: 4 }}>地域スポンサーのご案内 →</a>

@@ -31,7 +31,7 @@
   max-width: 560px;
   font-size: 13.5px;
   line-height: 1.9;
-  color: #55534c;
+  color: #51504d;
 }
 
 .figure {
@@ -56,7 +56,7 @@
   font-family: "Hiragino Mincho ProN", "Hiragino Mincho Pro", "Yu Mincho", "YuMincho", "Noto Serif JP", Georgia, serif;
   font-size: 14.5px;
   letter-spacing: 3px;
-  fill: #55534c;
+  fill: #51504d;
 }
 
 .marker:hover .en,

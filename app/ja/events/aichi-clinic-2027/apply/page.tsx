@@ -21,7 +21,7 @@ export default async function Page({searchParams}:{searchParams:Promise<{status?
      <div className="my-3"><StandardCancellationTerms/></div>
      <div className="grid gap-3">
        {aichiEarlyCheckouts.map(({ label, fee, url }) => (
-         <a key={url} href={url} className="rounded-lg bg-[#10233f] px-5 py-4 font-bold text-white">
+         <a key={url} href={url} className="rounded-lg bg-[#282725] px-5 py-4 font-bold text-white">
            {label}を申し込む（{fee.toLocaleString("ja-JP")}円）
          </a>
        ))}
