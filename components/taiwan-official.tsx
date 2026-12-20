@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { TaiwanFieldRecord } from "./coaching-record";
 import { SiteFrame, type Locale } from "./site-frame";
 import "./taiwan-official.css";
 import { taipeiClinicCopy, taipeiClinicSessions, taipeiClinicPath } from "./taipei-clinic-data";
@@ -125,6 +126,7 @@ export function TaiwanOfficial({locale}:{locale:Locale}) {
       </div></section>
       <section className="rba-taiwan-section"><div className="rba-taiwan-inner">
         <p className="rba-taiwan-label">03 / FIELD RECORD · 2026</p><h2>{c.evidence}</h2><p className="rba-taiwan-intro">{c.evidenceBody}</p>
+        <TaiwanFieldRecord locale={locale}/>
         <div className="rba-taiwan-links"><a href="https://www.spartans.tw/en/" target="_blank" rel="noopener noreferrer">SPARTANS OFFICIAL ↗</a><a href="https://www.instagram.com/p/DeW1uAEGI18/" target="_blank" rel="noopener noreferrer">RBA TAIWAN VIDEO ↗</a><Link href={exchangePath(locale)}>{c.team} ↗</Link></div>
       </div></section>
       <section className="rba-taiwan-section" id="taiwan-contact"><div className="rba-taiwan-inner">
