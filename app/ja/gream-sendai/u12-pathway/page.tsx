@@ -6,9 +6,9 @@ const pageUrl = "https://riotbasketballacademy.com/ja/gream-sendai/u12-pathway";
 const boysForm = "https://form.jotform.com/263082418714053";
 const girlsForm = "https://form.jotform.com/263083176331050";
 const mainPage = "/ja/gream-sendai";
-const ink = "#131619";
-const muted = "#50585c";
-const light = "#f4f5f3";
+const ink = "#121110";
+const muted = "#575552";
+const light = "#f5f2ea";
 
 export const metadata: Metadata = {
   title: "小6から考える中学バスケの選択肢｜GREAM仙台 U15｜RBA",
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   },
 };
 
-const btn = { display: "inline-flex", justifyContent: "center", alignItems: "center", minHeight: 50, padding: "13px 22px", border: "1px solid #131619", borderRadius: 3, fontSize: 15, fontWeight: 800, color: "#fff", background: ink, textDecoration: "none" } as const;
+const btn = { display: "inline-flex", justifyContent: "center", alignItems: "center", minHeight: 50, padding: "13px 22px", border: "1px solid #121110", borderRadius: 3, fontSize: 15, fontWeight: 800, color: "#fff", background: ink, textDecoration: "none" } as const;
 
 const faqs = [
   ["6年生のうちから相談してもいいですか？", "はい。卒団や進学までの予定が決まっていなくても構いません。保護者の方から、体験や活動条件についてご相談いただけます。実際の参加・登録資格は個別に確認します。"],
@@ -40,17 +40,17 @@ export default function U12PathwayPage() {
   return <SiteFrame locale="ja"><main lang="ja" style={{background:"#fff",color:ink}}>
     <section style={{background:ink,color:"#fff",padding:"clamp(58px,7vw,105px) max(20px,6vw) 65px"}}>
       <div style={{maxWidth:1120,margin:"0 auto"}}>
-        <p style={{fontSize:12,fontWeight:850,letterSpacing:3,color:"#c8d0d1",margin:"0 0 23px"}}>GREAM SENDAI / U12 → U15 / 2027</p>
+        <p style={{fontSize:12,fontWeight:850,letterSpacing:3,color:"#cfccc5",margin:"0 0 23px"}}>GREAM SENDAI / U12 → U15 / 2027</p>
         <h1 style={{fontSize:"clamp(40px,7.4vw,83px)",letterSpacing:"-.045em",lineHeight:1.12,margin:"0 0 22px",fontWeight:900}}>中学でも、<br/>バスケを続けたい。</h1>
-        <p style={{maxWidth:780,fontSize:"clamp(17px,2.2vw,22px)",lineHeight:1.85,color:"#d4dce0",margin:"0 0 30px"}}>小学6年生と保護者の皆さまへ。進学後のバスケをどう続けるか、今から少しずつ考えてみませんか。GREAM仙台は、仲間と楽しみ、挑戦しながら成長できる場を目指しています。</p>
+        <p style={{maxWidth:780,fontSize:"clamp(17px,2.2vw,22px)",lineHeight:1.85,color:"#e0dbd4",margin:"0 0 30px"}}>小学6年生と保護者の皆さまへ。進学後のバスケをどう続けるか、今から少しずつ考えてみませんか。GREAM仙台は、仲間と楽しみ、挑戦しながら成長できる場を目指しています。</p>
         <div style={{display:"flex",flexWrap:"wrap",gap:12}}>
           <a href={boysForm} target="_blank" rel="noopener noreferrer" style={{...btn,background:"#fff",color:ink,borderColor:"#fff"}}>男子U15・無料で参加相談する ↗</a>
-          <a href="#girls" style={{...btn,background:"transparent",borderColor:"#818b90",color:"#fff"}}>女子U15の準備状況を見る ↓</a>
+          <a href="#girls" style={{...btn,background:"transparent",borderColor:"#8a8883",color:"#fff"}}>女子U15の準備状況を見る ↓</a>
         </div>
-        <p style={{fontSize:13,lineHeight:1.8,color:"#c8d0d1",marginTop:22}}>相談だけで入団・参加確定・課金は生じません。体験の日時や条件は個別にご案内します。</p>
+        <p style={{fontSize:13,lineHeight:1.8,color:"#cfccc5",marginTop:22}}>相談だけで入団・参加確定・課金は生じません。体験の日時や条件は個別にご案内します。</p>
       </div>
     </section>
-    <section style={{padding:"25px max(20px,6vw)",background:"#e8ebe9",borderBottom:"1px solid #d4dada"}}>
+    <section style={{padding:"25px max(20px,6vw)",background:"#ece9e1",borderBottom:"1px solid #d9d7d0"}}>
       <div style={{maxWidth:1120,margin:"auto",display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(210px,1fr))",gap:22}}>
         {[["対象","小学6年生の進路相談・中学生の参加相談"],["活動の中心","仙台市太白区／会場確保済み"],["2027年度 男子U15","月会費 9,900円（税込）"],["女子U15","2027年準備中／月会費9,900円（税込）"]].map(([k,v])=><div key={k}><p style={{fontSize:12,fontWeight:800,color:muted,margin:"0 0 7px"}}>{k}</p><strong style={{fontSize:19,lineHeight:1.55}}>{v}</strong></div>)}
       </div>
@@ -65,7 +65,7 @@ export default function U12PathwayPage() {
             ["01","まず、バスケを楽しむ","上手な子だけが楽しむチームにはしません。一人ひとりの成長と挑戦を大切にします。"],
             ["02","見る・判断する・実行する","1対1や少人数ゲームを通して、自分でプレーを選べる力を育てます。"],
             ["03","進路は家庭が決める","学校の部活動、他クラブ、GREAM。それぞれを比較し、納得して選べるように説明します。"]
-          ].map(([n,t,d])=><article key={n} style={{background:light,border:"1px solid #d8dcdc",padding:25}}><span style={{fontWeight:900,color:muted,fontSize:12}}>{n}</span><h3 style={{fontSize:23,margin:"17px 0 12px"}}>{t}</h3><p style={{color:muted,lineHeight:1.85,margin:0}}>{d}</p></article>)}
+          ].map(([n,t,d])=><article key={n} style={{background:light,border:"1px solid #dcdad2",padding:25}}><span style={{fontWeight:900,color:muted,fontSize:12}}>{n}</span><h3 style={{fontSize:23,margin:"17px 0 12px"}}>{t}</h3><p style={{color:muted,lineHeight:1.85,margin:0}}>{d}</p></article>)}
         </div>
       </div>
     </section>
@@ -78,14 +78,14 @@ export default function U12PathwayPage() {
             ["STEP 1","保護者から無料相談","学年・希望する曜日・参加への不安をフォームで教えてください。相談の時点で契約や支払いは不要です。"],
             ["STEP 2","練習条件を確認し、体験を検討","RBAが練習枠・会場・指導体制・体験条件をご案内。本人と保護者が納得してから体験を検討します。"],
             ["STEP 3","入団・登録の条件を確認","会費、必要な規約、学校・JBAの登録条件を確認し、双方合意のうえ別途正式手続きを行います。"]
-          ].map(([n,t,d])=><article key={n} style={{background:"#fff",border:"1px solid #d5dada",padding:26}}><strong style={{fontSize:12,color:muted,letterSpacing:2}}>{n}</strong><h3 style={{fontSize:22,margin:"16px 0 12px"}}>{t}</h3><p style={{lineHeight:1.85,color:muted}}>{d}</p></article>)}
+          ].map(([n,t,d])=><article key={n} style={{background:"#fff",border:"1px solid #dad7d0",padding:26}}><strong style={{fontSize:12,color:muted,letterSpacing:2}}>{n}</strong><h3 style={{fontSize:22,margin:"16px 0 12px"}}>{t}</h3><p style={{lineHeight:1.85,color:muted}}>{d}</p></article>)}
         </div>
       </div>
     </section>
     <section id="girls" style={{padding:"70px max(20px,6vw)",background:ink,color:"#fff"}}>
       <div style={{maxWidth:1120,margin:"auto",display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(300px,1fr))",gap:35,alignItems:"center"}}>
-        <div><p style={{letterSpacing:3,color:"#bfc8cc",fontSize:12,fontWeight:900}}>GIRLS U15 / 2027</p><h2 style={{fontSize:"clamp(31px,4.4vw,50px)",lineHeight:1.18,margin:"10px 0 19px"}}>女子の育成も、<br/>2027年から準備を進めます。</h2><p style={{color:"#cbd3d8",lineHeight:1.9}}>女子選手からの関心・参加希望を伺っています。2027年度女子月会費は9,900円（税込）に決定しています。正式なチーム設立、練習日、担当、定員、初期費用等はまだ決まっていません。男子クラブへの申込とは別の受付です。</p></div>
-        <div style={{border:"1px solid #758083",padding:27}}><h3 style={{fontSize:24,margin:"0 0 12px"}}>女子U15 事前相談</h3><p style={{lineHeight:1.85,color:"#d8dddf"}}>まずは保護者の方から、ご希望や活動可能な時間帯をお知らせください。無料でご相談いただけます。</p><a href={girlsForm} target="_blank" rel="noopener noreferrer" style={{...btn,background:"#fff",color:ink,borderColor:"#fff"}}>女子U15の無料事前相談 ↗</a></div>
+        <div><p style={{letterSpacing:3,color:"#ccc7bf",fontSize:12,fontWeight:900}}>GIRLS U15 / 2027</p><h2 style={{fontSize:"clamp(31px,4.4vw,50px)",lineHeight:1.18,margin:"10px 0 19px"}}>女子の育成も、<br/>2027年から準備を進めます。</h2><p style={{color:"#d8d3cb",lineHeight:1.9}}>女子選手からの関心・参加希望を伺っています。2027年度女子月会費は9,900円（税込）に決定しています。正式なチーム設立、練習日、担当、定員、初期費用等はまだ決まっていません。男子クラブへの申込とは別の受付です。</p></div>
+        <div style={{border:"1px solid #7d7b77",padding:27}}><h3 style={{fontSize:24,margin:"0 0 12px"}}>女子U15 事前相談</h3><p style={{lineHeight:1.85,color:"#dedbd4"}}>まずは保護者の方から、ご希望や活動可能な時間帯をお知らせください。無料でご相談いただけます。</p><a href={girlsForm} target="_blank" rel="noopener noreferrer" style={{...btn,background:"#fff",color:ink,borderColor:"#fff"}}>女子U15の無料事前相談 ↗</a></div>
       </div>
     </section>
     <section style={{padding:"65px max(20px,6vw)"}}>
@@ -93,7 +93,7 @@ export default function U12PathwayPage() {
         <p style={{fontSize:12,fontWeight:900,letterSpacing:3,color:muted}}>QUESTIONS FROM FAMILIES</p>
         <h2 style={{fontSize:"clamp(30px,4vw,50px)",margin:"10px 0 24px"}}>保護者の方からよくある質問</h2>
         <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(280px,1fr))",gap:14}}>
-          {faqs.map(([q,a])=><article key={q} style={{background:light,padding:"23px 24px",border:"1px solid #e0e3e3"}}><h3 style={{fontSize:18,lineHeight:1.55,margin:"0 0 11px"}}>{q}</h3><p style={{fontSize:15,lineHeight:1.85,color:muted,margin:0}}>{a}</p></article>)}
+          {faqs.map(([q,a])=><article key={q} style={{background:light,padding:"23px 24px",border:"1px solid #e4e1da"}}><h3 style={{fontSize:18,lineHeight:1.55,margin:"0 0 11px"}}>{q}</h3><p style={{fontSize:15,lineHeight:1.85,color:muted,margin:0}}>{a}</p></article>)}
         </div>
         <p style={{fontSize:13,color:muted,lineHeight:1.9,marginTop:26}}>登録・大会参加に関しては、<a style={{color:ink,textDecoration:"underline"}} href="https://www.japanbasketball.jp/news/90330" target="_blank" rel="noopener noreferrer">JBAのU15登録・移籍に関する最新案内</a>もご確認ください。掲載内容は個別の大会出場資格を保証するものではありません。</p>
       </div>

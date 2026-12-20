@@ -22,7 +22,7 @@ const faqs = [
 export default function SendaiPartnersPage() {
   return <SiteFrame locale="ja"><main id="main-content" className={styles.page}>
     <section className={styles.hero}><div>
-      <Image src="/rba-logo-original.jpg" alt="Riot Basketball Academy 公式ロゴ" width={40} height={56} />
+      <Image src="/rba-logo-original.jpg" alt="Riot Basketball Academy 公式ロゴ" width={40} height={61} />
       <p className={styles.eyebrow}>GREAM SENDAI / COMMUNITY PARTNERS</p>
       <h1>太白区のまちで、<br />子どもたちの挑戦を支える。</h1>
       <p>いつものお店に、GREAMのポスターがある。地域の企業の名前を、選手たちが知っている。そんな顔の見える関係を、仙台市太白区から育てたいと考えています。</p>
