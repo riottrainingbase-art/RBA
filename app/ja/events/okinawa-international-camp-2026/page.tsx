@@ -108,8 +108,8 @@ export default function Page() {
       <aside className={scheduleStyles.prizes}><p className={styles.label}>PARTNER SUPPORT</p><h3>スポンサーの皆さまからの景品も準備中です</h3><p>子どもたちの挑戦を応援してくださるスポンサーの皆さまと、景品の準備を進めています。どんな景品が届くか、誰にどのようにお渡しするかなど、詳しい内容は決まり次第、このページでお知らせします。</p></aside>
     </section>
     <section className={styles.section} id="entry"><p className={styles.label}>PRICING / USD</p><h2>海外参加者向け料金とお申し込み</h2><p>以下は海外からの参加者向け料金です。日本国内の参加者は、上の日本円プランから申込・決済へお進みください。</p><dl className={styles.facts}>
-      <div><dt>宿泊・食事付き</dt><dd>通常<strong>US$450／1名</strong>（早割<strong>US$360</strong>）<br/>2名同時申込：<strong>US$324／1名</strong></dd></div>
-      <div><dt>宿泊なし</dt><dd>通常<strong>US$300／1名</strong>（早割<strong>US$240</strong>）<br/>2名同時申込：<strong>US$216／1名</strong></dd></div>
+      <div><dt>宿泊・食事付き</dt><dd><strong>US$360／1名</strong><br/>2名同時申込：<strong>US$324／1名</strong></dd></div>
+      <div><dt>宿泊なし</dt><dd><strong>US$240／1名</strong><br/>2名同時申込：<strong>US$216／1名</strong></dd></div>
       <div><dt>オンライン受付期限</dt><dd>2026年12月22日9:00（日本時間）。適用条件・最終金額は申込画面でご確認ください。</dd></div>
       <div><dt>別途・要確認</dt><dd>航空券は別途手配。空港送迎の時間・条件・費用、宿泊なしプランの食事の扱いは、お支払い前にご確認ください。</dd></div>
     </dl><p>海外向け料金は米ドル建てです。日本円の定額料金ではありません。</p>

@@ -119,7 +119,7 @@ export const programmeSsot: Record<string, ProgrammeSsot> = {
     endDate: "2026-12-24",
     audience: "7〜18歳",
     fees: { residentDay: 27500, residentStay: 39600, nonResidentDay: 30250, nonResidentStay: 43560 },
-    earlyBirdNote: "海外参加は宿泊 $360／通い $240（早割。定価は宿泊 $450／通い $300で、詳細ページに併記）。2名割引 $324／$216 は決済導線が未整備。",
+    earlyBirdNote: "海外参加は宿泊 $360／通い $240が現在適用・請求される料金（標準 $450／$300 は表示・請求の対象外とし、全ページで $360／$240 に統一）。2名割引 $324／$216 の決済導線も整備済み。",
     languages: ["ja", "en", "zh-tw", "ko"],
   },
   "backbone-chiba-2027": {
