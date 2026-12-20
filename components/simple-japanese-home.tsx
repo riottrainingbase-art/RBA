@@ -36,6 +36,12 @@ export async function SimpleJapaneseHome() {
             </nav>
             <p className="mt-4"><a className={styles.textLink} href="/ja/clinic-request" data-growth-id="home-hero-clinic-request">クリニック開催相談（無料） →</a></p>
           </header>
+          <section className={styles.section} aria-labelledby="rizehope-fukuoka-home">
+            <p className={styles.label}>RIZEHOPE FUKUOKA 2027 / U13 INTERNATIONAL INVITATIONAL</p>
+            <h2 id="rizehope-fukuoka-home">九州から世界へ。全員に国際試合の経験を。</h2>
+            <p>2027年4月24日・25日候補。国内外8チームを目標に、出生年を揃えた育成招待大会を企画中。料金・会場は調整中です。</p>
+            <div className={styles.actions}><Link className={styles.primary} href="/rizehope-fukuoka-2027.html" data-growth-id="home-rizehope-fukuoka-2027">福岡大会特設ページ・無料意向登録 →</Link></div>
+          </section>
           <HomeServiceEntry locale="ja"/>
           <ProgrammeBrandChooser locale="ja"/>
           <RbaServiceShowcase/>
