@@ -8,7 +8,7 @@ const u12Fees=sendaiU12FeeCopy(programmeSsot["sendai-u12-school"]);
 
 export const metadata:Metadata={
   title:"仙台U12・U15バスケットボールスクール｜体験・参加相談｜RBA",
-  description:"仙台市太白区のRBAスクール。U12は茂庭台小学校を会場候補に金曜夕方、U15は木曜18:00〜19:30・月3回。所属チームを変えずに学べます。無料の体験相談フォームから学年・希望曜日を登録できます。実際の体験日、会場、体験費用は個別案内。",
+  description:"仙台市太白区のRBAスクール。U12は茂庭台小学校を会場候補に金曜夕方、U15は木曜18:00〜19:30・月3回。ミニバスを続けながら通えます。U15の体験は1,500円でページから申込可能。U12は無料相談から。",
   alternates:{canonical:"https://riotbasketballacademy.com/ja/sendai-school"},
   openGraph:{title:"チームはそのまま。もっと、上手くなる。｜RBA仙台スクール",description:"小学生・中学生のための育成スクール。U12・U15の学年・希望曜日から、無料で体験・参加相談ができます。",url:"https://riotbasketballacademy.com/ja/sendai-school",type:"website"}
 };
@@ -27,7 +27,7 @@ const steps = [
 const questions = [
   ["今のチームを辞める必要がありますか？", "ありません。U12・U15 SKILL UPは所属チームを続けながら学ぶスクールです。対外試合やチーム登録を前提とするGREAM仙台U15クラブとは別の活動です。"],
   ["小学6年生はどこへ相談すればいいですか？", "U12とU15 SKILL UPのどちらが適しているか、学年・経験・通える曜日からご相談ください。クラブチームへの入団を検討する場合はGREAM仙台の別窓口をご案内します。"],
-  ["体験は無料ですか？", "このページの相談フォームの送信は無料です。実際の体験参加費、体験日、受入可否はRBAからご案内するまで未確定です。"],
+  ["体験は無料ですか？", "このページの相談フォームの送信は無料です。U15の体験は1回1,500円（税込）で、U15ページのフォームからそのまま申し込めます。入会した場合は、体験料を入会金から差し引きます。U12の体験は、開催日が決まってからご案内します。"],
   ["いつ、どこで活動していますか？", "U12は茂庭台小学校を会場候補とし、金曜18:00〜19:30・月3回を基本に調整中です。U15 SKILL UPは木曜18:00〜19:30・月3回を基本に計画しています。いずれもRBAの活動として利用できる会場と正式な体験日を確認した後にご案内します。"],
   ["月謝と入会金はどこで確認できますか？", "U12："+u12Fees.ja+" U15 SKILL UPは入会金5,500円・月7,700円（税込）。受入条件と正式な適用額を体験後に書面でご案内します。"],
   ["経験が浅くても大丈夫ですか？", "ご相談いただけます。学年だけでなく、経験や運動状況、所属チームの練習負担を確認し、無理のない参加方法を一緒に検討します。"],
@@ -36,7 +36,7 @@ const questions = [
 
 const parentNeeds = [
   ["はじめてのバスケ", "ボールに触れる経験が少なくても、現在の学年・経験に合うクラスを相談できます。受け入れ状況を確認してご案内します。"],
-  ["ミニバスと両立", "今のチームを辞める必要はありません。チーム練習量とのバランスを考えながら、ゲームで使う技術と判断を学びます。"],
+  ["ミニバスと両立", "今のチームを辞める必要はありません。U15は木曜の夜・月3回です。ミニバスの練習と重なる週がある場合は、申し込む前に相談してください。バランスを見ながら、ゲームで使う技術と判断を学びます。"],
   ["小学6年生の次の一歩", "U12・U15 SKILL UP・U15クラブの違いを確認し、ご本人が希望する形を相談できます。"],
 ] as const;
 
@@ -59,7 +59,7 @@ export default function SendaiSchoolPage(){
           <a href="#classes" style={secondary}>U12・U15を比較する ↓</a>
           <a href="/ja/sendai" data-growth-id="sendai-school-more-programmes" style={{...secondary,borderColor:"#315d86"}}>GREAM・女子U15も比較する →</a>
         </div>
-        <p style={{fontSize:12,color:muted,lineHeight:1.85,marginTop:16}}>相談は無料です。現在、会場の利用許可と体験受入日を確認しています。日時・会場・体験費用・入会条件は確認後にご案内し、それまでは新規の月額決済をお願いしません。相談送信だけで予約・入会は成立しません。</p>
+        <p style={{fontSize:12,color:muted,lineHeight:1.85,marginTop:16}}>相談は無料です。U15の体験は1回1,500円で、U15ページのフォームから申し込めます。ただし会場の利用許可は確認中のため、正式な体験日は許可の確認後に確定します。U12の体験日・費用は開催日が決まってからご案内します。それまでは新規の月額決済をお願いしません。相談送信だけで予約・入会は成立しません。</p>
         <p className={styles.localSearch}>仙台市太白区｜茂庭台・長町・八木山・富沢などから通える活動をお探しのご家庭へ。希望曜日が合わない場合もまずはご相談ください。</p>
       </section>
 
@@ -102,10 +102,11 @@ export default function SendaiSchoolPage(){
                 <dt style={{fontWeight:800}}>基本曜日</dt><dd style={{margin:0}}>木曜18:00〜19:30／原則月3回</dd>
                 <dt style={{fontWeight:800}}>開催地域</dt><dd style={{margin:0}}>仙台市太白区を予定。会場利用許可と日程は確認中</dd>
                 <dt style={{fontWeight:800}}>料金</dt><dd style={{margin:0}}>入会金5,500円／月7,700円（税込）。参加条件確認後に正式案内</dd>
-                <dt style={{fontWeight:800}}>受付状況</dt><dd style={{margin:0}}>無料相談受付中／体験日時・利用許可は最終確認中</dd>
+                <dt style={{fontWeight:800}}>体験</dt><dd style={{margin:0}}>1回1,500円（税込）。入会した場合は入会金から差し引きます。下のリンクからそのまま申し込めます</dd>
+                <dt style={{fontWeight:800}}>受付状況</dt><dd style={{margin:0}}>体験申込は受付中／会場の利用許可は確認中。無料相談もできます</dd>
               </dl>
               <a href={intake} target="_blank" rel="noopener noreferrer" data-growth-id="sendai-school-u15-interest" style={basicButton}>U15の体験を相談 →</a>
-              <p style={{fontSize:13,margin:"17px 0 0"}}><a href="/ja/u15-skill-up" style={{color:navy}}>U15の育成内容を見る →</a></p>
+              <p style={{fontSize:13,margin:"17px 0 0"}}><a href="/ja/u15-skill-up#trial" style={{color:navy}}>U15の体験（1,500円）を申し込む →</a>　<a href="/ja/u15-skill-up" style={{color:navy}}>U15の育成内容を見る →</a></p>
             </article>
           </div>
           <p style={{fontSize:13,color:muted,lineHeight:1.9,margin:"20px 0 0"}}>どちらのクラスも、所属チームを変えずに相談できます。希望する曜日をフォームでお知らせください。ただし、実際の開講や体験日時は施設の利用許可・安全な受入体制を確認できた場合に限ります。土日の定期開催も確定していません。</p>

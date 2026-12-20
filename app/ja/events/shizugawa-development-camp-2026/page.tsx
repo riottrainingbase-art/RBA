@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { SiteFrame } from "@/components/site-frame";
+import { LocationHeader, locationVisuals } from "@/components/location-header";
 import styles from "./page.module.css";
 import { CampApplication } from "./camp-application";
 
@@ -39,6 +40,7 @@ export default function Page() {
       <svg className={styles.coast} viewBox="0 0 1200 280" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 126 80 95 145 115 224 55 305 87 385 61 465 113 560 96 640 145 715 107 800 131 880 62 980 99 1070 50 1200 100V280H0Z" fill="#184b46"/><path d="M0 170Q160 125 320 180T640 180T960 180T1280 180V280H0Z" fill="#0b3542"/><path d="M0 211Q150 177 300 216T600 216T900 216T1200 216M0 249Q150 215 300 254T600 254T900 254T1200 254" stroke="#e6f0e9" strokeWidth="2" fill="none" opacity=".4"/></svg>
     </section>
     <div className={styles.ribbon}><span>SHIZUGAWA</span><strong>いつもの自分に、新しい選択肢を。</strong><span>COURT / LEARNING / STAY</span></div>
+    <LocationHeader {...locationVisuals.shizugawa}/>
 
     <section className={styles.section} aria-labelledby="learning"><p className={styles.eyebrow}>THE NEXT PLAY</p><h2 id="learning">切り替えは、<br/>走る速さだけじゃない。</h2><p className={styles.intro}>ボールを失った後、立ち止まってしまう。守った後、次の攻めに関われない。そんな場面を、考えて動けるきっかけに。今回のテーマは、現代バスケットボールの攻守の切り替えです。</p>
       <div className={styles.themes}>{themes.map(t=><article key={t.n}><p className={styles.eyebrow}>{t.n} / {t.en}</p><h3>{t.title.split("\n").map((line,i)=><span key={line}>{i>0?<br/>:null}{line}</span>)}</h3><p>{t.body}</p></article>)}</div>

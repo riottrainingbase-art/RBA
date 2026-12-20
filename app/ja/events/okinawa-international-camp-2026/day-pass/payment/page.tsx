@@ -1,4 +1,5 @@
 import { SiteFrame } from "@/components/site-frame";
+import { StandardCancellationTerms } from "@/components/standard-cancellation-terms";
 import { DAY_PASS_LABELS, dayPassInviteValid, dayPassPaymentsEnabled, findDayPassInvite } from "@/lib/okinawa-day-pass-payment";
 import type { Metadata } from "next";
 
@@ -28,6 +29,7 @@ export default async function PaymentPage({ searchParams }: { searchParams: Prom
           <p style={{fontSize:30,fontWeight:800}}>全額 {(row.amount_jpy).toLocaleString("ja-JP")}円 <small style={{fontSize:13}}>税込</small></p>
           <p style={{fontSize:13}}>宿泊・食事・送迎なし。登録された保護者のメールアドレスで決済してください。複数名分を1回で払うリンクではありません。</p>
         </section>
+        <div style={{margin:"24px 0"}}><StandardCancellationTerms/></div>
         <form method="post" action="/api/camps/okinawa-2026/day-pass/payment" style={{display:"grid",gap:14}}>
           <input type="hidden" name="token" value={token}/>
           <label style={{display:"flex",gap:10,alignItems:"flex-start"}}>

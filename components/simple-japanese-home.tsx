@@ -52,7 +52,7 @@ export async function SimpleJapaneseHome() {
           <section className={styles.schoolSpotlight} id="rba-for-you" aria-labelledby="home-sendai-school">
             <div className={styles.schoolSpotlightIntro}>
               <h2 id="home-sendai-school">仙台のスクール・チーム</h2>
-              <p>太白区のU15スクールは木曜・月3回。U12スクールは日程を調整中です。決まり次第、このページとスクール案内でお知らせします。</p>
+              <p>所属チームはそのままに、もう一つ学べる場所を。太白区のU15スクールは毎週木曜18:00〜19:30・月3回（定員25名）。体験料は1,500円で、入会した場合は入会金から差し引きます。U12スクールは金曜・茂庭台小学校（会場候補）で開講準備中です。</p>
             </div>
             <nav className={styles.schoolSpotlightActions} aria-label="仙台の体験・年代別案内">
               <a href="/ja/sendai-school">スクールの日程・体験</a>

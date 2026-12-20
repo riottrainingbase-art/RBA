@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { SiteFrame } from "@/components/site-frame";
 import { GrowthClickTracking } from "@/components/growth-click-tracking";
+import { SchoolTrialForm } from "@/components/school-trial-form";
 
 export const metadata: Metadata = {
   manifest: "/rba-definitive/manifest.json",
@@ -81,12 +82,12 @@ export default function Page(){
         <p style={{fontSize:"clamp(20px,2.4vw,30px)",fontWeight:800,margin:"0 0 14px"}}>現代バスケットボールを学ぶ90分。</p>
         <p style={{maxWidth:760,fontSize:17,lineHeight:1.8,margin:"0 0 30px",color:"#3f3f3a"}}>技術を覚えるだけで終わらせない。見る、判断する、実行する。1on1、スペーシング、フィニッシュ、オフボール、ディフェンス、スモールサイドゲームを年間でつなぎ、ゲームで使えるFundamentalsを育てます。</p>
         <div style={{display:"flex",gap:12,flexWrap:"wrap"}}>
-          <a href="https://form.jotform.com/263053122067044" target="_blank" rel="noopener noreferrer" data-growth-id="sendai-u15-trial-interest" style={{display:"inline-block",background:"#111",color:"#fff",padding:"15px 22px",fontWeight:800,textDecoration:"none"}}>体験・参加を無料相談する →</a>
+          <a href="#trial" data-growth-id="sendai-u15-trial-interest" style={{display:"inline-block",background:"#111",color:"#fff",padding:"15px 22px",fontWeight:800,textDecoration:"none"}}>体験を申し込む（1,500円）→</a>
           <a href="#apply" style={{display:"inline-block",border:"1px solid #111",color:"#111",padding:"14px 22px",fontWeight:800,textDecoration:"none",background:"#fff"}}>体験相談の進め方を確認 ↓</a>
         </div>
       </section>
 
-      <div style={{background:"#f6eee4",borderTop:"1px solid #e8dac6",borderBottom:"1px solid #e8dac6",padding:"15px 6vw",fontSize:14,lineHeight:1.9,color:"#5d4c37"}}>新規参加をご希望の方は、まず保護者から無料相談をお願いします。RBAの有料スクールとしての会場利用条件と体験日の確認を進めています。正式な日時・受入条件・費用のご案内前に、新規の月額決済をお願いすることはありません。相談のみでは参加予約や入会は成立しません。</div>
+      <div style={{background:"#f6eee4",borderTop:"1px solid #e8dac6",borderBottom:"1px solid #e8dac6",padding:"15px 6vw",fontSize:14,lineHeight:1.9,color:"#5d4c37"}}>新規参加をご希望の方は、まず保護者から無料相談をお願いします。RBAの有料スクールとしての会場利用条件と体験日の確認を進めています。正式な日時・受入条件・費用のご案内前に、新規の月額決済をお願いすることはありません。相談のみでは参加予約や入会は成立しません。体験（1回1,500円・入会時に入会金から差し引きます）は、下部の「体験について」からお申し込みいただけます。</div>
 
       <section style={{padding:"48px 6vw",display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(220px,1fr))",gap:1,background:"#cfcfc9"}}>
         {[
@@ -175,6 +176,28 @@ export default function Page(){
         <p style={{margin:"24px 0 0",color:"#bbb",lineHeight:1.7}}>既存の有料会員の方の決済方法変更・解約手続きはこちらからご確認いただけます。<a href="https://billing.stripe.com/p/login/8x2dRb2XZ4fi1MpeAL7EQ00" target="_blank" rel="noreferrer" style={{color:"#fff",fontWeight:800}}> 既存の月額登録を管理する ↗</a></p>
       </section>
 
+      <section id="trial" style={{padding:"72px 6vw",background:"#fff"}}>
+        <p style={{fontSize:12,letterSpacing:3,fontWeight:700,color:"#666"}}>TRIAL SESSION</p>
+        <h2 style={{fontSize:"clamp(30px,4vw,48px)",lineHeight:1.08,margin:"12px 0 18px"}}>体験について</h2>
+        <p style={{maxWidth:820,fontSize:17,lineHeight:1.85,color:"#3f3f3a",margin:"0 0 8px"}}>体験は、通常練習にそのまま入ってもらう形です。特別メニューは用意しません。いつもの90分を体験してもらうのが一番正直だと思っています。</p>
+        <p style={{maxWidth:820,fontSize:17,lineHeight:1.85,color:"#3f3f3a",margin:"0 0 8px"}}>ミニバスをやっている子も、そのまま来てください。今のチームを辞める必要はありません。練習は木曜の夜（月3回）です。ミニバスの練習日と重なる週があるときは、申し込む前に一度相談してください。無理のない形を一緒に考えます。</p>
+        <div style={{maxWidth:820}}>
+          <ul style={{lineHeight:2,fontSize:16,paddingLeft:22,margin:"18px 0 0"}}>
+            <li>日時：毎週木曜 18:00〜19:30（月3回）／ご希望日は決済画面で入力</li>
+            <li>会場：（仙台市太白区）</li>
+            <li>対象：小学6年生〜中学生（所属チームの変更は不要です）</li>
+            <li>ミニバスとの両立：今のチームを続けながら参加できます。木曜がミニバスの練習日と重なる場合は、申込前にご相談ください</li>
+            <li>体験料：1,500円（税込）</li>
+            <li>相殺ルール：体験後にご入会いただいた場合、体験料1,500円は入会金から差し引きます</li>
+            <li>定員：体験枠は1回3名まで</li>
+            <li>持ち物：室内シューズ、飲み物、ボール（無ければ貸します）</li>
+            <li>服装：所属チームのもので構いません</li>
+          </ul>
+          <SchoolTrialForm />
+          <p style={{margin:"22px 0 0",fontSize:16,lineHeight:1.8,color:"#4d4d48"}}>体験後にこちらから入会を迫ることはしません。合うかどうかは、お子さん本人の感覚が一番正確です。</p>
+        </div>
+      </section>
+
       <section style={{padding:"54px 6vw",background:"#ecece7"}}>
         <h2 style={{fontSize:"clamp(28px,4vw,44px)",margin:"0 0 18px"}}>お申込み前に</h2>
         <ul style={{lineHeight:1.9,fontSize:16,paddingLeft:22,margin:0,maxWidth:900}}>
@@ -193,6 +216,7 @@ export default function Page(){
           {[
             ["小学6年生でも参加できますか？","はい。U15年代につながる準備期間として、小学6年生も参加できます。"],
             ["今のチームを辞める必要はありますか？","ありません。所属チームでの活動を大切にしながら、個人として学ぶための追加環境として参加できます。"],
+            ["ミニバスと両立できますか？","できます。今のチームを辞める必要はありません。スクールは木曜18:00〜19:30・月3回です。ミニバスの練習日が木曜に重なる場合は、申し込む前に相談してください。無理に両方を続ける形はおすすめしません。"],
             ["ポジションは固定されますか？","固定しません。運ぶ・攻める・パスする・守るなど、複数の役割を経験しながらゲーム理解を広げます。"],
             ["経験年数やレベル差があっても大丈夫ですか？","申込時の経験や課題を確認し、少人数グループやSmall-Sided Gamesを使って安全面と学習負荷を調整します。"],
             ["会場はどこですか？","仙台市太白区での開催を計画していますが、RBAの有料スクールとしての利用条件が整った会場・体験日を確認してからご案内します。新規の月額決済はその前にお願いしません。"],

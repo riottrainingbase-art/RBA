@@ -4,7 +4,7 @@
 
 ## 現在の実装状態（候補ブランチ）
 
-- 料金表示：`/ja/rtb/pricing` に全プランの料金を表示（予定プランは「予定・先行相談受付」を明示）。`/ja/rtb/membership` は決済検証が通ったプランだけ「受付中」に切り替わり、未検証の間は先行登録（Jotform）を案内する。
+- 料金表示：`/ja/rtb/pricing` に全プランの料金を表示（予定プランは「予定・先行案内」を明示）。`/ja/rtb/membership` は決済検証が通ったプランだけ「受付中」に切り替わり、未検証の間は先行登録（Jotform）を案内する。
 - 決済導線：`app/ja/rtb/checkout.ts` の `verifiedRtbCheckout` が、リクエストごとにStripe側のPayment LinkとPriceを実照合し、全条件が一致した場合だけ決済URLを返す（fail-closed）。`/ja/rtb/payment?plan=` が契約条件の確認画面、署名Webhookは `app/api/rtb/stripe/webhook/route.ts`。
 - MOVE CHECK 90 ¥11,000／90分は従来どおり予約確定後の個別案内（現地払い等）を継続し、本手順の対象外。
 

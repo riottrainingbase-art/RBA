@@ -20,6 +20,7 @@ import {
   UsersRound,
 } from "lucide-react";
 import { SiteFrame } from "@/components/site-frame";
+import { LocationHeader, locationVisuals } from "@/components/location-header";
 
 export const metadata: Metadata = {
   title: { absolute: "佐賀のバスケットボールクリニック・キャンプ｜U8・U10・U12・U15｜RBA佐賀" },
@@ -46,13 +47,13 @@ export const metadata: Metadata = {
     siteName: "Riot Basketball Academy",
     locale: "ja_JP",
     type: "website",
-    images: ["https://riotbasketballacademy.com/rba-court-hero.png"],
+    images: ["https://riotbasketballacademy.com/locations/saga.jpg"],
   },
   twitter: {
     card: "summary_large_image",
     title: "RBA佐賀｜育成年代バスケットボール",
     description: "2025年から続く佐賀での活動と、2026年末・その先の育成機会を紹介します。",
-    images: ["https://riotbasketballacademy.com/rba-court-hero.png"],
+    images: ["https://riotbasketballacademy.com/locations/saga.jpg"],
   },
 };
 
@@ -316,6 +317,7 @@ export default async function SagaPage() {
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJson) }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJson) }} />
 
+        <LocationHeader {...locationVisuals.saga} />
         <section id="next" className={eventStyles.event} aria-label="佐賀年末クリニック">
           <header className={eventStyles.hero}>
             <p className={eventStyles.kicker}>RBA SAGA × FUKUOKA / WINTER CLINIC 2026</p>

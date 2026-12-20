@@ -104,9 +104,9 @@ export default function NationalClinicTourPage() {
     <SiteFrame locale="ja">
       <div className="bg-[#f6f5f2] text-[#151719]">
         <section className="relative overflow-hidden bg-[#111214] text-white" aria-labelledby="tour-headline">
-          <div className="absolute inset-y-0 right-0 hidden w-[49%] lg:block">
-            <Image src="/rba-court-hero.png" alt="" fill priority sizes="(min-width: 1024px) 49vw, 100vw" className="object-cover opacity-40" />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#111214] via-[#111214]/35 to-[#111214]/25" />
+          <div className="absolute inset-0">
+            <Image src="/rba-court-hero.png" alt="" fill priority sizes="100vw" className="object-cover opacity-45" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#111214] via-[#111214]/55 to-[#111214]/20" />
           </div>
           <div className="relative mx-auto max-w-6xl px-5 pb-20 pt-16 sm:px-9 sm:pb-24 sm:pt-24 lg:py-28">
             <div className="max-w-[720px]">
@@ -115,9 +115,9 @@ export default function NationalClinicTourPage() {
                 あなたの街に、<br />RBAを。
               </h1>
               <p className="mt-6 max-w-[610px] text-[16px] font-semibold leading-8 text-white/90 sm:text-lg">
-                もっと上手くなりたい。自分で考えてプレーできるようになりたい。そんな選手たちのために、全国の体育館へ伺います。チーム練習への訪問から地域の合同クリニックまで、指導者の皆さまと一緒に考えます。
+                もっと上手くなりたい。自分で考えてプレーできるようになりたい。そんな選手たちのために、全国の体育館へ伺います。
               </p>
-              <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+              <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
                 <a
                   href={enquiryUrl}
                   className="inline-flex min-h-14 items-center justify-between gap-5 bg-[#ff791f] px-6 py-4 text-[15px] font-black text-[#151719] transition-colors hover:bg-[#ff974d] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ff791f]"
@@ -127,8 +127,8 @@ export default function NationalClinicTourPage() {
                 >
                   開催について無料で相談する <ArrowUpRight size={19} aria-hidden="true" />
                 </a>
-                <a href="#formats" className="inline-flex min-h-14 items-center justify-between gap-4 border border-white/50 px-6 py-4 text-sm font-bold text-white hover:bg-white/10">
-                  3つの開催方法を見る <ArrowDown size={19} aria-hidden="true" />
+                <a href="#formats" className="inline-flex min-h-14 items-center gap-2 px-2 py-4 text-sm font-bold text-white/85 underline underline-offset-4 hover:text-white">
+                  3つの開催方法を見る <ArrowDown size={17} aria-hidden="true" />
                 </a>
               </div>
               <p className="mt-4 text-xs leading-6 text-white/65">ご相談と初回のお見積もりは無料です。フォームを送っただけで予約や料金が発生することはありません。</p>

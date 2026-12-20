@@ -41,6 +41,7 @@ export default function SendaiU12SchoolPage() {
       <div style={{maxWidth:1060,margin:"0 auto"}}>
         <p style={{fontSize:12,letterSpacing:2,fontWeight:800}}>SCHOOL INFORMATION</p>
         <h2 style={{fontSize:"clamp(27px,3vw,38px)",margin:"12px 0 26px"}}>仙台U12スクールのご案内</h2>
+        <p style={{lineHeight:1.85,fontWeight:700,background:"#fff",border:"1px solid #d8dfe7",borderLeft:"4px solid #10233f",padding:"14px 18px",margin:"0 0 26px"}}>開講準備中：金曜18:00〜19:30・月3回／茂庭台小学校（会場候補）。会場の利用条件を確認中です。料金は確定済み（入会金11,500円・月会費8,900円）。開催日が決まり次第、体験受付を開始します。</p>
         <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(230px,1fr))",gap:12}}>
           {[
             ["会場候補","茂庭台小学校（宮城県仙台市太白区）"],
@@ -50,6 +51,7 @@ export default function SendaiU12SchoolPage() {
           ].map(([label,value])=><article key={label} style={{padding:24,background:"#fff",border:"1px solid #d8dfe7"}}><p style={{fontSize:12,color:"#526278",fontWeight:800,margin:"0 0 12px"}}>{label}</p><p style={{fontSize:17,fontWeight:700,lineHeight:1.65,margin:0}}>{value}</p></article>)}
         </div>
         <p style={{lineHeight:1.85,color:"#536174",marginTop:24}}>基本の活動枠は金曜日18:00〜19:30を計画しています。会場の利用許可や学校行事・体育館の条件により変更・見送りとなる可能性があります。{u12Fees.ja}受け入れが決まってから、正式な料金と支払い方法をご案内します。それまでは新規の決済を行いません。</p>
+        <p style={{lineHeight:1.85,color:"#536174",marginTop:14}}>ミニバスをやっている子も、そのまま参加できます。今のチームを辞める必要はありません。活動枠は金曜の夜を計画しているので、ミニバスの練習日と重なる場合は、相談のときに教えてください。</p>
       </div>
     </section>
     <section style={{padding:"clamp(40px,6vw,76px) 6vw",background:"#fff",color:"#10233f"}}>
