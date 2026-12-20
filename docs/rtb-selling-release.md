@@ -4,7 +4,7 @@
 
 ## 現在の実装状態（候補ブランチ）
 
-- 料金表示：`/ja/rtb/pricing` に全プランの料金を表示（予定プランは「予定・先行相談受付」を明示）。`/ja/rtb/membership` は決済検証が通ったプランだけ「受付中」に切り替わり、未検証の間は先行登録（Jotform）を案内する。
+- 料金表示：`/ja/rtb/pricing` に全プランの料金を表示（予定プランは「予定・先行案内」を明示）。`/ja/rtb/membership` は決済検証が通ったプランだけ「受付中」に切り替わり、未検証の間は先行登録（Jotform）を案内する。
 - 決済導線：`app/ja/rtb/checkout.ts` の `verifiedRtbCheckout` が、リクエストごとにStripe側のPayment LinkとPriceを実照合し、全条件が一致した場合だけ決済URLを返す（fail-closed）。`/ja/rtb/payment?plan=` が契約条件の確認画面、署名Webhookは `app/api/rtb/stripe/webhook/route.ts`。
 - MOVE CHECK 90 ¥11,000／90分は従来どおり予約確定後の個別案内（現地払い等）を継続し、本手順の対象外。
 
@@ -50,6 +50,56 @@ RTB専用データ（RBA HOMECOURTとは別のRTB専用Supabaseプロジェク�
 ## Webhook
 
 Stripeダッシュボードで `https://riotbasketballacademy.com/api/rtb/stripe/webhook` を登録し、署名シークレットを環境変数へ。テストイベントで署名検証と台帳記録を確認してから `RTB_WEBHOOK_READY=true` にする。
+
+## 2026-12-20 実測・充足状況（Stripe APIで実物照合済み）
+
+月額リンクの正本レジストリは `lib/monthly-payment-links.ts`（本節のID・URLと一致）。
+
+### Stripe側オブジェクト — 完了分
+
+- 5プランのPrice／Payment Linkは2026-12-15作成済み（金額・月額・税込・数量1固定は実照合で一致）。
+- Price側metadata（`business_unit=RTB`／`rtb_plan`）は当初から設定済み。
+- **Payment Link側metadataへの `rtb_plan` 追加が不足していたため、2026-12-20にAPIで5本とも追加済み**（`business_unit=RTB`／`purpose` は保持）。これで `verifiedRtbMonthlyUrl` のmetadata条件は充足。
+- `checkout-policy.ts` の照合条件を1点修正：Stripeはサブスク用リンクに `subscription_data.trial_settings` の工場出荷デフォルト（`{end_behavior:{missing_payment_method:"create_invoice"}}`）を常時 materialise し、更新APIでも除去できないため、「デフォルトちょうどの場合のみ通過・それ以外のトライアル設定は fail-closed」を明示した（tests/rtb-checkout-policy.test.mjs にケース追加）。
+
+### 残り手作業（この順番で実施）
+
+1. **【ダッシュボード・代表のみ】アカウントの利用規約URL設定** — `consent_collection.terms_of_service=required` は、アカウントに規約URLがないと設定できない（2026-12-20にAPIで試行し、Stripeがこの理由で拒否することを確認済み。アカウント更新はStripeコネクタAPIの対象外）。
+   - https://dashboard.stripe.com/settings/business-details?edit=public → 公開ビジネス情報 → Terms of service URL に `https://riotbasketballacademy.com/ja/rtb/terms` を設定して保存。
+   - 前提：そのURLが本番で実際に表示できること（本RCのリリースと同時に実施するのが安全）。
+2. **【API可】5リンクへ規約同意必須を設定** — 手順1の完了後、各Payment Linkに `consent_collection.terms_of_service=required` を設定（ダッシュボードのリンク編集、またはAPI `POST /v1/payment_links/:id`）。設定後に `/ja/rtb/membership` の実照合で「受付中」に変わることを確認。
+3. **【Vercel環境変数】下表の値を設定**（秘密情報のみコンソールで直接入力。チャット・ファイルに転記しない）。
+4. **【Webhook】エンドポイント作成は環境変数の設定と同一作業で** — 先にエンドポイントだけ作ると、本番ルートが `RTB_WEBHOOK_ENABLED`/署名シークレット未設定の間は全イベントにHTTP 503を返し、Stripeが配信停止に至る（下記2026-12-19通知と同じ失敗になる）。手順：環境変数（特に `RTB_STRIPE_SECRET_KEY`／RTBデータ系）を先に入力 → ダッシュボード Developers → Webhooks で `https://riotbasketballacademy.com/api/rtb/stripe/webhook` を作成し、イベントは `checkout.session.completed`／`checkout.session.async_payment_succeeded`／`checkout.session.async_payment_failed`／`invoice.paid`／`invoice.payment_failed`／`customer.subscription.created`／`customer.subscription.updated`／`customer.subscription.deleted`／`customer.subscription.paused`／`customer.subscription.resumed` の10件（`BILLING_EVENTS` と一致）を選択 → 発行された署名シークレット（`whsec_`）を `RTB_STRIPE_WEBHOOK_SECRET` に入力 → テストイベントで200応答と台帳記録を確認 → 最後に `RTB_WEBHOOK_READY=true`。
+5. **条件文言の確定** — `RTB_APPROVED_CANCELLATION_TEXT`／`RTB_APPROVED_SERVICE_START_TEXT` は代表承認が必要。2026-12-20決定の返金標準条件（B案＋A案日数帯）を踏まえた設定値案：
+   - `RTB_APPROVED_SERVICE_START_TEXT`（案）：「お申し込み（初回決済）の完了後、RTBからの確定連絡をもって利用開始となります。開始日は確定連絡でご案内します。」
+   - `RTB_APPROVED_CANCELLATION_TEXT`（案）：「月額プランは、次回請求日の前日までにRTB受付へご連絡いただくことで解約できます。解約後も当該請求期間の終了日までご利用いただけます。各回の参加費のキャンセル・返金には標準条件（開催8日前まで100％返金／7〜4日前50％返金／3日前〜当日・無断欠席は原則返金なし）を適用します。」
+6. **RTBデータ系の変数名に注意** — コード（`app/ja/rtb/data.ts`）が読むのは `RTB_SUPABASE_SECRET_KEY`（`sb_secret_` で始まる値）。本書の旧記載 `RTB_SUPABASE_SERVICE_ROLE_KEY` はコードと不一致のため使わないこと。
+
+### 環境変数の実値（ID系のみ・秘密情報は含まない）
+
+| 変数 | 値 |
+|---|---|
+| `RTB_STRIPE_ACCOUNT_ID` | `acct_1UGdxZRXDnnSs6XN` |
+| `RTB_APPROVED_TERMS_URL` | `https://riotbasketballacademy.com/ja/rtb/terms` |
+| `RTB_BASE_PRICE_ID` | `price_1UhktzRXDnnSs6XNYvumeUh2` |
+| `RTB_BASE_PAYMENT_LINK_ID` | `plink_1UmbKpRXDnnSs6XNLWncNger` |
+| `RTB_PERFORMANCE_PRICE_ID` | `price_1Uhku1RXDnnSs6XNCECMD54f` |
+| `RTB_PERFORMANCE_PAYMENT_LINK_ID` | `plink_1UmbKqRXDnnSs6XNyT6txfZ6` |
+| `RTB_ATHLETE_2_PRICE_ID` | `price_1UhkttRXDnnSs6XNTUcBaQcZ` |
+| `RTB_ATHLETE_2_PAYMENT_LINK_ID` | `plink_1UmbKrRXDnnSs6XN3RwmN0BS` |
+| `RTB_ATHLETE_4_PRICE_ID` | `price_1UhktvRXDnnSs6XNHO5mEwjG` |
+| `RTB_ATHLETE_4_PAYMENT_LINK_ID` | `plink_1UmbKtRXDnnSs6XNb6zo2IgQ` |
+| `RTB_ATHLETE_8_PRICE_ID` | `price_1UhktxRXDnnSs6XNLyH5gRHz` |
+| `RTB_ATHLETE_8_PAYMENT_LINK_ID` | `plink_1UmbKuRXDnnSs6XNev6HzyQY` |
+
+フラグ類（`RTB_TERMS_APPROVED`／`RTB_CHECKOUT_ENABLED`／`RTB_WEBHOOK_ENABLED`／`RTB_WEBHOOK_READY`／`RTB_DATA_ENABLED`／各 `RTB_*_OPEN`）と秘密情報（`RTB_STRIPE_SECRET_KEY`／`RTB_STRIPE_WEBHOOK_SECRET`／`RTB_SUPABASE_URL`／`RTB_SUPABASE_PUBLISHABLE_KEY`／`RTB_SUPABASE_SECRET_KEY`）は上記の残り手作業の順番どおりに設定する。
+
+### 2026-12-19 Webhook配信エラー通知の診断
+
+- 通知の対象は **RTBのエンドポイントではない**（RTB用エンドポイントはStripe側に未作成＝上記4のとおり）。
+- 失敗していたのは `we_1UnCLqRXDnnSs6XNjVjTaI1d`（`https://riotbasketballacademy.com/api/commerce/rizehope-united-webhook`、同ドメインで唯一 enabled なエンドポイント）。2026-12-16 14:37:57 UTC 以降96回すべてHTTP 503、Stripeは2026-12-25 14:37:57 UTC で配信停止予定。
+- 原因：本番ルートが staged（署名シークレット等の環境が本番で未充足）で全イベントに503を返すため。エンドポイントは `checkout.session.completed` 等を購読しており、無関係な決済イベントでも失敗が積み上がる。
+- 対処（本番側の判断）：(a) 当該ルートの本番環境を充足して200を返すようにするか、(b) 2026-12-25の自動停止前にダッシュボード Developers → Webhooks で当該エンドポイントを無効化する（イベントは後からダッシュボードで再送可能）。このRCブランチには当該ルートのコードが含まれないため、コード側での修正対象ではない。
 
 ## 公開前チェック
 
