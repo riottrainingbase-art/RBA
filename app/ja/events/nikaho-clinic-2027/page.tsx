@@ -39,8 +39,8 @@ const themes = [
 export default function NikahoElementaryClinicPage() {
   return (
     <SiteFrame locale="ja">
-      <main className="bg-[#f6f3ec] text-[#161616]">
-        <header className="bg-[#ff741f] px-5 py-14 sm:py-20">
+      <main className="bg-[#f6f2ec] text-[#121110]">
+        <header className="bg-[#e76d30] px-5 py-14 sm:py-20">
           <div className="mx-auto max-w-6xl">
             <a href="/ja/schedule" className="text-sm font-bold underline underline-offset-4">← 開催予定一覧へ</a>
             <p className="mt-12 text-xs font-black tracking-[.2em]">RBA / NIKAHO DEVELOPMENT CLINIC</p>
@@ -61,7 +61,7 @@ export default function NikahoElementaryClinicPage() {
           </div>
         </header>
         <section className="mx-auto max-w-6xl px-5 py-12 sm:py-16" aria-labelledby="nikaho-facts">
-          <p className="text-xs font-black tracking-widest text-[#a74910]">EVENT INFORMATION</p>
+          <p className="text-xs font-black tracking-widest text-[#a04b17]">EVENT INFORMATION</p>
           <h2 id="nikaho-facts" className="mt-2 text-3xl font-black">開催概要（予定）</h2>
           <dl className="mt-7 grid gap-px border border-black/15 bg-black/15 sm:grid-cols-2">
             {facts.map(([label, value]) => (
@@ -74,7 +74,7 @@ export default function NikahoElementaryClinicPage() {
         </section>
         <section className="bg-white px-5 py-12 sm:py-16" aria-labelledby="nikaho-learning">
           <div className="mx-auto max-w-6xl">
-            <p className="text-xs font-black tracking-widest text-[#a74910]">SKILL × DECISION</p>
+            <p className="text-xs font-black tracking-widest text-[#a04b17]">SKILL × DECISION</p>
             <h2 id="nikaho-learning" className="mt-2 text-3xl font-black">技術を、試合で使える力へ。</h2>
             <p className="mt-4 max-w-3xl leading-8">
               小学生の発達段階や経験に合わせ、1対1や少人数ゲームなどを活用する予定です。
@@ -83,7 +83,7 @@ export default function NikahoElementaryClinicPage() {
             <div className="mt-7 grid gap-3 md:grid-cols-2">
               {themes.map(([num, title, note]) => (
                 <article key={num} className="border-2 border-black p-5">
-                  <span className="text-sm font-black text-[#a74910]">{num} / DEVELOPMENT</span>
+                  <span className="text-sm font-black text-[#a04b17]">{num} / DEVELOPMENT</span>
                   <h3 className="mt-2 text-2xl font-black">{title}</h3>
                   <p className="mt-3 text-sm leading-7">{note}</p>
                 </article>
@@ -92,7 +92,7 @@ export default function NikahoElementaryClinicPage() {
           </div>
         </section>
         <ClinicDaySchedule blocks={nikahoDaySchedule}/>
-        <section className="bg-[#ff741f] px-5 py-12 sm:py-16" aria-labelledby="nikaho-contact">
+        <section className="bg-[#e76d30] px-5 py-12 sm:py-16" aria-labelledby="nikaho-contact">
           <div className="mx-auto max-w-5xl">
             <p className="text-xs font-black tracking-widest">CONTACT / LOCAL ORGANIZER</p>
             <h2 id="nikaho-contact" className="mt-3 text-3xl font-black sm:text-4xl">詳細・お問い合わせ</h2>

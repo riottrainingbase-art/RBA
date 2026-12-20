@@ -29,7 +29,7 @@ export default function Page(){return <GreamRegionalPage
   {label:"ヘッドコーチ",value:"高橋 雄作"},
   {label:"RBAアドバイザー",value:"西尾 優人"},
   {label:"練習会場・曜日",value:"まだ決まっていません"},
-  {label:"募集・料金・登録条件",value:"要確認（確定後にご案内）"}
+  {label:"募集・料金・登録条件",value:"まだ決まっていません"}
  ]}
  actions={[{label:"秋田の練習体験を申し込む",href:trialFormUrl,primary:true},{label:"年間計画・遠征費を見る",href:"#annual-plan-2027"},{label:"活動について問い合わせる",href:"/ja/contact"},{label:"企業・お店としてDSM GREAMを支える",href:"/ja/gream/support"},{label:"GREAM全国のチームを見る",href:"/ja/gream"}]}
  focuses={[
@@ -48,9 +48,9 @@ export default function Page(){return <GreamRegionalPage
  note="チーム登録・運営主体・練習施設・参加費等の条件は、現地側と確認してから正式案内します。企業協賛も相談段階では料金・契約・決済は発生しません。"
  otherRegionHref="/ja/gream-sendai"
  >
-  <section id="akita-u15-results-2026" aria-labelledby="akita-u15-results-heading" style={{ background: "#f4f6f7", borderBottom: "1px solid #dce2e4", padding: "clamp(40px,6vw,76px) max(20px,6vw)" }}>
+  <section id="akita-u15-results-2026" aria-labelledby="akita-u15-results-heading" style={{ background: "#f7f6f4", borderBottom: "1px solid #e4e1dc", padding: "clamp(40px,6vw,76px) max(20px,6vw)" }}>
     <div style={{ maxWidth: 1120, margin: "0 auto" }}>
-      <p style={{ color: "#526169", fontSize: 12, fontWeight: 900, letterSpacing: 2, margin: "0 0 12px" }}>
+      <p style={{ color: "#696052", fontSize: 12, fontWeight: 900, letterSpacing: 2, margin: "0 0 12px" }}>
         GAME RESULTS / JR. WINTER CUP AKITA QUALIFIER
       </p>
       <h2 id="akita-u15-results-heading" style={{ fontSize: "clamp(27px,4.5vw,49px)", letterSpacing: "-.04em", lineHeight: 1.25, margin: "0 0 14px" }}>
@@ -64,7 +64,7 @@ export default function Page(){return <GreamRegionalPage
       </p>
       <table style={{ width: "100%", maxWidth: 790, borderCollapse: "collapse", fontSize: "clamp(13px,2vw,16px)", textAlign: "left", background: "#fff" }}>
         <caption style={{ textAlign: "left", fontWeight: 800, paddingBottom: 9 }}>DSM GREAMの全5試合（スコアはDSM GREAMを先に表記）</caption>
-        <thead style={{ background: "#172026", color: "#fff" }}>
+        <thead style={{ background: "#1f1e1c", color: "#fff" }}>
           <tr>
             <th scope="col" style={{ padding: "11px 9px", whiteSpace: "nowrap" }}>ラウンド</th>
             <th scope="col" style={{ padding: "11px 9px" }}>対戦相手</th>
@@ -73,7 +73,7 @@ export default function Page(){return <GreamRegionalPage
         </thead>
         <tbody>
           {tournamentMatches.map(({ round, opponent, scored, conceded }) => (
-            <tr key={round} style={{ borderBottom: "1px solid #dce2e4" }}>
+            <tr key={round} style={{ borderBottom: "1px solid #e4e1dc" }}>
               <th scope="row" style={{ padding: "11px 9px", whiteSpace: "nowrap" }}>{round}</th>
               <td style={{ padding: "11px 9px", overflowWrap: "anywhere" }}>{opponent}</td>
               <td style={{ padding: "11px 9px", whiteSpace: "nowrap", fontWeight: 850 }}>{scored}–{conceded}</td>
@@ -87,9 +87,9 @@ export default function Page(){return <GreamRegionalPage
     </div>
   </section>
   <GreamAnnualPlan team="akita" />
-  <section id="akita-u15-results-2025" aria-labelledby="akita-u15-results-2025-heading" style={{ background: "#fff", borderBottom: "1px solid #dce2e4", padding: "clamp(38px,5vw,62px) max(20px,6vw)" }}>
+  <section id="akita-u15-results-2025" aria-labelledby="akita-u15-results-2025-heading" style={{ background: "#fff", borderBottom: "1px solid #e4e1dc", padding: "clamp(38px,5vw,62px) max(20px,6vw)" }}>
     <div style={{ maxWidth: 1120, margin: "0 auto" }}>
-      <p style={{ color: "#526169", fontSize: 12, fontWeight: 900, letterSpacing: 2, margin: "0 0 10px" }}>2025 SEASON / RESULTS ARCHIVE</p>
+      <p style={{ color: "#696052", fontSize: 12, fontWeight: 900, letterSpacing: 2, margin: "0 0 10px" }}>2025 SEASON / RESULTS ARCHIVE</p>
       <h2 id="akita-u15-results-2025-heading" style={{ fontSize: "clamp(26px,4vw,43px)", margin: "0 0 14px" }}>2025年度 男子の試合結果</h2>
       <p style={{ lineHeight: 1.85 }}>第6回秋田県U15バスケットボール選手権大会（Jr.ウインターカップ2025-26秋田県予選）。公式記録の出場名は「D.S.Mユースバスケットボールクラブ」です。</p>
       <p style={{ lineHeight: 1.85 }}><time dateTime="2025-11-02">11月2日</time>・ナイスアリーナ｜男子1回戦 <strong>D.S.M 56–66 Limitless Possibility Club</strong></p>

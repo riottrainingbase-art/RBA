@@ -4,6 +4,7 @@ import { getShizugawaHostedCheckout } from "@/lib/miyagi-united-payments";
 export const dynamic = "force-dynamic";
 import { SiteFrame } from "@/components/site-frame";
 import { MiyagiUnitedProgramme } from "@/components/united-miyagi";
+import { LocationHeader, locationVisuals } from "@/components/location-header";
 
 export const metadata: Metadata = {
   title: "RBA UNITED｜志津川育成合宿からRIZEHOPEへ",
@@ -12,5 +13,5 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <SiteFrame locale="ja"><MiyagiUnitedProgramme shizugawaPayable={getShizugawaHostedCheckout().open}/></SiteFrame>;
+  return <SiteFrame locale="ja"><LocationHeader {...locationVisuals.shizugawa}/><MiyagiUnitedProgramme shizugawaPayable={getShizugawaHostedCheckout().open}/></SiteFrame>;
 }

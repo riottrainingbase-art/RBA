@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 import { aichiRegistrationReady } from "@/lib/aichi-clinic-server";
 import { AichiClinicFees } from "@/components/aichi-clinic-fees";
 import { SiteFrame } from "@/components/site-frame";
+import { LocationHeader, locationVisuals } from "@/components/location-header";
 import { aichiClinic as event, aichiFee, isAichiEarlyCheckoutOpen } from "@/lib/aichi-clinic-2027";
 export const metadata:Metadata={
  title:"RBA 愛知 1DAY クリニック｜2027年2月23日（火・祝）",
@@ -16,14 +17,15 @@ export const dynamic="force-dynamic";
 export default async function Page(){
  const payable = isAichiEarlyCheckoutOpen() || await aichiRegistrationReady();
  const early=aichiFee("full")===event.fees.full.early;
- return <SiteFrame locale="ja"><main className="bg-[#F6F1E7] text-[#121110]">
-  <header className="bg-[#121110] text-[#F6F1E7] px-5 py-14 sm:py-20"><div className="mx-auto max-w-5xl">
+ return <SiteFrame locale="ja"><main className="bg-[#c9a86a] text-[#121110]">
+  <LocationHeader {...locationVisuals.aichi}/>
+  <header className="bg-[#121110] text-[#c9a86a] px-5 py-14 sm:py-20"><div className="mx-auto max-w-5xl">
    <a className="text-sm font-bold underline" href="/ja/schedule">← 開催日程</a>
    <p className="mt-8 text-xs font-black tracking-widest">RBA / AICHI DEVELOPMENT CLINIC</p>
    <h1 className="mt-3 text-[clamp(2.5rem,7vw,5rem)] font-black leading-tight">技術を、<br/>試合で使える力へ。</h1>
    <h2 className="mt-5 text-2xl font-black">{event.title}</h2>
    <p className="mt-4 border-y border-[#C9A86A] py-4 text-xl font-black">{event.dateLabel}<br/>{event.time}</p>
-   <p className="mt-5 text-sm font-bold">会場は豊田市内（使用許可取得済み）。会場名は決まり次第、このページと申込者へのメールでお知らせします。早割あり・事前決済制。{payable?"正式受付中です。":"正式募集と決済は開始していません。"}</p>
+   <p className="mt-5 text-sm font-bold">会場は豊田市内（使用許可取得済み）。会場名は決まり次第、このページと申込者へのメールでお知らせします。{early?"早割あり":"通常料金"}・事前決済制。{payable?"正式受付中です。":"正式募集と決済は開始していません。"}</p>
    {early&&<p className="mt-5 border border-[#C9A86A] p-4 text-lg font-black">1月31日23:59までのお支払いで、最大2,200円の早割が適用されます</p>}
    <a href="#entry" className="mt-6 inline-block bg-[#A64A12] px-5 py-4 font-black text-white">参加方法・受付状況 →</a>
   </div></header>

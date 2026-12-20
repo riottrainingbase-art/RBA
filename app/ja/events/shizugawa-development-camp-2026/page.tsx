@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { SiteFrame } from "@/components/site-frame";
+import { LocationHeader, locationVisuals } from "@/components/location-header";
 import styles from "./page.module.css";
 import { CampApplication } from "./camp-application";
 
@@ -30,15 +31,16 @@ export default function Page() {
   return <SiteFrame locale="ja"><div className={styles.page}>
     <section className={styles.hero}>
       <a className={styles.back} href="/ja/schedule">← 開催日程へ</a>
-      <div className={styles.brand}><Image src="/rba-logo-original.jpg" alt="RBA公式ロゴ" width={53} height={76}/><span>RBA DEVELOPMENT CAMP<br/><small>SHIZUGAWA / MINAMISANRIKU</small></span></div>
+      <div className={styles.brand}><Image src="/rba-logo-original.jpg" alt="RBA公式ロゴ" width={53} height={81}/><span>RBA DEVELOPMENT CAMP<br/><small>SHIZUGAWA / MINAMISANRIKU</small></span></div>
       <p className={styles.eyebrow}>MIYAGI · 2026.11.07–08</p>
       <h1>海と森の志津川で、<br/>次のプレーへ。</h1>
       <p className={styles.heroLead}>攻めて終わり。守って終わり。その先へ。<br/>攻守が変わった瞬間に、見て、選んで、動き出す。</p>
       <div className={styles.heroFacts}><strong>11.7<span> SAT</span> — 8<span> SUN</span></strong><p>宮城県志津川自然の家<br/>小学4年〜中学3年 ／ 宿泊・日帰りを選べます</p></div>
       <a className={styles.primary} href="#entry">{closed ? "開催・お問い合わせの案内を見る" : "このページから申し込む"} <span aria-hidden="true">↗</span></a>
-      <svg className={styles.coast} viewBox="0 0 1200 280" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 126 80 95 145 115 224 55 305 87 385 61 465 113 560 96 640 145 715 107 800 131 880 62 980 99 1070 50 1200 100V280H0Z" fill="#184b46"/><path d="M0 170Q160 125 320 180T640 180T960 180T1280 180V280H0Z" fill="#0b3542"/><path d="M0 211Q150 177 300 216T600 216T900 216T1200 216M0 249Q150 215 300 254T600 254T900 254T1200 254" stroke="#e6f0e9" strokeWidth="2" fill="none" opacity=".4"/></svg>
+      <svg className={styles.coast} viewBox="0 0 1200 280" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 126 80 95 145 115 224 55 305 87 385 61 465 113 560 96 640 145 715 107 800 131 880 62 980 99 1070 50 1200 100V280H0Z" fill="#32312f"/><path d="M0 170Q160 125 320 180T640 180T960 180T1280 180V280H0Z" fill="#272624"/><path d="M0 211Q150 177 300 216T600 216T900 216T1200 216M0 249Q150 215 300 254T600 254T900 254T1200 254" stroke="#f0ece6" strokeWidth="2" fill="none" opacity=".4"/></svg>
     </section>
     <div className={styles.ribbon}><span>SHIZUGAWA</span><strong>いつもの自分に、新しい選択肢を。</strong><span>COURT / LEARNING / STAY</span></div>
+    <LocationHeader {...locationVisuals.shizugawa}/>
 
     <section className={styles.section} aria-labelledby="learning"><p className={styles.eyebrow}>THE NEXT PLAY</p><h2 id="learning">切り替えは、<br/>走る速さだけじゃない。</h2><p className={styles.intro}>ボールを失った後、立ち止まってしまう。守った後、次の攻めに関われない。そんな場面を、考えて動けるきっかけに。今回のテーマは、現代バスケットボールの攻守の切り替えです。</p>
       <div className={styles.themes}>{themes.map(t=><article key={t.n}><p className={styles.eyebrow}>{t.n} / {t.en}</p><h3>{t.title.split("\n").map((line,i)=><span key={line}>{i>0?<br/>:null}{line}</span>)}</h3><p>{t.body}</p></article>)}</div>
