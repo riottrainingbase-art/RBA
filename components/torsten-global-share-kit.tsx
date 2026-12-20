@@ -74,20 +74,20 @@ export function TorstenGlobalShareKit() {
 
   return <div style={{ display: "grid", gap: 18 }}>
     <fieldset style={{ padding: 0, margin: 0, border: 0 }}>
-      <legend style={{ fontWeight: 700, marginBottom: 12, color: "#111" }}>Choose a language for the recipient</legend>
+      <legend style={{ fontWeight: 700, marginBottom: 12, color: "#121110" }}>Choose a language for the recipient</legend>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
-        {messages.map((item) => <label key={item.code} style={{ cursor: "pointer", border: "1px solid #aaa", borderRadius: 24, padding: "9px 14px", background: selected === item.code ? "#121212" : "#fff", color: selected === item.code ? "#fff" : "#111", fontWeight: selected === item.code ? 700 : 400 }}>
+        {messages.map((item) => <label key={item.code} style={{ cursor: "pointer", border: "1px solid #acaaa4", borderRadius: 24, padding: "9px 14px", background: selected === item.code ? "#121110" : "#fff", color: selected === item.code ? "#fff" : "#121110", fontWeight: selected === item.code ? 700 : 400 }}>
           <input type="radio" name="global-share-language" value={item.code} checked={selected === item.code} onChange={() => { setSelected(item.code); setFeedback(""); setManual(false); }} style={{ marginRight: 7 }} />
           {item.label}
         </label>)}
       </div>
     </fieldset>
-    <label htmlFor="torsten-global-share-message" style={{ color: "#111", fontWeight: 700 }}>Copy-ready, factual event description</label>
-    <textarea id="torsten-global-share-message" lang={current.code === "zh" ? "zh-Hant" : current.code} readOnly rows={12} value={current.text} onFocus={(e) => { if (manual) e.currentTarget.select(); }} style={{ width: "100%", padding: 16, background: "#fff", color: "#111", fontSize: 15, lineHeight: 1.7, border: "1px solid #777", borderRadius: 8, resize: "vertical" }} />
+    <label htmlFor="torsten-global-share-message" style={{ color: "#121110", fontWeight: 700 }}>Copy-ready, factual event description</label>
+    <textarea id="torsten-global-share-message" lang={current.code === "zh" ? "zh-Hant" : current.code} readOnly rows={12} value={current.text} onFocus={(e) => { if (manual) e.currentTarget.select(); }} style={{ width: "100%", padding: 16, background: "#fff", color: "#121110", fontSize: 15, lineHeight: 1.7, border: "1px solid #787672", borderRadius: 8, resize: "vertical" }} />
     <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
       <button type="button" onClick={copy} className="button button-dark">{feedback.startsWith("Text copied") ? <Check size={18} aria-hidden="true" /> : <Copy size={18} aria-hidden="true" />} Copy description</button>
       <button type="button" onClick={share} className="button button-dark"><Share2 size={18} aria-hidden="true" /> Open share menu</button>
     </div>
-    <p role="status" aria-live="polite" style={{ minHeight: 24, color: "#333", margin: 0 }}>{feedback || "Review the text before sharing. No email or post is sent by this page."}</p>
+    <p role="status" aria-live="polite" style={{ minHeight: 24, color: "#343230", margin: 0 }}>{feedback || "Review the text before sharing. No email or post is sent by this page."}</p>
   </div>;
 }

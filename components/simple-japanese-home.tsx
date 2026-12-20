@@ -8,6 +8,8 @@ import { SiteFrame } from "./site-frame";
 import { JapaneseEventCalendar } from "./japanese-event-calendar";
 import { ProgrammeBrandChooser } from "./programme-brand-chooser";
 import { RbaServiceShowcase } from "./rba-service-showcase";
+import { PhotoBand } from "./photo-band";
+import { JapanLocationsMap } from "./japan-locations-map";
 import styles from "./simple-japanese-home.module.css";
 
 export async function SimpleJapaneseHome() {
@@ -26,7 +28,7 @@ export async function SimpleJapaneseHome() {
             <p className={styles.intro}><strong>{rbaBrand.family.introduction}</strong><br/>{rbaBrand.family.empathy}</p>
             <p className={styles.intro}>{rbaBrand.family.value}</p>
             <nav className={styles.actions} aria-label="目的別のご案内" data-home-entry="primary">
-              <a className={styles.primary} href="/ja/registration#pay-entry">申込・お支払い</a>
+              <a className={styles.primary} href="#home-programmes">開催予定・参加申込</a>
               <a className={styles.secondary} href="/ja/sendai-school">スクール・体験</a>
               <a className={styles.secondary} href="/ja/coaches" data-growth-id="home-hero-coaches">指導者の学び</a>
               <a className={styles.secondary} href="/ja/team-training" data-growth-id="home-hero-team-training">チーム指導・開催相談</a>
@@ -34,10 +36,6 @@ export async function SimpleJapaneseHome() {
               <a className={styles.secondary} href="/ja/my-homecourt">MY HOME COURT</a>
               <a className={styles.secondary} href="/ja/partners">協賛・連携</a>
             </nav>
-            <div className="flex flex-wrap gap-x-6">
-              <a className={styles.textLink} href="#home-programmes">開催予定・参加申込 →</a>
-              <a className={styles.textLink} href="/ja/registration#payment-help">決済案内の未着・お支払いの確認 →</a>
-            </div>
           </header>
           <HomeServiceEntry locale="ja"/>
           <ProgrammeBrandChooser locale="ja"/>
@@ -53,10 +51,12 @@ export async function SimpleJapaneseHome() {
             </nav>
           </section>
 
+          <PhotoBand src="/photos/clinic-players.jpg" alt="RBAのクリニックに参加した選手たちの集合写真" width={1280} height={853} en="CLINICS, ACROSS JAPAN" ja="各地の体育館で開くクリニック" />
+
           <section className={styles.schoolSpotlight} id="rba-for-you" aria-labelledby="home-sendai-school">
             <div className={styles.schoolSpotlightIntro}>
               <h2 id="home-sendai-school">仙台のスクール・チーム</h2>
-              <p>太白区のU15スクールは木曜・月3回。U12スクールは日程を調整中です。決まり次第、このページとスクール案内でお知らせします。</p>
+              <p>所属チームはそのままに、もう一つ学べる場所を。太白区のU15スクールは毎週木曜18:00〜19:30・月3回（定員25名）。体験料は1,500円で、入会した場合は入会金から差し引きます。U12スクールは金曜・茂庭台小学校（会場候補）で開講準備中です。</p>
             </div>
             <nav className={styles.schoolSpotlightActions} aria-label="仙台の体験・年代別案内">
               <a href="/ja/sendai-school">スクールの日程・体験</a>
@@ -94,6 +94,7 @@ export async function SimpleJapaneseHome() {
               <a href="/ja/about/governance">運営体制・会則</a>
             </nav>
           </section>
+          <JapanLocationsMap />
           <RegionalClubNetwork />
           <div id="home-partners" className={styles.sponsorAnchor}>
             <CorporateSupportStrip locale="ja" directoryOnly />
