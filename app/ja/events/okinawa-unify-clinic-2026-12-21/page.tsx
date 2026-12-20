@@ -34,7 +34,7 @@ export default function Page() {
           <div>
             <p className={styles.kicker}>CO-HOSTED CLINIC / 共催</p>
             <div className={styles.cohostLockup} aria-label="Riot Basketball Academy と UNIFY OKINAWA の共催">
-              <div className={styles.cohostLogo}><Image src="/rba-logo-original.jpg" alt="Riot Basketball Academy ロゴ" width={76} height={106} /><span>RIOT BASKETBALL<br />ACADEMY</span></div>
+              <div className={styles.cohostLogo}><Image src="/rba-logo-original.jpg" alt="Riot Basketball Academy ロゴ" width={76} height={117} /><span>RIOT BASKETBALL<br />ACADEMY</span></div>
               <span className={styles.cohostCross} aria-hidden="true">×</span>
               <div className={styles.cohostLogo}><Image src="/unify-okinawa-profile-logo.svg" alt="UNIFY OKINAWA BASKETBALL CLUB ロゴ" width={111} height={112} unoptimized /><span>UNIFY OKINAWA<br />BASKETBALL CLUB U15</span></div>
             </div>

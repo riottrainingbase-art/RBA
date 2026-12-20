@@ -7,7 +7,7 @@ export function DevelopmentJourneyLink(){
   if(!/^\/ja\/(?:events(?:\/|$)|camp(?:\/|$)|clinic-request$|team-development$|international(?:\/|$)|team-training$|team-visit-clinic$|after-application$|payment-complete$)/.test(path))return null;
   return <section aria-labelledby="development-journey-title" className="border-t border-[#dfd8cc] bg-[#f6f3ee] px-6 py-8 text-[#282725]">
     <div className="mx-auto max-w-[1000px]">
-      <div className="flex items-center gap-4"><Image src="/rba-logo-original.jpg" alt="RBA公式ロゴ" width={30} height={42}/><h2 id="development-journey-title" className="text-2xl font-extrabold">この経験を、次の挑戦へ。</h2></div>
+      <div className="flex items-center gap-4"><Image src="/rba-logo-original.jpg" alt="RBA公式ロゴ" width={30} height={46}/><h2 id="development-journey-title" className="text-2xl font-extrabold">この経験を、次の挑戦へ。</h2></div>
       <p className="my-4 leading-8">普段の練習、保護者の見守り、指導者との共有。クリニックやキャンプを一日で終わらせず、本人が目指す次の一歩を一緒に考えます。</p>
       <div className="grid gap-3 sm:grid-cols-2">
         <Link href="/ja/after-application" data-growth-id="programme-registration-guide" className="flex min-h-12 items-center border border-[#dfd8cc] bg-white px-4 py-3 font-bold">申込後の流れを確認 →</Link>

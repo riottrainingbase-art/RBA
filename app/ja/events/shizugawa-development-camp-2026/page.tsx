@@ -31,7 +31,7 @@ export default function Page() {
   return <SiteFrame locale="ja"><div className={styles.page}>
     <section className={styles.hero}>
       <a className={styles.back} href="/ja/schedule">← 開催日程へ</a>
-      <div className={styles.brand}><Image src="/rba-logo-original.jpg" alt="RBA公式ロゴ" width={53} height={76}/><span>RBA DEVELOPMENT CAMP<br/><small>SHIZUGAWA / MINAMISANRIKU</small></span></div>
+      <div className={styles.brand}><Image src="/rba-logo-original.jpg" alt="RBA公式ロゴ" width={53} height={81}/><span>RBA DEVELOPMENT CAMP<br/><small>SHIZUGAWA / MINAMISANRIKU</small></span></div>
       <p className={styles.eyebrow}>MIYAGI · 2026.11.07–08</p>
       <h1>海と森の志津川で、<br/>次のプレーへ。</h1>
       <p className={styles.heroLead}>攻めて終わり。守って終わり。その先へ。<br/>攻守が変わった瞬間に、見て、選んで、動き出す。</p>

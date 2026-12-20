@@ -42,7 +42,7 @@ export default function AdvancedPaidServicesPage(){
  <GrowthClickTracking/>
  <section className={styles.hero}><div className={styles.wrap}>
   <a href="/ja/services" className={styles.back}>← 公式サービス一覧へ</a>
-  <div className={styles.brand}><Image src="/rba-logo-original.jpg" alt="Riot Basketball Academy公式ロゴ" width={45} height={63}/><span>RIOT BASKETBALL ACADEMY / ADVANCED SERVICES</span></div>
+  <div className={styles.brand}><Image src="/rba-logo-original.jpg" alt="Riot Basketball Academy公式ロゴ" width={45} height={69}/><span>RIOT BASKETBALL ACADEMY / ADVANCED SERVICES</span></div>
   <p className={styles.kicker}>CONTINUOUS LEARNING × REAL COACHING</p>
   <h1>単発で終わらない、<br/><em>本当に続く育成を。</em></h1>
   <p className={styles.lead}>現在利用できる有料会員・訪問指導と、これから検討する個別サポートを、料金・提供範囲・申込状態まで分けてご案内します。</p>
