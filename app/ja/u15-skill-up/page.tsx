@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { SiteFrame } from "@/components/site-frame";
 import { GrowthClickTracking } from "@/components/growth-click-tracking";
 import { SchoolTrialForm } from "@/components/school-trial-form";
+import { PhotoBand } from "@/components/photo-band";
+import { StepFlow } from "@/components/step-flow";
 
 export const metadata: Metadata = {
   manifest: "/rba-definitive/manifest.json",
@@ -100,6 +102,8 @@ export default function Page(){
         ].map(([k,v])=><div key={k} style={{background:"#fff",padding:"26px 24px"}}><div style={{fontSize:12,letterSpacing:2,color:"#6b6b65",marginBottom:8}}>{k}</div><strong style={{fontSize:22}}>{v}</strong></div>)}
       </section>
 
+      <PhotoBand src="/photos/coach-guidance.jpg" alt="練習で選手に声をかけるRBAの指導者" width={874} height={582} en="ON THE COURT" ja="いつもの練習を、そのまま体験する" />
+
       <section style={{padding:"72px 6vw",background:"#111",color:"#fff"}}>
         <p style={{fontSize:12,letterSpacing:3,color:"#aaa",fontWeight:700}}>DEVELOPMENT PRINCIPLE</p>
         <h2 style={{fontSize:"clamp(30px,4.2vw,50px)",lineHeight:1.05,margin:"12px 0 18px"}}>SKILL × PERCEPTION × DECISION × GAME</h2>
@@ -167,6 +171,14 @@ export default function Page(){
       <section style={{padding:"64px 6vw",background:"#111",color:"#fff"}}>
         <p style={{fontSize:12,letterSpacing:3,color:"#aaa",fontWeight:700}}>REGISTRATION FLOW</p>
         <h2 style={{fontSize:"clamp(30px,4vw,48px)",margin:"10px 0 26px"}}>無料相談 → 条件確認 → 体験・入会</h2>
+        <div style={{margin:"2px 0 38px"}}>
+          <StepFlow tone="dark" ariaLabel="申込みから参加までの流れ" steps={[
+            {title:"無料相談",body:"保護者から、学年・曜日・エリアを相談"},
+            {title:"条件の確認",body:"会場・体験日・費用を個別にご案内"},
+            {title:"体験・入会",body:"内容を確認し、正式申込・決済へ"},
+            {title:"参加と記録",body:"MY HOME COURTで成長を残す"},
+          ]} />
+        </div>
         <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(220px,1fr))",gap:12}}>
           <div style={{border:"1px solid #444",padding:24}}><strong style={{fontSize:26}}>01</strong><h3>保護者の無料相談</h3><p style={{color:"#d8d8d3",lineHeight:1.7}}>希望する学年・曜日・通学エリアを相談フォームからお知らせください。送るだけでは費用はかかりません。</p><a href="https://form.jotform.com/263053122067044" data-growth-id="u15-free-intake-step" target="_blank" rel="noopener noreferrer" style={{color:"#fff",fontWeight:800}}>無料相談へ →</a></div>
           <div style={{border:"1px solid #444",padding:24}}><strong style={{fontSize:26}}>02</strong><h3>会場・体験条件の確認</h3><p style={{color:"#d8d8d3",lineHeight:1.7}}>会場の利用条件が整ってから、日時をご案内します。</p></div>

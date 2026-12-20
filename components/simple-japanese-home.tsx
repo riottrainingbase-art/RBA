@@ -8,6 +8,8 @@ import { SiteFrame } from "./site-frame";
 import { JapaneseEventCalendar } from "./japanese-event-calendar";
 import { ProgrammeBrandChooser } from "./programme-brand-chooser";
 import { RbaServiceShowcase } from "./rba-service-showcase";
+import { PhotoBand } from "./photo-band";
+import { JapanLocationsMap } from "./japan-locations-map";
 import styles from "./simple-japanese-home.module.css";
 
 export async function SimpleJapaneseHome() {
@@ -48,6 +50,8 @@ export async function SimpleJapaneseHome() {
               <a href="/ja/clinic-interest">近くでの開催を希望する（無料）</a>
             </nav>
           </section>
+
+          <PhotoBand src="/photos/clinic-players.jpg" alt="RBAのクリニックに参加した選手たちの集合写真" width={1280} height={853} en="CLINICS, ACROSS JAPAN" ja="各地の体育館で開くクリニック" />
 
           <section className={styles.schoolSpotlight} id="rba-for-you" aria-labelledby="home-sendai-school">
             <div className={styles.schoolSpotlightIntro}>
@@ -90,6 +94,7 @@ export async function SimpleJapaneseHome() {
               <a href="/ja/about/governance">運営体制・会則</a>
             </nav>
           </section>
+          <JapanLocationsMap />
           <RegionalClubNetwork />
           <div id="home-partners" className={styles.sponsorAnchor}>
             <CorporateSupportStrip locale="ja" directoryOnly />
