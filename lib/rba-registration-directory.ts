@@ -1,3 +1,4 @@
+import {quickKindAllowed} from "./registration-workflows.ts";
 import { chibaDevelopmentLeague } from "./chiba-development-league.ts";
 // Canonical public entry points, not payment links. Individual programme pages own prices,
 // deadlines, capacity, legal terms and readiness; this index cannot authorize charging.
@@ -35,3 +36,28 @@ export function visibleRegistrationEntries(now=Date.now()){return registrationEn
 
 // Shared directory/page cutoff, evaluated on each server request.
 export function isRegistrationEntryVisible(id:string,now=Date.now()){return visibleRegistrationEntries(now).some(entry=>entry.id===id);}
+
+/** Presentation-only shortcuts to the existing official programme pages. The destination remains authoritative for readiness, eligibility and price. Never create a payment or bypass a form. */
+export const paymentQuickKinds=["integrated","plan","individual"] as const;
+export type PaymentQuickKind=typeof paymentQuickKinds[number];
+const quickPaymentRoutes:readonly {id:string;kind:PaymentQuickKind;href?:string}[]=[
+ {id:"nago",kind:"integrated"},
+ {id:"miyako-jan23",kind:"integrated"},
+ {id:"shizugawa",kind:"integrated",href:"/ja/events/shizugawa-united-2027/payment?programme=shizugawa"},
+ {id:"saga",kind:"plan"},
+ {id:"okinawa",kind:"plan"},
+ {id:"aichi",kind:"plan"},
+ {id:"chiba",kind:"plan",href:"/ja/events/chiba-development-camp-2027#registration"},
+ {id:"rizehope",kind:"individual",href:"/ja/international/rizehope-japan-2027#choose"},
+ {id:"backbone",kind:"individual"},
+];
+export function paymentQuickEntries(now=Date.now()){
+ const visible=visibleRegistrationEntries(now);
+ return quickPaymentRoutes.flatMap(route=>{
+  const item=visible.find(entry=>entry.id===route.id);
+  return item&&quickKindAllowed(route.id,route.kind)?[{...item,kind:route.kind,href:route.href??item.href}]:[];
+ });
+}
+
+/** One request-time observation for both the quick list and remaining entries. */
+export function registrationRequestTime(){return Date.now();}
