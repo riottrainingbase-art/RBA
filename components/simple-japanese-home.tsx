@@ -40,6 +40,22 @@ export async function SimpleJapaneseHome() {
               <a className={styles.textLink} href="/ja/registration#payment-help">決済案内の未着・お支払いの確認 →</a>
             </div>
           </header>
+          <section className={styles.schoolSpotlight} id="rba-for-you" aria-labelledby="home-sendai-school">
+            <div className={styles.schoolSpotlightIntro}>
+              <h2 id="home-sendai-school">仙台のスクール・チーム</h2>
+              <p>今の所属チームを続けながら学ぶU12・U15スクールと、GREAM U15クラブ。仙台市太白区を中心に体験・参加の無料相談を受け付けています。日時・会場・参加費は個別確認後にご案内します。</p>
+            </div>
+            <nav className={styles.schoolSpotlightActions} aria-label="仙台の体験・年代別案内">
+              <a href="/ja/sendai" data-growth-id="home-sendai-compare">仙台の4つの活動を比較する</a>
+              <a href="/ja/sendai-school" data-growth-id="home-sendai-school-intake">U12・U15スクールの無料相談</a>
+              <a href="/ja/gream-sendai" data-growth-id="home-gream-boys">GREAM仙台 男子U15クラブ</a>
+              <a href="/ja/gream-sendai/girls" data-growth-id="home-gream-girls">女子U15チーム準備・参加希望</a>
+              <a href="/ja/gream">各地域のGREAMクラブ</a>
+              <a href="/ja/u12">小学生の活動</a>
+              <a href="/ja/u15">中学生の活動</a>
+            </nav>
+          </section>
+
           <JapaneseRecruitmentLinks/>
           <HomeServiceEntry locale="ja"/>
           <ProgrammeBrandChooser locale="ja"/>
@@ -52,20 +68,6 @@ export async function SimpleJapaneseHome() {
               <a href="/ja/opportunities">クリニックを探して参加する</a>
               <a href="/ja/national-clinic-tour">チーム・地域でRBAを招いて開催する</a>
               <a href="/ja/clinic-interest">近くでの開催を希望する（無料）</a>
-            </nav>
-          </section>
-
-          <section className={styles.schoolSpotlight} id="rba-for-you" aria-labelledby="home-sendai-school">
-            <div className={styles.schoolSpotlightIntro}>
-              <h2 id="home-sendai-school">仙台のスクール・チーム</h2>
-              <p>太白区のU15スクールは木曜・月3回。U12スクールは日程を調整中です。決まり次第、このページとスクール案内でお知らせします。</p>
-            </div>
-            <nav className={styles.schoolSpotlightActions} aria-label="仙台の体験・年代別案内">
-              <a href="/ja/sendai-school">スクールの日程・体験</a>
-              <a href="/ja/gream-sendai">GREAM仙台 U15の活動・参加について</a>
-              <a href="/ja/gream">各地域のGREAMクラブ</a>
-              <a href="/ja/u12">小学生の活動</a>
-              <a href="/ja/u15">中学生の活動</a>
             </nav>
           </section>
 

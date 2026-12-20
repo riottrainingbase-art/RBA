@@ -27,28 +27,28 @@ const routes = [
     info:"茂庭台小学校を基本会場に、金曜18:00〜19:30・月3回を基本として調整中。",
     cost:u12Fees.ja,
     status:"体験日・会場の使用条件は個別確認",
-    url:"/ja/u12-school", cta:"U12の詳細を見る"
+    url:"/ja/u12-school", cta:"U12の詳細を見る", intake:schoolForm, intakeLabel:"U12の無料相談", intakeId:"u12"
   },
   {
     tag:"U15 / SKILL UP", title:"中学生のスキルアップ", who:"小学6年生〜中学生・所属変更不要",
     info:"木曜18:00〜19:30・原則月3回。1対1・少人数ゲームを通じて見る・判断する力を育成。",
     cost:"月7,700円（税込）／入会金5,500円（税込）・定員25名",
     status:"参加日の会場・受入可否は個別案内",
-    url:"/ja/u15-skill-up", cta:"U15スクールの詳細を見る"
+    url:"/ja/u15-skill-up", cta:"U15スクールの詳細を見る", intake:schoolForm, intakeLabel:"U15 SKILL UPの無料相談", intakeId:"u15"
   },
   {
     tag:"GREAM / BOYS U15", title:"男子U15クラブ", who:"中学生年代・クラブへの参加を検討中",
     info:"2026年に発足した仙台市太白区の男子U15育成チーム。スクールとは活動・登録・料金が別。",
     cost:"2027年度月会費9,900円（税込）。初期費用・遠征費などは個別確認。",
     status:"会場は確保済み。実際の練習曜日・参加資格は個別案内",
-    url:"/ja/gream-sendai", cta:"男子クラブの詳細を見る"
+    url:"/ja/gream-sendai", cta:"男子クラブの詳細を見る", intake:boysForm, intakeLabel:"男子クラブの参加相談（無料）", intakeId:"boys"
   },
   {
     tag:"GREAM / GIRLS U15", title:"女子U15チーム準備", who:"小6・中学生女子の保護者の事前相談",
     info:"2027年の活動開始に向け指導体制・練習枠を調整中。身体づくりと判断力の育成を一体で考えます。",
     cost:"2027年度の月会費9,900円（税込）は決定。設立・その他の費用・日時は未確定。",
     status:"女子チームの正式設立・JBA登録・活動開始日は未確定",
-    url:"/ja/gream-sendai/girls", cta:"女子チーム準備と相談を見る"
+    url:"/ja/gream-sendai/girls", cta:"女子チーム準備と相談を見る", intake:girlsForm, intakeLabel:"女子チームの無料参加希望", intakeId:"girls"
   }
 ] as const;
 
@@ -79,7 +79,7 @@ export default function RbaSendaiPage() {
     <section style={{maxWidth:1100,margin:"auto",padding:"55px 22px 58px"}} id="programmes">
       <p style={{fontSize:12,fontWeight:800,letterSpacing:2,color:"#53657a"}}>CHOOSE BY PURPOSE / 4 OPTIONS</p>
       <h2 style={{fontSize:"clamp(28px,4vw,44px)",lineHeight:1.3,margin:"12px 0 12px"}}>4つの活動を、目的から選ぶ。</h2>
-      <p style={{fontSize:16,lineHeight:1.8,color:subdued,maxWidth:800,marginBottom:28}}>RBAスクールは「所属を変えずに学ぶ」活動。GREAMはU15クラブチームです。入団・月謝・チーム登録の条件は別々にご案内します。</p>
+      <p style={{fontSize:16,lineHeight:1.8,color:subdued,maxWidth:800,marginBottom:28}}>RBAスクールは「所属を変えずに学ぶ」活動。GREAMはU15クラブチームです。入団・月謝・チーム登録の条件は別々にご案内します。すでに相談・申込をされた方は再登録せず、RBAからの正式案内をお待ちください。</p>
       <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,440px),1fr))",gap:15}}>
         {routes.map((r,i)=><article key={r.tag} style={{background:"#fff",border:"1px solid #d8e0e8",borderRadius:10,padding:"clamp(23px,3vw,32px)"}}>
           <p style={{color:"#315d86",fontSize:12,letterSpacing:2,fontWeight:900,margin:"0 0 9px"}}>0{i+1} / {r.tag}</p>
@@ -88,7 +88,7 @@ export default function RbaSendaiPage() {
           <p style={{fontSize:15,lineHeight:1.9,color:subdued}}>{r.info}</p>
           <p style={{fontSize:14,lineHeight:1.75,padding:"14px 16px",background:"#eef3f8",color:ink}}><strong>料金目安・条件</strong><br/>{r.cost}</p>
           <p style={{fontSize:13,lineHeight:1.75,color:subdued}}>{r.status}</p>
-          <a href={r.url} data-growth-id={`sendai-hub-option-${i+1}`} style={{...outline,width:"100%"}}>{r.cta} →</a>
+          <div style={{display:"grid",gap:8}}><a href={r.intake} target="_blank" rel="noopener noreferrer" data-growth-id={`sendai-hub-intake-${r.intakeId}`} style={{...primary,width:"100%"}}>{r.intakeLabel} ↗</a><a href={r.url} data-growth-id={`sendai-hub-option-${i+1}`} style={{...outline,width:"100%"}}>{r.cta} →</a></div>
         </article>)}
       </div>
     </section>
