@@ -5,17 +5,17 @@ import styles from "@/components/event-registration.module.css";
 
 export const metadata: Metadata = {
   title: "RIZEHOPE JAPAN 2027｜国際ユースバスケットボールフェスティバル・参加申込 | RBA",
-  description: "2027年2月27日・28日、宮城県柴田町。国内U12チームの申込と前金決済、個人の無料参加希望登録、海外チームの参加相談、企業協賛・出店・チアダンス出演・記念Tシャツの相談窓口。",
+  description: "2027年2月27日・28日、宮城県柴田町。国内U12チームの申込と前金決済、個人の前金決済案内、海外チームの参加相談、企業協賛・出店・チアダンス出演・記念Tシャツの相談窓口。",
   alternates: { canonical: "https://riotbasketballacademy.com/ja/international/rizehope-japan-2027" },
 };
 export const dynamic = "force-dynamic";
 const domesticApplication = "https://form.jotform.com/263223566035050";
-const unitedInterest = "https://form.jotform.com/263243952545057";
+const unitedInterest = "mailto:riot.training.base@gmail.com?subject=RIZEHOPE%20JAPAN%202027%EF%BD%9CUNITED%E5%80%8B%E4%BA%BA%E5%8F%82%E5%8A%A0%20%E5%89%8D%E9%87%91%E6%A1%88%E5%86%85%E5%B8%8C%E6%9C%9B&body=%E4%BF%9D%E8%AD%B7%E8%80%85%E6%B0%8F%E5%90%8D%EF%BC%9A%0A%E5%B1%85%E4%BD%8F%E9%83%BD%E9%81%93%E5%BA%9C%E7%9C%8C%EF%BC%9A%0A%E5%AD%A6%E5%B9%B4%EF%BC%9A%0A%E6%97%A2%E5%AD%98%E7%94%B3%E8%BE%BC%E7%95%AA%E5%8F%B7%EF%BC%88%E3%81%82%E3%82%8B%E5%A0%B4%E5%90%88%EF%BC%89%EF%BC%9A%0A%0A%E7%B7%8F%E9%A1%8D24%2C800%E5%86%86%E3%80%81%E5%89%8D%E9%87%9112%2C400%E5%86%86%E3%80%81%E6%AE%8B%E9%87%9112%2C400%E5%86%86%E3%81%AE%E5%80%8B%E4%BA%BA%E5%8F%82%E5%8A%A0%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%E3%80%81%E8%B3%87%E6%A0%BC%E3%83%BB%E7%B7%A8%E6%88%90%E3%83%BB%E8%BF%94%E9%87%91%E6%9D%A1%E4%BB%B6%E3%81%A8%E5%80%8B%E5%88%A5%E6%B1%BA%E6%B8%88%E6%A1%88%E5%86%85%E3%82%92%E5%B8%8C%E6%9C%9B%E3%81%97%E3%81%BE%E3%81%99%E3%80%82";
 const overseasForm = "https://form.jotform.com/263325036938057";
 const sponsorForm = "https://form.jotform.com/263222129730046";
 const vendorForm = "https://form.jotform.com/263334944010046";
 const danceForm = "https://form.jotform.com/263334797237063";
-const shirtForm = "https://form.jotform.com/263334807284057";
+const shirtForm = "mailto:riot.training.base@gmail.com?subject=RIZEHOPE%20JAPAN%202027%20T-shirt%20order%20quotation";
 function registrationStatus(now = Date.now()) {
   return {open: now < Date.parse("2027-02-27T00:00:00+09:00")};
 }
@@ -35,10 +35,10 @@ export default function RizehopeJapan2027() {
       {!open&&<p className={styles.note}>オンラインでの新規受付は終了しました。詳細はRBAへお問い合わせください。</p>}
       <section id="choose" className={styles.section}>
         <h2>参加方法を選ぶ</h2>
-        {open&&<p className={styles.note}><strong>参加区分ごとに手続きが異なります</strong><br/>国内チームは公式申込フォームを送信し、RBAから受付番号付きの個別案内を受けて前金33,000円を決済する方式、UNITED個人は無料希望登録、海外チームは無料参加相談から開始します。前金は仮受付であり、正式出場は審査後にご案内します。個人は資格・編成・規約の確認と書面同意後にのみ個別決済をご案内します。すでに支払済みの方は再決済不要です。</p>}<p className={styles.small}>該当する参加方法を1つ選んでください。旅行費は参加費に含まれません。</p>
+        {open&&<p className={styles.note}><strong>参加区分ごとに手続きが異なります</strong><br/>国内チームは公式申込フォームを送信し、RBAから受付番号付きの個別案内を受けて前金33,000円を決済する方式、UNITED個人は前金12,400円の正式案内を依頼し、海外チームは個別見積から前金決済へ進みます。前金は仮受付であり、正式出場は審査後にご案内します。個人は資格・編成・規約の確認と書面同意後にのみ個別決済をご案内します。すでに支払済みの方は再決済不要です。</p>}<p className={styles.small}>該当する参加方法を1つ選んでください。旅行費は参加費に含まれません。</p>
         <nav className={styles.audience} aria-label="参加方法">
           <a href="#domestic"><div><strong>国内チーム</strong><span>U12・チーム代表者</span></div><b>前金33,000円 ›</b></a>
-          <a href="#individual"><div><strong>個人参加</strong><span>東北・小学6年生の保護者</span></div><b>無料希望登録 ›</b></a>
+          <a href="#individual"><div><strong>個人参加</strong><span>東北・小学6年生の保護者</span></div><b>前金12,400円 ›</b></a>
           <a href="#international"><div><strong>海外チーム</strong><span>海外U12チームの代表者</span></div><b>参加相談 ›</b></a>
         </nav>
       </section>
@@ -60,15 +60,15 @@ export default function RizehopeJapan2027() {
           <h3>東北の小学6年生／定員12名</h3>
           <div className={styles.total}><span>通常参加費総額（税込）</span><strong>24,800円</strong></div>
           <div className={styles.fees}><div><span>資格・編成・規約確認と同意後の前金</span><strong>12,400円</strong></div><div><span>正式承認後の残金</span><strong>12,400円</strong></div></div>
-          <p className={styles.note}>希望登録は無料です。登録だけでは課金も参加確定もありません。早割は終了しました。期限前に成立した既存の合意・お支払いには当初条件を適用し、再決済を求めません。</p>
-          {open&&<><span className={styles.step}>無料希望登録</span><p>東北在住の小学6年生の保護者が無料で参加希望を登録してください。RBAが対象資格・編成・規約を確認して正式条件を書面で提示し、保護者の同意後に個別の前金決済をご案内します。</p><a className={styles.primary} href={unitedInterest} target="_blank" rel="noopener noreferrer">個人の無料参加希望を登録する</a><p className={styles.small}>希望登録時に支払いは不要です。前金のみで出場確定とはなりません。</p></>}
+          <p className={styles.note}>個人参加は前金12,400円と残金12,400円で受け付けます。正式案内の依頼だけでは予約・課金は発生せず、保護者の書面同意後に前金決済を行います。早割は終了しました。期限前に成立した既存の合意・お支払いには当初条件を適用し、再決済を求めません。</p>
+          {open&&<><span className={styles.step}>前金・残金方式</span><p>東北在住の小学6年生の保護者から個人参加の正式案内をご依頼ください。RBAが対象資格・編成・規約を確認して正式条件を書面で提示し、保護者の同意後に個別の前金決済をご案内します。</p><a className={styles.primary} href={unitedInterest} target="_blank" rel="noopener noreferrer">個人参加の前金決済案内を依頼する</a><p className={styles.small}>前金のみで出場確定とはなりません。主催者都合で不成立となる場合は全額返金します。</p></>}
           <p>既に希望登録またはお支払い済みの方は、再登録・再決済は不要です。RBAからの個別案内をご確認ください。前金照合後、正式参加承認と残金をご案内します。宿泊・移動費は別途。</p>
           <details><summary>全額返金となる場合</summary><p>資格不適合・満枠・編成不可・主催中止・安全体制不成立・最終規約不同意・正式承認前の辞退は前金全額返金。再決済は不要です。</p></details>
         </div>
       </section>
       <section id="international" className={styles.section}>
         <h2>03 海外U12チーム</h2>
-        <div className={styles.panel}><p>成人代表者から参加条件と希望人数をご連絡ください。競技参加費・期限・条件を書面で確定後、個別の決済をご案内します。旅行費は別契約です。</p>{open&&<a className={styles.primary} href={overseasForm}>海外チームの参加相談</a>}<a className={styles.secondary} href="/international/rizehope-japan-2027">English / 中文の案内</a><p>国内チームの決済リンクを海外チームには使用しません。</p></div>
+        <div className={styles.panel}><p>成人代表者から参加条件と希望人数をご連絡ください。競技参加費・期限・条件を書面で確定後、個別の決済をご案内します。旅行費は別契約です。</p>{open&&<a className={styles.primary} href={overseasForm}>海外チームの正式見積・前金案内を依頼</a>}<a className={styles.secondary} href="/international/rizehope-japan-2027">English / 中文の案内</a><p>国内チームの決済リンクを海外チームには使用しません。</p></div>
       </section>
       <section id="experience" className={styles.section}>
         <h2>競技の外にも、子どもが主役になる時間を。</h2>
@@ -99,9 +99,9 @@ export default function RizehopeJapan2027() {
         </div>
       </section>
       <section id="performance" className={styles.section}><h2>チア・ダンス出演</h2><div className={styles.panel}><h3>地域の子どもたちにも、発表の舞台を。</h3><p>1団体5〜10分を基本に、開会式や試合間の休憩に出演を計画しています。出演登録料・出演者観覧料は無料の提案です。</p><p>出演日、人数、音響、引率、楽曲の使用権、撮影、出演料・交通費は個別協議後に確定します。応募だけで出演は確定しません。</p>{open&&<a className={styles.primary} href={danceForm}>出演を相談する（無料）</a>}</div></section>
-      <section id="goods" className={styles.section}><h2>大会記念Tシャツ</h2><div className={styles.panel}><h3>RBAオリジナル記念Tシャツ（制作予定）</h3><div className={styles.total}><span>予定価格／1枚</span><strong>3,500円</strong></div><p>デザイン・素材・サイズ表・税込の正式価格・納期・受取方法・送料・取消条件の確定後、購入をご案内します。購入希望登録は無料で、購入義務・在庫確保・決済はありません。</p>{open&&<a className={styles.primary} href={shirtForm}>記念Tシャツの先行案内を希望する（無料）</a>}</div></section>
+      <section id="goods" className={styles.section}><h2>大会記念Tシャツ</h2><div className={styles.panel}><h3>RBAオリジナル記念Tシャツ（制作予定）</h3><div className={styles.total}><span>予定価格／1枚</span><strong>3,500円</strong></div><p>デザイン・素材・サイズ表・税込の正式価格・納期・受取方法・送料・取消条件の確定後、購入をご案内します。正式価格と条件の合意後、全額前払いで購入を受け付けます。</p>{open&&<a className={styles.primary} href={shirtForm}>記念Tシャツの正式購入見積を依頼する</a>}</div></section>
       <section id="spectators" className={styles.section}><h2>観戦・来場について</h2><div className={styles.panel}><p>観覧条件・入場可能人数・開場時間・観戦案内は施設・安全体制の確認後にお知らせします。観覧券の販売はまだ行っていません。</p><a className={styles.secondary} href="https://lin.ee/5l1YG8N">RBA公式LINEで最新情報を受け取る</a></div></section>
-      <section className={styles.section}><h2>お申し込み後の流れ</h2><p>国内チーム：公式申込 → 申込確認番号付き個別前金案内 → 前金33,000円の決済・照合 → 仮受付・審査 → 正式承認と残金のご案内 → 条件・完済確認後に参加確定。個人：無料希望登録 → 資格・編成・規約確認 → 書面で条件提示・保護者同意 → 個別前金案内 → 入金照合・正式参加承認 → 残金案内。海外チーム：書面で条件を承認した後に個別案内。協賛・出店：無料相談 → 書面合意 → 個別の請求・決済。出演・記念Tシャツ：無料希望登録 → 条件確定 → 個別案内。</p><p className={styles.small}>参加・返金条件は各フォームと<a href="/ja/policies">RBA参加規約</a>をご確認ください。</p><a className={styles.secondary} href="mailto:riot.training.base@gmail.com">申込・決済について問い合わせる</a></section>
+      <section className={styles.section}><h2>お申し込み後の流れ</h2><p>国内チーム：公式申込 → 申込確認番号付き個別前金案内 → 前金33,000円の決済・照合 → 仮受付・審査 → 正式承認と残金のご案内 → 条件・完済確認後に参加確定。個人：前金決済案内を依頼 → 資格・編成・規約確認 → 書面で条件提示・保護者同意 → 個別前金案内 → 入金照合・正式参加承認 → 残金案内。海外チーム：書面で条件を承認した後に個別案内。協賛・出店：無料相談 → 書面合意 → 個別の請求・決済。出演：運営条件を個別確認。記念Tシャツ：正式見積合意 → 全額前払い。</p><p className={styles.small}>参加・返金条件は各フォームと<a href="/ja/policies">RBA参加規約</a>をご確認ください。</p><a className={styles.secondary} href="mailto:riot.training.base@gmail.com">申込・決済について問い合わせる</a></section>
     </div>
   </SiteFrame>;
 }
