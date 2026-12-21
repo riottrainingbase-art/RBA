@@ -1,3 +1,4 @@
+import { ClinicRegistrationFaq } from "@/components/clinic-registration-faq";
 import type { Metadata } from "next";
 import {aichiRegistrationReady} from "@/lib/aichi-clinic-server";
 import { AichiApplicationForm } from "@/components/aichi-application-form";
@@ -26,5 +27,9 @@ export default async function Page({searchParams}:{searchParams:Promise<{status?
      </div>
    </section>
  ) : payable?<AichiApplicationForm plans={plans} termsVersion={aichiTermsVersion}/>:<p className="mt-6 border-l-4 border-orange-600 bg-neutral-100 p-5">受付準備中です。決済設定・取消条件の最終確認後に受付を開始します。現在は申込送信・参加枠の予約はできません。</p>}
+ <section className="mt-8 border-t border-neutral-300 pt-6" aria-labelledby="aichi-registration-faq">
+   <h2 id="aichi-registration-faq" className="text-2xl font-black">申込・代理決済に関するよくあるご質問</h2>
+   <div className="mt-4 grid gap-3"><ClinicRegistrationFaq /></div>
+ </section>
  <p className="mt-8"><a className="underline" href="/ja/contact">お問い合わせ</a></p></main></SiteFrame>;
 }

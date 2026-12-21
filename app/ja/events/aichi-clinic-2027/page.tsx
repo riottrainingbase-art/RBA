@@ -1,3 +1,4 @@
+import { ClinicRegistrationFaq } from "@/components/clinic-registration-faq";
 import { MobileCtaBar } from "@/components/mobile-cta-bar";
 import { ClinicDaySchedule } from "@/components/clinic-day-schedule";
 import { aichiDaySchedule } from "@/lib/clinic-day-standard";
@@ -43,6 +44,7 @@ export default async function Page(){
     <details className="border border-neutral-300 p-4"><summary className="cursor-pointer font-bold">午前・午後・終日、どれを選べばよいですか？</summary><p className="mt-3">午前は9:00〜12:00、午後は13:30〜17:00。終日は両方に参加でき、昼食と休息の時間もあります。早割では半日2枠を別々に購入する必要はありません。</p></details>
     <details className="border border-neutral-300 p-4"><summary className="cursor-pointer font-bold">保護者向けの内容はありますか？</summary><p className="mt-3">昼休憩中に任意参加の動きづくりの解説を予定しています。選手の90分の休息は確保します。</p></details>
     <details className="border border-neutral-300 p-4"><summary className="cursor-pointer font-bold">すでに個別案内の決済リンクを利用しました。</summary><p className="mt-3">再申込・再決済は不要です。Stripeの領収書とRBAの参加確定案内をご確認ください。不明な場合は<a className="underline" href="/ja/contact">RBAへお問い合わせください</a>。</p></details>
+    <ClinicRegistrationFaq />
    </div>
   </div></section>
   <section className="mx-auto max-w-5xl px-5 py-10" aria-labelledby="aichi-next"><h2 id="aichi-next" className="text-2xl font-black">愛知で、学びを続ける。</h2><p className="mt-3">クリニック参加とは別に、選手・指導者・地域の企業向けの継続サービスがあります。必要なものだけをお選びください。</p>
