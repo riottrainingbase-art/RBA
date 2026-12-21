@@ -38,7 +38,7 @@ begin
     else return null;
  end case;
  if p_slots is distinct from expected or p_amount is null or p_amount not in (regular,regular-1000) or p_identity is null or p_identity='' then return null; end if;
- if p_capacity is distinct from '{"28am":25,"28pm":25,"28eve":25,"29am":25,"29pm":25}'::jsonb then return null; end if;
+ if p_capacity is distinct from '{"28am":30,"28pm":30,"28eve":30,"29am":30,"29pm":30}'::jsonb then return null; end if;
  perform pg_advisory_xact_lock(hashtextextended('saga-winter-2026',0));
  if not exists(select 1 from public.saga_winter_cutover where id and ready) then return null; end if;
  -- Expired or failed checkout is not cancellation. Only documented release frees a hold.
@@ -48,7 +48,7 @@ begin
  -- Direct checkout uses shared slot capacity only; legacy hosted-link quotas must remain until retired.
  foreach slot in array expected loop
   if ((select count(*) from public.saga_winter_applications where slot=any(slots) and release_approved_at is null)
-  + (select count(*) from public.saga_winter_legacy_holds where slot=any(slots) and release_approved_at is null))>=25 then return null; end if;
+  + (select count(*) from public.saga_winter_legacy_holds where slot=any(slots) and release_approved_at is null))>=30 then return null; end if;
  end loop;
  insert into public.saga_winter_applications(identity_hash,plan,slots,guardian,email,phone,player,grade,amount,guardian_consented_at,terms_version)
  values(p_identity,p_plan,expected,p_guardian,p_email,p_phone,p_player,p_grade,p_amount,now(),'saga-winter-2026-12-01') returning id into reserved;

@@ -322,7 +322,7 @@ export default async function SagaPage() {
             <p className={eventStyles.kicker}>RBA SAGA × FUKUOKA / WINTER CLINIC 2026</p>
             <h1>佐賀・福岡<br/>年末バスケットボールクリニック</h1>
             <p className={eventStyles.date}>12月28日（月）・29日（火）</p>
-            <p className={eventStyles.meta}>小学生・中学生（男女）／各部25名／1部から参加OK／保護者見学可能</p>
+            <p className={eventStyles.meta}>小学生・中学生（男女）／各部30名／1部から参加OK／保護者見学可能</p>
             <p className={eventStyles.meta}>{accepting?(maintenance?"受付方法を切り替えています。":"29日単日・2日間も申込受付中。"):"新規受付は終了しました。"}{earlybirdOpen?"12月20日23:59まで全プラン1,000円引き。":""}</p>
             <a className={eventStyles.primary} href="#entry">{maintenance?"日程・料金・受付状況を見る":"日程・料金を見て申し込む"} <ArrowRight size={18}/></a>
           </header>
@@ -346,7 +346,7 @@ export default async function SagaPage() {
                 const labels:Record<keyof typeof sagaAllOffers,[string,string]>={am:["午前のみ","9:00〜12:00"],pm:["午後のみ","13:00〜16:00"],evening:["夜のみ","17:00〜19:00"],daytime:["午前＋午後","9:00〜16:00・休憩あり"],full:["全3部","9:00〜19:00・休憩あり"],day2am:["午前のみ","9:00〜12:00"],day2pm:["午後のみ","13:00〜16:00"],day2full:["終日","9:00〜16:00・休憩あり"],bothdaytime:["昼4部","両日9:00〜16:00"],bothfull:["全5部","28日の夜も含む"]};
                 return {key,name:labels[key][0],time:labels[key][1],price:p.amount-(earlybirdOpen?earlybirdAmount:0),regular:p.amount,open:isPlanOpen(p.starts)};
               })}))}/>:<p>新規受付は終了しました。既存の申込については公式LINEへご相談ください。</p>}
-            <p className={eventStyles.small}>各部25名。{maintenance?"受付再開後に空き枠をご確認ください。":direct?"決済に進む前に空き枠を確認します。":"空き状況は申込後に確認します。"}ご希望の枠が受付できない場合は<a href="https://lin.ee/5l1YG8N">公式LINE</a>へご相談ください。</p>
+            <p className={eventStyles.small}>各部30名。{maintenance?"受付再開後に空き枠をご確認ください。":direct?"決済に進む前に空き枠を確認します。":"空き状況は申込後に確認します。"}ご希望の枠が受付できない場合は<a href="https://lin.ee/5l1YG8N">公式LINE</a>へご相談ください。</p>
             <p className={eventStyles.note}><strong>お支払い後の参加確定</strong><br/>入金と申込内容を照合後、登録メールへ詳細をご案内します。受付できない場合は全額返金。すでにお支払い済みの方は再決済しないでください。</p>
           </section>
 
@@ -390,7 +390,7 @@ export default async function SagaPage() {
           </p>
           <div className="saga-status-row" aria-label="ページ更新情報">
             <span>UPDATED 2026.11.30</span>
-            <strong>12/28・29 開催決定／各部25名</strong>
+            <strong>12/28・29 開催決定／各部30名</strong>
           </div>
           <div className="homecourt-launch-actions">
             <Link className="button button-dark" href="#next">
