@@ -1,0 +1,340 @@
+name: Saga capacity 30 isolated release QA
+
+on:
+  push:
+    branches:
+      - qa/saga-capacity-30-20261222
+
+permissions:
+  contents: read
+
+jobs:
+  deployment-policy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: fc81ff0369a971d4efb4d4f7f912928d7c56ec85
+
+      - name: Setup Node 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Verify deployment budget policy
+        run: node scripts/check-deployment-policy.mjs
+
+      - name: Reject legacy deploy token on main
+        if: github.event_name == 'push' && contains(github.event.head_commit.message, '[deploy]')
+        run: |
+          echo "::error::Legacy [deploy] commit token detected on main. Production should use the verified Preview artifact instead of a new Git-triggered build."
+          exit 1
+
+  static-checks:
+    if: github.ref == 'refs/heads/qa/saga-capacity-30-20261222'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: fc81ff0369a971d4efb4d4f7f912928d7c56ec85
+          fetch-depth: 0
+
+      - name: Setup Node 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Enable pnpm
+        run: corepack enable && corepack prepare pnpm@11.25.0 --activate
+
+      - name: Install dependencies
+        id: dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Deployment policy
+        run: pnpm run audit:deploy-policy
+
+      - name: Clean public URLs and ChatGPT attribution policy
+        run: |
+          node --test tests/clean-public-url.test.mjs
+          node scripts/audit-clean-public-links.mjs
+
+      - name: Clinic travel and registration regression
+        run: node --test tests/clinic-entry-guide.test.mjs tests/clinic-travel-planner.test.mjs tests/clinic-travel-operations.test.mjs
+
+      - name: Multilingual official registration regression
+        run: node --experimental-strip-types --test tests/i18n-registration-live.test.mjs tests/i18n-dhub-public.test.mjs tests/registration-contact-locales.test.mjs tests/design-services-parity.test.mjs
+
+      - name: TypeScript
+        run: pnpm exec tsc --noEmit --pretty false
+
+      - name: RTB verified checkout and billing policy unit tests
+        run: node --experimental-strip-types --test tests/rtb-checkout-policy.test.mjs tests/rtb-billing-policy.test.mjs tests/rtb-pricing-catalog.test.mjs tests/rtb-sendai-day.test.mjs tests/rtb-private-invoice.test.mjs
+
+      - name: COMMAND CENTER reconciliation and missing-data regression
+        run: node --experimental-strip-types --test tests/command-center.test.mjs
+
+      - name: Development pathway and master protocol regression
+        run: node --test tests/development-pathway.test.mjs
+
+      - name: Regional partner and expired event regression
+        run: node --test tests/regional-club-network.test.mjs
+
+      - name: Legacy integration audit unit test
+        run: node --test tests/legacy-integration-audit.test.mjs
+
+      - name: Exact legacy integration inventory
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          LEGACY_SHA: 81304acf8f4a6df57cdbdae6ecbfd4c5ebc8699d
+        run: |
+          git cat-file -e "$LEGACY_SHA^{commit}" || git fetch --no-tags origin "$LEGACY_SHA"
+          git cat-file -e "$BASE_SHA^{commit}" || git fetch --no-tags origin "$BASE_SHA"
+          node audit/legacy-integration/check.mjs --main "$BASE_SHA" --legacy "$LEGACY_SHA" --candidate HEAD --out "$RUNNER_TEMP/rba-legacy-inventory.json"
+
+      - name: Archive legacy integration inventory
+        if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: rba-legacy-integration-inventory
+          path: ${{ runner.temp }}/rba-legacy-inventory.json
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: HOME COURT Japanese + iPhone regression audit
+        run: pnpm run audit:homecourt-ja
+
+      - name: Fukuoka U13 interest and schedule regression
+        run: node --test tests/fukuoka-u13-homecourt-interest.test.mjs
+
+      - name: Global website enquiry and safety regression
+        run: node --test tests/japan-experience-conversion.test.mjs tests/japan-court-exchange.test.mjs
+
+      - name: Site Japanese regression audit
+        run: pnpm run audit:site-ja
+      - name: Site-wide route sitemap and expired registration audit
+        run: node audit/site-wide/check.mjs
+
+      - name: Programme catalogue and registration contact regression
+        run: node --experimental-strip-types --test tests/programme-ssot.test.mjs tests/clinic-entry-list.test.mjs tests/registration-contact-locales.test.mjs tests/design-services-parity.test.mjs tests/public-read-resilience.test.mjs tests/conversion-entry-integrity.test.mjs
+
+      - name: Malay route, payment safety and five-language navigation regression
+        run: node --experimental-strip-types --test tests/malay-public-pages.test.mjs
+
+      - name: English registration and payment discovery regression
+        run: node --experimental-strip-types --test tests/simple-english-entry.test.mjs
+
+      - name: Commerce source inventory and deferred link classification
+        run: |
+          node audit/prepublication/commerce-links.mjs
+          node --test tests/prepublication-link-classification.test.mjs tests/rtb-live-continuity.test.mjs
+
+      - name: Read-only public link audit regression
+        run: node --test tests/public-link-release.test.mjs
+
+      - name: MY HOME COURT growth privacy and trend regression
+        run: node --test tests/homecourt-growth-visualization.test.mjs
+
+      - name: UNITED multilingual participation and membership regression
+        run: node --test tests/united-participation-guide.test.mjs
+
+      - name: UNITED entry, Kobe payment stage and annual calendar regression
+        run: node --experimental-strip-types --test tests/united-entry.test.mjs tests/entry-route-safety.test.mjs tests/united-member-calendar.test.mjs
+
+      - name: U12 U15 GREAM navigation, regional hubs and public recruitment
+        run: node --test tests/gream-category-hubs.test.mjs tests/public-recruitment-navigation.test.mjs tests/sendai-public-intake-navigation.test.mjs
+
+      - name: RBA network partnerships and safety gates
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
+        run: node --test tests/rba-network-partners.test.mjs
+
+      - name: RBA Performance Tee launch and safe checkout verification
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
+        run: node --test tests/rba-performance-tee-launch.test.mjs
+
+      - name: RBA Performance Tee profit calculator and seller-only access
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
+        run: node --test tests/performance-tee-economics.test.mjs
+
+      - name: Torsten Japan signup conversion regression audit
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
+        run: node audit/torsten-japan-landing/check.mjs
+
+      - name: National clinic hosting and payment gate audit
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
+        run: node audit/national-clinic-funnel/check.mjs
+
+      - name: Saga winter earlybird price and checkout cutoff regression
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
+        run: node --experimental-strip-types --test tests/saga-winter-earlybird.test.mjs tests/rba-registration-standard.test.mjs tests/saga-cutover-preflight.test.mjs tests/backbone-chiba-cutover-preflight.test.mjs tests/registration-evidence.test.mjs tests/registration-workflows.test.mjs
+
+      - name: Chiba 2027 schedule, bilingual registration and venue privacy audit
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
+        run: node --test tests/chiba-camp-2027-funnel.test.mjs
+
+      - name: Taipei SPARTANS three-language session and safe payment audit
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
+        run: node --test tests/taipei-dec-2026-spartans.test.mjs
+
+      - name: Member onboarding audit
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
+        run: node audit/member-experience/onboarding-check.mjs
+
+      - name: Email registration and safe-return audit
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
+        run: node audit/email-registration/check.mjs
+
+      - name: MVP partner signup and route access audit
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
+        run: node audit/mvp-partner-room/check.mjs
+
+      - name: Member learning access audit
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
+        run: node audit/member-learning/check.mjs
+
+      - name: Member experience route/render audit
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
+        run: node audit/member-experience/check.mjs
+
+      - name: Brand support publishing approval gate
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
+        run: node --test tests/361-homepage-partner-approval.test.mjs
+
+      - name: Corporate partner link, accessibility, and historical status checks
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
+        run: node --test tests/corporate-support-link-targets.test.mjs
+
+      - name: Okinawa camp live funnel and pricing CTA regression
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
+        run: node --test tests/okinawa-camp-conversion.test.mjs
+
+      - name: RBA revenue service destinations and payment safety
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
+        run: pnpm run audit:revenue-services
+
+      - name: RBA sport-programme margin and launch gates
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
+        run: node --experimental-strip-types --test tests/rba-margin-model.test.mjs
+
+      - name: Completed Torsten event safety
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
+        run: node --test tests/torsten-vol2-post-event.test.mjs
+
+      - name: D-HUB coach cases
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
+        run: node --test tests/dhub-coach-case-lab.test.mjs
+
+      - name: D-HUB member toolkit, free practice and network integration
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
+        run: node --test tests/dhub-member-toolkit.test.mjs tests/dhub-free-practice-funnel.test.mjs tests/dhub-network-integration.test.mjs
+
+      - name: ESLint changed files
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' && github.event_name == 'pull_request' }}
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          git fetch origin "$BASE_REF" --depth=1
+          FILES="$(git diff --name-only --diff-filter=ACMR "origin/$BASE_REF...HEAD" -- '*.ts' '*.tsx' '*.js' '*.mjs')"
+          if [ -z "$FILES" ]; then
+            echo "No changed JavaScript/TypeScript files to lint."
+            exit 0
+          fi
+          printf '%s\n' "$FILES"
+          printf '%s\n' "$FILES" | xargs pnpm exec eslint
+
+  saga-reservation-db-audit:
+    if: github.ref == 'refs/heads/qa/saga-capacity-30-20261222'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: ci_disposable_only
+          POSTGRES_DB: saga_ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: fc81ff0369a971d4efb4d4f7f912928d7c56ec85
+      - name: Test reservation schema and capacity against isolated DB
+        env:
+          PGPASSWORD: ci_disposable_only
+        run: |
+          set -euo pipefail
+          psql -h 127.0.0.1 -U postgres -d saga_ci -v ON_ERROR_STOP=1 -c 'CREATE ROLE anon; CREATE ROLE authenticated; CREATE ROLE service_role BYPASSRLS;'
+          psql -h 127.0.0.1 -U postgres -d saga_ci -v ON_ERROR_STOP=1 -f supabase/migrations/20261130152000_saga_winter_checkout.sql
+          psql -h 127.0.0.1 -U postgres -d saga_ci -v ON_ERROR_STOP=1 -f supabase/migrations/20261201100729_saga_direct_checkout_inactive_capacity_foundation.sql
+          psql -h 127.0.0.1 -U postgres -d saga_ci -v ON_ERROR_STOP=1 -f supabase/migrations/20261209071402_saga_direct_shared_slot_capacity_only.sql
+          psql -h 127.0.0.1 -U postgres -d saga_ci -v ON_ERROR_STOP=1 -f supabase/migrations/20261220135400_saga_winter_direct_capacity_30.sql
+          psql -h 127.0.0.1 -U postgres -d saga_ci -v ON_ERROR_STOP=1 -f docs/saga-legacy-duplicate-alias-review.sql
+          psql -h 127.0.0.1 -U postgres -d saga_ci -v ON_ERROR_STOP=1 -f docs/saga-confirmation-outbox-review.sql
+          psql -h 127.0.0.1 -U postgres -d saga_ci -v ON_ERROR_STOP=1 -f tests/saga-reservation-isolated.sql
+
+  production-sitemap-audit:
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && github.event.action == 'opened' && github.head_ref == 'feature/sitewide-production-safe-20261130')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: fc81ff0369a971d4efb4d4f7f912928d7c56ec85
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Read-only live public sitemap audit (no API or checkout calls)
+        run: node audit/public-links/check.mjs --sitemap-only
+
+  browser-release-audit:
+    if: github.ref == 'refs/heads/qa/saga-capacity-30-20261222'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: fc81ff0369a971d4efb4d4f7f912928d7c56ec85
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: corepack enable && corepack prepare pnpm@11.25.0 --activate
+      - run: pnpm install --frozen-lockfile
+      - name: Build the release candidate (no Vercel deployment)
+        run: pnpm exec next build
+      - name: Install isolated browser audit dependency
+        run: |
+          npm install --prefix "$RUNNER_TEMP/rba-browser-audit" --no-save --ignore-scripts playwright@1.58.2
+          "$RUNNER_TEMP/rba-browser-audit/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Read-only desktop and mobile render audit
+        run: |
+          pnpm exec next start --hostname 127.0.0.1 --port 3100 > "$RUNNER_TEMP/rba-next.log" 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 60); do
+            if curl --silent --fail http://127.0.0.1:3100/ > /dev/null; then break; fi
+            if ! kill -0 "$server_pid" 2>/dev/null; then exit 1; fi
+            sleep 1
+          done
+          curl --silent --fail http://127.0.0.1:3100/ > /dev/null
+          RBA_VISUAL_PREVIEW_DIR="$RUNNER_TEMP/rba-visual-preview" RBA_BROWSER_MODULE="$RUNNER_TEMP/rba-browser-audit/node_modules/playwright/index.mjs" node audit/browser-release/check.mjs
+
+      - name: Archive anonymous visual preview for director review
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rba-visual-preview
+          path: ${{ runner.temp }}/rba-visual-preview/*.png
+          if-no-files-found: error
+          retention-days: 14
