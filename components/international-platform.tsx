@@ -41,6 +41,8 @@ export function InternationalPlatform({locale}:{locale:Locale}){
     <div className={styles.pathGrid}>{intentPaths[locale].map(([tag,body,href],index)=><a className={styles.pathCard} key={tag} href={href}><span className={styles.pathTag}>{tag}</span><h3>{intentLabels[locale][index]}</h3><p>{body}</p><span className={styles.pathAction}>{({en:"View details",ja:"詳しく見る","zh-tw":"了解更多",ko:"자세히 보기"})[locale]}<ArrowRight size={18} aria-hidden="true"/></span></a>)}</div>
   </section>
   <AcademyPartnershipLink locale={locale}/>
+  {locale==="en"&&<section className="section-pad" aria-labelledby="field-insight-link"><div className={styles.visitInner}><p className="section-index">RBA FIELD INSIGHT</p><h2 id="field-insight-link">Exploring Japan with a sports product?</h2><p>Independent, coach-led market readiness research for overseas sports technology and youth development organisations. Request a scoped business quotation before committing to a launch.</p><a className="button button-dark" href="/international/field-insight">Explore market research services <ArrowRight size={18}/></a></div></section>}
+
   <div className="section-pad"><ProgrammeBrandChooser locale={locale} compact/></div>
   <section className={`section-pad ${styles.visitBand}`} aria-labelledby="japan-experience-hub">
     <div className={styles.visitInner}>
