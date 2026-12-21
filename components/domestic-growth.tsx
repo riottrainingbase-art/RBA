@@ -2,17 +2,17 @@ import { rbaBrand } from "@/lib/rba-brand-copy";
 import { SiteFrame } from "@/components/site-frame";
 
 export type GrowthMode = "hub" | "interest" | "family" | "team";
-const demandForm = "/ja/payments";
+const demandForm = "/ja/registration";
 const corporateForm = "https://form.jotform.com/262981949108066";
 const hostForm = "https://form.jotform.com/262648437888073";
 const choices = [
-  { n:"01", title:"近くでクリニックを開催してほしい", body:"現在受付中の有料クリニックから参加する企画をお選びください。", href:"/ja/clinic-interest", cta:"現在受付中の有料クリニックを見る" },
+  { n:"01", title:"受付中のクリニックに参加したい", body:"現在受付中の有料クリニックから参加する企画をお選びください。", href:"/ja/clinic-interest", cta:"現在受付中の有料クリニックを見る" },
   { n:"02", title:"会社の親子企画に、バスケを。", body:"社員ご家族の交流、地域の体験会、施設イベントの一企画として。企業・団体向け。", href:"/ja/family-basketball", cta:"親子企画の内容を見る" },
   { n:"03", title:"次の練習まで、つながる指導を。", body:"チームの課題に合わせて、訪問・日常での実践・再確認を組み合わせます。", href:"/ja/team-development", cta:"3回の継続モデルを見る" },
 ];
 const content = {
   hub: { kicker:"RBA / YOUR COURT, YOUR NEXT STEP", title:<>RBAを、<br/>あなたのコートへ。</>, lead:"参加したいという声から、地域の開催へ。会社の親子企画から、チームの継続支援まで。目的に合った相談先をお選びください。", cta:"目的から選ぶ", href:"#choose", note:"参加は各企画の有料申込・決済へ進みます。主催者・企業の開催相談は個別に条件をご案内します。" },
-  interest: { kicker:rbaBrand.field, title:<>「近くでも開催してほしい」<br/>という声をお聞かせください。</>, lead:"現在受付中のクリニックを公式申込・決済ページからお選びください。地域での開催を企画する主催者は、開催相談から正式な条件・見積をご依頼いただけます。", cta:"現在受付中の有料クリニックを見る", href:demandForm, note:"開催予定の企画は全額前払いで受け付けます。条件付き先行予約の場合は成立条件・返金条件を決済前に提示し、主催者都合の不成立は全額返金します。" },
+  interest: { kicker:rbaBrand.field, title:<>自分に合うクリニックを、<br/>公式受付から。</>, lead:"現在受付中のクリニックを公式申込・決済ページからお選びください。地域での開催を企画する主催者は、開催相談から正式な条件・見積をご依頼いただけます。", cta:"現在受付中の有料クリニックを見る", href:demandForm, note:"有料受付を開始した企画は全額前払いです。条件付き先行予約は実施可能性・安全・大会日程・返金条件を確認できた企画のみ受け付け、主催者都合の不成立は全額返金します。旧無料希望登録だけでは、参加申込や予約が成立することはなく、お支払いも不要です。参加する義務もありません。開催をお約束するものではありません。" },
   family: { kicker:"企業・団体向け / 親子バスケットボール", title:<>一緒に動くと、<br/>会話が生まれる。</>, lead:"初めてのバスケットボールを、親子で。社員ご家族の交流や、地域の親子向けイベントとして、会場と年齢に合う体験を設計します。", cta:"親子企画を無料で相談する", href:corporateForm, note:"企業・団体の担当者向けの企画相談です。個人の参加申込ではありません。相談・初回見積は無料です。" },
   team: { kicker:"チーム・地域主催者向け / 継続支援", title:<>教わったことを、<br/>普段の練習へ。</>, lead:"一つの課題を、訪問指導だけで終わらせず、日常の練習で試して確かめる。選手への指導と、指導者への引き継ぎを組み合わせる継続モデルです。", cta:"チームの継続支援を相談する", href:hostForm, note:"初回のみの開催も相談できます。3回の契約や自動更新を前提とした受付ではありません。" },
 };
@@ -29,7 +29,7 @@ export function DomesticGrowth({mode}:{mode:GrowthMode}) {
     <div className="dg-wrap">
       {mode==="hub"&&<section id="choose" className="dg-section"><h2>あなたの目的から、選べます。</h2><div className="dg-grid">{choices.map(x=><article className="dg-card" key={x.n}><span className="dg-number">{x.n}</span><h3>{x.title}</h3><p>{x.body}</p><a href={x.href} data-cta={`domestic-hub-${x.n}`}>{x.cta} →</a></article>)}</div><p>すでに地域・日程・会場候補がある主催者の方は、<a href="/ja/clinic-request">通常の開催相談</a>へ。すでに募集している開催への参加は、<a href="/ja/opportunities">活動一覧</a>からお選びください。</p></section>}
       {mode==="interest"&&<>
-        <section className="dg-section"><h2>公式申込から決済まで</h2><StepCards items={[["企画を選ぶ","公式受付で日程・地域・対象・参加費を確認します。"],["申込条件に同意する","条件付き先行予約の場合は未確定事項・成立期限・返金条件を確認してください。"],["全額前払いで申し込む","指定の決済方法で参加費を支払い、決済確認と開催案内をお待ちください。"]]}/></section>
+        <section className="dg-section"><h2>公式申込から決済まで</h2><StepCards items={[["企画を選ぶ","公式受付で日程・地域・対象・参加費を確認します。"],["申込条件に同意する","条件付き先行予約の場合は未確定事項・成立期限・返金条件を確認してください。"],["全額前払いで申し込む","受付中の企画で指定された方法に従ってお支払いください。個別案内方式では案内が届く前に決済せず、既にお支払い済みの場合は再決済不要です。"]]}/></section>
         <section className="dg-section"><h2>練習の意味が分かる。<br/>ゲームで試せる。</h2><p>相手や仲間を見てプレーを選ぶこと、止まる・方向を変えること。年代と経験に合わせてテーマを絞り、練習とゲームを行き来します。開催内容は対象と会場に合わせてご案内します。</p><div className="dg-note">「体育館の候補がある」「地域の窓口になれる」という方も歓迎です。会場の確保や募集を保護者の方へ一律にお願いする受付ではありません。</div><p>地域のお仲間へ共有する場合は、このページのURLをお伝えください。他の家庭の名簿や連絡先を集めて送る必要はありません。</p></section>
         <section id="clinic-learning-loop" className="dg-section"><h2>クリニックの前も、後も。<br/>普段の練習につなげる。</h2><StepCards items={[["開催前｜テーマを選ぶ","無料の育成情報から、次の練習で試したいことを一つ考えます。"],["開催当日｜コートで試す","開催内容に合わせて、判断と技術を実践します。気づいたことを自分の言葉で整理します。"],["開催後｜次の練習へ","所属チームの日常で試し、MY HOME COURTで参加履歴や振り返りを残せます。"]]} /><div className="dg-note">MY HOME COURTの無料RBA IDは任意です。HOMECOURT PLUSは別契約の月額サービスで、クリニックへの一般参加に加入は不要です。開催・個別指導・個別添削をこの案内で確約するものではありません。</div><p><a href="/ja/my-homecourt/guide" data-cta="domestic-interest-learning-free">無料RBA IDの使い方を見る →</a>　<a href="/ja/homecourt-plus" data-cta="domestic-interest-learning-plus">継続して学ぶ方法を見る →</a></p></section>
         <section className="dg-section"><h2>申込・前払いについて</h2><details><summary>開催条件が未確定でも申し込めますか？</summary><p>条件を明示した先行予約が可能な企画のみ、有料予約を受け付けます。入金だけでは開催確定となりません。</p></details><details><summary>主催者都合で中止になったら？</summary><p>条件付き先行予約で開催不成立・主催者都合の開催前中止の場合は全額返金します。</p></details><details><summary>チームを辞める必要はありますか？</summary><p>所属チームを続けながらの参加を想定しています。所属先の予定や参加ルールがある場合は、ご家庭で確認してご相談ください。</p></details></section>
