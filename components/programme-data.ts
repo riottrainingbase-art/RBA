@@ -16,7 +16,8 @@ export type ProgrammeId =
   | "sendai-u15"
   | "backbone-chiba"
   | "miyako"
-  | "fukuoka-u13-2027";
+  | "fukuoka-u13-2027"
+  | "yokota-u15-2027";
 
 
 export type Programme = {
@@ -49,6 +50,20 @@ export type Programme = {
 // Single source for every event card, calendar row, map callout and registration CTA.
 // Dates and application URLs were reconciled with RBA's current official link hub.
 export const programmes: readonly Programme[] = [
+  {
+    id:"yokota-u15-2027", startDate:"2027-02-06", endDate:"2027-02-06", interestOnly:true,
+    date:["6 FEB 2027 (proposed)","2027年2月6日（土・開催調整中）","2027.2.6（暫定）","2027.2.6 (조율 중)"],
+    datePrimary:["6 FEB","2月6日","2月6日","2월 6일"],
+    dateSecondary:["Interest only","無料参加希望登録","免費意向登記","무료 참가 의향 등록"],
+    title:["RBA UNITED U15 Yokota Exchange (proposed)","RBA UNITED U15 男女 国際交流｜横田 Youth Sportsとの企画（調整中）","RBA UNITED U15 男女國際交流（籌備中）","RBA UNITED U15 남녀 국제교류 (조율 중)"],
+    place:["Tokyo area, venue pending","東京都周辺（会場未確定）","東京周邊（場地待定）","도쿄 지역 (장소 미확정)"],
+    price:["Free interest registration; planned ¥8,800 per player","参加希望登録無料／予定参加費8,800円（税込）","免費意向登記／預計¥8,800","무료 의향 등록 / 예정 참가비 ¥8,800"],
+    audience:["U15 girls and boys; eligibility pending","U15男子・女子（年齢基準は調整中）","U15男女（年齡資格待確認）","U15 남녀 (연령 기준 조율 중)"],
+    payment:["Interest only, no payment or confirmed place. Japanese information page.","無料の参加希望登録のみ。正式参加・開催・決済は未確定。","僅免費意向登記，不保證參加，不付款。","무료 의향 등록만 가능. 참가·개최 확정 또는 결제 없음."],
+    applicationUrl:"/ja/events/yokota-u15-exchange-2027", japaneseInfoPath:"/ja/events/yokota-u15-exchange-2027",
+    region:"kanto", category:"PLAY", pathway:"united", ageGroups:["U15"],
+  },
+
   {
     id:"fukuoka-u13-2027", startDate:"2027-04-24", endDate:"2027-04-25", interestOnly:true,
     date:["24–25 APR 2027 (tentative)","4月24〜25日（土・日／候補）","2027.4.24–25（暫定）","2027.4.24–25 (잠정)"],
