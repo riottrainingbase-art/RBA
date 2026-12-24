@@ -113,8 +113,9 @@ test("approved email checkout is explained without public checkout or premature 
  assert.doesNotMatch(picker,/buy\.stripe\.com/);assert.doesNotMatch(page,/buy\.stripe\.com/);
 });
 test("direct cutover requires independent release approval and never reopens retired manual intake",()=>{
- const e={SAGA_TWO_DAY_ENABLED:"true",SAGA_MANUAL_LINKS_RETIRED:"true",SAGA_LEGACY_RECONCILED:"true",SAGA_DIRECT_CHECKOUT_READY:"true",SAGA_CONFIRMATION_READY:"true",SAGA_DIRECT_RELEASE_APPROVED:"true",SAGA_WEBHOOK_SECRET:"configured",SUPABASE_SERVICE_ROLE_KEY:"configured",NEXT_PUBLIC_SUPABASE_URL:"configured",STRIPE_SECRET_KEY:"configured",SAGA_CAPACITY_28AM:"25",SAGA_CAPACITY_28PM:"25",SAGA_CAPACITY_28EVE:"25",SAGA_CAPACITY_29AM:"25",SAGA_CAPACITY_29PM:"25"};
+ const e={SAGA_TWO_DAY_ENABLED:"true",SAGA_MANUAL_LINKS_RETIRED:"true",SAGA_LEGACY_RECONCILED:"true",SAGA_DIRECT_CHECKOUT_READY:"true",SAGA_CONFIRMATION_READY:"true",SAGA_DIRECT_RELEASE_APPROVED:"true",SAGA_WEBHOOK_SECRET:"configured",SUPABASE_SERVICE_ROLE_KEY:"configured",NEXT_PUBLIC_SUPABASE_URL:"configured",STRIPE_SECRET_KEY:"configured",SAGA_CAPACITY_28AM:"30",SAGA_CAPACITY_28PM:"30",SAGA_CAPACITY_28EVE:"30",SAGA_CAPACITY_29AM:"30",SAGA_CAPACITY_29PM:"30"};
  assert.equal(isSagaDirectCheckoutOpen(e),true);
+ assert.equal(isSagaDirectCheckoutOpen({...e,SAGA_CAPACITY_28PM:"25"}),false);
  assert.equal(sagaEntryMode(e,true),"direct");
  for(const k of Object.keys(e))assert.equal(isSagaDirectCheckoutOpen({...e,[k]:""}),false,k);
  assert.equal(isSagaDirectCheckoutOpen({...e,VERCEL_ENV:"preview"}),false);
@@ -148,4 +149,13 @@ test("signed Saga webhook requires correct RBA credential, captured funds and ma
  assert.ok(webhook.includes('charge.payment_intent!==intent.id'));
  assert.ok(webhook.includes('intent.metadata.ledger_version!=="saga-v2"'));
  assert.ok(webhook.includes('charge.amount_refunded!==0||charge.disputed'));
+});
+
+test("Japanese and English public pages show 30 per session",()=>{
+ const jp=readFileSync(new URL("../app/ja/saga/page.tsx",import.meta.url),"utf8");
+ const en=readFileSync(new URL("../app/saga/page.tsx",import.meta.url),"utf8");
+ assert.equal((jp.match(/各部30名/g)||[]).length,3);
+ assert.doesNotMatch(jp,/各部25名/);
+ assert.match(en,/Maximum 30 players per session/);
+ assert.doesNotMatch(en,/Maximum 25 players per session/);
 });

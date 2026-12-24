@@ -2,7 +2,7 @@
 begin;
 do $$
 declare
- cap constant jsonb := '{"28am":25,"28pm":25,"28eve":25,"29am":25,"29pm":25}';
+ cap constant jsonb := '{"28am":30,"28pm":30,"28eve":30,"29am":30,"29pm":30}';
  a uuid;
  i integer;
 begin
@@ -12,6 +12,7 @@ begin
  a:=public.reserve_saga_winter_direct('ci-block','am',array['28am'],'Synthetic','ci@example.invalid','0000000000','Synthetic','小6',5500,cap);
  if a is not null then raise exception 'cutover must default closed'; end if;
  insert into public.saga_winter_cutover(id,reconciliation_ref,verified_at,ready) values(true,'CI_SYNTHETIC_ONLY',now(),true);
+ if public.reserve_saga_winter_direct('ci-old-cap','am',array['28am'],'Synthetic','ci@example.invalid','0000000000','Synthetic','小6',5500,'{"28am":25,"28pm":25,"28eve":25,"29am":25,"29pm":25}'::jsonb) is not null then raise exception 'old 25-slot payload accepted'; end if;
  a:=public.reserve_saga_winter_direct('ci-1','am',array['28am'],'Synthetic','ci@example.invalid','0000000000','Synthetic','小6',4500,cap);
  if a is null then raise exception 'valid early price rejected'; end if;
  update public.saga_winter_applications set status='expired' where id=a;
@@ -35,10 +36,10 @@ begin
  end loop;
  if public.reserve_saga_winter_direct('ci-6','am',array['28am'],'Synthetic','ci@example.invalid','0000000000','Synthetic','小6',5500,cap) is null then raise exception 'obsolete five-per-plan cap still enforced'; end if;
  -- Unknown-plan holds still consume every affected slot.
- for i in 1..18 loop
+ for i in 1..23 loop
   insert into public.saga_winter_legacy_holds(source_ref,slots) values('ci-other-'||i,array['28am']);
  end loop;
- if public.reserve_saga_winter_direct('ci-last','full',array['28am','28pm','28eve'],'Synthetic','ci@example.invalid','0000000000','Synthetic','小6',12100,cap) is null then raise exception '25th shared slot should be available'; end if;
+ if public.reserve_saga_winter_direct('ci-last','full',array['28am','28pm','28eve'],'Synthetic','ci@example.invalid','0000000000','Synthetic','小6',12100,cap) is null then raise exception '30th shared slot should be available'; end if;
  if public.reserve_saga_winter_direct('ci-over','full',array['28am','28pm','28eve'],'Synthetic','ci@example.invalid','0000000000','Synthetic','小6',12100,cap) is not null then raise exception 'shared slot cap exceeded'; end if;
  if public.reserve_saga_winter_direct('ci-sibling','day2am',array['29am'],'Synthetic','ci@example.invalid','0000000000','Synthetic','小6',5500,cap) is null then raise exception 'unrelated slot incorrectly blocked'; end if;
  -- Post-payment outbox is idempotent, and a refund blocks unsent notices.

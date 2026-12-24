@@ -21,7 +21,7 @@ export function configuration(env){
   stripe:/^(rk|sk)_live_\S+$/.test(stripe),
   database:trustedDb(dbUrl)&&(/^(sb_secret_\S+|eyJ[\w.-]+)$/.test(db)),
   webhook: /^whsec_\S+$/.test(env.SAGA_WEBHOOK_SECRET||""),
-  capacities:SLOTS.every(s=>env["SAGA_CAPACITY_"+s.toUpperCase()]==="25"),
+  capacities:SLOTS.every(s=>env["SAGA_CAPACITY_"+s.toUpperCase()]==="30"),
   flags:FLAGS.filter(f=>env[f]!=="true"),
  };
 }
@@ -59,7 +59,7 @@ async function dbList(fetcher,headers,table,columns){
 }
 export async function inspect(env=process.env,fetcher=fetch){
  const config=configuration(env);
- const checks=[check(config.stripe,"stripe_live_key_present"),check(config.database,"database_key_and_project_present"),check(config.webhook,"webhook_secret_present"),check(config.capacities,"all_five_slots_25")];
+ const checks=[check(config.stripe,"stripe_live_key_present"),check(config.database,"database_key_and_project_present"),check(config.webhook,"webhook_secret_present"),check(config.capacities,"all_five_slots_30")];
  const counts={};
  const sourceIds=(env.SAGA_JOTFORM_APPLICATION_IDS??"").split(/\s*,\s*/).filter(Boolean);
  const sourceValid=sourceIds.length>0&&sourceIds.every(id=>/^\d{19}$/.test(id))&&new Set(sourceIds).size===sourceIds.length;
@@ -105,7 +105,7 @@ export async function inspect(env=process.env,fetcher=fetch){
     checks.push(check(counts.jotformWithoutHold===0,"jotform_source_hold_coverage"));
    }
    counts.legacyHolds=legacy.length;counts.nativeApplications=native.length;counts.slots=totals;
-   checks.push(check(markers.length===1&&markers[0].ready===true&&!!markers[0].reconciliation_ref&&!!markers[0].verified_at,"independent_reconciliation_marker"),check(slotsValid&&Object.values(totals).every(n=>n<=25),"hold_slot_integrity"));
+   checks.push(check(markers.length===1&&markers[0].ready===true&&!!markers[0].reconciliation_ref&&!!markers[0].verified_at,"independent_reconciliation_marker"),check(slotsValid&&Object.values(totals).every(n=>n<=30),"hold_slot_integrity"));
   }catch{checks.push(check(false,"database_source_read_complete"));}
  }
  // This report cannot establish bank/Square reconciliation or signed delivery; it never authorizes launch.
