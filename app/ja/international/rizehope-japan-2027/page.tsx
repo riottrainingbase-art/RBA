@@ -29,6 +29,7 @@ export default function RizehopeJapan2027() {
         <h1>RIZEHOPE JAPAN 2027</h1>
         <p className={styles.date}>2月27日（土）・28日（日）</p>
         <p className={styles.meta}>宮城県・柴田町総合体育館</p>
+        <p className={styles.meta}>申込締切：2027年1月12日（火）</p>
         <p className={styles.meta}>子どもたちが、世界と出会う舞台を。</p><p className={styles.meta}>バスケットボール・育成・国際交流・地域文化をつなぐ2日間。国内外U12、最大10チームを計画。</p>
         {open&&<a className={styles.primary} href="#choose">参加方法を選ぶ</a>}
       </header>
