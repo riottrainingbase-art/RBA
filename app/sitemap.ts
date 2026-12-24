@@ -7,7 +7,7 @@ export const revalidate=300;
 
 const base="https://riotbasketballacademy.com";
 const locales=["","/ja","/zh-tw","/ko"] as const;
-const core=["/regional-program","","/players","/families","/coaches","/home-court","/my-homecourt","/my-homecourt/players","/my-homecourt/families","/my-homecourt/coaches","/community","/impact","/d-hub","/united","/connect","/organizer","/about","/approach","/schedule","/payments","/clinic-request","/events/torsten-loibl-online-clinic","/asia","/partners","/contact","/social","/policies","/camp","/faq","/international","/network","/opportunities","/platform","/regional-host","/sponsor","/team","/verified","/journal","/journal/coaches"] as const;
+const core=["/regional-program","","/players","/families","/coaches","/home-court","/my-homecourt","/my-homecourt/players","/my-homecourt/families","/my-homecourt/coaches","/community","/impact","/d-hub","/d-hub/coaches","/d-hub/players","/united","/connect","/organizer","/about","/approach","/schedule","/payments","/clinic-request","/events/torsten-loibl-online-clinic","/asia","/partners","/contact","/social","/policies","/registration","/camp","/faq","/international","/network","/opportunities","/platform","/regional-host","/sponsor","/team","/verified","/journal","/journal/coaches"] as const;
 const japanExperiencePages=locales.flatMap(locale=>[`${locale}/international/japan-experience`,`${locale}/international/partner-with-us`,`${locale}/international/academy-partnership`]);
 const japanCourtExchangePages=locales.map(locale=>`${locale}/international/japan-court-exchange`);
 const taiwanPages=locales.flatMap(locale=>[`${locale}/taiwan`,`${locale}/taiwan/exchange`]);
@@ -16,7 +16,7 @@ const journalPathPages=["/ja/journal/paths",...journalLearningPaths.map(path=>`/
 const journalFamilyPages=["/ja/journal/families","/ja/journal/families/references"];
 const publicStatusPages=["/ja/updates"] as const;
 const productPages=["/ja/rtb","/ja/rtb/sendai","/ja/rtb/pricing","/ja/rtb/reserve","/ja/rtb/membership","/ja/rtb/privacy","/ja/legal","/ja/privacy","/ja/services","/services","/zh-tw/services","/ko/services","/ja/services/advanced","/ja/sponsors","/ja/national-tour","/ja/development-projects","/ja/support","/ja/support/terms","/ja/support/downloads","/ja/after-clinic","/ja/after-application","/ja/bring-rba","/ja/clinic-interest","/ja/family-basketball","/ja/team-development","/ja/homecourt-plus","/ja/development","/ja/store"];
-const regionalPages=["/ja/sendai","/ja/sendai-school","/ja/u12","/ja/u15","/ja/gream","/ja/gream/support","/ja/gream-okinawa","/ja/gream-akita","/ja/gream-sendai/partners","/ja/gream-sendai","/ja/gream-sendai/monthly-trial","/ja/gream-sendai/girls","/ja/gream-sendai/u12-pathway","/ja/events/aichi-clinic-2027","/ja/events/shizugawa-united-2027","/ja/events/nikaho-clinic-2027","/ja/events/kobe-boys-u14-exchange-2027","/ja/okinawa","/ja/events/shizugawa-development-camp-2026","/ja/events/kobe-development-camp-2026","/ja/u12-school","/ja/events/okinawa-international-camp-2026","/ja/events/kagoshima-clinic-2026-11-29","/ja/regions","/ja/fukuoka","/ja/saga","/ja/okinawa-coach","/ja/events/okinawa-clinic-2026-11-14"];
+const regionalPages=["/ja/sendai","/ja/sendai-school","/ja/u12","/ja/u15","/ja/gream","/ja/gream/support","/ja/gream-okinawa","/ja/gream-akita","/ja/gream-sendai/partners","/ja/gream-sendai","/ja/gream-sendai/monthly-trial","/ja/gream-sendai/girls","/ja/gream-sendai/u12-pathway","/ja/events/aichi-clinic-2027","/ja/events/shinjo-clinic-2027","/ja/events/shizugawa-united-2027","/ja/events/nikaho-clinic-2027","/ja/events/kobe-boys-u14-exchange-2027","/ja/okinawa","/ja/events/shizugawa-development-camp-2026","/ja/events/kobe-development-camp-2026","/ja/u12-school","/ja/events/okinawa-international-camp-2026","/ja/events/kagoshima-clinic-2026-11-29","/ja/regions","/ja/fukuoka","/ja/saga","/ja/okinawa-coach","/ja/events/okinawa-clinic-2026-11-14"];
 const legacy=["/authentics","/field-notes","/work-with-rba","/ja/work-with-rba","/ja/u15-skill-up","/ja/team-visit-clinic","/ja/team-training","/ja/minibasket-support","/radio","/sponsors"] as const;
 const localeMap:{prefix:string;locale:ContentLocale}[]=[
   {prefix:"",locale:"en"},
@@ -54,6 +54,8 @@ export default async function sitemap():Promise<MetadataRoute.Sitemap>{
     ...locales.map(locale=>({path:`${locale}/events/okinawa-unify-clinic-2026-12-21`,lastModified:"2026-12-03T00:00:00Z"})),
     {path:"/ja/registration",lastModified:"2026-12-05T00:00:00Z"},
     {path:"/ja/events/chiba-development-league-2027-01-24",lastModified:"2026-12-05T00:00:00Z"},
+    {path:"/ja/events/chiba-development-camp-2027",lastModified:"2026-12-13T00:00:00Z"},
+    {path:"/events/chiba-development-camp-2027",lastModified:"2026-12-13T00:00:00Z"},
     {path:"/events/chiba-development-league-2027-01-24",lastModified:"2026-12-05T00:00:00Z"},
     {path:"/zh-tw/events/chiba-development-league-2027-01-24",lastModified:"2026-12-05T00:00:00Z"},
     {path:"/ko/events/chiba-development-league-2027-01-24",lastModified:"2026-12-05T00:00:00Z"},
@@ -65,6 +67,10 @@ export default async function sitemap():Promise<MetadataRoute.Sitemap>{
     {path:"/ja/my-homecourt/fukuoka-u13-2027",lastModified:"2026-11-30T00:00:00Z"},
     {path:"/ja/international/rizehope-japan-2027",lastModified:"2026-11-30T00:00:00Z"},
     {path:"/international/rizehope-japan-2027",lastModified:"2026-11-30T00:00:00Z"},
+    {path:"/ms/d-hub",lastModified:"2026-12-14T00:00:00Z"},
+    {path:"/ms/d-hub/coaches",lastModified:"2026-12-14T00:00:00Z"},
+    {path:"/ms/d-hub/players",lastModified:"2026-12-14T00:00:00Z"},
+    {path:"/ms/registration",lastModified:"2026-12-14T00:00:00Z"},
     ...malayPaths.map(key=>({path:"/ms"+(key?"/"+key:""),lastModified:"2026-12-07T00:00:00Z"})),
     {path:"/saga",lastModified:"2026-12-07T00:00:00Z"},
     {path:"/ja/network/hbc-wolves",lastModified:"2026-12-09T00:00:00Z"},

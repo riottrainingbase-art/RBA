@@ -61,6 +61,12 @@ const descriptions:Partial<Record<LanguagePage,Record<Locale,string>>>={
   "zh-tw":"D-HUB每週二20:00–21:30，連結短時間線上學習、場上實踐與反思，是RBA的持續性教練培育計畫。",
   ko:"D-HUB는 매주 화요일 20:00–21:30, 짧은 온라인 학습과 현장 실천·성찰을 연결하는 RBA의 지속형 코치 교육 프로그램입니다."
  },
+ connect:{
+  en:"RBA CONNECT: programmes, information and enquiries at Riot Basketball Academy.",
+  ja:"チーム、大会主催者、海外パートナーを、条件の合う機会につなぐ窓口です。",
+  "zh-tw":"RBA CONNECT。Riot Basketball Academy活動資訊與洽詢。",
+  ko:"RBA CONNECT. Riot Basketball Academy의 프로그램 안내와 문의."
+ },
  schedule:{
   en:"Explore the 2027 RBA domestic and international development roadmap, regional clinics, camps and coach education. Check current dates, eligibility, fees and registration status before applying.",
   ja:"募集中のクリニック、キャンプ、3x3、ゲーム、指導者講習、海外交流を、日程・地域・対象から探せます。",
