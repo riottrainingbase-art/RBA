@@ -4,6 +4,7 @@ import {GrowthClickTracking} from "@/components/growth-click-tracking";
 import styles from "./school-growth.module.css";
 import { programmeSsot } from "@/lib/programme-ssot";
 import { sendaiU12FeeCopy } from "@/lib/sendai-u12-fee-copy";
+import { schoolEnrollmentFeePaymentLink, schoolEnrollmentFeeTrialOffsetPaymentLink, u12SchoolAnnualPaymentLink, u12SchoolMonthlyPaymentLink, u15SchoolAnnualPaymentLink, u15SchoolMonthlyPaymentLink } from "@/lib/monthly-payment-links";
 const u12Fees=sendaiU12FeeCopy(programmeSsot["sendai-u12-school"]);
 
 export const metadata:Metadata={
@@ -29,7 +30,7 @@ const questions = [
   ["小学6年生はどこへ相談すればいいですか？", "U12とU15 SKILL UPのどちらが適しているか、学年・経験・通える曜日からご相談ください。クラブチームへの入団を検討する場合はGREAM仙台の別窓口をご案内します。"],
   ["体験は無料ですか？", "このページの相談フォームの送信は無料です。実際の体験参加費、体験日、受入可否はRBAからご案内するまで未確定です。"],
   ["いつ、どこで活動していますか？", "U12は茂庭台小学校を会場候補とし、金曜18:00〜19:30・月3回を基本に調整中です。U15 SKILL UPは木曜18:00〜19:30・月3回を基本に計画しています。いずれもRBAの活動として利用できる会場と正式な体験日を確認した後にご案内します。"],
-  ["月謝と入会金はどこで確認できますか？", "U12："+u12Fees.ja+" U15 SKILL UPは入会金5,500円・月7,700円（税込）。受入条件と正式な適用額を体験後に書面でご案内します。"],
+  ["月謝と入会金はどこで確認できますか？", "U12："+u12Fees.ja+" U15は2027年1月からの料金で、入会金11,500円（U12と共通）・月9,900円・年払い99,000円（いずれも税込）。お支払いページはこのページの「料金とお支払い」にご用意しています。受入条件と正式な適用額を体験後に書面でご案内します。"],
   ["経験が浅くても大丈夫ですか？", "ご相談いただけます。学年だけでなく、経験や運動状況、所属チームの練習負担を確認し、無理のない参加方法を一緒に検討します。"],
   ["子ども本人だけで申し込めますか？", "安全管理と連絡のため、フォームは保護者など成人の方からお送りください。選手本人の詳しい健康情報を最初の相談フォームへ記載する必要はありません。"],
 ] as const;
@@ -59,7 +60,7 @@ export default function SendaiSchoolPage(){
           <a href="#classes" style={secondary}>U12・U15を比較する ↓</a>
           <a href="/ja/sendai" data-growth-id="sendai-school-more-programmes" style={{...secondary,borderColor:"#315d86"}}>仙台の4つの活動を比較する →</a>
         </div>
-        <p style={{fontSize:12,color:muted,lineHeight:1.85,marginTop:16}}>相談は無料です。現在、会場の利用許可と体験受入日を確認しています。日時・会場・体験費用・入会条件は確認後にご案内し、それまでは新規の月額決済をお願いしません。相談送信だけで予約・入会は成立しません。すでに相談・申込済みの方は再登録せず、正式案内をお待ちください。</p>
+        <p style={{fontSize:12,color:muted,lineHeight:1.85,marginTop:16}}>相談は無料です。U15の体験は1回1,500円です。ただし会場の利用許可は確認中のため、正式な体験日は許可の確認後に確定します。現在は無料相談から受け付けています。U12の体験日・費用は開催日が決まってからご案内します。入会金・月会費のお支払いページは下記の「料金とお支払い」にご用意していますが、これは入会のご案内を受けた方専用です。初回のご案内は会場・日程が確定した後にメールでお送りし、それまでは新規の月額決済をお願いしません。相談送信だけで予約・入会は成立しません。すでに相談・申込済みの方は再登録せず、正式案内をお待ちください。</p>
         <p className={styles.localSearch}>仙台市太白区｜茂庭台・長町・八木山・富沢などから通える活動をお探しのご家庭へ。希望曜日が合わない場合もまずはご相談ください。</p>
       </section>
 
@@ -101,8 +102,9 @@ export default function SendaiSchoolPage(){
                 <dt style={{fontWeight:800}}>対象</dt><dd style={{margin:0}}>小6・中学生、定員25名</dd>
                 <dt style={{fontWeight:800}}>基本曜日</dt><dd style={{margin:0}}>木曜18:00〜19:30／原則月3回</dd>
                 <dt style={{fontWeight:800}}>開催地域</dt><dd style={{margin:0}}>仙台市太白区を予定。会場利用許可と日程は確認中</dd>
-                <dt style={{fontWeight:800}}>料金</dt><dd style={{margin:0}}>入会金5,500円／月7,700円（税込）。参加条件確認後に正式案内</dd>
-                <dt style={{fontWeight:800}}>受付状況</dt><dd style={{margin:0}}>無料相談受付中／体験日時・利用許可は最終確認中</dd>
+                <dt style={{fontWeight:800}}>料金</dt><dd style={{margin:0}}>入会金11,500円（U12と共通）／月9,900円・年払い99,000円（税込）。2027年1月からの料金です。参加条件確認後に正式案内</dd>
+                <dt style={{fontWeight:800}}>体験</dt><dd style={{margin:0}}>1回1,500円（税込）。入会した場合は入会金から差し引きます。日程は調整中のため、まずは無料相談からご連絡ください</dd>
+                <dt style={{fontWeight:800}}>受付状況</dt><dd style={{margin:0}}>無料相談を受付中／体験の日程・会場の利用許可は確認中</dd>
               </dl>
               <a href={intake} target="_blank" rel="noopener noreferrer" data-growth-id="sendai-school-u15-interest" style={basicButton}>U15の体験を相談 →</a>
               <p style={{fontSize:13,margin:"17px 0 0"}}><a href="/ja/u15-skill-up" style={{color:navy}}>U15の育成内容を見る →</a></p>
@@ -113,7 +115,43 @@ export default function SendaiSchoolPage(){
         </div>
       </section>
 
-      <section style={{padding:"48px 22px",background:"#eaf0f3",borderTop:"1px solid #d4dde3"}} aria-labelledby="school-parent-check">
+      <section id="fees" style={{padding:"54px 22px 60px",background:"#fff",borderTop:"1px solid #e9e6e1"}} aria-labelledby="school-fees">
+        <div style={{maxWidth:1080,margin:"0 auto"}}>
+          <p style={{fontSize:12,letterSpacing:2,color:"#704f2d",fontWeight:800}}>FEES &amp; PAYMENT</p>
+          <h2 id="school-fees" style={{fontSize:"clamp(26px,3.5vw,39px)",letterSpacing:"-.035em",margin:"8px 0 14px"}}>料金とお支払い。</h2>
+          <p style={{fontSize:15,lineHeight:1.9,color:"#4c4a48",maxWidth:820}}>2027年1月からの料金です。入会金はU12・U15共通です。こちらは入会のご案内を受けた方のお支払いページです。初回のご案内は、会場・日程が確定した後にメールでお送りします。相談・体験の前に決済する必要はありません。</p>
+          <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(270px,1fr))",gap:14,marginTop:24}}>
+            <article style={{border:"1px solid #e6e1d9",padding:"clamp(22px,2.9vw,32px)"}}>
+              <p style={{fontSize:12,letterSpacing:2,fontWeight:800,color:"#704f2d"}}>ENROLLMENT / 共通</p>
+              <h3 style={{fontSize:24,margin:"6px 0 10px"}}>入会金</h3>
+              <p style={{fontSize:26,fontWeight:800,margin:"0 0 14px"}}>11,500円<span style={{fontSize:13,fontWeight:600}}>（税込・初回のみ）</span></p>
+              <a href={schoolEnrollmentFeePaymentLink.url} target="_blank" rel="noopener noreferrer" data-growth-id="sendai-school-fees-enrollment" style={basicButton}>入会金のお支払い →</a>
+              <p style={{fontSize:13,lineHeight:1.8,color:"#6d5d42",margin:"14px 0 0"}}>有料体験（1,500円）を済ませた方は、体験料を差し引いた10,000円の専用ページをご利用ください。<a href={schoolEnrollmentFeeTrialOffsetPaymentLink.url} target="_blank" rel="noopener noreferrer" data-growth-id="sendai-school-fees-enrollment-offset" style={{color:navy,fontWeight:700}}>体験済みの方の入会金（10,000円） →</a></p>
+            </article>
+            <article style={{border:"1px solid #e6e1d9",padding:"clamp(22px,2.9vw,32px)"}}>
+              <p style={{fontSize:12,letterSpacing:2,fontWeight:800,color:"#704f2d"}}>ELEMENTARY / U12</p>
+              <h3 style={{fontSize:24,margin:"6px 0 10px"}}>U12 月会費・年会費</h3>
+              <p style={{fontSize:26,fontWeight:800,margin:"0 0 14px"}}>月8,900円<span style={{fontSize:13,fontWeight:600}}>（税込）</span>／年89,000円<span style={{fontSize:13,fontWeight:600}}>（税込・2か月分無料）</span></p>
+              <div style={{display:"flex",gap:10,flexWrap:"wrap"}}>
+                <a href={u12SchoolMonthlyPaymentLink.url} target="_blank" rel="noopener noreferrer" data-growth-id="sendai-school-fees-u12-monthly" style={basicButton}>U12 月会費のお支払い →</a>
+                <a href={u12SchoolAnnualPaymentLink.url} target="_blank" rel="noopener noreferrer" data-growth-id="sendai-school-fees-u12-annual" style={secondary}>U12 年会費のお支払い →</a>
+              </div>
+            </article>
+            <article style={{border:"1px solid #e6e1d9",padding:"clamp(22px,2.9vw,32px)"}}>
+              <p style={{fontSize:12,letterSpacing:2,fontWeight:800,color:"#704f2d"}}>GRADE 6–U15</p>
+              <h3 style={{fontSize:24,margin:"6px 0 10px"}}>U15 月会費・年会費</h3>
+              <p style={{fontSize:26,fontWeight:800,margin:"0 0 14px"}}>月9,900円<span style={{fontSize:13,fontWeight:600}}>（税込）</span>／年99,000円<span style={{fontSize:13,fontWeight:600}}>（税込・2か月分無料）</span></p>
+              <div style={{display:"flex",gap:10,flexWrap:"wrap"}}>
+                <a href={u15SchoolMonthlyPaymentLink.url} target="_blank" rel="noopener noreferrer" data-growth-id="sendai-school-fees-u15-monthly" style={basicButton}>U15 月会費のお支払い →</a>
+                <a href={u15SchoolAnnualPaymentLink.url} target="_blank" rel="noopener noreferrer" data-growth-id="sendai-school-fees-u15-annual" style={secondary}>U15 年会費のお支払い →</a>
+              </div>
+            </article>
+          </div>
+          <p style={{fontSize:13,color:muted,lineHeight:1.9,margin:"18px 0 0"}}>お支払いはStripeの決済ページで行います。解約・返金の条件は決済画面と<a href="/ja/policies#cancellation" style={{color:navy}}>RBAのキャンセル・返金方針</a>に表示します。既存会員の方の料金は、契約時の条件のままです。</p>
+        </div>
+      </section>
+
+      <section style={{padding:"48px 22px",background:"#f3f0ea",borderTop:"1px solid #e3ddd4"}} aria-labelledby="school-parent-check">
         <div style={{maxWidth:1080,margin:"0 auto",display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(265px,1fr))",gap:28,alignItems:"start"}}>
           <div>
             <p style={{fontSize:12,fontWeight:800,letterSpacing:2,color:"#7d603f"}}>BEFORE YOU DECIDE</p>

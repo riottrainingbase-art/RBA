@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "https://riotbasketballacademy.com/ja/u15-skill-up" },
   openGraph: {
     title: "RBA U15 SKILL UP SCHOOL｜仙台",
-    description: "現代バスケットボールを学ぶ90分。小学6年生も参加可。SEE / DECIDE / ACT。毎週木曜日、仙台市太白区。月3回7,700円、定員25名。",
+    description: "現代バスケットボールを学ぶ90分。小学6年生も参加可。SEE / DECIDE / ACT。毎週木曜日、仙台市太白区。月3回9,900円、定員25名。",
     url: "https://riotbasketballacademy.com/ja/u15-skill-up",
     siteName: "Riot Basketball Academy",
     type: "website",
@@ -66,8 +66,8 @@ const structuredData = {
   offers:{
     "@type":"Offer",
     priceCurrency:"JPY",
-    price:"7700",
-    description:"月3回・月会費7,700円（税込）。初回入会金5,500円（税込）。"
+    price:"9900",
+    description:"月3回・月会費9,900円（税込）。初回入会金11,500円（税込）。2027年1月からの料金。"
   }
 };
 
@@ -95,8 +95,8 @@ export default function Page(){
           ["開始","2026年10月"],["開催","毎週木曜日・原則月3回"],
           ["時間","18:00〜19:30"],
           ["会場","仙台市太白区"],
-          ["入会金","5,500円（税込）"],["月会費","7,700円（税込）"],
-        ].map(([k,v])=><div key={k} style={{background:"#fff",padding:"26px 24px"}}><div style={{fontSize:12,letterSpacing:2,color:"#6b6b65",marginBottom:8}}>{k}</div><strong style={{fontSize:22}}>{v}</strong></div>)}
+          ["入会金","11,500円（税込）"],["月会費","9,900円（税込・2027年1月から）"],
+        ].map(([k,v])=><div key={k} style={{background:"#fff",padding:"26px 24px"}}><div style={{fontSize:12,letterSpacing:2,color:"#696764",marginBottom:8}}>{k}</div><strong style={{fontSize:22}}>{v}</strong></div>)}
       </section>
 
       <section style={{padding:"72px 6vw",background:"#111",color:"#fff"}}>
