@@ -1,0 +1,61 @@
+/* J-1 新春S&Cクリニック — 宮古ポスターのデザイン文法（このページ専用）
+   鮮やかなオレンジ地 #FB600D／黒の極太見出し／白帯の柱／黒の罫線／白の受付バンド */
+.wrap{max-width:1050px;margin:24px auto 64px;color:#101114;line-height:1.85;background:#fb600d;overflow-wrap:anywhere;padding:0 14px 14px}
+.wrap h2{font-size:clamp(21px,3.6vw,34px);font-weight:900;margin:12px 0;line-height:1.35}
+.wrap a:focus-visible{outline:3px solid #255eb4;outline-offset:4px}
+
+/* ===== ポスター ===== */
+.poster{padding:clamp(16px,3vw,30px) clamp(14px,3vw,30px) 0}
+.posterHead{display:flex;gap:clamp(14px,3vw,28px);align-items:flex-start}
+.plate{flex:0 0 auto;border:3px solid #101114;line-height:0;background:#d9d9d9}
+.plate img{width:clamp(64px,10vw,96px);height:auto}
+.posterTitle{min-width:0}
+.posterKicker{margin:0 0 6px;font-size:13px;font-weight:900}
+.posterKicker a{color:#101114;text-decoration:underline;text-underline-offset:3px}
+.posterTitle h1{font-weight:950;line-height:1.14;font-size:clamp(27px,6.2vw,58px);letter-spacing:-.03em;margin:0}
+.posterSub1{font-weight:950;font-size:clamp(19px,3.6vw,36px);margin:6px 0 0;line-height:1.2}
+.posterSub2{font-weight:950;font-size:clamp(21px,4.4vw,44px);margin:2px 0 0;line-height:1.2}
+.theme{border-top:10px solid #101114;margin-top:clamp(14px,2.5vw,24px);padding-top:clamp(10px,2vw,18px);text-align:center}
+.themeMain{font-weight:950;font-size:clamp(30px,7.4vw,76px);line-height:1.15;margin:0;letter-spacing:-.02em}
+.themeSub{font-weight:900;font-size:clamp(14px,2.4vw,24px);margin:8px 0 0}
+.themeNote{font-weight:800;font-size:clamp(12px,1.8vw,17px);margin:4px 0 0}
+.bands{margin-top:clamp(14px,2.5vw,22px);border-top:8px solid #101114}
+.band{background:#fff;text-align:center;padding:10px 10px 12px;border-bottom:5px solid #101114}
+.bandBig{font-weight:950;font-size:clamp(21px,4.6vw,44px);line-height:1.2;margin:0}
+.bandSub{font-weight:800;font-size:clamp(12px,2vw,19px);margin:2px 0 0}
+.posterFacts{margin-top:clamp(12px,2vw,18px);text-align:center}
+.posterFacts p{font-weight:950;font-size:clamp(17px,3.4vw,33px);line-height:1.3;margin:0;padding:7px 0;border-bottom:4px solid #101114}
+.posterFacts p:first-child{border-top:10px solid #101114;padding-top:10px}
+.ctaBand{background:#fff;color:#101114;text-align:center;font-weight:950;font-size:clamp(26px,6vw,54px);line-height:1.2;margin:clamp(14px,2.5vw,22px) 0 0;padding:10px 6px 14px}
+
+/* ===== 申込・決済 ===== */
+.entry{scroll-margin-top:106px;background:#fb600d;padding:clamp(18px,3vw,32px) clamp(14px,3vw,30px) 8px}
+.entry p{margin:12px 0}
+.note{border-left:5px solid #101114;padding:4px 12px;font-weight:700;background:rgba(255,255,255,.28)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:14px;margin:24px 0}
+.card{display:flex;flex-direction:column;padding:18px;background:#fff;border-top:6px solid #101114}
+.card span{font-size:17px;font-weight:900}
+.card h3{font-size:20px;line-height:1.45;margin-top:10px;font-weight:900}
+.card p{margin:8px 0}
+.card a,.card strong{display:block;color:#fff;background:#141414;text-align:center;padding:14px 4px;font-weight:900;margin-top:auto;text-decoration:none}
+.card a:hover,.card a:focus-visible{background:#101114;color:#fb600d}
+
+/* ===== 150分の中身 ===== */
+.blocks{background:#fff;padding:clamp(18px,3vw,32px) clamp(14px,3vw,30px);margin-top:clamp(14px,2.5vw,22px);border-top:10px solid #101114}
+.blocks p{margin:12px 0}
+.blockList{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin:20px 0}
+.block{border:2px solid #101114;padding:16px}
+.blockMeta{font-size:12px;font-weight:900;letter-spacing:.06em;margin:0}
+.block h3{font-size:19px;font-weight:950;margin:6px 0;line-height:1.4}
+.block p{margin:6px 0}
+
+/* ===== 案内・条件 ===== */
+.info{padding:clamp(18px,3vw,32px) clamp(14px,3vw,30px) 10px}
+.info p{margin:12px 0}
+.info a{text-decoration:underline;color:#101114;font-weight:800}
+.terms{margin:10px 0 16px;padding-left:20px}
+.terms li{margin:6px 0}
+.faq details{border:3px solid #101114;background:#fff;padding:12px 14px;margin:10px 0}
+.faq summary{cursor:pointer;font-weight:900}
+.faq p{margin:8px 0 4px}
+.sign{margin-top:22px}

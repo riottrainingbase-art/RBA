@@ -9,6 +9,7 @@ const routes: Record<string,{detail:string;entry?:string;label:string;method:str
   "saga-winter-2026":{detail:"/ja/saga",entry:"/ja/saga#entry",label:"プラン選択・申込へ",method:"公式受付で最新の申込・決済方法を確認",cutoff:"2026-12-28T16:00:00+09:00"},
   "saga-winter-day2-2026":{detail:"/ja/saga",entry:"/ja/saga#entry",label:"プラン選択・申込へ",method:"公式受付で最新の申込・決済方法を確認",cutoff:"2026-12-29T12:00:00+09:00"},
   "aichi-2027":{detail:"/ja/events/aichi-clinic-2027",entry:"/ja/events/aichi-clinic-2027#entry",label:"料金・申込状況へ",method:"参加区分を選び事前決済（受付中の場合）",cutoff:"2027-02-23T00:00:00+09:00"},
+  "shinshun-sc-2027":{detail:"/ja/events/shinshun-sc-clinic-2027",entry:"/ja/events/shinshun-sc-clinic-2027#entry",label:"部の申込・決済へ",method:"U12／U15の部を選択しStripeで申込・決済",cutoff:"2027-01-03T14:00:00+09:00"},
   "shinjo-2027":{detail:"/ja/events/shinjo-clinic-2027",entry:"/ja/events/shinjo-clinic-2027#entry",label:"参加方法・決済へ",method:"参加希望登録後、専用決済ページをメールでご案内",cutoff:"2027-02-14T00:00:00+09:00"},
   "taipei-dec2026":{detail:"/ja/events/taipei-development-clinic-2026",label:"現地主催者の案内へ",method:"申込・決済はSPARTANSが担当"},
 };
