@@ -5,7 +5,7 @@ import Link from "next/link";
 import { GrowthClickTracking } from "./growth-click-tracking";
 import { CorporateSupportStrip } from "./corporate-support-strip";
 import { SiteFrame } from "./site-frame";
-import { JapaneseEventCalendar } from "./japanese-event-calendar";
+import { JapaneseEventCalendar, JapaneseRecruitmentLinks } from "./japanese-event-calendar";
 import { ProgrammeBrandChooser } from "./programme-brand-chooser";
 import { RbaServiceShowcase } from "./rba-service-showcase";
 import styles from "./simple-japanese-home.module.css";
@@ -26,7 +26,7 @@ export async function SimpleJapaneseHome() {
             <p className={styles.intro}><strong>{rbaBrand.family.introduction}</strong><br/>{rbaBrand.family.empathy}</p>
             <p className={styles.intro}>{rbaBrand.family.value}</p>
             <nav className={styles.actions} aria-label="目的別のご案内" data-home-entry="primary">
-              <a className={styles.primary} href="#home-programmes">開催予定・参加申込</a>
+              <a className={styles.primary} href="/ja/registration#pay-entry">申込・お支払い</a>
               <a className={styles.secondary} href="/ja/sendai-school">スクール・体験</a>
               <a className={styles.secondary} href="/ja/coaches" data-growth-id="home-hero-coaches">指導者の学び</a>
               <a className={styles.secondary} href="/ja/team-training" data-growth-id="home-hero-team-training">チーム指導・開催相談</a>
@@ -35,12 +35,33 @@ export async function SimpleJapaneseHome() {
               <a className={styles.secondary} href="/ja/partners">協賛・連携</a>
             </nav>
             <p className="mt-4"><a className={styles.textLink} href="/ja/clinic-request" data-growth-id="home-hero-clinic-request">クリニック開催相談（無料） →</a></p>
+            <div className="flex flex-wrap gap-x-6">
+              <a className={styles.textLink} href="#home-programmes">開催予定・参加申込 →</a>
+              <a className={styles.textLink} href="/ja/registration#payment-help">決済案内の未着・お支払いの確認 →</a>
+            </div>
           </header>
+          <section className={styles.schoolSpotlight} id="rba-for-you" aria-labelledby="home-sendai-school">
+            <div className={styles.schoolSpotlightIntro}>
+              <h2 id="home-sendai-school">仙台のスクール・チーム</h2>
+              <p>今の所属チームを続けながら学ぶU12・U15スクールと、GREAM U15クラブ。仙台市太白区を中心に体験・参加の無料相談を受け付けています。日時・会場・参加費は個別確認後にご案内します。</p>
+            </div>
+            <nav className={styles.schoolSpotlightActions} aria-label="仙台の体験・年代別案内">
+              <a href="/ja/sendai" data-growth-id="home-sendai-compare">仙台の4つの活動を比較する</a>
+              <a href="/ja/sendai-school" data-growth-id="home-sendai-school-intake">U12・U15スクールの無料相談</a>
+              <a href="/ja/gream-sendai" data-growth-id="home-gream-boys">GREAM仙台 男子U15クラブ</a>
+              <a href="/ja/gream-sendai/girls" data-growth-id="home-gream-girls">女子U15チーム準備・参加希望</a>
+              <a href="/ja/gream">各地域のGREAMクラブ</a>
+              <a href="/ja/u12">小学生の活動</a>
+              <a href="/ja/u15">中学生の活動</a>
+            </nav>
+          </section>
+
+          <JapaneseRecruitmentLinks/>
           <HomeServiceEntry locale="ja"/>
           <ProgrammeBrandChooser locale="ja"/>
           <RbaServiceShowcase/>
           <section className={styles.section} id="home-programmes" aria-labelledby="home-calendar-heading">
-            <div className={styles.heading}><div><h2 id="home-calendar-heading">開催予定</h2><p>クリニック、キャンプ、大会、国際交流の予定を日付順に掲載しています。開催が決まった活動と、参加希望を受け付けている調整中の企画を分けてご案内します。</p></div><a className={styles.textLink} href="/ja/opportunities">地域・年代で絞り込む →</a></div>
+            <div className={styles.heading}><div><h2 id="home-calendar-heading">開催予定</h2><p>クリニック、キャンプ、大会、国際交流の予定を日付順に掲載しています。開催が決まった活動と、開催を検討中の企画は、分けて掲載しています。</p></div><a className={styles.textLink} href="/ja/opportunities">地域・年代で絞り込む →</a></div>
             <p className="mb-4"><a className={styles.textLink} href="/ja/schedule#annual-plan-2027">2027年 年間育成計画を見る →</a></p>
             <JapaneseEventCalendar/>
             <nav className={styles.aboutLinks} aria-label="クリニックの参加・開催相談">
@@ -50,22 +71,8 @@ export async function SimpleJapaneseHome() {
             </nav>
           </section>
 
-          <section className={styles.schoolSpotlight} id="rba-for-you" aria-labelledby="home-sendai-school">
-            <div className={styles.schoolSpotlightIntro}>
-              <h2 id="home-sendai-school">仙台のスクール・チーム</h2>
-              <p>太白区のU15スクールは木曜・月3回。U12スクールは日程調整中です。</p>
-            </div>
-            <nav className={styles.schoolSpotlightActions} aria-label="仙台の体験・年代別案内">
-              <a href="/ja/sendai-school">スクールの日程・体験</a>
-              <a href="/ja/gream-sendai">GREAM仙台 U15の活動・参加について</a>
-              <a href="/ja/gream">各地域のGREAMクラブ</a>
-              <a href="/ja/u12">小学生の活動</a>
-              <a href="/ja/u15">中学生の活動</a>
-            </nav>
-          </section>
-
           <section className={styles.regional} aria-labelledby="home-rtb-heading">
-            <div><p className={styles.label}>RIOT TRAINING BASE / BASKETBALL PERFORMANCE</p><h2 id="home-rtb-heading">バスケットボールのための身体能力開発。</h2><p>筋力・加速・減速・ジャンプ。所属チームを変えずに、仙台・全国の選手とチームが専門的なS&Cを相談できます。RTBはRBAとは別のトレーニング事業です。</p></div><div className={styles.regionalActions}><a href="/ja/rtb" data-growth-id="home-rtb-feature">RTBの専門指導を見る →</a></div>
+            <div><p className={styles.label}>RIOT TRAINING BASE / BASKETBALL PERFORMANCE</p><h2 id="home-rtb-heading">バスケットボールのための身体能力開発。</h2><p>筋力・加速・減速・ジャンプ。所属チームを変えずに、仙台をはじめ全国の選手・チームが、専門的なS&Cについて相談できます。RTBはRBAとは別のトレーニング事業です。</p></div><div className={styles.regionalActions}><a href="/ja/rtb" data-growth-id="home-rtb-feature">RTBの専門指導を見る →</a></div>
           </section>
 
           <section className={styles.section}>

@@ -32,7 +32,7 @@ export default async function SponsorDirectory() {
               <span>RIOT BASKETBALL ACADEMY / CORPORATE PARTNERS</span>
             </div>
             <h1>応援を、<br/>正しく見える形に。</h1>
-            <p className={styles.lead}>企業のご支援は、契約ごとに形が違います。企画協賛・地域連携・月額企業広告・過去の協賛実績を混同せず、確認できた内容だけを掲載します。</p>
+            <p className={styles.lead}>ご支援の形は契約ごとに異なります。区分を分けて、確認できた内容のみを掲載します。</p>
             <div className={styles.actions}>
               <a href="#current-advertisers" className={styles.primary}>企業広告の掲載先を見る →</a>
               <a href="/ja/partners" className={styles.secondary}>企業として協賛を相談する →</a>
@@ -110,7 +110,7 @@ export default async function SponsorDirectory() {
             <span className={styles.kicker}>PUBLICATION PRINCIPLES / 04</span>
             <h2>社名・ロゴの掲載は、必ず確認してから。</h2>
             <div className={styles.steps}>
-              <div><span>01</span><h3>関係を確認</h3><p>営業中・協議中・契約済み・提供済み・終了を区別。</p></div>
+              <div><span>01</span><h3>関係を確認</h3><p>営業中・協議中・契約済み・提供済み・終了を区別します。</p></div>
               <div><span>02</span><h3>権利と入金を確認</h3><p>掲載の許可、掲載期間、社名・ロゴの表記、入金状況を確認します。</p></div>
               <div><span>03</span><h3>公開と報告</h3><p>合意した媒体だけに掲載し、支援の使途と実施状況を報告。</p></div>
             </div>

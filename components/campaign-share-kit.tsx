@@ -76,7 +76,7 @@ const campaigns: readonly Campaign[] = [
       parents:"この冬、沖縄で世界の仲間とバスケットボールを。RBAが12/22〜24に7〜18歳対象の国際ユースキャンプを計画しています。日本と海外の選手が、ゲーム・対人練習・交流を通じて学びます。沖縄県民は通い27,500円／2泊宿泊39,600円（税込）。施設から利用可能との回答がありますが、宿泊監督・体育館時間・送迎などは最終調整中です。交通手配の前に正式条件をご確認ください。",
       coaches:"12/22〜24、沖縄県糸満市で7〜18歳の国内外選手向け国際ユースキャンプを予定しています。技術習得に加えて、違う文化・競技背景の選手と練習し、試合場面で判断する経験をつくります。施設の利用可能回答は得ていますが、宿泊責任者・体育館時間等は最終調整中。ご関心のあるご家庭に、公式ページを任意で紹介いただけますと幸いです。",
       social:"国が違えば、バスケットボールの見え方も変わる。\n12/22〜24、沖縄で世界の仲間と学ぶ国際ユースキャンプ。7〜18歳対象。通い・宿泊プランあり。施設から利用可能との回答あり、詳細な宿泊・体育館条件は最終調整中。公式ページで確認を。",
-      english:"Okinawa, Japan · 22–24 December 2026. Riot Basketball Academy is planning an international youth basketball camp for players aged 7–18, with training, games and cultural exchange. Day-only and two-night residential plans are available for discussion. The facility has replied that it can host the programme, while the precise accommodation, supervision, court hours and transfers are still being finalized. Please review the official terms before paying for non-refundable flights."
+      english:"Okinawa, Japan · 22–24 December 2026. Riot Basketball Academy is planning an international youth basketball camp for players aged 7–18, with training, games and cultural exchange. Day-only and two-night residential plans are available for discussion. Gym use at the facility has been formally permitted for the programme as submitted, while the precise accommodation, supervision and transfers are still being finalized. Please review the official terms before paying for non-refundable flights."
     }
   },
   {

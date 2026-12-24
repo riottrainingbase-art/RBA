@@ -27,7 +27,7 @@ export const annualDevelopmentOutlook = [
 // This is not a registration catalogue or a source of payment authorisation.
 type PlanRow={month:string;date:string;title:string;area:string;state:string;calendarId?:string;note?:string};
 const domesticPlan:PlanRow[]=[
-  {month:"1月",date:"1/23",title:"岩手・宮古クリニック",area:"東北",state:"候補",note:"施設調整中"},
+  {month:"1月",date:"1/23",title:"岩手・宮古クリニック",area:"東北",state:"公式案内確認",calendarId:"iwate-miyako-20270123"},
   {month:"1月",date:"1/24",title:"千葉育成リーグ",area:"関東",state:"調整中",calendarId:"chiba-development-league-2027-01-24"},
   {month:"2月",date:"2/6–7",title:"東北育成合宿",area:"東北",state:"調整中",note:"志津川・代替会場を調整。新規受付は最新正式案内を確認"},
   {month:"2月",date:"2/14",title:"山形・新庄 ND CLINIC",area:"東北",state:"所属者限定",note:"ND所属選手向け。一般募集ではありません"},
@@ -63,7 +63,7 @@ const englishPlanText:Record<string,{title:string;area:string;note:string}>={
   "岩手・宮古クリニック": {
     "title": "Miyako Development Clinic",
     "area": "Iwate · Tohoku",
-    "note": "Venue being arranged"
+    "note": "Taro Community Center, Miyako"
   },
   "千葉育成リーグ": {
     "title": "Chiba Development League",

@@ -36,9 +36,9 @@ const regions = [
 ] as const;
 
 const steps = [
-  { number: "01", title: "見る", text: "相手、仲間、スペースを認知する。" },
-  { number: "02", title: "選ぶ", text: "自分の状況から判断する。" },
-  { number: "03", title: "試す", text: "技術を実際のゲームにつなげる。" },
+  { number: "01", title: "見る", text: "相手、仲間、スペースを見る。" },
+  { number: "02", title: "判断する", text: "自分の状況から判断する。" },
+  { number: "03", title: "実行する", text: "技術を実際のゲームにつなげる。" },
   { number: "04", title: "振り返る", text: "次の挑戦へ学びを残す。" },
 ] as const;
 

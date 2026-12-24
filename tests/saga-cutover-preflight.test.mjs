@@ -8,7 +8,7 @@ const env={
  SAGA_SUPABASE_URL:"https://ctngdzzorhzpdxswahzl.supabase.co",
  SAGA_JOTFORM_APPLICATION_IDS:"9000000000000000001,9000000000000000002",
  SAGA_WEBHOOK_SECRET:"whsec_SYNTHETIC_TEST_ONLY",
- ...Object.fromEntries(["28AM","28PM","28EVE","29AM","29PM"].map(s=>["SAGA_CAPACITY_"+s,"25"])),
+ ...Object.fromEntries(["28AM","28PM","28EVE","29AM","29PM"].map(s=>["SAGA_CAPACITY_"+s,"30"])),
  ...Object.fromEntries(["SAGA_DIRECT_RELEASE_APPROVED","SAGA_TWO_DAY_ENABLED","SAGA_MANUAL_LINKS_RETIRED","SAGA_LEGACY_RECONCILED","SAGA_DIRECT_CHECKOUT_READY","SAGA_CONFIRMATION_READY"].map(s=>[s,"true"]))
 };
 const plans=["am","pm","evening","daytime","full","day2am","day2pm","day2full","bothdaytime","bothfull"];
@@ -30,7 +30,7 @@ function fixture({active=false,open=false,wrongAccount=false,badPage=false,missi
   if(u.pathname==="/v1/checkout/sessions")return reply({data:open?[{id:"cs_fixture",payment_link:"plink_fixture_0"}]:[],has_more:false});
   if(u.pathname==="/v1/webhook_endpoints")return reply({data:missingWebhook?[]:[{url:"https://riotbasketballacademy.com/api/clinics/saga-winter-20261228/webhook",livemode:true,status:"enabled",enabled_events:events}],has_more:false});
   if(u.pathname.endsWith("/saga_winter_cutover"))return reply(missingMarker?[]:[{id:true,ready:true,reconciliation_ref:"synthetic-only",verified_at:"2026-12-09T00:00:00Z"}]);
-  if(u.pathname.endsWith("/saga_winter_legacy_holds"))return reply(Array.from({length:oversell?26:4},(_,index)=>({source_ref:index===0?"jotform:9000000000000000001":index===1&&!missingSource?"jotform:9000000000000000002":`fixture:${index}`,slots:["28am"],release_approved_at:null})));
+  if(u.pathname.endsWith("/saga_winter_legacy_holds"))return reply(Array.from({length:oversell?31:4},(_,index)=>({source_ref:index===0?"jotform:9000000000000000001":index===1&&!missingSource?"jotform:9000000000000000002":`fixture:${index}`,slots:["28am"],release_approved_at:null})));
   if(u.pathname.endsWith("/saga_winter_applications"))return reply([]);
   throw Error("unexpected path");
  };
@@ -69,4 +69,9 @@ test("repeated source IDs cannot satisfy the reconciliation check",async()=>{
  const result=await inspect({...env,SAGA_JOTFORM_APPLICATION_IDS:"9000000000000000001,9000000000000000001"},fetcher);
  assert.equal(result.checks.find(x=>x.code==="jotform_source_manifest_valid")?.ok,false);
  assert.equal(result.technicalChecksPassed,false);
+});
+
+test("all five direct capacity settings must be 30",()=>{
+ assert.equal(configuration(env).capacities,true);
+ for(const slot of ["28AM","28PM","28EVE","29AM","29PM"])assert.equal(configuration({...env,["SAGA_CAPACITY_"+slot]:"25"}).capacities,false);
 });

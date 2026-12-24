@@ -16,13 +16,13 @@ const paymentLinks={
 const copy={
   ja:{
     title:"佐賀 × 福岡 2DAYS DEVELOPMENT CAMP",
-    lead:"2日間参加だけでなく、日帰り・1セッションから参加できます。技術を覚えるだけで終わらず、「見る・考える・選ぶ」をゲームへつなげます。",
+    lead:"2026年10月3日〜4日に開催した2日間のキャンプです。日帰り・1セッションからの参加もあり、技術を覚えるだけで終わらず、「見る・考える・選ぶ」をゲームへつなげました。",
     date:"2026年10月3日（土）– 4日（日）",place:"佐賀・福岡（大川）",target:"U8・U10・U12・U15",
-    form:"まず共通申込フォームへ",pay:"決済へ進む",how:"申込は2ステップ",howBody:"①共通フォームを送信　②下の参加プランから該当するStripe決済を完了。決済完了で申込確定です。",
+    form:"まず共通申込フォームへ",pay:"決済へ進む",how:"開催記録",howBody:"このキャンプは2026年10月3日（土）〜4日（日）に開催し、終了しました。ご参加いただいた選手の皆さん、支えてくださった保護者・関係者の皆さま、ありがとうございました。今後のキャンプはDevelopment Campのページでご案内します。",
     fullNote:"2日間のクリニック、宿泊、BBQ、朝食、2日目昼食を含むフルプラン。",
     dayNote:"日帰り参加。宿泊は含みません。",sessionNote:"指定セッションのみ参加。宿泊は含みません。",
-    schedule:"セッション内容",plans:"参加プランを選ぶ",back:"Development Campへ戻る",
-    note:"当日の進行、参加人数、選手の状態等により、練習内容・順序・時間配分を調整する場合があります。"
+    schedule:"セッション内容",plans:"参加プラン（開催時の記録）",back:"Development Campへ戻る",
+    note:"当日の進行、参加人数、選手の状態等により、練習内容・順序・時間配分を調整しました。"
   },
   en:{
     title:"Saga × Fukuoka 2-Day Development Camp",
@@ -76,6 +76,7 @@ function labelIndex(locale:Locale){return locale==="en"?0:locale==="ja"?1:locale
 export function SagaFukuokaCampPage({locale}:{locale:Locale}){
   const c=copy[locale];
   const li=labelIndex(locale);
+  const isJa=locale==="ja";
   return <SiteFrame locale={locale} languagePage="camp">
     <section className="network-hero section-pad">
       <a className="back-link" href={localePath(locale,"camp")}>← {c.back}</a>
@@ -86,7 +87,7 @@ export function SagaFukuokaCampPage({locale}:{locale:Locale}){
       <p>{c.lead}</p>
       <div className="my-homecourt-hero-actions">
         <a className="button button-light" href="#plans">{c.plans}<ArrowRight/></a>
-        <a className="button button-dark" href={registrationUrl} target="_blank" rel="noreferrer">{c.form}<ArrowRight/></a>
+        {!isJa&&<a className="button button-dark" href={registrationUrl} target="_blank" rel="noreferrer">{c.form}<ArrowRight/></a>}
       </div>
     </section>
 
@@ -96,32 +97,32 @@ export function SagaFukuokaCampPage({locale}:{locale:Locale}){
         <article><CalendarDays/><span>DATE</span><h3>{c.date}</h3></article>
         <article><MapPin/><span>AREA</span><h3>{c.place}</h3></article>
         <article><CheckCircle2/><span>PLAYER</span><h3>{c.target}</h3></article>
-        <article><WalletCards/><span>FROM</span><h3>¥4,400</h3><p>{locale==="ja"?"1セッションから参加可能":locale==="en"?"Single-session entry available":locale==="zh-tw"?"可單節參加":"1세션부터 참가 가능"}</p></article>
+        <article><WalletCards/><span>FROM</span><h3>¥4,400</h3><p>{isJa?"1セッションからの参加もありました":locale==="en"?"Single-session entry available":locale==="zh-tw"?"可單節參加":"1세션부터 참가 가능"}</p></article>
       </div>
     </section>
 
     <section className="homecourt-plan-separation section-pad">
-      <div className="homecourt-plan-intro"><p className="section-index">HOW TO JOIN</p><h2>{c.how}</h2><p>{c.howBody}</p></div>
-      <div className="homecourt-plan-grid">
-        <article className="homecourt-plan-card"><span>STEP 01</span><h3>{c.form}</h3><p>{locale==="ja"?"選手・保護者情報などを共通フォームから送信してください。":locale==="en"?"Submit player and guardian information through the common form.":locale==="zh-tw"?"先透過共用表單提交球員與家長資料。":"공통 폼에서 선수·보호자 정보를 제출해 주세요."}</p><a className="button button-light" href={registrationUrl} target="_blank" rel="noreferrer">{c.form}<ArrowRight/></a></article>
-        <article className="homecourt-plan-card"><span>STEP 02</span><h3>{c.plans}</h3><p>{locale==="ja"?"参加する日程・セッションを選び、対応する決済リンクからお支払いください。":locale==="en"?"Choose your dates or sessions and use the matching payment link.":locale==="zh-tw"?"選擇參加日期／時段並使用對應付款連結。":"참가 일정·세션을 선택하고 해당 결제 링크로 결제해 주세요."}</p><a className="button button-dark" href="#plans">{c.plans}<ArrowRight/></a></article>
-      </div>
+      <div className="homecourt-plan-intro"><p className="section-index">{isJa?"RECORD":"HOW TO JOIN"}</p><h2>{c.how}</h2><p>{c.howBody}</p></div>
+      {!isJa&&<div className="homecourt-plan-grid">
+        <article className="homecourt-plan-card"><span>STEP 01</span><h3>{c.form}</h3><p>{isJa?"選手・保護者情報などを共通フォームから送信してください。":locale==="en"?"Submit player and guardian information through the common form.":locale==="zh-tw"?"先透過共用表單提交球員與家長資料。":"공통 폼에서 선수·보호자 정보를 제출해 주세요."}</p><a className="button button-light" href={registrationUrl} target="_blank" rel="noreferrer">{c.form}<ArrowRight/></a></article>
+        <article className="homecourt-plan-card"><span>STEP 02</span><h3>{c.plans}</h3><p>{isJa?"参加する日程・セッションを選び、対応する決済リンクからお支払いください。":locale==="en"?"Choose your dates or sessions and use the matching payment link.":locale==="zh-tw"?"選擇參加日期／時段並使用對應付款連結。":"참가 일정·세션을 선택하고 해당 결제 링크로 결제해 주세요."}</p><a className="button button-dark" href="#plans">{c.plans}<ArrowRight/></a></article>
+      </div>}
     </section>
 
     <section className="homecourt-product-preview section-pad">
-      <div className="section-head"><div><p className="section-index">PROGRAM</p><h2>{c.schedule}</h2></div><p>{locale==="ja"?"DAY 1は土台づくりからゲームへ。DAY 2は前日の学びを、より実戦に近い状況へ移します。":locale==="en"?"Day 1 builds the foundation and connects it to games. Day 2 transfers the learning into more game-like situations.":locale==="zh-tw"?"第1日建立基礎並連到比賽，第2日把學習轉移到更接近實戰的情境。":"DAY 1은 기초에서 게임으로, DAY 2는 배운 내용을 실전 상황으로 전이합니다."}</p></div>
+      <div className="section-head"><div><p className="section-index">PROGRAM</p><h2>{c.schedule}</h2></div><p>{isJa?"DAY 1は土台づくりからゲームへ。DAY 2は前日の学びを、より実戦に近い状況へ移します。":locale==="en"?"Day 1 builds the foundation and connects it to games. Day 2 transfers the learning into more game-like situations.":locale==="zh-tw"?"第1日建立基礎並連到比賽，第2日把學習轉移到更接近實戰的情境。":"DAY 1은 기초에서 게임으로, DAY 2는 배운 내용을 실전 상황으로 전이합니다."}</p></div>
       <div className="homecourt-preview-grid">{sessions.map(([d,t,b,time])=><article key={d}><Clock3/><span>{d}</span><h3>{t}</h3><strong>{time}</strong><p>{b}</p></article>)}</div>
     </section>
 
     <section className="homecourt-plan-separation section-pad" id="plans">
-      <div className="homecourt-plan-intro"><p className="section-index">ENTRY OPTIONS</p><h2>{c.plans}</h2><p>{locale==="ja"?"フル参加が難しい選手も、1日・1セッションからRBAの育成環境を体験できます。":locale==="en"?"If the full camp is difficult, join for one day or even one session.":locale==="zh-tw"?"若無法參加全程，也可從單日或單節開始。":"전체 참가가 어렵다면 하루 또는 한 세션부터 참가할 수 있습니다."}</p></div>
-      <div className="homecourt-plan-grid">{planData.map(p=><article className="homecourt-plan-card" key={p.key}><span>{p.time}</span><h3>{p.label[li]}</h3><strong>{p.price}</strong><p>{p.kind==="full"?c.fullNote:p.kind==="day"?c.dayNote:c.sessionNote}</p><a className="button button-dark" href={paymentLinks[p.key]} target="_blank" rel="noreferrer">{c.pay}<ArrowRight/></a></article>)}</div>
+      <div className="homecourt-plan-intro"><p className="section-index">ENTRY OPTIONS</p><h2>{c.plans}</h2><p>{isJa?"フル参加のほか、1日・1セッションからの参加もありました。以下は開催時の参加プランです。":locale==="en"?"If the full camp is difficult, join for one day or even one session.":locale==="zh-tw"?"若無法參加全程，也可從單日或單節開始。":"전체 참가가 어렵다면 하루 또는 한 세션부터 참가할 수 있습니다."}</p></div>
+      <div className="homecourt-plan-grid">{planData.map(p=><article className="homecourt-plan-card" key={p.key}><span>{p.time}</span><h3>{p.label[li]}</h3><strong>{p.price}</strong><p>{p.kind==="full"?c.fullNote:p.kind==="day"?c.dayNote:c.sessionNote}</p>{!isJa&&<a className="button button-dark" href={paymentLinks[p.key]} target="_blank" rel="noreferrer">{c.pay}<ArrowRight/></a>}</article>)}</div>
     </section>
 
     <section className="network-release section-pad">
       <CheckCircle2/>
-      <div><p className="section-index">DEVELOPMENT FIRST</p><h2>{locale==="ja"?"「できた」を「使える」に変える。":locale==="en"?"Turn “I can do it” into “I can use it.”":locale==="zh-tw"?"把「做得到」變成「用得上」。":"‘할 수 있다’를 ‘쓸 수 있다’로."}</h2><p>{c.note}</p></div>
-      <a className="button button-member" href={registrationUrl} target="_blank" rel="noreferrer">{c.form}<ArrowRight/></a>
+      <div><p className="section-index">DEVELOPMENT FIRST</p><h2>{isJa?"「できた」を「使える」に変える。":locale==="en"?"Turn “I can do it” into “I can use it.”":locale==="zh-tw"?"把「做得到」變成「用得上」。":"‘할 수 있다’를 ‘쓸 수 있다’로."}</h2><p>{c.note}</p></div>
+      {!isJa&&<a className="button button-member" href={registrationUrl} target="_blank" rel="noreferrer">{c.form}<ArrowRight/></a>}
     </section>
   </SiteFrame>;
 }

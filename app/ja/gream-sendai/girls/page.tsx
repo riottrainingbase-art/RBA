@@ -11,7 +11,7 @@ const line = "#d9dfdf";
 
 export const metadata: Metadata = {
   title: "GREAM SENDAI GIRLS U15｜2027年女子育成チーム準備・無料参加相談｜RBA",
-  description: "仙台市太白区を中心に、2027年の女子U15育成活動を準備中。女子クリニックの経験をもとに、判断力・バスケットボール技術・着地や減速などの身体づくりを一体化。現在は保護者向け無料相談受付で、女子チームの正式設立・練習日は未確定ですが、2027年度の女子月会費は9,900円（税込）に決定しています。",
+  description: "仙台市太白区を中心に、2027年の女子U15育成活動を準備中。女子クリニックの経験をもとに、判断力・バスケットボール技術・着地や減速などの身体づくりを一体化。現在は保護者向け無料相談受付で、女子チームの正式設立・練習日は未確定です。",
   alternates: { canonical: url },
   openGraph: {
     title: "GREAM SENDAI GIRLS｜強くなる。その先まで、育てる。",
@@ -42,11 +42,11 @@ const faqs = [
  ["女子U15チームはもう設立していますか？", "2027年からの女子選手指導に向けた準備段階です。女子チームの正式設立、JBA登録、定員、活動開始日は決定していません。"],
  ["どの学年が相談できますか？", "小学6年生の卒団後の進路相談を歓迎します。中学生の保護者もご相談ください。正式な学年区分と受入条件は決まり次第案内します。"],
  ["練習日時・会場は決まっていますか？", "仙台市太白区を中心に検討しています。男子U15の会場確保と、女子専用の練習枠確定は別です。女子の曜日・日時・会場は調整中です。"],
- ["費用はいくらですか？", "2027年度の女子U15月会費は9,900円（税込）に決定しています。適用開始日・入会金・ユニフォーム代・大会や遠征費など、その他の費用は正式手続き前に別途ご案内します。無料事前相談で請求や自動課金はありません。"],
+ ["費用はいくらですか？", "月会費は上の料金表をご覧ください。適用開始日・入会金・ユニフォーム代・大会や遠征費など、その他の費用は正式手続き前に別途ご案内します。無料事前相談で請求や自動課金はありません。"],
  ["ACL損傷を完全に予防できますか？", "いいえ。運動プログラムでリスク低減を目指しますが、あらゆるけがを防止する保証はありません。痛みや受傷歴がある場合は、医療専門職による評価を優先します。"],
  ["学校の部活と両立できますか？", "練習参加の可否と公式大会の競技者登録・出場資格は別です。JBA・中体連・宮城県協会の最新規程と学校の条件を確認し、本人と保護者の選択を尊重します。"],
  ["過去の女子クリニック参加者には優先権がありますか？", "過去の参加を理由に入団や席を確約しません。参加希望・必要なサポートを本人と保護者から確認し、公平な受入方法を整えます。"],
- ["フォームの情報は別のイベントの営業に使われますか？", "女子U15の準備・参加相談の目的で扱います。別イベントの販促には、目的に応じた適切な同意がない限り転用しません。"],
+ ["ほかのイベントの案内が来ますか？", "フォームの情報は女子U15の準備・参加相談のために使います。ほかのイベントの案内には、目的に合った同意がない限り使いません。"],
 ] as const;
 
 export default function GreamSendaiGirlsPage() {
@@ -64,7 +64,7 @@ export default function GreamSendaiGirlsPage() {
           <a href={formUrl} target="_blank" rel="noopener noreferrer" data-growth-id="gream-sendai-girls-hero-interest" style={button}>保護者から無料の参加相談をする ↗</a>
           <a href="#programme" style={{...button,background:"transparent",color:"#fff",borderColor:"#69777e"}}>指導方針を見る ↓</a>
         </div>
-        <p style={{fontSize:13,color:"#c2cdd1",lineHeight:1.8,margin:"21px 0 0"}}>2027年活動準備中／2027年度女子月会費は9,900円（税込）に決定。正式設立・活動日・定員・登録は未確定です。無料相談だけで入団・費用は発生しません。</p>
+        <p style={{fontSize:13,color:"#c2cdd1",lineHeight:1.8,margin:"21px 0 0"}}>2027年活動準備中。正式設立・活動日・定員・登録は未確定です。無料相談だけで入団・費用は発生しません。</p>
       </div>
     </section>
     <section style={{padding:"26px max(20px,6vw)",background:"#e9edec",borderBottom:"1px solid "+line}}>
@@ -172,7 +172,7 @@ export default function GreamSendaiGirlsPage() {
         <h2 style={{fontSize:"clamp(34px,5.3vw,65px)",lineHeight:1.13,margin:"14px 0 20px"}}>これからのチームを、<br/>一緒につくろう。</h2>
         <p style={{fontSize:17,color:"#d3dde1",lineHeight:1.9,margin:"0 auto 28px"}}>「まずは話を聞いてみたい」「体験があれば参加したい」。その段階から歓迎します。未成年者本人に代わり、保護者の方が無料で相談できます。</p>
         <a href={formUrl} target="_blank" rel="noopener noreferrer" data-growth-id="gream-sendai-girls-final-interest" style={button}>女子U15の無料事前相談をする ↗</a>
-        <p style={{fontSize:13,color:"#c4cdd1",lineHeight:1.8,margin:"18px 0 27px"}}>相談のみで入会・課金・席の確定はありません。別イベントの営業への個人情報転用は行いません。</p>
+        <p style={{fontSize:13,color:"#c4cdd1",lineHeight:1.8,margin:"18px 0 27px"}}>相談のみで入会・課金・席の確定はありません。ほかのイベントの案内に使うことはありません。</p>
         <div style={{display:"flex",justifyContent:"center",flexWrap:"wrap",gap:"12px 24px",fontSize:14}}>
           <a href={coachUrl} target="_blank" rel="noopener noreferrer" style={{color:"#fff",textUnderlineOffset:4}}>指導者・女性スタッフの協力相談 ↗</a>
           <a href="/ja/gream-sendai/partners" style={{color:"#fff",textUnderlineOffset:4}}>地域パートナー・協賛のご案内 →</a>

@@ -14,11 +14,11 @@ const c={
   lead:"RBAは、全国のバスケットボールクリニック、キャンプ、指導者教育、国際交流と、MY HOME COURTをつなぐ育成プラットフォームです。企業のご支援を、ロゴ掲出だけでなく、実際の育成機会へ変えていきます。",
   metrics:[["3,000+","延べ参加者"],["25","国内活動地域"],["4","対応言語"]],
   section:"WHY RBA",sectionTitle:"広告枠ではなく、バスケットボールの育成環境を支える。",
-  values:[["PLAY","プレーする機会","地域や所属だけで挑戦の機会が決まらないよう、外のコートへつなぎます。"],["LEARN","学ぶ機会","選手だけでなく、指導者・保護者にも現代バスケットボールの学びを届けます。"],["PREPARE","身体を準備する","S&C、回復、栄養、怪我予防まで含め、長く競技を続ける土台をつくります。"],["CONNECT","次のコートへ","日本各地とアジアをつなぎ、異なるプレースタイルや価値観に触れる機会をつくります。"]],
+  values:[["PLAY","プレーする機会","地域や所属だけで挑戦の機会が決まらないよう、外のコートへつなぎます。"],["LEARN","学ぶ機会","選手だけでなく、指導者・保護者にも現代バスケットボールの学びを届けます。"],["PREPARE","身体づくりとコンディショニング","S&C、回復、栄養、怪我予防まで含め、長く競技を続ける土台をつくります。"],["CONNECT","次のコートへ","日本各地とアジアをつなぎ、異なるプレースタイルや価値観に触れる機会をつくります。"]],
   platform:"MY HOME COURT",platformTitle:"イベントで終わらせず、日常の成長へ。",
   platformBody:"練習・試合・大会の予定、カウントダウン、大会準備、参加履歴、Basketball Passport、次の育成機会を一つのHOMEへ。スポンサー企業は個人データにアクセスするのではなく、この育成環境を支えるパートナーとして関わります。",
-  categories:[["SPORTS / APPAREL","ボール・ウェア・用具・大会準備"],["HEALTH / MEDICAL","怪我予防・安全・コンディショニング"],["FOOD / NUTRITION","補食・栄養教育・キャンプ"],["TRAVEL / MOBILITY","遠征・移動安全・国内外交流"],["IT / DIGITAL","MY HOME COURT・運営基盤"],["LOCAL BUSINESS","地域クリニック・参加機会"]],
-  pilot:"FIRST PARTNER PILOT",pilotTitle:"まずは90日・5万円からの企画提案。",pilotBody:"企画協賛の参考案です。無条件の提供価格や活動実施を確約するものではありません。対象企画、必要費用、企業名・ロゴの掲出媒体と期間、実施後の報告内容を見積・契約で決め、継続は双方で判断します。月額企業広告とは別の制度です。",
+  categories:[["SPORTS / APPAREL","ボール・ウェア・用具・大会準備"],["HEALTH / MEDICAL","けが予防・安全・コンディショニング"],["FOOD / NUTRITION","補食・栄養教育・キャンプ"],["TRAVEL / MOBILITY","遠征・移動安全・国内外交流"],["IT / DIGITAL","MY HOME COURT・運営基盤"],["LOCAL BUSINESS","地域クリニック・参加機会"]],
+  pilot:"SUPPORTING PARTNER",pilotTitle:"応援パートナーは年110,000円（税込）から。",pilotBody:"公式サイトのパートナーページへの社名掲載、対象イベントのプログラムへの社名掲載、月次活動レポートの送付を含みます。分割は月10,000円＋税でもご利用いただけます。プレミアム枠や個別の企画協賛は、目的に合わせて別途ご相談ください。",
   included:["公式サイトのパートナー掲載","対象企画での社名・ロゴ掲出または連携","SNS・JOURNAL等での活動紹介","実施後の簡易インパクトレポート"],
   safety:"RBAが守ること",safetyItems:["未成年者への直接営業は行いません","健康・体調などの個人データをスポンサーへ提供しません","広告と育成コンテンツを明確に分けます","肖像・コメントの利用は同意を前提とします"],
   cta:"次の育成機会を、一緒につくる。",ctaBody:"企業が大切にしている価値と、RBAの育成活動が重なる場所を先に決めます。まず一つの企画からご相談ください。",primary:"協賛について相談する",secondary:"MY HOME COURTを見る"
@@ -30,7 +30,7 @@ const c={
   values:[["PLAY","Opportunities to play","Create access to new courts, opponents and experiences."],["LEARN","Opportunities to learn","Support players, coaches and parents with better learning."],["PREPARE","Prepare the body","Connect S&C, recovery, nutrition and injury prevention."],["CONNECT","Reach the next court","Link local Japanese basketball with wider Asian opportunities."]],
   platform:"MY HOME COURT",platformTitle:"Turn events into daily development.",platformBody:"Schedules, countdowns, preparation, participation history, Basketball Passport and next opportunities live in one HOME. Partners support the environment without receiving private player data.",
   categories:[["SPORTS / APPAREL","Equipment, apparel and event preparation"],["HEALTH / MEDICAL","Safety, injury prevention and conditioning"],["FOOD / NUTRITION","Nutrition education and camps"],["TRAVEL / MOBILITY","Travel and exchange"],["IT / DIGITAL","MY HOME COURT and operations"],["LOCAL BUSINESS","Local clinics and access"]],
-  pilot:"FIRST PARTNER PILOT",pilotTitle:"Start with 90 days from JPY 50,000.",pilotBody:"No annual commitment is required first. Run one basketball initiative together, review use and impact, then decide whether to continue.",
+  pilot:"SUPPORTING PARTNER",pilotTitle:"Supporting Partner: JPY 110,000 per year (tax included).",pilotBody:"The confirmed entry tier: your company name on the official partner page, listing in supported event programmes and a monthly activity report. A monthly split of JPY 10,000 plus tax is also available. Premium and project-specific partnerships are designed individually.",
   included:["Partner listing on the official site","Brand presence or activation in one agreed programme","RBA story/content introduction","Short impact report after delivery"],
   safety:"What RBA protects",safetyItems:["No direct marketing to minors","No sponsor access to private health or condition data","Clear separation between sponsorship and development content","Consent-first use of youth images and comments"],
   cta:"We are looking for our next partner.",ctaBody:"Start with the value your organisation wants to support. We will shape one realistic basketball project around it.",primary:"Discuss partnership",secondary:"View MY HOME COURT"
@@ -42,7 +42,7 @@ const c={
   values:[["PLAY","比賽與挑戰","讓孩子接觸不同球場與對手。"],["LEARN","學習","支持球員、教練與家長的學習。"],["PREPARE","身體準備","連結體能、恢復、營養與傷害預防。"],["CONNECT","下一個球場","連結日本各地與亞洲交流。"]],
   platform:"MY HOME COURT",platformTitle:"讓活動回到日常成長。",platformBody:"行程、倒數、準備、參與紀錄、Basketball Passport與下一個機會集中在一個HOME。企業支持環境，不會取得個人健康資料。",
   categories:[["SPORTS / APPAREL","器材、服裝、比賽準備"],["HEALTH / MEDICAL","安全與傷害預防"],["FOOD / NUTRITION","營養教育與訓練營"],["TRAVEL / MOBILITY","遠征與交流"],["IT / DIGITAL","MY HOME COURT"],["LOCAL BUSINESS","地方訓練與參與機會"]],
-  pilot:"FIRST PARTNER PILOT",pilotTitle:"先從90天、5萬日圓起。",pilotBody:"不要求一開始就簽年度合約。先一起完成一個籃球企劃，再根據成果決定是否繼續。",
+  pilot:"SUPPORTING PARTNER",pilotTitle:"應援夥伴：每年110,000日圓（含稅）起。",pilotBody:"已確認的入門方案：官網合作夥伴頁面刊登公司名稱、対象活動節目冊刊登、每月活動報告。也可選擇每月10,000日圓＋稅的分期方式。進階方案與個別企劃贊助另行洽談。",
   included:["官網合作夥伴頁面","指定活動的品牌露出或合作","RBA內容介紹","活動後簡易成果報告"],
   safety:"RBA的原則",safetyItems:["不直接向未成年者行銷","不向贊助商提供個人健康資料","明確區分贊助與培育內容","兒少影像與留言以同意為前提"],
   cta:"我們正在尋找下一位合作夥伴。",ctaBody:"先從貴公司重視的價值開始，再共同設計一個可實行的籃球企劃。",primary:"洽談合作",secondary:"查看MY HOME COURT"
@@ -54,7 +54,7 @@ const c={
   values:[["PLAY","플레이 기회","다른 코트와 상대를 경험할 기회를 만듭니다."],["LEARN","배움","선수·코치·보호자의 학습을 지원합니다."],["PREPARE","몸 준비","S&C, 회복, 영양, 부상 예방을 연결합니다."],["CONNECT","다음 코트","일본 지역과 아시아 교류를 연결합니다."]],
   platform:"MY HOME COURT",platformTitle:"이벤트를 일상의 성장으로.",platformBody:"일정, 카운트다운, 준비, 참가 기록, Basketball Passport와 다음 기회를 하나의 HOME으로 연결합니다. 파트너는 개인 건강 데이터 없이 육성 환경을 지원합니다.",
   categories:[["SPORTS / APPAREL","장비·의류·대회 준비"],["HEALTH / MEDICAL","안전·부상 예방"],["FOOD / NUTRITION","영양 교육·캠프"],["TRAVEL / MOBILITY","원정·교류"],["IT / DIGITAL","MY HOME COURT"],["LOCAL BUSINESS","지역 클리닉·참가 기회"]],
-  pilot:"FIRST PARTNER PILOT",pilotTitle:"90일·5만 엔부터 시작합니다.",pilotBody:"처음부터 연간 계약을 요구하지 않습니다. 하나의 농구 프로젝트를 함께 실행하고 결과를 확인한 뒤 지속 여부를 결정합니다.",
+  pilot:"SUPPORTING PARTNER",pilotTitle:"응원 파트너는 연 110,000엔(세금 포함)부터.",pilotBody:"확정된 입문 플랜입니다. 공식 사이트 파트너 페이지에 회사명 게재, 대상 이벤트 프로그램 게재, 월간 활동 리포트를 포함합니다. 월 10,000엔+세금 분할도 가능합니다. 프리미엄 및 개별 프로젝트 협찬은 별도 상담해 주세요.",
   included:["공식 사이트 파트너 표기","대상 프로그램의 브랜드 표기 또는 연계","SNS·JOURNAL 소개","실행 후 간단한 임팩트 리포트"],
   safety:"RBA가 지키는 것",safetyItems:["미성년자 대상 직접 영업 없음","개인 건강·컨디션 데이터 제공 없음","스폰서십과 육성 콘텐츠 명확히 구분","아동 이미지·코멘트는 동의 우선"],
   cta:"다음 파트너를 찾고 있습니다.",ctaBody:"기업이 중요하게 생각하는 가치부터 시작해 하나의 현실적인 농구 프로젝트로 설계합니다.",primary:"파트너십 상담",secondary:"MY HOME COURT 보기"
@@ -91,7 +91,7 @@ export function SponsorPartnerPage({locale}:{locale:Locale}){
           <span className={sponsorOfferStyles.plan}>02 / PROJECT PARTNERSHIP</span>
           <h3>クリニック・キャンプ協賛</h3>
           <p className={sponsorOfferStyles.price}>企画ごとにご相談</p>
-          <p>会場、備品、指導者、移動、参加費補助など、具体的な活動への協力です。90日パイロット案も含め、金額・期間・企業名掲出・成果報告の条件は個別に協議します。</p>
+          <p>会場、備品、指導者、移動、参加費補助など、具体的な活動への協力です。応援パートナー（年110,000円・税込）を含め、金額・期間・企業名掲出・成果報告の条件は個別に協議します。</p>
           <a className={sponsorOfferStyles.link + " " + sponsorOfferStyles.linkAlt} href="https://form.jotform.com/263089038431054" target="_blank" rel="noopener noreferrer" data-growth-id="sponsor-project-enquiry">無料で協賛相談をする ↗</a>
         </article>
         <article className={sponsorOfferStyles.card}>

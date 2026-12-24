@@ -15,8 +15,7 @@ export default function Page(){return <GreamRegionalPage
  facts={[
   {label:"カテゴリー",value:"U15年代"},
   {label:"地域",value:"沖縄県（詳細は活動ごとに確認）"},
-  {label:"指導・安全管理",value:"新体制の確定情報を準備中"},
-  {label:"日時・会費・募集",value:"未確定・正式案内待ち"}
+  {label:"指導・日時・会費・募集",value:"まだ決まっていません。決まり次第お知らせします。"}
  ]}
  actions={[
   {label:"現在の沖縄活動・会員向け案内",href:"/ja/okinawa",primary:true},
@@ -24,7 +23,7 @@ export default function Page(){return <GreamRegionalPage
   {label:"保護者から問い合わせる",href:"/ja/contact"}
  ]}
  focuses={[
-  {en:"SEE",ja:"見る",description:"ディフェンス・味方・スペースを認知する。"},
+  {en:"SEE",ja:"見る",description:"ディフェンス・味方・スペースを見る。"},
   {en:"DECIDE",ja:"判断する",description:"状況に応じたパス・ドライブ・シュートを選ぶ。"},
   {en:"ACT",ja:"実行する",description:"学んだ技術を対人の状況やゲームで使う。"},
   {en:"REFLECT",ja:"振り返る",description:"経験を言語化し、次の課題を見つける。"}
@@ -36,6 +35,6 @@ export default function Page(){return <GreamRegionalPage
   {question:"GREAM仙台と同じ料金・練習日ですか？",answer:"いいえ。各地域の運営・料金・募集条件は独立して確認します。仙台の会費や活動日を沖縄へ自動適用しません。"},
   {question:"指導者として協力したい場合は？",answer:"GREAM OKINAWAのコーチ募集ページにある応募・相談フォームからご連絡ください。応募だけで採用や契約が成立することはありません。"}
  ]}
- note="公開情報はRBAが確認できる範囲を記載しています。新規募集、会場利用許可、資格、入金状態などが未確認の項目について推測した案内は行いません。"
+ note="公開情報はRBAが確認できる範囲を記載しています。"
  otherRegionHref="/ja/gream-sendai"
  />;}

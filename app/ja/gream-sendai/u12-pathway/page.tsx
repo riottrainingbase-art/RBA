@@ -52,7 +52,7 @@ export default function U12PathwayPage() {
     </section>
     <section style={{padding:"25px max(20px,6vw)",background:"#e8ebe9",borderBottom:"1px solid #d4dada"}}>
       <div style={{maxWidth:1120,margin:"auto",display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(210px,1fr))",gap:22}}>
-        {[["対象","小学6年生の進路相談・中学生の参加相談"],["活動の中心","仙台市太白区／会場確保済み"],["2027年度 男子U15","月会費 9,900円（税込）"],["女子U15","2027年準備中／月額9,900円（税込）"]].map(([k,v])=><div key={k}><p style={{fontSize:12,fontWeight:800,color:muted,margin:"0 0 7px"}}>{k}</p><strong style={{fontSize:19,lineHeight:1.55}}>{v}</strong></div>)}
+        {[["対象","小学6年生の進路相談・中学生の参加相談"],["活動の中心","仙台市太白区／会場確保済み"],["2027年度 男子U15","月会費 9,900円（税込）"],["女子U15","2027年準備中／月会費9,900円（税込）"]].map(([k,v])=><div key={k}><p style={{fontSize:12,fontWeight:800,color:muted,margin:"0 0 7px"}}>{k}</p><strong style={{fontSize:19,lineHeight:1.55}}>{v}</strong></div>)}
       </div>
     </section>
     <section style={{padding:"65px max(20px,6vw)"}}>
@@ -63,7 +63,7 @@ export default function U12PathwayPage() {
         <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(260px,1fr))",gap:14,marginTop:30}}>
           {[
             ["01","まず、バスケを楽しむ","上手な子だけが楽しむチームにはしません。一人ひとりの成長と挑戦を大切にします。"],
-            ["02","見る・判断する・プレーする","1対1や少人数ゲームを通して、自分でプレーを選べる力を育てます。"],
+            ["02","見る・判断する・実行する","1対1や少人数ゲームを通して、自分でプレーを選べる力を育てます。"],
             ["03","進路は家庭が決める","学校の部活動、他クラブ、GREAM。それぞれを比較し、納得して選べるように説明します。"]
           ].map(([n,t,d])=><article key={n} style={{background:light,border:"1px solid #d8dcdc",padding:25}}><span style={{fontWeight:900,color:muted,fontSize:12}}>{n}</span><h3 style={{fontSize:23,margin:"17px 0 12px"}}>{t}</h3><p style={{color:muted,lineHeight:1.85,margin:0}}>{d}</p></article>)}
         </div>

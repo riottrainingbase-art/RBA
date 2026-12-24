@@ -1,9 +1,10 @@
 import { japaneseCalendar, internationalAttendOutlook, type CalendarProgramme } from "./japanese-calendar-data";
+import { recruitmentKind, calendarDisplayStatus } from "@/lib/public-recruitment-navigation";
 import { tr } from "./network-data";
 import { localePath } from "./site-frame";
 
 function statusOf(p:CalendarProgramme){
- const status=p.status||"開催予定";
+ const status=calendarDisplayStatus(p);
  const ready=status.includes("決済受付中")&&!p.infoOnly;
  const interest=p.interestOnly||status.includes("無料参加希望")||status.includes("無料意向");
  const tentative=status.includes("調整")||status.includes("条件付き");
@@ -51,7 +52,7 @@ export function JapaneseEventCalendar({showOngoing=false,showMonthGrid=false}:{s
     <div className="divide-y divide-slate-200">{dated.filter(p=>p.startDate.startsWith(month)).map(p=>{
       const href=p.japaneseInfoPath||(p.detailPath?localePath("ja",p.detailPath):p.applicationUrl);
       const {status,ready,interest,tentative,tone}=statusOf(p);
-      const action=p.interestOnly?"詳細・無料意向登録へ →":interest?"無料参加希望・詳細へ →":ready?"詳細・申込へ →":tentative?"開催条件・詳細を見る →":"開催情報を確認する →";
+      const action=p.interestOnly?"詳細・無料意向登録へ →":interest?"無料参加希望・詳細へ →":status==="申込受付中・個別決済案内"?"申込・個別決済案内へ →":ready?"詳細・申込へ →":tentative?"開催条件・詳細を見る →":"開催情報を確認する →";
       return <article id={showMonthGrid?"event-"+p.id:undefined} key={p.id} className="scroll-mt-28 grid gap-3 px-4 py-5 sm:grid-cols-[minmax(120px,0.8fr)_minmax(0,2fr)_minmax(120px,1fr)] sm:items-center">
         <div><time dateTime={p.startDate} className="block text-sm font-bold text-[#10233f]">{tr(p.date,"ja")}</time><span className={"mt-1 inline-block rounded px-2 py-1 text-xs font-bold "+tone}>{status}</span></div>
         <div className="min-w-0">{showMonthGrid&&<p className="mb-1 text-xs font-semibold text-slate-600">{activityType(p)}</p>}<h4 className="m-0 text-[17px] leading-snug font-bold text-[#10233f]">{tr(p.title,"ja")}</h4><p className="mt-2 text-sm leading-relaxed text-slate-700">{tr(p.place,"ja")}</p><p className="mt-1 text-xs leading-relaxed text-slate-600">対象：{tr(p.audience,"ja")}</p><p className="mt-2 text-sm leading-relaxed font-semibold text-[#10233f]">参加費：{tr(p.price,"ja")}</p>{showMonthGrid&&<p className="mt-1 text-xs leading-relaxed text-slate-600">{tr(p.payment,"ja")}</p>}</div>
@@ -64,4 +65,25 @@ export function JapaneseEventCalendar({showOngoing=false,showMonthGrid=false}:{s
   {showOngoing&&all.filter(p=>p.ongoing).map(p=><section key={p.id} className="rounded-lg border border-slate-200 p-4"><h3 className="font-bold">定期開催｜{tr(p.title,"ja")}</h3><p>{tr(p.date,"ja")}｜{tr(p.price,"ja")}</p><a href={p.japaneseInfoPath||p.applicationUrl} className="font-bold underline">日程・体験案内 →</a></section>)}
   <p className="text-xs leading-relaxed text-slate-600">仮日程・条件付きの企画は変更になる場合があります。会場・残席・参加条件・料金は各公式ページでご確認ください。</p>
  </div>;
+}
+
+export function JapaneseRecruitmentLinks(){
+ const groups = [
+  {kind:"apply", title:"参加申込", note:"対象・料金・受付状況を公式詳細でご確認ください。"},
+  {kind:"team", title:"チーム参加・大会条件", note:"チーム・個人・海外の参加条件は各詳細で確認してください。"},
+  {kind:"interest", title:"無料参加希望", note:"登録のみで参加確定・決済はされません。"},
+  {kind:"conditional", title:"受付条件を確認", note:"正式受付・決済の可否は詳細ページでご確認ください。"},
+ ] as const;
+ const all=japaneseCalendar();
+ const entries=all.map(p=>({p,kind:recruitmentKind(p),href:p.japaneseInfoPath||(p.detailPath?localePath("ja",p.detailPath):p.applicationUrl)})).filter(x=>x.kind&&x.href);
+ if(!entries.length)return null;
+ return <section aria-labelledby="home-recruitment-heading" className="my-6 rounded-xl border border-slate-200 bg-white p-4 sm:p-6">
+   <div className="mb-4 flex flex-wrap items-center justify-between gap-2"><h2 id="home-recruitment-heading" className="text-xl font-bold text-[#10233f]">参加できる活動を探す</h2><a href="#home-programmes" className="text-sm font-bold text-[#2454D8] underline">全開催日程を見る →</a></div>
+   <div className="grid gap-4 sm:grid-cols-2">{groups.map(group=>{
+     const items=entries.filter(x=>x.kind===group.kind);
+     if(!items.length)return null;
+     return <div key={group.kind} className="rounded-lg border border-slate-200 p-3"><h3 className="font-bold text-[#10233f]">{group.title}</h3><p className="mb-2 text-xs text-slate-600">{group.note}</p><ul className="divide-y divide-slate-200">{items.map(({p,href})=><li key={p.id}><a href={href} data-growth-id={"home-recruitment-"+p.id} className="block min-h-12 py-3 text-sm font-bold text-[#2454D8]"><span className="block text-xs font-normal text-slate-600">{tr(p.date,"ja")}｜{calendarDisplayStatus(p)}</span>{tr(p.title,"ja")} →</a></li>)}</ul></div>;
+   })}</div>
+   <p className="mt-3 text-xs text-slate-600">掲載は空き枠の保証ではありません。既に申込・支払済みの方は再登録・再決済不要です。</p>
+ </section>;
 }

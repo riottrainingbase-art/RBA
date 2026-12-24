@@ -23,8 +23,8 @@ export default async function Page(){
    <h1 className="mt-3 text-[clamp(2.5rem,7vw,5rem)] font-black leading-tight">技術を、<br/>試合で使える力へ。</h1>
    <h2 className="mt-5 text-2xl font-black">{event.title}</h2>
    <p className="mt-4 border-y border-[#C9A86A] py-4 text-xl font-black">{event.dateLabel}<br/>{event.time}</p>
-   <p className="mt-5 text-sm font-bold">会場の使用許可を得ています。会場名は後日お知らせします。早割あり・事前決済制。{payable?"正式受付中です。":"正式募集と決済は開始していません。"}</p>
-   {early&&<p className="mt-5 border border-[#C9A86A] p-4 text-lg font-black">1月31日23:59までのお支払いで最大2,200円お得！</p>}
+   <p className="mt-5 text-sm font-bold">会場は豊田市内（使用許可取得済み）。会場名は決まり次第、このページと申込者へのメールでお知らせします。早割あり・事前決済制。{payable?"正式受付中です。":"正式募集と決済は開始していません。"}</p>
+   {early&&<p className="mt-5 border border-[#C9A86A] p-4 text-lg font-black">1月31日23:59までのお支払いで、最大2,200円の早割が適用されます</p>}
    <a href="#entry" className="mt-6 inline-block bg-[#A64A12] px-5 py-4 font-black text-white">参加方法・受付状況 →</a>
   </div></header>
   <section className="mx-auto max-w-5xl px-5 py-12"><AichiClinicFees/><h2 className="text-3xl font-black">開催概要</h2>
@@ -32,7 +32,7 @@ export default async function Page(){
   </section>
   <section className="bg-white px-5 py-12"><div className="mx-auto max-w-5xl"><h2 className="text-3xl font-black">クリニックの育成テーマ（予定）</h2><p className="mt-3 leading-7">所属チームに関わらず、普段の練習や試合につなげられる学びを。対象年代・参加人数に応じて内容を調整します。</p><div className="mt-5 grid gap-3 sm:grid-cols-2">{themes.map(([n,title,body])=><article className="border border-neutral-300 p-5" key={n}><p className="text-xs font-black">{n} / DEVELOPMENT</p><h3 className="mt-2 text-xl font-black">{title}</h3><p className="mt-2 leading-7">{body}</p></article>)}</div></div></section>
   <ClinicDaySchedule blocks={aichiDaySchedule} splitSessions/>
-  <section className="mx-auto max-w-5xl px-5 py-12" id="entry"><h2 className="text-3xl font-black">参加申込・お支払い</h2><p className="mt-4 font-bold">{payable?"午前・午後・終日からお選びください。適用料金は申込画面でご確認ください。":"受付準備中。決済設定・取消条件の最終確認後に正式受付を開始します。現在は参加枠の予約・課金はありません。"}</p>
+  <section className="mx-auto max-w-5xl px-5 py-12" id="entry"><h2 className="text-3xl font-black">参加申込・お支払い</h2><p className="mt-4 font-bold">{payable?"午前・午後・終日からお選びください。適用料金は申込画面でご確認ください。":"現在、受付準備中です。開始日はこのページと公式LINEでお知らせします。現在は参加枠の予約・課金はありません。"}</p>
    <a className="mt-6 inline-flex min-h-12 items-center bg-[#121110] px-5 py-3 font-bold text-white" href={event.path+"/apply"}>{payable?"参加申込・Stripe決済へ →":"受付状況を見る →"}</a><p className="mt-2 text-sm"><a href="/ja/contact" className="underline">お問い合わせ</a>　<a href="/ja/cancellation" className="underline">キャンセル・返金条件</a></p>
    <p className="mt-5 text-sm"><a className="underline" href="/ja/policies">参加規約・安全方針</a>　<a className="underline" href="/ja/privacy">プライバシーポリシー</a>　<a className="underline" href="/ja/legal">特商法表記</a></p>
   </section>
@@ -42,7 +42,7 @@ export default async function Page(){
     <details className="border border-neutral-300 p-4"><summary className="cursor-pointer font-bold">所属チームを変える必要はありますか？</summary><p className="mt-3">いいえ。所属を問わず、普段の練習や試合につながる学びを持ち帰るためのクリニックです。</p></details>
     <details className="border border-neutral-300 p-4"><summary className="cursor-pointer font-bold">午前・午後・終日、どれを選べばよいですか？</summary><p className="mt-3">午前は9:00〜12:00、午後は13:30〜17:00。終日は両方に参加でき、昼食と休息の時間もあります。早割では半日2枠を別々に購入する必要はありません。</p></details>
     <details className="border border-neutral-300 p-4"><summary className="cursor-pointer font-bold">保護者向けの内容はありますか？</summary><p className="mt-3">昼休憩中に任意参加の動きづくりの解説を予定しています。選手の90分の休息は確保します。</p></details>
-    <details className="border border-neutral-300 p-4"><summary className="cursor-pointer font-bold">すでに個別案内の決済リンクを利用しました。</summary><p className="mt-3">再申込・再決済は不要です。Stripeの領収書とRBAの参加確定案内をご確認ください。不明な場合は<a className="underline" href="/ja/contact">RBAへお問い合わせください</a>。</p></details>
+    <details className="border border-neutral-300 p-4"><summary className="cursor-pointer font-bold">すでに個別案内の決済リンクを利用しました。</summary><p className="mt-3">お支払い済みの方は、そのままお越しください。Stripeの領収書とRBAの参加確定案内をご確認ください。不明な場合は<a className="underline" href="/ja/contact">RBAへお問い合わせください</a>。</p></details>
    </div>
   </div></section>
   <section className="mx-auto max-w-5xl px-5 py-10" aria-labelledby="aichi-next"><h2 id="aichi-next" className="text-2xl font-black">愛知で、学びを続ける。</h2><p className="mt-3">クリニック参加とは別に、選手・指導者・地域の企業向けの継続サービスがあります。必要なものだけをお選びください。</p>

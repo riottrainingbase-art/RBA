@@ -32,7 +32,10 @@ export async function aichiLegacyCutoverReady(
     if(session.status==="expired"&&session.payment_status==="unpaid")continue;
     if(session.status!=="complete"||session.payment_status!=="paid")return false;
     const intent=typeof session.payment_intent==="string"?session.payment_intent:session.payment_intent?.id;
-    if(!intent)return false;
+    if(!intent||!Number.isSafeInteger(session.amount_total)||!session.amount_total)return false;
+    const pi=await stripe.paymentIntents.retrieve(intent,{expand:["latest_charge"]});
+    const charge=pi.latest_charge;
+    if(!pi.livemode||pi.status!=="succeeded"||pi.currency!=="jpy"||pi.amount!==session.amount_total||pi.amount_received!==session.amount_total||!charge||typeof charge==="string"||!charge.livemode||!charge.captured||!charge.paid||charge.status!=="succeeded"||charge.currency!=="jpy"||charge.amount!==session.amount_total||charge.amount_captured!==session.amount_total||charge.amount_refunded!==0||charge.refunded||charge.disputed||(typeof charge.payment_intent==="string"?charge.payment_intent:charge.payment_intent?.id)!==intent)return false;
     const {data,error}=await admin.from("aichi_clinic_applications")
      .select("status,amount,stripe_payment_intent_id")
      .eq("stripe_session_id",session.id).maybeSingle();

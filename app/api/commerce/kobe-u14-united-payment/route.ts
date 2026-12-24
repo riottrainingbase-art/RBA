@@ -1,6 +1,7 @@
 import { createClient } from "@supabase/supabase-js";
 import Stripe from "stripe";
 import { NextResponse } from "next/server";
+import { payableKobeStage } from "@/lib/kobe-united-stage";
 
 export const dynamic = "force-dynamic";
 const PROGRAM = "rba_kobe_boys_u14_2027";
@@ -10,7 +11,6 @@ const PRICE = {
  balance: "price_1UcIBCRXDnnSs6XNOwSgPp2q",
 } as const;
 const origin = "https://riotbasketballacademy.com";
-type Stage = "deposit" | "balance";
 const expectedStatus = {deposit:"approved",balance:"balance_approved"} as const;
 const creatingStatus = {deposit:"deposit_creating",balance:"balance_creating"} as const;
 const checkoutStatus = {deposit:"deposit_checkout_open",balance:"balance_checkout_open"} as const;
@@ -68,17 +68,9 @@ export async function POST(request:Request){
  const sha=await hashToken(token);
  const {data:entry,error}=await admin.from("kobe_u14_united_payments").select("*").eq("invite_token_sha256",sha).maybeSingle();
  if(error||!entry)return fail("選考案内を確認できません。",403);
- if(entry.program_code!==PROGRAM||entry.total_jpy!==100000||entry.deposit_jpy!==50000||entry.balance_jpy!==50000)return fail("料金設定を確認できません。",503);
- if(!entry.eligibility_verified_at||entry.terms_version!==agreedVersion)return fail("参加資格・正式条件の確認が未完了です。",423);
- if(!entry.invite_expires_at||new Date(entry.invite_expires_at).getTime()<=Date.now())return fail("案内の有効期限が切れています。",410);
- let stage:Stage;
- if(entry.status==="approved"||entry.status==="deposit_checkout_open"){stage="deposit";}
- else if(entry.status==="balance_approved"||entry.status==="balance_checkout_open"){stage="balance";}
- else return fail("この参加枠の新規決済はできません。支払済みの場合は再決済しないでください。",409);
- if(stage==="balance"&&!entry.deposit_paid_at)return fail("前金の確認が完了していません。",423);
- if((stage==="deposit"&&process.env.KOBE_U14_DEPOSIT_ENABLED!=="true")||(stage==="balance"&&process.env.KOBE_U14_BALANCE_ENABLED!=="true")){
-  return fail("この段階の決済はまだ開始していません。",423);
- }
+ const stage=payableKobeStage(entry,agreedVersion,{deposit:process.env.KOBE_U14_DEPOSIT_ENABLED==="true",balance:process.env.KOBE_U14_BALANCE_ENABLED==="true"});
+ if(!stage)return fail("この段階の新規決済はできません。案内期限・参加資格・支払状況をご確認ください。再決済しないでください。",409);
+ if(form.get("stage")!==stage)return fail("お支払い段階が変更されました。専用案内を開き直してください。",409);
  if(!await activeRbaStripe(secret))return fail("RBA決済アカウントを確認できません。",503);
  const stripe=new Stripe(secret);
  const currentSession=entry[sessionColumn[stage]];
@@ -86,21 +78,21 @@ export async function POST(request:Request){
   if(typeof currentSession!=="string"||!currentSession)return fail("重複決済防止のため担当者にご確認ください。",409);
   try{
    const last=await stripe.checkout.sessions.retrieve(currentSession);
-   if(last.status==="open"&&last.url&&last.payment_status!=="paid")return redirect(last.url);
+   if(last.livemode&&last.status==="open"&&last.url&&new URL(last.url).hostname==="checkout.stripe.com"&&last.payment_status!=="paid"&&last.currency==="jpy"&&last.amount_total===50000&&last.client_reference_id===entry.id&&last.metadata?.event===PROGRAM&&last.metadata?.stage===(stage==="deposit"?"united_deposit":"united_balance"))return redirect(last.url);
   }catch{/* Fail closed and refer to organizer. */}
   return fail("過去のお支払い画面があります。二重請求を避けるためRBAへご連絡ください。",409);
  }
- // An atomic state claim ensures two parallel requests cannot create two payable sessions.
- const claim=await admin.from("kobe_u14_united_payments")
-  .update({status:creatingStatus[stage],terms_accepted_at:new Date().toISOString(),updated_at:new Date().toISOString()})
-  .eq("id",entry.id).eq("status",expectedStatus[stage]).select("id").maybeSingle();
- if(claim.error||!claim.data)return fail("申込状態が変更されました。再決済せずRBAへお問い合わせください。",409);
  try{
   const price=await stripe.prices.retrieve(PRICE[stage],{expand:["product"]});
   const product=price.product;
-  if(!price.active||price.unit_amount!==50000||price.currency!=="jpy"||!product||typeof product==="string"||!("active" in product)||product.active!==true){
+  if(!price.livemode||price.type!=="one_time"||!price.active||price.unit_amount!==50000||price.currency!=="jpy"||!product||typeof product==="string"||!("active" in product)||product.active!==true){
    return fail("価格商品はまだ決済可能な状態ではありません。",423);
   }
+ // An atomic state claim ensures two parallel requests cannot create two payable sessions.
+ const claim=await admin.from("kobe_u14_united_payments")
+  .update({status:creatingStatus[stage],terms_accepted_at:new Date().toISOString(),updated_at:new Date().toISOString()})
+  .eq("id",entry.id).eq("status",expectedStatus[stage]).eq("terms_version",agreedVersion).eq("invite_token_sha256",sha).gt("invite_expires_at",new Date().toISOString()).is("refund_completed_at",null).is("balance_paid_at",null).select("id").maybeSingle();
+ if(claim.error||!claim.data)return fail("申込状態が変更されました。再決済せずRBAへお問い合わせください。",409);
   const meta={event:PROGRAM,stage:stage==="deposit"?"united_deposit":"united_balance",application_ref:entry.application_ref,selection_id:entry.id,terms_version:agreedVersion};
   const session=await stripe.checkout.sessions.create({
     mode:"payment",

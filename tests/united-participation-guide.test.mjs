@@ -40,7 +40,7 @@ test('pending Kobe programme links to the official details and not payment',()=>
 });
 test('confirmed programme list uses shared Japan-date activity logic without truncation',()=>{
   const page=read('components/platform-business-pages.tsx');
-  assert.match(page,/programme.pathway==="united"&&isProgrammeActive\(programme\)/);
+  assert.match(page,/programme.pathway==="united"&&!programme.interestOnly&&isProgrammeActive\(programme\)/);
   assert.doesNotMatch(page,/\.slice\(0,3\)/);
 });
 test('rendered member and public routes resolve for all four languages; expired interest disappears at JST midnight',()=>{
@@ -90,4 +90,48 @@ test('member entry requires authentication and PLUS checks active entitlement',a
   const member=read('components/member-app.tsx');
   assert.match(member,/active==="plus"\?<>{hasPaidMembership\?<HomecourtPlusMemberHub/);
   assert.match(member,/active==="report"\?<>{hasPaidMembership\?<HomecourtDevelopmentReport/);
+});
+
+test('HC-UNITED-01 uses only MY HOME COURT for new member entry and preserves optional individual event access',()=>{
+  for(const path of ['components/united-2027-hub.tsx','components/united-quick-entry.tsx','app/ja/united/apply/page.tsx']){
+    const source=read(path);
+    assert.doesNotMatch(source,/263263903074052/);
+    assert.match(source,/href="\/ja\/my-homecourt"/);
+    assert.match(source,/再登録不要|再登録は不要/);
+    assert.match(source,/不要|必須条件ではありません/);
+  }
+  const entry=read('lib/united-entry.ts');
+  for(const form of ['263188088558069','263243952545057','263237260217048'])assert.ok(entry.includes(form));
+  assert.match(read('app/ja/united/apply/page.tsx'),/href=\{route.href\}/);
+  assert.match(read('components/united-quick-entry.tsx'),/href=\{route.href!\}/);
+});
+
+
+test('Volterra overseas recruitment remains stopped on public entry and calendar routes',()=>{
+  const {unitedEvents,eventEntry}=load(read('lib/united-2027.ts'));
+  const {entryRoute,quickEntries}=load(read('lib/united-entry.ts'));
+  const now=new Date('2026-12-18T14:26:00Z');
+  const event=unitedEvents.find(e=>e.id==='volterra');
+  assert.ok(event);
+  assert.equal(event.stage,'中止');
+  assert.equal(eventEntry(event,now),null);
+  assert.equal(entryRoute(event,now).kind,'closed');
+  assert.equal(entryRoute(event,now).href,null);
+  assert.ok(!quickEntries(unitedEvents,now).some(x=>x.event.id==='volterra'));
+  assert.match(event.fee,/新規受付・見積・決済なし/);
+});
+
+
+test('Kobe bilingual public and UNITED plan do not advertise stale arrival or game times',()=>{
+ const ja=read('app/ja/events/kobe-boys-u14-exchange-2027/page.tsx');
+ const en=read('app/events/kobe-boys-u14-exchange-2027/page.tsx');
+ const plan=read('lib/united-2027.ts');
+ for(const source of [ja,en])assert.doesNotMatch(source,/10:05/);
+ assert.doesNotMatch(plan,/1\/6 15:00–17:00|1\/7 16:00–18:00/);
+ assert.match(ja,/午前は任意の軽い合同練習、午後はRBA UNITEDの国内交流試合/);
+ assert.match(ja,/会場・対戦相手・時刻はいずれも未確定/);
+ assert.match(en,/All venues, opponents and times remain subject to confirmation/);
+ assert.match(en,/game counts are not guaranteed/);
+ assert.match(plan,/1\/7 午後・夜にグアム2試合を目標/);
+ assert.match(plan,/1\/9 競技なし/);
 });
