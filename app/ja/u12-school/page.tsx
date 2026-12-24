@@ -10,11 +10,11 @@ const inquiry = "mailto:riot.training.base@gmail.com?subject=RBA%20%E4%BB%99%E5%
 
 export const metadata: Metadata = {
   title: "仙台U12バスケットボールスクール｜茂庭台小学校｜RBA",
-  description: "Riot Basketball Academyが仙台市太白区・茂庭台小学校で準備するU12バスケットボールスクール。小学生向け。原則金曜日18:00〜19:30、月3回を基本とします。具体的な開催日と体験条件は調整中です。"+u12Fees.ja+"",
+  description: "Riot Basketball Academyが仙台市太白区・茂庭台小学校で準備するU12バスケットボールスクール。小学生向け。原則金曜日18:00〜19:30、月3回を基本とします。"+u12Fees.ja+"",
   alternates: { canonical: url },
   openGraph: {
     title: "RBA 仙台U12スクール｜茂庭台小学校",
-    description: "仙台市太白区・茂庭台小学校を候補に調整中。金曜18:00〜19:30（月3回）を基本に計画。体験日・開始時期は個別にご案内します。"+u12Fees.ja+"",
+    description: "仙台市太白区・茂庭台小学校を会場候補に計画。金曜18:00〜19:30（月3回）を基本に計画。体験日・開始時期は個別にご案内します。"+u12Fees.ja+"",
     url,
     siteName: "Riot Basketball Academy",
     type: "website",
@@ -33,7 +33,7 @@ export default function SendaiU12SchoolPage() {
       <div style={{maxWidth:1060,margin:"0 auto"}}>
         <p style={{fontSize:12,fontWeight:800,letterSpacing:3,color:"#ffb473"}}>RIOT BASKETBALL ACADEMY / SENDAI U12</p>
         <h1 style={{fontSize:"clamp(32px,5vw,62px)",lineHeight:1.24,margin:"16px 0 20px"}}>仙台U12スクール<br/>茂庭台での開講を準備中。</h1>
-        <p style={{fontSize:"clamp(16px,2vw,20px)",lineHeight:1.9,maxWidth:800}}>仙台市太白区の茂庭台小学校を会場候補として、U12年代の子どもたちが学べるスクールの開催条件を確認しています。学校・施設による利用許可、具体的な開催日、受入条件は未確定です。所属チームを変えることを前提とせず、技術と判断をゲームの中で育てます。</p>
+        <p style={{fontSize:"clamp(16px,2vw,20px)",lineHeight:1.9,maxWidth:800}}>仙台市太白区の茂庭台小学校を会場候補として、U12年代の子どもたちが学べるスクールを計画しています。会場と日程はまだ決まっていません。決まり次第ここでお知らせします。所属チームを変えることを前提とせず、技術と判断をゲームの中で育てます。</p>
         <a href="https://form.jotform.com/263053122067044" target="_blank" rel="noopener noreferrer" data-growth-id="sendai-u12-free-consult" style={{display:"inline-block",background:"#fff",color:"#10233f",padding:"15px 24px",marginTop:20,fontWeight:800,textDecoration:"none"}}>体験・参加を無料相談する →</a>
       </div>
     </section>
@@ -43,14 +43,35 @@ export default function SendaiU12SchoolPage() {
         <h2 style={{fontSize:"clamp(27px,3vw,38px)",margin:"12px 0 26px"}}>仙台U12スクールのご案内</h2>
         <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(230px,1fr))",gap:12}}>
           {[
-            ["会場候補","茂庭台小学校（宮城県仙台市太白区）／利用条件を確認中"],
+            ["会場候補","茂庭台小学校（宮城県仙台市太白区）"],
             ["対象","U12年代の小学生（小学5年生も対象）"],
             ["基本スケジュール","原則金曜日 18:00〜19:30（月3回を基本）"],
             ["会費",u12Fees.ja],
-            ["開催状況","具体的な開催日・体験受付の条件は調整中"],
           ].map(([label,value])=><article key={label} style={{padding:24,background:"#fff",border:"1px solid #d8dfe7"}}><p style={{fontSize:12,color:"#526278",fontWeight:800,margin:"0 0 12px"}}>{label}</p><p style={{fontSize:17,fontWeight:700,lineHeight:1.65,margin:0}}>{value}</p></article>)}
         </div>
-        <p style={{lineHeight:1.85,color:"#536174",marginTop:24}}>基本の活動枠は金曜日18:00〜19:30を計画しています。会場の利用許可や学校行事・体育館の条件により変更・見送りとなる可能性があります。具体的な開催日・体験受入れ・開始時期は確認中です。{u12Fees.ja}決済システムに新料金が反映されるまでは新規の決済を行わず、受入れ確定後に案内する正式な料金と契約条件をご確認ください。</p>
+        <p style={{lineHeight:1.85,color:"#536174",marginTop:24}}>基本の活動枠は金曜日18:00〜19:30を計画しています。会場の利用許可や学校行事・体育館の条件により変更・見送りとなる可能性があります。{u12Fees.ja}受け入れが決まってから、正式な料金と支払い方法をご案内します。それまでは新規の決済を行いません。</p>
+      </div>
+    </section>
+    <section style={{padding:"clamp(40px,6vw,76px) 6vw",background:"#fff",color:"#10233f"}}>
+      <div style={{maxWidth:1060,margin:"0 auto"}}>
+        <p style={{fontSize:12,letterSpacing:2,fontWeight:800}}>TOTAL COST</p>
+        <h2 style={{fontSize:"clamp(27px,3vw,38px)",margin:"12px 0 18px"}}>初年度の総額で比べる。</h2>
+        <p style={{lineHeight:1.85,color:"#536174",maxWidth:820}}>月謝だけでは比べられません。RBAのU12スクールは年会費がなく、初年度の総額は入会金と月謝の合計が目安になります。全国チェーンのスクールでは、月会費のほかに年会費やウエア代が別にかかる場合があります。</p>
+        <div style={{overflowX:"auto",marginTop:22}}>
+          <table style={{borderCollapse:"collapse",minWidth:560,width:"100%",fontSize:15}}>
+            <thead><tr>{["項目","RBA U12スクール","全国チェーンのスクール（一例）"].map(h=><th key={h} style={{textAlign:"left",borderBottom:"2px solid #10233f",padding:"10px 8px"}}>{h}</th>)}</tr></thead>
+            <tbody>
+              {[
+                ["入会金","11,500円","8,300円"],
+                ["月謝 × 12か月","8,900円 × 12 ＝ 106,800円","7,270〜8,290円 × 12 ＝ 87,240〜99,480円"],
+                ["年会費","なし","8,080円"],
+                ["ウエア一式","必要に応じて別途","約18,000円（別途）"],
+                ["初年度総額の目安","118,300円＋ウエア","約121,620〜133,860円"],
+              ].map(([a,b,c])=><tr key={a}><td style={{borderBottom:"1px solid #d8dfe7",padding:"10px 8px",fontWeight:700}}>{a}</td><td style={{borderBottom:"1px solid #d8dfe7",padding:"10px 8px"}}>{b}</td><td style={{borderBottom:"1px solid #d8dfe7",padding:"10px 8px"}}>{c}</td></tr>)}
+            </tbody>
+          </table>
+        </div>
+        <p style={{fontSize:13,color:"#536174",lineHeight:1.7,marginTop:14}}>※ 金額は税込。全国チェーンのスクール（一例）の金額は公開情報に基づく目安で、地域・教室により異なります。RBAの金額は2026年12月1日以降の新規入会の料金です。</p>
       </div>
     </section>
     <section style={{padding:"clamp(44px,7vw,84px) 6vw",background:"#fff",color:"#10233f"}}>

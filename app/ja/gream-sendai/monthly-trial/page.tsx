@@ -39,7 +39,7 @@ export default function MonthlyTrialPage() {
           <a href={trialForm} target="_blank" rel="noopener noreferrer" style={button}>無料で体験希望を登録する ↗</a>
           <a href={pathway} style={{...button,background:"transparent",color:"#fff",borderColor:"#79838a"}}>小6・保護者向け進路ガイド →</a>
         </div>
-        <p style={{fontSize:13,lineHeight:1.8,color:"#bbc5c9",margin:"22px 0 0"}}>重要：会場は仙台市太白区内で確保済みです。施設名・入館方法は保護者に個別案内します。開催日・時間・指導者・体験費用・定員は最終調整中です。フォームは無課金の希望調査で、参加枠の確約・契約・決済は発生しません。</p>
+        <p style={{fontSize:13,lineHeight:1.8,color:"#bbc5c9",margin:"22px 0 0"}}>重要：会場は仙台市太白区内で確保済みです。施設名・入館方法は保護者に個別案内します。開催日・時間・指導者・体験費用・定員は最終調整中です。フォームは希望を聞くためのもので、送っても料金はかからず、参加が確定するわけでもありません。</p>
       </div>
     </section>
     <section style={{padding:"34px max(20px,6vw)",background:"#e8ebe9",borderBottom:"1px solid #d7dcdd"}}>
@@ -51,7 +51,7 @@ export default function MonthlyTrialPage() {
       <div style={{maxWidth:1100,margin:"auto"}}>
         <p style={{fontSize:12,letterSpacing:2.8,color:muted,fontWeight:900}}>PLANNED DATES / NOT YET CONFIRMED</p>
         <h2 style={{fontSize:"clamp(29px,4vw,46px)",margin:"10px 0 13px"}}>毎月の開催候補日</h2>
-        <p style={{fontSize:16,lineHeight:1.85,color:muted,maxWidth:900}}>第3木曜日の18:00〜19:30を軸に、開催日・指導者・既存練習との調整を行います。下の日付は正式開催の確約を意味しません。参加希望のある月をフォームから選んでください。</p>
+        <p style={{fontSize:16,lineHeight:1.85,color:muted,maxWidth:900}}>日程は候補です。決まった回から順にご案内します。第3木曜日の18:00〜19:30を軸に、開催日・指導者・既存練習との調整を行います。参加希望のある月をフォームから選んでください。</p>
         <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(170px,1fr))",gap:11,margin:"25px 0 0"}}>
           {candidateDates.map(([year,date,day])=><div key={year+date} style={{background:card,border:"1px solid #d7dddd",padding:"22px 20px"}}>
             <p style={{margin:0,fontSize:13,color:muted,fontWeight:800}}>{year}年・候補</p>
@@ -69,7 +69,7 @@ export default function MonthlyTrialPage() {
           {[
             ["見る","相手・仲間・スペースを見て、次のプレーにつながる情報を集める。"],
             ["判断する","シュート・ドライブ・パスの選択を、自分で考える。"],
-            ["試す","1対1から少人数ゲームへ。うまくいったことと課題を次につなぐ。"]
+            ["実行する","1対1から少人数ゲームへ。うまくいったことと課題を次につなぐ。"]
           ].map(([title,copy])=><article key={title} style={{border:"1px solid #54616a",padding:"25px 23px"}}><h3 style={{fontSize:26,margin:"0 0 14px"}}>{title}</h3><p style={{color:"#d3dce0",lineHeight:1.9,margin:0}}>{copy}</p></article>)}
         </div>
         <p style={{fontSize:14,lineHeight:1.85,color:"#bec8cc",marginTop:26}}>実際の運動内容・時間配分は年齢、人数、指導者、体調と施設条件に合わせて調整します。90分モデルは企画案であり、開催条件確定時に改めて案内します。</p>

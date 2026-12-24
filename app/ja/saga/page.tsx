@@ -4,6 +4,7 @@ import { sagaAdmin } from "@/lib/saga-winter-server";
 import { KyushuContact } from "@/components/kyushu-contact";
 import eventStyles from "@/components/event-registration.module.css";
 import { SagaRegistrationPicker } from "@/components/saga-registration-picker";
+import { EventPaymentHelp } from "@/components/payment-help";
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
@@ -62,7 +63,7 @@ const history = [
     date: "2025 / SEP",
     title: "佐賀・育成クリニック",
     body:
-      "現在確認できる申込記録では、佐賀での開催は2025年9月が最初です。小学生を中心に中学生までを対象とし、22名分の申込みを確認しています。",
+      "佐賀での活動は2025年9月に始まりました。小学生を中心に中学生までを対象とし、これまでに22名分の申込みがありました。",
   },
   {
     index: "02",
@@ -321,7 +322,7 @@ export default async function SagaPage() {
             <p className={eventStyles.kicker}>RBA SAGA × FUKUOKA / WINTER CLINIC 2026</p>
             <h1>佐賀・福岡<br/>年末バスケットボールクリニック</h1>
             <p className={eventStyles.date}>12月28日（月）・29日（火）</p>
-            <p className={eventStyles.meta}>小学生・中学生（男女）／各部25名／1部から参加OK／保護者見学可能</p>
+            <p className={eventStyles.meta}>小学生・中学生（男女）／各部30名／1部から参加OK／保護者見学可能</p>
             <p className={eventStyles.meta}>{accepting?(maintenance?"受付方法を切り替えています。":"29日単日・2日間も申込受付中。"):"新規受付は終了しました。"}{earlybirdOpen?"12月20日23:59まで全プラン1,000円引き。":""}</p>
             <a className={eventStyles.primary} href="#entry">{maintenance?"日程・料金・受付状況を見る":"日程・料金を見て申し込む"} <ArrowRight size={18}/></a>
           </header>
@@ -331,11 +332,12 @@ export default async function SagaPage() {
 
           <section id="entry" className={eventStyles.section}>
             <h2>参加日・料金・申込</h2>
+            <EventPaymentHelp programme="saga" />
             <p>練習でできることを、試合で使える力に。相手を見て判断する1対1や少人数ゲームを通して、自分で考えてプレーする経験を積みます。初参加・所属チーム不問。</p>
             {accepting&&!maintenance&&<p className={eventStyles.note}><strong>申込から参加確定まで3ステップ</strong><br/>{direct?"① プランを選び申込情報を入力 → ② その場でStripe決済 → ③ 照合後、参加確定のメールを確認。":"① 参加フォームを1回送信 → ② RBAから届くメールの決済ボタンを押す → ③ 支払い照合後、参加確定のメールを確認。"}</p>}
             {accepting&&!maintenance&&earlybirdOpen && <p className={eventStyles.note}><strong>早割適用価格：12月20日（日）23:59まで</strong><br/>{direct?"全プラン1,000円引き。対象期間中は決済画面に早割を適用します。金額をご確認ください。":"全プラン1,000円引き。早割対象の個別メールではコード SAGA1000 を事前入力した決済URLをご案内します。決済画面で割引後の金額を確認してください。"}</p>}
             {accepting&&mode==="manual"&&<p className={eventStyles.note}><strong>まず参加申込（送信だけでは請求されません）</strong><br/>参加枠・同意・既存決済の確認後、申込確認番号付きの決済案内を登録メールへお送りします。メールのボタンを1回押すと該当プランの日本語決済画面が開きます。申込確認番号欄にもメール記載の番号を入力してください。メールが届かない場合は迷惑メールフォルダをご確認のうえ、公式LINEまたはメールでご相談ください。</p>}
-            {accepting&&maintenance?<div role="status" className={eventStyles.panel}><h3>現在、受付方法を切り替えています</h3><p>新規申込・決済は一時的に停止しています。すでにお申込みの方は再登録・再決済せず、公式窓口へお問い合わせください。</p><a className={eventStyles.secondary} href="mailto:riot.training.base@gmail.com?subject=佐賀WINTER%20CLINIC%20申込・決済確認">申込・決済を確認する</a><p>料金・早割期限は変更していません。</p></div>:accepting?<SagaRegistrationPicker direct={direct} early={earlybirdOpen} formUrl="https://form.jotform.com/263273659493066" groups={([
+            {accepting&&maintenance?<div role="status" className={eventStyles.panel}><h3>現在、受付方法を切り替えています</h3><p>新規申込・決済は一時的に停止しています。すでにお申込みの方は、そのまま下の窓口へお問い合わせください。</p><a className={eventStyles.secondary} href="mailto:riot.training.base@gmail.com?subject=佐賀WINTER%20CLINIC%20申込・決済確認">申込・決済を確認する</a><p>料金・早割期限は変更していません。</p></div>:accepting?<SagaRegistrationPicker direct={direct} early={earlybirdOpen} formUrl="https://form.jotform.com/263273659493066" groups={([
                 {title:"12月28日（月）のみ",short:"12/28（月）",keys:["am","pm","evening","daytime","full"]},
                 {title:"12月29日（火）のみ",short:"12/29（火）",keys:["day2am","day2pm","day2full"]},
                 {title:"12月28日・29日（2日間）",short:"2日間",keys:["bothdaytime","bothfull"]}
@@ -344,7 +346,7 @@ export default async function SagaPage() {
                 const labels:Record<keyof typeof sagaAllOffers,[string,string]>={am:["午前のみ","9:00〜12:00"],pm:["午後のみ","13:00〜16:00"],evening:["夜のみ","17:00〜19:00"],daytime:["午前＋午後","9:00〜16:00・休憩あり"],full:["全3部","9:00〜19:00・休憩あり"],day2am:["午前のみ","9:00〜12:00"],day2pm:["午後のみ","13:00〜16:00"],day2full:["終日","9:00〜16:00・休憩あり"],bothdaytime:["昼4部","両日9:00〜16:00"],bothfull:["全5部","28日の夜も含む"]};
                 return {key,name:labels[key][0],time:labels[key][1],price:p.amount-(earlybirdOpen?earlybirdAmount:0),regular:p.amount,open:isPlanOpen(p.starts)};
               })}))}/>:<p>新規受付は終了しました。既存の申込については公式LINEへご相談ください。</p>}
-            <p className={eventStyles.small}>各部25名。{maintenance?"受付再開後に空き枠をご確認ください。":direct?"決済に進む前に空き枠を確認します。":"空き状況は申込後に確認します。"}ご希望の枠が受付できない場合は<a href="https://lin.ee/5l1YG8N">公式LINE</a>へご相談ください。</p>
+            <p className={eventStyles.small}>各部30名。{maintenance?"受付再開後に空き枠をご確認ください。":direct?"決済に進む前に空き枠を確認します。":"空き状況は申込後に確認します。"}ご希望の枠が受付できない場合は<a href="https://lin.ee/5l1YG8N">公式LINE</a>へご相談ください。</p>
             <p className={eventStyles.note}><strong>お支払い後の参加確定</strong><br/>入金と申込内容を照合後、登録メールへ詳細をご案内します。受付できない場合は全額返金。すでにお支払い済みの方は再決済しないでください。</p>
           </section>
 
@@ -359,7 +361,7 @@ export default async function SagaPage() {
           <section id="preparation" className={eventStyles.section}>
             <h2>持ち物・参加条件</h2>
             <details open><summary>持ち物・送迎・安全</summary><p>室内シューズ、ボール、飲料、タオル、着替え、昼食（必要な方）。保護者による送迎・休憩中の管理をお願いします。怪我・体調不良がある場合は無理せず事前にご相談ください。</p></details>
-            <details><summary>キャンセル・返金条件</summary><p>12月20日まで100%、21〜24日50%、25日以降原則返金なし。返金不能な手数料・外部実費の取扱いは<a href="/ja/policies">RBA参加規約・返金方針</a>に従います。主催者都合の中止は全額返金または希望に応じ振替。法令が優先されます。</p></details>
+            <details><summary>キャンセル・返金条件</summary><p>12月20日まで100％、21〜24日50％、25日以降原則返金なし。返金不能な手数料・外部実費の取扱いは<a href="/ja/policies">RBA参加規約・返金方針</a>に従います。主催者都合の中止は全額返金または希望に応じ振替。法令が優先されます。</p></details>
             <details><summary>遠方からの参加・宿泊</summary><p>福岡・県外からの参加も歓迎します。宿泊・交通・食事は各家庭で直接ご予約・お支払いください。RBAでは手配・代金徴収を行いません。</p></details>
             <a className={eventStyles.secondary} href="https://lin.ee/5l1YG8N">申込・決済のお問い合わせ（公式LINE）</a>
           </section>
@@ -367,7 +369,7 @@ export default async function SagaPage() {
             <h2>よくある質問</h2>
             <details><summary>1部だけでも参加できますか？</summary><p>はい。午前、午後、夜（28日のみ）から選べます。全日程への参加は必須ではありません。</p></details>
             <details><summary>今のチームに所属したまま参加できますか？</summary><p>はい。移籍・所属変更は不要です。小学生・中学生の男女が対象で、経験に応じて課題を調整します。</p></details>
-            <details><summary>申込後、いつ支払えばよいですか？</summary><p>{maintenance?"受付方法を切り替えています。既存のお申し込みについては公式窓口へご相談ください。":direct?"初めてのお申込みは、情報入力後すぐにStripeでお支払いください。":"RBAから申込確認番号付きの個別決済案内が届いたらすぐお支払いできます。"}すでに支払った方は再決済しないでください。</p></details>
+            <details><summary>申込後、いつ支払えばよいですか？</summary><p>{maintenance?"受付方法を切り替えています。既存のお申し込みについては公式窓口へご相談ください。":direct?"初めてのお申込みは、情報入力後すぐにStripeでお支払いください。":"RBAから申込確認番号付きの個別決済案内が届いたらすぐお支払いできます。"}お支払い済みの方は再決済せず、照合後に届く参加確定のメールをご確認ください。</p></details>
             <details><summary>決済後は何をすればよいですか？</summary><p>入金と申込を照合し、参加確定・集合等の詳細を登録メールへお知らせします。受付できない場合は全額返金します。</p></details>
             <a className={eventStyles.primary} href="#entry">料金・申込に戻る <ArrowRight size={17}/></a>
           </section>
@@ -382,13 +384,13 @@ export default async function SagaPage() {
             一度きりで終わらない、育成の機会を。
           </h2>
           <p>
-            現在確認できる申込記録では、Riot Basketball Academyは2025年9月から佐賀で育成年代のクリニック・キャンプを継続しています。
+            Riot Basketball Academyは2025年9月から佐賀で育成年代のクリニック・キャンプを継続しています。
             目指しているのは、強い選手だけを集めることでも、所属チームを変えてもらうことでもありません。
             今いる環境を大切にしながら、普段とは違う環境でも学び、試し、その経験を日々のバスケットボールへ持ち帰れる場所を佐賀で育てていきます。
           </p>
           <div className="saga-status-row" aria-label="ページ更新情報">
             <span>UPDATED 2026.11.30</span>
-            <strong>12/28・29 開催決定／各部25名</strong>
+            <strong>12/28・29 開催決定／各部30名</strong>
           </div>
           <div className="homecourt-launch-actions">
             <Link className="button button-dark" href="#next">

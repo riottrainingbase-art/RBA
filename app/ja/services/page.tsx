@@ -26,7 +26,7 @@ const plans = [
     title: "選手・保護者",
     subtitle: "一度の練習で終わらない育成",
     fee: "月額3,300円",
-    feeNote: "HOMECOURT 月額プランの登録台帳上の料金。税込・適用期間を含む最新の正式条件は申込画面で確認してください。無料でご覧いただける内容もあります。",
+    feeNote: "現在の正式料金（税込）です。最新の条件は申込画面でご確認ください。無料でご覧いただける内容もあります。",
     body: "日々の目標・振り返り、育成の記事、必要な機会を自分のペースで探す。スクール・クラブ・遠征への参加費とは別です。",
     primary: { label: "HOMECOURTを確認する", href: "/ja/home-court", tracking: "growth-services-homecourt" },
     secondary: { label: "仙台スクール・体験を探す", href: "/ja/sendai-school", tracking: "growth-services-school" },
@@ -126,7 +126,7 @@ export default function ServicesPage() {
         <section className={styles.flow}>
           <div className={styles.wrap}>
             <p className={styles.kicker}>TRANSPARENT PROCESS</p>
-            <h2>誤って申し込まないために。</h2>
+            <h2>申し込む前に、確認しておきたいこと。</h2>
             <div className={styles.steps}>
               <div><b>01</b><h3>目的を選ぶ</h3><p>年齢、現在のチーム、指導上の課題、企業の支援目的から適切な入口を確認。</p></div>
               <div><b>02</b><h3>条件を確認</h3><p>実施日、会場、対象、追加経費、権利、キャンセル条件が確定しているかを確認。</p></div>
