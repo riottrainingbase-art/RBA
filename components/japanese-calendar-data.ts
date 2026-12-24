@@ -21,7 +21,9 @@ export function japaneseCalendar(now=new Date()):CalendarProgramme[]{
  const nagoOpen=isNagoRegistrationOpen(now.getTime());
  const backboneOpen=isRegistrationEntryVisible("backbone",now.getTime());
  const miyakoOpen=now.getTime()<Date.parse("2027-01-23T15:00:00+09:00");
+ const shinshunOpen=now.getTime()<Date.parse("2027-01-03T14:00:00+09:00");
  const extra=[
+   {...event("shinshun-sc-2027","2027-01-02","2027-01-03","1月2日（土）・3日（日）U12 10:00〜12:30／U15 14:00〜16:30","仙台・新春S&Cクリニック","RTB（仙台市）","1部3,850円／両日7,700円（税込）","小4〜中3（男女）／各部15名",shinshunOpen?"身体づくりのS&Cクリニック。ボールは使いません。部の申込リンクから保護者がStripeで申込・事前決済。":"新規受付は終了しました。","/ja/events/shinshun-sc-clinic-2027","tohoku","TRAIN",["U12","U15"],shinshunOpen?"申込・決済受付中":"新規受付終了"),registrationClosed:!shinshunOpen},
    {...event("iwate-miyako-20270123","2027-01-23","2027-01-23","1月23日（土）10:00・12:30・15:00開始","岩手・宮古クリニック","岩手県宮古市・田老公民館 体育館","単発3,850円／全通し11,550円（税込）","小5〜中3／各部25名（全通しを含む）",miyakoOpen?"単発1枠または全通し。保護者がStripeで申込・事前決済。":"新規受付は終了しました。","/ja/events/miyako-clinic-2027","tohoku","TRAIN",["U12","U15"],miyakoOpen?"申込・決済受付中":"新規受付終了"),registrationClosed:!miyakoOpen},
    {...event("okinawa-unify-dec21","2026-12-21","2026-12-21","12月21日（月）18:00〜20:30","沖縄・名護 育成クリニック｜RBA × UNIFY OKINAWA","久志体育館（沖縄県名護市久志200）","3,850円（税込）","小学4年生〜中学3年生・男女／定員30名",nagoOpen?"保護者・選手情報の入力とStripe事前決済を一画面で受付。保護者見学可。":"新規申込・決済は終了しました。既存申込は公式ページで確認。","/ja/events/okinawa-unify-clinic-2026-12-21","kyushu","TRAIN",["U10","U12","U15"],nagoOpen?"申込・決済受付中":"新規受付終了"),registrationClosed:!nagoOpen,infoOnly:!nagoOpen},
    {...event(league.id,league.date,league.date,"1月24日（日）9:00〜13:00",league.title,league.venue,"1チーム3,000円（税込・運営費）","U10・U12／男女・混合可","チーム代表者の申込。主催者の枠・条件確認後に公式Stripe個別決済。",league.path,"kanto","PLAY",["U10","U12"],leagueEnquiryOpen(now.getTime())?"チーム参加申込受付":"新規申込終了"),infoOnly:!leagueEnquiryOpen(now.getTime()),registrationClosed:!leagueEnquiryOpen(now.getTime())},
