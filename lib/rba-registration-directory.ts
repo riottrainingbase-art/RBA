@@ -19,6 +19,7 @@ export const registrationEntries:readonly RegistrationEntry[]=[
  {id:"rizehope",title:"RIZEHOPE JAPAN 2027",detail:"国内・海外チームと東北小5・6個人で受付を分離（小5は資格の事前相談）",mode:"review",href:"/ja/international/rizehope-japan-2027",until:"2027-02-27T00:00:00+09:00"},
  {id:"backbone",title:"BACKBONE CHIBA 2027 ROUND 1",detail:"2月21日｜育成クリニックと3×3・6,600円（税込）・公式ページで受付状況を確認",mode:"event",href:"/ja/events/backbone-chiba-2027-round1",until:"2027-02-21T09:00:00+09:00"},
  {id:"kobe",title:"神戸・グアム男子U14国際交流",detail:"1月6〜8日候補（1月9日試合なし）｜開催条件の確認・無料意向登録",mode:"review",href:"/ja/events/kobe-boys-u14-exchange-2027",until:"2027-01-05T00:00:00+09:00"},
+ {id:"kanzaki-cup",title:"RBA × HBC KANZAKI INTERNATIONAL YOUTH CUP 2027（仮称）",detail:"3月27・28日｜神崎中学校体育館｜U12・U13｜無料関心登録（参加費未定）",mode:"review",href:"/ja/events/kanzaki-international-youth-cup-2027",until:"2027-03-27T00:00:00+09:00"},
  {id:"fukuoka-u13",title:"RBA FUKUOKA GLOBAL YOUTH CUP 2027（仮称）",detail:"4月24・25日｜福岡・宗像エリアで会場調整中｜無料参加・協力意向登録",mode:"review",href:"/ja/events/fukuoka-global-youth-cup-2027",until:"2027-04-24T00:00:00+09:00"},
  {id:"nikaho",title:"にかほ育成クリニック",detail:"4月11日予定｜開催・正式受付条件を確認",mode:"interest",href:"/ja/events/nikaho-clinic-2027",until:"2027-04-11T00:00:00+09:00"},
  {id:"united",title:"RBA UNITED",detail:"国際交流・国内外の遠征｜編成・資格・条件の確認が必要",mode:"review",href:"/ja/united"},
