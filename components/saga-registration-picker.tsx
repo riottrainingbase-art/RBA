@@ -16,7 +16,7 @@ export function SagaRegistrationPicker({groups,formUrl,early,direct=false}:{grou
   const plan=group.plans.find(p=>p.key===chosen);
   return <div className={styles.flow} data-event-picker="saga">
     <p className={styles.note}><strong>初めてのお申込みはこちら</strong><br/>{direct?"参加日とプランを選び、選手1名分の情報を入力。そのままStripe決済へ進めます。":"日程と料金を確認し、フォームを選手1名につき1回送信。空き枠と申込内容の確認後、RBAから届くメールのボタン1つでお支払い画面に進めます。"}</p>
-    <div className={styles.panel}><h3>お申し込み済み・お支払い済みの方</h3><p>新規申込フォームから再登録しないでください。決済案内が未着の場合や支払状況が分からない場合は、RBA公式窓口で確認します。</p><a className={styles.secondary} href="mailto:riot.training.base@gmail.com?subject=佐賀WINTER%20CLINIC%20申込・決済確認">既存の申込・決済を確認する</a></div>
+    <div className={styles.panel}><h3>お申し込み済み・お支払い済みの方</h3><p>新規申込フォームから再登録しないでください。決済案内が未着の場合や支払状況が分からない場合は、RBA公式窓口で確認します。</p><a className={styles.supportAction} href="mailto:riot.training.base@gmail.com?subject=佐賀WINTER%20CLINIC%20申込・決済確認">既存の申込・決済を確認する</a></div>
     <p className={styles.step}>1. 参加日を選ぶ</p>
     <div className={styles.dayChoices} role="group" aria-label="参加日">
       {groups.map((g,i)=><button type="button" key={g.short} aria-pressed={day===i} disabled={submitting} onClick={()=>{setDay(i);setChosen("")}}>{g.short}</button>)}
@@ -32,7 +32,7 @@ export function SagaRegistrationPicker({groups,formUrl,early,direct=false}:{grou
     </fieldset>
     <div className={styles.panel} aria-live="polite" data-selected-summary>
       <p className={styles.step}>{direct?"3. 申込情報とお支払い":"3. 申込フォームへ（この時点では支払い不要）"}</p>
-      {!plan?<><p>上から参加プランを選ぶと料金を確認できます。</p>{!direct&&<a className={styles.primary} href={formUrl} data-direct-application>参加申込フォームへ進む</a>}</>:<>
+      {!plan?<><p>上から参加プランを選ぶと料金を確認できます。</p>{!direct&&<a className={styles.planAction} href={formUrl} data-direct-application>参加申込フォームへ進む</a>}</>:<>
         <h3>{group.title}／{plan.name}</h3>
         <p className={styles.small}>{plan.time}・選手1名（税込）</p>
         <div className={styles.total}><span>参加費{early?"（早割適用時）":""}</span><strong>{yen(plan.price)}</strong></div>
@@ -53,7 +53,7 @@ export function SagaRegistrationPicker({groups,formUrl,early,direct=false}:{grou
         {early&&<p className={styles.small}>早割は12月20日23:59まで。対象の個別決済リンクには早割コード SAGA1000 を事前入力してご案内します。Stripe画面で割引後の金額を確認してからお支払いください。</p>}</>}
       </>}
     </div>
-    <div className={styles.panel}><h3>すでに申し込んだ方へ</h3><p>{direct?"再登録は不要です。旧決済リンクは使用せず、RBA公式窓口で既存の申込・お支払い状況をご確認ください。":"再登録は不要です。届いた個別メールのお支払いボタンをご利用ください。決済画面ではメール記載の申込確認番号も入力してください。案内が届かない、プラン変更、支払済みの場合は公式窓口へ。"}支払済みの方は再決済不要です。</p><a className={styles.secondary} href="mailto:riot.training.base@gmail.com?subject=佐賀WINTER%20CLINIC%20申込・決済確認">申込・決済の問い合わせ</a></div>
+    <div className={styles.panel}><h3>すでに申し込んだ方へ</h3><p>{direct?"再登録は不要です。旧決済リンクは使用せず、RBA公式窓口で既存の申込・お支払い状況をご確認ください。":"再登録は不要です。届いた個別メールのお支払いボタンをご利用ください。決済画面ではメール記載の申込確認番号も入力してください。案内が届かない、プラン変更、支払済みの場合は公式窓口へ。"}支払済みの方は再決済不要です。</p><a className={styles.supportAction} href="mailto:riot.training.base@gmail.com?subject=佐賀WINTER%20CLINIC%20申込・決済確認">申込・決済の問い合わせ</a></div>
     <details data-all-plans><summary>全10プランの料金一覧</summary>
       {groups.map(g=><div className={styles.group} key={g.title}><h3>{g.title}</h3>{g.plans.map(p=><div className={styles.plan} key={p.key}><div><strong>{p.name}</strong><span className={styles.time}>{p.time}</span></div><span className={styles.price}><strong>{yen(p.price)}</strong>{early&&<del>通常 {yen(p.regular)}</del>}</span>{p.open?<span className={styles.small}>{direct?"空きは決済前に確認":"空きは申込後確認"}</span>:<span>受付終了</span>}</div>)}</div>)}
       <p>{direct?"ご希望のプランを選び、そのままお支払いへ進んでください。":"ご希望のプランを選び、申込フォームへ。決済は個別案内後です。"}</p>

@@ -16,3 +16,6 @@ This PR adds an owner-only, read-only server-rendered screen. It is not an opera
 
 ## Integration candidate 2026-12-09
 - Explicit server-side RBA_COMMAND_CENTER_ENABLED must equal true; unset/false fails closed before authentication or any external read. Keep disabled in production until owner authorization, dedicated read keys, preview and verified data checks receive separate approval. No environment values changed.
+
+## 2026-12-13 scoped representative access
+The verified representative has an existing coach profile. The database intentionally prevents promotion via profile updates; a global admin would gain unrelated write/delete privileges. Keep that guard and the coach role unchanged. The two read-only Command Center pages now share a server-only guard: explicit enabled flag, exact RBA project, owner UUID, verified configured email, server-authenticated user, and existing coach/admin profile. Neither coach nor admin alone is authorization. No role grants, policy edits, credential values, or account IDs in source. Configure RBA_COMMAND_CENTER_OWNER_UUID and RBA_COMMAND_CENTER_OWNER_EMAIL in production only. Leave disabled pending verified live read connections and authorized login; never weaken the global role guard. Missing Stripe/Jotform/service-role sources remain unknown, not zero. No automatic payments, mails, or DB mutations.

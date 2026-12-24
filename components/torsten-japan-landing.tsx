@@ -48,7 +48,7 @@ export function TorstenJapanLanding() {
             <p className={styles.subheading}>シュートを「打つ技術」から、<br/>「試合で生み出す力」へ。</p>
             <p className={styles.lead}>育成年代の日本代表からプロまで。シュート技術・練習設計・スペーシング・判断をつなぐ90分。</p>
             <RegisterLink label="録画の受付状況を確認する" id="torsten-simple-hero" />
-            <p className={styles.micro}>11月25日のLIVEは終了しました。新規録画受付と視聴期限はお問い合わせください。お支払い済みの方は再決済不要です。</p>
+            <p className={styles.micro}>11月25日のLIVEは終了しました。</p>
           </div>
           <aside className={styles.info} aria-label="開催日時と参加料金">
             <p className={styles.infoLabel}>LIVE終了 / 録画のご案内</p>
@@ -59,7 +59,7 @@ export function TorstenJapanLanding() {
               <div><span>LIVE参加</span><strong>受付終了</strong></div>
               <div><span>録画30日間</span><strong>¥4,400</strong></div>
             </div>
-            <p className={styles.infoFoot}>録画の従来料金は税込4,400円。公開から30日間の条件で、新規受付と残り期間は要確認。</p>
+            <p className={styles.infoFoot}>録画の従来料金は税込4,400円。公開から30日間の条件です。</p>
           </aside>
         </section>
 
@@ -123,7 +123,7 @@ export function TorstenJapanLanding() {
           </div>
           <RegisterLink label="録画受付・視聴期限を問い合わせる" id="torsten-simple-book" />
           <p className={styles.bookingNote}><CheckCircle2 size={18} aria-hidden="true" />購入済みの方は再決済不要です。RBAが個別に視聴対象を確認します。</p>
-          <p className={styles.help}><a href="https://form.jotform.com/263243557140049">お支払い済みで視聴できない方はこちら（無料）</a> ／ <a href={clinicHelpUrl("Vol.2 録画の再生・案内について")}>録画の再生・案内について問い合わせる</a>。メール内ブラウザで再生できないときはSafariまたはChromeで直接開いてみてください。解消しない場合は端末、ブラウザ、エラー表示をお知らせください。カード番号やパスワードは不要です。</p>
+          <p className={styles.help}><a href="https://form.jotform.com/263243557140049">お支払い済みで視聴できない方はこちら（無料）</a> ／ <a href={clinicHelpUrl("Vol.2 録画の再生・案内について")}>録画の再生・案内について問い合わせる</a>。メール内ブラウザで再生できないときはSafariまたはChromeで直接開いてください。解消しない場合は端末、ブラウザ、エラー表示をお知らせください。カード番号やパスワードは不要です。</p>
         </section>
 
         <section className={styles.faq} aria-labelledby="torsten-faq">
@@ -136,7 +136,7 @@ export function TorstenJapanLanding() {
           <a href="https://www.jotform.com/app/263243514100442" className={styles.footerLink}>RBAのその他の学び・参加窓口 <ArrowRight size={16} aria-hidden="true" /></a>
         </footer>
       </div>
-      <div className={styles.mobileBar}><span><b>LIVE受付終了</b><small>録画受付・視聴期間は要確認</small></span><RegisterLink label="問い合わせ" id="torsten-simple-mobile" className={styles.mobileButton}/></div>
+      <div className={styles.mobileBar}><span><b>LIVE受付終了</b><small>録画のご案内</small></span><RegisterLink label="問い合わせ" id="torsten-simple-mobile" className={styles.mobileButton}/></div>
     </div>
   </SiteFrame>;
 }
