@@ -12,6 +12,9 @@ const routes: Record<string,{detail:string;entry?:string;label:string;method:str
   "shinshun-sc-2027":{detail:"/ja/events/shinshun-sc-clinic-2027",entry:"/ja/events/shinshun-sc-clinic-2027#entry",label:"部の申込・決済へ",method:"U12／U15の部を選択しStripeで申込・決済",cutoff:"2027-01-03T14:00:00+09:00"},
   "shinjo-2027":{detail:"/ja/events/shinjo-clinic-2027",entry:"/ja/events/shinjo-clinic-2027#entry",label:"参加方法・決済へ",method:"参加希望登録後、専用決済ページをメールでご案内",cutoff:"2027-02-14T00:00:00+09:00"},
   "taipei-dec2026":{detail:"/ja/events/taipei-development-clinic-2026",label:"現地主催者の案内へ",method:"申込・決済はSPARTANSが担当"},
+  "kanzaki-international-youth-cup-2027":{detail:"/ja/events/kanzaki-international-youth-cup-2027",entry:"/ja/events/kanzaki-international-youth-cup-2027#entry",label:"無料の関心登録へ",method:"無料の関心登録（参加費未定・決済なし）",cutoff:"2027-03-27T00:00:00+09:00"},
+  "fukuoka-global-youth-cup-2027":{detail:"/ja/events/fukuoka-global-youth-cup-2027",entry:"/ja/events/fukuoka-global-youth-cup-2027#entry",label:"無料の意向登録へ",method:"無料の参加・協力意向登録（参加費未定・決済なし）",cutoff:"2027-04-24T00:00:00+09:00"},
+  "sendai-2days-2027":{detail:"/ja/events/sendai-2days-clinic-2027",entry:"/ja/events/sendai-2days-clinic-2027#entry",label:"無料の参加希望登録へ",method:"無料の参加希望登録（会場調整中・決済なし）",cutoff:"2027-01-30T00:00:00+09:00"},
 };
 function link(path:string,source:"bio"|"instagram",id:string){
   if(source==="bio"||!path.startsWith("/")||path.startsWith("//"))return path;
