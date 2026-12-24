@@ -24,9 +24,9 @@ const facts = [
   ["予定時間", "13:30〜16:30"],
   ["対象", "小学生のみ（男女）"],
   ["開催地", "秋田県にかほ市"],
-  ["会場", "平沢小学校体育館を候補として調整中／正式な利用許可未確認"],
+  ["会場", "平沢小学校体育館を予定しています（利用手続き中）"],
   ["合同参加予定", "平沢男子・象潟男子・にかほ女子（調整中）"],
-  ["参加費・参加方法", "未確定。地域主催者の正式案内をご確認ください"],
+  ["参加費・参加方法", "決まり次第、開催概要でお知らせします"],
 ] as const;
 
 const themes = [
@@ -52,7 +52,7 @@ export default function NikahoElementaryClinicPage() {
             </p>
             <p className="mt-5 text-lg font-black">小学生のみ対象（男女）／開催予定</p>
             <p className="mt-5 max-w-3xl text-base font-medium leading-8">
-              技術だけではなく、見る・考える・判断する力を。
+              技術だけでなく、見る・考える・判断する力を育てます。
               地域の仲間と、実戦につながるバスケットボールを学ぶクリニックです。
             </p>
             <p className="mt-7 border-l-4 border-black bg-white p-5 text-sm font-bold leading-7">
@@ -75,7 +75,7 @@ export default function NikahoElementaryClinicPage() {
         <section className="bg-white px-5 py-12 sm:py-16" aria-labelledby="nikaho-learning">
           <div className="mx-auto max-w-6xl">
             <p className="text-xs font-black tracking-widest text-[#a74910]">SKILL × DECISION</p>
-            <h2 id="nikaho-learning" className="mt-2 text-3xl font-black">技術を、試合で使える力に。</h2>
+            <h2 id="nikaho-learning" className="mt-2 text-3xl font-black">技術を、試合で使える力へ。</h2>
             <p className="mt-4 max-w-3xl leading-8">
               小学生の発達段階や経験に合わせ、1対1や少人数ゲームなどを活用する予定です。
               正式な実施内容は、参加人数と現地指導体制を確認して決定します。
@@ -100,8 +100,8 @@ export default function NikahoElementaryClinicPage() {
               にかほバスケットボール協会
             </p>
             <p className="mt-5 max-w-3xl text-sm font-bold leading-7">
-              会場・参加条件・申込方法・参加費については、にかほバスケットボール協会の正式案内をご確認ください。
-              RBA公式サイト上では参加受付・決済を行っていません。募集開始は協会からの正式案内をご確認ください。
+              会場・参加条件・申込方法・参加費については、にかほバスケットボール協会の案内をご確認ください。
+              RBA公式サイト上では参加受付・決済を行っていません。
             </p>
             <a href="/ja/schedule" className="mt-7 inline-flex min-h-12 items-center border-2 border-black bg-black px-6 font-bold text-white">
               RBA開催予定一覧へ戻る →

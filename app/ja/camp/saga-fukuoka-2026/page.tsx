@@ -3,7 +3,7 @@ import { SagaFukuokaCampPage } from "@/components/saga-fukuoka-camp-page";
 
 export const metadata: Metadata = {
   title: "佐賀 × 福岡 2DAYS DEVELOPMENT CAMP | RBA",
-  description: "2026年10月3日〜4日開催。2日間・日帰り・1セッションから選べるRBA Development Camp。",
+  description: "2026年10月3日〜4日に開催したRBA Development Campの記録ページです。",
   alternates: {
     canonical: "https://riotbasketballacademy.com/ja/camp/saga-fukuoka-2026",
     languages: {

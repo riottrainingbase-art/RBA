@@ -67,7 +67,7 @@ export default function Page() {
         <section className={styles.section}>
           <h2>開催概要</h2>
           <dl className={styles.facts}>
-            {[["開催日", event.date], ["指導時間", event.time+"（2時間30分）"], ["会場", event.venue], ["所在地", "沖縄県名護市久志200（共催者回答）"], ["駐車場", "約20台・乗り合わせにご協力ください"], ["対象", event.age], ["募集人数", String(event.capacity)+"名"], ["参加費", event.price.toLocaleString("ja-JP")+"円（税込）"], ["保護者", "見学可（施設の規定に従います）"], ["指導", "RBA代表 西尾優人"]].map(([label,value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
+            {[["開催日", event.date], ["指導時間", event.time+"（2時間30分）"], ["会場", event.venue], ["所在地", "沖縄県名護市久志200"], ["駐車場", "約20台・乗り合わせにご協力ください"], ["対象", event.age], ["募集人数", String(event.capacity)+"名"], ["参加費", event.price.toLocaleString("ja-JP")+"円（税込）"], ["保護者", "見学可（施設の規定に従います）"], ["指導", "RBA代表 西尾優人"]].map(([label,value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
           </dl>
         </section>
         <section className={styles.section}>
@@ -100,9 +100,9 @@ export default function Page() {
         <section className={styles.section} id="entry">
           <h2>{accepting?"参加申込・お支払い":"開催情報・お問い合わせ"}</h2>
           <p>選手1名につき1回、保護者の方がStripeの安全な画面で氏名・メール・電話番号・選手氏名・学年・参加規約等への同意を入力し、3,850円（税込）をお支払いください。別の申込フォームや事前メール、申込番号は不要です。決済と登録情報を確認後、当日の詳細・参加案内を登録メールへお送りします。</p>
-          <p>既にお支払い済みの方は再決済不要です。旧フォームのみ送信済みで支払い状況が不明な方は、重複を避けるためRBAへお問い合わせください。</p>
+          <p>お支払い済みの方は、そのままお越しください。旧フォームのみ送信済みで支払い状況が不明な方は、重複を避けるためRBAへお問い合わせください。</p>
           {accepting?<a className={styles.button} href={event.registrationUrl}>3,850円で申込・決済へ</a>:<a className={styles.button} href="/ja/contact">RBAへお問い合わせ</a>}
-          <p className={styles.note}>写真・動画の公開同意は別途任意で確認します。参加条件を満たせない場合は全額返金します。すでにお支払い済みの場合は再決済不要です。主催者都合・不可抗力による開催前の中止は全額返金、開始後の一部中止は未提供分返金。参加者都合の取消は下記規定に従い、事前に個別取消料を提示しない場合は取消料をいただきません。</p>
+          <p className={styles.note}>写真・動画の公開同意は別途任意で確認します。参加条件を満たせない場合は全額返金します。主催者都合・不可抗力による開催前の中止は全額返金、開始後の一部中止は未提供分返金。参加者都合の取消は下記規定に従い、事前に個別取消料を提示しない場合は取消料をいただきません。</p>
           <p><a href="/ja/policies">参加規約</a> ・ <a href="/ja/cancellation">共通キャンセル規定</a> ・ <a href="/ja/privacy">プライバシーポリシー</a> ・ <a href="/ja/legal">特定商取引法に基づく表記</a></p>
         </section>
       </article>

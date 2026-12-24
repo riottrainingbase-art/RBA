@@ -1,3 +1,4 @@
+import { EventPaymentHelp } from "@/components/payment-help";
 import type { Metadata } from "next";
 import {aichiRegistrationReady} from "@/lib/aichi-clinic-server";
 import { AichiApplicationForm } from "@/components/aichi-application-form";
@@ -12,7 +13,8 @@ export default async function Page({searchParams}:{searchParams:Promise<{status?
  const plans=aichiPlans.map(plan=>getAichiPayment(plan)).filter(p=>p!==null);
  const payable=plans.length===aichiPlans.length&&plans.every(p=>p.payable)&&await aichiRegistrationReady();
  return <SiteFrame locale="ja"><main className="mx-auto max-w-3xl px-5 py-12"><a href={event.path}>← 開催詳細</a><h1 className="mt-5 text-3xl font-black">参加申込・Stripe事前決済</h1><p className="mt-3 font-bold">{event.dateLabel} {event.time}</p><p className="mt-2">{event.place}。{event.audience}／定員{event.capacity}名。早割あり・事前決済制。会員登録不要。</p><AichiClinicFees/>
- {query.status==="cancelled"&&<p className="mt-4 bg-neutral-100 p-3">決済画面を閉じました。支払済みの方は再決済せず、RBAへお問い合わせください。</p>}
+ <EventPaymentHelp programme="aichi" />
+ {query.status==="cancelled"&&<p className="mt-4 bg-neutral-100 p-3">決済画面を閉じました。この表示だけではお支払い状況は分かりません。お支払い済み、または状況が不明な場合は追加で決済せず、上の窓口へご連絡ください。</p>}
  {isAichiEarlyCheckoutOpen() ? (
    <section className="mt-6" aria-label="早割の参加区分を選ぶ">
      <p>選手1名分の参加区分を選んでください。保護者・選手の情報は次のStripe画面で入力します。</p>

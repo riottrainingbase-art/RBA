@@ -11,16 +11,16 @@ export const metadata:Metadata={title:{absolute:"D-HUB ACCESS CHECK | RBA"},robo
 
 export default async function Page({searchParams}:{searchParams:Promise<Record<string,string|string[]|undefined>>}){
   const q=await searchParams;
-  const program=q.program==="players"?"players":"coach_lab";
-  const label=program==="players"?"D-HUB PLAYERS":"D-HUB COACH LAB";
+  const program=q.program==="players"?"players":q.program==="premium"||q.program==="coach_lab_premium"?"coach_lab_premium":"coach_lab";
+  const label=program==="players"?"D-HUB PLAYERS":program==="coach_lab_premium"?"D-HUB COACH LAB PREMIUM":"D-HUB COACH LAB";
   const publicPath=program==="players"?"/d-hub/players":"/d-hub";
   const memberPath=program==="players"?"/d-hub/players/member":"/ja/d-hub/coaches/member";
-  const rpc=program==="players"?"has_dhub_player_access":"has_dhub_coach_access";
+  const rpc=program==="players"?"has_dhub_player_access":program==="coach_lab"?"has_dhub_coach_access":null;
 
   const s=await createClient();
   const {data:{user}}=await s.auth.getUser();
   if(!user)redirect("/my-homecourt/login?next="+encodeURIComponent("/d-hub/access-request?program="+program));
-  const {data:ok}=await s.rpc(rpc);
+  const {data:ok}=rpc?await s.rpc(rpc):{data:null};
   if(ok)redirect(memberPath);
 
   async function submit(fd:FormData){
