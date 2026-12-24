@@ -78,7 +78,7 @@ const homeConversionGuards = [
   ["components/simple-japanese-home.tsx", "指導者向け講習", "first-visit-coach"],
   ["components/simple-japanese-home.tsx", "海外チームの来日相談", "first-visit-host"],
   ["components/simple-japanese-home.module.css", ".hostPrimary,.hostPrimary:visited", "host-visited-link-contrast"],
-  ["components/simple-japanese-home.module.css", "color:#121110 !important;", "host-legible-text-colour"],
+  ["components/simple-japanese-home.module.css", "color:#191b1d !important;", "host-legible-text-colour"],
   ["components/simple-japanese-home.module.css", "background-color:#fff;", "host-white-button-background"],
   ["components/simple-japanese-home.module.css", ".hostFormats li{", "nonbroken-format-labels"],
   ["components/simple-japanese-home.module.css", "@media (max-width:530px)", "mobile-390-breakpoint"],

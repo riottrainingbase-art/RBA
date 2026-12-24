@@ -17,30 +17,30 @@ const cards=[
  {kind:"PAYMENT",title:"申込済みの方の決済案内",status:"既存申込との二重支払いに注意",copy:"申込フォームに対応する正式な決済案内を確認。RBAから金額と支払方法が届く前の追加送金は必要ありません。",href:"/ja/payments",cta:"決済・確認について"},
 ];
 export default function BookingHub(){
- const navy="#2a2927",line="#dad7d0";
+ const navy="#112742",line="#d6d9d9";
  return <SiteFrame locale="ja">
-  <main lang="ja" style={{background:"#f9f7f5",minHeight:"100vh",color:navy,padding:"32px 18px 76px"}}>
+  <main lang="ja" style={{background:"#f9f8f5",minHeight:"100vh",color:navy,padding:"32px 18px 76px"}}>
    <div style={{maxWidth:1100,margin:"0 auto"}}>
-    <a href="/ja/start" style={{color:"#705f43",textDecoration:"underline",fontSize:13}}>← 公式の参加入口へ</a>
+    <a href="/ja/start" style={{color:"#435970",textDecoration:"underline",fontSize:13}}>← 公式の参加入口へ</a>
     <header style={{marginTop:35,display:"flex",gap:20,alignItems:"center",paddingBottom:30,borderBottom:`1px solid ${line}`}}>
       <Image src="/rba-logo-original.jpg" alt="Riot Basketball Academy公式ロゴ" width={82} height={82} style={{objectFit:"contain",borderRadius:3}}/>
       <div><p style={{fontWeight:800,fontSize:12,letterSpacing:".16em",margin:"0 0 9px"}}>OFFICIAL ENTRY / RIOT BASKETBALL ACADEMY</p>
        <h1 style={{fontSize:"clamp(30px,4.5vw,52px)",lineHeight:1.2,margin:0}}>参加・予約のご案内</h1></div>
     </header>
-    <p style={{fontSize:16,lineHeight:1.95,maxWidth:820,margin:"25px 0 33px",color:"#6a5b43"}}>目的に合う正式な窓口から、お申し込みください。RBAは「無料の相談・意向登録」「参加申込」「決済」「RBAからの確定案内」を区別して管理しています。フォーム送信だけで有料契約や参加枠の確定にはなりません。</p>
+    <p style={{fontSize:16,lineHeight:1.95,maxWidth:820,margin:"25px 0 33px",color:"#43546a"}}>目的に合う正式な窓口から、お申し込みください。RBAは「無料の相談・意向登録」「参加申込」「決済」「RBAからの確定案内」を区別して管理しています。フォーム送信だけで有料契約や参加枠の確定にはなりません。</p>
     <section aria-labelledby="choices">
      <h2 id="choices" style={{fontSize:22,marginBottom:18}}>目的を選ぶ</h2>
      <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(275px,1fr))",gap:15}}>
      {cards.map(card=><article key={card.kind} style={{border:`1px solid ${line}`,background:"#fff",padding:24,display:"flex",flexDirection:"column",minHeight:280}}>
        <p style={{margin:"0 0 15px",fontSize:11,color:"#7a684e",fontWeight:800,letterSpacing:".12em"}}>{card.kind}</p>
        <h3 style={{fontSize:20,margin:"0 0 9px",lineHeight:1.4}}>{card.title}</h3>
-       <strong style={{fontSize:12,color:"#6d6559"}}>{card.status}</strong>
-       <p style={{fontSize:14,lineHeight:1.8,color:"#6e614d",flex:1}}>{card.copy}</p>
+       <strong style={{fontSize:12,color:"#6d596a"}}>{card.status}</strong>
+       <p style={{fontSize:14,lineHeight:1.8,color:"#4d5d6e",flex:1}}>{card.copy}</p>
        <a href={card.href} style={{minHeight:44,display:"flex",alignItems:"center",justifyContent:"space-between",background:navy,color:"#fff",padding:"10px 14px",fontSize:14,fontWeight:700,textDecoration:"none"}}>{card.cta}<span aria-hidden="true">→</span></a>
      </article>)}
      </div>
     </section>
-    <section style={{marginTop:30,padding:"25px 28px",background:"#eeecea",lineHeight:1.85}}>
+    <section style={{marginTop:30,padding:"25px 28px",background:"#eceeea",lineHeight:1.85}}>
       <h2 style={{fontSize:21,margin:"0 0 10px"}}>お申し込みから参加まで</h2>
       <ol style={{paddingLeft:22,margin:0}}>
        <li>公式ページで対象年齢・費用・日程・取消条件を確認する</li>

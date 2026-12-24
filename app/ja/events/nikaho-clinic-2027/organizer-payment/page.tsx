@@ -15,7 +15,7 @@ const paymentReady =
 
 export default function NikahoOrganizerPaymentPage() {
   return <SiteFrame locale="ja">
-    <div className="min-h-[60vh] bg-[#f7f4ee] px-5 py-14 text-[#121110] sm:py-20">
+    <div className="min-h-[60vh] bg-[#f7f4ee] px-5 py-14 text-[#181818] sm:py-20">
       <div className="mx-auto max-w-3xl">
         <a href="/ja/events/nikaho-clinic-2027" className="text-sm font-bold underline">← 開催概要に戻る</a>
         <p className="mt-10 text-xs font-black tracking-[.2em] text-[#b5571e]">FOR THE LOCAL ORGANIZER / NOT FOR PLAYERS</p>
@@ -35,9 +35,9 @@ export default function NikahoOrganizerPaymentPage() {
           <div className="mt-6 border-2 border-black bg-white p-6">
             <h2 className="text-xl font-black">Stripeでお支払い</h2>
             <p className="mt-3 text-sm leading-7">主催者ご担当者のみお進みください。決済前にStripe画面の金額と請求対象を必ずご確認ください。交通費はここでは徴収しません。</p>
-            <a href={paymentLink} rel="noopener noreferrer nofollow" className="mt-5 inline-flex min-h-14 items-center bg-[#e76d30] px-7 py-4 text-base font-black text-black">主催者向けStripe決済へ進む ↗</a>
+            <a href={paymentLink} rel="noopener noreferrer nofollow" className="mt-5 inline-flex min-h-14 items-center bg-[#ff782b] px-7 py-4 text-base font-black text-black">主催者向けStripe決済へ進む ↗</a>
           </div> :
-          <div className="mt-6 border-l-4 border-[#e76d30] bg-[#f9f5ee] p-6">
+          <div className="mt-6 border-l-4 border-[#d46220] bg-[#fff9e8] p-6">
             <h2 className="text-xl font-black">現在、決済の受付は開始していません。</h2>
             <p className="mt-3 text-sm leading-8">正式な会場・契約条件・決済金額の確認が完了した後に、主催者へ個別に決済方法をご案内します。選手・保護者向けの先行案内登録は無料です。</p>
           </div>}

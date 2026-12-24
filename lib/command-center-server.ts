@@ -1,7 +1,7 @@
 import "server-only";
 import {miyagiAccount,miyagiAdmin} from "@/lib/miyagi-united-server";
 import Stripe from "stripe";
-import {reconcile,metadataEvent,canonicalEvent,type Payment,type LedgerRef} from "./command-center";
+import {reconcile,metadataEvent,canonicalEvent,receiptStage,type ReceiptStage,type Payment,type LedgerRef} from "./command-center";
 import {readJotform,readManagement} from "./command-center-sources";
 import {sourceStates} from "./command-center-operations";
 import {aggregateHostedLinks,hostedEvents,type LinkEvidence} from "./command-center-payment-gates";
@@ -19,6 +19,8 @@ export const sourceSpecs=[
  {table:"miyagi_united_applications",key:"id",event:"shizugawa-2027",select:"id,programme,stripe_session_id,stripe_payment_intent_id,paid_at,status",filter:["programme","shizugawa"],pairs:[["stripe_session_id","stripe_payment_intent_id","paid_at"]]},
 ] as const;
 type Source={table:string;event:string;rows:number|null;states:Record<string,number>|null};
+// Only established full-payment event contracts infer a full stage from a single paid-at field.
+const ledgerStage=(event:string,field:string):ReceiptStage=>field.includes("deposit")?"deposit":field.includes("balance")?"balance":["saga-winter-2026","aichi-2027","backbone-chiba-2027","unify-okinawa-2026"].includes(event)?"full":"unknown";
 const str=(v:unknown)=>typeof v==="string"&&v.length?v:null;
 async function readLedgers(){
  const admin=miyagiAdmin();const sources:Source[]=[];const refs:LedgerRef[]=[];
@@ -32,7 +34,7 @@ async function readLedgers(){
     const {data,error,count}=await q;if(error||!data||count===null||!Number.isSafeInteger(count)||count<0||(expected!==null&&count!==expected))break;expected=count;
     for(const raw of data){
      const row=raw as unknown as Record<string,unknown>;const id=str(row[spec.key]);if(!id||seen.has(id))throw Error("unstable pagination");seen.add(id);stateRows.push(row);
-     for(const [s,p,paid] of spec.pairs){const session=str(row[s]);const intent=p?str(row[p]):null;if(session||intent)local.push({source:spec.table,event:spec.event,session,intent,paid:!!row[paid]});}
+     for(const [s,p,paid] of spec.pairs){const session=str(row[s]);const intent=p?str(row[p]):null;if(session||intent)local.push({source:spec.table,event:spec.event,session,intent,paid:typeof row[paid]==="string"&&Number.isFinite(Date.parse(row[paid] as string)),stage:ledgerStage(spec.event,paid)});}
     }
     if(seen.size===expected){finished=true;break;}if(data.length<500||seen.size>expected)break;
    }
@@ -48,12 +50,13 @@ async function readStripe(){
  if(!key||!/^rk_live_/.test(key))throw Error("read_key_missing");
  const response=await fetch("https://api.stripe.com/v1/account",{headers:{Authorization:"Bearer "+key},cache:"no-store",signal:AbortSignal.timeout(5000)});
  if(!response.ok||(await response.json() as {id?:string}).id!==miyagiAccount)throw Error("account_unverified");
- const stripe=new Stripe(key,{timeout:10000,maxNetworkRetries:0});const rows:Payment[]=[];let cursor:string|undefined;
+ const stripe=new Stripe(key,{timeout:10000,maxNetworkRetries:0});const rows:Payment[]=[];const seen=new Set<string>();let cursor:string|undefined;
  for(let i=0;i<20;i++){
   const page=await stripe.checkout.sessions.list({status:"complete",limit:100,expand:["data.payment_intent.latest_charge"],...(cursor?{starting_after:cursor}:{})});
   for(const s of page.data){
+   if(!s.id||seen.has(s.id))throw Error("duplicate_checkout_page");seen.add(s.id);
    const p=typeof s.payment_intent==="object"?s.payment_intent:null;const c=p&&typeof p.latest_charge==="object"?p.latest_charge:null;
-   rows.push({session:s.id,intent:p?.id??(typeof s.payment_intent==="string"?s.payment_intent:null),charge:c?.id??null,event:metadataEvent(s.metadata),intentEvent:metadataEvent(p?.metadata),currency:s.currency,amount:s.amount_total,received:p?.amount_received??null,captured:c?.amount_captured??null,refunded:c?.amount_refunded??null,paid:s.payment_status==="paid"&&s.mode==="payment",valid:!!(s.livemode&&p?.livemode&&c?.livemode&&p.status==="succeeded"&&c.status==="succeeded"&&c.paid&&c.captured&&p.currency===s.currency&&c.currency===s.currency&&(typeof c.payment_intent==="string"?c.payment_intent:c.payment_intent?.id)===p.id),disputed:c?.disputed??null});
+   rows.push({session:s.id,intent:p?.id??(typeof s.payment_intent==="string"?s.payment_intent:null),charge:c?.id??null,event:metadataEvent(s.metadata),intentEvent:metadataEvent(p?.metadata),currency:s.currency,amount:s.amount_total,received:p?.amount_received??null,captured:c?.amount_captured??null,refunded:c?.amount_refunded??null,stage:receiptStage(s.metadata?.stage??s.metadata?.payment_stage),intentStage:receiptStage(p?.metadata?.stage??p?.metadata?.payment_stage),paid:s.status==="complete"&&s.payment_status==="paid"&&s.mode==="payment",valid:!!(s.livemode&&p?.livemode&&c?.livemode&&p.status==="succeeded"&&c.status==="succeeded"&&c.paid&&c.captured&&p.currency===s.currency&&c.currency===s.currency&&p.amount===s.amount_total&&c.amount===s.amount_total&&c.refunded===(c.amount_refunded===c.amount)&&(typeof c.payment_intent==="string"?c.payment_intent:c.payment_intent?.id)===p.id),disputed:c?.disputed??null});
   }
   if(!page.has_more)return rows;
   const next=page.data.at(-1)?.id;if(!next||next===cursor)throw Error("pagination_incomplete");cursor=next;
@@ -67,8 +70,10 @@ async function readOutsideCheckout(checkouts:Payment[]){
  if(!key||!/^rk_live_/.test(key))return null;
  try{
   const stripe=new Stripe(key,{timeout:10000,maxNetworkRetries:0});
+  const response=await fetch("https://api.stripe.com/v1/account",{headers:{Authorization:"Bearer "+key},cache:"no-store",signal:AbortSignal.timeout(5000)});
+  if(!response.ok||(await response.json() as {id?:string}).id!==miyagiAccount)return null;
   const matched=new Set(checkouts.map(c=>c.intent).filter(Boolean));
-  const groups:Record<string,{count:number;amount:number}>={};const seen=new Set<string>();let cursor:string|undefined;
+  const groups:Record<string,{count:number;amount:number;refund:number;net:number;disputes:number}>={};const seen=new Set<string>();let cursor:string|undefined;
   for(let i=0;i<20;i++){
    const page=await stripe.paymentIntents.list({limit:100,expand:["data.latest_charge"],...(cursor?{starting_after:cursor}:{})});
    for(const p of page.data){
@@ -76,8 +81,8 @@ async function readOutsideCheckout(checkouts:Payment[]){
     if(matched.has(p.id)||!p.livemode||p.status!=="succeeded")continue;
     const event=canonicalEvent(metadataEvent(p.metadata));if(!event)continue;
     const c=typeof p.latest_charge==="object"?p.latest_charge:null;
-    if(!c||!c.livemode||!c.paid||!c.captured||c.status!=="succeeded"||c.currency!==p.currency||c.amount_captured!==p.amount_received||!Number.isSafeInteger(p.amount_received)||p.amount_received<=0)continue;
-    const k=event+"|"+p.currency;const g=groups[k]??{count:0,amount:0};g.count++;g.amount+=p.amount_received;groups[k]=g;
+    if(!c||!c.livemode||!c.paid||!c.captured||c.status!=="succeeded"||c.currency!==p.currency||c.amount_captured!==p.amount_received||c.amount!==p.amount_received||p.amount!==p.amount_received||(typeof c.payment_intent==="string"?c.payment_intent:c.payment_intent?.id)!==p.id||!Number.isSafeInteger(p.amount_received)||p.amount_received<=0||!Number.isSafeInteger(c.amount_refunded)||c.amount_refunded<0||c.amount_refunded>p.amount_received||typeof c.disputed!=="boolean"||c.refunded!==(c.amount_refunded===c.amount))return null;
+    const k=event+"|"+p.currency;const g=groups[k]??{count:0,amount:0,refund:0,net:0,disputes:0};g.count++;g.amount+=p.amount_received;g.refund+=c.amount_refunded;g.net+=p.amount_received-c.amount_refunded;if(c.disputed)g.disputes++;groups[k]=g;
    }
    if(!page.has_more)return groups;
    const next=page.data.at(-1)?.id;if(!next||next===cursor)return null;cursor=next;

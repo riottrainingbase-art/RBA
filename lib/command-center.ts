@@ -31,9 +31,13 @@ export function metadataEvent(metadata:Record<string,string>|null|undefined){
  }
  return metadata.event||metadata.programme_id||null;
 }
-export type Payment = {session:string;intent:string|null;charge:string|null;event:string|null;intentEvent:string|null;currency:string|null;amount:number|null;received:number|null;captured:number|null;refunded:number|null;paid:boolean;valid:boolean;disputed:boolean|null};
-export type LedgerRef = {source:string;event:string;session:string|null;intent:string|null;paid:boolean};
-type Bucket={event:string;currency:string;count:number;gross:number;refund:number;net:number;disputed:number;dbIdMatched:number;unmatched:number;dbUnknown:number;dbMatchedNet:number;unmatchedNet:number;dbUnknownNet:number;disputedNet:number};
+export type ReceiptStage = "full"|"deposit"|"balance"|"unknown";
+export type StageBucket={count:number;gross:number;refund:number;net:number};
+export function receiptStage(value:string|null|undefined):ReceiptStage{return value==="full_prepay"?"full":value==="full"||value==="deposit"||value==="balance"?value:"unknown";}
+export type Payment = {session:string;intent:string|null;charge:string|null;event:string|null;intentEvent:string|null;currency:string|null;amount:number|null;received:number|null;captured:number|null;refunded:number|null;paid:boolean;valid:boolean;disputed:boolean|null;stage?:ReceiptStage;intentStage?:ReceiptStage};
+export type LedgerRef = {source:string;event:string;session:string|null;intent:string|null;paid:boolean;stage?:ReceiptStage};
+type Bucket={event:string;currency:string;count:number;gross:number;refund:number;net:number;disputed:number;dbIdMatched:number;unmatched:number;dbUnknown:number;dbMatchedNet:number;unmatchedNet:number;dbUnknownNet:number;disputedNet:number;reviewCount:number;reviewNet:number;stages:Record<ReceiptStage,StageBucket>};
+const emptyStage=():StageBucket=>({count:0,gross:0,refund:0,net:0});
 const validMinor=(v:number|null):v is number=>typeof v==="number"&&Number.isSafeInteger(v)&&v>=0;
 export function reconcile(payments:Payment[],refs:LedgerRef[],available:ReadonlySet<string>){
  const groups=new Map<string,Bucket>();const anomalies:Record<string,number>={};const bump=(k:string)=>{anomalies[k]=(anomalies[k]||0)+1;};
@@ -48,12 +52,25 @@ export function reconcile(payments:Payment[],refs:LedgerRef[],available:Readonly
   if(!event){bump("unclassified_or_other_event");continue;}
   if(!p.valid||!p.currency||!/^[a-z]{3}$/.test(p.currency)||!validMinor(p.amount)||p.amount===0||!validMinor(p.received)||!validMinor(p.captured)||!validMinor(p.refunded)||p.received!==p.amount||p.captured!==p.amount||p.refunded>p.amount||p.disputed===null){bump("payment_verification_failed");continue;}
   const key=event+"|"+p.currency;
-  const g=groups.get(key)||{event,currency:p.currency,count:0,gross:0,refund:0,net:0,disputed:0,dbIdMatched:0,unmatched:0,dbUnknown:0,dbMatchedNet:0,unmatchedNet:0,dbUnknownNet:0,disputedNet:0};
+  const g=groups.get(key)||{event,currency:p.currency,count:0,gross:0,refund:0,net:0,disputed:0,dbIdMatched:0,unmatched:0,dbUnknown:0,dbMatchedNet:0,unmatchedNet:0,dbUnknownNet:0,disputedNet:0,reviewCount:0,reviewNet:0,stages:{full:emptyStage(),deposit:emptyStage(),balance:emptyStage(),unknown:emptyStage()}};
   g.count++;g.gross+=p.amount;g.refund+=p.refunded;const net=p.amount-p.refunded;g.net+=net;if(p.disputed){g.disputed++;g.disputedNet+=net;}
   const candidates=refs.filter(r=>r.intent===p.intent||r.session===p.session);
-  if(candidates.length===1&&candidates[0].event===event&&candidates[0].intent===p.intent&&candidates[0].session===p.session&&candidates[0].paid){g.dbIdMatched++;g.dbMatchedNet+=net;}
-  else if(!available.has(event)){g.dbUnknown++;g.dbUnknownNet+=net;}
+  const candidate=candidates.length===1&&candidates[0].event===event&&candidates[0].intent===p.intent&&candidates[0].session===p.session&&candidates[0].paid?candidates[0]:null;
+  const observed=[receiptStage(p.stage),receiptStage(p.intentStage)].filter(x=>x!=="unknown");
+  const ledgerStage=receiptStage(candidate?.stage);
+  const stageConflict=new Set([...observed,...(ledgerStage==="unknown"?[]:[ledgerStage])]).size>1;
+  // A partial event read cannot establish a unique owner even when one row matches.
+  const matched=available.has(event)&&candidate!==null&&!stageConflict;
+  if(!available.has(event)){g.dbUnknown++;g.dbUnknownNet+=net;}
+  else if(matched){g.dbIdMatched++;g.dbMatchedNet+=net;}
   else {g.unmatched++;g.unmatchedNet+=net;if(candidates.length>0)bump("ledger_id_or_state_conflict");}
+  if(stageConflict)bump("payment_stage_conflict");
+  // Stage classification requires a complete ledger and two matching transaction IDs;
+  // metadata alone is never sufficient for an authoritative deposit/balance split.
+  const stage=matched?ledgerStage:"unknown";
+  const bucket=g.stages[stage];bucket.count++;bucket.gross+=p.amount;bucket.refund+=p.refunded;bucket.net+=net;
+  // Non-additive, independent review subset. A matching ID does not clear financial exceptions.
+  if(p.refunded>0||p.disputed||!matched||stage==="unknown"){g.reviewCount++;g.reviewNet+=net;}
   groups.set(key,g);
  }
  return {groups:[...groups.values()],anomalies};

@@ -1,7 +1,6 @@
 /* eslint-disable @next/next/no-html-link-for-pages -- locale-aware internal links are rendered as plain anchors intentionally. */
 import { ArrowRight, ArrowUpRight, CalendarDays, Check, CreditCard, GraduationCap, HeartHandshake, House, MapPin, ShieldCheck } from "lucide-react";
 import { Locale, SiteFrame, localePath } from "./site-frame";
-import { PhotoBand } from "./photo-band";
 import { programmeSsot } from "@/lib/programme-ssot";
 import { sendaiU12FeeCopy } from "@/lib/sendai-u12-fee-copy";
 const u12Fees=sendaiU12FeeCopy(programmeSsot["sendai-u12-school"]);
@@ -81,19 +80,10 @@ function audiencePath(locale:Locale,href:string){
  return localePath(locale,href as Parameters<typeof localePath>[1]);
 }
 
-const bands:Record<AudienceKind,{src:string;alt:string;width:number;height:number;en:string;ja:string}>={
- players:{src:"/photos/clinic-players.jpg",alt:"RBAのクリニックに参加した選手たちの集合写真",width:1280,height:853,en:"CLINICS, ACROSS JAPAN",ja:"各地の体育館で開くクリニック"},
- families:{src:"/photos/coach-guidance.jpg",alt:"練習で選手に声をかけるRBAの指導者",width:874,height:582,en:"WITH EACH PLAYER",ja:"一人ひとりの選手と向き合う"},
- coaches:{src:"/photos/coach-guidance.jpg",alt:"練習で選手に声をかけるRBAの指導者",width:874,height:582,en:"COACHING, IN PERSON",ja:"現場で、選手と向き合う指導"},
- "home-court":{src:"/photos/united-exchange.jpg",alt:"海外交流クリニックに参加した選手と指導者の集合写真",width:1280,height:853,en:"WORLD EXCHANGE",ja:"海外交流のクリニックにて"},
-};
-
 export function AudiencePage({locale,kind}:{locale:Locale;kind:AudienceKind}){
  const p=pages[kind];
- const band=bands[kind];
  return <div lang={locale==="zh-tw"?"zh-Hant-TW":locale}><SiteFrame locale={locale} languagePage={kind}>
   <section className={`audience-hero audience-hero-${kind} section-pad`}><a className="back-link" href={localePath(locale)}>← RBA</a><p className="section-index inverse">{t(p.kicker,locale)}</p><h1>{t(p.title,locale)}</h1><p>{t(p.lead,locale)}</p><strong>{t(p.statement,locale)}</strong></section>
-  <PhotoBand src={band.src} alt={band.alt} width={band.width} height={band.height} en={band.en} ja={band.ja}/>
   {locale==="en"&&kind==="coaches"?<section className="access-promise section-pad"><p className="section-index">MALAYSIA / FREE COACH LEARNING</p><div><h2>Keep learning after the clinic.</h2><p>For coaches in Penang and Kuala Lumpur: English resources, simple practice ideas and original references. Create your free RBA ID and go straight to the coach library.</p><a className="text-link" href="/coaches/malaysia">Open the coach learning route <ArrowRight size={16}/></a></div></section>:null}
   <section className="audience-detail-grid section-pad">{p.sections.map((section,index)=>{const Icon=iconMap[section.icon];return <article key={t(section.title,locale)}><div className="audience-detail-number">0{index+1}</div><Icon size={30}/><h2>{t(section.title,locale)}</h2><p>{t(section.body,locale)}</p><ul>{section.items.map(item=><li key={t(item,locale)}><Check size={15}/>{t(item,locale)}</li>)}</ul></article>})}</section>
   {p.homeCourt&&<section className="homecourt-bridge section-pad"><div><p className="section-index inverse">{p.homeCourt==="member"?"MY HOME COURT":"HOME COURT PARTNER"}</p><h2>{t(common.home,locale)}</h2><p>{locale==="ja"?(kind==="families"?"チーム選び、出場時間、練習量、移籍。迷ったときに、所属の外にも考える材料と次の選択肢を持てます。":kind==="coaches"?"育成記事、D-HUB、指導者講習、練習設計。指導を一度きりの学びで終わらせず、毎週更新できる場所です。":kind==="players"?"次のクリニック、成長記録、育成記事、全国・海外の機会。自分のバスケを一つの場所につないでいけます。":t(common.notFinal,locale)):t(common.notFinal,locale)}</p></div><div><a className="button button-light" href={audiencePath(locale,kind==="families"?"my-homecourt/login":kind==="coaches"?"my-homecourt/login":"home-court")}>{locale==="ja"?(kind==="families"?"保護者向けMY HOME COURTへ":kind==="coaches"?"指導者向けMY HOME COURTへ":kind==="players"?"選手向けMY HOME COURTへ":t(common.home,locale)):t(common.home,locale)}<ArrowRight size={17}/></a>{locale==="ja"&&kind!=="home-court"?<a className="button button-dark" href="/ja/journal">育成記事を読む<ArrowRight size={17}/></a>:null}</div></section>}

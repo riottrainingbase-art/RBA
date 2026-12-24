@@ -25,8 +25,8 @@ export default async function Page(){
  const label=(id:string|null)=>id?(report.placeLabels[id]??id):"未確認";
  const formLabel=(id:string)=>id==="262648437888073"?"開催相談":id==="263223566035050"?"RIZEHOPE国内チーム":"千葉育成リーグ";
  return <main className="mx-auto max-w-6xl space-y-8 px-4 py-8 text-neutral-900 sm:px-6">
-  <header className="border-t-4 border-[#9b4116] bg-[#121110] p-6 text-white">
-   <p className="text-xs font-bold tracking-widest text-[#c9a86a]">RBA / OWNER ONLY / READ ONLY</p>
+  <header className="border-t-4 border-[#a53d0c] bg-[#161616] p-6 text-white">
+   <p className="text-xs font-bold tracking-widest text-[#e5b88b]">RBA / OWNER ONLY / READ ONLY</p>
    <h1 className="mt-3 text-3xl font-black sm:text-4xl">CLINIC ROUTE OPTIMIZER</h1>
    <p className="mt-3 leading-7 text-white/90">申込チームの移動・連日開催・候補日の追加距離を比較します。正式日程、参加承認、契約や費用を自動変更するものではありません。</p>
    <p className="mt-3 text-xs text-white/70">取得：{jst(report.now)} JST ／ 今後90日間</p>

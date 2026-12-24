@@ -18,11 +18,10 @@ export default async function Page({searchParams}:{searchParams:Promise<{program
    {choices.map(programme=>{
      if(programme==="shizugawa"){
        const hosted=getShizugawaHostedCheckout();
-       const early=hosted.amount===29800;
        return <article key={programme} className={styles.bridge}><h2>志津川育成合宿</h2>
          <p>2027年2月6日〜7日｜小4〜中3｜募集定員30名（選手1名につき1回）</p>
-         {early?<p>早割29,800円（税込）／通常33,000円（税込）。早割価格は2026年12月6日23:59（日本時間）までのお支払いが対象です。</p>:<p>参加費33,000円（税込）。早割29,800円は2026年12月6日23:59（日本時間）で終了しました。期限前に成立した既存の合意・お支払いには当初条件を適用し、再決済を求めません。</p>}
-         <p className={styles.notice}>施設側の了承を得ています（主催者確認）。実技会場名・集合解散などの詳細は個別にご案内します。お支払い済みの方は、そのままお越しください。主催者都合の中止・受入不可・最終確定前の辞退・最終条件に同意できない場合は、既存の受付条件に従い全額返金します。</p>
+         <p>早割29,800円（税込）／通常33,000円（税込）。早割価格は2026年12月6日23:59（日本時間）まで。</p>
+         <p className={styles.notice}>施設側の了承を得ています（主催者確認）。実技会場名・集合解散などの詳細は個別にご案内します。お支払い済みの方は再決済不要です。集合・解散などは個別のご案内をご確認ください。主催者都合の中止・受入不可・最終確定前の辞退・最終条件に同意できない場合は、既存の受付条件に従い全額返金します。</p>
          {hosted.open?<><p>現在の参加費：<strong>{hosted.amount.toLocaleString("ja-JP")}円（税込）</strong>／選手1名。Stripe画面で保護者・選手情報を入力してお支払いください。</p><a className={styles.button} href={hosted.url}>{hosted.amount.toLocaleString("ja-JP")}円で申込・決済へ →</a></>:<p>新規受付は終了しました。</p>}
        </article>;
      }

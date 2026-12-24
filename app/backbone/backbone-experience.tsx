@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { useBackboneMusic } from "./backbone-music";
 import Link from "next/link";
 import "./backbone.css";
-const chapters=[["KOBE","#c6ab7f"],["AICHI","#c9a86a"],["CHIBA","#c19b5d"],["MIYAGI","#e1d3bd"],["OKINAWA","#de9373"],["SAPPORO","#b5925a"],["SAGA","#ddcdb4"],["IBARAKI","#d5ccbd"]];
+const chapters=[["KOBE","#46c2ff"],["AICHI","#ff6e40"],["CHIBA","#e9dc35"],["MIYAGI","#9fc9ff"],["OKINAWA","#f75a79"],["SAPPORO","#3cd3a3"],["SAGA","#ae92ff"],["IBARAKI","#bdc9d5"]];
 const rules=[["会場・設備","使用許可、コートの安全性、設営時間、代替会場を確認します。"],["現地運営体制","成人責任者、受付、審判、試合進行、安全管理の担当を明確にします。"],["子どもの安全","保護者同意、保険、緊急時の対応、撮影・掲載同意を確認します。"],["競技・育成方針","対象年代、出場機会、試合時間、競技規則と独自ルールを要項に明記します。"],["参加募集","定員、参加費、申込方法、キャンセル条件、個人情報の取扱いを確定します。"],["費用・契約","主催者名義、担当業務、経費、分配、赤字負担、精算期限を書面で合意します。"]];
 export function BackboneExperience({chibaEntryOpen=false}:{chibaEntryOpen?:boolean}){
  const {playing,volume,error,toggle,changeVolume,bpm}=useBackboneMusic();

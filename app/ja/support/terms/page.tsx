@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import { SiteFrame } from '@/components/site-frame';
 import styles from '../support.module.css';
 export const metadata:Metadata={title:'RBA継続応援｜企業向け利用条件',alternates:{canonical:'https://riotbasketballacademy.com/ja/support/terms'}};
-export default function Terms(){return <SiteFrame locale="ja"><div className={styles.page}><section className={styles.section}><a href="/ja/support">← 応援ページ</a><div className={styles.documentBrand}><Image src="/rba-logo-original.jpg" alt="Riot Basketball Academy 公式ロゴ" width={48} height={74}/><div><strong>Riot Basketball Academy</strong><span>企業向け広告協賛の利用条件</span></div></div><h1>企業向け広告協賛の利用条件</h1><p>2026年10月30日改定。本条件に基づく新規申込に適用します。既存契約は申込時の条件を維持します。Stripeで申し込む企業向けプランに適用します。noteのメンバーシップはnoteに表示される条件をご確認ください。</p>{[
+export default function Terms(){return <SiteFrame locale="ja"><div className={styles.page}><section className={styles.section}><a href="/ja/support">← 応援ページ</a><div className={styles.documentBrand}><Image src="/rba-logo-original.jpg" alt="Riot Basketball Academy 公式ロゴ" width={48} height={67}/><div><strong>Riot Basketball Academy</strong><span>企業向け広告協賛の利用条件</span></div></div><h1>企業向け広告協賛の利用条件</h1><p>2026年10月30日改定。本条件に基づく新規申込に適用します。既存契約は申込時の条件を維持します。Stripeで申し込む企業向けプランに適用します。noteのメンバーシップはnoteに表示される条件をご確認ください。</p>{[
 ['提供者・連絡先','Riot Basketball Academy／代表 西尾優人。お問い合わせ：riot.training.base@gmail.com。事業者の所在地・電話番号は、ご請求いただいた際に遅滞なく開示します。'],
 ['料金・支払方法','企業広告は、1社につき月額1口のみ受け付けます。月額10,000円（税抜）＋消費税1,000円、毎月の支払総額11,000円（税込）です。追加口数・上位プランの募集は行いません。Stripeの決済画面に表示された方法でお支払いください。RBAへの必須の追加手数料はありません。既存契約は申込時の条件を維持します。'],
 ['契約・請求・提供開始','申込はStripeの決済画面で完結します。RBAへの事前相談やメールによる承認は不要です。初回決済の成功後に契約期間と提供を開始し、以後毎月自動更新・請求されます。無料体験・最低継続期間はありません。次回請求日はStripeの支払管理画面で確認できます。決済処理中・失敗は入金済みとして扱いません。'],

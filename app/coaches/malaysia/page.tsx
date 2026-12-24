@@ -16,7 +16,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ g
   if (group === "kuala-lumpur") redirect("/partners/mvp");
   const place = group === "penang" ? "Penang" : "Penang & Kuala Lumpur";
   return <main className={styles.shell}><div className={styles.wrap}>
-    <header className={styles.top}><Link className={styles.brand} href="/"><Image src="/rba-logo-original.jpg" alt="RBA" width={35} height={54} /><span>RIOT BASKETBALL<br />ACADEMY</span></Link><Link href="/coaches">For coaches ↗</Link></header>
+    <header className={styles.top}><Link className={styles.brand} href="/"><Image src="/rba-logo-original.jpg" alt="RBA" width={35} height={49} /><span>RIOT BASKETBALL<br />ACADEMY</span></Link><Link href="/coaches">For coaches ↗</Link></header>
     <section className={styles.hero}><p className={styles.eyebrow}>MALAYSIA / COACH LEARNING / {place}</p><h1>Keep learning.<br />Bring it to your next practice.</h1><p className={styles.lead}>Thank you to the coaches who joined our work in Malaysia. This is your direct route to English coaching resources, practical ideas and the original references behind them.</p><a className={styles.cta} href={coachLoginPath(group)}>Create your free RBA ID / Sign in →</a><p className={styles.subtle}>Free access to this starter collection. No payment or team invite code is required. Existing members use the same email address.</p></section>
     <div className={styles.steps}>
       <article className={styles.step}><span className={styles.number}>01 / JOIN</span><h2>Use your own email</h2><p>Choose COACH and request a sign-in link. Open the latest email in your usual browser. The same form creates a new RBA ID or signs you in.</p></article>

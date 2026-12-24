@@ -5,11 +5,9 @@ import Link from "next/link";
 import { GrowthClickTracking } from "./growth-click-tracking";
 import { CorporateSupportStrip } from "./corporate-support-strip";
 import { SiteFrame } from "./site-frame";
-import { JapaneseEventCalendar } from "./japanese-event-calendar";
+import { JapaneseEventCalendar, JapaneseRecruitmentLinks } from "./japanese-event-calendar";
 import { ProgrammeBrandChooser } from "./programme-brand-chooser";
 import { RbaServiceShowcase } from "./rba-service-showcase";
-import { PhotoBand } from "./photo-band";
-import { JapanLocationsMap } from "./japan-locations-map";
 import styles from "./simple-japanese-home.module.css";
 
 export async function SimpleJapaneseHome() {
@@ -28,7 +26,7 @@ export async function SimpleJapaneseHome() {
             <p className={styles.intro}><strong>{rbaBrand.family.introduction}</strong><br/>{rbaBrand.family.empathy}</p>
             <p className={styles.intro}>{rbaBrand.family.value}</p>
             <nav className={styles.actions} aria-label="目的別のご案内" data-home-entry="primary">
-              <a className={styles.primary} href="#home-programmes">開催予定・参加申込</a>
+              <a className={styles.primary} href="/ja/registration#pay-entry">申込・お支払い</a>
               <a className={styles.secondary} href="/ja/sendai-school">スクール・体験</a>
               <a className={styles.secondary} href="/ja/coaches" data-growth-id="home-hero-coaches">指導者の学び</a>
               <a className={styles.secondary} href="/ja/team-training" data-growth-id="home-hero-team-training">チーム指導・開催相談</a>
@@ -36,7 +34,29 @@ export async function SimpleJapaneseHome() {
               <a className={styles.secondary} href="/ja/my-homecourt">MY HOME COURT</a>
               <a className={styles.secondary} href="/ja/partners">協賛・連携</a>
             </nav>
+            <p className="mt-4"><a className={styles.textLink} href="/ja/clinic-request" data-growth-id="home-hero-clinic-request">クリニック開催相談（無料） →</a></p>
+            <div className="flex flex-wrap gap-x-6">
+              <a className={styles.textLink} href="#home-programmes">開催予定・参加申込 →</a>
+              <a className={styles.textLink} href="/ja/registration#payment-help">決済案内の未着・お支払いの確認 →</a>
+            </div>
           </header>
+          <section className={styles.schoolSpotlight} id="rba-for-you" aria-labelledby="home-sendai-school">
+            <div className={styles.schoolSpotlightIntro}>
+              <h2 id="home-sendai-school">仙台のスクール・チーム</h2>
+              <p>今の所属チームを続けながら学ぶU12・U15スクールと、GREAM U15クラブ。仙台市太白区を中心に体験・参加の無料相談を受け付けています。日時・会場・参加費は個別確認後にご案内します。</p>
+            </div>
+            <nav className={styles.schoolSpotlightActions} aria-label="仙台の体験・年代別案内">
+              <a href="/ja/sendai" data-growth-id="home-sendai-compare">仙台の4つの活動を比較する</a>
+              <a href="/ja/sendai-school" data-growth-id="home-sendai-school-intake">U12・U15スクールの無料相談</a>
+              <a href="/ja/gream-sendai" data-growth-id="home-gream-boys">GREAM仙台 男子U15クラブ</a>
+              <a href="/ja/gream-sendai/girls" data-growth-id="home-gream-girls">女子U15チーム準備・参加希望</a>
+              <a href="/ja/gream">各地域のGREAMクラブ</a>
+              <a href="/ja/u12">小学生の活動</a>
+              <a href="/ja/u15">中学生の活動</a>
+            </nav>
+          </section>
+
+          <JapaneseRecruitmentLinks/>
           <HomeServiceEntry locale="ja"/>
           <ProgrammeBrandChooser locale="ja"/>
           <RbaServiceShowcase/>
@@ -48,22 +68,6 @@ export async function SimpleJapaneseHome() {
               <a href="/ja/opportunities">クリニックを探して参加する</a>
               <a href="/ja/national-clinic-tour">チーム・地域でRBAを招いて開催する</a>
               <a href="/ja/clinic-interest">近くでの開催を希望する（無料）</a>
-            </nav>
-          </section>
-
-          <PhotoBand src="/photos/clinic-players.jpg" alt="RBAのクリニックに参加した選手たちの集合写真" width={1280} height={853} en="CLINICS, ACROSS JAPAN" ja="各地の体育館で開くクリニック" />
-
-          <section className={styles.schoolSpotlight} id="rba-for-you" aria-labelledby="home-sendai-school">
-            <div className={styles.schoolSpotlightIntro}>
-              <h2 id="home-sendai-school">仙台のスクール・チーム</h2>
-              <p>所属チームはそのままに、もう一つ学べる場所を。太白区のU15スクールは毎週木曜18:00〜19:30・月3回（定員25名）。体験料は1,500円で、入会した場合は入会金から差し引きます。U12スクールは金曜・茂庭台小学校（会場候補）で開講準備中です。</p>
-            </div>
-            <nav className={styles.schoolSpotlightActions} aria-label="仙台の体験・年代別案内">
-              <a href="/ja/sendai-school">スクールの日程・体験</a>
-              <a href="/ja/gream-sendai">GREAM仙台 U15の活動・参加について</a>
-              <a href="/ja/gream">各地域のGREAMクラブ</a>
-              <a href="/ja/u12">小学生の活動</a>
-              <a href="/ja/u15">中学生の活動</a>
             </nav>
           </section>
 
@@ -94,7 +98,6 @@ export async function SimpleJapaneseHome() {
               <a href="/ja/about/governance">運営体制・会則</a>
             </nav>
           </section>
-          <JapanLocationsMap />
           <RegionalClubNetwork />
           <div id="home-partners" className={styles.sponsorAnchor}>
             <CorporateSupportStrip locale="ja" directoryOnly />

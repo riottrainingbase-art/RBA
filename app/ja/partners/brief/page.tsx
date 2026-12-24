@@ -7,9 +7,9 @@ export const metadata: Metadata = {
   alternates: { canonical: "https://riotbasketballacademy.com/ja/partners/brief" },
 };
 
-const ink="#121110";
-const dark="#60594d";
-const frame="#dddbd3";
+const ink="#142126";
+const dark="#4D5B60";
+const frame="#D8DEDE";
 
 export default function PartnerBrief() {
   const list = [
@@ -40,7 +40,7 @@ export default function PartnerBrief() {
         <p style={{fontSize:12,color:dark,fontWeight:900,letterSpacing:1.7}}>WAYS TO PARTNER</p>
         <h2 id="brief-plan" style={{fontSize:27,margin:"12px 0 20px"}}>3つの協賛・広告の方法</h2>
         <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(250px,1fr))",gap:13}}>
-          {list.map(([n,title,body])=><article key={n} style={{background:"#f7f6f5",border:"1px solid "+frame,padding:24}}>
+          {list.map(([n,title,body])=><article key={n} style={{background:"#f5f7f6",border:"1px solid "+frame,padding:24}}>
             <p style={{fontSize:12,color:dark,fontWeight:850}}>{n}</p><h3 style={{fontSize:21,lineHeight:1.48,margin:"13px 0"}}>{title}</h3><p style={{lineHeight:1.85,color:dark,fontSize:15}}>{body}</p>
           </article>)}
         </div>
@@ -49,17 +49,17 @@ export default function PartnerBrief() {
         <p style={{fontSize:12,color:dark,fontWeight:900,letterSpacing:1.7}}>PARTNERSHIP MENU</p>
         <h2 id="brief-tiers" style={{fontSize:27,margin:"12px 0 20px"}}>協賛メニュー（2層）</h2>
         <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(250px,1fr))",gap:13}}>
-          <article style={{background:"#f7f6f5",border:"1px solid "+frame,padding:24}}>
+          <article style={{background:"#f5f7f6",border:"1px solid "+frame,padding:24}}>
             <p style={{fontSize:12,color:dark,fontWeight:850}}>ENTRY</p>
             <h3 style={{fontSize:21,lineHeight:1.48,margin:"13px 0"}}>応援パートナー（年額）</h3>
             <p style={{lineHeight:1.85,color:dark,fontSize:15}}>年110,000円（税込）または月10,000円＋税。公式サイト内の企業パートナーページへの社名掲載、対象イベントのプログラムへの社名掲載、月次活動レポートの送付が含まれます。まずは社名掲載から応援したい地域企業のための入門プランです。</p>
           </article>
-          <article style={{background:"#f7f6f5",border:"1px solid "+frame,padding:24}}>
+          <article style={{background:"#f5f7f6",border:"1px solid "+frame,padding:24}}>
             <p style={{fontSize:12,color:dark,fontWeight:850}}>PREMIUM</p>
             <h3 style={{fontSize:21,lineHeight:1.48,margin:"13px 0"}}>プレミアムパートナー（月額）</h3>
             <p style={{lineHeight:1.85,color:dark,fontSize:15}}>月110,000円（税込・案）。応援パートナーの内容に加え、SNSでの紹介、イベント会場での掲出、共同企画の協議を含みます。内容は企業の目的に合わせて個別に設計し、正式契約で確定します。</p>
           </article>
-          <article style={{background:"#f7f6f5",border:"1px solid "+frame,padding:24}}>
+          <article style={{background:"#f5f7f6",border:"1px solid "+frame,padding:24}}>
             <p style={{fontSize:12,color:dark,fontWeight:850}}>EVENT</p>
             <h3 style={{fontSize:21,lineHeight:1.48,margin:"13px 0"}}>イベントプログラム広告</h3>
             <p style={{lineHeight:1.85,color:dark,fontSize:15}}>RIZEHOPE JAPAN、BACKBONE等の主催イベントのプログラム広告枠（10,000円／30,000円／50,000円・税込）です。開催地の地元企業にもご利用いただけます。募集時期・対象イベントは個別にご案内します。</p>
@@ -74,7 +74,7 @@ export default function PartnerBrief() {
       <section aria-labelledby="brief-process" style={{paddingTop:44}}>
         <h2 id="brief-process" style={{fontSize:27,marginBottom:20}}>お問い合わせから活動報告まで</h2>
         <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(210px,1fr))",gap:12}}>
-          {process.map(([title,body],i)=><article key={title} style={{borderTop:"3px solid "+ink,background:"#f5f2ea",padding:20}}><h3 style={{fontSize:19,margin:"0 0 11px"}}>{String(i+1).padStart(2,"0")} / {title}</h3><p style={{fontSize:14,lineHeight:1.8,color:dark}}>{body}</p></article>)}
+          {process.map(([title,body],i)=><article key={title} style={{borderTop:"3px solid "+ink,background:"#f7f8f7",padding:20}}><h3 style={{fontSize:19,margin:"0 0 11px"}}>{String(i+1).padStart(2,"0")} / {title}</h3><p style={{fontSize:14,lineHeight:1.8,color:dark}}>{body}</p></article>)}
         </div>
       </section>
       <section aria-labelledby="brief-safety" style={{paddingTop:43}}>
@@ -84,7 +84,7 @@ export default function PartnerBrief() {
       </section>
       <section style={{background:ink,color:"#fff",padding:"30px 28px",marginTop:48}}>
         <h2 style={{fontSize:28,margin:"0 0 12px"}}>一つの企画から、話してみませんか。</h2>
-        <p style={{fontSize:15,lineHeight:1.85,color:"#e4e0da"}}>協賛の目的、想定予算、支援したい地域が決まっていない場合も構いません。まずは企業のご希望をお聞かせください。</p>
+        <p style={{fontSize:15,lineHeight:1.85,color:"#dae2e4"}}>協賛の目的、想定予算、支援したい地域が決まっていない場合も構いません。まずは企業のご希望をお聞かせください。</p>
         <p style={{fontSize:15,color:"#fff",lineHeight:1.8}}>Riot Basketball Academy<br/>riot.training.base@gmail.com</p>
         <a href="https://form.jotform.com/263089038431054" target="_blank" rel="noopener noreferrer" style={{display:"inline-block",background:"#fff",color:ink,textDecoration:"none",padding:"14px 22px",fontWeight:850}}>協賛の無料相談フォームへ ↗</a>
       </section>

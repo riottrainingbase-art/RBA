@@ -64,7 +64,7 @@ export default async function Page(){
       <div><span>CURRICULUM</span><strong>{lessonCount||0}</strong><small>PAID LESSONS</small></div>
     </section>
 
-    <section className="section-pad" style={{background:"#f1eee6"}}>
+    <section className="section-pad" style={{background:"#eef0ed"}}>
       <div className="section-head"><div><p className="section-index">CONTENT CMS</p><h2>有料記事を、管理画面から更新。</h2></div><p>COACH LAB / PLAYERSの記事追加、参考文献、下書き、プレビュー、公開予約、複製、変更履歴をここで管理します。</p></div>
       <Link className="button button-member" href="/ja/d-hub/admin/articles"><FileText size={16}/> ARTICLE CMSを開く</Link>
     </section>

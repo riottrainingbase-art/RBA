@@ -113,7 +113,7 @@ export async function PublicJournalHub({locale}:{locale:Locale}){
         <p>{c.lead}</p>
 
       </section>
-      {locale==="ja"&&collectionCheckout("fullset")?<section className="section-pad" id="collection-001" aria-label="RBA公式アパレルのお知らせ"><div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,280px),1fr))",gap:"24px",alignItems:"center",background:"#121110",color:"#fff",padding:"24px"}}><Link href="/ja/store#full-set"><Image unoptimized src="/media/store/collection-001-full-set-announcement.webp" alt="RBA COLLECTION 001 FULL SET" width={1080} height={1080} style={{width:"100%",height:"auto",maxWidth:480}}/></Link><div><p>2026.11.27 / RBA STORE</p><h2>RBA COLLECTION 001｜受注販売開始</h2><p>白Tシャツ、黒パーカー、黒パンツ。縦5cmの刺繍ワッペンと従来の襟ネーム。3点セット24,200円（税込）・国内送料無料。個別購入より2,200円お得。3点それぞれのサイズを選べます。注文から3週間を目安に発送。</p><p><small>掲載の商品は仕上がりイメージです。</small></p><a className="button button-light" href={collectionCheckout("fullset")!}>3点セットを今すぐ購入</a> <Link className="button button-light" href="/ja/store">全商品を見る</Link></div></div></section>:null}
+      {locale==="ja"&&collectionCheckout("fullset")?<section className="section-pad" id="collection-001" aria-label="RBA公式アパレルのお知らせ"><div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,280px),1fr))",gap:"24px",alignItems:"center",background:"#071a32",color:"#fff",padding:"24px"}}><Link href="/ja/store#full-set"><Image unoptimized src="/media/store/collection-001-full-set-announcement.webp" alt="RBA COLLECTION 001 FULL SET" width={1080} height={1080} style={{width:"100%",height:"auto",maxWidth:480}}/></Link><div><p>2026.11.27 / RBA STORE</p><h2>RBA COLLECTION 001｜受注販売開始</h2><p>白Tシャツ、黒パーカー、黒パンツ。縦5cmの刺繍ワッペンと従来の襟ネーム。3点セット24,200円（税込）・国内送料無料。個別購入より2,200円お得。3点それぞれのサイズを選べます。注文から3週間を目安に発送。</p><p><small>掲載の商品は仕上がりイメージです。</small></p><a className="button button-light" href={collectionCheckout("fullset")!}>3点セットを今すぐ購入</a> <Link className="button button-light" href="/ja/store">全商品を見る</Link></div></div></section>:null}
       {locale==="ja"?<div className="section-pad"><NoteBridge variant="journal" /></div>:null}
       {locale==="ja"?<JournalPracticeGuides posts={posts}/>:null}
       {!posts.length&&<section className="section-pad" role="status"><p>{({ja:"記事を現在取得できません。時間をおいて再度ご確認ください。",en:"Articles are currently unavailable. Please try again later.","zh-tw":"目前無法取得文章，請稍後再試。",ko:"현재 게시물을 불러올 수 없습니다. 잠시 후 다시 확인해 주세요."})[locale]}</p></section>}
@@ -347,10 +347,10 @@ function CoachLearningVisuals(){
         <p>選手が集まると、パスやドライブの選択肢はどう変わるでしょうか。配置を比べながら考えます。</p>
         <svg className="coach-court-svg" viewBox="0 0 600 260" role="img" aria-label="左は選手が中央に集まった例、右は選手がコートの幅と奥行きを使った例">
           {[0,1].map((n)=><g key={n} transform={`translate(${n*304+8},10)`}>
-            <rect x="0" y="0" width="280" height="218" rx="8" fill="#f7f6f5" stroke="#8d8a86" strokeWidth="2"/>
-            <path d="M82 0 V72 Q140 126 198 72 V0 M111 0 V44 Q140 70 169 44 V0 M0 92 H280" stroke="#bfbcb6" fill="none" strokeWidth="2"/>
-            <rect x="124" y="0" width="32" height="6" fill="#8d8a86"/>
-            {(n===0?[[118,83],[148,92],[136,122],[168,138]]:[[35,60],[245,60],[45,178],[235,178]]).map(([x,y],i)=><g key={i}><circle cx={x} cy={y} r="16" fill="#6a5430" stroke="#fff" strokeWidth="2"/><text x={x} y={y+5} textAnchor="middle" fontSize="15" fontWeight="700" fill="white">{i+1}</text></g>)}
+            <rect x="0" y="0" width="280" height="218" rx="8" fill="#f7f7f5" stroke="#858c91" strokeWidth="2"/>
+            <path d="M82 0 V72 Q140 126 198 72 V0 M111 0 V44 Q140 70 169 44 V0 M0 92 H280" stroke="#b7bec2" fill="none" strokeWidth="2"/>
+            <rect x="124" y="0" width="32" height="6" fill="#858c91"/>
+            {(n===0?[[118,83],[148,92],[136,122],[168,138]]:[[35,60],[245,60],[45,178],[235,178]]).map(([x,y],i)=><g key={i}><circle cx={x} cy={y} r="16" fill="#285b72" stroke="#fff" strokeWidth="2"/><text x={x} y={y+5} textAnchor="middle" fontSize="15" fontWeight="700" fill="white">{i+1}</text></g>)}
             <circle cx={n===0?170:140} cy={n===0?175:116} r="16" fill="#b75c3d" stroke="#fff" strokeWidth="2"/>
             <text x={n===0?170:140} y={n===0?180:121} textAnchor="middle" fontSize="14" fill="white">D</text>
             <text x="140" y="245" textAnchor="middle" fontSize="17" fontWeight="700" fill="currentColor">{n===0?"選手が密集した例":"幅と奥行きを使う例"}</text>

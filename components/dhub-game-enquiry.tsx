@@ -34,16 +34,16 @@ export function DhubGameEnquiry({ locale }: { locale: "ja" | "en" }) {
     { label: t.venue, value: venue, set: setVenue, options: t.venues },
     { label: t.priority, value: goal, set: setGoal, options: t.goals }
   ];
-  return <section id="practice-game" className="section-pad" style={{background:"#1f1e1c",color:"#fff",paddingBlock:"2.5rem"}}>
-    <p className="section-index" style={{color:"#e7dbc8"}}>D-HUB × RBA CONNECT / GAME MATCHING</p>
+  return <section id="practice-game" className="section-pad" style={{background:"#071b36",color:"#fff",paddingBlock:"2.5rem"}}>
+    <p className="section-index" style={{color:"#c4d5eb"}}>D-HUB × RBA CONNECT / GAME MATCHING</p>
     <h2 style={{fontSize:"clamp(1.6rem,4vw,2.8rem)",fontWeight:800}}>{t.title}</h2>
     <p style={{maxWidth:"55rem",marginBlock:"1rem"}}>{t.intro}</p>
     <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,220px),1fr))",gap:"1rem",maxWidth:"70rem"}}>
-      <label style={{display:"grid",gap:".4rem"}}>{t.region}<input value={region} maxLength={60} onChange={e=>{setRegion(e.target.value);setPreview("");}} style={{background:"white",color:"#1f1e1c",padding:".65rem",borderRadius:4}} /></label>
-      {fields.map(f=><label key={f.label} style={{display:"grid",gap:".4rem"}}>{f.label}<select value={f.value} onChange={e=>{f.set(e.target.value);setPreview("");}} style={{background:"white",color:"#1f1e1c",padding:".65rem",borderRadius:4}}><option value="">{t.unset}</option>{f.options.map(o=><option key={o} value={o}>{o}</option>)}</select></label>)}
+      <label style={{display:"grid",gap:".4rem"}}>{t.region}<input value={region} maxLength={60} onChange={e=>{setRegion(e.target.value);setPreview("");}} style={{background:"white",color:"#071b36",padding:".65rem",borderRadius:4}} /></label>
+      {fields.map(f=><label key={f.label} style={{display:"grid",gap:".4rem"}}>{f.label}<select value={f.value} onChange={e=>{f.set(e.target.value);setPreview("");}} style={{background:"white",color:"#071b36",padding:".65rem",borderRadius:4}}><option value="">{t.unset}</option>{f.options.map(o=><option key={o} value={o}>{o}</option>)}</select></label>)}
     </div>
     <p style={{marginBlock:"1rem",maxWidth:"55rem"}}>{t.notice}</p>
     <button className="button button-light" type="button" disabled={!complete} onClick={build} style={{opacity:complete?1:.55}}>{t.generate}</button>
-    {preview && <div style={{marginTop:"1.25rem",maxWidth:"55rem"}}><label style={{display:"grid",gap:".5rem"}}>{t.heading}<textarea readOnly value={preview} rows={10} style={{background:"white",color:"#1f1e1c",width:"100%",padding:".8rem",borderRadius:4}}/></label><div style={{display:"flex",gap:".75rem",flexWrap:"wrap",marginTop:"1rem"}}><button className="button button-light" type="button" onClick={copy}>{copied?t.copied:t.copy}</button><a className="button button-light" href={locale==="ja"?"/ja/contact":"/contact"}>{t.contact}</a></div></div>}
+    {preview && <div style={{marginTop:"1.25rem",maxWidth:"55rem"}}><label style={{display:"grid",gap:".5rem"}}>{t.heading}<textarea readOnly value={preview} rows={10} style={{background:"white",color:"#071b36",width:"100%",padding:".8rem",borderRadius:4}}/></label><div style={{display:"flex",gap:".75rem",flexWrap:"wrap",marginTop:"1rem"}}><button className="button button-light" type="button" onClick={copy}>{copied?t.copied:t.copy}</button><a className="button button-light" href={locale==="ja"?"/ja/contact":"/contact"}>{t.contact}</a></div></div>}
   </section>;
 }

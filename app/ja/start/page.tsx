@@ -236,7 +236,7 @@ export default function StartPage() {
           <nav className={styles.chips} aria-label="目的から探す">
             <a href="/ja/book" data-growth-id="start-booking-hub">公式の参加・予約案内</a>
             <a href="#events">直近のイベント</a>
-            <a href="/ja/sendai-school" data-growth-id="start-school-hero">仙台スクールの体験・参加を無料相談</a>
+            <a href="/ja/sendai-school" data-growth-id="start-school-hero">仙台スクールの無料体験相談</a>
             <a href="#coaches">指導者・開催相談</a>
             <a href="#partners">企業・国際交流</a>
           </nav>

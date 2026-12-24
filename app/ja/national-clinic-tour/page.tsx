@@ -102,33 +102,33 @@ const frequentlyAsked = [
 export default function NationalClinicTourPage() {
   return (
     <SiteFrame locale="ja">
-      <div className="bg-[#f6f4f2] text-[#121110]">
-        <section className="relative overflow-hidden bg-[#121110] text-white" aria-labelledby="tour-headline">
-          <div className="absolute inset-0">
-            <Image src="/rba-court-hero.png" alt="" fill priority sizes="100vw" className="object-cover opacity-45" />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#121110] via-[#121110]/55 to-[#121110]/20" />
+      <div className="bg-[#f6f5f2] text-[#151719]">
+        <section className="relative overflow-hidden bg-[#111214] text-white" aria-labelledby="tour-headline">
+          <div className="absolute inset-y-0 right-0 hidden w-[49%] lg:block">
+            <Image src="/rba-court-hero.png" alt="" fill priority sizes="(min-width: 1024px) 49vw, 100vw" className="object-cover opacity-40" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#111214] via-[#111214]/35 to-[#111214]/25" />
           </div>
           <div className="relative mx-auto max-w-6xl px-5 pb-20 pt-16 sm:px-9 sm:pb-24 sm:pt-24 lg:py-28">
             <div className="max-w-[720px]">
-              <p className="text-[11px] font-black tracking-[.22em] text-[#c9a86a]">RBA NATIONAL CLINIC NETWORK</p>
+              <p className="text-[11px] font-black tracking-[.22em] text-[#f3a567]">RBA NATIONAL CLINIC NETWORK</p>
               <h1 id="tour-headline" className="mt-5 text-[clamp(36px,6vw,78px)] font-black leading-[1.13] tracking-[-.06em]">
                 あなたの街に、<br />RBAを。
               </h1>
               <p className="mt-6 max-w-[610px] text-[16px] font-semibold leading-8 text-white/90 sm:text-lg">
-                もっと上手くなりたい。自分で考えてプレーできるようになりたい。そんな選手たちのために、全国の体育館へ伺います。
+                もっと上手くなりたい。自分で考えてプレーできるようになりたい。そんな選手たちのために、全国の体育館へ伺います。チーム練習への訪問から地域の合同クリニックまで、指導者の皆さまと一緒に考えます。
               </p>
-              <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <div className="mt-9 flex flex-col gap-3 sm:flex-row">
                 <a
                   href={enquiryUrl}
-                  className="inline-flex min-h-14 items-center justify-between gap-5 bg-[#e76d30] px-6 py-4 text-[15px] font-black text-[#121110] transition-colors hover:bg-[#c9a86a] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#e76d30]"
+                  className="inline-flex min-h-14 items-center justify-between gap-5 bg-[#ff791f] px-6 py-4 text-[15px] font-black text-[#151719] transition-colors hover:bg-[#ff974d] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ff791f]"
                   target="_blank"
                   rel="noopener noreferrer"
                   data-cta="national-tour-hero-host-enquiry"
                 >
                   開催について無料で相談する <ArrowUpRight size={19} aria-hidden="true" />
                 </a>
-                <a href="#formats" className="inline-flex min-h-14 items-center gap-2 px-2 py-4 text-sm font-bold text-white/85 underline underline-offset-4 hover:text-white">
-                  3つの開催方法を見る <ArrowDown size={17} aria-hidden="true" />
+                <a href="#formats" className="inline-flex min-h-14 items-center justify-between gap-4 border border-white/50 px-6 py-4 text-sm font-bold text-white hover:bg-white/10">
+                  3つの開催方法を見る <ArrowDown size={19} aria-hidden="true" />
                 </a>
               </div>
               <p className="mt-4 text-xs leading-6 text-white/65">ご相談と初回のお見積もりは無料です。フォームを送っただけで予約や料金が発生することはありません。</p>
@@ -136,7 +136,7 @@ export default function NationalClinicTourPage() {
           </div>
         </section>
 
-        <section className="mx-auto grid max-w-6xl gap-px border-x border-b border-[#c9a86a] bg-[#c9a86a] sm:grid-cols-3" aria-label="開催方針">
+        <section className="mx-auto grid max-w-6xl gap-px border-x border-b border-[#dedbd5] bg-[#dedbd5] sm:grid-cols-3" aria-label="開催方針">
           {[
             ["全国", "47都道府県から開催相談を受付"],
             ["3つ", "地域の事情に合わせた開催方式"],
@@ -164,7 +164,7 @@ export default function NationalClinicTourPage() {
                   <span className="text-lg font-black">{f.num}</span>
                   <ArrowUpRight size={22} aria-hidden="true" className="text-neutral-500" />
                 </div>
-                <p className="mt-8 text-[11px] font-black tracking-[.12em] text-[#a04c17]">{f.kicker}</p>
+                <p className="mt-8 text-[11px] font-black tracking-[.12em] text-[#a14c16]">{f.kicker}</p>
                 <h3 className="mt-2 text-[24px] font-black leading-8 tracking-[-.04em]">{f.title}</h3>
                 <p className="mt-3 text-sm font-semibold text-neutral-600">{f.audience}</p>
                 <p className="mt-5 flex-1 text-sm leading-7 text-neutral-700">{f.description}</p>
@@ -180,7 +180,7 @@ export default function NationalClinicTourPage() {
           </div>
         </section>
 
-        <section className="bg-[#eae7e2]">
+        <section className="bg-[#eae8e2]">
           <div className="mx-auto grid max-w-6xl gap-10 px-5 py-16 sm:px-9 lg:grid-cols-2 lg:gap-16 lg:py-24">
             <div>
               <p className="text-xs font-black tracking-[.16em] text-neutral-600">LOCAL HOST × RBA</p>
@@ -226,16 +226,16 @@ export default function NationalClinicTourPage() {
           </div>
         </section>
 
-        <section className="bg-[#121110] text-white">
+        <section className="bg-[#141516] text-white">
           <div className="mx-auto grid max-w-6xl gap-10 px-5 py-16 sm:px-9 sm:py-20 lg:grid-cols-[1.2fr_0.8fr]">
             <div>
-              <p className="text-xs font-black tracking-[.16em] text-[#c9a86a]">REPEAT / DEVELOP</p>
+              <p className="text-xs font-black tracking-[.16em] text-[#f3a567]">REPEAT / DEVELOP</p>
               <h2 className="mt-3 text-[clamp(30px,4vw,48px)] font-black leading-tight tracking-[-.05em]">学んだことを、<br />次の練習につなげる。</h2>
               <p className="mt-5 max-w-xl text-sm leading-8 text-white/75">
                 初回で気づいた課題を普段の練習で試し、次回に変化を確かめる。ご希望に応じて年間2〜4回や3回シリーズの開催を相談できます。
               </p>
               <a href={enquiryUrl} target="_blank" rel="noopener noreferrer" data-cta="national-tour-repeat-host-enquiry"
-                 className="mt-7 inline-flex min-h-14 items-center justify-between gap-5 bg-white px-6 py-4 text-sm font-black text-[#121110] hover:bg-neutral-200">
+                 className="mt-7 inline-flex min-h-14 items-center justify-between gap-5 bg-white px-6 py-4 text-sm font-black text-[#141516] hover:bg-neutral-200">
                 継続開催を相談する <ArrowUpRight size={19} aria-hidden="true" />
               </a>
             </div>
@@ -276,7 +276,7 @@ export default function NationalClinicTourPage() {
             <h2 className="mt-3 text-[clamp(32px,5vw,58px)] font-black leading-tight tracking-[-.05em]">次は、あなたの地域へ。</h2>
             <p className="mx-auto mt-5 max-w-2xl text-sm leading-8 text-neutral-700">開催したい地域や選手の年代など、分かることからお聞かせください。体育館や日程、費用が決まっていなくてもご相談いただけます。</p>
             <a href={enquiryUrl} target="_blank" rel="noopener noreferrer" data-cta="national-tour-footer-host-enquiry"
-              className="mx-auto mt-8 inline-flex min-h-14 w-full max-w-md items-center justify-between bg-[#e76d30] px-6 py-4 text-sm font-black hover:bg-[#c9a86a]">
+              className="mx-auto mt-8 inline-flex min-h-14 w-full max-w-md items-center justify-between bg-[#ff791f] px-6 py-4 text-sm font-black hover:bg-[#ff974d]">
               無料で開催について相談する <ArrowUpRight size={21} aria-hidden="true" />
             </a>
             <p className="mt-4 text-xs leading-6 text-neutral-500">フォームを確認した後、RBAからメールでご連絡します。送信だけで予約や開催が決まったり、費用が発生したりすることはありません。</p>

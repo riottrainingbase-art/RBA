@@ -75,7 +75,7 @@ export default function ServicesPage() {
           <div className={styles.wrap}>
             <a className={styles.back} href="/ja">← RBAトップページ</a>
             <div className={styles.brand}>
-              <Image src="/rba-logo-original.jpg" width={48} height={74} alt="RBA公式ロゴ" priority />
+              <Image src="/rba-logo-original.jpg" width={48} height={68} alt="RBA公式ロゴ" priority />
               <span>RIOT BASKETBALL ACADEMY / OFFICIAL SERVICES</span>
             </div>
             <p className={styles.kicker}>CHOOSE THE RIGHT NEXT STEP</p>

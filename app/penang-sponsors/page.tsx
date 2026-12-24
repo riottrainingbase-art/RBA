@@ -9,8 +9,8 @@ export const metadata: Metadata = {
 };
 
 const ink = "#121110";
-const dark = "#504f4c";
-const frame = "#dddbd3";
+const dark = "#55504a";
+const frame = "#D8DEDE";
 const accent = "#E76D30";
 
 const tiers = [
@@ -79,7 +79,7 @@ export default function Page() {
 
       <section style={{ background: ink, color: "#fff", padding: "30px 28px", marginTop: 44 }}>
         <h2 style={{ fontSize: 26, margin: "0 0 12px" }}>Talk to us about 2027</h2>
-        <p style={{ fontSize: 15, lineHeight: 1.85, color: "#e8e0d4" }}>Sponsorship contact: Masato Nishio, Founder / Representative, Riot Basketball Academy. We reply with the full sponsorship proposal (English, Rev. 2) and arrange a call or meeting. Agreements are made in writing.</p>
+        <p style={{ fontSize: 15, lineHeight: 1.85, color: "#e8e2d4" }}>Sponsorship contact: Masato Nishio, Founder / Representative, Riot Basketball Academy. We reply with the full sponsorship proposal (English, Rev. 2) and arrange a call or meeting. Agreements are made in writing.</p>
         <a href="https://form.jotform.com/263089038431054" target="_blank" rel="noopener noreferrer" style={{ display: "inline-block", background: "#fff", color: ink, textDecoration: "none", padding: "14px 22px", fontWeight: 700 }}>Sponsorship enquiry form ↗</a>
       </section>
       <p style={{ fontSize: 12, color: dark, lineHeight: 1.8, marginTop: 22 }}>Sponsorship is programme-level. It is never tied to a named individual player, and no package includes any promise of scholarship, selection or playing outcome. Paid coaching in Malaysia proceeds only under a confirmed lawful work route. <Link href="/coaches/malaysia" style={{ color: ink }}>For coaches in Malaysia →</Link></p>

@@ -17,7 +17,7 @@ export default async function Page() {
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect("/ja/my-homecourt/login?next=%2Fja%2Fmy-homecourt%2Fapp%2Fclinics");
   const { data: profile } = await supabase.from("profiles").select("region").eq("id",user.id).maybeSingle();
-  return <main className="min-h-screen bg-[#c9a86a] text-[#121110]"><GrowthClickTracking/>
+  return <main className="min-h-screen bg-[#f8f3ed] text-[#141414]"><GrowthClickTracking/>
     <header className="border-b border-black/15 bg-white">
       <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-5 py-4">
         <Link href="/ja/my-homecourt/app" className="flex items-center gap-3">
@@ -27,7 +27,7 @@ export default async function Page() {
         <Link href="/ja/my-homecourt/app" className="text-sm font-bold underline underline-offset-4">会員ホームへ戻る</Link>
       </div>
     </header>
-    <section className="bg-[#e76d30] px-5 py-12 sm:py-16">
+    <section className="bg-[#f36b17] px-5 py-12 sm:py-16">
       <div className="mx-auto max-w-5xl">
         <p className="text-xs font-black tracking-[.2em]">MY HOME COURT / APPLICATIONS</p>
         <h1 className="mt-4 text-[clamp(2.5rem,7vw,5rem)] font-black leading-tight">次のコートへ。<br/>申込まで、ここから。</h1>

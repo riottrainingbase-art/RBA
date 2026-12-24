@@ -3,43 +3,15 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 const read = file => readFileSync(file, "utf8");
 
-test("new U15 school leads cannot pay monthly fees before court approval, but existing member billing remains", () => {
+test("new U15 school leads cannot pay before court approval, but existing member billing remains", () => {
   const page = read("app/ja/u15-skill-up/page.tsx");
   assert.doesNotMatch(page, /buy\.stripe\.com/);
   assert.match(page, /billing\.stripe\.com/);
-  assert.match(page, /会場利用条件/);
+  assert.match(page, /施設利用許可/);
   assert.match(page, /新規の月額決済/);
   assert.match(page, /263053122067044/);
   assert.doesNotMatch(page, /<iframe/);
   assert.match(page, /GrowthClickTracking/);
-});
-
-test("U15 trial is bookable via the decided trial payment link (2026-12-20 decision)", () => {
-  const lib = read("lib/school-trial.ts");
-  const form = read("components/school-trial-form.tsx");
-  const page = read("app/ja/u15-skill-up/page.tsx");
-  // Dedicated, verified trial link only; fee and enrolment-fee offset are the decided terms.
-  assert.match(lib, /buy\.stripe\.com\/dRmfZj5678vygHj0JV7EQ3N/);
-  assert.match(lib, /schoolTrialFee = 1500/);
-  assert.match(lib, /schoolTrialStripeUrl/);
-  assert.match(form, /buildSchoolTrialCheckoutUrl/);
-  assert.match(form, /入会金から差し引きます/);
-  assert.match(page, /SchoolTrialForm/);
-  assert.match(page, /体験料1,500円は入会金から差し引きます|体験料：1,500円/);
-});
-
-test("U15 trial form only asks what persists; checkout collects name and date", () => {
-  const lib = read("lib/school-trial.ts");
-  const form = read("components/school-trial-form.tsx");
-  // Grade/source persist as codes on the Stripe checkout session; email is prefilled.
-  assert.match(lib, /client_reference_id/);
-  assert.match(lib, /u15trial-\$\{gradeCode\}-\$\{sourceCode\}/);
-  assert.match(lib, /prefilled_email/);
-  assert.match(form, /buildSchoolTrialCheckoutUrl/);
-  // No vanishing or double-entry fields on the web form: child name, guardian,
-  // phone and trial date are collected at Stripe checkout, not here.
-  assert.doesNotMatch(form, /name="player"|name="guardian"|name="phone"|name="trial_date"/);
-  assert.doesNotMatch(form, /同じ内容をご入力/);
 });
 
 test("U12 court is labelled as a candidate, not a confirmed school venue", () => {

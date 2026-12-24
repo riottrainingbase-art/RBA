@@ -39,24 +39,24 @@ export function RbaProfitCalculator(){
  const quote=useMemo(()=>evaluateRbaMargin(values),[values]);
  const update=(key:NumericKey,v:string)=>setValues(current=>({...current,[key]:Math.max(0,Number(v)||0)}));
  const toggle=(key:keyof RevenueGate,value:boolean)=>setValues(current=>({...current,gates:{...current.gates,[key]:value}}));
- return <main style={{background:"#f7f5f2",color:"#292826",minHeight:"100vh",padding:"36px 18px 80px"}}>
+ return <main style={{background:"#f7f6f2",color:"#15253c",minHeight:"100vh",padding:"36px 18px 80px"}}>
   <div style={{maxWidth:1120,margin:"0 auto"}}>
     <p style={{fontWeight:800,letterSpacing:".13em",fontSize:12}}>RBA INTERNAL / REVENUE OPERATIONS</p>
     <h1 style={{fontSize:"clamp(27px,4vw,45px)",lineHeight:1.3,margin:"12px 0"}}>申し込みを増やす前に、採算を確かめる。</h1>
-    <p style={{maxWidth:820,lineHeight:1.9,color:"#716249"}}>RBAの指導・大会運営に関する見積シミュレーションです。入力内容はこの画面内だけで計算し、データベースに保存・送信しません。正式料金、予約、請求書、決済リンクは作成しません。</p>
+    <p style={{maxWidth:820,lineHeight:1.9,color:"#495c71"}}>RBAの指導・大会運営に関する見積シミュレーションです。入力内容はこの画面内だけで計算し、データベースに保存・送信しません。正式料金、予約、請求書、決済リンクは作成しません。</p>
     <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(280px,1fr))",gap:18,marginTop:28}}>
-      <section style={{padding:22,background:"#fff",border:"1px solid #d9d7d0"}}>
+      <section style={{padding:22,background:"#fff",border:"1px solid #d5d8d9"}}>
         <h2 style={{fontSize:21,marginTop:0}}>1. 売上と原価</h2>
         {fields.map(({key,label,help})=><label key={key} style={{display:"block",marginBottom:16}}>
           <span style={{display:"block",fontSize:13,fontWeight:700,marginBottom:5}}>{label}</span>
           <input type="number" inputMode="decimal" min={0} max={key.endsWith("Pct")?100:undefined} step={key.endsWith("Pct")?0.1:1}
             value={values[key]} onChange={e=>update(key,e.target.value)}
-            style={{width:"100%",border:"1px solid #bcb5aa",borderRadius:3,padding:"10px 12px",fontSize:16,background:"#fff",color:"#292826"}}/>
-          <small style={{display:"block",marginTop:4,color:"#837660",lineHeight:1.5}}>{help}</small>
+            style={{width:"100%",border:"1px solid #aab5bc",borderRadius:3,padding:"10px 12px",fontSize:16,background:"#fff",color:"#15253c"}}/>
+          <small style={{display:"block",marginTop:4,color:"#607183",lineHeight:1.5}}>{help}</small>
         </label>)}
       </section>
       <div>
-        <section style={{padding:22,background:"#fff",border:"1px solid #d9d7d0"}}>
+        <section style={{padding:22,background:"#fff",border:"1px solid #d5d8d9"}}>
           <h2 style={{fontSize:21,marginTop:0}}>2. 収支の見通し</h2>
           <dl style={{display:"grid",gridTemplateColumns:"1fr auto",gap:"12px 15px",fontSize:14}}>
             <dt>見込のRBA売上</dt><dd style={{margin:0,fontWeight:800}}>{yen(quote.revenue)}</dd>
@@ -70,21 +70,21 @@ export function RbaProfitCalculator(){
             <dt>目標利益率に必要な1人単価</dt><dd style={{margin:0}}>{yen(quote.suggestedPrice)}</dd>
             <dt>直接費に対する資金不足（参考）</dt><dd style={{margin:0,fontWeight:750}}>{yen(quote.cashCoverageGap)}</dd>
           </dl>
-          <p style={{padding:12,background:"#f5f3f0",fontSize:13,lineHeight:1.8}}>協賛金は入金確認済み金額のみ算入します。資金不足は見込の直接費と照合済入金からの保守的試算で、銀行残高や実現利益ではありません。旅行会社が海外チームへ直接請求する宿泊・バス等はRBAの売上・原価に含めません。</p>
+          <p style={{padding:12,background:"#f0f3f5",fontSize:13,lineHeight:1.8}}>協賛金は入金確認済み金額のみ算入します。資金不足は見込の直接費と照合済入金からの保守的試算で、銀行残高や実現利益ではありません。旅行会社が海外チームへ直接請求する宿泊・バス等はRBAの売上・原価に含めません。</p>
         </section>
-        <section style={{padding:22,marginTop:16,background:"#fff",border:"1px solid #d9d7d0"}}>
+        <section style={{padding:22,marginTop:16,background:"#fff",border:"1px solid #d5d8d9"}}>
           <h2 style={{fontSize:21,marginTop:0}}>3. 販売開始の確認</h2>
-          <p style={{fontSize:13,color:"#7b6b52",lineHeight:1.8}}>チェックは担当者の手動申告です。実際の許可・契約の記録を照合したことにはなりません。</p>
+          <p style={{fontSize:13,color:"#52667b",lineHeight:1.8}}>チェックは担当者の手動申告です。実際の許可・契約の記録を照合したことにはなりません。</p>
           {gateLabels.map(({key,label})=><label key={key} style={{display:"flex",gap:10,margin:"14px 0",lineHeight:1.6,fontSize:14,alignItems:"flex-start"}}>
             <input type="checkbox" checked={values.gates[key]} onChange={e=>toggle(key,e.target.checked)} style={{marginTop:5}}/><span>{label}</span>
           </label>)}
-          <div role="status" aria-live="polite" style={{borderTop:"1px solid #e0ddd8",paddingTop:15,fontWeight:800}}>
+          <div role="status" aria-live="polite" style={{borderTop:"1px solid #d8dce0",paddingTop:15,fontWeight:800}}>
             {!quote.capacityOk?"最低人数・受入定員・入金数の整合未確認":!quote.financiallyReady?"採算条件未達・販売不可":!quote.operationallyReady?"書類・運営条件未確認・販売不可":!quote.deliveryReady?"見積・販売前レビュー候補／実施時の入金要件未達":"実施前レビュー候補（書面承認・実入金照合は別途必要）"}
           </div>
         </section>
       </div>
     </div>
-    <footer style={{marginTop:32,paddingTop:20,borderTop:"1px solid #d3d1ca",fontSize:13,lineHeight:1.8,color:"#786b56"}}>
+    <footer style={{marginTop:32,paddingTop:20,borderTop:"1px solid #cdd3d5",fontSize:13,lineHeight:1.8,color:"#566778"}}>
       この試算はRBA管理者専用です。販売可能判定が出ても、料金公開、申込確定、決済リンク発行、予約・発注は自動化しません。RIZEHOPEの海外チーム参加費は未承認のため、この計算機の初期値に使用していません。
     </footer>
   </div>

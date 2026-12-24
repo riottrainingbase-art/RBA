@@ -28,7 +28,7 @@ export default async function SponsorDirectory() {
           <div className={styles.wrap}>
             <a href="/ja" className={styles.back}>← RBAトップへ</a>
             <div className={styles.identity}>
-              <Image src="/rba-logo-original.jpg" width={46} height={71} alt="Riot Basketball Academy 公式ロゴ"/>
+              <Image src="/rba-logo-original.jpg" width={46} height={64} alt="Riot Basketball Academy 公式ロゴ"/>
               <span>RIOT BASKETBALL ACADEMY / CORPORATE PARTNERS</span>
             </div>
             <h1>応援を、<br/>正しく見える形に。</h1>

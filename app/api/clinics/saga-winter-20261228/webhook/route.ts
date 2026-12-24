@@ -1,6 +1,7 @@
 import Stripe from "stripe";
 import {NextResponse} from "next/server";
 import {sagaAllOffers,sagaWinterEarlybird} from "@/lib/saga-winter-2026";
+import {verifyRegistrationReceipt} from "@/lib/registration-evidence";
 import {sagaAdmin} from "@/lib/saga-winter-server";
 
 export const dynamic="force-dynamic";
@@ -62,7 +63,12 @@ export async function POST(request:Request){
       const intent=await stripe.paymentIntents.retrieve(piId,{expand:["latest_charge"]});
       const charge=intent.latest_charge;
       if(!intent.livemode||intent.status!=="succeeded"||intent.currency!=="jpy"||intent.amount_received!==row.amount||intent.metadata.event!==sagaWinterEarlybird.event||intent.metadata.ledger_version!=="saga-v2"||intent.metadata.registration_ref!==row.id||intent.metadata.plan!==row.plan||!charge||typeof charge==="string"||!charge.livemode||!charge.paid||!charge.captured||charge.status!=="succeeded"||charge.amount!==row.amount||charge.amount_captured!==row.amount||charge.payment_intent!==intent.id||charge.currency!=="jpy"||charge.refunded||charge.amount_refunded!==0||charge.disputed)return NextResponse.json({error:"payment_verification_failed"},{status:422});
-      verifiedChargeId=charge.id;
+      const evidence=verifyRegistrationReceipt({
+        account:"acct_1UGdxZRXDnnSs6XN",event:sagaWinterEarlybird.event,reference:row.id,
+        plan:row.plan,email:row.email,amount:row.amount,sessionId:session.id,ledgerVersion:"saga-v2"
+      },session,intent,charge);
+      if(!evidence.ok)return NextResponse.json({error:"payment_verification_failed"},{status:422});
+      verifiedChargeId=evidence.chargeId;
       chargeCreated=charge.created;
       const offer=sagaAllOffers[plan as keyof typeof sagaAllOffers];
       // Do not silently accept an expired discount or late payment; preserve the money and the place for manual review.

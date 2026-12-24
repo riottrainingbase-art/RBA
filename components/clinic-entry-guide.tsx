@@ -9,7 +9,7 @@ const routes = [
 
 export function ClinicEntryGuide() {
   return (
-    <section className="border-y border-[#c9a86a] bg-[#f6f4f2] px-5 py-9 text-[#121110] sm:px-9 sm:py-14" aria-label="クリニックの申込・開催相談の入口">
+    <section className="border-y border-[#dedbd5] bg-[#f6f5f2] px-5 py-9 text-[#151719] sm:px-9 sm:py-14" aria-label="クリニックの申込・開催相談の入口">
       <div className="mx-auto max-w-6xl">
         <p className="text-xs font-bold tracking-widest text-[#94501d]">RBA NATIONAL CLINIC TOUR</p>
         <h2 className="mt-2 text-2xl font-black leading-tight sm:text-4xl">ご希望に合わせてお選びください。</h2>
@@ -21,7 +21,7 @@ export function ClinicEntryGuide() {
               <p className="mt-3 text-xs font-bold text-neutral-600">{item.label}</p>
               <h3 className="mt-2 text-lg font-black leading-7">{item.title}</h3>
               <p className="mt-3 flex-1 text-sm leading-7 text-neutral-700">{item.detail}</p>
-              <a href={item.href} className={`mt-5 flex min-h-12 items-center justify-between gap-2 rounded-lg px-4 py-3 text-sm font-bold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#94501d] ${item.primary ? "bg-[#9b4116] text-white hover:bg-[#7a3211]" : "border border-neutral-400 bg-white text-neutral-900 hover:bg-neutral-100"}`}>
+              <a href={item.href} className={`mt-5 flex min-h-12 items-center justify-between gap-2 rounded-lg px-4 py-3 text-sm font-bold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#94501d] ${item.primary ? "bg-[#a53d0c] text-white hover:bg-[#80300b]" : "border border-neutral-400 bg-white text-neutral-900 hover:bg-neutral-100"}`}>
                 <span>{item.action}</span><ArrowRight size={17} className="shrink-0" aria-hidden="true"/>
               </a>
               <p className="mt-2 text-xs leading-5 text-neutral-600">{item.status}</p>
@@ -33,7 +33,7 @@ export function ClinicEntryGuide() {
           <p className="mt-2 text-sm leading-7">成人のご担当者のお名前、メールアドレス、開催希望地域をご入力のうえ、同意事項をご確認ください。希望日や対象年代、人数などは、分かる範囲で構いません。</p>
           <p className="mt-3 text-sm leading-7 text-neutral-700">フォームから2027年1〜6月の候補日を選べます。「別の日を希望」「日程は相談して決めたい」でも構いません。候補日の空き状況や会場の利用条件を確認し、ご相談のうえ日程を決めます。</p>
           <p className="mt-3 text-sm leading-7 text-neutral-700">ご相談を受け付けた後、RBAからメールでご連絡します。ご相談や初回のお見積もりに費用はかかりません。この段階でお支払いいただく必要はありません。お子さまのお名前や医療情報、写真は送らないでください。</p>
-          <a href={regionalHostEnquiryUrl} className="mt-4 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-[#9b4116] px-5 py-3 text-sm font-black text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#94501d] sm:w-auto">開催相談フォームへ <ArrowRight size={18} aria-hidden="true"/></a>
+          <a href={regionalHostEnquiryUrl} className="mt-4 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-[#a53d0c] px-5 py-3 text-sm font-black text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#94501d] sm:w-auto">開催相談フォームへ <ArrowRight size={18} aria-hidden="true"/></a>
         </div>
       </div>
     </section>

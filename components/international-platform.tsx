@@ -5,7 +5,6 @@ import { Locale, localePath, SiteFrame } from "./site-frame";
 import { tr, worldPoints } from "./network-data";
 import styles from "./international-pathways.module.css";
 import { ProgrammeBrandChooser } from "./programme-brand-chooser";
-import { PhotoBand } from "./photo-band";
 
 const copy={
  ja:{title:rbaBrand.global,lead:"海外のチームや指導者と日本のバスケットボールをつなぎます。交流試合やキャンプ、指導者研修など、年代や目的に合わせた企画をご相談いただけます。",status:"現在の国際ネットワーク",statusBody:"連携が決まっている地域と、現在調整を進めている地域をご紹介します。",partner:"連携先",discussion:"協議中",ways:"一緒につくれること",cards:[["FRIENDLY GAME","年代や競技レベル、育成の目的に合わせた交流試合。"],["DEVELOPMENT CAMP","選手育成と指導者の学びを組み合わせたキャンプ。"],["COACH EXCHANGE","練習見学、オンライン講習、現場での対話。"],["TOURNAMENT","大会参加や交流企画について、参加条件と運営体制を確認します。"]],process:"相談から実施まで",steps:[["01","目的を共有","団体名、年代、人数、希望時期、学びたいことをお知らせください。"],["02","実現方法を整理","対戦相手、会場、指導者、通訳、安全管理、移動など、実施に必要な条件を確認します。"],["03","役割と費用を確認","実施範囲、役割分担、費用、申込条件を書面で確認します。"],["04","実施と振り返り","活動後に得られたことを振り返り、次の交流につなげます。"]],contact:"海外連携を相談する",contactBody:"英語・日本語・繁體中文・韓国語でご相談いただけます。",mail:"お問い合わせへ",whatsapp:"WhatsAppで相談"},
@@ -38,7 +37,6 @@ export function InternationalPlatform({locale}:{locale:Locale}){
  const c=copy[locale];const message=encodeURIComponent(locale==="ja"?"RBAの海外連携について相談したいです。団体名、対象年代、希望時期、交流目的をお送りします。":"Hello RBA, I would like to discuss a Japan–Asia basketball programme.");
  return <SiteFrame locale={locale} languagePage="international"><div className="international-platform">
   <section className="international-hero section-pad"><a className="back-link" href={localePath(locale)}>← RBA</a><Globe2/><p className="section-index inverse">RBA INTERNATIONAL / JAPAN × ASIA</p><h1>{c.title}</h1><p>{c.lead}</p><div><a className="button button-light" href="#international-intents">{({en:"Find your pathway",ja:"目的から探す","zh-tw":"依目的選擇",ko:"목적에 맞게 선택"})[locale]}<ArrowRight/></a></div></section>
-  <PhotoBand src="/photos/united-exchange.jpg" alt="海外交流クリニックに参加した選手と指導者の集合写真" width={1280} height={853} en="WORLD EXCHANGE" ja="海外交流のクリニックにて"/>
   <section className={`section-pad ${styles.intentSection}`} aria-labelledby="international-intents"><div className="section-head"><div><p className="section-index">RBA GLOBAL</p><h2 id="international-intents">{({en:"Choose your pathway",ja:"目的から探す","zh-tw":"依目的選擇",ko:"목적에 맞게 선택"})[locale]}</h2></div></div><p className={styles.intentLead}>{intentLead[locale]}</p>
     <div className={styles.pathGrid}>{intentPaths[locale].map(([tag,body,href],index)=><a className={styles.pathCard} key={tag} href={href}><span className={styles.pathTag}>{tag}</span><h3>{intentLabels[locale][index]}</h3><p>{body}</p><span className={styles.pathAction}>{({en:"View details",ja:"詳しく見る","zh-tw":"了解更多",ko:"자세히 보기"})[locale]}<ArrowRight size={18} aria-hidden="true"/></span></a>)}</div>
   </section>
@@ -51,7 +49,7 @@ export function InternationalPlatform({locale}:{locale:Locale}){
       <p>{({ja:"育成キャンプ、交流試合、指導者研修など、年代・人数・日程に合わせてご提案します。旅行に関する手配は、必要な資格を有する事業者と別途確認します。",en:"Explore camps, friendly games and coach learning based on your group’s age, size and dates. Travel services are arranged separately with qualified providers.","zh-tw":"依年齡、人數、日期規劃籃球營、交流賽與教練研習。旅遊服務由合資格業者另行安排。",ko:"연령, 인원, 일정에 맞춰 캠프, 교류 경기, 코치 교육을 제안합니다. 여행 관련 서비스는 적격 사업자와 별도로 협의합니다."})[locale]}</p>
       <div className={styles.visitActions}>
         <a className="button button-light" href="https://form.jotform.com/263084520901047" target="_blank" rel="noopener noreferrer">{({ja:"チーム遠征の無料相談",en:"Request a team proposal","zh-tw":"球隊免費洽詢",ko:"팀 무료 상담"})[locale]} <ArrowRight size={18}/></a>
-        <a className="button button-dark" style={{border:"1px solid #b6b4ae"}} href={locale==="en"?"/international/japan-court-exchange":"/"+locale+"/international/japan-court-exchange"}>JAPAN COURT EXCHANGE <ArrowRight size={16}/></a>
+        <a className="button button-dark" style={{border:"1px solid #aeb6ba"}} href={locale==="en"?"/international/japan-court-exchange":"/"+locale+"/international/japan-court-exchange"}>JAPAN COURT EXCHANGE <ArrowRight size={16}/></a>
       </div><p className={styles.visitNote}>{intentLead[locale]}</p>
     </div>
   </section>

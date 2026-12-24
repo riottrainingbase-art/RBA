@@ -1,3 +1,4 @@
+import { EventPaymentHelp } from "@/components/payment-help";
 import type { Metadata } from "next";
 import {aichiRegistrationReady} from "@/lib/aichi-clinic-server";
 import { AichiApplicationForm } from "@/components/aichi-application-form";
@@ -5,23 +6,22 @@ import { AichiClinicFees } from "@/components/aichi-clinic-fees";
 import { SiteFrame } from "@/components/site-frame";
 import { aichiClinic as event, aichiEarlyCheckouts, isAichiEarlyCheckoutOpen } from "@/lib/aichi-clinic-2027";
 import {aichiPlans,aichiTermsVersion,getAichiPayment} from "@/lib/aichi-clinic-payments";
-import {StandardCancellationTerms} from "@/components/standard-cancellation-terms";
 export const dynamic="force-dynamic";
 export const metadata:Metadata={title:"愛知クリニック｜参加申込・事前決済",robots:{index:false,follow:true}};
 export default async function Page({searchParams}:{searchParams:Promise<{status?:string}>}){
  const query=await searchParams;
  const plans=aichiPlans.map(plan=>getAichiPayment(plan)).filter(p=>p!==null);
  const payable=plans.length===aichiPlans.length&&plans.every(p=>p.payable)&&await aichiRegistrationReady();
- return <SiteFrame locale="ja"><main className="mx-auto max-w-3xl px-5 py-12"><a href={event.path}>← 開催詳細</a><h1 className="mt-5 text-3xl font-black">参加申込・Stripe事前決済</h1><p className="mt-3 font-bold">{event.dateLabel} {event.time}</p><p className="mt-2">{event.place}。{event.audience}／定員{event.capacity}名。{isAichiEarlyCheckoutOpen()?"早割あり":"通常料金"}・事前決済制。会員登録不要。</p><AichiClinicFees/>
- {query.status==="cancelled"&&<p className="mt-4 bg-neutral-100 p-3">決済画面を閉じました。お支払い済みの方は、RBAへお問い合わせください。</p>}
+ return <SiteFrame locale="ja"><main className="mx-auto max-w-3xl px-5 py-12"><a href={event.path}>← 開催詳細</a><h1 className="mt-5 text-3xl font-black">参加申込・Stripe事前決済</h1><p className="mt-3 font-bold">{event.dateLabel} {event.time}</p><p className="mt-2">{event.place}。{event.audience}／定員{event.capacity}名。早割あり・事前決済制。会員登録不要。</p><AichiClinicFees/>
+ <EventPaymentHelp programme="aichi" />
+ {query.status==="cancelled"&&<p className="mt-4 bg-neutral-100 p-3">決済画面を閉じました。この表示だけではお支払い状況は分かりません。お支払い済み、または状況が不明な場合は追加で決済せず、上の窓口へご連絡ください。</p>}
  {isAichiEarlyCheckoutOpen() ? (
    <section className="mt-6" aria-label="早割の参加区分を選ぶ">
      <p>選手1名分の参加区分を選んでください。保護者・選手の情報は次のStripe画面で入力します。</p>
      <p className="my-3"><a className="underline" href="/ja/cancellation">キャンセル・返金条件</a>　<a className="underline" href="/ja/policies">参加規約</a></p>
-     <div className="my-3"><StandardCancellationTerms/></div>
      <div className="grid gap-3">
        {aichiEarlyCheckouts.map(({ label, fee, url }) => (
-         <a key={url} href={url} className="rounded-lg bg-[#282725] px-5 py-4 font-bold text-white">
+         <a key={url} href={url} className="rounded-lg bg-[#10233f] px-5 py-4 font-bold text-white">
            {label}を申し込む（{fee.toLocaleString("ja-JP")}円）
          </a>
        ))}

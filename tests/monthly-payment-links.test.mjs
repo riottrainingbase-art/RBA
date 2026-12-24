@@ -45,3 +45,29 @@ test("registry U12 amount matches the programme SSOT monthly fee", () => {
   const lib = read("lib/monthly-payment-links.ts");
   assert.ok(lib.includes("amount: 8900"));
 });
+
+// School links added 2026-12-24 for the decided January 2027 Sendai school
+// pricing (LINKS.md 2026-12-21/22 sections). The annual URLs are the
+// post-replacement ones; the deactivated originals must never reappear.
+test("registry carries the current school payment links and none of the deactivated annuals", () => {
+  const lib = read("lib/monthly-payment-links.ts");
+  for (const url of [
+    "https://buy.stripe.com/8x23cx423eTW62FeAL7EQ3P", // U15 月会費 ¥9,900
+    "https://buy.stripe.com/6oU4gB9mn6nq3UxeAL7EQ3Y", // U15 年会費 ¥99,000 (差し替え後)
+    "https://buy.stripe.com/14AdRbfKLdPS62F0JV7EQ3Z", // U12 年会費 ¥89,000 (差し替え後)
+    "https://buy.stripe.com/4gM6oJgOP4figHjfEP7EQ3U", // 入会金（共通） ¥11,500
+    "https://buy.stripe.com/9B600lbuv7ru76J2S37EQ3W", // 入会金（体験経由） ¥10,000
+  ]) assert.match(lib, new RegExp(url.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
+  for (const id of [
+    "plink_1Up6EYRXDnnSs6XNk2r7GdgX", "price_1Up6EURXDnnSs6XNzCKsJq6x",
+    "plink_1Up9pCRXDnnSs6XNsENJF9v0", "price_1Up9p9RXDnnSs6XNdCN1eeXQ",
+    "plink_1Up9pORXDnnSs6XNsvOOYssP", "price_1Up9pLRXDnnSs6XN7uArT7CA",
+    "plink_1Up6F7RXDnnSs6XNF802YRJw", "price_1Up6F2RXDnnSs6XNAPnDYrb0",
+    "plink_1Up71XRXDnnSs6XN2xK64FPs", "price_1Up71NRXDnnSs6XNqgo64oww",
+  ]) assert.ok(lib.includes(id), id);
+  for (const dead of [
+    "plink_1Up6EcRXDnnSs6XNvMglCZIE", "https://buy.stripe.com/dRm7sN8ijaDGezb64f7EQ3Q",
+    "plink_1Up6EiRXDnnSs6XNUQZNyKSn", "https://buy.stripe.com/6oU8wRfKL6nq3UxeAL7EQ3R",
+  ]) assert.ok(!lib.includes(dead), `deactivated link must not be registered: ${dead}`);
+  for (const amount of [9900, 99000, 89000, 11500, 10000]) assert.ok(lib.includes(`amount: ${amount}`), `amount ${amount}`);
+});

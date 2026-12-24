@@ -120,15 +120,15 @@ export const registrationTranslations={
   "rizehope": [
     [
       "RIZEHOPE JAPAN 2027",
-      "Separate entry routes for Japanese domestic teams, Tohoku grade-six individuals and overseas teams."
+      "Separate entry routes for Japanese and overseas teams and individual players in grades 5–6 from Tohoku; grade 5 requires an eligibility enquiry first."
     ],
     [
       "RIZEHOPE JAPAN 2027",
-      "日本國內球隊、東北地區小學六年級個人及海外球隊分別受理。"
+      "日本國內及海外球隊與東北地區小學五、六年級個人分別受理；五年級須先洽詢參加資格。"
     ],
     [
       "RIZEHOPE JAPAN 2027",
-      "일본 국내 팀, 도호쿠 초등 6학년 개인, 해외 팀 신청 절차가 각각 다릅니다."
+      "일본 국내·해외 팀과 도호쿠 초등 5~6학년 개인의 신청 절차는 구분되며, 5학년은 참가 자격을 먼저 문의해야 합니다."
     ]
   ],
   "backbone": [
@@ -148,15 +148,15 @@ export const registrationTranslations={
   "kobe": [
     [
       "Kobe–Guam boys’ U14 exchange",
-      "6–7 January proposed | Confirm event conditions; free expression of interest."
+      "6–8 January proposed (no game on 9 January) | Confirm event conditions; free expression of interest."
     ],
     [
       "神戶・關島男子U14國際交流",
-      "暫定1月6、7日｜確認舉辦條件，免費登記參加意願。"
+      "暫定1月6日至8日（1月9日無比賽）｜確認舉辦條件，免費登記參加意願。"
     ],
     [
       "고베·괌 남자 U14 국제 교류",
-      "1월 6~7일 예정 | 개최 조건 확인 및 무료 참가 의향 등록."
+      "1월 6~8일 예정(1월 9일 경기 없음) | 개최 조건 확인 및 무료 참가 의향 등록."
     ]
   ],
   "fukuoka-u13": [
@@ -393,7 +393,7 @@ export const malayRegistrationTranslations={
   ],
   "rizehope": [
     "RIZEHOPE JAPAN 2027",
-    "Laluan berasingan untuk pasukan domestik Jepun, individu tahun 6 dari Tohoku dan pasukan luar negara."
+    "Laluan berasingan untuk pasukan Jepun dan luar negara serta pemain individu Tahun 5–6 dari Tohoku; murid Tahun 5 perlu mendapatkan pengesahan kelayakan terlebih dahulu."
   ],
   "backbone": [
     "BACKBONE CHIBA 2027 ROUND 1",
@@ -401,7 +401,7 @@ export const malayRegistrationTranslations={
   ],
   "kobe": [
     "Pertukaran U14 lelaki Kobe–Guam",
-    "6–7 Januari dicadangkan | Sahkan syarat acara; pendaftaran minat percuma."
+    "6–8 Januari dicadangkan (tiada perlawanan pada 9 Januari) | Sahkan syarat acara; pendaftaran minat percuma."
   ],
   "fukuoka-u13": [
     "Pertukaran U13 Jepun–Filipina, Fukuoka",

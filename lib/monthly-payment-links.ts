@@ -23,6 +23,11 @@
  *   会場が候補段階のため、公開ページの申込ボタンには載せない
  *   （u12-school ページの「受け入れが決まってから正式な料金と支払い方法を
  *   ご案内します」の表示が正）。開講決定後に本レジストリのURLで案内する。
+ * - 仙台スクール料金の掲載（2026-12-24 リリース候補）: 2027年1月料金の決定を
+ *   受け、/ja/sendai-school に「料金とお支払い」セクションを新設し、本レジストリ
+ *   のスクールリンク（U12／U15の月額・年払い、入会金）を「入会のご案内を受けた
+ *   方のお支払い」として参照する形に改めた。公開はリリース判断に委ねられ、
+ *   本番反映までは本番サイトの表示は変わらない。
  */
 
 export type MonthlyPaymentLink = {
@@ -71,4 +76,92 @@ export const allMonthlyPaymentLinks: readonly MonthlyPaymentLink[] = [
   ...rtbMonthlyPaymentLinks,
   u15EliteMonthlyPaymentLink,
   u12SchoolMonthlyPaymentLink,
+];
+
+/**
+ * 仙台スクール（U12／U15）の決済リンク正本（2026-12-24 リリース候補へ追加）。
+ *
+ * 経緯:
+ * - U15月額¥9,900・年払い¥99,000、U12年払い¥89,000、入会金（共通）¥11,500は
+ *   2026-12-21に、入会金（体験経由・差額）¥10,000は2026-12-21〜22に作成され、
+ *   台帳（~/workspace/rba-stripe-links-2026-12-15/LINKS.md）にのみ存在した。
+ * - 年払い2本は2026-12-22に年会費専用商品へ差し替え済み。差し替え前の
+ *   旧リンクは無効化されているため、ここには現行リンクだけを載せる
+ *   （旧ID・旧URLは台帳の2026-12-22節を参照）。
+ * - 料金は2026-12-21決定の2027年1月料金（U15 ¥9,900／月・入会金はU12と共通で
+ *   ¥11,500）。/ja/sendai-school の料金・お支払いセクションが本レジストリを参照する。
+ * - 体験（¥1,500）のリンクは lib/school-trial.ts が正本のため、ここには載せない。
+ */
+export type SchoolPaymentLink = MonthlyPaymentLink & {
+  /** month=月額 / year=年払い / once=一回払い */
+  cadence: "month" | "year" | "once";
+};
+
+/** RBA U15スクール（仙台）月会費 ¥9,900。2026-12-21作成。 */
+export const u15SchoolMonthlyPaymentLink: SchoolPaymentLink = {
+  id: "u15-school",
+  name: "RBA U15スクール（仙台）月会費",
+  amount: 9900,
+  cadence: "month",
+  paymentLinkId: "plink_1Up6EYRXDnnSs6XNk2r7GdgX",
+  priceId: "price_1Up6EURXDnnSs6XNzCKsJq6x",
+  productId: "prod_VqnqPSBkifCpsM",
+  url: "https://buy.stripe.com/8x23cx423eTW62FeAL7EQ3P",
+};
+
+/** RBA U15スクール（仙台）年会費 ¥99,000（月額×10・2か月分無料）。2026-12-22差し替え後の現行リンク。 */
+export const u15SchoolAnnualPaymentLink: SchoolPaymentLink = {
+  id: "u15-school-annual",
+  name: "RBA U15スクール（仙台）年会費",
+  amount: 99000,
+  cadence: "year",
+  paymentLinkId: "plink_1Up9pCRXDnnSs6XNsENJF9v0",
+  priceId: "price_1Up9p9RXDnnSs6XNdCN1eeXQ",
+  productId: "prod_VqrY219xM0iffs",
+  url: "https://buy.stripe.com/6oU4gB9mn6nq3UxeAL7EQ3Y",
+};
+
+/** RBA U12スクール（仙台）年会費 ¥89,000（月額×10・2か月分無料）。2026-12-22差し替え後の現行リンク。 */
+export const u12SchoolAnnualPaymentLink: SchoolPaymentLink = {
+  id: "u12-school-annual",
+  name: "RBA U12スクール（仙台）年会費",
+  amount: 89000,
+  cadence: "year",
+  paymentLinkId: "plink_1Up9pORXDnnSs6XNsvOOYssP",
+  priceId: "price_1Up9pLRXDnnSs6XN7uArT7CA",
+  productId: "prod_VqrYainurcQCxN",
+  url: "https://buy.stripe.com/14AdRbfKLdPS62F0JV7EQ3Z",
+};
+
+/** RBA 入会金（スクール共通・U12／U15）¥11,500。一回払い。2026-12-21作成。 */
+export const schoolEnrollmentFeePaymentLink: SchoolPaymentLink = {
+  id: "school-enrollment",
+  name: "RBA 入会金（スクール共通）",
+  amount: 11500,
+  cadence: "once",
+  paymentLinkId: "plink_1Up6F7RXDnnSs6XNF802YRJw",
+  priceId: "price_1Up6F2RXDnnSs6XNAPnDYrb0",
+  productId: "prod_VqnqlR377us2yB",
+  url: "https://buy.stripe.com/4gM6oJgOP4figHjfEP7EQ3U",
+};
+
+/** RBA 入会金（スクール共通・有料体験済みの方専用）¥10,000。体験料¥1,500の相殺後の差額。配布は有料体験済みの方のみ。 */
+export const schoolEnrollmentFeeTrialOffsetPaymentLink: SchoolPaymentLink = {
+  id: "school-enrollment-trial-offset",
+  name: "RBA 入会金（スクール共通・有料体験済みの方専用）",
+  amount: 10000,
+  cadence: "once",
+  paymentLinkId: "plink_1Up71XRXDnnSs6XN2xK64FPs",
+  priceId: "price_1Up71NRXDnnSs6XNqgo64oww",
+  productId: "prod_VqnqlR377us2yB",
+  url: "https://buy.stripe.com/9B600lbuv7ru76J2S37EQ3W",
+};
+
+export const schoolPaymentLinks: readonly SchoolPaymentLink[] = [
+  { ...u12SchoolMonthlyPaymentLink, cadence: "month" },
+  u12SchoolAnnualPaymentLink,
+  u15SchoolMonthlyPaymentLink,
+  u15SchoolAnnualPaymentLink,
+  schoolEnrollmentFeePaymentLink,
+  schoolEnrollmentFeeTrialOffsetPaymentLink,
 ];

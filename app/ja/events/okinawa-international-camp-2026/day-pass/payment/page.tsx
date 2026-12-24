@@ -1,5 +1,4 @@
 import { SiteFrame } from "@/components/site-frame";
-import { StandardCancellationTerms } from "@/components/standard-cancellation-terms";
 import { DAY_PASS_LABELS, dayPassInviteValid, dayPassPaymentsEnabled, findDayPassInvite } from "@/lib/okinawa-day-pass-payment";
 import type { Metadata } from "next";
 
@@ -23,13 +22,12 @@ export default async function PaymentPage({ searchParams }: { searchParams: Prom
       <h1 style={{fontSize:"clamp(26px,5vw,42px)",lineHeight:1.35,margin:"20px 0"}}>日帰り・放課後の参加費<br/>全額前払い</h1>
       <p>正式に受入条件を確認できた保護者・成人本人向けの決済画面です。会場での現金払い・後払いには対応していません。</p>
       {canPay && row && typeof token === "string" ? <>
-        <section style={{border:"1px solid #acaaa4",padding:24,margin:"24px 0"}}>
+        <section style={{border:"1px solid #aaa",padding:24,margin:"24px 0"}}>
           <p style={{fontWeight:700}}>参加プラン：{DAY_PASS_LABELS[row.plan_code as keyof typeof DAY_PASS_LABELS]}</p>
           <p>受付番号：{row.application_ref}</p>
           <p style={{fontSize:30,fontWeight:800}}>全額 {(row.amount_jpy).toLocaleString("ja-JP")}円 <small style={{fontSize:13}}>税込</small></p>
           <p style={{fontSize:13}}>宿泊・食事・送迎なし。登録された保護者のメールアドレスで決済してください。複数名分を1回で払うリンクではありません。</p>
         </section>
-        <div style={{margin:"24px 0"}}><StandardCancellationTerms/></div>
         <form method="post" action="/api/camps/okinawa-2026/day-pass/payment" style={{display:"grid",gap:14}}>
           <input type="hidden" name="token" value={token}/>
           <label style={{display:"flex",gap:10,alignItems:"flex-start"}}>
@@ -40,10 +38,10 @@ export default async function PaymentPage({ searchParams }: { searchParams: Prom
             <input type="checkbox" required name="terms_accepted" value="yes"/>
             <span>参加費の全額前払い、<a href="/ja/cancellation">取消・返金条件</a>、実施日・参加内容を確認し、支払うことに同意します。</span>
           </label>
-          <button type="submit" style={{padding:"16px",background:"#121110",color:"white",fontWeight:700,cursor:"pointer"}}>全額をStripeで事前決済する →</button>
+          <button type="submit" style={{padding:"16px",background:"#151515",color:"white",fontWeight:700,cursor:"pointer"}}>全額をStripeで事前決済する →</button>
         </form>
         <p style={{fontSize:13}}>決済後はカードの請求履歴とRBAからの確定メールをご確認ください。決済画面を閉じたり通信が切れた場合、再度支払わずにRBAへお問い合わせください。</p>
-      </> : <section style={{border:"1px solid #acaaa4",padding:24,margin:"24px 0"}}>
+      </> : <section style={{border:"1px solid #aaa",padding:24,margin:"24px 0"}}>
         <h2 style={{fontSize:21}}>こちらの枠は、まだ決済できません</h2>
         <p>日帰り・放課後の受付は、施設利用・人数・料金・保護者確認が整った方にだけ個別案内します。案内がない場合は以下の無料相談フォームからご希望をお知らせください。支払い済みの方は、重複して決済しないでください。</p>
       </section>}
