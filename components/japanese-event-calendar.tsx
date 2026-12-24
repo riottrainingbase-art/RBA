@@ -15,7 +15,7 @@ function activityType(p:CalendarProgramme){
  if(p.ongoing)return "スクール・定期活動";
  if(p.id==="taipei-dec2026")return "海外クリニック";
  if(p.id==="korea-iyibs-2027")return "海外遠征";
- if(p.id==="kobe-guam-u14-2027"||p.id==="rizehope-2027"||p.id==="fukuoka-u13-2027")return "海外チーム受入・国際交流";
+ if(p.id==="kobe-guam-u14-2027"||p.id==="rizehope-2027"||p.id==="fukuoka-u13-2027"||p.id==="fukuoka-global-youth-cup-2027")return "海外チーム受入・国際交流";
  if(p.id==="okinawa-december-camp")return "国際キャンプ";
  return p.pathway==="development-camp"?"国内育成合宿":"国内クリニック・イベント";
 }
