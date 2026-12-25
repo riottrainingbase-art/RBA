@@ -1,0 +1,32 @@
+.page{background:var(--paper);color:var(--ink);line-height:1.6}
+.page h1,.page h2,.page h3{margin:0;line-height:1.12;letter-spacing:-.035em;font-weight:800}
+.page h2{font-size:clamp(2rem,4vw,3.5rem);max-width:760px}
+.page h3{font-size:1.3rem}
+.page p{margin:1rem 0}
+.page a:focus-visible,.page summary:focus-visible{outline:3px solid var(--orange);outline-offset:4px}
+.hero{display:grid;grid-template-columns:1.08fr .92fr;min-height:600px;background:var(--ink);color:var(--white)}
+.heroCopy{padding:clamp(2rem,6vw,6rem);display:flex;flex-direction:column;justify-content:center}
+.back{align-self:flex-start;font-size:.85rem;text-decoration:underline;text-underline-offset:4px;margin-bottom:2rem}
+.label{font-size:.76rem;font-weight:900;text-transform:uppercase;letter-spacing:.14em;color:var(--muted)}
+.hero .label,.enquiry .label{color:var(--orange)}
+.hero h1{font-size:clamp(3.2rem,6.5vw,6.5rem);letter-spacing:-.07em;line-height:.98}
+.lead{font-size:clamp(1.02rem,1.8vw,1.35rem);color:var(--silver);max-width:600px}
+.heroVisual{position:relative;min-height:350px;background:linear-gradient(0deg,rgba(18,17,16,.87),transparent 70%),url('/rba-court-hero.png') center/cover no-repeat;display:flex;align-items:flex-end}
+.visualCaption{padding:2rem;color:var(--white);display:grid;gap:.3rem}
+.visualCaption strong{font-size:1.4rem}.visualCaption span{font-size:.85rem;color:var(--silver)}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin:1rem 0}.primary,.secondary,.offerCta{display:inline-flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;min-height:50px;font-weight:800;border:1px solid transparent}
+.primary{background:var(--orange);color:var(--ink)}.primary:hover{background:var(--paper);color:var(--ink)}.secondary{border-color:var(--silver);color:var(--white)}.secondary:hover{background:var(--white);color:var(--ink)}
+.heroNote,.source{font-size:.85rem;color:var(--muted);line-height:1.5}.heroNote{color:var(--silver)}
+.market,.services,.fit,.process,.faq,.enquiry,.notice{padding:clamp(2.5rem,6vw,5.5rem) clamp(1.25rem,6vw,6rem);scroll-margin-top:95px}
+.market,.fit{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,5vw,5rem);align-items:start}
+.market{border-bottom:1px solid var(--line)}.market>div:first-child>p:not(.label),.intro{max-width:680px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.stats>div{border-top:2px solid var(--orange);padding-top:1rem;display:grid;gap:.35rem}.stats strong{font-size:clamp(1.8rem,3.7vw,3.25rem);letter-spacing:-.045em;line-height:1}.stats span{font-size:.85rem}.stats .source{grid-column:1/-1}
+.source a,.fallback,.notice a,.email a{text-decoration:underline;text-underline-offset:4px;overflow-wrap:anywhere}
+.services{background:var(--white)}.offerGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:2rem}.offer{display:flex;flex-direction:column;border:1px solid var(--line);padding:clamp(1rem,2vw,1.7rem);min-width:0;background:var(--paper)}.offer.featured{border-top:4px solid var(--orange)}.price{font-weight:900;font-size:clamp(1.9rem,3.4vw,2.8rem);letter-spacing:-.045em;margin-top:1rem}.page .term{font-weight:700;font-size:.85rem;color:var(--muted);margin:0}.offer ul{padding-left:1.2rem;margin:0 0 1.5rem;display:grid;gap:.55rem}.offerCta{margin-top:auto;background:var(--ink);color:var(--white);font-size:.9rem}.offerCta:hover{background:var(--orange);color:var(--ink)}
+.fit{border-bottom:1px solid var(--line)}.fitList{display:grid;gap:1rem}.fitList article{padding:0 0 1rem;border-bottom:1px solid var(--line)}.fitList p{margin:.4rem 0}
+.process ol{list-style:none;margin:2rem 0 0;padding:0;max-width:960px}.process li{display:grid;grid-template-columns:64px 1fr;gap:1rem;border-top:1px solid var(--line);padding:1.25rem 0}.process li>span{font-size:1.5rem;color:var(--muted);font-weight:800;letter-spacing:-.04em}.process li p{margin:.4rem 0 0}
+.faq{background:var(--white)}.faq details{border-bottom:1px solid var(--line);max-width:980px}.faq details:first-of-type{margin-top:2rem;border-top:1px solid var(--line)}.faq summary{padding:1rem 0;cursor:pointer;font-weight:800}.faq details p{margin:0 0 1.2rem;max-width:760px}
+.enquiry{background:var(--ink);color:var(--white);display:grid;grid-template-columns:1fr .85fr;gap:clamp(1.5rem,5vw,5rem);align-items:start}.enquiryBox{border:1px solid var(--muted);padding:1.5rem;min-width:0}.enquiry .source{color:var(--silver)}.email{font-size:.9rem;overflow-wrap:anywhere}.notice{font-size:.9rem;padding-top:2rem;padding-bottom:2rem}
+@media(max-width:900px){.hero,.market,.fit,.enquiry{grid-template-columns:1fr}.heroVisual{min-height:300px}.offerGrid{grid-template-columns:1fr}.hero{min-height:auto}}
+@media(max-width:480px){.heroCopy{padding:2rem 1.25rem}.hero h1{font-size:clamp(2.6rem,11vw,3.8rem)}.stats{grid-template-columns:1fr}.actions>*{width:100%}.process li{grid-template-columns:42px 1fr}.enquiryBox{padding:1rem}}
+@media(prefers-reduced-motion:reduce){.page *{scroll-behavior:auto}}

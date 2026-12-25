@@ -43,6 +43,8 @@ export function InternationalPlatform({locale}:{locale:Locale}){
   </section>
   <AsiaHosting locale={locale}/>
   <AcademyPartnershipLink locale={locale}/>
+  {locale==="en"&&<section className="section-pad" aria-labelledby="field-insight-link"><div className={styles.visitInner}><p className="section-index">RBA FIELD INSIGHT</p><h2 id="field-insight-link">Exploring Japan with a sports product?</h2><p>Independent, coach-led market readiness research for overseas sports technology and youth development organisations. Request a scoped business quotation before committing to a launch.</p><a className="button button-dark" href="/international/field-insight">Explore market research services <ArrowRight size={18}/></a></div></section>}
+
   <div className="section-pad"><ProgrammeBrandChooser locale={locale} compact/></div>
   <section className={`section-pad ${styles.visitBand}`} aria-labelledby="japan-experience-hub">
     <div className={styles.visitInner}>
