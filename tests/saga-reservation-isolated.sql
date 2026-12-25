@@ -59,3 +59,6 @@ rollback;
 begin;
 \ir rizehope-conditional-deposit-isolated.sql
 rollback;
+
+-- Independent individual-ledger test, using the same disposable CI service.
+\ir rizehope-individual-isolated.sql
