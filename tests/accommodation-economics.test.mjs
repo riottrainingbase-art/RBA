@@ -1,0 +1,8 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {calculateAccommodation,estimateGuestBudget} from '../lib/accommodation-economics.ts';
+const base={people:45,nights:2,supplierPerNight:3000,customerPerNight:4500,travelCompanyFeePerNight:300,contractedRbaRewardPerNight:0,staffCost:0,contingency:0,otherCosts:0,seller:'travel-company',legalApproved:false,contractApproved:false,quoteConfirmed:false,safetyApproved:false,representativeApproved:false};
+test('90 person-nights: third-party turnover is not RBA revenue',()=>{const r=calculateAccommodation(base);assert.equal(r.grossCustomerBudget,405000);assert.equal(r.supplierCost,270000);assert.equal(r.illustrativeSpread,108000);assert.equal(r.proposedRbaRevenue,0);assert.equal(r.chargeEnabled,false);assert.equal(r.gateReady,false);});
+test('contract reward forecast and real expenses',()=>{const r=calculateAccommodation({...base,contractedRbaRewardPerNight:1200,staffCost:30000,contingency:10000});assert.equal(r.proposedRbaRevenue,108000);assert.equal(r.projectedRbaProfit,68000);assert.equal(r.gateReady,false);});
+test('all gates still cannot enable booking/payment',()=>{const r=calculateAccommodation({...base,legalApproved:true,contractApproved:true,quoteConfirmed:true,safetyApproved:true,representativeApproved:true});assert.equal(r.chargeEnabled,false);assert.equal(r.bookingEnabled,false);});
+test('negative net and input validation',()=>{assert.equal(calculateAccommodation({...base,staffCost:1}).gateReady,false);assert.throws(()=>calculateAccommodation({...base,people:-1}));assert.equal(estimateGuestBudget(30,2,4500).total,270000);assert.equal(estimateGuestBudget(1,0,4500),null);});
