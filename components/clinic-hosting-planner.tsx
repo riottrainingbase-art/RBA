@@ -13,7 +13,7 @@ const copy = {
   cta:"無料で開催について相談する", chosen:"ご希望の形式（フォームにもご記入ください）", nocharge:"相談・初回見積無料。フォーム送信だけでは契約・予約・決済は成立しません。",
   budget:"主催者向け開催収支シミュレーター", budgetIntro:"想定する参加費・人数・費用を入力して、開催の収支を検討できます。RBAの見積や利益とは別です。入力例は仮の数字で、実際の料金ではありません。",
   fields:["参加人数","1人の参加費（円）","RBA指導・運営費（円）","交通・宿泊費（円）","会場費（円）","保険・決済・その他費用（円）"], labels:["参加費収入","想定総費用","主催者の収支差額","損益分岐人数"], people:"名", unknown:"算定不可", note:"税・返金・追加費用も必要に応じて含めてください。収支や開催の成立は保証しません。",
-  next:"開催確定・お支払いについて", terms:["相談段階ではお支払い不要。","見積・日程・会場・役割分担・安全管理・取消条件を書面で確認します。","契約後、原則50%の前金を個別に案内します。既存の企画・契約の支払条件はそれぞれの案内に従います。","交通・宿泊等は適切な提供者との直接契約・直接支払いを原則とし、同じ費用は重複請求しません。"],
+  next:"開催確定・お支払いについて", terms:["相談段階ではお支払い不要。","見積・日程・会場・役割分担・安全管理・取消条件を書面で確認します。","契約後、原則として全額を一括前金で個別に案内します。既存の企画・契約の支払条件はそれぞれの案内に従います。","交通・宿泊等は適切な提供者との直接契約・直接支払いを原則とし、同じ費用は重複請求しません。"],
  },
  en: {
   title:"Choose the kind of clinic you want to host", intro:"For clubs, schools, local organisations and coaches. You can enquire before fixing a venue, date or player count.",
@@ -21,7 +21,7 @@ const copy = {
   cta:"Start a free hosting enquiry",chosen:"Preferred format (please also enter it in the form)",nocharge:"Enquiries and initial quotes are free. Submission does not create a contract, booking or payment.",
   budget:"Host budget calculator",budgetIntro:"Enter your expected fees, player count and expenses. This estimates the host’s budget, not RBA’s quote or profit. The starting figures are examples only.",
   fields:["Players","Fee per player (JPY)","RBA coaching / operation (JPY)","Travel and lodging (JPY)","Venue (JPY)","Insurance, processing and other costs (JPY)"],labels:["Participant revenue","Estimated total cost","Host budget difference","Break-even attendance"],people:" players",unknown:"Not available",note:"Include applicable taxes, refunds and additional costs. Neither profit nor event confirmation is guaranteed.",
-  next:"Confirmation and payment",terms:["No payment is needed for an enquiry.","Scope, date, court, responsibilities, safety and cancellation terms are agreed in writing.","After agreement, an individual 50% deposit is normally requested; existing programme or contract terms take precedence.","Travel and accommodation are normally contracted and paid directly with appropriate providers. No duplicate charges."],
+  next:"Confirmation and payment",terms:["No payment is needed for an enquiry.","Scope, date, court, responsibilities, safety and cancellation terms are agreed in writing.","After agreement, the full amount is normally requested as a single advance payment; existing programme or contract terms take precedence.","Travel and accommodation are normally contracted and paid directly with appropriate providers. No duplicate charges."],
  },
  "zh-tw": {
   title:"依需求選擇舉辦方式",intro:"適合球隊、學校、地方團體與教練。場地、日期、人數未定也可以先諮詢。",
@@ -29,7 +29,7 @@ const copy = {
   cta:"免費洽詢舉辦方式",chosen:"希望舉辦方式（請於表單中填寫）",nocharge:"諮詢與初次報價免費。送出表單不代表簽約、預約或付款。",
   budget:"主辦方收支試算",budgetIntro:"輸入預計人數、參加費與支出。此為主辦方試算，非RBA報價或利潤。預設金額僅供示範。",
   fields:["參加人數","每人參加費（日圓）","RBA指導與營運費（日圓）","交通住宿（日圓）","場地（日圓）","保險、付款手續費及其他費用（日圓）"],labels:["參加費收入","預估總成本","主辦方收支差額","損益平衡人數"],people:"人",unknown:"無法計算",note:"請依情況計入稅金、退款及額外費用。無法保證收益或活動成立。",
-  next:"確認活動與付款",terms:["諮詢階段不需付款。","活動內容、日期、場地、分工、安全及取消條件以書面確認。","正式合意後原則上個別通知支付50%訂金；既有活動及合約依原付款條件辦理。","交通住宿原則由適當業者直接簽約付款，不重複收費。"],
+  next:"確認活動與付款",terms:["諮詢階段不需付款。","活動內容、日期、場地、分工、安全及取消條件以書面確認。","正式合意後原則上個別通知一次性全額預付；既有活動及合約依原付款條件辦理。","交通住宿原則由適當業者直接簽約付款，不重複收費。"],
  },
  ko: {
   title:"개최하고 싶은 방식부터 선택하세요",intro:"팀, 학교, 지역 단체, 지도자를 위한 안내입니다. 장소·일정·인원이 미정이어도 상담할 수 있습니다.",
@@ -37,7 +37,7 @@ const copy = {
   cta:"무료 개최 상담 시작",chosen:"희망 개최 방식 (양식에도 입력해 주세요)",nocharge:"상담과 최초 견적은 무료입니다. 양식 제출만으로 계약·예약·결제가 확정되지 않습니다.",
   budget:"주최자 수지 계산기",budgetIntro:"예상 인원, 참가비와 비용을 입력하세요. 주최자 예산이며 RBA 견적이나 이익이 아닙니다. 초기 숫자는 예시입니다.",
   fields:["참가 인원","1인 참가비(엔)","RBA 지도·운영비(엔)","교통·숙박비(엔)","장소 이용료(엔)","보험·결제·기타 비용(엔)"],labels:["참가비 수입","예상 총비용","주최자 수지 차액","손익분기 인원"],people:"명",unknown:"계산 불가",note:"해당 세금, 환불 및 추가 비용을 포함하세요. 수익이나 개최 확정을 보장하지 않습니다.",
-  next:"개최 확정 및 결제",terms:["상담 단계에서 결제할 필요가 없습니다.","내용, 일정, 장소, 역할, 안전 및 취소 조건을 서면으로 확인합니다.","계약 후 원칙적으로 50% 선금을 개별 안내하며 기존 프로그램·계약의 결제 조건을 유지합니다.","교통·숙박은 적절한 공급자와 직접 계약·결제하는 것을 원칙으로 하며 중복 청구하지 않습니다."],
+  next:"개최 확정 및 결제",terms:["상담 단계에서 결제할 필요가 없습니다.","내용, 일정, 장소, 역할, 안전 및 취소 조건을 서면으로 확인합니다.","계약 후 원칙적으로 전액을 일시 선금으로 개별 안내하며 기존 프로그램·계약의 결제 조건을 유지합니다.","교통·숙박은 적절한 공급자와 직접 계약·결제하는 것을 원칙으로 하며 중복 청구하지 않습니다."],
  },
 } as const;
 

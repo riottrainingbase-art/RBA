@@ -39,6 +39,26 @@ test("registry RTB plan ids and amounts stay aligned with the RTB catalog", () =
   }
 });
 
+// RTB S&C annual-prepay links and the formalised ATHLETE ASSESSMENT link,
+// created 2026-12-25 under the representative-approved proposals P-A / P-B
+// (LINKS.md 2026-12-25 section). API-verified at creation.
+test("registry carries the RTB S&C annual links and the ATHLETE ASSESSMENT link", () => {
+  const lib = read("lib/monthly-payment-links.ts");
+  for (const url of [
+    "https://buy.stripe.com/7sYbJ3dCD4ficr3gIT7ER0g", // S&C 月2回 年払い ¥77,000
+    "https://buy.stripe.com/8x228t1TV5jmfDfgIT7ER0h", // S&C 月4回 年払い ¥132,000
+    "https://buy.stripe.com/00wdRbcyz9zCcr350b7ER0i", // S&C 月8回 年払い ¥242,000
+    "https://buy.stripe.com/fZu5kF6ab7rucr3gIT7ER0j", // ATHLETE ASSESSMENT ¥6,600
+  ]) assert.match(lib, new RegExp(url.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
+  for (const id of [
+    "plink_1UqLf8RXDnnSs6XNiWmpKc3G", "price_1UqLevRXDnnSs6XNHm0xoHpf",
+    "plink_1UqLf9RXDnnSs6XNGWtJYUX8", "price_1UqLezRXDnnSs6XNSea5W7X1",
+    "plink_1UqLfBRXDnnSs6XNdW1XcqHP", "price_1UqLf0RXDnnSs6XNFQ4cAV32",
+    "plink_1UqLfLRXDnnSs6XNwTVTk6QS", "price_1UqLfKRXDnnSs6XNeQMlsifE",
+  ]) assert.ok(lib.includes(id), id);
+  for (const amount of [77000, 132000, 242000, 6600]) assert.ok(lib.includes(`amount: ${amount}`), `amount ${amount}`);
+});
+
 test("registry U12 amount matches the programme SSOT monthly fee", () => {
   const ssot = read("lib/programme-ssot.ts");
   assert.match(ssot, /"sendai-u12-school"[\s\S]*?monthly: 8900/);

@@ -19,6 +19,16 @@ export const registrationTranslations={
     ["岩手縣宮古市籃球訓練營","1月23日｜小五至國三，每場限25人，單場（3,850日圓）或全日（11,550日圓），二選一，均含稅。日文報名頁。"],
     ["이와테현 미야코 농구 클리닉","1월 23일｜초5~중3, 회차당 25명. 한 회차(3,850엔) 또는 종일(11,550엔) 중 택일. 세금 포함. 일본어 신청 페이지."]
   ],
+  "shinshun-sc-2027": [
+    ["Sendai New Year S&C clinic","2–3 January | RTB, Sendai. U12/U15, 15 players per session. ¥3,850 per session or ¥7,700 for both days (tax included). Registration in Japanese."],
+    ["仙台新春S&C籃球訓練營","1月2、3日｜RTB（仙台）。U12／U15，每場15人。單場3,850日圓／兩日7,700日圓（均含稅）。日文報名頁。"],
+    ["센다이 신춘 S&C 클리닉","1월 2·3일 | RTB(센다이). U12/U15, 회차당 15명. 1회 3,850엔 / 양일 7,700엔(세금 포함). 일본어 신청 페이지."]
+  ],
+  "sendai-2days-2027": [
+    ["Sendai Winter 2DAYS clinic","30–31 January | Sendai city (venue being arranged). U12/U15, 30 players per session. Free interest registration. Registration in Japanese."],
+    ["仙台冬季2DAYS籃球訓練營","1月30、31日｜仙台市內（場地安排中）。U12／U15，每場30人。免費參加意願登記。日文報名頁。"],
+    ["센다이 겨울 2DAYS 클리닉","1월 30·31일 | 센다이 시내(장소 조정 중). U12/U15, 회차당 30명. 무료 참가 희망 등록. 일본어 신청 페이지."]
+  ],
   "nago": [
     [
       "Nago, Okinawa development clinic",
@@ -158,6 +168,11 @@ export const registrationTranslations={
       "고베·괌 남자 U14 국제 교류",
       "1월 6~8일 예정(1월 9일 경기 없음) | 개최 조건 확인 및 무료 참가 의향 등록."
     ]
+  ],
+  "kanzaki-cup": [
+    ["RBA × HBC Kanzaki International Youth Cup 2027 (provisional name)","27–28 March | Kanzaki Junior High School gym, Chiba. U12/U13 team entry, ¥66,000 (tax included), single advance payment on confirmation. Registration in Japanese."],
+    ["RBA × HBC 神崎國際青少年盃 2027（暫稱）","3月27、28日｜千葉縣神崎中學校體育館。U12／U13 球隊參加，66,000日圓（含稅），確認後一次性預付。日文報名頁。"],
+    ["RBA × HBC 간자키 인터내셔널 유스컵 2027(가칭)","3월 27·28일 | 지바현 간자키 중학교 체육관. U12/U13 팀 참가, 66,000엔(세금 포함), 확정 시 전액 선불. 일본어 신청 페이지."]
   ],
   "fukuoka-u13": [
     [
@@ -363,6 +378,8 @@ export const malayRegistrationTranslations={
     "11–13 Disember | Sahkan pendaftaran rasmi dengan penganjur tempatan SPARTANS."
   ],
   "miyako-jan23": ["Klinik bola keranjang Miyako, Iwate","23 Januari | Tahun 5 hingga Tingkatan 3. 25 pemain setiap sesi. Pilih satu sesi (¥3,850) atau sehari penuh (¥11,550). Harga termasuk cukai. Pendaftaran dalam bahasa Jepun."],
+  "shinshun-sc-2027": ["Klinik S&C Tahun Baru Sendai","2–3 Januari | RTB, Sendai. U12/U15, 15 pemain setiap sesi. ¥3,850 setiap sesi atau ¥7,700 untuk dua hari (termasuk cukai). Pendaftaran dalam bahasa Jepun."],
+  "sendai-2days-2027": ["Klinik 2DAYS Musim Sejuk Sendai","30–31 Januari | Bandar Sendai (venue sedang disusun). U12/U15, 30 pemain setiap sesi. Pendaftaran minat percuma. Pendaftaran dalam bahasa Jepun."],
   "nago": [
     "Klinik pembangunan Nago, Okinawa",
     "21 Disember, 18:00–20:30 | Tahun 4 sekolah rendah hingga tahun 3 sekolah menengah rendah; ¥3,850 setiap pemain (termasuk cukai)."
@@ -402,6 +419,10 @@ export const malayRegistrationTranslations={
   "kobe": [
     "Pertukaran U14 lelaki Kobe–Guam",
     "6–8 Januari dicadangkan (tiada perlawanan pada 9 Januari) | Sahkan syarat acara; pendaftaran minat percuma."
+  ],
+  "kanzaki-cup": [
+    "RBA × HBC Kanzaki International Youth Cup 2027 (nama sementara)",
+    "27–28 Mac | Gimnasium Sekolah Menengah Kanzaki, Chiba. Penyertaan pasukan U12/U13, ¥66,000 (termasuk cukai), bayaran pendahuluan sekali gus semasa pengesahan. Pendaftaran dalam bahasa Jepun."
   ],
   "fukuoka-u13": [
     "Pertukaran U13 Jepun–Filipina, Fukuoka",
