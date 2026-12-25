@@ -165,3 +165,76 @@ export const schoolPaymentLinks: readonly SchoolPaymentLink[] = [
   schoolEnrollmentFeePaymentLink,
   schoolEnrollmentFeeTrialOffsetPaymentLink,
 ];
+
+/**
+ * RTB 少人数S&C 年払い＋ATHLETE ASSESSMENT の決済リンク正本（2026-12-25 追加）。
+ *
+ * 経緯:
+ * - 少人数S&Cの年払い（月額×10＝2か月分無料）は、2026-12-25に代表が承認した
+ *   提案P-Aとして新規作成した。BASE／PERFORMANCE年払い（2026-12-21作成）と同じ型で、
+ *   既存の月額プラン商品に年額Priceを追加し、リンク側metadataに
+ *   purpose=rtb_sc_*_annual を付けた。作成後にStripe APIで読み戻し検証済み
+ *   （active=true／金額・年次課金・税込・metadata）。
+ * - ATHLETE ASSESSMENT ¥6,600 は、2026-12-25に代表が承認した提案P-Bで正式化した
+ *   単発ライン（「体験＋MOVE CHECKへ一本化」案は採らず、正式価格として残した）。
+ *   料金ページ（app/ja/rtb/offers.ts）でも正式価格（status:"existing"）として表示する。
+ * - 掲載方針: 年払い3本はBASE／PERFORMANCE年払いと同様に個別案内用とし、
+ *   公開ページの申込ボタンには載せない（月額の申込は verifiedRtbCheckout の
+ *   実照合を通った場合のみ表示する fail-closed 設計を維持する）。
+ *   ATHLETE ASSESSMENT は予約・相談のうえ、案内時に本レジストリのURLを渡す。
+ */
+export type RtbAnnualPaymentLink = MonthlyPaymentLink & { cadence: "year" };
+
+/** RTB 少人数S&C 月2回 年払い ¥77,000（月額×10・2か月分無料）。2026-12-25作成。 */
+export const rtbSc2AnnualPaymentLink: RtbAnnualPaymentLink = {
+  id: "athlete-2-annual",
+  name: "少人数S&C 月2回 年払い",
+  amount: 77000,
+  cadence: "year",
+  paymentLinkId: "plink_1UqLf8RXDnnSs6XNiWmpKc3G",
+  priceId: "price_1UqLevRXDnnSs6XNHm0xoHpf",
+  productId: "prod_rtb_athlete_2_20261201",
+  url: "https://buy.stripe.com/7sYbJ3dCD4ficr3gIT7ER0g",
+};
+
+/** RTB 少人数S&C 月4回 年払い ¥132,000（月額×10・2か月分無料）。2026-12-25作成。 */
+export const rtbSc4AnnualPaymentLink: RtbAnnualPaymentLink = {
+  id: "athlete-4-annual",
+  name: "少人数S&C 月4回 年払い",
+  amount: 132000,
+  cadence: "year",
+  paymentLinkId: "plink_1UqLf9RXDnnSs6XNGWtJYUX8",
+  priceId: "price_1UqLezRXDnnSs6XNSea5W7X1",
+  productId: "prod_rtb_athlete_4_20261201",
+  url: "https://buy.stripe.com/8x228t1TV5jmfDfgIT7ER0h",
+};
+
+/** RTB 少人数S&C 月8回 年払い ¥242,000（月額×10・2か月分無料）。2026-12-25作成。 */
+export const rtbSc8AnnualPaymentLink: RtbAnnualPaymentLink = {
+  id: "athlete-8-annual",
+  name: "少人数S&C 月8回 年払い",
+  amount: 242000,
+  cadence: "year",
+  paymentLinkId: "plink_1UqLfBRXDnnSs6XNdW1XcqHP",
+  priceId: "price_1UqLf0RXDnnSs6XNFQ4cAV32",
+  productId: "prod_rtb_athlete_8_20261201",
+  url: "https://buy.stripe.com/00wdRbcyz9zCcr350b7ER0i",
+};
+
+export const rtbScAnnualPaymentLinks: readonly RtbAnnualPaymentLink[] = [
+  rtbSc2AnnualPaymentLink,
+  rtbSc4AnnualPaymentLink,
+  rtbSc8AnnualPaymentLink,
+];
+
+/** RTB ATHLETE ASSESSMENT ¥6,600（一回払い）。2026-12-25に正式化（提案P-B）して作成。 */
+export const rtbAthleteAssessmentPaymentLink: SchoolPaymentLink = {
+  id: "athlete-assessment",
+  name: "RTB ATHLETE ASSESSMENT",
+  amount: 6600,
+  cadence: "once",
+  paymentLinkId: "plink_1UqLfLRXDnnSs6XNwTVTk6QS",
+  priceId: "price_1UqLfKRXDnnSs6XNeQMlsifE",
+  productId: "prod_Vs5rU0fHm230l8",
+  url: "https://buy.stripe.com/fZu5kF6ab7rucr3gIT7ER0j",
+};
