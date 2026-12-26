@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { SimplifiedChineseHub } from "@/components/simplified-chinese-hub";
 import { AsiaHostingCn } from "@/components/asia-hosting-cn";
+import { HostingManualCn } from "@/components/hosting-manual";
 
 export const metadata: Metadata = {
   title: { absolute: "RBA 赴日篮球交流｜接待条件、费用与行情（简体中文） | Riot Basketball Academy" },
@@ -32,6 +33,7 @@ export default function Page() {
   return (
     <SimplifiedChineseHub>
       <AsiaHostingCn />
+      <HostingManualCn />
     </SimplifiedChineseHub>
   );
 }

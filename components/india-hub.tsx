@@ -25,6 +25,8 @@ const languages = [
   ["Монгол", "/mn/international", "mn"],
 ] as const;
 const teamForm = "https://form.jotform.com/263084520901047";
+const enquiryForm = "https://form.typeform.com/to/n2R1ELcV";
+const manualPdf = "/files/rba-hosting-manual-en.pdf";
 const wa = "https://wa.me/818032483703?text=" + encodeURIComponent("Hello, I would like to ask about RBA's Japan basketball exchange for a team from India. Our organisation, age group, preferred dates and purpose are:");
 
 export function IndiaHub({ children }: { children: React.ReactNode }) {
@@ -82,6 +84,25 @@ export function IndiaHub({ children }: { children: React.ReactNode }) {
           </div>
         </section>
         <div id="india-conditions" className={styles.layer}>{children}</div>
+        <section className={styles.indiaBand} aria-label="Hosting manual and quick enquiry">
+          <div className={styles.indiaInner}>
+            <p className={styles.kicker}>BEFORE YOU ENQUIRE</p>
+            <h2>See how a visit works — then ask in two minutes</h2>
+            <p className={styles.indiaLead}>The hosting manual walks through what RBA arranges for visiting teams, the steps from first enquiry to arrival, what your side prepares, and how payment and cancellations work. If the shape fits, the quick enquiry form is the fastest way to start — a few fields, no commitment.</p>
+            <div className={styles.indiaGrid}>
+              <article>
+                <h3>Hosting manual (PDF)</h3>
+                <p>How a visit to Japan works: RBA&apos;s hosting coverage, the enquiry-to-arrival flow, a sample day, the division of roles, arrival guidance, payment and refund terms, and FAQs.</p>
+                <p><a href={manualPdf} target="_blank" rel="noopener noreferrer">Hosting manual — how a visit to Japan works (PDF) ↗</a></p>
+              </article>
+              <article>
+                <h3>Quick enquiry form</h3>
+                <p>Tell us your organisation, country, group size, age group and preferred dates. RBA replies by email and, once the shape is clear, issues a written quotation — nothing is charged at this stage.</p>
+                <p><a href={enquiryForm} target="_blank" rel="noopener noreferrer">Start a quick enquiry ↗</a></p>
+              </article>
+            </div>
+          </div>
+        </section>
         <aside className={styles.notice}>
           <strong>About this page</strong>
           <p>This page is the India page of RBA&apos;s international hosting hub. The full RBA website is published in English, Japanese, Traditional Chinese and Korean, with hub pages in Simplified Chinese and Mongolian; the hosting conditions, fees and refund standards on this page are identical in every language. The formal terms of any programme are set by the written quotation both sides confirm.</p>
