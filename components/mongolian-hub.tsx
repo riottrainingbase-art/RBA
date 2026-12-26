@@ -22,7 +22,7 @@ const languages = [
 const teamForm = "https://form.jotform.com/263084520901047";
 const wa = "https://wa.me/818032483703?text=" + encodeURIComponent("Сайн байна уу, RBA-ийн Япон дахь сагсан бөмбөгийн солилцооны талаар асуух зүйл байна. Байгууллага, насны ангилал, хүссэн огноо, зорилгоо бичье:");
 
-export function MongolianHub({ children }: { children: React.ReactNode }) {
+export function MongolianHub({ children, bare = false }: { children: React.ReactNode; bare?: boolean }) {
   return (
     <div lang="mn" className={styles.shell}>
       <DocumentLanguage language="mn" />
@@ -45,6 +45,7 @@ export function MongolianHub({ children }: { children: React.ReactNode }) {
         ))}
       </nav>
       <main id="mn-main">
+        {bare ? <div className={styles.layer}>{children}</div> : (<>
         <section className={styles.hero}>
           <div>
             <p className={styles.kicker}>RBA INTERNATIONAL · Япон × Ази</p>
@@ -53,7 +54,6 @@ export function MongolianHub({ children }: { children: React.ReactNode }) {
             <a className={styles.action} href={teamForm} target="_blank" rel="noopener noreferrer">Багийн санал хүсэх (үнэгүй зөвлөгөө)<span aria-hidden="true">↗</span></a>
             <a className={styles.actionGhost} href="#mn-conditions">Эхлээд дэлгэрэнгүй нөхцөл, төлбөрийг харах ↓</a>
           </div>
-          <Image className={styles.heroImage} src="/rba-court-hero.png" alt="Японы дотор сагсан бөмбөгийн талбай" width={832} height={468} sizes="(max-width: 800px) 100vw, 45vw" />
         </section>
         <div id="mn-conditions" className={styles.layer}>{children}</div>
         <aside className={styles.notice}>
@@ -61,6 +61,7 @@ export function MongolianHub({ children }: { children: React.ReactNode }) {
           <p>Энэ хуудас нь RBA-ийн олон улсын хүлээн авалтын төвийн монгол хувилбар юм. RBA-ийн албан ёсны вэбсайтын бүрэн агуулга одоогоор англи, япон, уламжлалт хятад, солонгос болон хялбаршуулсан хятад хэлээр гардаг; энэ хуудасны хүлээн авах нөхцөл, төлбөр, буцаан олголтын стандарт нь хэл бүрд ижил бөгөөд ялгаатай биш. Аливаа хөтөлбөрийн албан ёсны нөхцөл нь хоёр тал баталгаажуулсан бичгэн үнийн саналаар тодорхойлогдоно.</p>
           <a href="/international">Олон улсын төв (англи) →</a>
         </aside>
+        </>)}
       </main>
       <footer className={styles.footer}>
         <div>

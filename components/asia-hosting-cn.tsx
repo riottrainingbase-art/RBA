@@ -112,6 +112,8 @@ const cnCopy: Copy = {
   ],
   campCta: "联系RBA，获取优先通知",
   campHref: campNoticeWa,
+  reportCta: "看纪实：冲绳训练营 2026",
+  reportHref: "/zh-cn/international/okinawa-camp-2026",
   ctaTitle: "带着球队，来日本",
   ctaBody: "先从球队策划咨询表单开始；若目的地是RIZEHOPE JAPAN 2027，请使用海外申请表单。可使用简体中文、英文、日文与韩文咨询。",
   ctaTeam: "申请球队策划",

@@ -30,6 +30,7 @@ export type Copy = {
   faqKicker: string; faqTitle: string; faq: [string, string][];
   campKicker?: string; campTitle?: string; campLead?: string; campFaq?: [string, string][];
   campCta?: string; campHref?: string;
+  reportCta?: string; reportHref?: string;
   ctaTitle: string; ctaBody: string; ctaTeam: string; ctaEvent: string;
 };
 
@@ -134,6 +135,8 @@ const copy: Record<Locale, Copy> = {
     ],
     campCta: "Contact RBA for early notice",
     campHref: "#international-contact",
+    reportCta: "Read the camp report: Okinawa 2026",
+    reportHref: "/international/okinawa-camp-2026",
     ctaTitle: "Bring your team to Japan",
     ctaBody: "Start with the team proposal form, or use the overseas application form if RIZEHOPE JAPAN 2027 is your window. Enquiries in English, Japanese, Traditional Chinese and Korean.",
     ctaTeam: "Request a team proposal",
@@ -326,6 +329,8 @@ const copy: Record<Locale, Copy> = {
     ],
     campCta: "聯絡RBA，取得優先通知",
     campHref: "#international-contact",
+    reportCta: "看紀實：沖繩訓練營 2026",
+    reportHref: "/zh-tw/international/okinawa-camp-2026",
     ctaTitle: "帶著球隊，來日本",
     ctaBody: "先從球隊企劃洽詢表單開始；若目的地是RIZEHOPE JAPAN 2027，請使用海外申請表單。可使用繁體中文、英文、日文與韓文洽詢。",
     ctaTeam: "申請球隊企劃",
@@ -548,6 +553,11 @@ export function AsiaHostingView({ c }: { c: Copy }) {
               {c.campCta && c.campHref && (
                 <div className={styles.ctaRow}>
                   <a className={styles.ctaGhost} href={c.campHref} {...(ext(c.campHref) ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{c.campCta}<ArrowRight size={17} /></a>
+                </div>
+              )}
+              {c.reportCta && c.reportHref && (
+                <div className={styles.ctaRow}>
+                  <a className={styles.ctaGhost} href={c.reportHref}>{c.reportCta}<ArrowRight size={17} /></a>
                 </div>
               )}
             </>

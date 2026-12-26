@@ -12,6 +12,12 @@ export function United2027Hub({locale}:{locale:Locale}){
    <p className="mt-4 max-w-3xl leading-8">大会ごとに個人で参加できる育成・国際交流チーム。全員の学びと出場機会を大切にし、保護者と一緒に次の大会を選びます。</p>
    <nav aria-label="UNITED 2027の案内" className="mt-6 flex flex-wrap gap-3"><a href="/ja/united/apply" className="rounded bg-[#2454D8] px-4 py-3 font-bold text-white">参加したい大会を選ぶ</a><a href="#united-tournaments" className="rounded border border-[#2454D8] px-4 py-3 font-bold">大会・日程</a><a href="#united-players" className="rounded border border-[#2454D8] px-4 py-3 font-bold">選手紹介・登録</a><a href="#united-fees" className="rounded border border-[#2454D8] px-4 py-3 font-bold">見積・前金・残金</a></nav>
    <p className="mt-5 border-l-4 border-[#2454D8] bg-white p-4 text-sm leading-7"><strong>2026年12月15日現在の計画。</strong> 時刻・組合せは仮案であり、開催・選出・参加枠の確約ではありません。現地時刻で表示。最新の正式案内を優先します。無料希望登録には支払いは不要です。</p>
+   <article className="mt-6 rounded-xl bg-[#111211] p-5 text-white sm:p-6">
+    <p className="text-xs font-bold tracking-widest text-[#B39A62]">RBA STORIES / CHEMNITZ</p>
+    <h3 className="mt-2 text-xl font-black sm:text-2xl">ケムニッツから日本へ。そして日本から、ケムニッツへ。</h3>
+    <p className="mt-2 text-sm leading-7">2026年10月、ドイツ・ケムニッツのユース選手たちが来日した。橋渡しをしたのは、ケムニッツ出身のLoiblコーチ。2027年6月、今度はRBA UNITEDがケムニッツへ向かう。その物語と、第5回Noah-Berge-Cupの大会概要をまとめました。</p>
+    <a href="/ja/stories/chemnitz" className="mt-4 inline-block rounded bg-[#2454D8] px-4 py-3 font-bold text-white">ケムニッツの物語を読む →</a>
+   </article>
    <section id="united-tournaments" className="mt-10 scroll-mt-24">
     <h3 className="text-2xl font-black">2027年 大会・交流スケジュール</h3>
     <div className="mt-4 grid gap-4 md:grid-cols-2">
@@ -91,6 +97,10 @@ const overseasCopy={
   homeCourtTitle:"MY HOME COURT",
   homeCourtBody:"Even if you have not chosen an event yet, a free MY HOME COURT RBA ID lets you follow activity updates and development records. Existing members can simply log in — no re-registration is needed. An ID is separate from event applications and is not required to participate.",
   homeCourtLink:"Free RBA ID registration & login",
+  storyTitle:"From Chemnitz to Japan — and back again.",
+  storyBody:"In October 2026, youth players from Chemnitz came to Japan, bridged by coach Torsten Loibl. In June 2027, UNITED travels the other way. Read the story and the 5th Noah-Berge-Cup facts.",
+  storyLink:"Read the Chemnitz story",
+  storyHref:"/stories/chemnitz",
   stepsTitle:"How participation works",
   steps:[
    ["Choose an event","Check the dates, age group and participation conditions."],
@@ -119,6 +129,10 @@ const overseasCopy={
   homeCourtTitle:"MY HOME COURT",
   homeCourtBody:"尚未決定賽事的球員，也可透過MY HOME COURT的免費RBA ID查看活動資訊與培育紀錄。既有會員直接登入即可，無須重新登記。ID登記與賽事報名各自獨立，並非參加的必要條件。",
   homeCourtLink:"免費RBA ID登記・登入",
+  storyTitle:"從開姆尼茨到日本，再從日本到開姆尼茨。",
+  storyBody:"2026年10月，開姆尼茨的青少年球員在Loibl教練的牽線下來到日本。2027年6月，換UNITED前往開姆尼茨。歡迎閱讀這段故事與第五屆Noah-Berge-Cup的賽事概要。",
+  storyLink:"閱讀開姆尼茨的故事",
+  storyHref:"/zh-tw/stories/chemnitz",
   stepsTitle:"正式參加流程",
   steps:[
    ["選擇賽事","確認日程、年齡與參加條件。"],
@@ -147,6 +161,10 @@ const overseasCopy={
   homeCourtTitle:"MY HOME COURT",
   homeCourtBody:"대회가 정해지지 않은 경우에도 MY HOME COURT의 무료 RBA ID로 활동 정보와 육성 기록을 확인할 수 있습니다. 기존 회원은 로그인만 하면 되며 재등록은 필요 없습니다. ID 등록은 대회 신청과 별개이며 참가 필수 조건이 아닙니다.",
   homeCourtLink:"무료 RBA ID 등록·로그인",
+  storyTitle:"켐니츠에서 일본으로. 그리고 일본에서 켐니츠로.",
+  storyBody:"2026년 10월, 켐니츠의 유소년 선수들이 Loibl 코치의 다리로 일본에 왔습니다. 2027년 6월에는 UNITED가 켐니츠로 향합니다. 그 이야기와 제5회 Noah-Berge-Cup 개요를 정리했습니다.",
+  storyLink:"켐니츠 이야기 읽기",
+  storyHref:"/ko/stories/chemnitz",
   stepsTitle:"정식 참가까지의 흐름",
   steps:[
    ["대회 선택","일정, 연령, 참가 조건을 확인합니다."],
@@ -169,6 +187,12 @@ function United2027HubOverseas({locale}:{locale:OverseasLocale}){
    <p className="mt-4 max-w-3xl leading-8">{c.intro}</p>
    <nav aria-label="UNITED 2027" className="mt-6 flex flex-wrap gap-3"><a href="#united-tournaments" className="button button-orange">{c.navEvents}</a><a href="#united-players" className="button button-dark">{c.navPlayers}</a><a href="#united-fees" className="button" style={{borderColor:"#121110"}}>{c.navSteps}</a></nav>
    <p className="mt-6 border-l-4 border-[#B39A62] bg-white p-4 text-sm leading-7"><strong>{c.snapshotLead}</strong> {c.snapshot}</p>
+   <article className="mt-6 bg-[#121110] p-5 text-[#F5F2EA] sm:p-6">
+    <p className="text-xs font-bold tracking-widest text-[#B39A62]">RBA STORIES / CHEMNITZ</p>
+    <h3 className="mt-2 text-xl font-black sm:text-2xl">{c.storyTitle}</h3>
+    <p className="mt-2 text-sm leading-7">{c.storyBody}</p>
+    <a href={c.storyHref} className="button button-orange mt-4">{c.storyLink} →</a>
+   </article>
    <section id="united-tournaments" className="mt-12 scroll-mt-24">
     <h3 className="text-2xl font-black">{c.tournamentsTitle}</h3>
     <div className="mt-4 grid gap-4 md:grid-cols-2">

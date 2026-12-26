@@ -20,7 +20,7 @@ const languages = [
 const teamForm = "https://form.jotform.com/263084520901047";
 const wa = "https://wa.me/818032483703?text=" + encodeURIComponent("您好，我想咨询RBA赴日篮球交流项目。我的单位、年龄组别、希望日期与交流目的如下：");
 
-export function SimplifiedChineseHub({ children }: { children: React.ReactNode }) {
+export function SimplifiedChineseHub({ children, bare = false }: { children: React.ReactNode; bare?: boolean }) {
   return (
     <div lang="zh-Hans" className={styles.shell}>
       <DocumentLanguage language="zh-Hans" />
@@ -43,6 +43,7 @@ export function SimplifiedChineseHub({ children }: { children: React.ReactNode }
         ))}
       </nav>
       <main id="cn-main">
+        {bare ? <div className={styles.layer}>{children}</div> : (<>
         <section className={styles.hero}>
           <div>
             <p className={styles.kicker}>RBA INTERNATIONAL · 日本 × 亚洲</p>
@@ -51,7 +52,6 @@ export function SimplifiedChineseHub({ children }: { children: React.ReactNode }
             <a className={styles.action} href={teamForm} target="_blank" rel="noopener noreferrer">申请球队策划（免费咨询）<span aria-hidden="true">↗</span></a>
             <a className={styles.actionGhost} href="#cn-conditions">先看详细条件与费用 ↓</a>
           </div>
-          <Image className={styles.heroImage} src="/rba-court-hero.png" alt="日本室内篮球场" width={832} height={468} sizes="(max-width: 800px) 100vw, 45vw" />
         </section>
         <div id="cn-conditions" className={styles.layer}>{children}</div>
         <aside className={styles.notice}>
@@ -59,6 +59,7 @@ export function SimplifiedChineseHub({ children }: { children: React.ReactNode }
           <p>本页是RBA国际接待中心的简体中文版。RBA官方网站的完整内容目前提供英文、日文、繁体中文与韩文版；本页的接待条件、费用与退款标准与各语言版本完全一致，不因语言而不同。咨询可使用简体中文，我们以中文书面回复。任何项目的正式条件，以双方确认的书面报价为准。</p>
           <a href="/zh-tw/international">前往繁体中文国际中心 →</a>
         </aside>
+        </>)}
       </main>
       <footer className={styles.footer}>
         <div>
