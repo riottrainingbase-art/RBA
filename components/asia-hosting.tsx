@@ -28,6 +28,8 @@ export type Copy = {
   ratesKicker: string; ratesTitle: string; ratesLead: string; ratesHead: [string, string]; rates: [string, string][];
   ratesMarketTitle: string; ratesMarket: string; ratesNote: string;
   faqKicker: string; faqTitle: string; faq: [string, string][];
+  campKicker?: string; campTitle?: string; campLead?: string; campFaq?: [string, string][];
+  campCta?: string; campHref?: string;
   ctaTitle: string; ctaBody: string; ctaTeam: string; ctaEvent: string;
 };
 
@@ -122,6 +124,16 @@ const copy: Record<Locale, Copy> = {
       ["Does an enquiry reserve a place or trigger payment?", "No. Enquiries are free and non-binding. Written terms and your acceptance come before any payment."],
       ["What do you need from us to start?", "Your organisation, country, age group, approximate player and adult numbers, preferred dates and what you want the players to learn. Approximate is fine."],
     ],
+    campKicker: "OKINAWA SUMMER INTERNATIONAL CAMP 2027",
+    campTitle: "Okinawa Summer Camp 2027 — questions & answers",
+    campLead: "International players aged around 13–15 are welcome at the Okinawa Summer International Camp 2027 — with a team, or on your own. Registration is not open yet: watch this page for the announcement, or contact RBA now and we will notify you early, before registration opens.",
+    campFaq: [
+      ["Can I join as an individual international player?", "Yes — individual players from overseas are welcome."],
+      ["When will registration open?", "The 2027 Okinawa Summer Camp is still being planned; registration has not opened yet. Details will be announced here as soon as the dates are fixed."],
+      ["How much will it cost?", "The price is not set yet; it will be announced together with the dates."],
+    ],
+    campCta: "Contact RBA for early notice",
+    campHref: "#international-contact",
     ctaTitle: "Bring your team to Japan",
     ctaBody: "Start with the team proposal form, or use the overseas application form if RIZEHOPE JAPAN 2027 is your window. Enquiries in English, Japanese, Traditional Chinese and Korean.",
     ctaTeam: "Request a team proposal",
@@ -503,6 +515,23 @@ export function AsiaHostingView({ c }: { c: Copy }) {
               <details key={q}><summary>{q}</summary><p>{a}</p></details>
             ))}
           </div>
+          {c.campFaq && (
+            <>
+              <p className={styles.kicker} style={{ marginTop: 44 }}>{c.campKicker}</p>
+              <h2>{c.campTitle}</h2>
+              <p className={styles.lead}>{c.campLead}</p>
+              <div className={styles.faq}>
+                {c.campFaq.map(([q, a]) => (
+                  <details key={q}><summary>{q}</summary><p>{a}</p></details>
+                ))}
+              </div>
+              {c.campCta && c.campHref && (
+                <div className={styles.ctaRow}>
+                  <a className={styles.ctaGhost} href={c.campHref} {...(ext(c.campHref) ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{c.campCta}<ArrowRight size={17} /></a>
+                </div>
+              )}
+            </>
+          )}
           <h2 style={{ marginTop: 44 }}>{c.ctaTitle}</h2>
           <p className={styles.lead}>{c.ctaBody}</p>
           <div className={styles.ctaRow}>

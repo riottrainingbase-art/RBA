@@ -69,6 +69,7 @@ export default async function sitemap():Promise<MetadataRoute.Sitemap>{
     {path:"/international/rizehope-japan-2027",lastModified:"2026-11-30T00:00:00Z"},
     {path:"/zh-cn/international",lastModified:"2026-12-25T00:00:00Z"},
     {path:"/international/india",lastModified:"2026-12-26T00:00:00Z"},
+    {path:"/mn/international",lastModified:"2026-12-26T00:00:00Z"},
     {path:"/ms/d-hub",lastModified:"2026-12-14T00:00:00Z"},
     {path:"/ms/d-hub/coaches",lastModified:"2026-12-14T00:00:00Z"},
     {path:"/ms/d-hub/players",lastModified:"2026-12-14T00:00:00Z"},

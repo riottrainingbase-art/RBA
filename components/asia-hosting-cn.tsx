@@ -14,6 +14,7 @@ const rizehopeHref = "/international/rizehope-japan-2027";
 const kozakiHref = "/events/chiba-development-camp-2027";
 const fukuokaHref = "/ja/events/fukuoka-global-youth-cup-2027";
 const teamForm = "https://form.jotform.com/263084520901047";
+const campNoticeWa = "https://wa.me/818032483703?text=" + encodeURIComponent("您好，我想咨询2027年冲绳夏季国际训练营的个人参加，希望在报名开始前收到优先通知。");
 
 const cnCopy: Copy = {
   windowsKicker: "赴日接待 / 2027",
@@ -101,6 +102,16 @@ const cnCopy: Copy = {
     ["发出咨询就会保留名额或产生付款吗？", "不会。咨询免费且不具约束力。书面条件与您的接受，永远在付款之前。"],
     ["开始咨询需要提供什么？", "单位、国家、年龄组别、大致的球员与成人人数、希望日期，以及希望球员学到什么。大概的数字即可。"],
   ],
+  campKicker: "冲绳夏季国际训练营 2027",
+  campTitle: "冲绳夏季训练营 2027 · 常见问题",
+  campLead: "欢迎约13–15岁的海外球员参加冲绳夏季国际训练营2027——可以随队参加，也可以个人参加。报名尚未开始：请关注本页的公布，或现在就联系RBA，我们会在报名公开前优先通知您。",
+  campFaq: [
+    ["海外个人球员可以参加吗？", "可以。欢迎海外个人球员参加。"],
+    ["报名什么时候开始？", "2027年冲绳夏季训练营仍在筹备中，报名尚未开始。日期确定后，详情会第一时间在本页公布。"],
+    ["费用是多少？", "价格尚未确定，将与日期一同公布。"],
+  ],
+  campCta: "联系RBA，获取优先通知",
+  campHref: campNoticeWa,
   ctaTitle: "带着球队，来日本",
   ctaBody: "先从球队策划咨询表单开始；若目的地是RIZEHOPE JAPAN 2027，请使用海外申请表单。可使用简体中文、英文、日文与韩文咨询。",
   ctaTeam: "申请球队策划",

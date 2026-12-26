@@ -15,6 +15,7 @@ const languages = [
   ["繁體中文", "/zh-tw/international", "zh-Hant-TW"],
   ["한국어", "/ko/international", "ko"],
   ["简体中文", "/zh-cn/international", "zh-Hans"],
+  ["Монгол", "/mn/international", "mn"],
 ] as const;
 const teamForm = "https://form.jotform.com/263084520901047";
 const wa = "https://wa.me/818032483703?text=" + encodeURIComponent("您好，我想咨询RBA赴日篮球交流项目。我的单位、年龄组别、希望日期与交流目的如下：");

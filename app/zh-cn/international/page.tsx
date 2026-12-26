@@ -15,6 +15,7 @@ export const metadata: Metadata = {
       "zh-Hant-TW": "https://riotbasketballacademy.com/zh-tw/international",
       "zh-Hans": "https://riotbasketballacademy.com/zh-cn/international",
       ko: "https://riotbasketballacademy.com/ko/international",
+      mn: "https://riotbasketballacademy.com/mn/international",
     },
   },
   openGraph: {
