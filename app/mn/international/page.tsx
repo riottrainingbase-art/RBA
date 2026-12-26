@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { MongolianHub } from "@/components/mongolian-hub";
 import { AsiaHostingMn } from "@/components/asia-hosting-mn";
+import { MnHubExtras } from "@/components/mn-hub-extras";
 
 export const metadata: Metadata = {
   title: { absolute: "RBA Япон дахь сагсан бөмбөгийн солилцоо｜Нөхцөл, төлбөр ба зах зээлийн лавлагаа (Монгол) | Riot Basketball Academy" },
@@ -33,6 +34,7 @@ export default function Page() {
   return (
     <MongolianHub>
       <AsiaHostingMn />
+      <MnHubExtras />
     </MongolianHub>
   );
 }

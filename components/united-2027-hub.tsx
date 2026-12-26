@@ -1,10 +1,9 @@
 import { unitedEvents } from "@/lib/united-2027";
 import { entryPath, entryRoute } from "@/lib/united-entry";
-import type { Locale } from "./site-frame";
-const links={en:"2027 schedule, player registration and deposits (Japanese)",ja:"2027年 大会・選手登録・前金案内","zh-tw":"2027 賽事、球員登記與預付款（日本語）",ko:"2027 대회·선수 등록·선입금 안내 (일본어)"};
+import { localePath, type Locale } from "./site-frame";
 const yen=(n:number)=>n.toLocaleString("ja-JP")+"円";
 export function United2027Hub({locale}:{locale:Locale}){
- if(locale!=="ja")return <section className="section-pad"><h2>RBA UNITED 2027</h2><a className="button button-dark" href="/ja/united#united-2027" hrefLang="ja">{links[locale]} →</a></section>;
+ if(locale!=="ja")return <United2027HubOverseas locale={locale}/>;
  const events=unitedEvents;
  return <section id="united-2027" aria-labelledby="united-2027-title" className="bg-[#F6F5F1] px-5 py-10 text-[#111211] sm:px-8 sm:py-16">
   <div className="mx-auto max-w-6xl">
@@ -35,6 +34,165 @@ export function United2027Hub({locale}:{locale:Locale}){
       ["大会を選ぶ","日程・年齢・参加条件を確認する"],["参加希望・正式申込","無料希望登録、または受付中の公式申込へ"],["参加条件の確認","選考が必要な場合は総額・内訳・取消条件・期限を書面案内"],["同意・前金","条件承認後に本人専用の支払案内。既払は再決済不要"],["残金・完済照合","残金・入金を確認し、正式参加条件を満たす"],["参加確定・選手紹介","参加確定通知、集合案内。公開同意者のみ紹介"]].map(([title,body],i)=><li key={title} className="rounded border border-white/30 p-4"><span className="text-sm font-bold">{i+1}. {title}</span><p className="mt-2 text-sm leading-7">{body}</p></li>)}</ol>
     <p className="mt-5 text-sm leading-7">前金は参加費総額へ充当します。前金のみで出場確定にはなりません。料金・返金条件は各大会ごとに異なります。志津川など既存の全額事前決済は変更しません。海外渡航費・宿泊などの契約は別途確認し、確定前に返金不可の予約をしないでください。</p>
     <a href="/ja/policies" className="mt-4 inline-block font-bold text-white underline">安全・参加・取消方針</a>
+   </section>
+  </div>
+ </section>;
+}
+
+type OverseasLocale=Exclude<Locale,"ja">;
+const dateTags:Record<OverseasLocale,string>={en:"en-GB","zh-tw":"zh-Hant-TW",ko:"ko-KR"};
+function formatDateRange(start:string,end:string,tag:string){
+ const s=new Date(start+"T00:00:00Z"),e=new Date(end+"T00:00:00Z");
+ const full=new Intl.DateTimeFormat(tag,{year:"numeric",month:"short",day:"numeric",timeZone:"UTC"});
+ if(start===end)return full.format(s);
+ const tail=new Intl.DateTimeFormat(tag,{month:"short",day:"numeric",timeZone:"UTC"});
+ return full.format(s)+" – "+(s.getUTCFullYear()===e.getUTCFullYear()?tail.format(e):full.format(e));
+}
+const stageLabels:Record<string,Record<OverseasLocale,string>>={
+ "無料意向":{en:"Free expression of interest","zh-tw":"免費參加意願登記",ko:"무료 참가 희망 등록"},
+ "公式受付確認":{en:"Official registration being confirmed","zh-tw":"正式報名確認中",ko:"공식 접수 확인 중"},
+ "見積調整":{en:"In preparation","zh-tw":"籌備中",ko:"준비 중"},
+ "構想":{en:"In planning","zh-tw":"規劃中",ko:"계획 중"},
+ "中止":{en:"Cancelled","zh-tw":"已取消",ko:"취소"},
+};
+const placeRules:readonly (readonly [string,Record<OverseasLocale,string>])[]=[
+ ["Volterra",{en:"Volterra, Italy","zh-tw":"義大利Volterra",ko:"이탈리아 볼테라"}],
+ ["神戸",{en:"Kobe & Hanshin, Kansai, Japan","zh-tw":"日本神戶・阪神／關西",ko:"일본 고베·한신 / 간사이"}],
+ ["仁川",{en:"Incheon, South Korea","zh-tw":"韓國仁川",ko:"한국 인천"}],
+ ["南三陸",{en:"Minamisanriku, Miyagi, Japan","zh-tw":"日本宮城・南三陸",ko:"일본 미야기 미나미산리쿠"}],
+ ["柴田町",{en:"Shibata Town General Gymnasium, Miyagi, Japan","zh-tw":"日本宮城・柴田町綜合體育館",ko:"일본 미야기 시바타초 종합체육관"}],
+ ["福岡",{en:"Fukuoka area, Japan","zh-tw":"日本福岡市周邊",ko:"일본 후쿠오카시 주변"}],
+ ["海口",{en:"Haikou, Hainan, China","zh-tw":"中國海南省海口",ko:"중국 하이난성 하이커우"}],
+ ["オーストリア",{en:"Austria, Spain, Portugal & other European countries","zh-tw":"奧地利、西班牙、葡萄牙等歐洲各國",ko:"오스트리아·스페인·포르투갈 등 유럽 각국"}],
+ ["マレーシア",{en:"Malaysia, Taiwan, Guam, Australia & more","zh-tw":"馬來西亞、台灣、關島、澳洲等地",ko:"말레이시아·대만·괌·호주 등"}],
+ ["沖縄",{en:"Okinawa, Japan","zh-tw":"日本沖繩",ko:"일본 오키나와"}],
+ ["オハイオ",{en:"Ohio, USA","zh-tw":"美國俄亥俄州",ko:"미국 오하이오"}],
+ ["関東",{en:"Kanto region, Japan (venue & eligibility being arranged)","zh-tw":"日本關東（場地・對象協調中）",ko:"일본 간토 (회장·대상 조정 중)"}],
+ ["イタリア",{en:"Italy","zh-tw":"義大利",ko:"이탈리아"}],
+];
+function placeFor(place:string,locale:OverseasLocale){
+ for(const [key,map] of placeRules)if(place.includes(key))return map[locale];
+ return place;
+}
+const overseasCopy={
+ en:{
+  headline:"Your next challenge, with your current team.",
+  intro:"A development and international-exchange team that players join individually, event by event. We value learning and playing time for every player, and choose the next event together with parents and guardians.",
+  navEvents:"Tournaments & schedule",navPlayers:"Players & registration",navSteps:"How to join",
+  snapshotLead:"Planning snapshot as of 15 December 2026.",
+  snapshot:"Times and match-ups are provisional. This page does not guarantee that an event will be held, that a player will be selected, or that a place is secured. Times are shown in local time, and the latest official information takes precedence. No payment is required for the free expression of interest.",
+  tournamentsTitle:"2027 tournaments & exchange schedule",
+  officialDetails:"Official details (Japanese)",
+  playersTitle:"Player introductions & registration",
+  playersIntro:"We introduce only players who have been formally selected and whose public consent — from the player and a parent or guardian — has been confirmed. No public roster is available at this stage, and players who have expressed interest are not treated as a confirmed roster.",
+  joinTitle:"Joining a tournament or exchange",
+  joinBody:"Choose the event you would like to join, then confirm the fee and complete the official application and payment. No UNITED-specific membership registration or paid membership is required. If you have already applied for an event, there is no need to apply again. Required information is confirmed privately at the formal selection stage.",
+  joinLink:"Choose an event",
+  homeCourtTitle:"MY HOME COURT",
+  homeCourtBody:"Even if you have not chosen an event yet, a free MY HOME COURT RBA ID lets you follow activity updates and development records. Existing members can simply log in — no re-registration is needed. An ID is separate from event applications and is not required to participate.",
+  homeCourtLink:"Free RBA ID registration & login",
+  stepsTitle:"How participation works",
+  steps:[
+   ["Choose an event","Check the dates, age group and participation conditions."],
+   ["Express interest / apply officially","Use the free expression of interest, or the official application where registration is open."],
+   ["Confirm the conditions","Where selection applies, the total, breakdown, cancellation terms and deadlines are provided in writing."],
+   ["Consent & payment","After you approve the conditions, you receive individual payment instructions. If you have already paid, you will not be charged again."],
+   ["Payment confirmation","We verify the payment and confirm that the formal participation conditions are met."],
+   ["Participation confirmed","You receive a confirmation notice and meeting details. Players are introduced publicly only with consent."],
+  ],
+  paymentNote:"Fees and payment terms are confirmed in writing for each programme. Programmes in which RBA hosts overseas teams or runs international exchange are paid in full, in advance, as a single payment. Do not make non-refundable travel or accommodation bookings before your participation is confirmed.",
+  policies:"Safety, participation & cancellation policies",
+ },
+ "zh-tw":{
+  headline:"留在現在的球隊，迎接下一個挑戰。",
+  intro:"可依每場賽事以個人身分參加的培育・國際交流團隊。我們重視每位球員的學習與上場機會，並與家長一起挑選下一場賽事。",
+  navEvents:"賽事・日程",navPlayers:"球員介紹・登記",navSteps:"參加流程",
+  snapshotLead:"2026年12月15日當時的規劃。",
+  snapshot:"時間與對戰組合均為暫定方案，不保證賽事舉辦、球員入選或參賽名額。時間以當地時間為準，並以最新正式公告為優先。免費參加意願登記無須付款。",
+  tournamentsTitle:"2027年賽事・交流日程",
+  officialDetails:"官方詳細資訊（日文）",
+  playersTitle:"球員介紹・球員登記",
+  playersIntro:"僅介紹已正式入選、且本人與家長的公開同意已確認的球員。目前尚無可公開的球員名單；提交參加意願的球員不會被視為確定名單。",
+  joinTitle:"參加賽事・交流",
+  joinBody:"先選擇希望參加的賽事，確認參加費用後完成正式報名與付款。無須辦理UNITED專用會員登記，也無須加入付費會員。已報名該賽事者無須重複報名。正式評選時所需的資訊將以非公開方式確認。",
+  joinLink:"選擇希望參加的賽事",
+  homeCourtTitle:"MY HOME COURT",
+  homeCourtBody:"尚未決定賽事的球員，也可透過MY HOME COURT的免費RBA ID查看活動資訊與培育紀錄。既有會員直接登入即可，無須重新登記。ID登記與賽事報名各自獨立，並非參加的必要條件。",
+  homeCourtLink:"免費RBA ID登記・登入",
+  stepsTitle:"正式參加流程",
+  steps:[
+   ["選擇賽事","確認日程、年齡與參加條件。"],
+   ["參加意願・正式報名","進行免費意願登記，或於開放報名時完成正式報名。"],
+   ["確認參加條件","需要評選時，總額、明細、取消條件與期限將以書面提供。"],
+   ["同意・付款","同意條件後，將收到個人專用的付款通知。已付款者不會重複收費。"],
+   ["確認收款","確認款項，並核對是否符合正式參加條件。"],
+   ["參加確定","收到參加確定通知與集合資訊。僅公開已取得同意的球員。"],
+  ],
+  paymentNote:"費用與付款條件依每個企劃以書面確認。接待海外球隊來日及國際交流企劃，採全額單次前金。參加確定前，請勿預訂不可退費的交通或住宿。",
+  policies:"安全・參加・取消方針",
+ },
+ ko:{
+  headline:"지금의 팀 그대로, 다음 도전으로.",
+  intro:"대회마다 개인으로 참가할 수 있는 육성·국제교류 팀입니다. 모든 선수의 배움과 출전 기회를 소중히 여기며, 보호자와 함께 다음 대회를 선택합니다.",
+  navEvents:"대회·일정",navPlayers:"선수 소개·등록",navSteps:"참가 절차",
+  snapshotLead:"2026년 12월 15일 기준 계획입니다.",
+  snapshot:"시간과 대진은 가안이며, 개최·선발·참가 자리를 보장하지 않습니다. 현지 시간 기준이며, 최신 공식 안내가 우선합니다. 무료 참가 희망 등록에는 결제가 필요 없습니다.",
+  tournamentsTitle:"2027년 대회·교류 일정",
+  officialDetails:"공식 상세 안내 (일본어)",
+  playersTitle:"선수 소개·선수 등록",
+  playersIntro:"정식으로 선발되고 본인과 보호자의 공개 동의가 확인된 선수만 소개합니다. 현재 공개 가능한 선수 명단은 없습니다. 참가 의향을 밝힌 선수를 확정 명단으로 취급하지 않습니다.",
+  joinTitle:"대회·교류 참가",
+  joinBody:"희망 대회를 선택하고 참가비를 확인한 뒤 공식 신청과 결제를 진행합니다. UNITED 전용 회원 등록이나 유료 회원 가입은 필요 없습니다. 이미 신청한 대회에는 다시 신청할 필요가 없습니다. 정식 선발 시 필요한 정보는 비공개로 확인합니다.",
+  joinLink:"희망 대회 선택하기",
+  homeCourtTitle:"MY HOME COURT",
+  homeCourtBody:"대회가 정해지지 않은 경우에도 MY HOME COURT의 무료 RBA ID로 활동 정보와 육성 기록을 확인할 수 있습니다. 기존 회원은 로그인만 하면 되며 재등록은 필요 없습니다. ID 등록은 대회 신청과 별개이며 참가 필수 조건이 아닙니다.",
+  homeCourtLink:"무료 RBA ID 등록·로그인",
+  stepsTitle:"정식 참가까지의 흐름",
+  steps:[
+   ["대회 선택","일정, 연령, 참가 조건을 확인합니다."],
+   ["참가 희망·정식 신청","무료 희망 등록 또는 접수 중인 공식 신청으로 진행합니다."],
+   ["참가 조건 확인","선발이 필요한 경우 총액, 내역, 취소 조건, 기한을 서면으로 안내합니다."],
+   ["동의·결제","조건 승인 후 본인 전용 결제 안내를 받습니다. 이미 결제한 경우 다시 결제하지 않습니다."],
+   ["입금 확인","입금을 확인하고 정식 참가 조건 충족 여부를 확인합니다."],
+   ["참가 확정","참가 확정 안내와 집합 안내를 받습니다. 공개 동의가 있는 선수만 소개합니다."],
+  ],
+  paymentNote:"비용과 결제 조건은 프로그램마다 서면으로 확인합니다. 해외 팀을 일본에 초청하는 교류 프로그램은 전액 일시 선입금입니다. 참가가 확정되기 전에 환불 불가한 교통·숙박 예약을 하지 마세요.",
+  policies:"안전·참가·취소 방침",
+ },
+} as const;
+function United2027HubOverseas({locale}:{locale:OverseasLocale}){
+ const c=overseasCopy[locale];
+ return <section id="united-2027" aria-labelledby="united-2027-title" className="section-pad bg-[#F5F2EA] text-[#121110]">
+  <div className="mx-auto max-w-6xl">
+   <p className="section-index">RBA UNITED / 2027</p>
+   <h2 id="united-2027-title" className="mt-3 text-3xl font-black leading-tight sm:text-5xl">{c.headline}</h2>
+   <p className="mt-4 max-w-3xl leading-8">{c.intro}</p>
+   <nav aria-label="UNITED 2027" className="mt-6 flex flex-wrap gap-3"><a href="#united-tournaments" className="button button-orange">{c.navEvents}</a><a href="#united-players" className="button button-dark">{c.navPlayers}</a><a href="#united-fees" className="button" style={{borderColor:"#121110"}}>{c.navSteps}</a></nav>
+   <p className="mt-6 border-l-4 border-[#B39A62] bg-white p-4 text-sm leading-7"><strong>{c.snapshotLead}</strong> {c.snapshot}</p>
+   <section id="united-tournaments" className="mt-12 scroll-mt-24">
+    <h3 className="text-2xl font-black">{c.tournamentsTitle}</h3>
+    <div className="mt-4 grid gap-4 md:grid-cols-2">
+     {unitedEvents.map(e=><article id={"united-"+e.id} key={e.id} className="flex flex-col border border-[#121110]/15 bg-white p-5 shadow-sm">
+      <div className="flex flex-wrap items-center justify-between gap-2"><span className="text-lg font-black text-[#121110]">{formatDateRange(e.start,e.end,dateTags[locale])}</span><span className="bg-[#F5F2EA] px-3 py-1 text-xs font-bold">{stageLabels[e.stage]?.[locale]??e.stage}</span></div>
+      <h4 className="mt-3 text-xl font-black">{e.title}</h4>
+      <p className="mt-2 flex-1 text-sm">{placeFor(e.place,locale)}</p>
+      <a href={e.href??"/ja/united#united-2027"} hrefLang="ja" className="button button-dark mt-4">{c.officialDetails} →</a>
+     </article>)}
+    </div>
+   </section>
+   <section id="united-players" className="mt-12 scroll-mt-24 bg-white p-5 sm:p-8">
+    <h3 className="text-2xl font-black">{c.playersTitle}</h3>
+    <p className="mt-3 leading-7">{c.playersIntro}</p>
+    <div className="mt-5 grid gap-4 sm:grid-cols-2">
+     <article className="border border-[#121110]/15 p-4"><h4 className="font-bold">{c.joinTitle}</h4><p className="mt-2 text-sm leading-7">{c.joinBody}</p><a href="#united-tournaments" className="text-link mt-3">{c.joinLink}</a></article>
+     <article className="border border-[#121110]/15 p-4"><h4 className="font-bold">{c.homeCourtTitle}</h4><p className="mt-2 text-sm leading-7">{c.homeCourtBody}</p><a href={localePath(locale,"my-homecourt")} className="text-link mt-3">{c.homeCourtLink}</a></article>
+    </div>
+   </section>
+   <section id="united-fees" className="mt-12 scroll-mt-24 bg-[#121110] p-5 text-[#F5F2EA] sm:p-8">
+    <h3 className="text-2xl font-black">{c.stepsTitle}</h3>
+    <ol className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{c.steps.map(([title,body],i)=><li key={title} className="border border-white/30 p-4"><span className="text-sm font-bold text-[#B39A62]">{i+1}. {title}</span><p className="mt-2 text-sm leading-7">{body}</p></li>)}</ol>
+    <p className="mt-5 text-sm leading-7">{c.paymentNote}</p>
+    <a href={localePath(locale,"policies")} className="text-link light-link mt-4">{c.policies}</a>
    </section>
   </div>
  </section>;

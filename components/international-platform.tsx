@@ -6,7 +6,7 @@ import { tr, worldPoints } from "./network-data";
 import styles from "./international-pathways.module.css";
 import { ProgrammeBrandChooser } from "./programme-brand-chooser";
 import { AsiaHosting } from "./asia-hosting";
-import { HostingManualEn } from "./hosting-manual";
+import { HostingManualEn, HostingManualKo, HostingManualZhTw } from "./hosting-manual";
 
 const copy={
  ja:{title:rbaBrand.global,lead:"海外のチームや指導者と日本のバスケットボールをつなぎます。交流試合やキャンプ、指導者研修など、年代や目的に合わせた企画をご相談いただけます。",status:"現在の国際ネットワーク",statusBody:"連携が決まっている地域と、現在調整を進めている地域をご紹介します。",partner:"連携先",discussion:"協議中",ways:"一緒につくれること",cards:[["FRIENDLY GAME","年代や競技レベル、育成の目的に合わせた交流試合。"],["DEVELOPMENT CAMP","選手育成と指導者の学びを組み合わせたキャンプ。"],["COACH EXCHANGE","練習見学、オンライン講習、現場での対話。"],["TOURNAMENT","大会参加や交流企画について、参加条件と運営体制を確認します。"]],process:"相談から実施まで",steps:[["01","目的を共有","団体名、年代、人数、希望時期、学びたいことをお知らせください。"],["02","実現方法を整理","対戦相手、会場、指導者、通訳、安全管理、移動など、実施に必要な条件を確認します。"],["03","役割と費用を確認","実施範囲、役割分担、費用、申込条件を書面で確認します。"],["04","実施と振り返り","活動後に得られたことを振り返り、次の交流につなげます。"]],contact:"海外連携を相談する",contactBody:"英語・日本語・繁體中文・韓国語でご相談いただけます。",mail:"お問い合わせへ",whatsapp:"WhatsAppで相談"},
@@ -44,6 +44,8 @@ export function InternationalPlatform({locale}:{locale:Locale}){
   </section>
   <AsiaHosting locale={locale}/>
   {locale==="en"&&<HostingManualEn/>}
+  {locale==="zh-tw"&&<HostingManualZhTw/>}
+  {locale==="ko"&&<HostingManualKo/>}
   <AcademyPartnershipLink locale={locale}/>
   <div className="section-pad"><ProgrammeBrandChooser locale={locale} compact/></div>
   <section className={`section-pad ${styles.visitBand}`} aria-labelledby="japan-experience-hub">

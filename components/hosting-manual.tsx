@@ -60,6 +60,40 @@ const enCopy: ManualCopy = {
   pdfHref: "/files/rba-hosting-manual-en.pdf",
 };
 
+const zhTwCopy: ManualCopy = {
+  kicker: "接待手冊 · HOSTING MANUAL",
+  title: "與RBA一起赴日——接待手冊",
+  lead: "從第一次洽詢到返程，這本手冊說明了與RBA一起赴日的整個流程：RBA全程負責的事項、事情推進的順序、費用與退款、簽證文件與需要準備的事項。請先閱讀手冊——大多數問題都能在裡面找到答案。",
+  photoAlt: "來訪球員與教練在球場上合影",
+  photoCaption: "來訪團隊與RBA教練在球場上。本頁照片均來自RBA自身的活動。",
+  points: [
+    { label: "手冊內容", title: "一支團隊全程負責", body: "活動設計、RBA教練指導、場地、與日本球隊的友誼賽、住宿與餐食、當地交通、抵達接送、簽證邀請文件、文化交流與緊急支援——RBA負責的事項，以及貴方需要安排的事項，都逐項寫明。" },
+    { label: "推進順序", title: "洽詢 → 報價 → 付款 → 準備 → 抵達", body: "洽詢（免費、無義務）→ 諮詢溝通 → 逐項書面報價 → 一次性預付後預訂成立 → 簽證文件與行前準備 → 抵達日本。任何口頭溝通都不構成預訂。" },
+    { label: "兩份資料", title: "訓練內容看訓練營項目資料，赴日流程看這本手冊", body: "想了解RBA如何執教與設計課程，請看RBA訓練營項目資料；想了解赴日行程如何進行——誰負責什麼、費用多少、退款如何處理——請看這本手冊。" },
+  ],
+  formCta: "洽詢赴日行程",
+  formHref: "https://form.typeform.com/to/n2R1ELcV",
+  pdfCta: "接待手冊——赴日行程說明（英文版PDF）",
+  pdfHref: "/files/rba-hosting-manual-en.pdf",
+};
+
+const koCopy: ManualCopy = {
+  kicker: "HOSTING MANUAL",
+  title: "RBA와 함께하는 일본 방문 — 호스팅 매뉴얼",
+  lead: "첫 문의부터 귀국까지, 이 매뉴얼은 RBA와 함께하는 일본 방문이 어떻게 진행되는지 설명합니다: RBA가 처음부터 끝까지 맡는 것, 진행 순서, 비용과 환불, 비자 서류와 준비 사항. 먼저 읽어 보세요 — 대부분의 질문에 대한 답이 안에 있습니다.",
+  photoAlt: "방문 선수와 코치가 코트에서 함께 있는 모습",
+  photoCaption: "방문 그룹과 RBA 코치가 코트에서. 이 페이지의 사진은 모두 RBA 자체 프로그램의 것입니다.",
+  points: [
+    { label: "수록 내용", title: "한 팀이 모든 것을 맡습니다", body: "프로그램 설계, RBA 코칭, 체육관, 일본 팀과의 교류 경기, 숙소와 식사, 현지 이동, 도착 픽업, 비자 초청 서류, 문화 교류와 비상 지원 — RBA가 맡는 것과 귀 팀이 준비하는 것을 모두 항목별로 적었습니다." },
+    { label: "진행 순서", title: "문의 → 견적 → 결제 → 준비 → 도착", body: "문의(무료, 의무 없음) → 상담 → 항목별 서면 견적 → 일시 선불 결제로 예약 확정 → 비자 서류와 준비 → 일본 도착. 구두 대화만으로는 예약이 성립하지 않습니다." },
+    { label: "두 가지 자료", title: "훈련 내용은 클리닉 프로그램, 방문 자체는 이 매뉴얼", body: "RBA가 어떻게 지도하고 세션을 설계하는지는 RBA 클리닉 프로그램 자료를, 여행이 어떻게 진행되는지 — 누가 무엇을 맡는지, 비용과 환불은 어떻게 되는지 — 는 이 매뉴얼을 확인하세요." },
+  ],
+  formCta: "일본 방문 문의하기",
+  formHref: "https://form.typeform.com/to/n2R1ELcV",
+  pdfCta: "호스팅 매뉴얼 — 일본 방문 안내 (영어 PDF)",
+  pdfHref: "/files/rba-hosting-manual-en.pdf",
+};
+
 function HostingManualSection({ c }: { c: ManualCopy }) {
   return (
     <div className={styles.wrap}>
@@ -100,4 +134,12 @@ export function HostingManualCn() {
 
 export function HostingManualEn() {
   return <HostingManualSection c={enCopy} />;
+}
+
+export function HostingManualZhTw() {
+  return <HostingManualSection c={zhTwCopy} />;
+}
+
+export function HostingManualKo() {
+  return <HostingManualSection c={koCopy} />;
 }
