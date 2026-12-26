@@ -13,12 +13,11 @@ import styles from "../kagoshima-clinic-2026-11-29/page.module.css";
 
 const official = "https://okinawa.camp/";
 const registration = "/ja/events/okinawa-international-camp-2026/apply";
-const afterSchoolContact = "https://form.jotform.com/263095015591053";
 
 const overseasEmail = "mailto:hi@spartans.com.tw?subject=Okinawa%20Camp%202026";
 export const metadata: Metadata = {
   title: { absolute: "沖縄国際ユースバスケットボールキャンプ｜2026年12月22〜24日｜RBA" },
-  description: "沖縄で世界の仲間と練習・ゲーム・共同生活。糸満青少年の家の体育館利用は、提出した計画のとおり施設から正式に許可されています（許可書はチェックイン時に交付）。宿泊手続き・集合解散時刻は調整中。沖縄県民割引：通い27,500円・宿泊39,600円（税込）。料金・早割・日程・申込方法と、送迎やスタッフの調整状況をご案内します。",
+  description: "沖縄で世界の仲間と練習・ゲーム・共同生活。2026年12月22〜24日に糸満青少年の家で開催した国際ユースバスケットボールキャンプの開催概要です（本キャンプは終了し、新規受付は行っていません）。沖縄県民割引：通い27,500円・宿泊39,600円（税込）など、開催時の料金・日程をご案内します。",
   alternates: { canonical: "https://riotbasketballacademy.com/ja/events/okinawa-international-camp-2026" },
 };
 
@@ -28,7 +27,7 @@ export default function Page() {
   return <SiteFrame locale="ja"><div className={styles.page}>
     <OkinawaEarlyBird/>
     <section className={styles.hero}>
-      <div><a className={styles.back} href="/ja/schedule">← 開催予定</a><p className={styles.label}>OKINAWA / INTERNATIONAL YOUTH BASKETBALL CAMP</p><h1>沖縄で、<br/>世界の仲間と。</h1><p className={styles.lead}><strong>2026年12月22日（火）〜24日（木）</strong><br/>7〜18歳の選手対象・2泊3日</p><p>練習・ゲーム・食事・共同生活を通じて、国や言葉を越えてつながる国際ユースバスケットボールキャンプです。</p><a className={styles.primary} href="#after-school">放課後・1日参加プランを見る ↓</a><p><a href={registration}><strong>3日間の通い・宿泊プランを見る →</strong></a></p><p><a href="#camp-coaches">キャンプコーチを紹介 ↓</a></p></div>
+      <div><a className={styles.back} href="/ja/schedule">← 開催予定</a><p className={styles.label}>OKINAWA / INTERNATIONAL YOUTH BASKETBALL CAMP</p><p><strong>本キャンプは2026年12月24日に終了しました。新規の申込・決済は受け付けていません。</strong></p><h1>沖縄で、<br/>世界の仲間と。</h1><p className={styles.lead}><strong>2026年12月22日（火）〜24日（木）</strong><br/>7〜18歳の選手対象・2泊3日</p><p>練習・ゲーム・食事・共同生活を通じて、国や言葉を越えてつながる国際ユースバスケットボールキャンプです。</p><a className={styles.primary} href="#after-school">放課後・1日参加プランを見る ↓</a><p><a href={registration}><strong>3日間の通い・宿泊プランを見る →</strong></a></p><p><a href="#camp-coaches">キャンプコーチを紹介 ↓</a></p></div>
       <aside className={styles.card}><Image src="/rba-logo-original.jpg" alt="Riot Basketball Academy 公式ロゴ" width={102} height={157}/><h2>糸満青少年の家</h2><p>{OKINAWA_CAMP_LOGISTICS_COPY.ja.summary}</p><p><strong>{OKINAWA_CAMP_LOGISTICS_COPY.ja.status}</strong><br/>{OKINAWA_CAMP_LOGISTICS.address}</p><p>{OKINAWA_CAMP_LOGISTICS_COPY.ja.departure}</p><a href="https://www.itoman.nikkei.okinawa/" target="_blank" rel="noopener noreferrer">施設の公式サイト ↗</a></aside>
     </section>
     <OkinawaCampGrowthPanel placement="event" />
@@ -49,8 +48,7 @@ export default function Page() {
           </ul>
           <p>時間は候補です。22日に間に合わない場合は23日・24日の日帰り希望もフォームからご相談ください。追加枠は体育館の利用時間とスタッフ配置に応じて判断します。</p>
           <p>体育館シューズ、運動着、飲み物をご用意ください。現地集合・現地解散で、食事・送迎・宿泊は含まれません。</p>
-          <a className={styles.primary} href={afterSchoolContact}>放課後・1日参加の無料相談フォームを開く ↗</a>
-          <p className={styles.small}>参加希望の相談は無料です。フォーム送信は予約・参加確定・支払いではありません。実施日、集合・解散時刻、料金・受入枠が決まり次第、正式申込方法を個別にご案内します。既に3日間プランを申込・決済済みの方は二重にお手続きしないでください。</p>
+          <p className={styles.small}>本キャンプは終了したため、放課後・1日参加の無料相談フォームは閉鎖しました。今後の沖縄での交流企画については、RBAへメール（riot.training.base@gmail.com）でお問い合わせください。</p>
         </article>
         <article className={styles.card}>
           <h3>3日間の通い・宿泊をご希望の方</h3>
@@ -85,7 +83,7 @@ export default function Page() {
       <p><a href={registration}>{accepting?"料金を選んで、申込・決済へ →":"受付状況・お問い合わせ →"}</a></p>
     </section>
     <OkinawaCampPartner locale="ja"/>
-    <section className={styles.section} aria-labelledby="entry-desk"><p className={styles.label}>REGISTRATION / 参加窓口</p><h2 id="entry-desk">国内参加は、そのまま申込・決済へ。</h2><p>通い27,500円・宿泊39,600円（税込）。上のプランボタンから、選手情報・保護者の連絡先の入力とお支払いをまとめて行えます。事前のメール申込は不要です。県外からの国内参加は、通い30,250円・宿泊43,560円（税込）です。県外向けプランからも、そのまま申込・決済へ進めます。</p><a className={styles.primary} href="#okinawa-resident-discount">プランを選んで申込・決済へ ↑</a><p><a href="#okinawa-domestic-prices">県外からの国内参加プランはこちら</a></p><p>すでにお申し込み・お支払い済みの方は、重複して手続きせずRBAへご連絡ください。メールが開かない場合は、riot.training.base@gmail.comへ直接お送りいただくか、Instagramからご連絡ください。</p><p className={styles.email}>riot.training.base@gmail.com</p><p><a href="https://www.instagram.com/riot.basketball.academy/" target="_blank" rel="noopener noreferrer">メールが開かない場合：RBA公式InstagramからDMで相談 ↗</a></p><p className={styles.small}>海外参加者向けサイト「okinawa.camp」と掲載の米ドル料金は、海外から参加される方の案内です。日本国内の方は、上の国内向け日本円プランをご利用ください。</p></section>
+    <section className={styles.section} aria-labelledby="entry-desk"><p className={styles.label}>REGISTRATION / 参加窓口</p><h2 id="entry-desk">本キャンプは終了しました。</h2><p>沖縄国際ユースバスケットボールキャンプ2026は、2026年12月22日〜24日に開催し、終了しました。新規の申込・決済は受け付けていません。本ページの料金・プラン表示は開催時の記録です。</p><p>開催の様子は<a href="/international/okinawa-camp-2026">開催報告ページ（英語）</a>でご覧いただけます。</p><p>お申し込み・お支払い済みの方でご連絡が必要な場合は、重複して手続きせずRBAへご連絡ください。メールが開かない場合は、riot.training.base@gmail.comへ直接お送りいただくか、Instagramからご連絡ください。</p><p className={styles.email}>riot.training.base@gmail.com</p><p><a href="https://www.instagram.com/riot.basketball.academy/" target="_blank" rel="noopener noreferrer">メールが開かない場合：RBA公式InstagramからDMで相談 ↗</a></p></section>
     <section className={styles.section}><p className={styles.label}>CONNECT · LEARN · CHALLENGE</p><h2>バスケットボールの先にある経験を。</h2><div className={styles.columns}>
       <article className={styles.card}><h3>見て、判断して、プレーする</h3><p>西尾優人が指導し、基本技術、チームの攻防、ゲームを通じて学びます。技を覚えるだけでなく、状況を見て、判断し、自分で考えて挑戦することを大切にします。年齢や技術・経験に応じたグループ分けを予定しています。</p></article>
       <article className={styles.card}><h3>国や言葉を越えてつながる</h3><p>日本と海外の選手が、同じコートで練習し、ゲームで挑戦します。宿泊参加者は食事や共同生活も通じて、国や言葉を越えた交流を深めます。参加国・人数・組分けは申込状況に応じて調整します。</p></article>
@@ -107,13 +105,13 @@ export default function Page() {
       <p className={styles.small}>2026年12月5日更新。年齢や経験に合わせてグループを分け、こまめに休憩や水分補給の時間を取ります。参加人数や子どもたちの体調、施設の利用状況により、時間や内容が変わる場合があります。通いで参加する方の食事・送迎は個別にご案内します。12月24日も練習・ゲームを実施します。BBQについても施設と相談中です。</p>
       <aside className={scheduleStyles.prizes}><p className={styles.label}>PARTNER SUPPORT</p><h3>スポンサーの皆さまからの景品も準備中です</h3><p>子どもたちの挑戦を応援してくださるスポンサーの皆さまと、景品の準備を進めています。どんな景品が届くか、誰にどのようにお渡しするかなど、詳しい内容は決まり次第、このページでお知らせします。</p></aside>
     </section>
-    <section className={styles.section} id="entry"><p className={styles.label}>PRICING / USD</p><h2>海外参加者向け料金とお申し込み</h2><p>以下は海外からの参加者向け料金です。日本国内の参加者は、上の日本円プランから申込・決済へお進みください。</p><dl className={styles.facts}>
+    <section className={styles.section} id="entry"><p className={styles.label}>PRICING / USD</p><h2>海外参加者向け料金（開催時の記録）</h2><p>以下は海外からの参加者向けの開催時料金です。本キャンプは終了し、新規受付は行っていません。</p><dl className={styles.facts}>
       <div><dt>宿泊・食事付き</dt><dd>通常<strong>US$450／1名</strong>（早割<strong>US$360</strong>）<br/>2名同時申込：<strong>US$324／1名</strong></dd></div>
       <div><dt>宿泊なし</dt><dd>通常<strong>US$300／1名</strong>（早割<strong>US$240</strong>）<br/>2名同時申込：<strong>US$216／1名</strong></dd></div>
       <div><dt>オンライン受付期限</dt><dd>2026年12月22日9:00（日本時間）。適用条件・最終金額は申込画面でご確認ください。</dd></div>
       <div><dt>別途・要確認</dt><dd>航空券は別途手配。空港送迎の時間・条件・費用、宿泊なしプランの食事の扱いは、お支払い前にご確認ください。</dd></div>
     </dl><p>海外向け料金は米ドル建てです。日本円の定額料金ではありません。</p>
-    <div className={styles.columns}><article className={styles.card}><h3>参加窓口を選ぶ</h3><p>沖縄県民の方はプランを選ぶと申込・決済へ進めます。県外からの国内参加も、日本円で申込・決済へ進めます。海外参加者は宿泊・人数から海外向け料金を確認し、申込・決済へ進めます。海外フォームは1回2名まで。3名以上は個別相談です。</p><a className={styles.primary} href={registration}>{accepting?"国内・海外のお申し込みへ →":"受付状況・お問い合わせ →"}</a><p className={styles.small}>申込情報と入金は主催者が照合します。支払い完了は参加の最終確定ではありません。</p></article><article className={styles.card}><h3>参加・送迎について相談する</h3><p>初日の受付時刻と最終日の解散時刻は調整中です。到着便から会場への移動や空港への帰路は、確定した集合・解散案内をご確認のうえご相談ください。</p><a className={styles.primary} href={CAMP_JAPAN_CONTACT}>RBAへ参加・送迎を相談する ↗</a><p className={styles.email}>RBA：riot.training.base@gmail.com</p><p><a href={overseasEmail}>海外参加者の窓口：SPARTANS ↗</a></p></article></div></section>
+    <div className={styles.columns}><article className={styles.card}><h3>参加窓口（受付終了）</h3><p>本キャンプの申込・決済受付は終了しました。上の料金は開催時の記録です。今後の国際交流企画については、RBAへお問い合わせください。</p><a className={styles.primary} href="/international/okinawa-camp-2026">開催報告ページ（英語）を見る →</a><p className={styles.small}>お支払い済みの方は、追加のお手続きは不要です。</p></article><article className={styles.card}><h3>参加・送迎について相談する</h3><p>初日の受付時刻と最終日の解散時刻は調整中です。到着便から会場への移動や空港への帰路は、確定した集合・解散案内をご確認のうえご相談ください。</p><a className={styles.primary} href={CAMP_JAPAN_CONTACT}>RBAへ参加・送迎を相談する ↗</a><p className={styles.email}>RBA：riot.training.base@gmail.com</p><p><a href={overseasEmail}>海外参加者の窓口：SPARTANS ↗</a></p></article></div></section>
     <section className={styles.section}><h2>参加前に確認しておきたいこと</h2><h3>空港送迎・前泊</h3><p>那覇空港または指定場所からの送迎を希望する方は、事前にご相談ください。会場へ直接お越しいただく方法もあります。12月21日・22日それぞれの到着人数と便の情報を確認し、バス・バンの手配と費用を調整します。送迎付き・追加料金なしとは確定していません。12月21日の前泊は、施設側の承認がある場合を除き別途手配が必要です。</p><h3>スタッフ・宿泊中の見守り</h3><p>キャンプコーチは西尾優人とElton Chen。指導責任者および宿泊期間中の現地責任者は、RBA代表の西尾優人です。期間中は団体とともに滞在し、施設との連絡・調整を担います。追加の指導・引率スタッフや宿泊中の見守り体制は調整中で、確定後にご案内します。低学年・初心者のお子さんの参加、夜間の見守り、体調・食事面の配慮については個別にご確認ください。</p><h3>持ち物と施設ルール</h3><p>体育館用シューズ、運動着、飲み物用ボトル、帽子、タオル、洗面用品、スリッパなど。施設は全館禁煙で、寝室・体育館での飲食や外部からの食品持込みには制限があります。最終的な持ち物・ルールは参加案内をご確認ください。</p><p><a href={official} target="_blank" rel="noopener noreferrer">海外参加者向け特設サイト：okinawa.camp ↗</a></p></section>
     <p className={styles.bottom}><a href="/ja/schedule">← ほかの開催予定を見る</a></p>
     <MobileCtaBar note="沖縄キャンプ｜12月22日（火）〜24日（木）" label={accepting?"申込・相談へ":"既存申込・お問い合わせ"} href={accepting?registration:"/ja/contact"} />

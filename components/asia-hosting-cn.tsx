@@ -10,7 +10,7 @@ import { AsiaHostingView, type Copy } from "./asia-hosting";
  * is the Kanzaki camp's USD 219 / USD 129; everything else is a written quotation.
  * No case-specific terms (Ciroo / Homer / Ning) appear here.
  */
-const rizehopeHref = "/international/rizehope-japan-2027";
+const rizehopeHref = "/zh-cn/international/rizehope-japan-2027";
 const kozakiHref = "/events/chiba-development-camp-2027";
 const fukuokaHref = "/ja/events/fukuoka-global-youth-cup-2027";
 const teamForm = "https://form.jotform.com/263084520901047";
@@ -21,7 +21,7 @@ const cnCopy: Copy = {
   windowsTitle: "球队可以据此规划的确定时段",
   windowsLead: "RBA每年设有海外球队赴日接待时段，也能按您的日期规划定制交流。以下每一项都是正在筹备的真实项目，当前状态直接写在卡片上，不隐藏。",
   windows: [
-    { date: "2027年2月27–28日 · 宫城县柴田町", title: "RIZEHOPE JAPAN 2027", body: "在仙台近郊举行的U12国际交流节。全场10支球队，海外球队可以参加；海外个人球员也能保留原所属俱乐部，通过RBA UNITED参赛。", status: "报名截止：2027年1月12日 · 海外球队以单独书面报价为准", href: rizehopeHref, cta: "活动详情（英文页面）" },
+    { date: "2027年2月27–28日 · 宫城县柴田町", title: "RIZEHOPE JAPAN 2027", body: "在仙台近郊举行的U12国际交流节。全场10支球队，海外球队可以参加；海外个人球员也能保留原所属俱乐部，通过RBA UNITED参赛。", status: "报名截止：2027年1月12日 · 海外球队以单独书面报价为准", href: rizehopeHref, cta: "活动详情与海外申请" },
     { date: "2027年3月27–28日 · 千叶县神崎町", title: "神崎培养训练营", body: "在神崎中学体育馆与HBC Wolves共同举办的两日培养营。按U12、U13的成长课题设计训练与比赛。", status: "已公布的国际参加费：两日 USD 219 ／ 单日 USD 129（仅训练营费用）", href: kozakiHref, cta: "训练营详情" },
     { date: "2027年4月24–25日 · 福冈", title: "Fukuoka Global Youth Cup 2027", body: "8支球队的U13（以2014年出生为中心）国际赛事。这项比赛源自一支菲律宾球队的请求——希望RBA为他们在福冈打造交流的舞台。", status: "场地最终确认中 · 开放意向登记 · 费用以单独书面报价为准", href: fukuokaHref, cta: "活动详情（日文页面）" },
     { date: "2027年7月29日–8月1日 · 冲绳", title: "冲绳夏季国际训练营", body: "2026年12月在冲绳举办的国际训练营的夏季版。住宿型项目，与日本球员共同训练和比赛。", status: "优先时段 · 场地确认中", href: teamForm, cta: "为您的球队咨询" },

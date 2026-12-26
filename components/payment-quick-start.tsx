@@ -14,7 +14,11 @@ const copy={
  ms:{title:"Pilih program dan kaedah bayaran",heading:["Pendaftaran dan bayaran sekali gus","Pilih pelan penyertaan","Bayaran individu selepas permohonan atau semakan"],body:["Semak kelayakan, yuran dan syarat, kemudian gunakan pendaftaran dan bayaran sedia ada. Tiada keahlian atau borang berasingan diperlukan.","Pilih tarikh dan pelan pada halaman rasmi, kemudian ikuti proses permohonan yang ditetapkan.","Gunakan arahan bayaran khusus selepas permohonan dan semakan kelayakan serta kekosongan."],cta:["Daftar dan bayar","Pilih pelan dan mohon","Permohonan dan bayaran individu"],fee:"termasuk cukai / pemain",lang:"Maklumat rasmi (bahasa Jepun)",note:"Jika sudah mendaftar, membayar atau menerima pautan khusus, gunakan arahan sedia ada; jangan ulang proses."}
 } as const;
 export function PaymentQuickStart({locale,now}:{locale:Locale;now:number}){
- const rows=paymentQuickEntries(now),c=copy[locale];
+ // Non-Japanese locales: only international programmes keep a quick payment
+ // card. Japan-resident entries (Miyako, Shinshun S&C, Saga, Aichi, Shizugawa,
+ // BACKBONE, Nago) and their domestic JPY amounts are ja-only.
+ const internationalQuickIds=new Set(["okinawa","chiba","rizehope"]);
+ const rows=paymentQuickEntries(now).filter(item=>locale==="ja"||internationalQuickIds.has(item.id)),c=copy[locale];
  return <section id="pay-entry" aria-labelledby="pay-entry-title" className="my-6 scroll-mt-24"><h2 id="pay-entry-title" className="text-2xl font-black">{c.title}</h2><RegistrationJourney locale={locale}/><p className="mt-2 text-sm leading-6">{c.note}</p><a className={styles.helpAction} href="#payment-help">{paymentHelpCopy[locale].title} →</a>
  {paymentQuickKinds.map((kind,index)=>{const entries=rows.filter(x=>x.kind===kind);return entries.length?<section key={kind} className={styles.quickGroup} data-route-kind={kind}><div className={styles.groupHeading}><h3 className="text-lg font-bold">{c.heading[index]}</h3><p className="mt-1 text-sm leading-6">{c.body[index]}</p></div><div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{entries.map(item=>{
  const translated=locale==="ja"?null:locale==="ms"?malayRegistrationTranslations[item.id as keyof typeof malayRegistrationTranslations]:registrationTranslations[item.id as keyof typeof registrationTranslations]?.[locale==="en"?0:locale==="zh-tw"?1:2];

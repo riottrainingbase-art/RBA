@@ -11,6 +11,7 @@ import styles from "./mn-hub-extras.module.css";
  * Mongolian — enquiry languages stay as published on the hub.
  */
 const teamForm = "https://form.jotform.com/263084520901047";
+const quickForm = "https://form.typeform.com/to/n2R1ELcV";
 const wa = "https://wa.me/818032483703?text=" + encodeURIComponent("Сайн байна уу, RBA-ийн Япон дахь сагсан бөмбөгийн солилцооны талаар асуух зүйл байна. Байгууллага, насны ангилал, хүссэн огноо, зорилгоо бичье:");
 
 const pathways = [
@@ -107,6 +108,7 @@ export function MnHubExtras() {
           <p className={styles.lead}>Байгууллага, насны ангилал, хүссэн огноо, зорилгоо бичнэ үү — ойролцоо байхад хангалттай, үлдсэнийг нь хамтдаа нэгтгэе. Асуултыг англи, япон, уламжлалт хятад, солонгос хэлээр илгээж болно.</p>
           <div className={styles.ctaRow}>
             <a className={styles.ctaPrimary} href={teamForm} target="_blank" rel="noopener noreferrer">Багийн саналын маягт<ArrowRight size={17} /></a>
+            <a className={styles.ctaGhost} href={quickForm} target="_blank" rel="noopener noreferrer">Түргэн асуулт (англи маягт)</a>
             <a className={styles.ctaGhost} href={wa} target="_blank" rel="noreferrer">WhatsApp-аар асуух</a>
             <a className={styles.ctaGhost} href="mailto:riot.training.base@gmail.com">riot.training.base@gmail.com</a>
           </div>

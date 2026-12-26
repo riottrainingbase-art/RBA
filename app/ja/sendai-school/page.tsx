@@ -4,7 +4,7 @@ import {GrowthClickTracking} from "@/components/growth-click-tracking";
 import styles from "./school-growth.module.css";
 import { programmeSsot } from "@/lib/programme-ssot";
 import { sendaiU12FeeCopy } from "@/lib/sendai-u12-fee-copy";
-import { schoolEnrollmentFeePaymentLink, schoolEnrollmentFeeTrialOffsetPaymentLink, u12SchoolAnnualPaymentLink, u12SchoolMonthlyPaymentLink, u15SchoolAnnualPaymentLink, u15SchoolMonthlyPaymentLink } from "@/lib/monthly-payment-links";
+import { schoolEnrollmentFeePaymentLink, u12SchoolAnnualPaymentLink, u12SchoolMonthlyPaymentLink, u15SchoolAnnualPaymentLink, u15SchoolMonthlyPaymentLink } from "@/lib/monthly-payment-links";
 const u12Fees=sendaiU12FeeCopy(programmeSsot["sendai-u12-school"]);
 
 export const metadata:Metadata={
@@ -126,7 +126,7 @@ export default function SendaiSchoolPage(){
               <h3 style={{fontSize:24,margin:"6px 0 10px"}}>入会金</h3>
               <p style={{fontSize:26,fontWeight:800,margin:"0 0 14px"}}>11,500円<span style={{fontSize:13,fontWeight:600}}>（税込・初回のみ）</span></p>
               <a href={schoolEnrollmentFeePaymentLink.url} target="_blank" rel="noopener noreferrer" data-growth-id="sendai-school-fees-enrollment" style={basicButton}>入会金のお支払い →</a>
-              <p style={{fontSize:13,lineHeight:1.8,color:"#6d5d42",margin:"14px 0 0"}}>有料体験（1,500円）を済ませた方は、体験料を差し引いた10,000円の専用ページをご利用ください。<a href={schoolEnrollmentFeeTrialOffsetPaymentLink.url} target="_blank" rel="noopener noreferrer" data-growth-id="sendai-school-fees-enrollment-offset" style={{color:navy,fontWeight:700}}>体験済みの方の入会金（10,000円） →</a></p>
+              <p style={{fontSize:13,lineHeight:1.8,color:"#6d5d42",margin:"14px 0 0"}}>有料体験（1,500円）を済ませた方には、体験料を差し引いた金額の専用お支払いページを個別にご案内します。</p>
             </article>
             <article style={{border:"1px solid #e6e1d9",padding:"clamp(22px,2.9vw,32px)"}}>
               <p style={{fontSize:12,letterSpacing:2,fontWeight:800,color:"#704f2d"}}>ELEMENTARY / U12</p>
