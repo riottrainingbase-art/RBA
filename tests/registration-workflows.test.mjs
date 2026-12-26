@@ -16,7 +16,7 @@ test("review and restricted routes cannot expose shared payment links",()=>{
 });
 
 import {readFileSync} from "node:fs";
-import {priceGate,validOpen,EVENT,PLAN,FORM,TOTAL,DEPOSIT,BALANCE} from "../lib/rizehope-individual-policy.ts";
+import {selectRizehopeLiveKey,priceGate,validOpen,EVENT,PLAN,FORM,TOTAL,DEPOSIT,BALANCE} from "../lib/rizehope-individual-policy.ts";
 const individual={id:"player-entry",team_entry_id:"team-entry",guardian_email:"guardian@example.invalid",guardian_name:"Example",region:"宮城県",source_form_id:FORM,source_submission_id:"123456789012345",source_submitted_at:"2026-12-16T00:00:00Z",status:"approved_pending_deposit",terms_version:"RZ-terms-v1",terms_evidence_reference:"example-evidence-id",terms_accepted_at:"2026-12-16T00:00:00Z",total_jpy:TOTAL,deposit_jpy:DEPOSIT,balance_jpy:BALANCE,stripe_deposit_checkout_session_id:null,stripe_deposit_payment_intent_id:null,deposit_paid_at:null};
 test("RIZEHOPE price policy denies unknown consent, capacity state, legacy price and repeat payment",()=>{
  assert.equal(priceGate(individual),true);
@@ -35,4 +35,12 @@ test("RIZEHOPE write and receipt pathways retain explicit locks, owner authoriza
  for(const literal of ["rizehope_2027_united_import_interest","rizehope_2027_accept_team","rizehope_2027_united_select_player","rizehope_2027_united_record_guardian_terms","internal_RBA_owner_approval"])assert.ok(actions.includes(literal),literal);
  assert.ok(hook.includes("constructEvent"));assert.ok(hook.includes("stripe-signature"));
  assert.ok(!actions.includes("service_role"));assert.ok(!ops.includes("paymentLinks.create"));
+});
+
+// Synthetic strings only; never store real credentials in tests.
+test("RIZEHOPE scoped credential wins, invalid dedicated config fails closed, legacy remains compatible",()=>{
+ assert.equal(selectRizehopeLiveKey("rk_live_synthetic","sk_live_legacy"),"rk_live_synthetic");
+ assert.equal(selectRizehopeLiveKey(undefined,"sk_live_legacy"),"sk_live_legacy");
+ for(const bad of ["","rk_test_synthetic","sk_live_bad key","pk_live_synthetic"]) assert.equal(selectRizehopeLiveKey(bad,"sk_live_legacy"),null);
+ assert.equal(selectRizehopeLiveKey(undefined,undefined),null);
 });
