@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { malayPaths } from "@/lib/malay-public-pages";
 import { getPublicJournalPosts, type ContentLocale } from "@/lib/public-content";
 import { journalLearningPaths } from "@/lib/journal-learning-paths";
+import { chinaEditorialPaths } from "@/lib/china-journal";
 
 export const revalidate=300;
 
@@ -68,6 +69,7 @@ export default async function sitemap():Promise<MetadataRoute.Sitemap>{
     {path:"/ja/international/rizehope-japan-2027",lastModified:"2026-11-30T00:00:00Z"},
     {path:"/international/rizehope-japan-2027",lastModified:"2026-11-30T00:00:00Z"},
     {path:"/zh-cn/international",lastModified:"2026-12-25T00:00:00Z"},
+    ...chinaEditorialPaths.map(path=>({path,lastModified:"2026-12-27T00:00:00Z"})),
     {path:"/ms/d-hub",lastModified:"2026-12-14T00:00:00Z"},
     {path:"/ms/d-hub/coaches",lastModified:"2026-12-14T00:00:00Z"},
     {path:"/ms/d-hub/players",lastModified:"2026-12-14T00:00:00Z"},
