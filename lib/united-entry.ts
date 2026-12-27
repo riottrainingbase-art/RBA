@@ -7,6 +7,7 @@ const confirmedInterestRoutes:Record<string,string>={
  "rizehope":"https://form.jotform.com/263243952545057",
  "shenzhen":"https://form.jotform.com/263237260217048",
  "fukuoka":"/ja/my-homecourt/fukuoka-u13-2027",
+ "kanzaki":"/ja/events/chiba-development-camp-2027#kanzaki-cup",
 };
 // Treat malformed dates and stale editorial states as non-actionable.
 // This guards presentation only; existing checkout and server-side payment gates are unchanged.
