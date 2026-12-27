@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import {test} from "node:test";
 import {readFileSync,existsSync} from "node:fs";
 import {registrationEntries, visibleRegistrationEntries, isRegistrationEntryVisible} from "../lib/rba-registration-directory.ts";
-import {getShizugawaHostedCheckout} from "../lib/miyagi-united-payments.ts";
+import {getShizugawaHostedCheckout,getMiyagiPayment} from "../lib/miyagi-united-payments.ts";
 const read=p=>readFileSync(new URL(p,import.meta.url),"utf8");
 test("directory contains unique canonical internal entry points, not payment URLs",()=>{
  assert.equal(new Set(registrationEntries.map(e=>e.id)).size,registrationEntries.length);
@@ -145,4 +145,21 @@ test("Miyagi payment bridge never presents RIZEHOPE individual registration as i
  assert.match(page,/海外チームは料金・条件の書面合意前に支払いは不要/);
  assert.doesNotMatch(page,/国内チーム・個人参加は申込時に前金を決済できます/);
  assert.match(page,/getShizugawaHostedCheckout\(\)/);
+});
+
+
+test("February Shizugawa venue withdrawal blocks new payments, even with fully configured legacy credentials",()=>{
+ const before=new Date("2026-12-25T06:49:59+09:00"), cutoff=new Date("2026-12-25T06:50:00+09:00"), after=new Date("2027-01-15T12:00:00+09:00");
+ const env={MIYAGI_UNITED_SHIZUGAWA_PAYMENT_ENABLED:"true",MIYAGI_UNITED_SHIZUGAWA_EARLY_UNTIL:"2026-12-07T00:00:00+09:00",MIYAGI_UNITED_SHIZUGAWA_CAPACITY:"30",MIYAGI_UNITED_TERMS_VERSION:"miyagi-2027-v1",MIYAGI_UNITED_WEBHOOK_SECRET:"fixture",STRIPE_SECRET_KEY:"fixture",SUPABASE_SERVICE_ROLE_KEY:"fixture",MIYAGI_UNITED_RIZEHOPE_PAYMENT_ENABLED:"true",MIYAGI_UNITED_RIZEHOPE_EARLY_UNTIL:"2026-12-07T00:00:00+09:00",MIYAGI_UNITED_RIZEHOPE_CAPACITY:"12"};
+ assert.equal(getShizugawaHostedCheckout(before).open,true);
+ assert.equal(getMiyagiPayment("shizugawa",before,env).payable,true);
+ for(const now of [cutoff,after]){
+  assert.equal(getShizugawaHostedCheckout(now).open,false);
+  assert.equal(getMiyagiPayment("shizugawa",now,env).payable,false);
+  assert.equal(getMiyagiPayment("shizugawa",now,env).amount,null);
+  assert.equal(getMiyagiPayment("rizehope",now,env).amount,24800);
+ }
+ const api=read("../app/api/commerce/miyagi-united-checkout/route.ts");assert.match(api,/if\(programme==="shizugawa"\)return fail\("2月の志津川育成合宿は新規受付停止中/);
+ const page=read("../app/ja/events/shizugawa-united-2027/payment/page.tsx");assert.match(page,/hosted.open\?/);assert.match(page,/再決済不要/);
+ const home=read("../components/united-miyagi.tsx");assert.match(home,/代替日程・会場は未確定/);assert.doesNotMatch(home,/そのままお越しください/);
 });
