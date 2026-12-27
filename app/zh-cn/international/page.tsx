@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { SimplifiedChineseHub } from "@/components/simplified-chinese-hub";
 import { AsiaHostingCn } from "@/components/asia-hosting-cn";
 import { HostingManualCn } from "@/components/hosting-manual";
+import { NewsletterLetterCn } from "@/components/newsletter-letter";
 import { CnHubExtras } from "@/components/cn-hub-extras";
 
 export const metadata: Metadata = {
@@ -36,6 +37,7 @@ export default function Page() {
     <SimplifiedChineseHub>
       <AsiaHostingCn />
       <HostingManualCn />
+      <NewsletterLetterCn />
       <CnHubExtras />
     </SimplifiedChineseHub>
   );
