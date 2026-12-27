@@ -14,7 +14,7 @@ export async function generateMetadata({params}:{params:Promise<{slug:string}>})
     description:p.standfirst,
     alternates:{
       canonical:url,
-      languages:{
+      languages:slug==="numerical-advantage-and-transfer-3v2-to-3v3"?{ja:url,"zh-Hans":base+"/zh-cn/journal/"+slug}:{
         en:base+"/journal/"+slug,
         ja:base+"/ja/journal/"+slug,
         "zh-Hant-TW":base+"/zh-tw/journal/"+slug,
