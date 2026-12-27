@@ -11,7 +11,30 @@ import {DhubPlayerLibraryExplorer} from "./dhub-player-library-explorer";
 type Program="coach_lab"|"players";
 type PaidLocale="ja"|"en";
 type Source={title?:string;source?:string;year?:number;url?:string;note?:string};
-type Section={heading:string;paragraphs:string[]};
+type CourtNode=[string,number,number];
+type CourtArrow=[number,number,number,number,string];
+type Diagram={kind:"court";title:string;nodes:CourtNode[];arrows:CourtArrow[];caption:string}|{kind:"flow";title:string;steps:string[];caption:string};
+type QuizQuestion={prompt:string;options:string[];correct:number;explanation:string};
+type Section={heading:string;paragraphs:string[];diagram?:Diagram;quiz?:QuizQuestion[]};
+function LearningDiagram({diagram}:{diagram:Diagram}){
+ const legend=diagram.kind==="court"?"O：攻撃　D：守備　●：ボール　矢印：想定する動き":"";
+ return <figure style={{margin:"24px 0",padding:"clamp(12px,3vw,24px)",background:"#fff",border:"1px solid #ccd5d9",borderRadius:12}}>
+  {diagram.kind==="court"?<><svg viewBox="0 0 400 310" role="img" aria-label={diagram.title+"。"+diagram.caption} style={{display:"block",width:"100%",height:"auto",background:"#edf3f5",borderRadius:8}}>
+   <defs><marker id="dhub-arrow" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6" fill="#126886"/></marker></defs>
+   <g fill="none" stroke="#a5b7bd" strokeWidth="1.5"><rect x="20" y="16" width="360" height="276" rx="2"/><rect x="145" y="16" width="110" height="100"/><path d="M145 116a55 44 0 0 0 110 0 M53 16v25a147 147 0 0 0 294 0V16"/><path d="M182 28h36"/><circle cx="200" cy="39" r="10"/></g>
+   {diagram.arrows.map(([x1,y1,x2,y2,label],i)=>{const sx=20+x1*3.6,sy=16+y1*2.76,ex=20+x2*3.6,ey=16+y2*2.76;const dx=ex-sx,dy=ey-sy,l=Math.hypot(dx,dy)||1;return <line key={i+label} x1={sx+dx/l*16} y1={sy+dy/l*16} x2={ex-dx/l*18} y2={ey-dy/l*18} stroke="#126886" strokeWidth="2.8" strokeDasharray={label==="パス"?"7 4":undefined} markerEnd="url(#dhub-arrow)"/>})}
+   {diagram.nodes.filter(([label])=>label!=="リング").map(([label,x,y],i)=><g key={i+label}><circle cx={20+x*3.6} cy={16+y*2.76} r="16" fill={label.startsWith("D")?"#b23c38":"#185878"} stroke="white" strokeWidth="2"/><text x={20+x*3.6} y={16+y*2.76+4} fill="#fff" fontSize="11" fontWeight="700" textAnchor="middle">{label}</text></g>)}
+  </svg><p style={{fontSize:14,margin:"10px 0"}}>{legend}</p><ol style={{display:"flex",gap:"8px 20px",flexWrap:"wrap",paddingLeft:20,margin:"8px 0"}}>{diagram.arrows.map((a,i)=><li key={i}>{a[4]}</li>)}</ol></>:<ol aria-label={diagram.title} style={{padding:0,listStyle:"none",display:"flex",alignItems:"stretch",flexWrap:"wrap",gap:12}}>{diagram.steps.map((step,i)=><li key={i} style={{flex:"1 1 115px",border:"1px solid #bed0d7",borderTop:"4px solid #185878",borderRadius:8,padding:"12px",background:"#f4f8fa",fontWeight:700,fontSize:15}}><span style={{display:"block",fontSize:12,color:"#185878",marginBottom:8}}>STEP {i+1}</span>{step}</li>)}</ol>}
+  <figcaption style={{fontSize:15,lineHeight:1.8,color:"#46545c"}}>{diagram.caption}（RBA独自の学習図。公式の図表ではありません。）</figcaption>
+ </figure>
+}
+function LearningQuiz({quiz}:{quiz:QuizQuestion[]}){
+ return <div style={{display:"grid",gap:16,marginTop:18}}>{quiz.map((q,i)=><fieldset key={i} style={{minWidth:0,border:"1px solid #c4d1d6",background:"#fff",borderRadius:10,padding:18}}>
+ <legend style={{fontWeight:800,fontSize:17,lineHeight:1.5,padding:"0 6px"}}>問{i+1}　{q.prompt}</legend>
+ {q.options.map((opt,j)=><label key={j} style={{display:"flex",alignItems:"center",gap:10,padding:12,marginBottom:8,background:"#f3f6f7",borderRadius:6,cursor:"pointer",fontSize:16,lineHeight:1.5}}><input type="radio" name={"dhub-question-"+i} value={j} style={{width:20,height:20,accentColor:"#185878"}}/><span>{String.fromCharCode(65+j)}. {opt}</span></label>)}
+ <details style={{marginTop:12,borderTop:"1px solid #d2dce0",paddingTop:12}}><summary style={{cursor:"pointer",fontWeight:800,color:"#185878",padding:"6px 0"}}>正解と解説を確認する</summary><p style={{fontSize:16,marginBottom:0}}><strong>正解：{String.fromCharCode(65+q.correct)}</strong>　{q.explanation}</p></details>
+ </fieldset>)}</div>
+}
 type PaidArticle={
  id:string;slug:string;category:string;title:string;summary:string;reading:string;
  sections:Section[];field_action:string;reflection_questions:string[];
@@ -65,6 +88,8 @@ export async function DhubPaidLibrary({program,slug,locale="ja"}:{program:Progra
   if(error||!data)notFound();
   const article=data as PaidArticle;
   const sources=Array.isArray(article.source_references)?article.source_references:[];
+  const hasLearningQuiz=program==="coach_lab"&&locale==="ja"&&article.slug.startsWith("jba-guideline-lab-")&&article.sections.some(section=>Array.isArray(section.quiz)&&section.quiz.length>0);
+  const articleSections=hasLearningQuiz?article.sections.filter(section=>section.heading!=="理解度テスト｜解答と解説"):article.sections;
   const isJaPlayerArticle=program==="players"&&locale==="ja";
   const isPlayerPath=isJaPlayerArticle&&article.editorial_note?.startsWith("GRADE6_12M|");
   const {data:articleProgress}=isJaPlayerArticle?await supabase.from("dhub_paid_article_progress")
@@ -113,14 +138,15 @@ export async function DhubPaidLibrary({program,slug,locale="ja"}:{program:Progra
 
     <section className={styles.readingGuide}>
       <div><p className={styles.eyebrow}>{locale==="ja"?"この記事で扱うこと":"IN THIS ARTICLE"}</p><strong>{locale==="ja"?"気になる見出しから読んでも構いません。":"Start with the section that matters most right now."}</strong></div>
-      <nav>{article.sections.map((section,index)=><Link href={"#paid-section-"+index} key={section.heading}><span>{String(index+1).padStart(2,"0")}</span>{section.heading}</Link>)}</nav>
+      <nav>{articleSections.map((section,index)=><Link href={"#paid-section-"+index} key={section.heading}><span>{String(index+1).padStart(2,"0")}</span>{section.heading}</Link>)}</nav>
     </section>
 
     <article className={styles.articleBody}>
-      {article.sections.map((section,index)=><section id={"paid-section-"+index} key={section.heading}>
+      {articleSections.map((section,index)=><section id={"paid-section-"+index} key={section.heading}>
         <span>{String(index+1).padStart(2,"0")}</span>
         <h2>{section.heading}</h2>
-        {section.paragraphs.map(p=><p key={p}>{p}</p>)}
+        {section.diagram&&hasLearningQuiz?<LearningDiagram diagram={section.diagram}/>:null}
+        {Array.isArray(section.quiz)&&section.quiz.length&&hasLearningQuiz?<LearningQuiz quiz={section.quiz}/>:section.paragraphs.map(p=><p key={p}>{p}</p>)}
       </section>)}
 
       <section className={styles.action}>
