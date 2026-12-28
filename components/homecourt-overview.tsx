@@ -36,7 +36,7 @@ const worldPath={ja:[["YOUR COURT","日常のコート","毎日の練習を通�
 const courtLanguage={ja:[["SCAN","見る・確認する"],["SPACE","間隔を取る"],["ONE MORE","もう1本パスをつなぐ"],["SWITCH","守る相手を入れ替える"],["HELP","ヘルプに入る"],["NEXT PLAY","次のプレーへ切り替える"]],en:[["SCAN","Check the floor"],["SPACE","Create spacing"],["ONE MORE","Move it one more"],["SWITCH","Exchange matchups"],["HELP","Support a teammate"],["NEXT PLAY","Move on immediately"]],"zh-tw":[["SCAN","先觀察"],["SPACE","拉開空間"],["ONE MORE","再多傳一次"],["SWITCH","換防"],["HELP","協防"],["NEXT PLAY","立刻進入下一球"]],"zh-cn":[["SCAN","先观察"],["SPACE","拉开空间"],["ONE MORE","再多传一次"],["SWITCH","换防"],["HELP","协防"],["NEXT PLAY","立刻进入下一球"]],ko:[["SCAN","코트 확인"],["SPACE","간격 만들기"],["ONE MORE","한 번 더 연결"],["SWITCH","수비 전환"],["HELP","도움 수비"],["NEXT PLAY","다음 플레이로 전환"]]} as const;
 
 const todayJst=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Tokyo",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
-const localeIndex=(locale:Locale)=>locale==="en"?0:locale==="ja"?1:locale==="zh-tw"?2:3;
+const localeIndex=(locale:Locale)=>locale==="en"?0:locale==="ja"?1:locale==="zh-tw"?2:locale==="zh-cn"?4:3;
 function ageGroup(birthYear:number|null){if(!birthYear)return null;const age=new Date().getFullYear()-birthYear;return age<=8?"U8":age<=10?"U10":age<=12?"U12":age<=15?"U15":age<=18?"U18":"ADULT";}
 export function HomecourtOverview(props:Props){
  const {locale,userId,role,displayName,region,birthYear,nextEvent}=props;const c=tx[locale];const db=useMemo(()=>createClient(),[]);const [data,setData]=useState(empty);const [busy,setBusy]=useState("");const age=ageGroup(birthYear);const actualRole=role==="admin"?"coach":role;
