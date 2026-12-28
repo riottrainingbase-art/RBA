@@ -10,6 +10,7 @@ const words={
   ja:{title:"既存のカレンダーから予定を取り込む",body:"Googleカレンダーなどから書き出したICSまたはCSVファイルを読み込めます。内容を確認して取り込みを実行するまでは、データは保存されません。",choose:"ICS／CSVファイルを選択",found:"件の予定が見つかりました",import:"選択した予定を取り込む",done:"予定を取り込みました",error:"ファイルを読み取れませんでした。ファイル形式と日時をご確認ください。"},
   en:{title:"Import an existing calendar",body:"Import ICS exported from Google Calendar or a CSV. Nothing is sent until you review and confirm.",choose:"Choose ICS / CSV",found:"items ready",import:"Import reviewed events",done:"Events imported",error:"We could not read that file. Check its format and dates."},
   "zh-tw":{title:"匯入現有日曆",body:"可匯入Google Calendar等匯出的ICS或CSV。確認匯入前不會傳送資料。",choose:"選擇ICS／CSV",found:"項已讀取",import:"匯入已確認行程",done:"已匯入行程",error:"無法讀取。請確認格式與日期。"},
+  "zh-cn":{title:"导入现有日历",body:"可导入Google Calendar等导出的ICS或CSV。确认导入前不会发送数据。",choose:"选择ICS／CSV",found:"项已读取",import:"导入已确认行程",done:"已导入行程",error:"无法读取。请确认格式与日期。"},
   ko:{title:"기존 캘린더 가져오기",body:"Google Calendar 등에서 내보낸 ICS 또는 CSV를 가져옵니다. 확인 전에는 데이터가 전송되지 않습니다.",choose:"ICS／CSV 선택",found:"개 준비됨",import:"확인한 일정 가져오기",done:"일정을 가져왔습니다",error:"파일을 읽을 수 없습니다. 형식과 날짜를 확인하세요."}
 } as const;
 function icsDate(value:string){const raw=value.trim();if(/^\d{8}$/.test(raw))return new Date(`${raw.slice(0,4)}-${raw.slice(4,6)}-${raw.slice(6,8)}T09:00:00+09:00`).toISOString();const m=raw.match(/^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})(Z?)$/);if(!m)throw new Error("date");return new Date(`${m[1]}-${m[2]}-${m[3]}T${m[4]}:${m[5]}:${m[6]}${m[7]?"Z":"+09:00"}`).toISOString();}

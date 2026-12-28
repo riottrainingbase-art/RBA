@@ -3,7 +3,7 @@ import Image from "next/image";
 import {SiteFrame} from "./site-frame";
 import {GrowthClickTracking} from "./growth-click-tracking";
 import styles from "../app/ja/services/services.module.css";
-type Lang="en"|"zh-tw"|"ko";
+type Lang="en"|"zh-tw"|"zh-cn"|"ko";
 const copy={
  en:{
  title:"RBA official services & fees",headline:"Learn, develop and work together.",sub:"Choose the support that fits your purpose.",intro:"Compare the purpose, fees, eligibility and official entry points for players, families, coaches, teams and businesses. Each service has its own contract.",
@@ -25,6 +25,16 @@ const copy={
  ],
  extra:"海外球隊訪日及交流",advanced:"尚未正式推出的個別指導、持續支持及企業培訓，僅接受諮詢與報價。",advanceLink:"進階服務（日文）",process:"透明的申請流程",steps:[["選擇目的","確認年齡、所屬球隊、指導課題或企業目標。"],["確認條件","確認日期、場地、資格、額外費用、權利及取消規定。"],["使用官方入口","使用正確表單及付款方式；意向登記不是付費申請。"],["持續學習","回顧參加經驗，定期扣款依約定方案。"]],note:"本頁不保證名額、付款受理或資格。國際旅行、住宿及未成年人活動須另行確認；最終條件以官方申請或書面報價為準。",ask:"免費聯絡RBA"
  },
+ "zh-cn":{
+ title:"RBA 官方服务与费用",headline:"学习、成长、共同合作。",sub:"依照目的选择适合的支持。",intro:"球员、家长、教练、球队与企业可比较服务内容、费用、资格及官方入口；各服务适用不同合约。",
+ roles:[
+ ["球员与家长","不止一次训练的培育","每月3,300日圆","HOMECOURT月费方案提供目标、回顾与培育资源，也有免费内容。学校、俱乐部及远征参加费另计。","登记月费3,300日圆；加入前确认税费、扣款及最新条款。","查看HOMECOURT","寻找活动与训练"],
+ ["教练","学习、实践、回顾","每月3,300日圆","D-HUB COACH LAB结合训练设计、比赛判断与长期培育，不只是视频数据库。","COACH LAB登记月费；客座讲师及特别线上讲座另计。每周二20:00–21:30日本时间的学习方案，请确认会员日程。","查看D-HUB","教练教育"],
+ ["球队与主办者","依需求设计训练","3小时33,000日圆起","了解年龄、人数、场地、人员及培育课题后，设计将技术、判断与比赛理解相连接的训练。","参考：半日55,000日圆／全日88,000日圆。场地、交通、税费及最终内容以书面确认，报价前无需付款。","免费咨询主办","球队训练详情（日文）"],
+ ["企业与地方伙伴","支持孩子的成长","每月11,000日圆","月费广告包含约定的官方页面及活动报告曝光。活动赞助及地方合作另行协议。","每月一个广告单位（含税）。赞助、单次支持、年度冠名为不同合约；现有伙伴无需重复付款。","广告详情（日文）","洽谈合作"]
+ ],
+ extra:"海外球队访日及交流",advanced:"尚未正式推出的个别指导、持续支持及企业培训，仅接受咨询与报价。",advanceLink:"高级服务（日文）",process:"透明的申请流程",steps:[["选择目的","确认年龄、所属球队、指导课题或企业目标。"],["确认条件","确认日期、场地、资格、额外费用、权利及取消规定。"],["使用官方入口","使用正确表单及付款方式；意向登记不是付费申请。"],["持续学习","回顾参加经验，定期扣款依约定方案。"]],note:"本页不保证名额、付款受理或资格。国际旅行、住宿及未成年人活动须另行确认；最终条件以官方申请或书面报价为准。",ask:"免费联系RBA"
+ },
  ko:{
  title:"RBA 공식 서비스·요금",headline:"배우고 성장하고 함께합니다.",sub:"목적에 맞는 지원을 선택하세요.",intro:"선수·보호자·지도자·팀·기업별 서비스, 요금, 대상 및 공식 신청 창구를 비교할 수 있습니다. 서비스별 계약은 서로 다릅니다.",
  roles:[
@@ -36,8 +46,8 @@ const copy={
  extra:"해외팀 일본 방문·교류",advanced:"아직 정식 출시하지 않은 개별 멘토링, 지속 지원 및 기업 교육은 상담·견적만 가능합니다.",advanceLink:"심화 서비스(일본어)",process:"투명한 신청 절차",steps:[["목적 선택","연령, 소속팀, 지도 과제 또는 기업 목적을 고려합니다."],["조건 확인","일정, 장소, 대상, 추가 비용, 권리 및 취소 규정을 확인합니다."],["공식 창구 이용","해당 양식과 결제 경로를 이용합니다. 의향 등록은 유료 신청이 아닙니다."],["학습 지속","참가를 돌아보고 정기 결제는 계약 조건에 따릅니다."]],note:"이 안내는 정원, 결제 승인 또는 참가 자격을 보장하지 않습니다. 해외여행, 숙박 및 미성년자 활동은 별도 확인이 필요합니다. 최종 조건은 공식 신청 또는 서면 견적을 따릅니다.",ask:"RBA 무료 문의"
  }
 } as const;
-const langUrls={en:"https://riotbasketballacademy.com/services",ja:"https://riotbasketballacademy.com/ja/services","zh-Hant-TW":"https://riotbasketballacademy.com/zh-tw/services",ko:"https://riotbasketballacademy.com/ko/services"};
-export function serviceMetadata(locale:Lang):Metadata{const c=copy[locale];return {title:c.title,description:c.intro,alternates:{canonical:locale==="zh-tw"?langUrls["zh-Hant-TW"]:langUrls[locale],languages:langUrls}}}
+const langUrls={en:"https://riotbasketballacademy.com/services",ja:"https://riotbasketballacademy.com/ja/services","zh-Hant-TW":"https://riotbasketballacademy.com/zh-tw/services","zh-Hant-CN":"https://riotbasketballacademy.com/zh-cn/services",ko:"https://riotbasketballacademy.com/ko/services"};
+export function serviceMetadata(locale:Lang):Metadata{const c=copy[locale];return {title:c.title,description:c.intro,alternates:{canonical:locale==="zh-tw"?langUrls["zh-Hant-TW"]:locale==="zh-cn"?langUrls["zh-Hant-CN"]:langUrls[locale],languages:langUrls}}}
 export function LocalizedServices({locale}:{locale:Lang}){
  const c=copy[locale],prefix=locale==="en"?"":"/"+locale,ids=["families","coaches","teams","corporate"] as const;
  const hrefs=[[prefix+"/home-court",prefix+"/opportunities"],[prefix+"/d-hub",prefix+"/coaches"],[prefix+"/clinic-request","/ja/team-training"],["/ja/support",prefix+"/partners"]];

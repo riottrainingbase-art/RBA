@@ -22,6 +22,7 @@ export function UnitedHero() {
         <h2 id="united-2027-title" className="mt-4 text-[13.5vw] font-black leading-[1.04] sm:text-7xl lg:text-[86px]">
           移籍なしで、<br />国際大会へ。
         </h2>
+        <p className="mt-5 text-lg font-black tracking-wide sm:text-2xl">アジアをまたいで、世界へ挑戦する。</p>
         <p className="mt-6 max-w-3xl text-base font-bold leading-8 sm:text-lg sm:leading-9">
           RBA UNITEDは、学校やクラブの所属を変えずに国際大会へ出られる、RBAのフラッグシップ・プログラムです。個人で申し込み、その大会のためだけに編成されるUNITEDの選手として、国内大会から海外の国際大会まで出場します。移籍も、選抜も、必要ありません。
         </p>

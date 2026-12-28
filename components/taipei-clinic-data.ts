@@ -1,9 +1,9 @@
 import { localePath, type Locale } from "./site-frame";
 
 export const taipeiClinicSessions = [
-  { date: "2026-12-11", start: "18:30", end: "20:00", weekday: { ja: "金", en: "Fri", "zh-tw": "五", ko: "금" } },
-  { date: "2026-12-12", start: "16:00", end: "18:00", weekday: { ja: "土", en: "Sat", "zh-tw": "六", ko: "토" } },
-  { date: "2026-12-13", start: "14:00", end: "16:00", weekday: { ja: "日", en: "Sun", "zh-tw": "日", ko: "일" } },
+  { date: "2026-12-11", start: "18:30", end: "20:00", weekday: { ja: "金", en: "Fri", "zh-tw": "五", "zh-cn": "五", ko: "금" } },
+  { date: "2026-12-12", start: "16:00", end: "18:00", weekday: { ja: "土", en: "Sat", "zh-tw": "六", "zh-cn": "六", ko: "토" } },
+  { date: "2026-12-13", start: "14:00", end: "16:00", weekday: { ja: "日", en: "Sun", "zh-tw": "日", "zh-cn": "日", ko: "일" } },
 ] as const;
 
 export const taipeiClinicCopy = {
@@ -26,6 +26,16 @@ export const taipeiClinicCopy = {
     team: "12/11（五）天母18:30–20:00、12/12（六）內湖16:00–18:00、12/13（日）林口14:00–16:00，全部為台灣時間。",
     teamCta: "向 SPARTANS 洽詢報名",
     details: "查看台北訓練營時程",
+  },
+  "zh-cn": {
+    title: "台北篮球训练营",
+    dates: "2026 年 12 月 11–13 日",
+    zone: "台湾时间（UTC+8）",
+    place: "台湾·台北",
+    pending: "12/11 天母已满员。12/12 内湖（名额20人）、12/13 林口（名额15人）报名中。7–15 岁，每场 NT$1,150／人。依12月1日主办方公告，最新名额请向 SPARTANS 确认。",
+    team: "12/11（五）天母18:30–20:00、12/12（六）内湖16:00–18:00、12/13（日）林口14:00–16:00，全部为台湾时间。",
+    teamCta: "向 SPARTANS 咨询报名",
+    details: "查看台北训练营日程",
   },
   en: {
     title: "Taipei Basketball Clinic",

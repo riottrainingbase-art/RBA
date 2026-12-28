@@ -2,7 +2,7 @@ import type { Locale } from "./site-frame";
 import { SiteFrame } from "./site-frame";
 import styles from "./governance-localized-summary.module.css";
 
-type TranslationLocale = Extract<Locale, "en" | "zh-tw" | "ko">;
+type TranslationLocale = Extract<Locale, "en" | "zh-tw" | "zh-cn" | "ko">;
 
 const copy = {
   en: {
@@ -40,6 +40,24 @@ const copy = {
     original: "閱讀日文現行規章與完整草案",
     note: "本頁為便於理解的翻譯摘要，不能取代日文規章全文；不得據此推定已取得法人登記、公益認證或法律上的特別資格。",
     contact: "洽詢團體治理事項",
+  },
+  "zh-cn": {
+    back: "返回 RBA",
+    kicker: "ORGANISATION / GOVERNANCE",
+    title: "团体概要与治理原则",
+    intro: "说明青少年篮球培育活动的经费来源，以及现行规章与尚未生效草案的区别。",
+    role: "Riot Basketball Academy（RBA）·活动据点：日本仙台",
+    current: "现行团体规章",
+    currentDate: "2026年7月7日起施行",
+    currentBody: "RBA的日文现行规章以青少年健全发展、教练与家长教育、国内外交流为宗旨；活动可收取参加费、会费、捐款、赞助及其他收入，但不将盈余分配给成员。支付合理的活动费用后，余额继续用于团体宗旨。",
+    proposed: "研议中的治理修订",
+    proposedStatus: "仅为草案·尚未生效",
+    proposedBody: "另一份29条草案规划会员资格、决策进程、利益冲突、合理报酬、会计管理、儿少安全与解散后资产处理。该草案尚未正式通过。",
+    legal: "非营利宗旨不等于取得法人资格",
+    legalBody: "收取参加费不必然表示以营利为目的；但自述非营利宗旨，不代表已取得非营利法人资格、税务优惠或特定公共场馆的使用许可。各活动仍须依适用法规及场馆规定判断。",
+    original: "阅读日文现行规章与完整草案",
+    note: "本页为便于理解的翻译摘要，不能取代日文规章全文；不得据此推定已取得法人登记、公益认证或法律上的特别资格。",
+    contact: "咨询团体治理事项",
   },
   ko: {
     back: "RBA 소개로 돌아가기",

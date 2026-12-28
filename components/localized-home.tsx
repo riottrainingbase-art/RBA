@@ -54,6 +54,16 @@ const copy={
     asiaLabel:ui("zh-tw","access"),asiaTitle:["連結日本籃球的，","第一個實務窗口。"],asiaCopy:"為亞洲的學院、球隊、教練與家庭服務。請告訴我們單位、球員年齡、希望時間與學習目標，RBA將協助整理可行的下一步。",asiaCta:"洽詢日本交流",
     recordLabel:"現場足跡",recordTitle:"先理解在地環境。",recordCopy:"RBA曾在仙台、川崎、神戶、佐賀與沖繩等不同地區工作。我們不複製固定方案，而是先理解現場，再從真正的培育問題設計活動。",about:"關於RBA",
     contactLabel:"從真正的問題開始",contactTitle:["您的環境，","下一步需要什麼？"],contactCopy:"訓練營、教練學習、日本交流、體能對話與合作夥伴關係。計畫尚未完整也可以先聯絡。",contact:"聯絡RBA",whatsapp:"WhatsApp洽詢"
+  },"zh-cn":{
+    title:["以专业与尊重培育，","让每个孩子自由成长。"],lede:"RBA以日本仙台为基地，通过全国巡回课程、科学化体能训练、教练学习与国际交流，陪伴球员及家庭探索长期成长的可能。",
+    primary:"查看活动日程",secondary:"邀请RBA",proof:[["3,000+","2025年中以来累计参与人次"],["25","日本全国活动地区"],["4语言","EN·日本语·繁中·한국어"]],image:"哨声结束后，成长仍在继续。",
+    clinicLabel:"国际在线教练讲座 · 2026年11月25日",clinicTitle:"现代篮球中的射手培养与运用",clinicCopy:"11月25日讲座已结束。录像观看与条件请洽RBA。",clinicDetail:"查看讲座详情",clinicApply:"录像信息",clinicHero:"11月25日 · TORSTEN LOIBL在线讲座",clinicAchievements:[["B.PREMIER","Levanga Hokkaido 主教练"],["FIBA WABC","Level 3 Coach Instructor Status · 2026 RPL认定"],["WABC","运行委员会委员"],["3x3 世界冠军","2019 女子U23 · Director Coach"]],
+    routesLabel:"从这里开始",routesTitle:"参加。培育。挑战。合作。",routesCopy:"清楚区分 Development Camp 与 RBA UNITED，依目的选择入口。",routes:[["球员与家庭","寻找目前开放的培育机会","opportunities"],["DEVELOPMENT CAMP","通过训练、比赛与反思深化成长","camp"],["RBA UNITED","以期间限定团队挑战大会、远征与交流","united"],["教练","参加Torsten Loibl在线教练讲座","events/torsten-loibl-online-clinic"],["主办单位","邀请RBA到您的城市或球队","clinic-request"],["球队赴日","咨询日本训练营及篮球交流","international/japan-experience"]],
+    position:"我们的立场",positionTitle:["培育不是选拔。","也不是提早求胜。"],positionCopy:"年轻球员需要学会观察、选择、运行与反思。RBA以比赛为内核设计符合年龄的学习，并以负荷、恢复、睡眠、营养与长期健康作为体能训练基础。",readApproach:"阅读培育理念",
+    workLabel:"RBA链接的领域",workTitle:"四个专业领域，一个完整培育环境。",work:[["01","球员发展","阅读情境、决策、节奏、空间、基本功与团队合作。"],["02","体能训练","科学化体能准备、负荷管理、恢复与长期健康。"],["03","教练学习","提问、观察、训练设计，以及直接向国际教练学习。"],["04","亚洲交流","不是篮球观光，而是围绕共同培育课题的真实交流。"]],
+    asiaLabel:ui("zh-cn","access"),asiaTitle:["链接日本篮球的，","第一个实务窗口。"],asiaCopy:"为亚洲的学院、球队、教练与家庭服务。请告诉我们单位、球员年龄、希望时间与学习目标，RBA将协助整理可行的下一步。",asiaCta:"咨询日本交流",
+    recordLabel:"现场足迹",recordTitle:"先理解在地环境。",recordCopy:"RBA曾在仙台、川崎、神户、佐贺与冲绳等不同地区工作。我们不拷贝固定方案，而是先理解现场，再从真正的培育问题设计活动。",about:"关于RBA",
+    contactLabel:"从真正的问题开始",contactTitle:["您的环境，","下一步需要什么？"],contactCopy:"训练营、教练学习、日本交流、体能对话与合作伙伴关系。计划尚未完整也可以先联系。",contact:"联系RBA",whatsapp:"WhatsApp咨询"
   },
   ko:{
     title:["코트에서 성장하고,","아시아와 연결됩니다."],lede:"RBA는 일본 센다이를 기반으로 하는 유소년 농구 육성 기관입니다. 현대적인 선수 성장, 과학적 체력 훈련, 코치 교육과 목적 있는 국제 교류를 하나의 환경으로 연결합니다.",
@@ -71,14 +81,14 @@ const copy={
 const homecourtCopy={
   en:{label:"RBA HOMECOURT / FREE MEMBER ACCESS",title:"Start free from MY HOME COURT.",body:"Choose PLAYER, PARENT or COACH. Access programmes, communities and role-based content, then upgrade only when paid membership fits.",open:"Open MY HOME COURT",about:"Free & paid membership",roles:["PLAYER","PARENT","COACH"]},
   ja:{label:"RBA / MY HOME COURT",title:"学びと経験を、自分の記録につなげる。",body:"MY HOME COURTは、活動、育成記事、参加履歴、次の挑戦を一つにつなぐ自分専用のページです。RBA IDは無料。さらに深く学び、毎週の実践につなげたい方には月額3,300円のHOMECOURT PLUSがあります。",open:"MY HOME COURTを見る",about:"HOMECOURT PLUSを見る",roles:["PLAYER／選手","PARENT／保護者","COACH／指導者"]},
-  "zh-tw":{label:"RBA HOMECOURT / 會員專區",title:"會員請從MY HOME COURT開始。",body:"活動日程、報名、付款、規則與角色專屬內容，集中在同一個清楚入口。",open:"開啟會員專區",about:"了解RBA HOMECOURT",roles:["球員","家長","教練"]},
+  "zh-tw":{label:"RBA HOMECOURT / 會員專區",title:"會員請從MY HOME COURT開始。",body:"活動日程、報名、付款、規則與角色專屬內容，集中在同一個清楚入口。",open:"開啟會員專區",about:"了解RBA HOMECOURT",roles:["球員","家長","教練"]},"zh-cn":{label:"RBA HOMECOURT / 会员专区",title:"会员请从MY HOME COURT开始。",body:"活动日程、报名、付款、规则与角色专属内容，集中在同一个清楚入口。",open:"打开会员专区",about:"了解RBA HOMECOURT",roles:["球员","家长","教练"]},
   ko:{label:"RBA HOMECOURT / 회원 페이지",title:"회원은 MY HOME COURT에서 시작하세요.",body:"일정, 신청, 결제, 규정과 역할별 콘텐츠를 하나의 명확한 입구에 모았습니다.",open:"회원 페이지 열기",about:"RBA HOMECOURT 안내",roles:["선수","보호자","코치"]},
 } as const;
 
 export function LocalizedHome({locale}:{locale:Locale}){
   const c=copy[locale];
   const hc=homecourtCopy[locale];
-  const message=locale==="ja"?"RBAについて相談したいです。":locale==="zh-tw"?"您好RBA，我想詢問活動或日本交流。":locale==="ko"?"안녕하세요 RBA. 프로그램이나 일본 교류에 대해 문의하고 싶습니다.":"Hello RBA, I would like to discuss a programme or Japan–Asia exchange.";
+  const message=locale==="ja"?"RBAについて相談したいです。":locale==="zh-tw"?"您好RBA，我想詢問活動或日本交流。":locale==="zh-cn"?"您好RBA，我想咨询活动或日本交流。":locale==="ko"?"안녕하세요 RBA. 프로그램이나 일본 교류에 대해 문의하고 싶습니다.":"Hello RBA, I would like to discuss a programme or Japan–Asia exchange.";
   const whatsapp="https://wa.me/818032483703?text="+encodeURIComponent(message);
   const torstenFeature=<section className={`torsten-feature section-pad${locale==="ja"?" torsten-feature-ja":""}`}><div><p className="section-index inverse">{c.clinicLabel}</p><p className="torsten-name">TORSTEN<br/>LOIBL</p></div><div><p className="eyebrow">{ui(locale,"offer")}</p><h2>{c.clinicTitle}</h2><p>{c.clinicCopy}</p><div className="torsten-achievements">{c.clinicAchievements.map(([label,detail])=><div key={label}><strong>{label}</strong><span>{detail}</span></div>)}</div><div className="sponsor-actions"><a className="button button-light" href={localePath(locale,"events/torsten-loibl-online-clinic")}>{c.clinicDetail}<ArrowRight size={17}/></a><a className="text-link light-link" href={localePath(locale,"events/torsten-loibl-online-clinic")} target="_blank" rel="noreferrer">{c.clinicApply}<ArrowUpRight size={16}/></a></div></div></section>;
   return <div className={locale === "ja" ? homeStyles.home : undefined} lang={locale==="zh-tw"?"zh-Hant-TW":locale}><SiteFrame locale={locale}>
@@ -136,7 +146,7 @@ export function LocalizedHome({locale}:{locale:Locale}){
     {locale!=="ja"&&torstenFeature}
     <CoachEducationLoop locale={locale}/>
 
-    {locale!=="ja" ? <section className="locale-routes section-pad"><div className="section-head"><div><p className="section-index">{c.routesLabel}</p><h2>{c.routesTitle}</h2></div><p>{c.routesCopy}</p></div><div className="locale-route-grid">{c.routes.map(([tag,title,page])=><a href={page==="international/japan-experience"?(locale==="zh-tw"?"/zh-tw/international/japan-experience":locale==="ko"?"/ko/international/japan-experience":"/international/japan-experience"):localePath(locale,page as LanguagePage)} key={tag}><span>{tag}</span><h3>{title}</h3><ArrowUpRight size={22}/></a>)}</div></section> : null}
+    {locale!=="ja" ? <section className="locale-routes section-pad"><div className="section-head"><div><p className="section-index">{c.routesLabel}</p><h2>{c.routesTitle}</h2></div><p>{c.routesCopy}</p></div><div className="locale-route-grid">{c.routes.map(([tag,title,page])=><a href={page==="international/japan-experience"?(locale==="zh-tw"?"/zh-tw/international/japan-experience":locale==="zh-cn"?"/zh-cn/international/japan-experience":locale==="ko"?"/ko/international/japan-experience":"/international/japan-experience"):localePath(locale,page as LanguagePage)} key={tag}><span>{tag}</span><h3>{title}</h3><ArrowUpRight size={22}/></a>)}</div></section> : null}
 
     <section className="statement section-pad"><p className="section-index">{c.position}</p><div><h2>{c.positionTitle[0]}<br/>{c.positionTitle[1]}</h2><p>{c.positionCopy}</p><a className="text-link" href={localePath(locale,"approach")}>{c.readApproach}<ArrowRight size={16}/></a></div></section>
 
@@ -144,7 +154,7 @@ export function LocalizedHome({locale}:{locale:Locale}){
 
     <section className="asia-desk-home section-pad"><div><p className="section-index inverse">{c.asiaLabel}</p><h2>{c.asiaTitle[0]}<br/>{c.asiaTitle[1]}</h2></div><div><p>{c.asiaCopy}</p><div className="desk-languages"><span>ENGLISH</span><span>日本語</span><span>繁體中文</span><span>한국어</span></div><a className="button button-light" href={localePath(locale,"asia")}>{c.asiaCta}<ArrowRight size={17}/></a></div></section>
 
-    <section className="field-footprint section-pad"><div><p className="section-index inverse">{c.recordLabel}</p><h2>{c.recordTitle}</h2><p>{c.recordCopy}</p>{locale==="ja"?<><a className="text-link light-link" href="/ja/regions">全国の活動拠点を見る<ArrowRight size={16}/></a><a className="text-link light-link" href="/ja/saga">RBA佐賀を見る<ArrowRight size={16}/></a></>:null}<a className="text-link light-link" href={localePath(locale,"about")}>{c.about}<ArrowRight size={16}/></a></div><div className="footprint-numbers"><div><strong>{locale==="ja"?"3,000+":"3,000+"}</strong><span>{ui(locale,"players")}</span></div><div><strong>25</strong><span>{({en:"ACTIVITY LOCATIONS",ja:"国内25地域で活動","zh-tw":"日本全國活動地區",ko:"일본 전역 활동 지역"})[locale]}</span></div><div><strong>JP × ASIA</strong><span>{ui(locale,"nextField")}</span></div></div></section>
+    <section className="field-footprint section-pad"><div><p className="section-index inverse">{c.recordLabel}</p><h2>{c.recordTitle}</h2><p>{c.recordCopy}</p>{locale==="ja"?<><a className="text-link light-link" href="/ja/regions">全国の活動拠点を見る<ArrowRight size={16}/></a><a className="text-link light-link" href="/ja/saga">RBA佐賀を見る<ArrowRight size={16}/></a></>:null}<a className="text-link light-link" href={localePath(locale,"about")}>{c.about}<ArrowRight size={16}/></a></div><div className="footprint-numbers"><div><strong>{locale==="ja"?"3,000+":"3,000+"}</strong><span>{ui(locale,"players")}</span></div><div><strong>25</strong><span>{({en:"ACTIVITY LOCATIONS",ja:"国内25地域で活動","zh-tw":"日本全國活動地區","zh-cn":"日本全国活动地区",ko:"일본 전역 활동 지역"})[locale]}</span></div><div><strong>JP × ASIA</strong><span>{ui(locale,"nextField")}</span></div></div></section>
 
     <GlobalMedia locale={locale}/>
     <NetworkMaps locale={locale}/>

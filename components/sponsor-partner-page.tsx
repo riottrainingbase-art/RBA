@@ -47,6 +47,18 @@ const c={
   safety:"RBA的原則",safetyItems:["不直接向未成年者行銷","不向贊助商提供個人健康資料","明確區分贊助與培育內容","兒少影像與留言以同意為前提"],
   cta:"我們正在尋找下一位合作夥伴。",ctaBody:"先從貴公司重視的價值開始，再共同設計一個可實行的籃球企劃。",primary:"洽談合作",secondary:"查看MY HOME COURT"
  },
+ "zh-cn":{
+  kicker:"CORPORATE PARTNERSHIP / BASKETBALL",title:"一起为孩子创造下一次挑战。",lead:"RBA链接日本各地的篮球训练营、教练教育、国际交流与MY HOME COURT，让企业支持转化为真正的培育机会。",
+  metrics:[["3,000+","累计参与人次"],["25","日本活动地区"],["4","语言"]],
+  section:"WHY RBA",sectionTitle:"支持篮球培育环境，而不只是广告版位。",
+  values:[["PLAY","比赛与挑战","让孩子接触不同球场与对手。"],["LEARN","学习","支持球员、教练与家长的学习。"],["PREPARE","身体准备","链接体能、恢复、营养与伤害预防。"],["CONNECT","下一个球场","链接日本各地与亚洲交流。"]],
+  platform:"MY HOME COURT",platformTitle:"让活动回到日常成长。",platformBody:"行程、倒数、准备、参与纪录、Basketball Passport与下一个机会集中在一个HOME。企业支持环境，不会取得个人健康数据。",
+  categories:[["SPORTS / APPAREL","器材、服装、比赛准备"],["HEALTH / MEDICAL","安全与伤害预防"],["FOOD / NUTRITION","营养教育与训练营"],["TRAVEL / MOBILITY","远征与交流"],["IT / DIGITAL","MY HOME COURT"],["LOCAL BUSINESS","地方训练与参与机会"]],
+  pilot:"SUPPORTING PARTNER",pilotTitle:"应援伙伴：每年110,000日圆（含税）起。",pilotBody:"已确认的入门方案：官网合作伙伴页面刊登公司名称、对象活动节目册刊登、每月活动报告。也可选择每月10,000日圆＋税的分期方式。高级方案与个别企划赞助另行洽谈。",
+  included:["官网合作伙伴页面","指定活动的品牌露出或合作","RBA内容介绍","活动后简易成果报告"],
+  safety:"RBA的原则",safetyItems:["不直接向未成年者行销","不向赞助商提供个人健康数据","明确区分赞助与培育内容","儿少图像与留言以同意为前提"],
+  cta:"我们正在寻找下一位合作伙伴。",ctaBody:"先从贵公司重视的价值开始，再共同设计一个可实行的篮球企划。",primary:"洽谈合作",secondary:"查看MY HOME COURT"
+ },
  ko:{
   kicker:"CORPORATE PARTNERSHIP / BASKETBALL",title:"아이들의 다음 도전을 기업과 함께 만듭니다.",lead:"RBA는 전국 농구 클리닉, 캠프, 코치 교육, 국제 교류와 MY HOME COURT를 연결합니다. 기업 지원을 로고 노출이 아니라 실제 육성 기회로 바꿉니다.",
   metrics:[["3,000+","누적 참가"],["25","일본 활동 지역"],["4","언어"]],
@@ -84,7 +96,7 @@ export function SponsorPartnerPage({locale}:{locale:Locale}){
           <span className={sponsorOfferStyles.plan}>01 / MONTHLY ADVERTISING</span>
           <h3>企業広告パートナー</h3>
           <p className={sponsorOfferStyles.price}>月額10,000円＋税</p>
-          <p>1社1口、税込11,000円／月。公式サイト内の応援ページでの企業紹介・許諾済みロゴ・リンク、活動レポートへの掲載を基本とする定型プランです。トップページ掲出は個別契約の対象です。掲載開始・更新・解約条件は専用ページをご確認ください。</p>
+          <p>1社1口、税込11,000円／月。公式サイト内の応援ページでの企業紹介・許諾済みロゴ・リンク、活動レポートへの掲載を基本とする定型プランです。トップページ掲出は個別契約の对象です。掲載開始・更新・解約条件は専用ページをご確認ください。</p>
           <a className={sponsorOfferStyles.link} href="/ja/support#apply" data-growth-id="sponsor-monthly-plan">企業広告の詳細・申込を見る →</a>
         </article>
         <article className={sponsorOfferStyles.card}>

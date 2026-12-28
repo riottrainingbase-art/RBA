@@ -4,7 +4,7 @@ import { createClient } from "@supabase/supabase-js";
 // Bound public CMS reads so a slow external response cannot stall page generation.
 const CMS_TIMEOUT_MS = 8000;
 
-export type ContentLocale="en"|"ja"|"zh-tw"|"ko";
+export type ContentLocale="en"|"ja"|"zh-tw"|"zh-cn"|"ko";
 
 const db=()=>{
   if(!process.env.NEXT_PUBLIC_SUPABASE_URL||!process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY)return null;
@@ -59,9 +59,9 @@ export async function getPublicJournalPosts(locale:ContentLocale,limit=60){
   }catch{return [];}
 }
 
-export const JOURNAL_LOCALES:ContentLocale[]=["en","ja","zh-tw","ko"];
-const JOURNAL_PATH:Record<ContentLocale,string>={en:"/journal/","ja":"/ja/journal/","zh-tw":"/zh-tw/journal/","ko":"/ko/journal/"};
-const JOURNAL_HREFLANG:Record<ContentLocale,string>={en:"en",ja:"ja","zh-tw":"zh-Hant-TW",ko:"ko"};
+export const JOURNAL_LOCALES:ContentLocale[]=["en","ja","zh-tw","zh-cn","ko"];
+const JOURNAL_PATH:Record<ContentLocale,string>={en:"/journal/","ja":"/ja/journal/","zh-tw":"/zh-tw/journal/","zh-cn":"/zh-cn/journal/","ko":"/ko/journal/"};
+const JOURNAL_HREFLANG:Record<ContentLocale,string>={en:"en",ja:"ja","zh-tw":"zh-Hant-TW","zh-cn":"zh-Hans",ko:"ko"};
 
 // Lightweight existence check (slug column only) so hreflang alternates can
 // name only the locale versions that are actually published. Declaring a

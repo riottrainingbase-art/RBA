@@ -33,6 +33,7 @@ const copy={
   },
   en:{eyebrow:"MONTHLY DEVELOPMENT REVIEW",title:"Review one month. Decide the next.",intro:"Record what you tried, what changed and what you will continue next.",focus:"This month's focus",wins:"What improved",challenge:"What still feels difficult",next:"One thing to continue next month",note:"Notes",save:"Save monthly review",saved:"Monthly review saved.",error:"Could not save. Please try again.",loading:"Loading monthly review…",private:"This review is private.",period:"Review month",history:"Past reviews"},
   "zh-tw":{eyebrow:"MONTHLY DEVELOPMENT REVIEW",title:"回顧一個月，決定下一個月。",intro:"記錄嘗試過什麼、改變了什麼，以及下一步要繼續什麼。",focus:"本月主題",wins:"做到或改變的事",challenge:"仍然困難的事",next:"下月繼續的一件事",note:"自由備註",save:"儲存本月回顧",saved:"已儲存本月回顧。",error:"無法儲存，請再試一次。",loading:"讀取本月回顧…",private:"此回顧為非公開資料。",period:"回顧月份",history:"過往回顧"},
+  "zh-cn":{eyebrow:"MONTHLY DEVELOPMENT REVIEW",title:"回顾一个月，决定下一个月。",intro:"记录尝试过什么、改变了什么，以及下一步要继续什么。",focus:"本月主题",wins:"做到或改变的事",challenge:"仍然困难的事",next:"下月继续的一件事",note:"自由备注",save:"保存本月回顾",saved:"已保存本月回顾。",error:"无法保存，请再试一次。",loading:"读取本月回顾…",private:"此回顾为非公开数据。",period:"回顾月份",history:"过往回顾"},
   ko:{eyebrow:"MONTHLY DEVELOPMENT REVIEW",title:"한 달을 돌아보고 다음 한 달을 정합니다.",intro:"무엇을 시도했고 무엇이 달라졌는지, 다음에 무엇을 이어갈지 기록합니다.",focus:"이번 달 주제",wins:"달라진 점",challenge:"아직 어려운 점",next:"다음 달에 이어갈 한 가지",note:"자유 메모",save:"이번 달 리뷰 저장",saved:"이번 달 리뷰를 저장했습니다.",error:"저장하지 못했습니다. 다시 시도하세요.",loading:"이번 달 리뷰 불러오는 중…",private:"이 리뷰는 비공개입니다.",period:"리뷰 월",history:"지난 리뷰"}
 } as const;
 

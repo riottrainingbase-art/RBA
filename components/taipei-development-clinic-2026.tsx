@@ -3,11 +3,11 @@ import Link from "next/link";
 import { SiteFrame } from "@/components/site-frame";
 import { TaipeiClinicInquiryForm } from "@/components/taipei-clinic-2026-inquiry";
 
-type Lang = "ja"|"en"|"zh-tw";
+type Lang = "ja"|"en"|"zh-tw"|"zh-cn";
 const sessionData = [
- { date:"2026-12-11",day:"11",weekday:["金","FRI","五"],hour:"18:30–20:00",area:["天母","Tianmu","天母"],map:"https://maps.app.goo.gl/w3bASjVYfQydDGJUA?g_st=ic",venue:"A LINEUP LAB",soldOut:true,capacity:null },
- { date:"2026-12-12",day:"12",weekday:["土","SAT","六"],hour:"16:00–18:00",area:["内湖","Neihu","內湖"],map:"https://maps.app.goo.gl/weaVAQf3qdHuh4KM8?g_st=ic",venue:"4AM CLUB",soldOut:false,capacity:20 },
- { date:"2026-12-13",day:"13",weekday:["日","SUN","日"],hour:"14:00–16:00",area:["林口","Linkou","林口"],map:"https://maps.app.goo.gl/t8X2yJrcNz5MEhbW7?g_st=ic",venue:"新林國小",soldOut:false,capacity:15 }
+ { date:"2026-12-11",day:"11",weekday:["金","FRI","五","五"],hour:"18:30–20:00",area:["天母","Tianmu","天母","天母"],map:"https://maps.app.goo.gl/w3bASjVYfQydDGJUA?g_st=ic",venue:"A LINEUP LAB",soldOut:true,capacity:null },
+ { date:"2026-12-12",day:"12",weekday:["土","SAT","六","六"],hour:"16:00–18:00",area:["内湖","Neihu","內湖","内湖"],map:"https://maps.app.goo.gl/weaVAQf3qdHuh4KM8?g_st=ic",venue:"4AM CLUB",soldOut:false,capacity:20 },
+ { date:"2026-12-13",day:"13",weekday:["日","SUN","日","日"],hour:"14:00–16:00",area:["林口","Linkou","林口","林口"],map:"https://maps.app.goo.gl/t8X2yJrcNz5MEhbW7?g_st=ic",venue:"新林國小",soldOut:false,capacity:15 }
 ] as const;
 const c = {
  ja:{
@@ -57,17 +57,34 @@ const c = {
   contact:"活動洽詢請聯絡 SPARTANS",line:"SPARTANS 官方 LINE（@spartans） ↗",
   notice:"以上為 12 月 1 日主辦方公告，名額上限並非剩餘名額，最新名額請向 SPARTANS 確認。",
   back:"返回 RBA 台灣總覽",label:"繁體中文",before:"家長同意、年齡條件、裝備、安全與退費政策，請向 SPARTANS 確認。"
+ },
+ "zh-cn":{
+  title:"台北青少年篮球培育课程 2026",subtitle:"三天、三个场馆。观察、判断、在比赛中应用。",
+  zone:"2026 年 12 月 11 日（五）至 13 日（日）｜台湾时间 UTC+8",
+  status:"12/11 已满员｜12/12、12/13 火热报名中",statusText:"依 SPARTANS 12 月 1 日公告：7–15 岁，每场 NT$1,150／人，可单场报名。",soldOut:"已满员",open:"报名中",capacityLabel:"名额上限",
+  timetable:"日期、时间与场地",
+  maps:"打开 Google 地图 ↗",
+  learning:"每一场都重视比赛中的学习",learningLead:"以下为 RBA 提议的训练主题，现场内容依球员年龄及经验调整。",
+  pillars:[["观察","看见防守、队友与空间"],["判断","在 1 对 1、2 对 2、3 对 3 中选择"],["应用","在小组比赛中尝试不同选择"]],
+  start:"咨询、报名与付款流程",intro:"额外名额、正式报名与费用支付均由 SPARTANS 负责。RBA 不收取本次课程费用。",
+  first:"① 向 SPARTANS 咨询希望参加的场次",second:"② 由 SPARTANS 确认名额、年龄与费用",third:"③ 收到活动专用报名及付款信息后再办理",
+  payment:"每场 NT$1,150／人｜7–15 岁",paymentNote:"请依 SPARTANS 本活动正式报名及付款指示办理，RBA 不收取本次费用。",
+  generalPayment:"SPARTANS 本活动官方信息 ↗",
+  contact:"活动咨询请联系 SPARTANS",line:"SPARTANS 官方 LINE（@spartans） ↗",
+  notice:"以上为 12 月 1 日主办方公告，名额上限并非剩余名额，最新名额请向 SPARTANS 确认。",
+  back:"返回 RBA 台湾总览",label:"简体中文",before:"家长同意、年龄条件、装备、安全与退费政策，请向 SPARTANS 确认。"
  }
 } as const;
 const localeRoutes=[
  {locale:"ja",href:"/ja/events/taipei-development-clinic-2026",name:"日本語"},
  {locale:"zh-tw",href:"/zh-tw/events/taipei-development-clinic-2026",name:"繁體中文"},
+ {locale:"zh-cn",href:"/zh-cn/events/taipei-development-clinic-2026",name:"简体中文"},
  {locale:"en",href:"/events/taipei-development-clinic-2026",name:"English"}
 ] as const;
 const line="https://hbl.tw/line?utm_source=spartans_site&utm_medium=web&utm_content=contact";
 const SPARTANS_EMAIL="hi@spartans.com.tw";
 export function TaipeiClinic2026({locale}:{locale:Lang}) {
- const t=c[locale], langIndex=locale==="ja"?0:locale==="en"?1:2;
+ const t=c[locale], langIndex=locale==="ja"?0:locale==="en"?1:locale==="zh-cn"?3:2;
  return <SiteFrame locale={locale}><main className="bg-[#f7f4ee] text-[#182e2b]">
   <header className="bg-white px-5 py-5"><div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4">
     <div className="flex items-center gap-3"><Image src="/rba-logo-original.jpg" width={52} height={70} alt="Riot Basketball Academy official logo" className="h-[62px] w-[48px] object-contain"/><span className="text-sm font-black leading-5">RIOT BASKETBALL ACADEMY<br/>× SPARTANS TAIPEI</span></div>

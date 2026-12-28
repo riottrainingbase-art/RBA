@@ -45,6 +45,11 @@ const roleCopy={
     parent:{theme:"本週想關注孩子成長的事",action:"家長實際要做的事",evidence:"判斷支持方式有效的標誌",prompt:"例：比賽後不要立刻技術指導"},
     coach:{theme:"本週想觀察的指導主題",action:"下一次訓練要改變的設計",evidence:"判斷球員有變化的標誌",prompt:"例：觀察決策，不直接給答案"},
   },
+  "zh-cn":{
+    player:{theme:"本周想提升的主题",action:"下一次训练或比赛要实际做的事",evidence:"判断有进步的标志",prompt:"例：接球前先观察周围"},
+    parent:{theme:"本周想关注孩子成长的事",action:"家长实际要做的事",evidence:"判断支持方式有效的标志",prompt:"例：比赛后不要立刻技术指导"},
+    coach:{theme:"本周想观察的指导主题",action:"下一次训练要改变的设计",evidence:"判断球员有变化的标志",prompt:"例：观察决策，不直接给答案"},
+  },
   ko:{
     player:{theme:"이번 주 성장 주제",action:"다음 훈련·경기에서 실제로 할 것",evidence:"변화를 확인할 기준",prompt:"예: 공을 받기 전에 주변을 본다"},
     parent:{theme:"이번 주 아이의 성장에서 볼 것",action:"보호자로서 실제로 할 것",evidence:"지원이 좋았다고 볼 기준",prompt:"예: 경기 직후 기술 지시를 하지 않는다"},
@@ -56,6 +61,7 @@ const general={
   ja:{eyebrow:"WEEKLY DEVELOPMENT LOOP",title:"今週取り組むことを、一つ決める。",lead:"一度に多くを詰め込まず、今週のテーマを一つ決めて実践し、週末に振り返ります。",reflection:"今週取り組んで、どんな変化があったか",next:"来週、続けること・変えること",save:"今週のテーマを保存",complete:"今週の振り返りを完了する",reopen:"もう一度編集する",saved:"保存しました。",error:"保存できませんでした。もう一度お試しください。",loading:"今週のテーマを読み込んでいます…",streak:"継続週数",weeks:"週",history:"最近の週",empty:"まだ完了した週はありません。"},
   en:{eyebrow:"WEEKLY DEVELOPMENT LOOP",title:"Choose one thing this week.",lead:"Pick one theme, try it in real life, then reflect.",reflection:"What happened when you tried it?",next:"What will you continue or change next week?",save:"Save this week",complete:"Complete and reflect",reopen:"Edit again",saved:"Saved.",error:"Could not save. Try again.",loading:"Loading this week…",streak:"Completed",weeks:"weeks",history:"Recent weeks",empty:"No completed weeks yet."},
   "zh-tw":{eyebrow:"WEEKLY DEVELOPMENT LOOP",title:"本週只決定一件事。",lead:"選一個主題，實際去做，再在週末回顧。",reflection:"實際做了之後發生了什麼",next:"下週要繼續或改變什麼",save:"儲存本週主題",complete:"完成本週並回顧",reopen:"重新編輯",saved:"已儲存。",error:"無法儲存，請再試一次。",loading:"讀取本週主題…",streak:"完成",weeks:"週",history:"最近幾週",empty:"還沒有完成的週。"},
+  "zh-cn":{eyebrow:"WEEKLY DEVELOPMENT LOOP",title:"本周只决定一件事。",lead:"选一个主题，实际去做，再在周末回顾。",reflection:"实际做了之后发生了什么",next:"下周要继续或改变什么",save:"保存本周主题",complete:"完成本周并回顾",reopen:"重新编辑",saved:"已保存。",error:"无法保存，请再试一次。",loading:"读取本周主题…",streak:"完成",weeks:"周",history:"最近几周",empty:"还没有完成的周。"},
   ko:{eyebrow:"WEEKLY DEVELOPMENT LOOP",title:"이번 주에는 한 가지만 정합니다.",lead:"한 가지를 정하고 실제로 시도한 뒤 주말에 돌아봅니다.",reflection:"실제로 해보니 무엇이 일어났나요?",next:"다음 주에 이어가거나 바꿀 것",save:"이번 주 저장",complete:"이번 주 완료 및 회고",reopen:"다시 편집",saved:"저장했습니다.",error:"저장하지 못했습니다. 다시 시도하세요.",loading:"이번 주 불러오는 중…",streak:"완료",weeks:"주",history:"최근 주",empty:"완료한 주가 아직 없습니다."}
 } as const;
 
@@ -63,6 +69,7 @@ const focusCopy={
   ja:{heading:"今週のRBA実践テーマ",evidence:"振り返りの目印",guide:"関連ガイドを読む",apply:"空欄にテーマを設定",hint:"週ごとにテーマが切り替わります。入力済みの内容は保持されます。",applied:"空欄に設定しました。内容を確認して保存してください。",loadError:"今週の記録を読み込めませんでした。",retry:"もう一度読み込む"},
   en:{heading:"This week's RBA practice focus",evidence:"What to look for",guide:"Related guide (Japanese)",apply:"Fill empty fields with this focus",hint:"The focus changes each week. Your existing text is kept.",applied:"Empty fields are filled. Review and save your plan.",loadError:"Could not load your weekly records.",retry:"Try again"},
   "zh-tw":{heading:"本週 RBA 實踐主題",evidence:"回顧的觀察重點",guide:"閱讀相關指南（日文）",apply:"將主題填入空白欄位",hint:"主題每週更新，已輸入的內容會保留。",applied:"已填入空白欄位，請確認內容後儲存。",loadError:"無法讀取本週紀錄。",retry:"重新讀取"},
+  "zh-cn":{heading:"本周 RBA 实践主题",evidence:"回顾的观察重点",guide:"阅读相关指南（日文）",apply:"将主题填入空白字段",hint:"主题每周更新，已输入的内容会保留。",applied:"已填入空白字段，请确认内容后保存。",loadError:"无法读取本周纪录。",retry:"重新读取"},
   ko:{heading:"이번 주 RBA 실천 주제",evidence:"회고할 관찰 기준",guide:"관련 가이드 읽기 (일본어)",apply:"빈 칸에 주제 넣기",hint:"주제는 매주 바뀌며 기존 입력 내용은 유지됩니다.",applied:"빈 칸을 채웠습니다. 내용을 확인하고 저장하세요.",loadError:"이번 주 기록을 불러오지 못했습니다.",retry:"다시 불러오기"},
 } as const;
 

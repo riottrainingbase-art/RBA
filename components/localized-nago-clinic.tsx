@@ -3,7 +3,7 @@ import type {Metadata} from "next";
 import Image from "next/image";
 import {SiteFrame} from "./site-frame";
 import {MobileCtaBar} from "./mobile-cta-bar";
-type Lang="en"|"zh-tw"|"ko";
+type Lang="en"|"zh-tw"|"zh-cn"|"ko";
 const slug="events/okinawa-unify-clinic-2026-12-21";
 const jp="/ja/"+slug;
 const times=["18:00–18:15","18:15–18:35","18:35–18:55","18:55–19:05","19:05–19:25","19:25–19:45","19:45–19:50","19:50–20:20","20:20–20:30"];
@@ -34,6 +34,19 @@ const copy={
  entry:"前往官方報名與付款（日文）",closed:"新報名已結束",contact:"免費聯絡RBA",terms:"參加、取消、隱私及法定資訊（日文）",
  schedule:[["身體基本功","安全確認、動態熱身、加減速、停止、轉軸及落地，練習穩定停止後的下一步。"],["投籃與終結","近距投籃、接球腳步及左右終結，依防守位置選擇。"],["運球突破與1對1","閱讀防守、變速突破、保持防守距離及回防。"],["休息","補水、健康確認及回顧。"],["傳球與空間","接球前觀察、傳球後切入、寬度與深度、創造傳球路線。"],["人數優勢","2對1至2對2，閱讀協防，選擇傳球、突破或投籃；防守協助與回位。"],["休息","補水及確認比賽任務。"],["少人數比賽","3對3短輪換、空間、切入、人數優勢、盯人防守及轉換，最後自由比賽。"],["回顧","緩和運動，說出一次成功的判斷及下一個練習目標。"]]
  },
+ "zh-cn":{
+ title:"现代篮球基本功｜名护培育课程",lead:"150分钟结合身体控制、个人技术、判断及团队配合。参考WABC公开教练教育资料的RBA原创青少年课程。",
+ date:"2026年12月21日（一）18:00–20:30 日本时间",venue:"久志体育馆｜冲绳县名护市久志200",audience:"小学四年级至初三·男女不限球队｜定员30人",fee:"每位球员3,850日元（含税）",coach:"RBA代表 西尾优人",parking:"约20个停车位，请尽量拼车。",parents:"家长可在指定区域观课，须遵守场馆规定。",checkin:"预计17:30–17:55报到，18:00–20:30训练，21:00前撤场。",
+ details:"活动概要",programme:"详细课程与学习目标",cohost:"共同主办伙伴",partner:"UNIFY OKINAWA是名护市的男子U15篮球俱乐部，重视自主思考及学业、睡眠与运动的平衡。本次活动向符合年龄条件的男女球员开放，不限所属球队。",
+ aims:"将身体控制、球技及观察对手和队友的判断一起培养。通过技术练习、有防守的任务及少人数比赛反复实践；观察判断、无球移动、防守及攻守转换，不只计算得分与胜负。",
+ age:"小学生从适当距离、速度及简单规则开始，轮换角色。初中生逐步增加防守压力与时间、空间限制。不强求远距离投篮或激烈碰撞。依程度、健康、篮筐及人员调整。",
+ kitTitle:"携带物品与安全",kit:"室内球鞋、运动服、饮品、毛巾及可携带时的惯用球。伤病请事先咨询；疼痛、眩晕或异常疲劳时停止并告知工作人员，可随时补水。",
+ payment:"报名与付款",payText:"家长为每位球员在Stripe填写一次联系资料、球员姓名、年级及参加同意，支付3,850日元。不需另填初步表单或申请编号。RBA核对付款及报名后以电子邮件发送参加通知。已付款请勿再次付款；若曾填旧表单且不清楚付款状态，请先联系RBA。",
+ refunds:"照片及视频公开同意另行自愿确认。无法符合参加条件、主办方或不可抗力于活动前取消时全额退款；活动开始后部分取消则退还未提供部分。参加者取消依已告知条款；未事先提示个别取消费时不收取。",
+ reference:"课程参考WABC Mini-Basketball、Level 1及2025年教练教育计划等公开资料；并非WABC官方认证课程。",
+ entry:"前往官方报名与付款（日文）",closed:"新报名已结束",contact:"免费联系RBA",terms:"参加、取消、隐私及法定信息（日文）",
+ schedule:[["身体基本功","安全确认、动态热身、加减速、停止、转轴及落地，练习稳定停止后的下一步。"],["投篮与终结","近距投篮、接球脚步及左右终结，依防守位置选择。"],["运球突破与1对1","阅读防守、变速突破、保持防守距离及回防。"],["休息","补水、健康确认及回顾。"],["传球与空间","接球前观察、传球后切入、宽度与深度、创造传球路线。"],["人数优势","2对1至2对2，阅读协防，选择传球、突破或投篮；防守协助与回位。"],["休息","补水及确认比赛任务。"],["少人数比赛","3对3短轮换、空间、切入、人数优势、盯人防守及转换，最后自由比赛。"],["回顾","缓和运动，说出一次成功的判断及下一个练习目标。"]]
+ },
  ko:{
  title:"현대 농구의 기본기 — 나고 육성 클리닉",lead:"신체 조절, 개인 기술, 판단 및 팀 플레이를 연결하는 150분. WABC 공개 코치 교육 자료를 참고한 RBA 자체 육성 프로그램입니다.",
  date:"2026년 12월 21일(월) 18:00–20:30 일본 시간",venue:"구시 체육관 · 오키나와현 나고시 구시 200",audience:"초4~중3 남녀, 소속팀 무관 · 정원 30명",fee:"선수 1인 3,850엔(세금 포함)",coach:"RBA 대표 니시오 마사토",parking:"주차 약 20대, 가능한 한 함께 이동해 주세요.",parents:"시설 규정에 따라 지정된 장소에서 보호자 참관이 가능합니다.",checkin:"접수 예정 17:30–17:55, 지도 18:00–20:30, 21:00까지 철수.",
@@ -48,8 +61,8 @@ const copy={
  schedule:[["신체 기본기","안전 확인, 동적 준비운동, 가속·감속, 정지, 피벗 및 착지 후 다음 동작."],["슈팅과 마무리","근거리 슛, 캐치 풋워크, 양쪽 마무리와 수비에 따른 선택."],["드리블 돌파와 1대1","클로즈아웃 읽기, 속도 변화, 거리 조절과 수비 회복."],["회복","수분 섭취, 건강 확인 및 전반 리뷰."],["패스와 스페이싱","받기 전 관찰, 패스 후 컷, 폭과 깊이 및 패스 길 만들기."],["수적 우위","2대1에서 2대2, 도움 수비 읽기, 패스·돌파·슛 선택 및 수비 회복."],["회복","수분 섭취 및 게임 과제 확인."],["소규모 게임","3대3 짧은 교대, 스페이싱, 컷, 수적 우위, 맨투맨과 전환 후 자유 게임."],["돌아보기","정리운동, 성공한 판단과 다음 훈련 목표 설명."]]
  }
 } as const;
-const langs={ja:"https://riotbasketballacademy.com/ja/"+slug,en:"https://riotbasketballacademy.com/"+slug,"zh-Hant-TW":"https://riotbasketballacademy.com/zh-tw/"+slug,ko:"https://riotbasketballacademy.com/ko/"+slug};
-export function nagoMetadata(locale:Lang):Metadata{const c=copy[locale];return {title:c.title+" | RBA × UNIFY OKINAWA",description:c.lead,alternates:{canonical:locale==="en"?langs.en:locale==="ko"?langs.ko:langs["zh-Hant-TW"],languages:langs}}}
+const langs={ja:"https://riotbasketballacademy.com/ja/"+slug,en:"https://riotbasketballacademy.com/"+slug,"zh-Hant-TW":"https://riotbasketballacademy.com/zh-tw/"+slug,"zh-Hans":"https://riotbasketballacademy.com/zh-cn/"+slug,ko:"https://riotbasketballacademy.com/ko/"+slug};
+export function nagoMetadata(locale:Lang):Metadata{const c=copy[locale];return {title:c.title+" | RBA × UNIFY OKINAWA",description:c.lead,alternates:{canonical:locale==="en"?langs.en:locale==="ko"?langs.ko:locale==="zh-cn"?langs["zh-Hans"]:langs["zh-Hant-TW"],languages:langs}}}
 export function LocalizedNagoClinic({locale}:{locale:Lang}){
  const c=copy[locale],open=isNagoRegistrationOpen(new Date().getTime());
  const entry=open?jp+"#entry":(locale==="en"?"":"/"+locale)+"/contact";

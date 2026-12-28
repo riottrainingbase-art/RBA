@@ -5,6 +5,7 @@ const copy={
  ja:["開催予定・申込","お問い合わせフォーム","公式LINE","すぐに利用できる公式窓口"],
  en:["Registration & payment","Enquiry form","WhatsApp","Official quick links"],
  "zh-tw":["報名與付款","聯絡表單","WhatsApp","官方快速入口"],
+ "zh-cn":["报名与付款","联系表单","WhatsApp","官方快速入口"],
  ko:["신청·결제","문의 양식","WhatsApp","공식 바로가기"]
 } as const;
 export function quickActionItems(locale:Locale){

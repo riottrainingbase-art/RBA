@@ -1,5 +1,6 @@
 import { unitedEvents } from "@/lib/united-2027";
 import { UnitedHero, UnitedPhilosophy, UnitedHowItPlays, UnitedValueProps, UnitedCalendar, UnitedSeasonProof, UnitedCtaBand, UnitedStats, UnitedPaymentPolicy, UnitedSponsors, UnitedContactBand } from "./united-hub-sections";
+import { UnitedHeroI18n, UnitedPhilosophyI18n, UnitedHowItPlaysI18n, UnitedValuePropsI18n, UnitedCalendarI18n, UnitedSeasonProofI18n, UnitedCtaBandI18n, UnitedStatsI18n, UnitedPaymentPolicyI18n, UnitedSponsorsI18n, UnitedContactBandI18n } from "./united-hub-sections-i18n";
 import { entryPath, entryRoute } from "@/lib/united-entry";
 import { localePath, type Locale } from "./site-frame";
 const yen=(n:number)=>n.toLocaleString("ja-JP")+"円";
@@ -54,7 +55,7 @@ export function United2027Hub({locale}:{locale:Locale}){
 }
 
 type OverseasLocale=Exclude<Locale,"ja">;
-const dateTags:Record<OverseasLocale,string>={en:"en-GB","zh-tw":"zh-Hant-TW",ko:"ko-KR"};
+const dateTags:Record<OverseasLocale,string>={en:"en-GB","zh-tw":"zh-Hant-TW","zh-cn":"zh-Hans-CN",ko:"ko-KR"};
 function formatDateRange(start:string,end:string,tag:string){
  const s=new Date(start+"T00:00:00Z"),e=new Date(end+"T00:00:00Z");
  const full=new Intl.DateTimeFormat(tag,{year:"numeric",month:"short",day:"numeric",timeZone:"UTC"});
@@ -63,28 +64,28 @@ function formatDateRange(start:string,end:string,tag:string){
  return full.format(s)+" – "+(s.getUTCFullYear()===e.getUTCFullYear()?tail.format(e):full.format(e));
 }
 const stageLabels:Record<string,Record<OverseasLocale,string>>={
- "無料意向":{en:"Free expression of interest","zh-tw":"免費參加意願登記",ko:"무료 참가 희망 등록"},
- "公式受付確認":{en:"Official registration being confirmed","zh-tw":"正式報名確認中",ko:"공식 접수 확인 중"},
- "見積調整":{en:"In preparation","zh-tw":"籌備中",ko:"준비 중"},
- "構想":{en:"In planning","zh-tw":"規劃中",ko:"계획 중"},
- "中止":{en:"Cancelled","zh-tw":"已取消",ko:"취소"},
+ "無料意向":{en:"Free expression of interest","zh-tw":"免費參加意願登記","zh-cn":"免费参加意愿登记",ko:"무료 참가 희망 등록"},
+ "公式受付確認":{en:"Official registration being confirmed","zh-tw":"正式報名確認中","zh-cn":"正式报名确认中",ko:"공식 접수 확인 중"},
+ "見積調整":{en:"In preparation","zh-tw":"籌備中","zh-cn":"筹备中",ko:"준비 중"},
+ "構想":{en:"In planning","zh-tw":"規劃中","zh-cn":"规划中",ko:"계획 중"},
+ "中止":{en:"Cancelled","zh-tw":"已取消","zh-cn":"已取消",ko:"취소"},
 };
 const placeRules:readonly (readonly [string,Record<OverseasLocale,string>])[]=[
- ["Volterra",{en:"Volterra, Italy","zh-tw":"義大利Volterra",ko:"이탈리아 볼테라"}],
- ["神戸",{en:"Kobe & Hanshin, Kansai, Japan","zh-tw":"日本神戶・阪神／關西",ko:"일본 고베·한신 / 간사이"}],
- ["仁川",{en:"Incheon, South Korea","zh-tw":"韓國仁川",ko:"한국 인천"}],
- ["南三陸",{en:"Minamisanriku, Miyagi, Japan","zh-tw":"日本宮城・南三陸",ko:"일본 미야기 미나미산리쿠"}],
- ["柴田町",{en:"Shibata Town General Gymnasium, Miyagi, Japan","zh-tw":"日本宮城・柴田町綜合體育館",ko:"일본 미야기 시바타초 종합체육관"}],
- ["福岡",{en:"Fukuoka area, Japan","zh-tw":"日本福岡市周邊",ko:"일본 후쿠오카시 주변"}],
- ["海口",{en:"Haikou, Hainan, China","zh-tw":"中國海南省海口",ko:"중국 하이난성 하이커우"}],
- ["オーストリア",{en:"Austria, Spain, Portugal & other European countries","zh-tw":"奧地利、西班牙、葡萄牙等歐洲各國",ko:"오스트리아·스페인·포르투갈 등 유럽 각국"}],
- ["マレーシア",{en:"Malaysia, Taiwan, Guam, Australia & more","zh-tw":"馬來西亞、台灣、關島、澳洲等地",ko:"말레이시아·대만·괌·호주 등"}],
- ["沖縄",{en:"Okinawa, Japan","zh-tw":"日本沖繩",ko:"일본 오키나와"}],
- ["オハイオ",{en:"Ohio, USA","zh-tw":"美國俄亥俄州",ko:"미국 오하이오"}],
- ["関東",{en:"Kanto region, Japan (venue & eligibility being arranged)","zh-tw":"日本關東（場地・對象協調中）",ko:"일본 간토 (회장·대상 조정 중)"}],
- ["神崎",{en:"Kozaki, Chiba, Japan","zh-tw":"日本千葉・神崎町",ko:"일본 지바 고자키"}],
- ["ケムニッツ",{en:"Chemnitz, Germany","zh-tw":"德國開姆尼茨",ko:"독일 켐니츠"}],
- ["イタリア",{en:"Italy","zh-tw":"義大利",ko:"이탈리아"}],
+ ["Volterra",{en:"Volterra, Italy","zh-tw":"義大利Volterra","zh-cn":"意大利Volterra",ko:"이탈리아 볼테라"}],
+ ["神戸",{en:"Kobe & Hanshin, Kansai, Japan","zh-tw":"日本神戶・阪神／關西","zh-cn":"日本神户·阪神／关西",ko:"일본 고베·한신 / 간사이"}],
+ ["仁川",{en:"Incheon, South Korea","zh-tw":"韓國仁川","zh-cn":"韩国仁川",ko:"한국 인천"}],
+ ["南三陸",{en:"Minamisanriku, Miyagi, Japan","zh-tw":"日本宮城・南三陸","zh-cn":"日本宫城·南三陆",ko:"일본 미야기 미나미산리쿠"}],
+ ["柴田町",{en:"Shibata Town General Gymnasium, Miyagi, Japan","zh-tw":"日本宮城・柴田町綜合體育館","zh-cn":"日本宫城·柴田町综合体育馆",ko:"일본 미야기 시바타초 종합체육관"}],
+ ["福岡",{en:"Fukuoka area, Japan","zh-tw":"日本福岡市周邊","zh-cn":"日本福冈市周边",ko:"일본 후쿠오카시 주변"}],
+ ["海口",{en:"Haikou, Hainan, China","zh-tw":"中國海南省海口","zh-cn":"中国海南省海口",ko:"중국 하이난성 하이커우"}],
+ ["オーストリア",{en:"Austria, Spain, Portugal & other European countries","zh-tw":"奧地利、西班牙、葡萄牙等歐洲各國","zh-cn":"奥地利、西班牙、葡萄牙等欧洲各国",ko:"오스트리아·스페인·포르투갈 등 유럽 각국"}],
+ ["マレーシア",{en:"Malaysia, Taiwan, Guam, Australia & more","zh-tw":"馬來西亞、台灣、關島、澳洲等地","zh-cn":"马来西亚、台湾、关岛、澳洲等地",ko:"말레이시아·대만·괌·호주 등"}],
+ ["沖縄",{en:"Okinawa, Japan","zh-tw":"日本沖繩","zh-cn":"日本冲绳",ko:"일본 오키나와"}],
+ ["オハイオ",{en:"Ohio, USA","zh-tw":"美國俄亥俄州","zh-cn":"美国俄亥俄州",ko:"미국 오하이오"}],
+ ["関東",{en:"Kanto region, Japan (venue & eligibility being arranged)","zh-tw":"日本關東（場地・對象協調中）","zh-cn":"日本关东（场地·对象协调中）",ko:"일본 간토 (회장·대상 조정 중)"}],
+ ["神崎",{en:"Kozaki, Chiba, Japan","zh-tw":"日本千葉・神崎町","zh-cn":"日本千叶·神崎町",ko:"일본 지바 고자키"}],
+ ["ケムニッツ",{en:"Chemnitz, Germany","zh-tw":"德國開姆尼茨","zh-cn":"德国开姆尼茨",ko:"독일 켐니츠"}],
+ ["イタリア",{en:"Italy","zh-tw":"義大利","zh-cn":"意大利",ko:"이탈리아"}],
 ];
 function placeFor(place:string,locale:OverseasLocale){
  for(const [key,map] of placeRules)if(place.includes(key))return map[locale];
@@ -154,6 +155,37 @@ const overseasCopy={
   ],
   paymentNote:"費用與付款條件依每個企劃以書面確認。接待海外球隊來日及國際交流企劃，採全額單次前金。參加確定前，請勿預訂不可退費的交通或住宿。",
   policies:"安全・參加・取消方針",
+ },"zh-cn":{
+  headline:"留在现在的球队，迎接下一个挑战。",
+  intro:"可依每场赛事以个人身份参加的培育·国际交流团队。我们重视每位球员的学习与上场机会，并与家长一起挑选下一场赛事。",
+  navEvents:"赛事·日程",navPlayers:"球员介绍·登记",navSteps:"参加流程",
+  snapshotLead:"2026年12月15日当时的规划。",
+  snapshot:"时间与对战组合均为暂定方案，不保证赛事举办、球员入选或参赛名额。时间以当地时间为准，并以最新正式公告为优先。免费参加意愿登记无须付款。",
+  tournamentsTitle:"2027年赛事·交流日程",
+  officialDetails:"官方详细信息（日文）",
+  playersTitle:"球员介绍·球员登记",
+  playersIntro:"仅介绍已正式入选、且本人与家长的公开同意已确认的球员。目前尚无可公开的球员名单；提交参加意愿的球员不会被视为确定名单。",
+  joinTitle:"参加赛事·交流",
+  joinBody:"先选择希望参加的赛事，确认参加费用后完成正式报名与付款。无须办理UNITED专用会员登记，也无须加入付费会员。已报名该赛事者无须重复报名。正式评选时所需的信息将以非公开方式确认。",
+  joinLink:"选择希望参加的赛事",
+  homeCourtTitle:"MY HOME COURT",
+  homeCourtBody:"尚未决定赛事的球员，也可通过MY HOME COURT的免费RBA ID查看活动信息与培育纪录。既有会员直接登录即可，无须重新登记。ID登记与赛事报名各自独立，并非参加的必要条件。",
+  homeCourtLink:"免费RBA ID登记·登录",
+  storyTitle:"从开姆尼茨到日本，再从日本到开姆尼茨。",
+  storyBody:"2026年10月，开姆尼茨的青少年球员在Loibl教练的牵线下来到日本。2027年6月，换UNITED前往开姆尼茨。欢迎阅读这段故事与第五届Noah-Berge-Cup的赛事概要。",
+  storyLink:"阅读开姆尼茨的故事",
+  storyHref:"/zh-cn/stories/chemnitz",
+  stepsTitle:"正式参加流程",
+  steps:[
+   ["选择赛事","确认日程、年龄与参加条件。"],
+   ["参加意愿·正式报名","进行免费意愿登记，或于开放报名时完成正式报名。"],
+   ["确认参加条件","需要评选时，总额、明细、取消条件与期限将以书面提供。"],
+   ["同意·付款","同意条件后，将收到个人专用的付款通知。已付款者不会重复收费。"],
+   ["确认收款","确认款项，并核对是否符合正式参加条件。"],
+   ["参加确定","收到参加确定通知与集合信息。仅公开已取得同意的球员。"],
+  ],
+  paymentNote:"费用与付款条件依每个企划以书面确认。接待海外球队来日及国际交流企划，采全额单次前金。参加确定前，请勿预订不可退费的交通或住宿。",
+  policies:"安全·参加·取消方针",
  },
  ko:{
   headline:"지금의 팀 그대로, 다음 도전으로.",
@@ -192,10 +224,7 @@ function United2027HubOverseas({locale}:{locale:OverseasLocale}){
  const c=overseasCopy[locale];
  return <section id="united-2027" aria-labelledby="united-2027-title" className="section-pad bg-[#F5F2EA] text-[#121110]">
   <div className="mx-auto max-w-6xl">
-   <p className="section-index">RBA UNITED / 2027</p>
-   <h2 id="united-2027-title" className="mt-3 text-3xl font-black leading-tight sm:text-5xl">{c.headline}</h2>
-   <p className="mt-4 max-w-3xl leading-8">{c.intro}</p>
-   <nav aria-label="UNITED 2027" className="mt-6 flex flex-wrap gap-3"><a href="#united-tournaments" className="button button-orange">{c.navEvents}</a><a href="#united-players" className="button button-dark">{c.navPlayers}</a><a href="#united-fees" className="button" style={{borderColor:"#121110"}}>{c.navSteps}</a></nav>
+   <UnitedHeroI18n locale={locale}/>
    <p className="mt-6 border-l-4 border-[#B39A62] bg-white p-4 text-sm leading-7"><strong>{c.snapshotLead}</strong> {c.snapshot}</p>
    <article className="mt-6 bg-[#121110] p-5 text-[#F5F2EA] sm:p-6">
     <p className="text-xs font-bold tracking-widest text-[#B39A62]">RBA STORIES / CHEMNITZ</p>
@@ -203,6 +232,11 @@ function United2027HubOverseas({locale}:{locale:OverseasLocale}){
     <p className="mt-2 text-sm leading-7">{c.storyBody}</p>
     <a href={c.storyHref} className="button button-orange mt-4">{c.storyLink} →</a>
    </article>
+   <UnitedPhilosophyI18n locale={locale}/>
+   <UnitedHowItPlaysI18n locale={locale}/>
+   <UnitedValuePropsI18n locale={locale}/>
+   <UnitedCalendarI18n locale={locale}/>
+   <UnitedSeasonProofI18n locale={locale}/>
    <section id="united-tournaments" className="mt-12 scroll-mt-24">
     <h3 className="text-2xl font-black">{c.tournamentsTitle}</h3>
     <div className="mt-4 grid gap-4 md:grid-cols-2">
@@ -214,6 +248,8 @@ function United2027HubOverseas({locale}:{locale:OverseasLocale}){
      </article>)}
     </div>
    </section>
+   <UnitedCtaBandI18n locale={locale}/>
+   <UnitedStatsI18n locale={locale}/>
    <section id="united-players" className="mt-12 scroll-mt-24 bg-white p-5 sm:p-8">
     <h3 className="text-2xl font-black">{c.playersTitle}</h3>
     <p className="mt-3 leading-7">{c.playersIntro}</p>
@@ -228,6 +264,9 @@ function United2027HubOverseas({locale}:{locale:OverseasLocale}){
     <p className="mt-5 text-sm leading-7">{c.paymentNote}</p>
     <a href={localePath(locale,"policies")} className="text-link light-link mt-4">{c.policies}</a>
    </section>
+   <UnitedSponsorsI18n locale={locale}/>
+   <UnitedPaymentPolicyI18n locale={locale}/>
+   <UnitedContactBandI18n locale={locale}/>
   </div>
  </section>;
 }

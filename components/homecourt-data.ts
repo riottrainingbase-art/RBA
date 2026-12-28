@@ -1,5 +1,5 @@
 export const HOMECOURT_PRICE_JPY = 3300;
-export const homecourtFreeRegistrationUrl = (locale:"en"|"ja"|"zh-tw"|"ko") => `${locale==="en"?"":`/${locale}`}/my-homecourt/login`;
+export const homecourtFreeRegistrationUrl = (locale:"en"|"ja"|"zh-tw"|"zh-cn"|"ko") => `${locale==="en"?"":`/${locale}`}/my-homecourt/login`;
 export const PARENT_COMMUNITY_URL = "https://tinyurl.com/2nhmh545";
 export const COACH_COMMUNITY_URL = "https://tinyurl.com/5n7a9sjx";
 

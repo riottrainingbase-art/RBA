@@ -11,7 +11,7 @@ export type CalendarProgramme = Omit<Programme,"id"|"region"> & {
   infoOnly?:boolean;
   status?:string;
 };
-const ja=(s:string):Programme["title"]=>[s,s,s,s];
+const ja=(s:string):Programme["title"]=>[s,s,s,s,s];
 function event(id:string,startDate:string,endDate:string,date:string,title:string,place:string,price:string,audience:string,payment:string,href:string,region:CalendarProgramme["region"],category:Programme["category"],ageGroups:Programme["ageGroups"],status:string,pathway:Programme["pathway"]="clinic"):CalendarProgramme{
  return {id,startDate,endDate,date:ja(date),datePrimary:ja(date),dateSecondary:ja(""),title:ja(title),place:ja(place),price:ja(price),audience:ja(audience),payment:ja(payment),applicationUrl:href,japaneseInfoPath:href,region,category,ageGroups,status,pathway};
 }
