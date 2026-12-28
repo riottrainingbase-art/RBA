@@ -74,7 +74,7 @@ const homeConversionGuards = [
   ["components/simple-japanese-home.tsx", "開催予定・参加申込", "first-visit-identifier"],
   ["components/simple-japanese-home.tsx", "仙台のスクール・チーム", "first-visit-japanese-heading"],
   ["components/simple-japanese-home.tsx", "小学生の活動", "first-visit-family"],
-  ["components/simple-japanese-home.tsx", "スクールの日程・体験", "first-visit-school"],
+  ["components/simple-japanese-home.tsx", 'href="/ja/sendai-school" data-growth-id="home-sendai-school-intake">U12・U15スクールの無料相談</a>', "first-visit-school"],
   ["components/simple-japanese-home.tsx", "指導者向け講習", "first-visit-coach"],
   ["components/simple-japanese-home.tsx", "海外チームの来日相談", "first-visit-host"],
   ["components/simple-japanese-home.module.css", ".hostPrimary,.hostPrimary:visited", "host-visited-link-contrast"],
@@ -90,7 +90,9 @@ for (const [file,fragment,rule] of homeConversionGuards) {
 
 // Prevent a homepage regression to repeated campaign panels or buried signup paths.
 const organizedHome = fs.readFileSync("components/simple-japanese-home.tsx","utf8");
-const homePositions = ['id="home-programmes"', 'id="home-sendai-school"', '<h2>指導者向け講習', 'id="home-host"', 'id="home-partners"'];
+// The existing Sendai intake regression test requires the school section before
+// the recruitment links and long calendar. Preserve that product contract.
+const homePositions = ['id="home-sendai-school"', '<JapaneseRecruitmentLinks/>', 'id="home-programmes"', '<h2>指導者向け講習', 'id="home-host"', 'id="home-partners"'];
 for (let i=0;i<homePositions.length;i++) {
   const position=organizedHome.indexOf(homePositions[i]);
   const preceding=i===0 ? -1 : organizedHome.indexOf(homePositions[i-1]);
@@ -115,6 +117,16 @@ if((organizedHome.match(/<CorporateSupportStrip locale="ja" directoryOnly \/>/g)
   failures.push({file:"components/simple-japanese-home.tsx",rule:"one-corporate-record-block",sample:"expected one sponsor component"});
 if((organizedHome.match(/id="home-programmes"/g)||[]).length !== 1)
   failures.push({file:"components/simple-japanese-home.tsx",rule:"one-event-index",sample:"expected one event index"});
+if((organizedHome.match(/id="home-sendai-school"/g)||[]).length !== 1)
+  failures.push({file:"components/simple-japanese-home.tsx",rule:"one-school-index",sample:"expected one school entry section"});
+const schoolSection = organizedHome.match(/<section\b[^>]*id="rba-for-you"[^>]*aria-labelledby="home-sendai-school"[^>]*>[\s\S]*?<\/section>/)?.[0] ?? "";
+for(const route of ["/ja/sendai","/ja/sendai-school","/ja/gream-sendai","/ja/gream-sendai/girls","/ja/gream","/ja/u12","/ja/u15"]){
+  if(!schoolSection.includes('href="'+route+'"'))
+    failures.push({file:"components/simple-japanese-home.tsx",rule:"school-entry-route",sample:route});
+}
+if(!organizedHome.includes('href="#home-programmes">開催予定・参加申込'))
+  failures.push({file:"components/simple-japanese-home.tsx",rule:"direct-event-index-link",sample:"event index must remain directly accessible from the hero"});
+
 const partnerNav=fs.readFileSync("components/site-frame.tsx","utf8");
 if(!partnerNav.includes('["パートナー","/ja/partners"]'))
   failures.push({file:"components/site-frame.tsx",rule:"partner-top-navigation",sample:"partner nav missing"});
