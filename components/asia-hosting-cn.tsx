@@ -10,17 +10,18 @@ import { AsiaHostingView, type Copy } from "./asia-hosting";
  * is the Kanzaki camp's USD 219 / USD 129; everything else is a written quotation.
  * No case-specific terms (Ciroo / Homer / Ning) appear here.
  */
-const rizehopeHref = "/international/rizehope-japan-2027";
+const rizehopeHref = "/zh-cn/international/rizehope-japan-2027";
 const kozakiHref = "/events/chiba-development-camp-2027";
 const fukuokaHref = "/ja/events/fukuoka-global-youth-cup-2027";
 const teamForm = "https://form.jotform.com/263084520901047";
+const campNoticeWa = "https://wa.me/818032483703?text=" + encodeURIComponent("您好，我想咨询2027年冲绳夏季国际训练营的个人参加，希望在报名开始前收到优先通知。");
 
 const cnCopy: Copy = {
   windowsKicker: "赴日接待 / 2027",
   windowsTitle: "球队可以据此规划的确定时段",
   windowsLead: "RBA每年设有海外球队赴日接待时段，也能按您的日期规划定制交流。以下每一项都是正在筹备的真实项目，当前状态直接写在卡片上，不隐藏。",
   windows: [
-    { date: "2027年2月27–28日 · 宫城县柴田町", title: "RIZEHOPE JAPAN 2027", body: "在仙台近郊举行的U12国际交流节。全场10支球队，海外球队可以参加；海外个人球员也能保留原所属俱乐部，通过RBA UNITED参赛。", status: "报名截止：2027年1月12日 · 海外球队以单独书面报价为准", href: rizehopeHref, cta: "活动详情（英文页面）" },
+    { date: "2027年2月27–28日 · 宫城县柴田町", title: "RIZEHOPE JAPAN 2027", body: "在仙台近郊举行的U12国际交流节。全场10支球队，海外球队可以参加；海外个人球员也能保留原所属俱乐部，通过RBA UNITED参赛。", status: "报名截止：2027年1月12日 · 海外球队以单独书面报价为准", href: rizehopeHref, cta: "活动详情与海外申请" },
     { date: "2027年3月27–28日 · 千叶县神崎町", title: "神崎培养训练营", body: "在神崎中学体育馆与HBC Wolves共同举办的两日培养营。按U12、U13的成长课题设计训练与比赛。", status: "已公布的国际参加费：两日 USD 219 ／ 单日 USD 129（仅训练营费用）", href: kozakiHref, cta: "训练营详情" },
     { date: "2027年4月24–25日 · 福冈", title: "Fukuoka Global Youth Cup 2027", body: "8支球队的U13（以2014年出生为中心）国际赛事。这项比赛源自一支菲律宾球队的请求——希望RBA为他们在福冈打造交流的舞台。", status: "场地最终确认中 · 开放意向登记 · 费用以单独书面报价为准", href: fukuokaHref, cta: "活动详情（日文页面）" },
     { date: "2027年7月29日–8月1日 · 冲绳", title: "冲绳夏季国际训练营", body: "2026年12月在冲绳举办的国际训练营的夏季版。住宿型项目，与日本球员共同训练和比赛。", status: "优先时段 · 场地确认中", href: teamForm, cta: "为您的球队咨询" },
@@ -101,6 +102,18 @@ const cnCopy: Copy = {
     ["发出咨询就会保留名额或产生付款吗？", "不会。咨询免费且不具约束力。书面条件与您的接受，永远在付款之前。"],
     ["开始咨询需要提供什么？", "单位、国家、年龄组别、大致的球员与成人人数、希望日期，以及希望球员学到什么。大概的数字即可。"],
   ],
+  campKicker: "冲绳夏季国际训练营 2027",
+  campTitle: "冲绳夏季训练营 2027 · 常见问题",
+  campLead: "欢迎约13–15岁的海外球员参加冲绳夏季国际训练营2027——可以随队参加，也可以个人参加。报名尚未开始：请关注本页的公布，或现在就联系RBA，我们会在报名公开前优先通知您。",
+  campFaq: [
+    ["海外个人球员可以参加吗？", "可以。欢迎海外个人球员参加。"],
+    ["报名什么时候开始？", "2027年冲绳夏季训练营仍在筹备中，报名尚未开始。日期确定后，详情会第一时间在本页公布。"],
+    ["费用是多少？", "价格尚未确定，将与日期一同公布。"],
+  ],
+  campCta: "联系RBA，获取优先通知",
+  campHref: campNoticeWa,
+  reportCta: "看纪实：冲绳训练营 2026",
+  reportHref: "/zh-cn/international/okinawa-camp-2026",
   ctaTitle: "带着球队，来日本",
   ctaBody: "先从球队策划咨询表单开始；若目的地是RIZEHOPE JAPAN 2027，请使用海外申请表单。可使用简体中文、英文、日文与韩文咨询。",
   ctaTeam: "申请球队策划",

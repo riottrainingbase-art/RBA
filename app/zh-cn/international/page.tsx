@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { SimplifiedChineseHub } from "@/components/simplified-chinese-hub";
 import { AsiaHostingCn } from "@/components/asia-hosting-cn";
+import { HostingManualCn } from "@/components/hosting-manual";
+import { NewsletterLetterCn } from "@/components/newsletter-letter";
+import { CnHubExtras } from "@/components/cn-hub-extras";
 
 export const metadata: Metadata = {
   title: { absolute: "RBA 赴日篮球交流｜接待条件、费用与行情（简体中文） | Riot Basketball Academy" },
@@ -14,6 +17,7 @@ export const metadata: Metadata = {
       "zh-Hant-TW": "https://riotbasketballacademy.com/zh-tw/international",
       "zh-Hans": "https://riotbasketballacademy.com/zh-cn/international",
       ko: "https://riotbasketballacademy.com/ko/international",
+      mn: "https://riotbasketballacademy.com/mn/international",
     },
   },
   openGraph: {
@@ -32,6 +36,9 @@ export default function Page() {
   return (
     <SimplifiedChineseHub>
       <AsiaHostingCn />
+      <HostingManualCn />
+      <NewsletterLetterCn />
+      <CnHubExtras />
     </SimplifiedChineseHub>
   );
 }

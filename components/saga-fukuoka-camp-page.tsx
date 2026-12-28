@@ -37,11 +37,20 @@ const copy={
   "zh-tw":{
     title:"佐賀 × 福岡 2DAYS DEVELOPMENT CAMP",
     lead:"可選兩日全程、單日往返或單一訓練時段。重點不只是學會動作，而是在比賽中培養觀察、思考與選擇。",
-    date:"2026年10月3日–4日",place:"佐賀・福岡（大川）",target:"U8・U10・U12・U15",
+    date:"2026年10月3日–4日",place:"佐贺·福冈（大川）",target:"U8·U10·U12·U15",
     form:"前往共用報名表",pay:"前往付款",how:"報名分兩步",howBody:"①提交共用報名表　②完成下方所選方案的Stripe付款。付款完成即確認報名。",
     fullNote:"包含兩日訓練、住宿、BBQ、早餐及第2日午餐。",dayNote:"單日參加，不含住宿。",sessionNote:"僅參加指定時段，不含住宿。",
     schedule:"時段內容",plans:"選擇參加方案",back:"返回 Development Camp",
     note:"活動內容、順序及時間可能依參加人數與球員狀況調整。"
+  },
+  "zh-cn":{
+    title:"佐贺 × 福冈 2DAYS DEVELOPMENT CAMP",
+    lead:"可选两日全程、单日往返或单一训练时段。重点不只是学会动作，而是在比赛中培养观察、思考与选择。",
+    date:"2026年10月3日–4日",place:"佐贺·福冈（大川）",target:"U8·U10·U12·U15",
+    form:"前往共用报名表",pay:"前往付款",how:"报名分两步",howBody:"①提交共用报名表　②完成下方所选方案的Stripe付款。付款完成即确认报名。",
+    fullNote:"包含两日训练、住宿、BBQ、早餐及第2日午餐。",dayNote:"单日参加，不含住宿。",sessionNote:"仅参加指定时段，不含住宿。",
+    schedule:"时段内容",plans:"选择参加方案",back:"返回 Development Camp",
+    note:"活动内容、顺序及时间可能依参加人数与球员状况调整。"
   },
   ko:{
     title:"사가 × 후쿠오카 2DAYS DEVELOPMENT CAMP",
@@ -55,13 +64,13 @@ const copy={
 } as const;
 
 const planData=[
-  {key:"full",label:["FULL 2 DAYS","2日間フル参加","兩日全程","2일 전체"],price:"¥16,500",time:"10/3 9:00 → 10/4 17:00",kind:"full"},
-  {key:"day1",label:["DAY 1 / DAY TRIP","10/3 日帰り","10/3 單日","10/3 당일"],price:"¥7,700",time:"10/3 9:00–16:00",kind:"day"},
-  {key:"day2",label:["DAY 2 / DAY TRIP","10/4 日帰り","10/4 單日","10/4 당일"],price:"¥7,700",time:"10/4 9:00–17:00",kind:"day"},
-  {key:"day1am",label:["DAY 1 AM","10/3 AM","10/3 上午","10/3 오전"],price:"¥4,400",time:"9:00–11:30",kind:"session"},
-  {key:"day1pm",label:["DAY 1 PM","10/3 PM","10/3 下午","10/3 오후"],price:"¥4,400",time:"13:00–16:00",kind:"session"},
-  {key:"day2am",label:["DAY 2 AM","10/4 AM","10/4 上午","10/4 오전"],price:"¥4,400",time:"9:00–11:30",kind:"session"},
-  {key:"day2pm",label:["DAY 2 PM","10/4 PM","10/4 下午","10/4 오후"],price:"¥4,400",time:"13:00–17:00",kind:"session"},
+  {key:"full",label:["FULL 2 DAYS","2日間フル参加","兩日全程","2일 전체","两日全程"],price:"¥16,500",time:"10/3 9:00 → 10/4 17:00",kind:"full"},
+  {key:"day1",label:["DAY 1 / DAY TRIP","10/3 日帰り","10/3 單日","10/3 당일","10/3 单日"],price:"¥7,700",time:"10/3 9:00–16:00",kind:"day"},
+  {key:"day2",label:["DAY 2 / DAY TRIP","10/4 日帰り","10/4 單日","10/4 당일","10/4 单日"],price:"¥7,700",time:"10/4 9:00–17:00",kind:"day"},
+  {key:"day1am",label:["DAY 1 AM","10/3 AM","10/3 上午","10/3 오전","10/3 上午"],price:"¥4,400",time:"9:00–11:30",kind:"session"},
+  {key:"day1pm",label:["DAY 1 PM","10/3 PM","10/3 下午","10/3 오후","10/3 下午"],price:"¥4,400",time:"13:00–16:00",kind:"session"},
+  {key:"day2am",label:["DAY 2 AM","10/4 AM","10/4 上午","10/4 오전","10/4 上午"],price:"¥4,400",time:"9:00–11:30",kind:"session"},
+  {key:"day2pm",label:["DAY 2 PM","10/4 PM","10/4 下午","10/4 오후","10/4 下午"],price:"¥4,400",time:"13:00–17:00",kind:"session"},
 ] as const;
 
 const sessions=[
@@ -71,7 +80,7 @@ const sessions=[
   ["10/4 PM","Game Transfer / Final","3x3 / Advantage Games / 5on5 GAME / Awards / Feedback","13:00–17:00"],
 ] as const;
 
-function labelIndex(locale:Locale){return locale==="en"?0:locale==="ja"?1:locale==="zh-tw"?2:3;}
+function labelIndex(locale:Locale){return locale==="en"?0:locale==="ja"?1:locale==="zh-tw"?2:locale==="zh-cn"?4:3;}
 
 export function SagaFukuokaCampPage({locale}:{locale:Locale}){
   const c=copy[locale];
@@ -97,31 +106,31 @@ export function SagaFukuokaCampPage({locale}:{locale:Locale}){
         <article><CalendarDays/><span>DATE</span><h3>{c.date}</h3></article>
         <article><MapPin/><span>AREA</span><h3>{c.place}</h3></article>
         <article><CheckCircle2/><span>PLAYER</span><h3>{c.target}</h3></article>
-        <article><WalletCards/><span>FROM</span><h3>¥4,400</h3><p>{isJa?"1セッションからの参加もありました":locale==="en"?"Single-session entry available":locale==="zh-tw"?"可單節參加":"1세션부터 참가 가능"}</p></article>
+        <article><WalletCards/><span>FROM</span><h3>¥4,400</h3><p>{isJa?"1セッションからの参加もありました":locale==="en"?"Single-session entry available":locale==="zh-tw"?"可單節參加":locale==="zh-cn"?"可单节参加":"1세션부터 참가 가능"}</p></article>
       </div>
     </section>
 
     <section className="homecourt-plan-separation section-pad">
       <div className="homecourt-plan-intro"><p className="section-index">{isJa?"RECORD":"HOW TO JOIN"}</p><h2>{c.how}</h2><p>{c.howBody}</p></div>
       {!isJa&&<div className="homecourt-plan-grid">
-        <article className="homecourt-plan-card"><span>STEP 01</span><h3>{c.form}</h3><p>{isJa?"選手・保護者情報などを共通フォームから送信してください。":locale==="en"?"Submit player and guardian information through the common form.":locale==="zh-tw"?"先透過共用表單提交球員與家長資料。":"공통 폼에서 선수·보호자 정보를 제출해 주세요."}</p><a className="button button-light" href={registrationUrl} target="_blank" rel="noreferrer">{c.form}<ArrowRight/></a></article>
-        <article className="homecourt-plan-card"><span>STEP 02</span><h3>{c.plans}</h3><p>{isJa?"参加する日程・セッションを選び、対応する決済リンクからお支払いください。":locale==="en"?"Choose your dates or sessions and use the matching payment link.":locale==="zh-tw"?"選擇參加日期／時段並使用對應付款連結。":"참가 일정·세션을 선택하고 해당 결제 링크로 결제해 주세요."}</p><a className="button button-dark" href="#plans">{c.plans}<ArrowRight/></a></article>
+        <article className="homecourt-plan-card"><span>STEP 01</span><h3>{c.form}</h3><p>{isJa?"選手・保護者情報などを共通フォームから送信してください。":locale==="en"?"Submit player and guardian information through the common form.":locale==="zh-tw"?"先透過共用表單提交球員與家長資料。":locale==="zh-cn"?"先通过共用表单提交球员与家长资料。":"공통 폼에서 선수·보호자 정보를 제출해 주세요."}</p><a className="button button-light" href={registrationUrl} target="_blank" rel="noreferrer">{c.form}<ArrowRight/></a></article>
+        <article className="homecourt-plan-card"><span>STEP 02</span><h3>{c.plans}</h3><p>{isJa?"参加する日程・セッションを選び、対応する決済リンクからお支払いください。":locale==="en"?"Choose your dates or sessions and use the matching payment link.":locale==="zh-tw"?"選擇參加日期／時段並使用對應付款連結。":locale==="zh-cn"?"选择参加日期／时段并使用对应付款链接。":"참가 일정·세션을 선택하고 해당 결제 링크로 결제해 주세요."}</p><a className="button button-dark" href="#plans">{c.plans}<ArrowRight/></a></article>
       </div>}
     </section>
 
     <section className="homecourt-product-preview section-pad">
-      <div className="section-head"><div><p className="section-index">PROGRAM</p><h2>{c.schedule}</h2></div><p>{isJa?"DAY 1は土台づくりからゲームへ。DAY 2は前日の学びを、より実戦に近い状況へ移します。":locale==="en"?"Day 1 builds the foundation and connects it to games. Day 2 transfers the learning into more game-like situations.":locale==="zh-tw"?"第1日建立基礎並連到比賽，第2日把學習轉移到更接近實戰的情境。":"DAY 1은 기초에서 게임으로, DAY 2는 배운 내용을 실전 상황으로 전이합니다."}</p></div>
+      <div className="section-head"><div><p className="section-index">PROGRAM</p><h2>{c.schedule}</h2></div><p>{isJa?"DAY 1は土台づくりからゲームへ。DAY 2は前日の学びを、より実戦に近い状況へ移します。":locale==="en"?"Day 1 builds the foundation and connects it to games. Day 2 transfers the learning into more game-like situations.":locale==="zh-tw"?"第1日建立基礎並連到比賽，第2日把學習轉移到更接近實戰的情境。":locale==="zh-cn"?"第1日建立基础并连接到比赛，第2日把学习转移到更接近实战的情境。":"DAY 1은 기초에서 게임으로, DAY 2는 배운 내용을 실전 상황으로 전이합니다."}</p></div>
       <div className="homecourt-preview-grid">{sessions.map(([d,t,b,time])=><article key={d}><Clock3/><span>{d}</span><h3>{t}</h3><strong>{time}</strong><p>{b}</p></article>)}</div>
     </section>
 
     <section className="homecourt-plan-separation section-pad" id="plans">
-      <div className="homecourt-plan-intro"><p className="section-index">ENTRY OPTIONS</p><h2>{c.plans}</h2><p>{isJa?"フル参加のほか、1日・1セッションからの参加もありました。以下は開催時の参加プランです。":locale==="en"?"If the full camp is difficult, join for one day or even one session.":locale==="zh-tw"?"若無法參加全程，也可從單日或單節開始。":"전체 참가가 어렵다면 하루 또는 한 세션부터 참가할 수 있습니다."}</p></div>
+      <div className="homecourt-plan-intro"><p className="section-index">ENTRY OPTIONS</p><h2>{c.plans}</h2><p>{isJa?"フル参加のほか、1日・1セッションからの参加もありました。以下は開催時の参加プランです。":locale==="en"?"If the full camp is difficult, join for one day or even one session.":locale==="zh-tw"?"若無法參加全程，也可從單日或單節開始。":locale==="zh-cn"?"若无法参加全程，也可从单日或单节开始。":"전체 참가가 어렵다면 하루 또는 한 세션부터 참가할 수 있습니다."}</p></div>
       <div className="homecourt-plan-grid">{planData.map(p=><article className="homecourt-plan-card" key={p.key}><span>{p.time}</span><h3>{p.label[li]}</h3><strong>{p.price}</strong><p>{p.kind==="full"?c.fullNote:p.kind==="day"?c.dayNote:c.sessionNote}</p>{!isJa&&<a className="button button-dark" href={paymentLinks[p.key]} target="_blank" rel="noreferrer">{c.pay}<ArrowRight/></a>}</article>)}</div>
     </section>
 
     <section className="network-release section-pad">
       <CheckCircle2/>
-      <div><p className="section-index">DEVELOPMENT FIRST</p><h2>{isJa?"「できた」を「使える」に変える。":locale==="en"?"Turn “I can do it” into “I can use it.”":locale==="zh-tw"?"把「做得到」變成「用得上」。":"‘할 수 있다’를 ‘쓸 수 있다’로."}</h2><p>{c.note}</p></div>
+      <div><p className="section-index">DEVELOPMENT FIRST</p><h2>{isJa?"「できた」を「使える」に変える。":locale==="en"?"Turn “I can do it” into “I can use it.”":locale==="zh-tw"?"把「做得到」變成「用得上」。":locale==="zh-cn"?"把「做得到」变成「用得上」。":"‘할 수 있다’를 ‘쓸 수 있다’로."}</h2><p>{c.note}</p></div>
       {!isJa&&<a className="button button-member" href={registrationUrl} target="_blank" rel="noreferrer">{c.form}<ArrowRight/></a>}
     </section>
   </SiteFrame>;

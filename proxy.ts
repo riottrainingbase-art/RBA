@@ -20,9 +20,9 @@ export async function proxy(request:NextRequest){
     url.port="";
     return NextResponse.redirect(url,308);
   }
-  const isMemberApp=/^\/(?:(?:ja|ko|zh-tw)\/)?my-homecourt\/app(?:\/|$)/.test(request.nextUrl.pathname);
+  const isMemberApp=/^\/(?:(?:ja|ko|zh-tw|zh-cn)\/)?my-homecourt\/app(?:\/|$)/.test(request.nextUrl.pathname);
   const pathname=request.nextUrl.pathname;
-  const language=pathname==="/ja"||pathname.startsWith("/ja/")?"ja":pathname==="/zh-tw"||pathname.startsWith("/zh-tw/")?"zh-Hant-TW":pathname==="/ko"||pathname.startsWith("/ko/")?"ko":pathname==="/ms"||pathname.startsWith("/ms/")?"ms":"en";
+  const language=pathname==="/ja"||pathname.startsWith("/ja/")?"ja":pathname==="/zh-tw"||pathname.startsWith("/zh-tw/")?"zh-Hant-TW":pathname==="/zh-cn"||pathname.startsWith("/zh-cn/")?"zh-CN":pathname==="/mn"||pathname.startsWith("/mn/")?"mn":pathname==="/ko"||pathname.startsWith("/ko/")?"ko":pathname==="/ms"||pathname.startsWith("/ms/")?"ms":"en";
   const requestHeaders=new Headers(request.headers);
   requestHeaders.set("x-rba-lang",language);
   const response=isMemberApp?await updateSession(request,requestHeaders):NextResponse.next({request:{headers:requestHeaders}});

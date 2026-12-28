@@ -28,6 +28,14 @@ const copy = {
   visionLabel:"我們的願景",vision:"打造日本具代表性的\n青少年籃球育成平台。",visionBody:"邁向孩子的學習機會不受居住地限制的未來。在日本與亞洲之間建立持續的關係，讓球員與教練分享知識、共同成長。",
   contactTitle:"從共同想實現的目標開始。",contactBody:"訓練營、教練學習、日本與亞洲交流或合作提案。請告訴我們您的地區、服務對象與希望實現的目標。",cta:"透過WhatsApp聯絡西尾優人",note:"將開啟WhatsApp，您可確認內容後再傳送。",message:"西尾先生您好，我在RBA網站閱讀了您的介紹，想詢問訓練營、教練學習、日本與亞洲交流或合作。\n單位與地區：\n希望實現的目標：",more:"認識創辦人",alt:"西尾優人在球場上指導籃球",caption:"西尾優人 / 球場現場"
  },
+ "zh-cn":{
+  label:"创办人介绍",name:"西尾 優人",native:"MASATO NISHIO",role:"Riot Basketball Academy 创办人·代表",headline:"看见每一份潜能，\n打开世界的视野。",
+  bio:"以日本仙台为据点，西尾優人将球员培育、身体训练与教练学习链接起来。通过Riot Basketball Academy，他与日本各地及亚洲的教练和在地主办单位合作，从球场的真实需求出发，创造学习机会。",
+  belief:"他的信念是看见每一位球员。学会阅读比赛、自主判断、付诸行动并反思，才能创建超越单次表现、持续成长的基础。",
+  missionLabel:"我们的使命",mission:"让每一个孩子，\n都有下一个成长机会。",missionBody:"让每位球员具备理解、判断与有意识行动的能力。链接篮球学习、身体训练与教练教育，创建能让长期成长扎根的环境。",
+  visionLabel:"我们的愿景",vision:"打造日本具代表性的\n青少年篮球育成平台。",visionBody:"迈向孩子的学习机会不受居住地限制的未来。在日本与亚洲之间创建持续的关系，让球员与教练分享知识、共同成长。",
+  contactTitle:"从共同想实现的目标开始。",contactBody:"训练营、教练学习、日本与亚洲交流或合作提案。请告诉我们您的地区、服务对象与希望实现的目标。",cta:"通过WhatsApp联系西尾優人",note:"将打开WhatsApp，您可确认内容后再发送。",message:"西尾先生您好，我在RBA网站阅读了您的介绍，想询问训练营、教练学习、日本与亚洲交流或合作。\n单位与地区：\n希望实现的目标：",more:"认识创办人",alt:"西尾優人在球场上指导篮球",caption:"西尾優人 / 球场现场"
+ },
  ko:{
   label:"설립자 소개",name:"Masato Nishio",native:"西尾 優人 · 니시오 마사토",role:"Riot Basketball Academy 설립자·대표",headline:"한 사람의 가능성에,\n세계를 향한 시야를.",
   bio:"일본 센다이를 거점으로 활동하는 니시오 마사토는 선수 육성, 신체 훈련과 코치의 배움을 연결합니다. Riot Basketball Academy를 통해 일본 각지와 아시아의 지도자 및 지역 주최자와 협력하며 코트의 실제 요구에 기반한 배움의 기회를 만듭니다.",
@@ -42,6 +50,7 @@ const translatedGovernanceCopy = {
   en: {heading:"Organisation & governance",body:"Learn how RBA uses participation fees to sustain youth development, why surpluses are not distributed to members, and which governance rules are in force or still proposed.",action:"Read RBA governance",note:"The full current bylaws are published in Japanese. The translated summary does not claim legal certification."},
   ja: {heading:"団体概要・会則",body:"現行会則と未施行の改訂草案について。",action:"会則を見る",note:""},
   "zh-tw": {heading:"團體概要與規章",body:"了解RBA如何運用參加費支持青少年培育，並區分現行規章與尚未生效的修訂草案。",action:"閱讀團體治理原則",note:"日文現行規章為原文；翻譯摘要不表示已取得任何法律認證。"},
+  "zh-cn": {heading:"团体概要与规章",body:"了解RBA如何运用参加费支持青少年培育，并区分现行规章与尚未生效的修订草案。",action:"阅读团体治理原则",note:"日文现行规章为原文；翻译摘要不表示已取得任何法律认证。"},
   ko: {heading:"단체 개요 및 규약",body:"RBA가 참가비로 유소년 육성 활동을 지속하는 방법과 현행 규약 및 미시행 개정안을 구분해 안내합니다.",action:"단체 운영 원칙 보기",note:"현행 규약의 원문은 일본어이며 번역 요약이 법적 인증을 의미하지는 않습니다."}
 } as const;
 

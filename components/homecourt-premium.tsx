@@ -27,6 +27,7 @@ const copy={
   },
   en:{eyebrow:"HOMECOURT PLUS / MEMBER",title:"Paid HOMECOURT deepens the development loop, not just the content library.",body:"RBA ID helps you discover and record. HOMECOURT turns that history into a weekly learn–try–reflect–choose cycle.",locked:"HOMECOURT member features",unlock:"Start HOMECOURT",active:"HOMECOURT MEMBER",activeTitle:"Your weekly development loop",activeBody:"Choose one thing, try it, reflect, then decide what comes next.",tools:"MEMBER TOOLS",toolsTitle:"Turn records into the next action."},
   "zh-tw":{eyebrow:"HOMECOURT PLUS / MEMBER",title:"付費版不是增加資訊，而是深化完整成長循環。",body:"RBA ID用來探索與紀錄；HOMECOURT把紀錄連到每週主題、實踐、反思與下一步。",locked:"HOMECOURT會員功能",unlock:"開始HOMECOURT",active:"HOMECOURT MEMBER",activeTitle:"本週成長循環",activeBody:"選一件事、實踐、反思，再決定下一步。",tools:"MEMBER TOOLS",toolsTitle:"把紀錄變成下一個行動。"},
+  "zh-cn":{eyebrow:"HOMECOURT PLUS / MEMBER",title:"付费版不是增加信息，而是深化完整成长循环。",body:"RBA ID用来探索与记录；HOMECOURT把记录连到每周主题、实践、反思与下一步。",locked:"HOMECOURT会员功能",unlock:"开始HOMECOURT",active:"HOMECOURT MEMBER",activeTitle:"本周成长循环",activeBody:"选一件事、实践、反思，再决定下一步。",tools:"MEMBER TOOLS",toolsTitle:"把记录变成下一个行动。"},
   ko:{eyebrow:"HOMECOURT PLUS / MEMBER",title:"유료 HOMECOURT는 정보량이 아니라 성장의 흐름을 깊게 만듭니다.",body:"RBA ID로 찾고 기록하고, HOMECOURT에서 매주 배우기·시도하기·돌아보기·다음 선택으로 연결합니다.",locked:"HOMECOURT 회원 기능",unlock:"HOMECOURT 시작",active:"HOMECOURT MEMBER",activeTitle:"이번 주 성장 루프",activeBody:"한 가지를 정하고 시도하고 돌아본 뒤 다음을 선택합니다.",tools:"MEMBER TOOLS",toolsTitle:"기록을 다음 행동으로 바꿉니다."}
 } as const;
 

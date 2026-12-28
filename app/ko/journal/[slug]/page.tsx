@@ -1,10 +1,12 @@
 import type {Metadata} from "next";
-import {getPublicJournalPost} from "@/lib/public-content";
+import {getPublicJournalPost,getExistingJournalLocales,journalAlternateLanguages} from "@/lib/public-content";
 import {PublicJournalArticle} from "@/components/public-journal";
 
 export async function generateMetadata({params}:{params:Promise<{slug:string}>}):Promise<Metadata>{
   const {slug}=await params;
   const p=await getPublicJournalPost("ko",slug);
+  const found=await getExistingJournalLocales(slug);
+  const existing=found.includes("ko")?found:[...found,"ko" as const];
   if(!p)return {title:"RBA JOURNAL"};
   const base="https://riotbasketballacademy.com";
   const url=base+"/ko"+"/journal/"+slug;
@@ -13,13 +15,7 @@ export async function generateMetadata({params}:{params:Promise<{slug:string}>})
     description:p.standfirst,
     alternates:{
       canonical:url,
-      languages:{
-        en:base+"/journal/"+slug,
-        ja:base+"/ja/journal/"+slug,
-        "zh-Hant-TW":base+"/zh-tw/journal/"+slug,
-        ko:base+"/ko/journal/"+slug,
-        "x-default":base+"/journal/"+slug
-      }
+      languages:journalAlternateLanguages(slug,existing)
     },
     openGraph:{
       title:p.title,

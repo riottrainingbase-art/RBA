@@ -15,14 +15,14 @@ export const registrationTranslations={
     ]
   ],
   "miyako-jan23": [
-    ["Miyako clinic, Iwate","23 January | Grades 5–9. 25 players per session. Choose one session (¥3,850) or the full day (¥11,550). Tax included. Registration in Japanese."],
-    ["岩手縣宮古市籃球訓練營","1月23日｜小五至國三，每場限25人，單場（3,850日圓）或全日（11,550日圓），二選一，均含稅。日文報名頁。"],
-    ["이와테현 미야코 농구 클리닉","1월 23일｜초5~중3, 회차당 25명. 한 회차(3,850엔) 또는 종일(11,550엔) 중 택일. 세금 포함. 일본어 신청 페이지."]
+    ["Miyako clinic, Iwate","23 January | Grades 5–9. 25 players per session. This Japan-resident clinic is listed on the Japanese page, where fees and registration are shown."],
+    ["岩手縣宮古市籃球訓練營","1月23日｜小五至國三，每場限25人。此為日本國內活動，費用與報名請參閱日文頁面。"],
+    ["이와테현 미야코 농구 클리닉","1월 23일｜초5~중3, 회차당 25명. 일본 국내 행사로, 요금과 신청은 일본어 페이지에서 확인하세요."]
   ],
   "shinshun-sc-2027": [
-    ["Sendai New Year S&C clinic","2–3 January | RTB, Sendai. U12/U15, 15 players per session. ¥3,850 per session or ¥7,700 for both days (tax included). Registration in Japanese."],
-    ["仙台新春S&C籃球訓練營","1月2、3日｜RTB（仙台）。U12／U15，每場15人。單場3,850日圓／兩日7,700日圓（均含稅）。日文報名頁。"],
-    ["센다이 신춘 S&C 클리닉","1월 2·3일 | RTB(센다이). U12/U15, 회차당 15명. 1회 3,850엔 / 양일 7,700엔(세금 포함). 일본어 신청 페이지."]
+    ["Sendai New Year S&C clinic","2–3 January | RTB, Sendai. U12/U15, 15 players per session. This Japan-resident clinic is listed on the Japanese page, where fees and registration are shown."],
+    ["仙台新春S&C籃球訓練營","1月2、3日｜RTB（仙台）。U12／U15，每場15人。此為日本國內活動，費用與報名請參閱日文頁面。"],
+    ["센다이 신춘 S&C 클리닉","1월 2·3일 | RTB(센다이). U12/U15, 회차당 15명. 일본 국내 행사로, 요금과 신청은 일본어 페이지에서 확인하세요."]
   ],
   "sendai-2days-2027": [
     ["Sendai Winter 2DAYS clinic","30–31 January | Sendai city (venue being arranged). U12/U15, 30 players per session. Free interest registration. Registration in Japanese."],
@@ -32,15 +32,15 @@ export const registrationTranslations={
   "nago": [
     [
       "Nago, Okinawa development clinic",
-      "21 December, 18:00–20:30 | Grade 4 to junior high year 3; ¥3,850 per player (tax included)."
+      "21 December, 18:00–20:30 | Grade 4 to junior high year 3. This Japan-resident clinic is listed on the Japanese page, where fees are shown."
     ],
     [
       "沖繩名護籃球培育訓練課程",
-      "12月21日18:00–20:30｜小學四年級至國中三年級，每位球員3,850日圓（含稅）。"
+      "12月21日18:00–20:30｜小學四年級至國中三年級。此為日本國內活動，費用請參閱日文頁面。"
     ],
     [
       "오키나와 나고 육성 클리닉",
-      "12월 21일 18:00~20:30 | 초등 4학년~중등 3학년, 선수 1인 3,850엔(세금 포함)."
+      "12월 21일 18:00~20:30 | 초등 4학년~중등 3학년. 일본 국내 행사로, 요금은 일본어 페이지에서 확인하세요."
     ]
   ],
   "saga": [
@@ -102,15 +102,15 @@ export const registrationTranslations={
   "chiba-development-league-2027-01-24": [
     [
       "Chiba development league",
-      "24 January, 09:00–13:00 | U10/U12 team entry, ¥3,000 per category (tax included); payment after approval."
+      "24 January, 09:00–13:00 | U10/U12 team entry for Japan-resident teams; fees and payment after approval are shown on the Japanese page."
     ],
     [
       "千葉籃球培育聯賽",
-      "1月24日9:00–13:00｜U10、U12球隊報名，每組3,000日圓（含稅），審核通過後付款。"
+      "1月24日9:00–13:00｜U10、U12球隊報名（日本國內球隊）。費用與審核後付款方式請參閱日文頁面。"
     ],
     [
       "치바 육성 리그",
-      "1월 24일 09:00~13:00 | U10·U12 팀 신청, 부문당 3,000엔(세금 포함), 승인 후 결제."
+      "1월 24일 09:00~13:00 | U10·U12 팀 신청(일본 국내 팀). 요금과 승인 후 결제는 일본어 페이지에서 확인하세요."
     ]
   ],
   "shizugawa": [
@@ -144,15 +144,15 @@ export const registrationTranslations={
   "backbone": [
     [
       "BACKBONE CHIBA 2027 ROUND 1",
-      "21 February | Development clinic and 3x3, ¥6,600 (tax included); check the official page for registration status."
+      "21 February | Development clinic and 3x3 for Japan-resident players; fees and registration status are shown on the Japanese page."
     ],
     [
       "BACKBONE CHIBA 2027 ROUND 1",
-      "2月21日｜培育訓練與3x3，6,600日圓（含稅），請至官方頁面確認報名狀況。"
+      "2月21日｜培育訓練與3x3（日本國內活動）。費用與報名狀況請參閱日文官方頁面。"
     ],
     [
       "BACKBONE CHIBA 2027 ROUND 1",
-      "2월 21일 | 육성 클리닉과 3x3, 6,600엔(세금 포함). 공식 페이지에서 접수 상태 확인."
+      "2월 21일 | 육성 클리닉과 3x3(일본 국내 행사). 요금과 접수 상태는 일본어 공식 페이지에서 확인하세요."
     ]
   ],
   "kobe": [
@@ -170,9 +170,9 @@ export const registrationTranslations={
     ]
   ],
   "kanzaki-cup": [
-    ["RBA × HBC Kanzaki International Youth Cup 2027 (provisional name)","27–28 March | Kanzaki Junior High School gym, Chiba. U12/U13 team entry, ¥66,000 (tax included), single advance payment on confirmation. Registration in Japanese."],
-    ["RBA × HBC 神崎國際青少年盃 2027（暫稱）","3月27、28日｜千葉縣神崎中學校體育館。U12／U13 球隊參加，66,000日圓（含稅），確認後一次性預付。日文報名頁。"],
-    ["RBA × HBC 간자키 인터내셔널 유스컵 2027(가칭)","3월 27·28일 | 지바현 간자키 중학교 체육관. U12/U13 팀 참가, 66,000엔(세금 포함), 확정 시 전액 선불. 일본어 신청 페이지."]
+    ["RBA × HBC Kanzaki International Youth Cup 2027 (provisional name)","27–28 March | Kanzaki Junior High School gym, Chiba. U12/U13 international cup held with the Chiba development camp (international camp fee USD 219 for two days / USD 129 for one day). Team entry for overseas teams is confirmed by individual written quotation. Registration in Japanese."],
+    ["RBA × HBC 神崎國際青少年盃 2027（暫稱）","3月27、28日｜千葉縣神崎中學校體育館。U12／U13國際盃，與千葉培育營同日舉行（國際營隊費用兩日 USD 219／單日 USD 129）。海外球隊參加費以個別書面報價確認。日文報名頁。"],
+    ["RBA × HBC 간자키 인터내셔널 유스컵 2027(가칭)","3월 27·28일 | 지바현 간자키 중학교 체육관. U12/U13 국제컵으로 지바 육성 캠프와 동시 개최(국제 캠프 요금 2일 USD 219 / 1일 USD 129). 해외 팀 참가비는 개별 서면 견적으로 확인합니다. 일본어 신청 페이지."]
   ],
   "fukuoka-u13": [
     [
@@ -377,12 +377,12 @@ export const malayRegistrationTranslations={
     "Klinik pembangunan Taipei",
     "11–13 Disember | Sahkan pendaftaran rasmi dengan penganjur tempatan SPARTANS."
   ],
-  "miyako-jan23": ["Klinik bola keranjang Miyako, Iwate","23 Januari | Tahun 5 hingga Tingkatan 3. 25 pemain setiap sesi. Pilih satu sesi (¥3,850) atau sehari penuh (¥11,550). Harga termasuk cukai. Pendaftaran dalam bahasa Jepun."],
-  "shinshun-sc-2027": ["Klinik S&C Tahun Baru Sendai","2–3 Januari | RTB, Sendai. U12/U15, 15 pemain setiap sesi. ¥3,850 setiap sesi atau ¥7,700 untuk dua hari (termasuk cukai). Pendaftaran dalam bahasa Jepun."],
+  "miyako-jan23": ["Klinik bola keranjang Miyako, Iwate","23 Januari | Tahun 5 hingga Tingkatan 3. 25 pemain setiap sesi. Acara domestik Jepun; yuran dan pendaftaran ditunjukkan pada halaman bahasa Jepun."],
+  "shinshun-sc-2027": ["Klinik S&C Tahun Baru Sendai","2–3 Januari | RTB, Sendai. U12/U15, 15 pemain setiap sesi. Acara domestik Jepun; yuran dan pendaftaran ditunjukkan pada halaman bahasa Jepun."],
   "sendai-2days-2027": ["Klinik 2DAYS Musim Sejuk Sendai","30–31 Januari | Bandar Sendai (venue sedang disusun). U12/U15, 30 pemain setiap sesi. Pendaftaran minat percuma. Pendaftaran dalam bahasa Jepun."],
   "nago": [
     "Klinik pembangunan Nago, Okinawa",
-    "21 Disember, 18:00–20:30 | Tahun 4 sekolah rendah hingga tahun 3 sekolah menengah rendah; ¥3,850 setiap pemain (termasuk cukai)."
+    "21 Disember, 18:00–20:30 | Tahun 4 sekolah rendah hingga tahun 3 sekolah menengah rendah. Acara domestik Jepun; yuran ditunjukkan pada halaman bahasa Jepun."
   ],
   "saga": [
     "SAGA WINTER CLINIC",
@@ -402,7 +402,7 @@ export const malayRegistrationTranslations={
   ],
   "chiba-development-league-2027-01-24": [
     "Liga pembangunan Chiba",
-    "24 Januari, 09:00–13:00 | Pasukan U10/U12, ¥3,000 setiap kategori (termasuk cukai); bayaran selepas kelulusan."
+    "24 Januari, 09:00–13:00 | Pasukan U10/U12 domestik Jepun; yuran dan bayaran selepas kelulusan ditunjukkan pada halaman bahasa Jepun."
   ],
   "shizugawa": [
     "Kem pembangunan Tohoku",
@@ -414,7 +414,7 @@ export const malayRegistrationTranslations={
   ],
   "backbone": [
     "BACKBONE CHIBA 2027 ROUND 1",
-    "21 Februari | Klinik pembangunan dan 3x3, ¥6,600 (termasuk cukai); semak status pendaftaran pada halaman rasmi."
+    "21 Februari | Klinik pembangunan dan 3x3 domestik Jepun; yuran dan status pendaftaran ditunjukkan pada halaman rasmi bahasa Jepun."
   ],
   "kobe": [
     "Pertukaran U14 lelaki Kobe–Guam",
@@ -422,7 +422,7 @@ export const malayRegistrationTranslations={
   ],
   "kanzaki-cup": [
     "RBA × HBC Kanzaki International Youth Cup 2027 (nama sementara)",
-    "27–28 Mac | Gimnasium Sekolah Menengah Kanzaki, Chiba. Penyertaan pasukan U12/U13, ¥66,000 (termasuk cukai), bayaran pendahuluan sekali gus semasa pengesahan. Pendaftaran dalam bahasa Jepun."
+    "27–28 Mac | Gimnasium Sekolah Menengah Kanzaki, Chiba. Piala antarabangsa U12/U13 bersama kem pembangunan Chiba (yuran kem antarabangsa USD 219 untuk dua hari / USD 129 untuk sehari). Penyertaan pasukan luar negara disahkan melalui sebut harga bertulis individu. Pendaftaran dalam bahasa Jepun."
   ],
   "fukuoka-u13": [
     "Pertukaran U13 Jepun–Filipina, Fukuoka",

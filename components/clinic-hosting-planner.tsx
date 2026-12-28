@@ -31,6 +31,14 @@ const copy = {
   fields:["參加人數","每人參加費（日圓）","RBA指導與營運費（日圓）","交通住宿（日圓）","場地（日圓）","保險、付款手續費及其他費用（日圓）"],labels:["參加費收入","預估總成本","主辦方收支差額","損益平衡人數"],people:"人",unknown:"無法計算",note:"請依情況計入稅金、退款及額外費用。無法保證收益或活動成立。",
   next:"確認活動與付款",terms:["諮詢階段不需付款。","活動內容、日期、場地、分工、安全及取消條件以書面確認。","正式合意後原則上個別通知一次性全額預付；既有活動及合約依原付款條件辦理。","交通住宿原則由適當業者直接簽約付款，不重複收費。"],
  },
+ "zh-cn": {
+  title:"依需求选择举办方式",intro:"适合球队、学校、地方团体与教练。场地、日期、人数未定也可以先咨询。",
+  modes:[["球队到访指导","在平时训练的场地，依球队课题设计指导。"],["地区联合训练","邀请邻近球队和球员共同参与。"],["集中训练营","洽谈单日或多日课程。"],["海外训练营","欢迎海外球队、学校洽谈邀请。"],["教练研习","探讨训练设计、判断力与教学方法。"],["持续培育合作","洽谈多次到访或年度合作。"]],
+  cta:"免费咨询举办方式",chosen:"希望举办方式（请于表单中填写）",nocharge:"咨询与初次报价免费。提交表单不代表签约、预约或付款。",
+  budget:"主办方收支测算",budgetIntro:"输入预计人数、参加费与支出。此为主办方测算，非RBA报价或利润。预设金额仅供示范。",
+  fields:["参加人数","每人参加费（日元）","RBA指导与运营费（日元）","交通住宿（日元）","场地（日元）","保险、付款手续费及其他费用（日元）"],labels:["参加费收入","预估总成本","主办方收支差额","盈亏平衡人数"],people:"人",unknown:"无法计算",note:"请依情况计入税金、退款及额外费用。无法保证收益或活动成立。",
+  next:"确认活动与付款",terms:["咨询阶段不需付款。","活动内容、日期、场地、分工、安全及取消条件以书面确认。","正式达成一致后原则上个别通知一次性全额预付；既有活动及合同依原付款条件办理。","交通住宿原则由适当服务商直接签约付款，不重复收费。"],
+ },
  ko: {
   title:"개최하고 싶은 방식부터 선택하세요",intro:"팀, 학교, 지역 단체, 지도자를 위한 안내입니다. 장소·일정·인원이 미정이어도 상담할 수 있습니다.",
   modes:[["팀 방문 지도","평소 훈련 환경에서 팀의 과제에 맞춰 지도합니다."],["지역 합동 클리닉","인근 클럽과 선수들이 함께 참여합니다."],["집중 육성 캠프","하루 또는 여러 날의 프로그램을 상담합니다."],["해외 클리닉","해외 클럽·학교의 초청을 상담합니다."],["지도자 교육","훈련 설계, 판단력, 지도 방법을 다룹니다."],["지속 육성 협력","정기 방문이나 연간 계약을 개별 상담합니다."]],
@@ -48,7 +56,7 @@ export function ClinicHostingPlanner({locale}:{locale:Locale}) {
  const valid=values.every(v=>v.trim()!=="" && Number.isFinite(Number(v)) && Number(v)>=0 && Number(v)<=100000000 && Number.isInteger(Number(v))) && Number(values[0])<=10000;
  const nums=values.map(Number);
  const revenue=nums[0]*nums[1],cost=nums.slice(2).reduce((a,b)=>a+b,0);
- const money=(n:number)=>new Intl.NumberFormat(locale==="zh-tw"?"zh-TW":locale==="ja"?"ja-JP":locale==="ko"?"ko-KR":"en",{style:"currency",currency:"JPY",maximumFractionDigits:0}).format(n);
+ const money=(n:number)=>new Intl.NumberFormat(locale==="zh-tw"?"zh-TW":locale==="zh-cn"?"zh-CN":locale==="ja"?"ja-JP":locale==="ko"?"ko-KR":"en",{style:"currency",currency:"JPY",maximumFractionDigits:0}).format(n);
  const results=[money(revenue),money(cost),money(revenue-cost),nums[1]>0?Math.ceil(cost/nums[1]).toLocaleString()+c.people:c.unknown];
  const url=locale==="ja"?regionalHostEnquiryUrl:contactFormUrl;
  return <section className="section-pad bg-[#f5f4f0] text-[#151719]" aria-labelledby="clinic-planner-title">

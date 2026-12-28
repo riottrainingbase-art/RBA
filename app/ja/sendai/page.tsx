@@ -32,7 +32,7 @@ const routes = [
   {
     tag:"U15 / SKILL UP", title:"中学生のスキルアップ", who:"小学6年生〜中学生・所属変更不要",
     info:"木曜18:00〜19:30・原則月3回。1対1・少人数ゲームを通じて見る・判断する力を育成。",
-    cost:"月7,700円（税込）／入会金5,500円（税込）・定員25名",
+    cost:"月9,900円（税込）／入会金11,500円（税込）・定員25名",
     status:"参加日の会場・受入可否は個別案内",
     url:"/ja/u15-skill-up", cta:"U15スクールの詳細を見る", intake:schoolForm, intakeLabel:"U15 SKILL UPの無料相談", intakeId:"u15"
   },

@@ -46,7 +46,7 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   const requestLanguage=(await headers()).get("x-rba-lang");
-  const language=requestLanguage==="ja"||requestLanguage==="zh-Hant-TW"||requestLanguage==="ko"||requestLanguage==="ms"?requestLanguage:"en";
+  const language=requestLanguage==="ja"||requestLanguage==="zh-Hant-TW"||requestLanguage==="zh-CN"||requestLanguage==="mn"||requestLanguage==="ko"||requestLanguage==="ms"?requestLanguage:"en";
   return (
     <html lang={language} suppressHydrationWarning>
       <body className="antialiased">
@@ -61,7 +61,7 @@ export default async function RootLayout({
         }) }} />
         <CancellationNotice/>
         {children}
-        <nav aria-label="Legal information" style={{display:"flex",flexWrap:"wrap",justifyContent:"center",gap:"1.25rem",padding:"1.25rem",fontSize:"0.8rem",borderTop:"1px solid #ddd"}}><a href="/ja/legal">特定商取引法に基づく表記 / Legal notice</a><a href="/ja/privacy">プライバシーポリシー / Privacy</a></nav>
+        <nav aria-label="Legal information" style={{display:"flex",flexWrap:"wrap",justifyContent:"center",gap:"1.25rem",padding:"1.25rem",fontSize:"0.8rem",borderTop:"1px solid #ddd"}}><a href="/ja/legal" hrefLang="ja" lang="ja">特定商取引法に基づく表記（日本語の法的文書）/ Legal notice (Japanese legal document)</a><a href="/ja/privacy" hrefLang="ja" lang="ja">プライバシーポリシー（日本語）/ Privacy policy (in Japanese)</a></nav>
       </body>
     </html>
   );

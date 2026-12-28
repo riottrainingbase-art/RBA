@@ -61,7 +61,7 @@ export const programmeSsot: Record<string, ProgrammeSsot> = {
     fees: { teamTotal: 66000, individualEarlyBird: 22000, individualRegular: 24800 },
     deposit: { team: 33000, individualEarlyBird: 11000, individualRegular: 12400 },
     earlyBirdDeadline: "2026-12-07T00:00:00+09:00",
-    languages: ["ja", "en", "zh-tw", "ko"],
+    languages: ["ja", "en", "zh-tw", "zh-cn", "ko"],
   },
   "saga-winter-2026": {
     id: "saga-winter-2026",
@@ -89,7 +89,7 @@ export const programmeSsot: Record<string, ProgrammeSsot> = {
     audience: "指導者（COACH LAB）／選手（PLAYERS）",
     fees: { monthly: 3300, premiumMonthly: 5980 },
     earlyBirdNote: "毎週火曜20:00〜21:30に開催。開始・開催の案内は毎月行う（開始日は固定しない）。PREMIUM ¥5,980（税込・通常会費を含む総額）は販売ゲート（lib/dhub-premium.ts、既定OFF）設定時のみ受付。",
-    languages: ["ja", "en", "zh-tw", "ko"],
+    languages: ["ja", "en", "zh-tw", "zh-cn", "ko"],
   },
   "homecourt-plus": {
     id: "homecourt-plus",
@@ -97,7 +97,7 @@ export const programmeSsot: Record<string, ProgrammeSsot> = {
     brand: "MY HOME COURT",
     flowType: "C",
     fees: { monthly: 3300 },
-    languages: ["ja", "en", "zh-tw", "ko"],
+    languages: ["ja", "en", "zh-tw", "zh-cn", "ko"],
   },
   "gream-sendai-trial": {
     id: "gream-sendai-trial",
@@ -120,7 +120,7 @@ export const programmeSsot: Record<string, ProgrammeSsot> = {
     audience: "7〜18歳",
     fees: { residentDay: 27500, residentStay: 39600, nonResidentDay: 30250, nonResidentStay: 43560 },
     earlyBirdNote: "海外参加は宿泊 $360／通い $240（早割。定価は宿泊 $450／通い $300で、詳細ページに併記）。2名割引 $324／$216 は決済導線が未整備。",
-    languages: ["ja", "en", "zh-tw", "ko"],
+    languages: ["ja", "en", "zh-tw", "zh-cn", "ko"],
   },
   "backbone-chiba-2027": {
     id: "backbone-chiba-2027",
@@ -146,7 +146,7 @@ export const programmeSsot: Record<string, ProgrammeSsot> = {
     audience: "U12・U15（男女）",
     fees: { twoDays: 24200, oneDay: 14300 },
     earlyBirdNote: "海外参加は2日 USD 219／1日 USD 129（キャンプ費のみ）。",
-    languages: ["ja", "en", "zh-tw", "ko"],
+    languages: ["ja", "en", "zh-tw", "zh-cn", "ko"],
   },
   "aichi-2027": {
     id: "aichi-2027",

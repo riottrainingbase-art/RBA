@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Search, X } from "lucide-react";
 
-type Locale = "en" | "ja" | "zh-tw" | "ko";
+type Locale = "en" | "ja" | "zh-tw" | "zh-cn" | "ko";
 type JournalItem = {
   slug: string;
   category: string;
@@ -59,6 +59,11 @@ const copy = {
     kicker: "ALL ARTICLES", title: "找到現在需要的文章。", lead: "可依主題、對象與關鍵字篩選。",
     search: "搜尋文章…", category: "主題", audience: "對象", any: "全部", allPeople: "所有人", families: "家長", coaches: "教練", players: "球員", partners: "國際夥伴", results: "篇文章", read: "閱讀文章", more: "顯示更多", clear: "清除條件", empty: "沒有符合條件的文章。",
     categories: { development: "培育", families: "家長", coaching: "教練", international: "國際交流", programme: "活動" }
+  },
+  "zh-cn": {
+    kicker: "ALL ARTICLES", title: "找到现在需要的文章。", lead: "可依主题、对象与关键字筛选。",
+    search: "搜索文章…", category: "主题", audience: "对象", any: "全部", allPeople: "所有人", families: "家长", coaches: "教练", players: "球员", partners: "国际伙伴", results: "篇文章", read: "阅读文章", more: "显示更多", clear: "清除条件", empty: "没有符合条件的文章。",
+    categories: { development: "培育", families: "家长", coaching: "教练", international: "国际交流", programme: "活动" }
   },
   ko: {
     kicker: "ALL ARTICLES", title: "지금 필요한 글만 찾습니다.", lead: "주제, 대상, 키워드로 JOURNAL을 좁혀 볼 수 있습니다.",

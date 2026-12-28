@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { Bookmark, Check, LoaderCircle, Printer, Share2 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 
-type Locale="en"|"ja"|"zh-tw"|"ko";
+type Locale="en"|"ja"|"zh-tw"|"zh-cn"|"ko";
 
 export function JournalReaderTools({title,locale,slug}:{title:string;locale:Locale;slug:string}){
   const [progress,setProgress]=useState(0);
@@ -74,9 +74,9 @@ export function JournalReaderTools({title,locale,slug}:{title:string;locale:Loca
     setSaveBusy(false);
   };
 
-  const shareLabel=locale==="ja"?(copied?"リンクをコピーしました":"共有"):locale==="zh-tw"?"分享":locale==="ko"?"공유":"Share";
-  const printLabel=locale==="ja"?"印刷 / PDF":locale==="zh-tw"?"列印 / PDF":locale==="ko"?"인쇄 / PDF":"Print / PDF";
-  const saveLabel=locale==="ja"?(saved?"保存済み":"保存"):locale==="zh-tw"?(saved?"已儲存":"儲存"):locale==="ko"?(saved?"저장됨":"저장"):(saved?"Saved":"Save");
+  const shareLabel=locale==="ja"?(copied?"リンクをコピーしました":"共有"):locale==="zh-tw"?"分享":locale==="zh-cn"?"分享":locale==="ko"?"공유":"Share";
+  const printLabel=locale==="ja"?"印刷 / PDF":locale==="zh-tw"?"列印 / PDF":locale==="zh-cn"?"打印 / PDF":locale==="ko"?"인쇄 / PDF":"Print / PDF";
+  const saveLabel=locale==="ja"?(saved?"保存済み":"保存"):locale==="zh-tw"?(saved?"已儲存":"儲存"):locale==="zh-cn"?(saved?"已保存":"保存"):locale==="ko"?(saved?"저장됨":"저장"):(saved?"Saved":"Save");
 
   return <>
     <div className="journal-reading-progress" aria-hidden="true"><span style={{transform:`scaleX(${progress})`}}/></div>
