@@ -40,23 +40,47 @@ try{
       const errors=[];
       page.on("pageerror", error=>errors.push(error.message.slice(0,300)));
       try{
+        const sagaAuditStarted=Date.now();
         const response=await page.goto(new URL(path,base).href,{waitUntil:"domcontentloaded",timeout:45000});
         await page.evaluate(()=>document.fonts.ready);
         let pickerPassed=true;
         if(path==="/ja/saga"){
           const picker=page.locator('[data-event-picker="saga"]');
-          await picker.getByRole("button",{name:"12/29（火）",exact:true}).click();
-          await picker.locator('input[value="day2full"]').check();
-          if(!(await picker.locator('[data-selected-summary]').innerText()).includes("終日"))pickerPassed=false;
-          if(await picker.locator('a[href^="https://buy.stripe.com/"]').count())pickerPassed=false;
-          if((await picker.locator('[data-selected-application]').getAttribute("href"))!=="https://form.jotform.com/263273659493066")pickerPassed=false;
-          await picker.getByRole("button",{name:"2日間",exact:true}).click();
-          if(await picker.locator('[data-selected-application]').count())pickerPassed=false;
-          await picker.locator('input[value="bothfull"]').check();
-          if((await picker.locator('[data-selected-application]').getAttribute("href"))!=="https://form.jotform.com/263273659493066")pickerPassed=false;
-          if(await picker.locator('a[href^="https://buy.stripe.com/"]').count())pickerPassed=false;
-          await picker.getByRole("button",{name:"12/28（月）",exact:true}).click();
-          await picker.locator('[data-all-plans] summary').click();
+          const groups=[
+            ["12/28（月）", [["am","2026-12-28T08:00:00+09:00"],["pm","2026-12-28T12:00:00+09:00"],["evening","2026-12-28T16:00:00+09:00"],["daytime","2026-12-28T08:00:00+09:00"],["full","2026-12-28T08:00:00+09:00"]]],
+            ["12/29（火）", [["day2am","2026-12-29T08:00:00+09:00"],["day2pm","2026-12-29T12:00:00+09:00"],["day2full","2026-12-29T08:00:00+09:00"]]],
+            ["2日間", [["bothdaytime","2026-12-28T08:00:00+09:00"],["bothfull","2026-12-28T08:00:00+09:00"]]]
+          ];
+          // Use independent published JST cutoffs, not the disabled state as the oracle.
+          const cutoffStates=groups.flatMap(([,plans])=>plans.map(([,cutoff])=>sagaAuditStarted<Date.parse(cutoff)));
+          const cutoffStatesAfter=groups.flatMap(([,plans])=>plans.map(([,cutoff])=>Date.now()<Date.parse(cutoff)));
+          if(cutoffStates.some((v,k)=>v!==cutoffStatesAfter[k]))throw new Error("Saga cutoff crossed during page load; repeat audit against one stable time window");
+          if(cutoffStates.some(Boolean)){
+            if(await picker.count()!==1)throw new Error("Saga registration picker missing while a published plan is open");
+            for(const [day,plans] of groups){
+              await picker.getByRole("button",{name:day,exact:true}).click();
+              if(await picker.locator('[data-selected-application]').count())pickerPassed=false;
+              for(const [id,cutoff] of plans){
+                const option=picker.locator('input[value="'+id+'"]');
+                if(await option.count()!==1){pickerPassed=false;continue;}
+                const expectedOpen=sagaAuditStarted<Date.parse(cutoff);
+                if(await option.isEnabled()!==expectedOpen){pickerPassed=false;continue;}
+                if(!expectedOpen){
+                  if(await option.isChecked())pickerPassed=false;
+                  continue;
+                }
+                await option.check();
+                if((await picker.locator('[data-selected-application]').getAttribute("href"))!=="https://form.jotform.com/263273659493066")pickerPassed=false;
+                if(id==="day2full"&&!(await picker.locator('[data-selected-summary]').innerText()).includes("終日"))pickerPassed=false;
+              }
+              if(await picker.locator('a[href^="https://buy.stripe.com/"],a[href^="https://book.stripe.com/"],form[action="/api/clinics/saga-winter-20261228/checkout"]').count())pickerPassed=false;
+            }
+            await picker.getByRole("button",{name:"12/28（月）",exact:true}).click();
+            await picker.locator('[data-all-plans] summary').click();
+          }else{
+            if(await picker.count()!==0||!(await page.locator("#entry").innerText()).includes("新規受付は終了しました"))pickerPassed=false;
+            if(await page.locator('#entry a[href="https://form.jotform.com/263273659493066"],#entry form[action="/api/clinics/saga-winter-20261228/checkout"]').count())pickerPassed=false;
+          }
         }
         const summary=await page.evaluate(()=>{
           const width=document.documentElement.clientWidth;
