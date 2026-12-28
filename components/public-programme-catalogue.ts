@@ -19,6 +19,7 @@ export function publicProgrammeCatalogue(locale:Locale,now=new Date()):CalendarP
   };
   const t=(en:string,ja:string,zh:string,ko:string):Programme["title"]=>[en,ja,zh,ko];
   const sagaEarly=isSagaWinterEarlybirdOpen(now.getTime());
+  const shizuClosed=jp.find(p=>p.id==="shizugawa-2027")?.registrationClosed===true;
   const shizuEarly=now.getTime()<Date.parse("2026-12-07T00:00:00+09:00");
   const aichiEarly=now.getTime()<Date.parse("2027-02-01T00:00:00+09:00");
   localized(league.id,{
@@ -111,11 +112,11 @@ export function publicProgrammeCatalogue(locale:Locale,now=new Date()):CalendarP
   });
   localized("shizugawa-2027",{
     title:t("Shizugawa Development Camp","志津川育成合宿","志津川培育營","시즈가와 육성 캠프"),
-    date:t("6–7 Feb 2027","2月6〜7日（土・日）","2027年2月6至7日","2027년 2월 6~7일"),
-    place:t("Venue and final hosting conditions: check official page","会場・受入条件は公式ページで確認","場地與接待條件請參閱官方頁","장소·접수 조건은 공식 페이지에서 확인"),
+    date:shizuClosed?t("Former plan: 6–7 Feb 2027","旧開催案：2月6〜7日","原定2027年2月6至7日","기존 계획: 2027년 2월 6~7일"):t("6–7 Feb 2027","2月6〜7日（土・日）","2027年2月6至7日","2027년 2월 6~7일"),
+    place:shizuClosed?t("February venue application withdrawn; alternative unconfirmed","2月の施設申請見送り・代替会場未確定","2月場地申請已撤回；替代場地未定","2월 시설 신청 철회, 대체 장소 미정"):t("Venue and final hosting conditions: check official page","会場・受入条件は公式ページで確認","場地與接待條件請參閱官方頁","장소·접수 조건은 공식 페이지에서 확인"),
     audience:t("Grades 4–9, boys and girls; check current capacity","小4〜中3（男女）・定員は公式案内を確認","小四至國三・男女；名額請確認","초4~중3 남녀 · 정원은 공식 안내 확인"),
-    price:t(`${jpy(shizuEarly?29800:33000)} (tax included)${shizuEarly?" · early rate until 6 Dec JST":""}`,(jp.find(p=>p.id==="shizugawa-2027")?.price[1]??""),`${jpy(shizuEarly?29800:33000)}（含稅）${shizuEarly?" · 早鳥至12月6日":""}`,`${jpy(shizuEarly?29800:33000)}(세금 포함)${shizuEarly?" · 12월 6일까지 얼리버드":""}`),
-    payment:t("Full prepayment only when the official page confirms registration is open. Check current venue and conditions. Do not pay twice.","正式受付が開始している場合のみ全額事前決済。会場・条件は公式案内で確認。再決済不要。","僅在官方頁確認開放報名時全額預付；請確認場地與條件。勿重複付款。","공식 페이지에서 접수 시작을 확인한 경우에만 전액 사전 결제. 장소·조건 확인, 재결제 불필요."),
+    price:shizuClosed?t("Former rate JPY 33,000; no new payment","旧案33,000円・新規決済不可","原定33,000日圓；暫停新付款","기존 33,000엔 · 신규 결제 불가"):t(`${jpy(shizuEarly?29800:33000)} (tax included)${shizuEarly?" · early rate until 6 Dec JST":""}`,(jp.find(p=>p.id==="shizugawa-2027")?.price[1]??""),`${jpy(shizuEarly?29800:33000)}（含稅）${shizuEarly?" · 早鳥至12月6日":""}`,`${jpy(shizuEarly?29800:33000)}(세금 포함)${shizuEarly?" · 12월 6일까지 얼리버드":""}`),
+    payment:shizuClosed?t("New registration and payment are closed. Existing applicants: contact RBA; do not pay again.","新規申込・決済停止。既存申込は個別確認、再決済不要。","新報名與付款已停止。既有報名請聯絡RBA，勿重複付款。","신규 신청·결제 중단. 기존 신청은 RBA에 문의하고 중복 결제하지 마세요."):t("Full prepayment only when the official page confirms registration is open. Check current venue and conditions. Do not pay twice.","正式受付が開始している場合のみ全額事前決済。会場・条件は公式案内で確認。再決済不要。","僅在官方頁確認開放報名時全額預付；請確認場地與條件。勿重複付款。","공식 페이지에서 접수 시작을 확인한 경우에만 전액 사전 결제. 장소·조건 확인, 재결제 불필요."),
     japaneseInfoPath:undefined
   });
   localized("backbone-chiba-2027",{

@@ -15,7 +15,7 @@ export const registrationEntries:readonly RegistrationEntry[]=[
  {id:"aichi",title:"愛知・豊田 1DAYクリニック",detail:"2月23日｜午前・午後・終日",mode:"event",href:"/ja/events/aichi-clinic-2027/apply",until:"2027-02-23T17:00:00+09:00"},
  {id:"chiba",title:"千葉・神崎 育成キャンプ",detail:"3月27・28日｜国内・海外参加",mode:"event",href:"/ja/events/chiba-development-camp-2027",until:"2027-03-28T16:15:00+09:00"},
  {id:chibaDevelopmentLeague.id,title:chibaDevelopmentLeague.title,detail:"1月24日 9:00〜13:00｜U10・U12チーム申込・1カテゴリー3,000円（税込）・承認後決済",mode:"review",href:chibaDevelopmentLeague.path,until:chibaDevelopmentLeague.start},
- {id:"shizugawa",title:"東北育成合宿",detail:"2月6・7日｜会場・受入条件は正式案内を確認",mode:"review",href:"/ja/events/shizugawa-united-2027",until:"2027-02-06T00:00:00+09:00"},
+ {id:"shizugawa",title:"東北育成合宿",detail:"2月6・7日｜会場・受入条件は正式案内を確認",mode:"review",href:"/ja/events/shizugawa-united-2027",until:"2026-12-25T06:50:00+09:00"},
  {id:"rizehope",title:"RIZEHOPE JAPAN 2027",detail:"国内・海外チームと東北小5・6個人で受付を分離（小5は資格の事前相談）",mode:"review",href:"/ja/international/rizehope-japan-2027",until:"2027-02-27T00:00:00+09:00"},
  {id:"backbone",title:"BACKBONE CHIBA 2027 ROUND 1",detail:"2月21日｜育成クリニックと3×3・6,600円（税込）・公式ページで受付状況を確認",mode:"event",href:"/ja/events/backbone-chiba-2027-round1",until:"2027-02-21T09:00:00+09:00"},
  {id:"kobe",title:"神戸・グアム男子U14国際交流",detail:"1月6〜8日候補（1月9日試合なし）｜開催条件の確認・無料意向登録",mode:"review",href:"/ja/events/kobe-boys-u14-exchange-2027",until:"2027-01-05T00:00:00+09:00"},

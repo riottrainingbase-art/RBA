@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import {test} from "node:test";
 import {readFileSync,existsSync} from "node:fs";
-import {registrationEntries, visibleRegistrationEntries, isRegistrationEntryVisible} from "../lib/rba-registration-directory.ts";
+import {registrationEntries, visibleRegistrationEntries, isRegistrationEntryVisible, paymentQuickEntries} from "../lib/rba-registration-directory.ts";
 import {getShizugawaHostedCheckout,getMiyagiPayment} from "../lib/miyagi-united-payments.ts";
 const read=p=>readFileSync(new URL(p,import.meta.url),"utf8");
 test("directory contains unique canonical internal entry points, not payment URLs",()=>{
@@ -152,9 +152,14 @@ test("February Shizugawa venue withdrawal blocks new payments, even with fully c
  const before=new Date("2026-12-25T06:49:59+09:00"), cutoff=new Date("2026-12-25T06:50:00+09:00"), after=new Date("2027-01-15T12:00:00+09:00");
  const env={MIYAGI_UNITED_SHIZUGAWA_PAYMENT_ENABLED:"true",MIYAGI_UNITED_SHIZUGAWA_EARLY_UNTIL:"2026-12-07T00:00:00+09:00",MIYAGI_UNITED_SHIZUGAWA_CAPACITY:"30",MIYAGI_UNITED_TERMS_VERSION:"miyagi-2027-v1",MIYAGI_UNITED_WEBHOOK_SECRET:"fixture",STRIPE_SECRET_KEY:"fixture",SUPABASE_SERVICE_ROLE_KEY:"fixture",MIYAGI_UNITED_RIZEHOPE_PAYMENT_ENABLED:"true",MIYAGI_UNITED_RIZEHOPE_EARLY_UNTIL:"2026-12-07T00:00:00+09:00",MIYAGI_UNITED_RIZEHOPE_CAPACITY:"12"};
  assert.equal(getShizugawaHostedCheckout(before).open,true);
+ assert.equal(isRegistrationEntryVisible("shizugawa",before.getTime()),true);
+ assert.ok(paymentQuickEntries(before.getTime()).some(e=>e.id==="shizugawa"));
  assert.equal(getMiyagiPayment("shizugawa",before,env).payable,true);
  for(const now of [cutoff,after]){
   assert.equal(getShizugawaHostedCheckout(now).open,false);
+  assert.equal(isRegistrationEntryVisible("shizugawa",now.getTime()),false);
+  assert.ok(!paymentQuickEntries(now.getTime()).some(e=>e.id==="shizugawa"));
+  assert.ok(paymentQuickEntries(now.getTime()).some(e=>e.id==="rizehope"));
   assert.equal(getMiyagiPayment("shizugawa",now,env).payable,false);
   assert.equal(getMiyagiPayment("shizugawa",now,env).amount,null);
   assert.equal(getMiyagiPayment("rizehope",now,env).amount,24800);
