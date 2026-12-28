@@ -193,7 +193,10 @@ try{
         }
         if(summary.tentativeCtas)issues.push("tentative event incorrectly labelled as application");
         if(screenshotDir&&["desktop","mobile"].includes(device)&&focusedRoutes.includes(path)&&response?.status()===200){
-          const name=path.slice(1).replaceAll("/","-")||"home";
+          const routeName=path.slice(1).replaceAll("/","-")||"home";
+          // GitHub artifact paths reject query delimiters and other Windows-reserved characters.
+          // Keep historical filenames for ordinary paths; encode the full route for query/unsafe paths.
+          const name=/^[A-Za-z0-9._-]+$/.test(routeName)?routeName:`route-${encodeURIComponent(path).replace(/[^A-Za-z0-9._-]/g,c=>`_${c.charCodeAt(0).toString(16)}_`)}`;
           await page.screenshot({path:resolve(screenshotDir,device+"-"+name+".png"),fullPage:true,animations:"disabled"});
         }
         results.push({device,path,status:response?.status(),...summary,errors,issues});
