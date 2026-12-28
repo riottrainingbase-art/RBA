@@ -8,7 +8,9 @@ const locales = ["", "/ja", "/zh-tw", "/ko"];
 const leagueRoutes=locales.map(l=>l+"/events/chiba-development-league-2027-01-24");
 const malayRoutes=["/ms","/ms/about","/ms/opportunities","/ms/schedule","/ms/services","/ms/payments","/ms/international","/ms/international/japan-experience","/ms/international/rizehope-japan-2027","/ms/partners","/ms/policies","/ms/contact"];
 const newLanguageRoutes=["/registration","/ja/registration","/zh-tw/registration","/ko/registration","/ms/registration","/d-hub/coaches","/d-hub/players","/zh-tw/d-hub/coaches","/zh-tw/d-hub/players","/ko/d-hub/coaches","/ko/d-hub/players","/ms/d-hub","/ms/d-hub/coaches","/ms/d-hub/players"];
+const shizugawaHoldRoute="/ja/events/shizugawa-united-2027/payment?programme=shizugawa";
 const routes = [
+  shizugawaHoldRoute,
   ...newLanguageRoutes,
   ...leagueRoutes,
   ...malayRoutes,
@@ -20,7 +22,7 @@ const routes = [
   "/ja/events/kagoshima-clinic-2026-11-29","/international/rizehope-japan-2027","/ja/saga","/ja/international/rizehope-japan-2027"
 ];
 const focusedRoutes=["/backbone","/backbone/chiba","/ja/rtb","/ja/rtb/sendai","/ja/rtb/pricing","/ja/rtb/reserve","/ja/rtb/membership","/ja/rtb/payment","/ja/rtb/account","/ja/rtb/staff-console","/ja","/ja/international","/ja/international/japan-experience","/ja/schedule","/ja/opportunities","/ja/d-hub","/ja/d-hub/coaches","/d-hub","/ja/saga","/ja/international/rizehope-japan-2027"];
-focusedRoutes.push(...newLanguageRoutes,...leagueRoutes,...malayRoutes,"/","/schedule","/payments","/services","/saga");
+focusedRoutes.push(shizugawaHoldRoute,...newLanguageRoutes,...leagueRoutes,...malayRoutes,"/","/schedule","/payments","/services","/saga");
 const screenshotDir=process.env.RBA_VISUAL_PREVIEW_DIR;
 if(screenshotDir)await mkdir(screenshotDir,{recursive:true});
 const browser = await chromium.launch({headless:true});
@@ -137,10 +139,22 @@ try{
           if(await quick.count()!==1)issues.push("payment-first directory missing");
           const cards=await quick.locator("article[data-programme-id]").evaluateAll(es=>es.map(e=>({id:e.getAttribute("data-programme-id"),kind:e.getAttribute("data-payment-kind"),href:e.querySelector("a")?.getAttribute("href"),height:e.querySelector("a")?.getBoundingClientRect().height??0})));
           if(new Set(cards.map(c=>c.id)).size!==cards.length||cards.some(c=>!c.href?.startsWith("/ja/")||c.height<48))issues.push("payment-first route or touch-target regression");
-          if(cards.some(c=>c.kind==="integrated"&&!["nago","shizugawa","miyako-jan23"].includes(c.id)))issues.push("unapproved integrated payment route");
+          const unapproved=cards.filter(c=>c.kind==="integrated"&&!["nago","shizugawa","miyako-jan23","shinshun-sc-2027"].includes(c.id));
+          if(unapproved.length)issues.push("unapproved integrated payment route: "+unapproved.map(c=>c.id).join(","));
+          if(cards.some(c=>c.id==="shinshun-sc-2027"&&(c.kind!=="integrated"||c.href!=="/ja/events/shinshun-sc-clinic-2027#entry")))issues.push("incorrect Shinshun S&C registration handoff");
+          if(Date.now()>=Date.parse("2026-12-25T06:50:00+09:00")&&cards.some(c=>c.id==="shizugawa"))issues.push("Shizugawa hold still listed as a payment shortcut");
           if(cards.some(c=>c.id==="miyako-jan23"&&(c.kind!=="integrated"||c.href!=="/ja/events/miyako-clinic-2027#entry")))issues.push("incorrect Miyako registration handoff");
           if(cards.some(c=>c.id==="shizugawa"&&c.href!=="/ja/events/shizugawa-united-2027/payment?programme=shizugawa"))issues.push("incorrect Shizugawa payment handoff");
           if(await page.locator('#pay-entry a[href*="stripe.com"],#pay-entry form').count())issues.push("payment directory bypasses guarded official destinations");
+        }
+        if(path===shizugawaHoldRoute&&Date.now()>=Date.parse("2026-12-25T06:50:00+09:00")){
+          const camp=page.locator("article").filter({has:page.getByRole("heading",{name:"志津川育成合宿",exact:true})});
+          if(await camp.count()!==1)issues.push("Shizugawa hold notice missing");
+          else{
+            const notice=await camp.innerText();
+            if(!notice.includes("新規受付停止")||!notice.includes("再決済不要")||!notice.includes("代替日程・会場は未確定"))issues.push("Shizugawa hold or existing-payment protection copy missing");
+            if(await camp.locator('a[href*="stripe.com"],a[href*="square.link"],a[href*="jotform.com"],a[href^="/api/"],form').count())issues.push("Shizugawa hold exposes checkout or application");
+          }
         }
         if(path==="/ja"&&(summary.entryCount!==7||summary.entryColumns!==(viewport.width<=340?1:viewport.width<=700?2:3)||summary.entrySizes.some(h=>h<48)))issues.push("homepage choice grid or touch target regression");
         if(/^(?:\/(?:ja|zh-tw|ko))?\/international$/.test(path)&&(summary.pathwayCount!==5||!summary.pathwaysBeforeVisit||summary.pathwaySizes.some(h=>h<48)))issues.push("international pathway order or touch target regression");
