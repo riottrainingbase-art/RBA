@@ -8,7 +8,9 @@ const locales = ["", "/ja", "/zh-tw", "/ko"];
 const leagueRoutes=locales.map(l=>l+"/events/chiba-development-league-2027-01-24");
 const malayRoutes=["/ms","/ms/about","/ms/opportunities","/ms/schedule","/ms/services","/ms/payments","/ms/international","/ms/international/japan-experience","/ms/international/rizehope-japan-2027","/ms/partners","/ms/policies","/ms/contact"];
 const newLanguageRoutes=["/registration","/ja/registration","/zh-tw/registration","/ko/registration","/ms/registration","/d-hub/coaches","/d-hub/players","/zh-tw/d-hub/coaches","/zh-tw/d-hub/players","/ko/d-hub/coaches","/ko/d-hub/players","/ms/d-hub","/ms/d-hub/coaches","/ms/d-hub/players"];
+const shizugawaHoldRoute="/ja/events/shizugawa-united-2027/payment?programme=shizugawa";
 const routes = [
+  shizugawaHoldRoute,
   ...newLanguageRoutes,
   ...leagueRoutes,
   ...malayRoutes,
@@ -20,7 +22,7 @@ const routes = [
   "/ja/events/kagoshima-clinic-2026-11-29","/international/rizehope-japan-2027","/ja/saga","/ja/international/rizehope-japan-2027"
 ];
 const focusedRoutes=["/backbone","/backbone/chiba","/ja/rtb","/ja/rtb/sendai","/ja/rtb/pricing","/ja/rtb/reserve","/ja/rtb/membership","/ja/rtb/payment","/ja/rtb/account","/ja/rtb/staff-console","/ja","/ja/international","/ja/international/japan-experience","/ja/schedule","/ja/opportunities","/ja/d-hub","/ja/d-hub/coaches","/d-hub","/ja/saga","/ja/international/rizehope-japan-2027"];
-focusedRoutes.push(...newLanguageRoutes,...leagueRoutes,...malayRoutes,"/","/schedule","/payments","/services","/saga");
+focusedRoutes.push(shizugawaHoldRoute,...newLanguageRoutes,...leagueRoutes,...malayRoutes,"/","/schedule","/payments","/services","/saga");
 const screenshotDir=process.env.RBA_VISUAL_PREVIEW_DIR;
 if(screenshotDir)await mkdir(screenshotDir,{recursive:true});
 const browser = await chromium.launch({headless:true});
@@ -40,23 +42,47 @@ try{
       const errors=[];
       page.on("pageerror", error=>errors.push(error.message.slice(0,300)));
       try{
+        const sagaAuditStarted=Date.now();
         const response=await page.goto(new URL(path,base).href,{waitUntil:"domcontentloaded",timeout:45000});
         await page.evaluate(()=>document.fonts.ready);
         let pickerPassed=true;
         if(path==="/ja/saga"){
           const picker=page.locator('[data-event-picker="saga"]');
-          await picker.getByRole("button",{name:"12/29（火）",exact:true}).click();
-          await picker.locator('input[value="day2full"]').check();
-          if(!(await picker.locator('[data-selected-summary]').innerText()).includes("終日"))pickerPassed=false;
-          if(await picker.locator('a[href^="https://buy.stripe.com/"]').count())pickerPassed=false;
-          if((await picker.locator('[data-selected-application]').getAttribute("href"))!=="https://form.jotform.com/263273659493066")pickerPassed=false;
-          await picker.getByRole("button",{name:"2日間",exact:true}).click();
-          if(await picker.locator('[data-selected-application]').count())pickerPassed=false;
-          await picker.locator('input[value="bothfull"]').check();
-          if((await picker.locator('[data-selected-application]').getAttribute("href"))!=="https://form.jotform.com/263273659493066")pickerPassed=false;
-          if(await picker.locator('a[href^="https://buy.stripe.com/"]').count())pickerPassed=false;
-          await picker.getByRole("button",{name:"12/28（月）",exact:true}).click();
-          await picker.locator('[data-all-plans] summary').click();
+          const groups=[
+            ["12/28（月）", [["am","2026-12-28T08:00:00+09:00"],["pm","2026-12-28T12:00:00+09:00"],["evening","2026-12-28T16:00:00+09:00"],["daytime","2026-12-28T08:00:00+09:00"],["full","2026-12-28T08:00:00+09:00"]]],
+            ["12/29（火）", [["day2am","2026-12-29T08:00:00+09:00"],["day2pm","2026-12-29T12:00:00+09:00"],["day2full","2026-12-29T08:00:00+09:00"]]],
+            ["2日間", [["bothdaytime","2026-12-28T08:00:00+09:00"],["bothfull","2026-12-28T08:00:00+09:00"]]]
+          ];
+          // Use independent published JST cutoffs, not the disabled state as the oracle.
+          const cutoffStates=groups.flatMap(([,plans])=>plans.map(([,cutoff])=>sagaAuditStarted<Date.parse(cutoff)));
+          const cutoffStatesAfter=groups.flatMap(([,plans])=>plans.map(([,cutoff])=>Date.now()<Date.parse(cutoff)));
+          if(cutoffStates.some((v,k)=>v!==cutoffStatesAfter[k]))throw new Error("Saga cutoff crossed during page load; repeat audit against one stable time window");
+          if(cutoffStates.some(Boolean)){
+            if(await picker.count()!==1)throw new Error("Saga registration picker missing while a published plan is open");
+            for(const [day,plans] of groups){
+              await picker.getByRole("button",{name:day,exact:true}).click();
+              if(await picker.locator('[data-selected-application]').count())pickerPassed=false;
+              for(const [id,cutoff] of plans){
+                const option=picker.locator('input[value="'+id+'"]');
+                if(await option.count()!==1){pickerPassed=false;continue;}
+                const expectedOpen=sagaAuditStarted<Date.parse(cutoff);
+                if(await option.isEnabled()!==expectedOpen){pickerPassed=false;continue;}
+                if(!expectedOpen){
+                  if(await option.isChecked())pickerPassed=false;
+                  continue;
+                }
+                await option.check();
+                if((await picker.locator('[data-selected-application]').getAttribute("href"))!=="https://form.jotform.com/263273659493066")pickerPassed=false;
+                if(id==="day2full"&&!(await picker.locator('[data-selected-summary]').innerText()).includes("終日"))pickerPassed=false;
+              }
+              if(await picker.locator('a[href^="https://buy.stripe.com/"],a[href^="https://book.stripe.com/"],form[action="/api/clinics/saga-winter-20261228/checkout"]').count())pickerPassed=false;
+            }
+            await picker.getByRole("button",{name:"12/28（月）",exact:true}).click();
+            await picker.locator('[data-all-plans] summary').click();
+          }else{
+            if(await picker.count()!==0||!(await page.locator("#entry").innerText()).includes("新規受付は終了しました"))pickerPassed=false;
+            if(await page.locator('#entry a[href="https://form.jotform.com/263273659493066"],#entry form[action="/api/clinics/saga-winter-20261228/checkout"]').count())pickerPassed=false;
+          }
         }
         const summary=await page.evaluate(()=>{
           const width=document.documentElement.clientWidth;
@@ -113,16 +139,33 @@ try{
           if(await quick.count()!==1)issues.push("payment-first directory missing");
           const cards=await quick.locator("article[data-programme-id]").evaluateAll(es=>es.map(e=>({id:e.getAttribute("data-programme-id"),kind:e.getAttribute("data-payment-kind"),href:e.querySelector("a")?.getAttribute("href"),height:e.querySelector("a")?.getBoundingClientRect().height??0})));
           if(new Set(cards.map(c=>c.id)).size!==cards.length||cards.some(c=>!c.href?.startsWith("/ja/")||c.height<48))issues.push("payment-first route or touch-target regression");
-          if(cards.some(c=>c.kind==="integrated"&&!["nago","shizugawa","miyako-jan23"].includes(c.id)))issues.push("unapproved integrated payment route");
+          const unapproved=cards.filter(c=>c.kind==="integrated"&&!["nago","shizugawa","miyako-jan23","shinshun-sc-2027"].includes(c.id));
+          if(unapproved.length)issues.push("unapproved integrated payment route: "+unapproved.map(c=>c.id).join(","));
+          if(cards.some(c=>c.id==="shinshun-sc-2027"&&(c.kind!=="integrated"||c.href!=="/ja/events/shinshun-sc-clinic-2027#entry")))issues.push("incorrect Shinshun S&C registration handoff");
+          if(Date.now()>=Date.parse("2026-12-25T06:50:00+09:00")&&cards.some(c=>c.id==="shizugawa"))issues.push("Shizugawa hold still listed as a payment shortcut");
           if(cards.some(c=>c.id==="miyako-jan23"&&(c.kind!=="integrated"||c.href!=="/ja/events/miyako-clinic-2027#entry")))issues.push("incorrect Miyako registration handoff");
           if(cards.some(c=>c.id==="shizugawa"&&c.href!=="/ja/events/shizugawa-united-2027/payment?programme=shizugawa"))issues.push("incorrect Shizugawa payment handoff");
           if(await page.locator('#pay-entry a[href*="stripe.com"],#pay-entry form').count())issues.push("payment directory bypasses guarded official destinations");
+        }
+        if(path===shizugawaHoldRoute&&Date.now()>=Date.parse("2026-12-25T06:50:00+09:00")){
+          const camp=page.locator("article").filter({has:page.getByRole("heading",{name:"志津川育成合宿",exact:true})});
+          if(await camp.count()!==1)issues.push("Shizugawa hold notice missing");
+          else{
+            const notice=await camp.innerText();
+            if(!notice.includes("新規受付停止")||!notice.includes("再決済不要")||!notice.includes("代替日程・会場は未確定"))issues.push("Shizugawa hold or existing-payment protection copy missing");
+            if(await camp.locator('a[href*="stripe.com"],a[href*="square.link"],a[href*="jotform.com"],a[href^="/api/"],form').count())issues.push("Shizugawa hold exposes checkout or application");
+          }
         }
         if(path==="/ja"&&(summary.entryCount!==7||summary.entryColumns!==(viewport.width<=340?1:viewport.width<=700?2:3)||summary.entrySizes.some(h=>h<48)))issues.push("homepage choice grid or touch target regression");
         if(/^(?:\/(?:ja|zh-tw|ko))?\/international$/.test(path)&&(summary.pathwayCount!==5||!summary.pathwaysBeforeVisit||summary.pathwaySizes.some(h=>h<48)))issues.push("international pathway order or touch target regression");
         if(path==="/ja/saga"&&(summary.h1!==1||!summary.eventRoot||!pickerPassed||summary.eventPayments!==0||summary.eventPaymentSizes.some(h=>h<44)||!summary.eventEntryBeforeHistory||!summary.eventHistoryClosed))issues.push("Saga event-first registration layout or touch target regression");
         if(path==="/ja/international/rizehope-japan-2027"&&(summary.h1!==1||!summary.eventRoot||summary.eventPayments!==0||summary.eventPaymentSizes.some(h=>h<44)||summary.eventChoiceCount!==3||summary.eventChoiceSizes.some(h=>h<44)))issues.push("RIZEHOPE audience navigation or payment touch target regression");
-        if(path==="/ja/schedule"&&(!summary.publicCalendar||summary.publicCalendar.monthLinks<5||!summary.publicCalendar.fukuoka||!summary.publicCalendar.janHold||summary.publicCalendar.janHoldLinks||summary.publicCalendar.fukuokaLinks||!summary.publicCalendar.jan16||!summary.publicCalendar.jan17||summary.publicCalendar.korea||summary.publicCalendar.koreaLinks||summary.publicCalendar.overseasOutlook!==2))issues.push("Public calendar dates, month navigation or tentative payment safety regression");
+        // The public schedule intentionally removes completed events at midnight JST.
+        // Assert the independent published date, not the presence of the DOM node.
+        const fukuokaExpected=sagaAuditStarted<Date.parse("2026-12-28T00:00:00+09:00");
+        const fukuokaExpectedAfter=Date.now()<Date.parse("2026-12-28T00:00:00+09:00");
+        if(path==="/ja/schedule"&&fukuokaExpected!==fukuokaExpectedAfter)throw new Error("Fukuoka calendar cutoff crossed during audit; repeat against one stable time window");
+        if(path==="/ja/schedule"&&(!summary.publicCalendar||summary.publicCalendar.monthLinks<5||summary.publicCalendar.fukuoka!==fukuokaExpected||!summary.publicCalendar.janHold||summary.publicCalendar.janHoldLinks||summary.publicCalendar.fukuokaLinks||!summary.publicCalendar.jan16||!summary.publicCalendar.jan17||summary.publicCalendar.korea||summary.publicCalendar.koreaLinks||summary.publicCalendar.overseasOutlook!==2))issues.push("Public calendar dates, month navigation or tentative payment safety regression");
         if(path==="/ja/schedule"&&(!summary.publicCalendar||summary.publicCalendar.annualBoards!==2||summary.publicCalendar.annualDiagrams!==2||!summary.publicCalendar.annualCancelled||summary.publicCalendar.annualLegends!==2||summary.publicCalendar.annualUnsafeLinks||summary.publicCalendar.annualBrokenAnchors||summary.publicCalendar.annualShortTargets))issues.push("Annual roadmap cancellation, diagram, legend, anchor or touch-target regression");
         if(path==="/schedule"&&(!summary.englishAnnual||summary.englishAnnual.boards!==2||summary.englishAnnual.diagrams!==2||summary.englishAnnual.legends!==2||!summary.englishAnnual.cancelled||summary.englishAnnual.activeKorea||summary.englishAnnual.unsafe||summary.englishAnnual.brokenAnchors||summary.englishAnnual.shortTargets||summary.englishAnnual.languageLeaks))issues.push("English annual roadmap language, cancellation, diagram, anchor or payment-safety regression");
         if(path==="/zh-tw/schedule"&&(!summary.chineseAnnual||summary.chineseAnnual.boards!==4||summary.chineseAnnual.diagrams!==4||!summary.chineseAnnual.traditional||!summary.chineseAnnual.simplified||!summary.chineseAnnual.cancelled||summary.chineseAnnual.unsafe||summary.chineseAnnual.brokenAnchors||summary.chineseAnnual.shortTargets))issues.push("Chinese annual roadmap script, cancellation, diagram, anchor or payment-safety regression");
@@ -150,7 +193,10 @@ try{
         }
         if(summary.tentativeCtas)issues.push("tentative event incorrectly labelled as application");
         if(screenshotDir&&["desktop","mobile"].includes(device)&&focusedRoutes.includes(path)&&response?.status()===200){
-          const name=path.slice(1).replaceAll("/","-")||"home";
+          const routeName=path.slice(1).replaceAll("/","-")||"home";
+          // GitHub artifact paths reject query delimiters and other Windows-reserved characters.
+          // Keep historical filenames for ordinary paths; encode the full route for query/unsafe paths.
+          const name=/^[A-Za-z0-9._-]+$/.test(routeName)?routeName:`route-${encodeURIComponent(path).replace(/[^A-Za-z0-9._-]/g,c=>`_${c.charCodeAt(0).toString(16)}_`)}`;
           await page.screenshot({path:resolve(screenshotDir,device+"-"+name+".png"),fullPage:true,animations:"disabled"});
         }
         results.push({device,path,status:response?.status(),...summary,errors,issues});
