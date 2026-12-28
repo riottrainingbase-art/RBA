@@ -46,6 +46,17 @@ const copy={
     noUpcoming:"目前沒有未來行程。",saved:"已儲存。",error:"無法儲存，請再試一次。",complete:"標記完成",done:"已完成",open:"開啟",
     sourceTeam:"TEAM",sourcePersonal:"MY",sourceCare:"CARE",sourceRba:"RBA",prep:"EVENT PREP",prepTitle:"為下一個活動做好準備",prepLead:"把比賽、大會、遠征前需要做的事和行程放在一起管理。",target:"目標行程",task:"待辦",due:"期限",taskSave:"新增準備",taskEmpty:"目前沒有準備事項。",trend:"7 DAYS / CONDITION",trendTitle:"7天身體狀況紀錄",trendLead:"用來回顧自己的變化，不作為診斷或醫療判斷。",avgEnergy:"平均精神",avgFatigue:"平均疲勞",avgPain:"平均疼痛",calendarAdd:"加入日曆",taskDone:"完成",autoPlan:"自動建立活動準備",autoPlanLead:"從活動日期倒推，只建立現在仍有用的準備項目，並避免重複。",autoPlanButton:"建立準備模板",autoPlanDone:"已建立活動準備。",autoTag:"AUTO"
   },
+  "zh-cn":{
+    title:"MY SCHEDULE",lead:"把训练、比赛、大会、活动与照护放在同一条时间轴，并查看倒数。",
+    next:"距离下一项",personal:"添加个人行程",name:"名称",type:"类型",start:"日期时间",venue:"地点",link:"相关链接",linkLabel:"链接名称",countdown:"显示倒数",save:"保存行程",
+    wellness:"TODAY / CONDITION",wellnessTitle:"记录今天的身体状况",wellnessBody:"简短记录精神、疲劳、酸痛、睡眠与疼痛，作为私人趋势纪录。",
+    energy:"精神",fatigue:"疲劳",soreness:"酸痛",sleep:"睡眠时数",pain:"疼痛",body:"在意部位／状态",notes:"备注",
+    careAt:"同时安排照护时间",careTitle:"照护名称",care:"CARE PLAN",careHeading:"决定照护时间",careType:"照护类型",provider:"人员／设施",careLocation:"地点",careLink:"预约／联系链接",careSave:"保存照护计划",
+    private:"身体状况与照护计划只属于本人，不会自动分享给球队。此功能不能取代诊断或治疗判断。",
+    painCaution:"若有强烈疼痛、突然恶化、麻木或急性外伤，请寻求医疗或合资格专业人员协助。",
+    noUpcoming:"目前没有未来行程。",saved:"已保存。",error:"无法保存，请再试一次。",complete:"标记完成",done:"已完成",open:"打开",
+    sourceTeam:"TEAM",sourcePersonal:"MY",sourceCare:"CARE",sourceRba:"RBA",prep:"EVENT PREP",prepTitle:"为下一个活动做好准备",prepLead:"把比赛、大会、远征前需要做的事和行程放在一起管理。",target:"目标行程",task:"待办",due:"期限",taskSave:"添加准备",taskEmpty:"目前没有准备事项。",trend:"7 DAYS / CONDITION",trendTitle:"7天身体状况纪录",trendLead:"用来回顾自己的变化，不作为诊断或医疗判断。",avgEnergy:"平均精神",avgFatigue:"平均疲劳",avgPain:"平均疼痛",calendarAdd:"加入日历",taskDone:"完成",autoPlan:"自动创建活动准备",autoPlanLead:"从活动日期倒推，只创建现在仍有用的准备项目，并避免重复。",autoPlanButton:"创建准备模板",autoPlanDone:"已创建活动准备。",autoTag:"AUTO"
+  },
   ko:{
     title:"MY SCHEDULE",lead:"훈련, 경기, 대회, 행사와 케어를 하나의 타임라인에서 보고 다음 일정까지 카운트다운합니다.",
     next:"다음 일정까지",personal:"개인 일정 추가",name:"일정명",type:"종류",start:"날짜·시간",venue:"장소",link:"관련 링크",linkLabel:"링크 이름",countdown:"카운트다운 표시",save:"일정 저장",
@@ -99,6 +110,14 @@ function prepTemplateRows(locale:Locale,eventAt:string){
       ["d0","prepare","確認抵達與熱身開始時間",-0.0833],
       ["d1plus","study","活動後回顧並留下下一個行動",1]
     ],
+    "zh-cn":[
+      ["now","prepare","决定这次活动的一个目标",0],
+      ["d7","travel","确认会场、集合与移动时间",-7],
+      ["d3","recovery","确认训练量并保留恢复时间",-3],
+      ["d1","equipment","准备球衣、装备与饮水",-1],
+      ["d0","prepare","确认抵达与热身开始时间",-0.0833],
+      ["d1plus","study","活动后回顾并留下下一个行动",1]
+    ],
     ko:[
       ["now","prepare","이번 대회에서 집중할 한 가지 정하기",0],
       ["d7","travel","장소·집합·이동 시간 확인",-7],
@@ -116,13 +135,13 @@ function prepTemplateRows(locale:Locale,eventAt:string){
 
 function countdown(target:string,now:number,locale:Locale){
   const diff=new Date(target).getTime()-now;
-  if(diff<=0)return locale==="ja"?"開始済み":locale==="ko"?"시작됨":locale==="zh-tw"?"已開始":"Started";
+  if(diff<=0)return locale==="ja"?"開始済み":locale==="ko"?"시작됨":locale==="zh-tw"?"已開始":locale==="zh-cn"?"已开始":"Started";
   const days=Math.floor(diff/86400000);
   const hours=Math.floor((diff%86400000)/3600000);
   const mins=Math.max(1,Math.floor((diff%3600000)/60000));
   if(days>0)return `D-${days} · ${hours}h`;
-  if(hours>0)return locale==="ja"?`あと${hours}時間`:locale==="ko"?`${hours}시간 후`:locale==="zh-tw"?`${hours}小時後`:`${hours}h to go`;
-  return locale==="ja"?`あと${mins}分`:locale==="ko"?`${mins}분 후`:locale==="zh-tw"?`${mins}分鐘後`:`${mins}m to go`;
+  if(hours>0)return locale==="ja"?`あと${hours}時間`:locale==="ko"?`${hours}시간 후`:locale==="zh-tw"?`${hours}小時後`:locale==="zh-cn"?`${hours}小时后`:`${hours}h to go`;
+  return locale==="ja"?`あと${mins}分`:locale==="ko"?`${mins}분 후`:locale==="zh-tw"?`${mins}分鐘後`:locale==="zh-cn"?`${mins}分钟后`:`${mins}m to go`;
 }
 
 export function HomecourtPlanner({locale,userId,timeZone,teamEvents,mode="full"}:{locale:Locale;userId:string;timeZone:string;teamEvents:TeamEventInput[];mode?:"summary"|"full"}){

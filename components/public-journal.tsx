@@ -15,6 +15,7 @@ const copy={
   en:{kicker:"RBA JOURNAL",title:"Useful ideas. Real programmes.",lead:"Development guides, field notes and international exchange stories from RBA.",latest:"LATEST",all:"ALL STORIES",exchange:"ASIA EXCHANGE DESK",exchangeTitle:"Build the next exchange with us.",exchangeBody:"Academies, teams and coaches can contact RBA about Japan visits, joint clinics, coach education and youth exchange.",ask:"Ask RBA on WhatsApp",read:"Read article",back:"Back to Journal"},
   ja:{kicker:"RBA JOURNAL",title:"育成を、もっと深く。もっと広く。",lead:"研究・公式資料で確認できること、RBAが現場でどう解釈するか、まだ断定できないことを分けて届けます。読むだけで終わらず、次の練習・判断・行動まで。",latest:"最新記事",all:"記事一覧",exchange:"ASIA EXCHANGE DESK",exchangeTitle:"日本とアジアの次の交流を、一緒につくる。",exchangeBody:"海外アカデミー、チーム、指導者の皆さまへ。来日プログラム、合同クリニック、指導者講習、育成年代の交流についてRBAへご相談ください。",ask:"WhatsAppでRBAに相談",read:"記事を読む",back:"JOURNALへ戻る"},
   "zh-tw":{kicker:"RBA JOURNAL",title:"讓培育連結更廣的世界。",lead:"分享球員、家長、教練與亞洲夥伴都能使用的培育觀點、現場筆記與國際交流。",latest:"最新文章",all:"所有文章",exchange:"ASIA EXCHANGE DESK",exchangeTitle:"一起建立日本與亞洲的下一次交流。",exchangeBody:"歡迎學院、球隊與教練洽詢日本交流、聯合訓練營、教練教育與青少年合作。",ask:"WhatsApp聯絡RBA",read:"閱讀文章",back:"返回JOURNAL"},
+  "zh-cn":{kicker:"RBA JOURNAL",title:"让培育链接更广的世界。",lead:"分享球员、家长、教练与亚洲伙伴都能使用的培育观点、现场笔记与国际交流。",latest:"最新文章",all:"所有文章",exchange:"ASIA EXCHANGE DESK",exchangeTitle:"一起创建日本与亚洲的下一次交流。",exchangeBody:"欢迎学院、球队与教练咨询日本交流、联合训练营、教练教育与青少年合作。",ask:"WhatsApp联系RBA",read:"阅读文章",back:"返回JOURNAL"},
   ko:{kicker:"RBA JOURNAL",title:"육성을 더 넓은 세계로.",lead:"선수, 보호자, 코치와 아시아 파트너를 위한 육성 관점, 현장 기록, 국제 교류를 공유합니다.",latest:"최신 글",all:"전체 글",exchange:"ASIA EXCHANGE DESK",exchangeTitle:"일본과 아시아의 다음 교류를 함께 만듭니다.",exchangeBody:"아카데미, 팀, 코치는 일본 교류, 공동 클리닉, 코치 교육과 유소년 교류를 RBA에 문의할 수 있습니다.",ask:"WhatsApp으로 RBA 문의",read:"글 읽기",back:"JOURNAL로 돌아가기"}
 } as const;
 
@@ -22,6 +23,7 @@ const categoryLabels={
   en:{development:"Development",families:"Families",coaching:"Coaching",international:"International",programme:"Programmes"},
   ja:{development:"育成",families:"保護者",coaching:"指導者",international:"海外交流",programme:"プログラム"},
   "zh-tw":{development:"培育",families:"家長",coaching:"教練",international:"國際交流",programme:"活動"},
+  "zh-cn":{development:"培育",families:"家长",coaching:"教练",international:"国际交流",programme:"活动"},
   ko:{development:"육성",families:"보호자",coaching:"코칭",international:"국제 교류",programme:"프로그램"}
 } as const;
 
@@ -54,7 +56,7 @@ function findRelatedArticles(base:PublicJournalPost,posts:PublicJournalPost[],li
 export async function PublicJournalHub({locale}:{locale:Locale}){
   const c=copy[locale], posts=await getPublicJournalPosts(locale,500);
   const authReady=process.env.RBA_AUTH_EMAIL_READY==="true";
-  const whatsapp=`https://wa.me/818032483703?text=${encodeURIComponent(({en:"Hello RBA, we are interested in a Japan–Asia basketball exchange.",ja:"RBAの海外交流について相談したいです。","zh-tw":"您好RBA，我們想詢問日本與亞洲的籃球交流。",ko:"RBA의 일본-아시아 농구 교류에 대해 문의하고 싶습니다."})[locale])}`;
+  const whatsapp=`https://wa.me/818032483703?text=${encodeURIComponent(({en:"Hello RBA, we are interested in a Japan–Asia basketball exchange.",ja:"RBAの海外交流について相談したいです。","zh-tw":"您好RBA，我們想詢問日本與亞洲的籃球交流。","zh-cn":"您好RBA，我们想询问日本与亚洲的篮球交流。",ko:"RBA의 일본-아시아 농구 교류에 대해 문의하고 싶습니다."})[locale])}`;
   const findPost=(slug:string)=>posts.find(post=>post.slug===slug);
   const explorerItems=posts.map(post=>({
     slug:post.slug,
@@ -116,7 +118,7 @@ export async function PublicJournalHub({locale}:{locale:Locale}){
       {locale==="ja"&&collectionCheckout("fullset")?<section className="section-pad" id="collection-001" aria-label="RBA公式アパレルのお知らせ"><div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,280px),1fr))",gap:"24px",alignItems:"center",background:"#071a32",color:"#fff",padding:"24px"}}><Link href="/ja/store#full-set"><Image unoptimized src="/media/store/collection-001-full-set-announcement.webp" alt="RBA COLLECTION 001 FULL SET" width={1080} height={1080} style={{width:"100%",height:"auto",maxWidth:480}}/></Link><div><p>2026.11.27 / RBA STORE</p><h2>RBA COLLECTION 001｜受注販売開始</h2><p>白Tシャツ、黒パーカー、黒パンツ。縦5cmの刺繍ワッペンと従来の襟ネーム。3点セット24,200円（税込）・国内送料無料。個別購入より2,200円お得。3点それぞれのサイズを選べます。注文から3週間を目安に発送。</p><p><small>掲載の商品は仕上がりイメージです。</small></p><a className="button button-light" href={collectionCheckout("fullset")!}>3点セットを今すぐ購入</a> <Link className="button button-light" href="/ja/store">全商品を見る</Link></div></div></section>:null}
       {locale==="ja"?<div className="section-pad"><NoteBridge variant="journal" /></div>:null}
       {locale==="ja"?<JournalPracticeGuides posts={posts}/>:null}
-      {!posts.length&&<section className="section-pad" role="status"><p>{({ja:"記事を現在取得できません。時間をおいて再度ご確認ください。",en:"Articles are currently unavailable. Please try again later.","zh-tw":"目前無法取得文章，請稍後再試。",ko:"현재 게시물을 불러올 수 없습니다. 잠시 후 다시 확인해 주세요."})[locale]}</p></section>}
+      {!posts.length&&<section className="section-pad" role="status"><p>{({ja:"記事を現在取得できません。時間をおいて再度ご確認ください。",en:"Articles are currently unavailable. Please try again later.","zh-tw":"目前無法取得文章，請稍後再試。","zh-cn":"目前无法取得文章，请稍后再试。",ko:"현재 게시물을 불러올 수 없습니다. 잠시 후 다시 확인해 주세요."})[locale]}</p></section>}
       <JournalExplorer locale={locale} items={explorerItems}/>
       {locale==="ja"?<section className="homecourt-product-preview section-pad">
         <div className="section-head">
@@ -226,7 +228,7 @@ export async function PublicJournalArticle({locale,slug}:{locale:Locale;slug:str
     "@type":"Article",
     headline:post.title,
     description:post.standfirst,
-    inLanguage:locale==="zh-tw"?"zh-Hant-TW":locale,
+    inLanguage:locale==="zh-tw"?"zh-Hant-TW":locale==="zh-cn"?"zh-Hans-CN":locale,
     datePublished:post.published_at||undefined,
     dateModified:post.reviewed_at||post.updated_at||post.published_at||undefined,
     mainEntityOfPage:articleUrl,
@@ -245,7 +247,7 @@ export async function PublicJournalArticle({locale,slug}:{locale:Locale;slug:str
   };
   const journalLd={"@context":"https://schema.org","@graph":[articleLd,breadcrumbLd]};
   return <SiteFrame locale={locale} languagePage="journal"><article className="journal-article journal-cms-article"><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(journalLd)}}/>
-    <header className="article-hero section-pad"><Link href={journalRoot(locale)} className="back-link">← {c.back}</Link><p className="section-index">{c.kicker} / {categoryLabels[locale][post.category as keyof typeof categoryLabels.en]||post.category}</p><h1>{post.title}</h1><div className="article-hero-summary"><p>{post.standfirst}</p><div className="article-meta-row"><span>{post.reading}</span><span>{categoryLabels[locale][post.category as keyof typeof categoryLabels.en]||post.category}</span>{post.source_references?.length?<a href="#sources">{locale==="ja"?`参考文献 ${post.source_references.length}件`:locale==="zh-tw"?`參考資料 ${post.source_references.length}`:locale==="ko"?`참고 자료 ${post.source_references.length}`:`${post.source_references.length} sources`}</a>:null}{post.reviewed_at?<span>{locale==="ja"?"最終レビュー":locale==="zh-tw"?"最後審查":locale==="ko"?"최종 검토":"Reviewed"} · {new Date(post.reviewed_at).toLocaleDateString(locale)}</span>:null}</div></div></header>
+    <header className="article-hero section-pad"><Link href={journalRoot(locale)} className="back-link">← {c.back}</Link><p className="section-index">{c.kicker} / {categoryLabels[locale][post.category as keyof typeof categoryLabels.en]||post.category}</p><h1>{post.title}</h1><div className="article-hero-summary"><p>{post.standfirst}</p><div className="article-meta-row"><span>{post.reading}</span><span>{categoryLabels[locale][post.category as keyof typeof categoryLabels.en]||post.category}</span>{post.source_references?.length?<a href="#sources">{locale==="ja"?`参考文献 ${post.source_references.length}件`:locale==="zh-tw"?`參考資料 ${post.source_references.length}`:locale==="zh-cn"?`参考资料 ${post.source_references.length}`:locale==="ko"?`참고 자료 ${post.source_references.length}`:`${post.source_references.length} sources`}</a>:null}{post.reviewed_at?<span>{locale==="ja"?"最終レビュー":locale==="zh-tw"?"最後審查":locale==="zh-cn"?"最后审查":locale==="ko"?"최종 검토":"Reviewed"} · {new Date(post.reviewed_at).toLocaleDateString(locale)}</span>:null}</div></div></header>
     {post.hero_image_url?<figure className="journal-field-hero section-pad"><img src={post.hero_image_url} alt={post.hero_image_alt||post.title}/><figcaption>{post.hero_image_alt||post.title}</figcaption></figure>:null}
     <JournalReaderTools title={post.title} locale={locale} slug={post.slug}/>
     {locale==="ja"?<section className="journal-quick-summary section-pad">
@@ -262,20 +264,20 @@ export async function PublicJournalArticle({locale,slug}:{locale:Locale;slug:str
     {post.evidence_summary||post.rba_interpretation||post.limitations?<section className="journal-evidence-compact section-pad" id="evidence">
       <details>
         <summary>
-          <div><span>EVIDENCE CHECK</span><strong>{locale==="ja"?"この記事の根拠とRBAの考え方":locale==="zh-tw"?"查看證據、RBA解讀與限制":locale==="ko"?"근거·RBA 해석·한계 보기":"Evidence, interpretation and limitations"}</strong></div>
+          <div><span>EVIDENCE CHECK</span><strong>{locale==="ja"?"この記事の根拠とRBAの考え方":locale==="zh-tw"?"查看證據、RBA解讀與限制":locale==="zh-cn"?"查看证据、RBA解读与限制":locale==="ko"?"근거·RBA 해석·한계 보기":"Evidence, interpretation and limitations"}</strong></div>
           <div>{post.evidence_level?<small>{post.evidence_level}</small>:null}<b>＋</b></div>
         </summary>
         <div className="journal-evidence-grid">
-          {post.evidence_summary?<article><span>EVIDENCE</span><h3>{locale==="ja"?"研究・ガイドラインから言えること":locale==="zh-tw"?"研究與指南支持的內容":locale==="ko"?"연구·가이드라인이 지지하는 내용":"What the evidence supports"}</h3><p>{post.evidence_summary}</p></article>:null}
-          {post.rba_interpretation?<article><span>RBA INTERPRETATION</span><h3>{locale==="ja"?"RBAが現場でどう解釈するか":locale==="zh-tw"?"RBA如何在現場解讀":locale==="ko"?"RBA가 현장에서 어떻게 해석하는가":"How RBA applies it"}</h3><p>{post.rba_interpretation}</p></article>:null}
-          {post.limitations?<article><span>LIMITATIONS</span><h3>{locale==="ja"?"ここは断定しない":locale==="zh-tw"?"不應斷言的部分":locale==="ko"?"단정하지 않는 부분":"What this does not prove"}</h3><p>{post.limitations}</p></article>:null}
+          {post.evidence_summary?<article><span>EVIDENCE</span><h3>{locale==="ja"?"研究・ガイドラインから言えること":locale==="zh-tw"?"研究與指南支持的內容":locale==="zh-cn"?"研究与指南支持的内容":locale==="ko"?"연구·가이드라인이 지지하는 내용":"What the evidence supports"}</h3><p>{post.evidence_summary}</p></article>:null}
+          {post.rba_interpretation?<article><span>RBA INTERPRETATION</span><h3>{locale==="ja"?"RBAが現場でどう解釈するか":locale==="zh-tw"?"RBA如何在現場解讀":locale==="zh-cn"?"RBA如何在现场解读":locale==="ko"?"RBA가 현장에서 어떻게 해석하는가":"How RBA applies it"}</h3><p>{post.rba_interpretation}</p></article>:null}
+          {post.limitations?<article><span>LIMITATIONS</span><h3>{locale==="ja"?"ここは断定しない":locale==="zh-tw"?"不應斷言的部分":locale==="zh-cn"?"不应断言的部分":locale==="ko"?"단정하지 않는 부분":"What this does not prove"}</h3><p>{post.limitations}</p></article>:null}
         </div>
-        {post.reviewed_at?<p className="journal-evidence-reviewed">{locale==="ja"?"最終レビュー":locale==="zh-tw"?"最後審查":locale==="ko"?"최종 검토":"Last reviewed"} · {new Date(post.reviewed_at).toLocaleDateString(locale)}</p>:null}
+        {post.reviewed_at?<p className="journal-evidence-reviewed">{locale==="ja"?"最終レビュー":locale==="zh-tw"?"最後審查":locale==="zh-cn"?"最后审查":locale==="ko"?"최종 검토":"Last reviewed"} · {new Date(post.reviewed_at).toLocaleDateString(locale)}</p>:null}
       </details>
     </section>:null}
     <div className="article-body section-pad"><aside className="article-side-note"><p>{locale==="ja"?"READING GUIDE":c.kicker}</p><strong>{post.aside_title||c.kicker}</strong><span>{post.aside_text||post.standfirst}</span><nav aria-label={locale==="ja"?"記事内目次":"Article sections"}>{post.sections.map((section,index)=><a href={`#section-${index+1}`} key={section.heading}><b>{String(index+1).padStart(2,"0")}</b>{section.heading}</a>)}</nav></aside><div>{post.sections.map((section,index)=><section id={`section-${index+1}`} key={section.heading}><span>{String(index+1).padStart(2,"0")}</span><h2>{section.heading}</h2>{section.paragraphs.map(p=><p key={p}>{p}</p>)}{section.bullets?.length?<ul>{section.bullets.map(b=><li key={b}>{b}</li>)}</ul>:null}</section>)}</div></div>
     {post.coach_application?.length?<section className="journal-coach-application section-pad" id="coach-application">
-      <div className="section-head"><div><p className="section-index">COACH APPLICATION</p><h2>{locale==="ja"?"明日の練習で、どう使うか。":locale==="zh-tw"?"明天的訓練，如何使用。":locale==="ko"?"내일 훈련에서 어떻게 적용할까.":"How to use this in your next practice."}</h2></div><p>{locale==="ja"?"記事の内容を、現場で試せる形まで落とし込みます。":locale==="zh-tw"?"把文章內容轉成可在場上實踐的形式。":locale==="ko"?"기사 내용을 현장에서 실행 가능한 형태로 바꿉니다.":"Turn the article into a practical coaching task."}</p></div>
+      <div className="section-head"><div><p className="section-index">COACH APPLICATION</p><h2>{locale==="ja"?"明日の練習で、どう使うか。":locale==="zh-tw"?"明天的訓練，如何使用。":locale==="zh-cn"?"明天的训练，如何使用。":locale==="ko"?"내일 훈련에서 어떻게 적용할까.":"How to use this in your next practice."}</h2></div><p>{locale==="ja"?"記事の内容を、現場で試せる形まで落とし込みます。":locale==="zh-tw"?"把文章內容轉成可在場上實踐的形式。":locale==="zh-cn"?"把文章内容转成可在场上实践的形式。":locale==="ko"?"기사 내용을 현장에서 실행 가능한 형태로 바꿉니다.":"Turn the article into a practical coaching task."}</p></div>
       <div className="journal-coach-tool-grid">{post.coach_application.map((tool,index)=><article key={tool.title}>
         <div className="journal-coach-tool-head"><span>{String(index+1).padStart(2,"0")} / COACH TOOL</span><h3>{tool.title}</h3><p>{tool.purpose}</p></div>
         {tool.setup?.length?<div><strong>SETUP</strong><ul>{tool.setup.map(item=><li key={item}>{item}</li>)}</ul></div>:null}
@@ -283,10 +285,10 @@ export async function PublicJournalArticle({locale,slug}:{locale:Locale;slug:str
         {tool.observations?.length?<div><strong>OBSERVE</strong><ul>{tool.observations.map(item=><li key={item}>{item}</li>)}</ul></div>:null}
         {tool.review_questions?.length?<div><strong>REVIEW QUESTIONS</strong><ul>{tool.review_questions.map(item=><li key={item}>{item}</li>)}</ul></div>:null}
       </article>)}</div>
-      <div className="journal-coach-next"><BookOpen/><div><strong>{locale==="ja"?"READ → PLAN → COACH → REVIEW":locale==="zh-tw"?"READ → PLAN → COACH → REVIEW":locale==="ko"?"READ → PLAN → COACH → REVIEW":"READ → PLAN → COACH → REVIEW"}</strong><p>{locale==="ja"?"読むだけで終わらせず、練習設計に入れ、観察し、次の修正まで残す。":locale==="zh-tw"?"不只閱讀，而是放進訓練、觀察，再留下下一個修正。":locale==="ko"?"읽고 끝내지 않고 훈련에 넣고 관찰하고 다음 수정까지 남깁니다.":"Read it, plan it, coach it, observe it, then refine it."}</p></div></div>
+      <div className="journal-coach-next"><BookOpen/><div><strong>{locale==="ja"?"READ → PLAN → COACH → REVIEW":locale==="zh-tw"?"READ → PLAN → COACH → REVIEW":locale==="zh-cn"?"READ → PLAN → COACH → REVIEW":locale==="ko"?"READ → PLAN → COACH → REVIEW":"READ → PLAN → COACH → REVIEW"}</strong><p>{locale==="ja"?"読むだけで終わらせず、練習設計に入れ、観察し、次の修正まで残す。":locale==="zh-tw"?"不只閱讀，而是放進訓練、觀察，再留下下一個修正。":locale==="zh-cn"?"不只阅读，而是放进训练、观察，再留下下一个修正。":locale==="ko"?"읽고 끝내지 않고 훈련에 넣고 관찰하고 다음 수정까지 남깁니다.":"Read it, plan it, coach it, observe it, then refine it."}</p></div></div>
     </section>:null}
     {post.source_references?.length?<section className="journal-sources section-pad" id="sources">
-      <div className="section-head"><div><p className="section-index">SOURCES / FURTHER READING</p><h2>{locale==="ja"?"参考資料・一次情報":locale==="zh-tw"?"參考資料・原始來源":locale==="ko"?"참고 자료·1차 출처":"References and primary sources"}</h2></div><p>{locale==="ja"?"外部資料は、主張の根拠を確認できるよう原典へリンクしています。":locale==="zh-tw"?"外部資料直接連結原始來源，方便確認論據。":locale==="ko"?"외부 자료는 근거를 확인할 수 있도록 원문에 연결합니다.":"External references link to the original source where possible."}</p></div>
+      <div className="section-head"><div><p className="section-index">SOURCES / FURTHER READING</p><h2>{locale==="ja"?"参考資料・一次情報":locale==="zh-tw"?"參考資料・原始來源":locale==="zh-cn"?"参考资料·原始来源":locale==="ko"?"참고 자료·1차 출처":"References and primary sources"}</h2></div><p>{locale==="ja"?"外部資料は、主張の根拠を確認できるよう原典へリンクしています。":locale==="zh-tw"?"外部資料直接連結原始來源，方便確認論據。":locale==="zh-cn"?"外部数据直接链接原始来源，方便确认论据。":locale==="ko"?"외부 자료는 근거를 확인할 수 있도록 원문에 연결합니다.":"External references link to the original source where possible."}</p></div>
       <div className="journal-source-list">{post.source_references.map((ref,index)=><a key={ref.url+index} href={ref.url} target="_blank" rel="noreferrer"><span>{String(index+1).padStart(2,"0")}</span><div><strong>{ref.title}</strong><small>{ref.source}{ref.year?" · "+ref.year:""}</small>{ref.note?<p>{ref.note}</p>:null}</div><ArrowUpRight size={17}/></a>)}</div>
     </section>:null}
 
@@ -399,7 +401,7 @@ export async function PublicCoachJournalHub({locale}:{locale:Locale}){
       <section className="journal-cms-hero section-pad">
         <Link href={journalRoot(locale)} className="back-link">← RBA JOURNAL</Link>
         <p className="section-index">RBA JOURNAL / COACH</p>
-        <h1>{locale==="ja"?"指導の悩みから、次の練習を考える。":locale==="zh-tw"?"讓教練判斷不只依賴經驗。":locale==="ko"?"지도 판단을 경험에만 맡기지 않습니다.":"Coach with evidence, then test it on court."}</h1>
+        <h1>{locale==="ja"?"指導の悩みから、次の練習を考える。":locale==="zh-tw"?"讓教練判斷不只依賴經驗。":locale==="zh-cn"?"让教练判断不只依赖经验。":locale==="ko"?"지도 판단을 경험에만 맡기지 않습니다.":"Coach with evidence, then test it on court."}</h1>
         <p>{locale==="ja"?"試合での起用、練習の組み立て方、声かけ、けがの予防。現場で迷いやすいテーマを、根拠と具体例から整理します。気になる記事を一つ選び、次の練習で試してみてください。":"Evidence, coaching guidance and practical interpretation connected to practice design."}</p>
       </section>
       {locale==="ja"?<section className="journal-exchange-cta section-pad" aria-label="RBA IDのご案内">

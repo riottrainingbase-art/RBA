@@ -3,7 +3,7 @@ import Image from "next/image";
 import styles from "./japan-team-map.module.css";
 import { programmes } from "./programme-data";
 
-type Locale="en"|"ja"|"zh-tw"|"ko";
+type Locale="en"|"ja"|"zh-tw"|"zh-cn"|"ko";
 type TeamPoint={id:string;name:string;region:string|null;country?:string|null};
 type HistoryPoint={id:string;title:string;venue:string|null;occurred_on?:string|null};
 
@@ -35,6 +35,12 @@ const copy={
    unknown:"地區未設定",local:"MY TEAM",experience:"EXPERIENCE",next:"NEXT",
    emptyTitle:"尚未登錄所屬球隊。",emptyBody:"登錄球隊後，即可在此查看所屬地區與活動紀錄。",addTeam:"從 TEAM HOME 登錄球隊",
    note:"僅顯示都道府縣層級，不會顯示詳細地址或即時位置。"
+ },"zh-cn":{
+   title:"用日本地图查看所属球队与活动经验。",
+   lead:"可在日本地图上确认所属球队所在地与曾有活动经验的都道府县。位置仅以都道府县层级概略显示。",
+   unknown:"地区未设置",local:"MY TEAM",experience:"EXPERIENCE",next:"NEXT",
+   emptyTitle:"尚未登录所属球队。",emptyBody:"登录球队后，即可在此查看所属地区与活动纪录。",addTeam:"从 TEAM HOME 登录球队",
+   note:"仅显示都道府县层级，不会显示详细地址或实时位置。"
  },
  ko:{
    title:"소속팀과 경험 지역을 일본 지도에서 확인합니다.",
@@ -75,16 +81,16 @@ export function JapanTeamMap({locale,teams,history=[]}:{locale:Locale;teams:Team
    </div>
 
    <div className={styles.stats}>
-     <div><span>MY TEAM</span><strong>{plotted.length}</strong><small>{locale==="ja"?"所属チーム数":locale==="zh-tw"?"所屬球隊數":locale==="ko"?"소속팀 수":"home teams"}</small></div>
-     <div><span>EXPERIENCE</span><strong>{experienceRegions.length}</strong><small>{locale==="ja"?"経験した都道府県数":locale==="zh-tw"?"有活動經驗的都道府縣數":locale==="ko"?"경험한 도도부현 수":"prefectures experienced"}</small></div>
-     <div><span>NEXT</span><strong>{nextRegions.length}</strong><small>{locale==="ja"?"次に挑戦できる地域":locale==="zh-tw"?"下一個可挑戰地區":locale==="ko"?"다음 도전 가능 지역":"next regions"}</small></div>
+     <div><span>MY TEAM</span><strong>{plotted.length}</strong><small>{locale==="ja"?"所属チーム数":locale==="zh-tw"?"所屬球隊數":locale==="zh-cn"?"所属球队数":locale==="ko"?"소속팀 수":"home teams"}</small></div>
+     <div><span>EXPERIENCE</span><strong>{experienceRegions.length}</strong><small>{locale==="ja"?"経験した都道府県数":locale==="zh-tw"?"有活動經驗的都道府縣數":locale==="zh-cn"?"有活动经验的都道府县数":locale==="ko"?"경험한 도도부현 수":"prefectures experienced"}</small></div>
+     <div><span>NEXT</span><strong>{nextRegions.length}</strong><small>{locale==="ja"?"次に挑戦できる地域":locale==="zh-tw"?"下一個可挑戰地區":locale==="zh-cn"?"下一个可挑战地区":locale==="ko"?"다음 도전 가능 지역":"next regions"}</small></div>
    </div>
 
    <div className={styles.grid}>
      <div className={styles.mapCard}>
        <div className={styles.mapLabels}><span>{c.local}</span><span>{c.experience}</span><span>{c.next}</span></div>
        <div className={styles.mapVisual}>
-         <Image src="/network-japan.svg" alt={locale==="ja"?"日本地図":locale==="ko"?"일본 지도":locale==="zh-tw"?"日本地圖":"Map of Japan"} width={1000} height={1000} priority className={styles.mapImage}/>
+         <Image src="/network-japan.svg" alt={locale==="ja"?"日本地図":locale==="ko"?"일본 지도":locale==="zh-tw"?"日本地圖":locale==="zh-cn"?"日本地图":"Map of Japan"} width={1000} height={1000} priority className={styles.mapImage}/>
        </div>
 
        {teams.length===0&&experienceRegions.length===0?
@@ -106,7 +112,7 @@ export function JapanTeamMap({locale,teams,history=[]}:{locale:Locale;teams:Team
        {plotted.map(({team,prefecture})=><article key={team.id}><span>MY TEAM · {prefecture}</span><strong>{team.name}</strong></article>)}
        {unknown.map(team=><article key={team.id}><span>{c.unknown}</span><strong>{team.name}</strong></article>)}
        {experiences.slice(0,4).map(({item,prefecture})=><article key={"list-"+item.id}><span>EXPERIENCE · {prefecture}</span><strong>{item.title}</strong></article>)}
-       {next.slice(0,4).map(({programme,prefecture})=><article key={"next-list-"+programme.id}><span>NEXT · {prefecture}</span><strong>{programme.title[1]}</strong><a href={programme.applicationUrl} target="_blank" rel="noreferrer">{locale==="ja"?"募集を見る":locale==="zh-tw"?"查看招募":locale==="ko"?"모집 보기":"View programme"}</a></article>)}
+       {next.slice(0,4).map(({programme,prefecture})=><article key={"next-list-"+programme.id}><span>NEXT · {prefecture}</span><strong>{programme.title[1]}</strong><a href={programme.applicationUrl} target="_blank" rel="noreferrer">{locale==="ja"?"募集を見る":locale==="zh-tw"?"查看招募":locale==="zh-cn"?"查看招募":locale==="ko"?"모집 보기":"View programme"}</a></article>)}
      </div>
    </div>
  </section>;

@@ -68,6 +68,26 @@ const copy={
   mailBody:"單位：\n國家／城市：\n成年代表：\n年齡組別：\n教練及場地：\n目標及時間：\n",
   whatsapp:"WhatsApp洽詢",email:"電子郵件洽詢",
   notice:"本頁僅為合作洽詢，不代表學院已成立或合資已簽約，不接受報名、投資、付款或預約。在地運營須完成書面協議、必要許可、法律及財務審查與兒少安全安排。RBA現行日本規章及契約關係維持不變。"
+ },"zh-cn":{
+  title:"与在地伙伴一起，创建更好的篮球文化。",
+  description:"探索RBA在亚洲的长期青少年篮球学院合作、教练教育与分龄培育。",
+  lead:"好的篮球学院不只是提供训练课程。我们希望与在地球队、学校和教练共同探索让每位孩子学习、上场及成长的环境。",
+  link:"与RBA共同培育在地学院",linkBody:"不只是一场训练营，探索长期的青少年培育合作。",
+  ageTitle:"依年龄设计培育",
+  ages:[["U10","认识篮球","享受运动、基本动作、控球与小组比赛，让每位孩子都有实际上场的机会。"],["U12","学会解决问题","阅读球场、判断、创造空间、与队友合作，培养能因应变化的技术。"],["U15","准备下一阶段","比赛理解、个别培育、符合发展阶段的肌力与体能训练、休息及自主责任。"]],
+  cultureTitle:"文化是培育的基础",
+  pillars:[["心态与态度","鼓励好奇心、尊重、自信与从错误中学习，而非害怕失败。"],["速度与判断","在变化的比赛情境中链接感知、判断与行动，让技术真正应用于比赛。"],["乐趣与共融","欢迎不同背景、能力与社区的孩子，尊重个人的需求与发展。"],["教练教育","共同课程、观摩、回馈，以及在地教练持续学习。"]],
+  partnerTitle:"合作分工构想",
+  roles:[["RBA","培育理念、课程设计、教练教育、成长评估及国际交流的可能性。"],["在地伙伴","在地教练、合适场地、家庭联系、行政及当地规范确认。"],["共同责任","儿少安全、教练标准、分龄设计、品质、透明预算及共同评估。"]],
+  phaseTitle:"从小规模开始，长期发展。",
+  phases:["了解社区需求、参与机会、场地及教练资源。","以书面确认试行方案、预算、分工、许可及儿少安全措施。","评估参与、乐趣、技术应用、教练品质及财务持久性，再考虑扩大。"],
+  proofTitle:"认识RBA",proofBody:"了解现有培育理念、公开活动及教练学习资源。国际交流与未来合作需逐案确认。",
+  proofLinks:["培育理念","活动信息","教练教育","团体概要与规章"],
+  contact:"咨询在地合作",contactBody:"请成年代表提供国家、城市、单位、年龄组别、教练、场地、目标与希望时间。请勿发送儿少个人数据。",
+  mailSubject:"RBA｜在地篮球学院合作咨询",
+  mailBody:"单位：\n国家／城市：\n成年代表：\n年龄组别：\n教练及场地：\n目标及时间：\n",
+  whatsapp:"WhatsApp咨询",email:"电子邮件咨询",
+  notice:"本页仅为合作咨询，不代表学院已成立或合资已签约，不接受报名、投资、付款或预约。在地运营须完成书面协议、必要许可、法律及财务审查与儿少安全安排。RBA现行日本规章及契约关系维持不变。"
  },
  ko:{
   title:"지역과 함께 더 나은 농구 문화를 만듭니다.",
@@ -94,7 +114,7 @@ const copy={
 export function academyPartnershipPath(locale:Locale){return (locale==="en"?"":"/"+locale)+"/"+route;}
 export function academyMetadata(locale:Locale):Metadata{
  const c=copy[locale],canonical=origin+academyPartnershipPath(locale);
- return {title:"RBA GLOBAL ACADEMY | "+c.title,description:c.description,alternates:{canonical,languages:{en:origin+academyPartnershipPath("en"),ja:origin+academyPartnershipPath("ja"),"zh-Hant-TW":origin+academyPartnershipPath("zh-tw"),ko:origin+academyPartnershipPath("ko"),"x-default":origin+academyPartnershipPath("en")}},openGraph:{title:"RBA GLOBAL ACADEMY | "+c.title,description:c.description,url:canonical,type:"website",images:["/rba-logo-original.jpg"]}};
+ return {title:"RBA GLOBAL ACADEMY | "+c.title,description:c.description,alternates:{canonical,languages:{en:origin+academyPartnershipPath("en"),ja:origin+academyPartnershipPath("ja"),"zh-Hant-TW":origin+academyPartnershipPath("zh-tw"),"zh-Hans-CN":origin+academyPartnershipPath("zh-cn"),ko:origin+academyPartnershipPath("ko"),"x-default":origin+academyPartnershipPath("en")}},openGraph:{title:"RBA GLOBAL ACADEMY | "+c.title,description:c.description,url:canonical,type:"website",images:["/rba-logo-original.jpg"]}};
 }
 export function AcademyPartnershipLink({locale}:{locale:Locale}){
  const c=copy[locale];

@@ -1149,7 +1149,7 @@ button, a { -webkit-tap-highlight-color:transparent; }
 .network-hero h1 { margin:18px 0 6px; font-size:clamp(58px,10vw,150px); line-height:.82; letter-spacing:-.08em; }
 .network-hero>strong { font-size:clamp(25px,4vw,52px); }
 .network-hero>p:not(.section-index) { max-width:850px; color:#cbd3d7; font-size:18px; }
-.network-hero-united { background:linear-gradient(135deg,#111518,#26331d); }
+.network-hero-united { background:linear-gradient(135deg,rgba(17,21,24,.95) 22%,rgba(38,51,29,.78)),url("/journal/rba-united-yaima-cup-2026.jpg") center 32%/cover no-repeat,#111518; }
 .network-hero-connect { background:linear-gradient(135deg,#111518,#193943); }
 .network-hero-organizer { background:linear-gradient(135deg,#111518,#33281b); }
 .network-cards { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:#aeb2b1; }

@@ -29,6 +29,12 @@ const copy={
     priceLabel:"費用",priceTitle:"依實際舉辦條件計算。",priceLead:"目前沒有全日本統一價格。正式確認前會先提供總額與明細。",free:"諮詢與初次報價",freeValue:"¥0",formula:"活動總費用",plus:"＋",items:[["企劃與教練費","依時數、場次、教練人數與準備內容計算"],["交通與住宿實費","從仙台出發的交通及必要住宿"],["當地營運費","僅計入所需的場地、器材、保險或口譯"]],priceNote:"若主辦單位直接提供場地或交通，相關費用不會重複計算。",
     readyLabel:"開始前需要",readyTitle:"先提供五項資訊即可。",ready:["城市與場地候選","希望日期或期間","年齡層與預計人數","希望改善的培育課題","大致預算範圍"],rolesLabel:"雙方分工",rolesTitle:"先說清楚由誰負責。",organiser:"當地主辦單位",organiserItems:["安排或提議場地","當地招募與參加者聯絡","設定負責人與緊急聯絡","提供場地規則及當地條件"],rba:"RBA",rbaItems:["設計培育課程","安排並簡報教練","提供招募文案與必要資訊","現場指導並提出下一階段建議"],contactLabel:"聯絡方式",contactTitle:"正式窗口為舉辦諮詢表單。",contactBody:"送出後，RBA將審核條件並以電郵回覆。簡單問題可使用WhatsApp，但內容與報價會以書面確認。",formCta:"開啟舉辦諮詢表單",direct:"直接聯絡",whatsapp:"透過WhatsApp快速提問"
   },
+  "zh-cn":{
+    kicker:"举办RBA训练营",title:["从第一次联系，","到活动当天。"],intro:"即使企划尚未完成也没关系。告诉我们城市、对象与目的，RBA会与您整理培育内容、报价和准备顺序。",heroCta:"开始免费咨询",heroSub:"提交咨询不代表预约成立，也不会产生费用。",
+    flowLabel:"举办流程",flowTitle:"五个步骤，清晰走到球场。",flowIntro:"所有条件均以书面确认后，才正式确定举办。",steps:[["01","提交举办需求","提供城市、希望期间、年龄层、预计人数和学习目标。"],["02","15–30分钟咨询","确认培育目标、场地、交通条件，以及双方分工。通常可线上完成。"],["03","方案与报价","RBA提出课程、教练配置、日程及分项估价。咨询与初次报价免费。"],["04","正式确认活动","以书面确认日期、场地、付款、招募、安全安排与取消条件。"],["05","招募并举办","主办单位负责当地招募，RBA负责准备与指导，活动后再连接下一阶段培育。"]],
+    priceLabel:"费用",priceTitle:"依实际举办条件计算。",priceLead:"目前没有全日本统一价格。正式确认前会先提供总额与明细。",free:"咨询与初次报价",freeValue:"¥0",formula:"活动总费用",plus:"＋",items:[["企划与教练费","依时长、场次、教练人数与准备内容计算"],["交通与住宿实费","从仙台出发的交通及必要住宿"],["当地运营费","仅计入所需的场地、器材、保险或口译"]],priceNote:"若主办单位直接提供场地或交通，相关费用不会重复计算。",
+    readyLabel:"开始前需要",readyTitle:"先提供五项信息即可。",ready:["城市与场地候选","希望日期或期间","年龄层与预计人数","希望改善的培育课题","大致预算范围"],rolesLabel:"双方分工",rolesTitle:"先说清楚由谁负责。",organiser:"当地主办单位",organiserItems:["安排或提议场地","当地招募与参加者联系","设定负责人与紧急联系","提供场地规则及当地条件"],rba:"RBA",rbaItems:["设计培育课程","安排教练并向其简报","提供招募文案与必要信息","现场指导并提出下一阶段建议"],contactLabel:"联系方式",contactTitle:"正式窗口为举办咨询表单。",contactBody:"提交后，RBA将审核条件并以电子邮件回复。简单问题可使用WhatsApp，但内容与报价会以书面确认。",formCta:"打开举办咨询表单",direct:"直接联系",whatsapp:"通过WhatsApp快速提问"
+  },
   ko:{
     kicker:"RBA 클리닉 개최",title:["첫 문의부터","클리닉 당일까지."],intro:"완성된 기획이 없어도 괜찮습니다. 지역, 대상과 목적을 알려 주시면 RBA가 성장 프로그램, 견적과 준비 순서를 함께 정리합니다.",heroCta:"무료 개최 상담 시작",heroSub:"문의만으로 예약이 확정되거나 비용이 발생하지 않습니다.",
     flowLabel:"개최 절차",flowTitle:"코트까지 이어지는 다섯 단계.",flowIntro:"모든 조건을 서면으로 확인한 뒤 개최가 확정됩니다.",steps:[["01","개최 문의 보내기","지역, 희망 시기, 연령, 예상 인원과 학습 목표를 알려 주세요."],["02","15–30분 사전 상담","육성 목표, 코트, 이동 조건과 역할을 확인합니다. 보통 온라인으로 가능합니다."],["03","프로그램과 견적","훈련 내용, 코치 구성, 일정과 항목별 견적을 제안합니다. 상담과 최초 견적은 무료입니다."],["04","일정·장소 확정","일정, 장소, 결제 조건, 모집, 안전 관리와 취소 조건을 서면으로 확인합니다."],["05","모집 및 개최","지역 모집은 주최자가, 프로그램 준비와 현장 지도는 RBA가 담당합니다. 이후 성장 단계도 안내합니다."]],
@@ -42,14 +48,15 @@ const costIcons=[ClipboardCheck,TrainFront,Building2];
 
 export function ClinicRequest({locale}:{locale:Locale}){
   const c=copy[locale];
-  const subject=locale==="ja"?"RBAクリニック開催相談":locale==="zh-tw"?"RBA訓練營舉辦諮詢":locale==="ko"?"RBA 클리닉 개최 상담":"RBA Clinic Hosting Enquiry";
+  const subject=locale==="ja"?"RBAクリニック開催相談":locale==="zh-tw"?"RBA訓練營舉辦諮詢":locale==="zh-cn"?"RBA训练营举办咨询":locale==="ko"?"RBA 클리닉 개최 상담":"RBA Clinic Hosting Enquiry";
   const system=({
     en:[["01","BRIEF","City · players · purpose"],["02","DESIGN","Programme · roles · quote"],["03","DELIVER","Recruit · prepare · clinic"]],
     ja:[["01","相談","地域・対象・育成目的"],["02","設計","内容・役割・見積り"],["03","開催","募集・準備・クリニック"]],
     "zh-tw":[["01","諮詢","地區・對象・培育目的"],["02","設計","內容・角色・報價"],["03","執行","招募・準備・訓練營"]],
+    "zh-cn":[["01","咨询","地区·对象·培育目的"],["02","设计","内容·角色·报价"],["03","执行","招募·准备·训练营"]],
     ko:[["01","상담","지역・대상・성장 목표"],["02","설계","내용・역할・견적"],["03","개최","모집・준비・클리닉"]],
   } as const)[locale];
-  return <div lang={locale==="zh-tw"?"zh-Hant-TW":locale}><SiteFrame locale={locale} languagePage="clinic-request">
+  return <div lang={locale==="zh-tw"?"zh-Hant-TW":locale==="zh-cn"?"zh-Hans":locale}><SiteFrame locale={locale} languagePage="clinic-request">
     <section className="request-hero request-hero-visual section-pad"><div><p className="section-index">{c.kicker}</p><h1>{c.title[0]}<br/>{c.title[1]}</h1><p>{c.intro}</p><a className="button button-orange" href={locale==="ja"?"https://form.jotform.com/262648437888073":"#request-form"} target={locale==="ja"?"_blank":undefined} rel={locale==="ja"?"noopener noreferrer":undefined}>{locale==="ja"?"無料で開催相談する":c.heroCta}<ArrowRight size={17}/></a><small><ShieldCheck size={16}/>{c.heroSub}</small></div><div className="request-hero-system" aria-label={c.flowTitle}><p>RBA / CLINIC DELIVERY SYSTEM</p>{system.map(([number,title,detail])=><div key={number}><span>{number}</span><strong>{title}</strong><small>{detail}</small></div>)}<b>FROM SENDAI<br/>TO YOUR COURT.</b></div></section>
     <ClinicHostingPlanner locale={locale}/>
     {locale==="ja" && <ClinicEntryGuide/>}

@@ -8,7 +8,7 @@ const ENQUIRY_FORM = "https://form.jotform.com/263084520901047";
 const languagePaths: Record<Locale, string> = {
   en: "/international/japan-court-exchange",
   ja: "/ja/international/japan-court-exchange",
-  "zh-tw": "/zh-tw/international/japan-court-exchange",
+  "zh-tw": "/zh-tw/international/japan-court-exchange","zh-cn": "/zh-cn/international/japan-court-exchange",
   ko: "/ko/international/japan-court-exchange",
 };
 
@@ -162,6 +162,43 @@ const copy: Record<Locale, Copy> = {
     finalText: "初次洽詢免費。只需成年團隊負責人的聯絡資料及球隊概要，不須提交未成年選手或家長名單。",
     facts: ["RBA獨立服務", "不保證對手或場館", "旅費另行處理"],
     noPayment: "此頁不收費。正式簽約並確認條件後，才會個別提供Stripe付款資訊。",
+  },"zh-cn": {
+    label: "RBA 国际篮球服务 / 日本",
+    title: "JAPAN COURT EXCHANGE",
+    subtitle: "为海外青少年球队设计的日本篮球培育交流。",
+    intro: "RBA依据球队年龄、程度及发展目标，设计日本现场篮球教学与体育交流。旅行、住宿及交通由适格服务业者另行处理。",
+    enquiry: "索取球队个别企划",
+    browse: "返回国际交流",
+    scopeHeading: "RBA提供的服务",
+    scopeText: "本商品是篮球教学与体育活动协调服务，而不是套装旅游。",
+    included: ["与成年授权球队窗口进行需求确认", "依年龄与程度订制书面训练方案", "RBA现场篮球指导与实战决策学习", "与日本当地球队及场馆进行体育活动协调", "教练说明、儿少安全责任确认及事后回馈"],
+    excludedHeading: "另行报价与签约",
+    excluded: ["机票、铁路、住宿及地面交通", "餐食、观光、旅游保险、签证及个人支出", "未经另行约定的外部场地费、裁判与翻译"],
+    pricesHeading: "球队服务参考价格",
+    pricesText: "以下是以最多10名球员为前提的RBA体育服务参考价格；最终范围与费用须书面确认。",
+    tiers: [
+      { name: "ONE DAY EXCHANGE", duration: "1日篮球活动", detail: "单日培育课程与日本当地体育交流协调。" },
+      { name: "CLUB EXCHANGE", duration: "2日篮球活动", detail: "两项培育交流、在地合作协调与教练回馈。" },
+      { name: "EXTENDED EXCHANGE", duration: "3日篮球活动", detail: "三项培育交流活动与深入教练讨论。" },
+    ],
+    pricingNote: "日圆参考费用。课程时数、教练配置、场地、翻译、税务处理及额外球员由正式报价确认。咨询不代表保证场地或对手。",
+    modelHeading: "交流活动示例（尚未完成的企划）",
+    modelText: "例如在关东与日本U12球员进行实战交流，并在东北地区参加RBA育成训练营。这只是企划示例，不是已完成的客户案例。",
+    modelItems: ["实战中的空间、判断及防守阅读", "与日本同龄球员交流学习", "与随队教练整理可带回日常练习的收获"],
+    modelNote: "实际对手、场地与国际比赛批准均须另行书面确认。",
+    processHeading: "从咨询到实施",
+    steps: [
+      { name: "提供球队需求", detail: "成年负责人提供年龄、人数、目标、日期与预算。" },
+      { name: "确认条件并报价", detail: "确认日本球队、教练、场地、安全与必要的体育组织进程。" },
+      { name: "签约并预付", detail: "协议签署及条件确认后，通过RBA官方Stripe一次性全额预付合同总额。" },
+      { name: "实施与回顾", detail: "完成已约定的体育活动并向成年领队提供回馈。" },
+    ],
+    termsHeading: "安全、付款与取消",
+    termsText: "RBA只收取体育教学与活动费用。预付款包含在合同总额内，不另行重复收费。付款期限、取消及退款政策由正式协议确定。如RBA无法履行内核服务，依合同合理退款。交通、住宿与旅游服务由合规提供者另行签约收费。交流赛须取得必要批准。",
+    finalHeading: "从球队真正想学的事开始。",
+    finalText: "初次咨询免费。只需成年团队负责人的联系数据及球队概要，不须提交未成年球员或家长名单。",
+    facts: ["RBA独立服务", "不保证对手或场馆", "旅费另行处理"],
+    noPayment: "此页不收费。正式签约并确认条件后，才会个别提供Stripe付款信息。",
   },
   ko: {
     label: "RBA 국제 농구 서비스",
@@ -226,7 +263,7 @@ export function JapanCourtExchange({ locale }: { locale: Locale }) {
         <nav className={styles.languages} aria-label="Page language">
           {(Object.keys(languagePaths) as Locale[]).map(l =>
             <a key={l} href={languagePaths[l]} hrefLang={l === "zh-tw" ? "zh-Hant-TW" : l} aria-current={locale === l ? "page" : undefined}>
-              {({ en: "English", ja: "日本語", "zh-tw": "繁體中文", ko: "한국어" })[l]}
+              {({ en: "English", ja: "日本語", "zh-tw": "繁體中文","zh-cn": "简体中文", ko: "한국어" })[l]}
             </a>
           )}
         </nav>
