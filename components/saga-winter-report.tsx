@@ -45,6 +45,7 @@ export function SagaNextSteps({locale="ja"}:{locale?:string}) {
     <header><p className={styles.nextLabel}>RBA / NEXT COURT</p><h2 id="saga-next-title">{ja?"佐賀から、次のコートへ。":"From Saga to the next court."}</h2>
     <p>{ja?"今回の学びを、一度きりで終わらせない。佐賀・福岡をはじめ、各地域の選手、指導者、主催者の皆さまと一緒に、継続して成長できる機会をつくります。":"We want the learning in Saga to continue. Together with players, coaches and local organisers, we aim to create more opportunities to grow."}</p></header>
     <div className={styles.nextGrid}>{paths.map(p=><article key={p.href} className={styles.nextCard}><h3>{p.title}</h3><p>{p.body}</p><Link href={p.href}>{p.action} →</Link></article>)}</div>
+    {ja&&<p className={styles.continue}>中国・四国地方での開催も検討しています。<Link href="/ja/national-clinic-tour#chugoku-shikoku">広島・愛媛をはじめ、地域の開催希望・協力について →</Link></p>}
     <p className={styles.nextFine}>{ja?"希望登録・開催相談は無料です。送信だけで参加確定・契約・決済は発生しません。開催日・会場・参加費は決まり次第、正式にご案内します。":"Interest and hosting enquiries are free; submitting an enquiry does not create a booking, contract or payment. Dates, venues and fees are announced when confirmed."}</p>
     {ja&&<p className={styles.continue}>参加した選手・保護者の方は <Link href="/ja/my-homecourt">MY HOME COURT（無料）</Link> で日々の学びを続けられます。</p>}
   </section>;

@@ -149,6 +149,47 @@ export default function NationalClinicTourPage() {
           ))}
         </section>
 
+        <section id="chugoku-shikoku" className="border-y border-neutral-300 bg-white" aria-labelledby="chugoku-shikoku-title">
+          <div className="mx-auto max-w-6xl px-5 py-14 sm:px-9 sm:py-20">
+            <div className="grid gap-7 lg:grid-cols-[1.2fr_0.8fr] lg:items-end">
+              <div>
+                <p className="text-xs font-black tracking-[.16em] text-[#a14c16]">RBA / CHUGOKU &amp; SHIKOKU</p>
+                <h2 id="chugoku-shikoku-title" className="mt-3 text-[clamp(30px,4vw,48px)] font-black leading-tight tracking-[-.05em]">中国・四国へ。<br />地域から、次の育成機会を。</h2>
+                <p className="mt-5 max-w-2xl text-sm leading-8 text-neutral-700">2027年、中国・四国地方での育成クリニックを検討しています。広島と愛媛を先行候補に、皆さまの希望と会場の条件を確認しながら、近隣地域へ広げていきます。</p>
+              </div>
+              <div className="border-l-4 border-[#ff791f] bg-[#f6f5f2] p-5">
+                <p className="text-sm font-black">現在は開催希望・地域協力の受付段階です。</p>
+                <p className="mt-2 text-sm leading-7 text-neutral-700">日程・会場・料金は未確定です。希望登録は無料で、参加申込・予約・決済は発生しません。</p>
+              </div>
+            </div>
+            <div className="mt-8 grid gap-4 md:grid-cols-2">
+              <article className="border border-neutral-300 bg-[#f6f5f2] p-6">
+                <h3 className="text-xl font-black">中国地方</h3>
+                <p className="mt-2 font-semibold text-[#a14c16]">広島を先行候補に</p>
+                <p className="mt-3 text-sm leading-7 text-neutral-700">広島・岡山・山口・鳥取・島根。選手の年代、開催エリア、参加希望をお知らせください。</p>
+              </article>
+              <article className="border border-neutral-300 bg-[#f6f5f2] p-6">
+                <h3 className="text-xl font-black">四国地方</h3>
+                <p className="mt-2 font-semibold text-[#a14c16]">愛媛（四国中央市・新居浜市周辺）を先行候補に</p>
+                <p className="mt-3 text-sm leading-7 text-neutral-700">愛媛・香川・徳島・高知。できるだけ通いやすい地域での開催を検討します。</p>
+              </article>
+            </div>
+            <div className="mt-8 grid gap-6 lg:grid-cols-2">
+              <div>
+                <h3 className="text-lg font-black">選手・保護者の方へ</h3>
+                <p className="mt-2 text-sm leading-7 text-neutral-700">小学生・中学生などの年代と経験に合わせ、基礎技術、身体の動き、試合中の判断をつなげます。所属チームを続けながら参加を検討できます。</p>
+                <a href="/ja/clinic-interest" data-cta="chugoku-shikoku-interest" className="mt-4 inline-flex min-h-12 items-center gap-3 bg-[#ff791f] px-5 py-3 text-sm font-black text-[#151719] hover:bg-[#ff974d]">開催希望を無料で登録する <ArrowRight size={18} aria-hidden="true" /></a>
+              </div>
+              <div>
+                <h3 className="text-lg font-black">地域の指導者・団体の方へ</h3>
+                <p className="mt-2 text-sm leading-7 text-neutral-700">チーム訪問・地域合同開催・継続指導をご相談ください。会場や費用が未定でも大丈夫です。RBAと役割・費用・運営条件を確認してから決定します。</p>
+                <a href="/ja/clinic-request" data-cta="chugoku-shikoku-host" className="mt-4 inline-flex min-h-12 items-center gap-3 border border-[#151719] px-5 py-3 text-sm font-black hover:bg-neutral-100">地域開催を相談する <ArrowUpRight size={18} aria-hidden="true" /></a>
+              </div>
+            </div>
+            <p className="mt-6 text-sm leading-7 text-neutral-600">地域の育成活動を支える企業・団体は <a href="/ja/partners" className="font-bold underline underline-offset-4">協賛・協力の相談</a> からお知らせください。</p>
+          </div>
+        </section>
+
         <ClinicEntryGuide />
 
         <section id="formats" className="mx-auto max-w-6xl px-5 py-16 sm:px-9 sm:py-24" aria-labelledby="formats-title">

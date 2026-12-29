@@ -67,7 +67,7 @@ export default async function sitemap():Promise<MetadataRoute.Sitemap>{
     {path:"/ja/d-hub/coaches/spec",lastModified:"2026-12-27T00:00:00Z"},
     {path:"/ja/d-hub/partners",lastModified:"2026-12-27T00:00:00Z"},
     {path:"/ja/d-hub/players",lastModified:"2026-12-05T00:00:00Z"},
-    {path:"/ja/national-clinic-tour",lastModified:"2026-12-05T00:00:00Z"},
+    {path:"/ja/national-clinic-tour",lastModified:"2026-12-30T00:00:00Z"},
     {path:"/backbone/chiba",lastModified:"2026-12-03T00:00:00Z"},
     {path:"/ja/events/torsten-loibl-online-clinic/share",lastModified:"2026-10-28T00:00:00Z"},
     {path:"/ja/my-homecourt/fukuoka-u13-2027",lastModified:"2026-11-30T00:00:00Z"},
