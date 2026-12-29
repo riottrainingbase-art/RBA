@@ -76,3 +76,15 @@
 .card p,.step p{font-size:15px;line-height:1.75}
 .cta h2{font-size:clamp(28px,3.4vw,44px);line-height:1.25}
 @media(max-width:700px){.hero{padding-block:30px;gap:14px}.hero h1{font-size:clamp(32px,8.5vw,48px);line-height:1.2}.lang{gap:6px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.lang a{justify-content:center}.section h2{font-size:clamp(26px,6.9vw,36px)}.section{padding-block:36px}.card h3{margin-top:14px}}
+
+/* How-it-works flow (visit mode): six numbered steps on the dark section.
+   Gold hairlines and numerals; orange is reserved for the single CTA. */
+.flowList{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 24px}
+.flowStep{border-top:2px solid #a78b55;padding-top:18px}
+.flowNo{display:block;font-family:Georgia,"Times New Roman",serif;font-size:36px;line-height:1;color:#a78b55}
+.flowStep h3{font-size:19px;margin:15px 0 9px;letter-spacing:.05em;line-height:1.4}
+.flowStep p{font-size:14.5px;color:#ced2d3;line-height:1.8;margin:0}
+.flowCta{display:inline-flex;align-items:center;gap:9px;margin-top:38px;min-height:54px;padding:14px 28px;background:#E76D30;color:#fff;font-size:14px;font-weight:900;text-decoration:none}
+.flowCta:hover{filter:brightness(1.07)}
+@media(max-width:980px){.flowList{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.flowList{grid-template-columns:1fr}.flowCta{width:100%;justify-content:center}}
