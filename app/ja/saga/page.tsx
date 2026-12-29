@@ -21,6 +21,7 @@ import {
   UsersRound,
 } from "lucide-react";
 import { SiteFrame } from "@/components/site-frame";
+import { SagaWinterReport } from "@/components/saga-winter-report";
 
 export const metadata: Metadata = {
   title: { absolute: "佐賀のバスケットボールクリニック・キャンプ｜U8・U10・U12・U15｜RBA佐賀" },
@@ -86,6 +87,7 @@ const history = [
     body:
       "U8・U10・U12・U15を対象に、基礎から1on1、2on2・3on3、スペーシング、5on5へつなぐDevelopment Campを実施しました。17名分のお申し込みを確認しています。",
   },
+  {index:"05",date:"2026 / DEC",title:"SAGA WINTER CLINIC",body:"12月28日・29日に年末クリニックを開催。選手・保護者・関係者の皆さまと、協賛いただいた361°様に心より感謝申し上げます。"},
 ];
 
 const principles = [
@@ -168,8 +170,8 @@ const audiences = [
 const roadmap = [
   [
     "NOW",
-    "年末クリニックの準備",
-    `12月28日は開催決定。29日は${sagaWinterDay2.venue}を確保しました。両日の料金・受付状況は開催案内をご確認ください。`,
+    "年末クリニック開催終了",
+    "12月28日・29日に開催しました。ご参加いただいた皆さま、そして361°様、ご協賛ありがとうございました。",
   ],
   [
     "NEXT",
@@ -252,7 +254,7 @@ export default async function SagaPage() {
     inLanguage: "ja",
     description:
       "Riot Basketball Academyが佐賀で継続して行う、育成年代向けバスケットボールクリニック・キャンプの情報。",
-    dateModified: "2026-11-24",
+    dateModified: "2026-12-30",
     isPartOf: {
       "@type": "WebSite",
       name: "Riot Basketball Academy",
@@ -317,6 +319,7 @@ export default async function SagaPage() {
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJson) }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJson) }} />
 
+        <SagaWinterReport locale="ja"/>
         <section id="next" className={eventStyles.event} aria-label="佐賀年末クリニック">
           <header className={eventStyles.hero}>
             <p className={eventStyles.kicker}>RBA SAGA × FUKUOKA / WINTER CLINIC 2026</p>
@@ -324,7 +327,7 @@ export default async function SagaPage() {
             <p className={eventStyles.date}>12月28日（月）・29日（火）</p>
             <p className={eventStyles.meta}>小学生・中学生（男女）／各部30名／1部から参加OK／保護者見学可能</p>
             <p className={eventStyles.meta}>{accepting?(maintenance?"受付方法を切り替えています。":"29日単日・2日間も申込受付中。"):"新規受付は終了しました。"}{earlybirdOpen?"12月20日23:59まで全プラン1,000円引き。":""}</p>
-            <a className={eventStyles.primary} href="#entry">{maintenance?"日程・料金・受付状況を見る":"日程・料金を見て申し込む"} <ArrowRight size={18}/></a>
+            {accepting?<a className={eventStyles.primary} href="#entry">{maintenance?"日程・料金・受付状況を見る":"日程・料金を見て申し込む"} <ArrowRight size={18}/></a>:<Link className={eventStyles.primary} href="/ja/journal/saga-winter-clinic-2026-report">開催報告・写真を見る <ArrowRight size={18}/></Link>}
           </header>
           <nav className={eventStyles.nav} aria-label="クリニック案内">
             <a href="#entry">料金・申込</a><a href="#venue">日程・会場</a><a href="#preparation">持ち物・規約</a><a href="#faq">よくある質問</a>
@@ -389,12 +392,12 @@ export default async function SagaPage() {
             今いる環境を大切にしながら、普段とは違う環境でも学び、試し、その経験を日々のバスケットボールへ持ち帰れる場所を佐賀で育てていきます。
           </p>
           <div className="saga-status-row" aria-label="ページ更新情報">
-            <span>UPDATED 2026.11.30</span>
-            <strong>12/28・29 開催決定／各部30名</strong>
+            <span>UPDATED 2026.12.30</span>
+            <strong>12/28・29 開催終了／ご参加ありがとうございました</strong>
           </div>
           <div className="homecourt-launch-actions">
             <Link className="button button-dark" href="#next">
-              年末クリニックの申込に戻る <ArrowRight size={17} />
+              年末クリニックの開催情報に戻る <ArrowRight size={17} />
             </Link>
             <Link className="button button-light" href="#history">
               これまでの開催を見る <ArrowRight size={17} />

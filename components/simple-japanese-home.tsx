@@ -9,6 +9,7 @@ import { JapaneseEventCalendar, JapaneseRecruitmentLinks } from "./japanese-even
 import { ProgrammeBrandChooser } from "./programme-brand-chooser";
 import { RbaServiceShowcase } from "./rba-service-showcase";
 import styles from "./simple-japanese-home.module.css";
+import { SagaWinterReport } from "./saga-winter-report";
 
 export async function SimpleJapaneseHome() {
 
@@ -40,6 +41,7 @@ export async function SimpleJapaneseHome() {
               <a className={styles.textLink} href="/ja/registration#payment-help">決済案内の未着・お支払いの確認 →</a>
             </div>
           </header>
+          <SagaWinterReport locale="ja"/>
           <section className={styles.schoolSpotlight} id="rba-for-you" aria-labelledby="home-sendai-school">
             <div className={styles.schoolSpotlightIntro}>
               <h2 id="home-sendai-school">仙台のスクール・チーム</h2>
