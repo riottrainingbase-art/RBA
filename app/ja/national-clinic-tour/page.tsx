@@ -20,7 +20,7 @@ const enquiryUrl = "https://form.jotform.com/262648437888073";
 export const metadata: Metadata = {
   title: "全国出張クリニック｜開催のご相談 | Riot Basketball Academy",
   description:
-    "いつもの体育館にRBAを。チームへの出張指導、地域の合同クリニック、継続指導を全国からご相談いただけます。ご相談と初回のお見積もりは無料です。",
+    "地域にかかわらず子どもたちに学ぶ機会を届けるRBA。全国クリニックの育成理念、保護者の方へ、開催希望・地域開催の無料相談。",
   alternates: {
     canonical: "https://riotbasketballacademy.com/ja/national-clinic-tour",
   },
@@ -115,7 +115,7 @@ export default function NationalClinicTourPage() {
                 あなたの街に、<br />RBAを。
               </h1>
               <p className="mt-6 max-w-[610px] text-[16px] font-semibold leading-8 text-white/90 sm:text-lg">
-                もっと上手くなりたい。自分で考えてプレーできるようになりたい。そんな選手たちのために、全国の体育館へ伺います。チーム練習への訪問から地域の合同クリニックまで、指導者の皆さまと一緒に考えます。
+                住んでいる地域や所属するチームによって、子どもたちの学ぶ機会が決まらないように。自分で考え、試し、普段の練習につなげるために、RBAは全国の体育館へ伺います。
               </p>
               <div className="mt-9 flex flex-col gap-3 sm:flex-row">
                 <a
@@ -127,8 +127,8 @@ export default function NationalClinicTourPage() {
                 >
                   開催について無料で相談する <ArrowUpRight size={19} aria-hidden="true" />
                 </a>
-                <a href="#formats" className="inline-flex min-h-14 items-center justify-between gap-4 border border-white/50 px-6 py-4 text-sm font-bold text-white hover:bg-white/10">
-                  3つの開催方法を見る <ArrowDown size={19} aria-hidden="true" />
+                <a href="#why-clinic" data-cta="national-tour-why-clinic" className="inline-flex min-h-14 items-center justify-between gap-4 border border-white/50 px-6 py-4 text-sm font-bold text-white hover:bg-white/10">
+                  保護者の皆さまへ｜開催の目的 <ArrowDown size={19} aria-hidden="true" />
                 </a>
               </div>
               <p className="mt-4 text-xs leading-6 text-white/65">ご相談と初回のお見積もりは無料です。フォームを送っただけで予約や料金が発生することはありません。</p>
@@ -147,6 +147,62 @@ export default function NationalClinicTourPage() {
               <p className="mt-2 text-[13px] leading-6 text-neutral-600">{bottom}</p>
             </div>
           ))}
+        </section>
+
+        <section id="why-clinic" className="bg-[#f6f5f2]" aria-labelledby="why-clinic-title">
+          <div className="mx-auto max-w-6xl px-5 py-16 sm:px-9 sm:py-24">
+            <div className="grid items-start gap-10 lg:grid-cols-[1.25fr_0.75fr] lg:gap-16">
+              <div>
+                <p className="text-xs font-black tracking-[.16em] text-[#a14c16]">FOR PLAYERS &amp; FAMILIES</p>
+                <h2 id="why-clinic-title" className="mt-3 text-[clamp(32px,5vw,58px)] font-black leading-[1.18] tracking-[-.05em]">なぜRBAは、<br />全国でクリニックをするのか。</h2>
+                <p className="mt-6 text-lg font-bold leading-9">住んでいる場所や、所属するチームだけで、子どもたちの学ぶ機会が決まってほしくないからです。</p>
+                <p className="mt-5 text-sm leading-8 text-neutral-700">RBAが届けたいのは、特別な技を覚えるだけの時間ではありません。相手や味方を見て、自分で考え、選び、試す。失敗したら、何が起きたかを考えてもう一度挑戦する。その経験を、どの地域の子どもたちにも届けたいと考えています。</p>
+                <p className="mt-4 text-sm leading-8 text-neutral-700">クリニックは選手を選抜する場でも、所属チームを変えてもらうための場でもありません。日頃指導してくださる地域の指導者を尊重し、普段の練習をより豊かにする、もう一つの学びの機会をつくります。</p>
+                <p className="mt-6 border-l-4 border-[#ff791f] pl-5 text-lg font-black leading-8">評価のためではなく、成長につながる経験のために。</p>
+              </div>
+              <figure className="m-0">
+                <div className="overflow-hidden bg-[#dedbd5]">
+                  <Image src="/images/journal/saga-winter-2026/IMG_7009.webp" width={900} height={1200} sizes="(min-width: 1024px) 36vw, 100vw" className="h-auto w-full object-contain" alt="2026年12月、佐賀WINTER CLINICに参加した選手たちと指導者の集合写真" />
+                </div>
+                <figcaption className="mt-3 text-xs leading-6 text-neutral-600">佐賀WINTER CLINIC 2026の開催記録。写真の協賛表示は当該開催のものです。<a className="ml-1 font-bold underline underline-offset-4" href="/ja/journal/saga-winter-clinic-2026-report">開催報告を見る</a></figcaption>
+              </figure>
+            </div>
+            <div className="mt-11 grid gap-px border border-neutral-300 bg-neutral-300 md:grid-cols-3">
+              {[
+                ["機会を広げる", "身近な会場で、新しい指導や違う仲間に触れる。現在の所属・競技経験にかかわらず、年代と内容が合えば参加を検討できます。"],
+                ["自分で判断する", "基礎技術や身体の動きを、相手・味方・空間との関係の中で使う。正解を教えるだけでなく、自分で選んだプレーを振り返ります。"],
+                ["日常につなげる", "一日で全てが変わるとは約束しません。次の練習で試したいことを一つ持ち帰り、いつものチームで続けていくことを大切にします。"],
+              ].map(([title,body])=><article key={title} className="bg-white p-6 sm:p-7"><h3 className="text-xl font-black tracking-[-.025em]">{title}</h3><p className="mt-3 text-sm leading-7 text-neutral-700">{body}</p></article>)}
+            </div>
+            <div className="mt-14 grid gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-12" id="parents">
+              <div>
+                <h3 className="text-[clamp(26px,4vw,38px)] font-black leading-tight tracking-[-.04em]">保護者の皆さまへ。<br />子どもの学びを、一緒に支える。</h3>
+                <p className="mt-4 text-sm leading-8 text-neutral-700">うまくできたかどうかだけでなく、何を見て、何を考えて、何を試したかに耳を傾けてください。成長の速度は一人ひとり違います。RBAも保護者の皆さまと同じ方向を向き、一緒に学ぶ環境をつくりたいと思っています。</p>
+              </div>
+              <div className="grid gap-3">
+                {[
+                  ["参加前", "子ども自身が「何を試してみたいか」を聞いてみてください。体調や経験も尊重し、無理に参加を促さないでください。"],
+                  ["参加中", "成功だけでなく挑戦も見守ってください。見学できる場合は、コートの外からの細かな指示や他の選手との比較を控えることも支援です。"],
+                  ["参加後", "「何ができた？」だけでなく「何に気づいた？」「次の練習で何を試す？」と聞いてみてください。子どもの言葉を待ち、普段の練習につなげます。"],
+                ].map(([title,body])=><article key={title} className="border border-neutral-300 bg-white p-5"><h4 className="font-black">{title}</h4><p className="mt-2 text-sm leading-7 text-neutral-700">{body}</p></article>)}
+              </div>
+            </div>
+            <div className="mt-9 border border-neutral-300 bg-white p-6 sm:p-7">
+              <h3 className="text-xl font-black">参加を検討する前に確認できること</h3>
+              <div className="mt-4 divide-y divide-neutral-200">
+                {[
+                  ["技術に自信がなくても参加できますか？", "対象年代・対象レベルをご確認ください。参加条件に合えば経験年数や試合での結果だけで判断しません。練習内容・人数は会場や参加者に応じて調整します。"],
+                  ["今のチームを辞めたり、別のスクールに入ったりする必要はありますか？", "ありません。所属チームを続けながら学ぶ機会です。チームの予定やルールがある場合は、ご家庭で確認してご参加ください。"],
+                  ["参加すると必ず上達しますか？", "上達の度合いや進路・選抜・勝利を保証する企画ではありません。学ぶきっかけをつくり、本人の理解や普段の練習につなげることを目指します。"],
+                  ["料金や安全面、見学はどのように決まりますか？", "対象・定員・指導内容・総額・キャンセル条件・緊急対応・保険の取扱い・見学可否は、開催ごとの正式募集前に整理してお知らせします。撮影・掲載への同意を参加条件にはしません。"],
+                ].map(([q,a])=><details key={q} className="py-4"><summary className="cursor-pointer font-bold leading-7">{q}</summary><p className="mt-3 text-sm leading-7 text-neutral-700">{a}</p></details>)}
+              </div>
+            </div>
+            <div className="mt-8 grid items-center gap-5 border-t-4 border-[#ff791f] bg-[#151719] p-6 text-white sm:p-8 lg:grid-cols-[1.2fr_0.8fr]">
+              <div><h3 className="text-xl font-black">あなたの地域でも、学ぶ機会を。</h3><p className="mt-3 text-sm leading-7 text-white/80">開催希望を無料でお聞かせください。参加の約束やお支払いは不要です。正式な日程・会場・料金をご確認いただいたうえで参加を判断できます。</p></div>
+              <a href="/ja/clinic-interest" data-cta="clinic-purpose-parent-interest" className="inline-flex min-h-14 items-center justify-between gap-4 bg-[#ff791f] px-5 py-4 text-sm font-black text-[#151719] hover:bg-[#ff974d]">開催希望を無料で登録する <ArrowRight size={19} aria-hidden="true"/></a>
+            </div>
+          </div>
         </section>
 
         <section id="chugoku-shikoku" className="border-y border-neutral-300 bg-white" aria-labelledby="chugoku-shikoku-title">
@@ -177,7 +233,7 @@ export default function NationalClinicTourPage() {
             <div className="mt-8 grid gap-6 lg:grid-cols-2">
               <div>
                 <h3 className="text-lg font-black">選手・保護者の方へ</h3>
-                <p className="mt-2 text-sm leading-7 text-neutral-700">小学生・中学生などの年代と経験に合わせ、基礎技術、身体の動き、試合中の判断をつなげます。所属チームを続けながら参加を検討できます。</p>
+                <p className="mt-2 text-sm leading-7 text-neutral-700">小学生・中学生などの年代と経験に合わせ、自分で考え、試合で試す力を育む機会をつくります。所属チームを続けながら参加を検討できます。<a href="#why-clinic" className="ml-1 font-bold underline underline-offset-4">なぜクリニックをするのか</a></p>
                 <a href="/ja/clinic-interest" data-cta="chugoku-shikoku-interest" className="mt-4 inline-flex min-h-12 items-center gap-3 bg-[#ff791f] px-5 py-3 text-sm font-black text-[#151719] hover:bg-[#ff974d]">開催希望を無料で登録する <ArrowRight size={18} aria-hidden="true" /></a>
               </div>
               <div>
