@@ -21,7 +21,7 @@ import {
   UsersRound,
 } from "lucide-react";
 import { SiteFrame } from "@/components/site-frame";
-import { SagaWinterReport } from "@/components/saga-winter-report";
+import { SagaWinterReport, SagaNextSteps } from "@/components/saga-winter-report";
 
 export const metadata: Metadata = {
   title: { absolute: "佐賀のバスケットボールクリニック・キャンプ｜U8・U10・U12・U15｜RBA佐賀" },
@@ -320,6 +320,7 @@ export default async function SagaPage() {
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJson) }} />
 
         <SagaWinterReport locale="ja"/>
+        {!accepting&&<SagaNextSteps locale="ja"/>}
         <section id="next" className={eventStyles.event} aria-label="佐賀年末クリニック">
           <header className={eventStyles.hero}>
             <p className={eventStyles.kicker}>RBA SAGA × FUKUOKA / WINTER CLINIC 2026</p>
@@ -330,12 +331,12 @@ export default async function SagaPage() {
             {accepting?<a className={eventStyles.primary} href="#entry">{maintenance?"日程・料金・受付状況を見る":"日程・料金を見て申し込む"} <ArrowRight size={18}/></a>:<Link className={eventStyles.primary} href="/ja/journal/saga-winter-clinic-2026-report">開催報告・写真を見る <ArrowRight size={18}/></Link>}
           </header>
           <nav className={eventStyles.nav} aria-label="クリニック案内">
-            <a href="#entry">料金・申込</a><a href="#venue">日程・会場</a><a href="#preparation">持ち物・規約</a><a href="#faq">よくある質問</a>
+            <a href="#entry">{accepting?"料金・申込":"開催記録・既存申込"}</a><a href="#venue">日程・会場</a><a href="#preparation">持ち物・規約</a><a href="#faq">よくある質問</a>
           </nav>
 
           <section id="entry" className={eventStyles.section}>
-            <h2>参加日・料金・申込</h2>
-            <EventPaymentHelp programme="saga" />
+            <h2>{accepting?"参加日・料金・申込":"開催終了・既存申込のお問い合わせ"}</h2>
+            {accepting&&<EventPaymentHelp programme="saga" />}
             <p>練習でできることを、試合で使える力に。相手を見て判断する1対1や少人数ゲームを通して、自分で考えてプレーする経験を積みます。初参加・所属チーム不問。</p>
             {accepting&&!maintenance&&<p className={eventStyles.note}><strong>申込から参加確定まで3ステップ</strong><br/>{direct?"① プランを選び申込情報を入力 → ② その場でStripe決済 → ③ 照合後、参加確定のメールを確認。":"① 参加フォームを1回送信 → ② RBAから届くメールの決済ボタンを押す → ③ 支払い照合後、参加確定のメールを確認。"}</p>}
             {accepting&&!maintenance&&earlybirdOpen && <p className={eventStyles.note}><strong>早割適用価格：12月20日（日）23:59まで</strong><br/>{direct?"全プラン1,000円引き。対象期間中は決済画面に早割を適用します。金額をご確認ください。":"全プラン1,000円引き。早割対象の個別メールではコード SAGA1000 を事前入力した決済URLをご案内します。決済画面で割引後の金額を確認してください。"}</p>}
@@ -349,8 +350,8 @@ export default async function SagaPage() {
                 const labels:Record<keyof typeof sagaAllOffers,[string,string]>={am:["午前のみ","9:00〜12:00"],pm:["午後のみ","13:00〜16:00"],evening:["夜のみ","17:00〜19:00"],daytime:["午前＋午後","9:00〜16:00・休憩あり"],full:["全3部","9:00〜19:00・休憩あり"],day2am:["午前のみ","9:00〜12:00"],day2pm:["午後のみ","13:00〜16:00"],day2full:["終日","9:00〜16:00・休憩あり"],bothdaytime:["昼4部","両日9:00〜16:00"],bothfull:["全5部","28日の夜も含む"]};
                 return {key,name:labels[key][0],time:labels[key][1],price:p.amount-(earlybirdOpen?earlybirdAmount:0),regular:p.amount,open:isPlanOpen(p.starts)};
               })}))}/>:<p>新規受付は終了しました。既存の申込については公式LINEへご相談ください。</p>}
-            <p className={eventStyles.small}>各部30名。{maintenance?"受付再開後に空き枠をご確認ください。":direct?"決済に進む前に空き枠を確認します。":"空き状況は申込後に確認します。"}ご希望の枠が受付できない場合は<a href="https://lin.ee/5l1YG8N">公式LINE</a>へご相談ください。</p>
-            <p className={eventStyles.note}><strong>お支払い後の参加確定</strong><br/>入金と申込内容を照合後、登録メールへ詳細をご案内します。受付できない場合は全額返金。すでにお支払い済みの方は再決済しないでください。</p>
+            {accepting?<><p className={eventStyles.small}>各部30名。{maintenance?"受付再開後に空き枠をご確認ください。":direct?"決済に進む前に空き枠を確認します。":"空き状況は申込後に確認します。"}ご希望の枠が受付できない場合は<a href="https://lin.ee/5l1YG8N">公式LINE</a>へご相談ください。</p>
+            <p className={eventStyles.note}><strong>お支払い後の参加確定</strong><br/>入金と申込内容を照合後、登録メールへ詳細をご案内します。受付できない場合は全額返金。すでにお支払い済みの方は再決済しないでください。</p></>:<p className={eventStyles.note}>このクリニックの新規申込は終了しました。既存の申込・決済に関するお問い合わせは<a href="https://lin.ee/5l1YG8N">公式LINE</a>へ。次回の開催希望は<a href="#saga-next">無料の希望登録</a>からお知らせください。</p>}
           </section>
 
           <section id="venue" className={eventStyles.section}>
@@ -370,11 +371,11 @@ export default async function SagaPage() {
           </section>
           <section id="faq" className={eventStyles.section}>
             <h2>よくある質問</h2>
-            <details><summary>1部だけでも参加できますか？</summary><p>はい。午前、午後、夜（28日のみ）から選べます。全日程への参加は必須ではありません。</p></details>
+            {accepting&&<details><summary>1部だけでも参加できますか？</summary><p>はい。午前、午後、夜（28日のみ）から選べます。全日程への参加は必須ではありません。</p></details>}
             <details><summary>今のチームに所属したまま参加できますか？</summary><p>はい。移籍・所属変更は不要です。小学生・中学生の男女が対象で、経験に応じて課題を調整します。</p></details>
-            <details><summary>申込後、いつ支払えばよいですか？</summary><p>{maintenance?"受付方法を切り替えています。既存のお申し込みについては公式窓口へご相談ください。":direct?"初めてのお申込みは、情報入力後すぐにStripeでお支払いください。":"RBAから申込確認番号付きの個別決済案内が届いたらすぐお支払いできます。"}お支払い済みの方は再決済せず、照合後に届く参加確定のメールをご確認ください。</p></details>
-            <details><summary>決済後は何をすればよいですか？</summary><p>入金と申込を照合し、参加確定・集合等の詳細を登録メールへお知らせします。受付できない場合は全額返金します。</p></details>
-            <a className={eventStyles.primary} href="#entry">料金・申込に戻る <ArrowRight size={17}/></a>
+            {accepting&&<><details><summary>申込後、いつ支払えばよいですか？</summary><p>{maintenance?"受付方法を切り替えています。既存のお申し込みについては公式窓口へご相談ください。":direct?"初めてのお申込みは、情報入力後すぐにStripeでお支払いください。":"RBAから申込確認番号付きの個別決済案内が届いたらすぐお支払いできます。"}お支払い済みの方は再決済せず、照合後に届く参加確定のメールをご確認ください。</p></details>
+            <details><summary>決済後は何をすればよいですか？</summary><p>入金と申込を照合し、参加確定・集合等の詳細を登録メールへお知らせします。受付できない場合は全額返金します。</p></details></>}
+            <a className={eventStyles.primary} href={accepting?"#entry":"#saga-next"}>{accepting?"料金・申込に戻る":"次の開催・地域連携へ"} <ArrowRight size={17}/></a>
           </section>
         </section>
 
@@ -715,7 +716,7 @@ export default async function SagaPage() {
         </section>
         </details>
       </div>
-    <MobileCtaBar note="佐賀 WINTER CLINIC｜12月28・29日" label="受付・申込へ" href="#entry" />
+    <MobileCtaBar note={accepting?"佐賀 WINTER CLINIC｜12月28・29日":"RBA佐賀｜次の開催へ"} label={accepting?"受付・申込へ":"開催希望・相談"} href={accepting?"#entry":"#saga-next"} />
     </SiteFrame>
   );
 }
