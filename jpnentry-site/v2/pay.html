@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pay your quotation — JPNentry | Japan Sourcing Desk</title>
+<meta name="description" content="Pay a JPNentry quotation securely by card through Stripe. Enter the quotation number and the exact total shown on your pro forma — sourcing starts on confirmed payment.">
+<style>
+  :root { --ink:#0f2a4a; --body:#1a2332; --mut:#40536b; --gold:#c8a24a; --bg:#f4f6f9; --line:#d5dde7; --ok:#166534; --okbg:#eaf7ee; --err:#991b1b; --errbg:#fdecec; --warn:#7c5a10; --warnbg:#fdf6e0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Helvetica Neue", Arial, sans-serif; color: var(--body); line-height: 1.6; background:#fff; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 20px; }
+  header { border-bottom: 3px solid var(--ink); padding: 22px 0 16px; }
+  header .name { font-size: 34px; font-weight: 800; color: var(--ink); letter-spacing: .5px; }
+  header .sub { color: var(--mut); letter-spacing: 2.5px; text-transform: uppercase; font-size: 12px; }
+  header .mail { float: right; margin-top: 12px; font-weight: 700; color: var(--ink); }
+  @media (max-width: 640px) { header .mail { float: none; display: block; } }
+  .hero { padding: 34px 0 4px; }
+  .hero h1 { font-size: 28px; line-height: 1.3; color: var(--ink); }
+  .hero p { margin-top: 12px; font-size: 16px; color: var(--mut); max-width: 680px; }
+  .trust { background: var(--ink); color: #dbe4ef; padding: 16px 20px; margin: 22px 0 6px; font-size: 14.5px; }
+  .trust b { color: #fff; }
+  form { padding: 18px 0 6px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
+  .field { display: flex; flex-direction: column; }
+  .field.full { grid-column: 1 / -1; }
+  label { font-weight: 700; color: var(--ink); font-size: 14px; margin-bottom: 5px; }
+  label .req { color: var(--gold); }
+  .hint { font-size: 12.5px; color: var(--mut); margin-top: 4px; }
+  input, select, textarea { font: inherit; font-size: 15.5px; padding: 11px 12px; border: 1px solid var(--line); border-radius: 3px; background: #fff; color: var(--body); width: 100%; }
+  input:focus, select:focus, textarea:focus { outline: 2px solid var(--gold); outline-offset: 0; border-color: var(--gold); }
+  input[readonly] { background: var(--bg); }
+  .amountrow { display: grid; grid-template-columns: 130px 1fr; gap: 10px; }
+  .banner { display: none; padding: 12px 16px; font-size: 14.5px; margin: 14px 0 0; border-left: 4px solid var(--gold); }
+  .banner.show { display: block; }
+  .banner.ok { background: var(--okbg); border-left-color: var(--ok); color: var(--ok); }
+  .banner.warn { background: var(--warnbg); border-left-color: var(--gold); color: var(--warn); }
+  .banner.err { background: var(--errbg); border-left-color: var(--err); color: var(--err); }
+  .banner ul { padding-left: 18px; }
+  .confirm { display: flex; gap: 10px; align-items: flex-start; margin-top: 18px; font-size: 14.5px; }
+  .confirm input { width: 19px; height: 19px; margin-top: 3px; flex: none; }
+  .submit { display: inline-block; margin-top: 20px; background: var(--ink); color: #fff; border: 0; cursor: pointer; padding: 14px 30px; font-weight: 700; font-size: 16px; border-radius: 3px; }
+  .submit:hover { background: #163a66; }
+  .submit[disabled] { opacity: .55; cursor: wait; }
+  .secure { font-size: 13px; color: var(--mut); margin-top: 10px; }
+  .cancelled { background: var(--warnbg); color: var(--warn); padding: 12px 16px; margin-top: 20px; font-size: 14.5px; display: none; }
+  .cancelled.show { display: block; }
+  section.terms { padding: 26px 0 6px; }
+  section.terms h2 { font-size: 19px; color: var(--ink); border-left: 4px solid var(--gold); padding-left: 9px; margin-bottom: 10px; }
+  section.terms li { font-size: 14.5px; color: #33455c; margin-left: 20px; margin-bottom: 5px; }
+  footer { border-top: 1px solid var(--line); margin-top: 34px; padding: 18px 0 30px; color: var(--mut); font-size: 13.5px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <span class="mail">jpnentry.sales@gmail.com</span>
+  <div class="name">JPNentry</div>
+  <div class="sub">Japan Sourcing Desk</div>
+</header>
+
+<div role="note" style="background:#fdf3e0;border:2px solid #c8a24a;color:#5a4300;padding:12px 20px;text-align:center;font-size:14.5px;line-height:1.55;"><strong>Payment activation in progress:</strong> this page verifies your quotation against the desk registry, but card checkout is not live yet. Do not enter card details here. To pay now, contact the desk at jpnentry.sales@gmail.com and you will be sent the live payment route for your quotation.</div>
+<div class="hero">
+  <h1>Pay your quotation</h1>
+  <p>Enter the details exactly as shown on your JPNentry pro forma. You will be taken to
+  Stripe's secure checkout to pay by card — <b>100% in advance, at the identical total as
+  your pro forma</b>. Sourcing starts the moment your payment is confirmed.</p>
+</div>
+
+<div class="trust">
+  <b>Why card payment protects you:</b> a card payment through Stripe carries standard
+  card-network buyer protection — if we fail to deliver what the pro forma says, you can
+  dispute the charge through your card network. A wire transfer gives you none of that.
+</div>
+
+<div class="cancelled" id="cancelledBox">Your payment was not completed — no charge was made.
+You can correct the details below and try again, or contact the desk at jpnentry.sales@gmail.com.</div>
+
+<form id="payForm" novalidate>
+  <div class="banner ok" id="matchBanner"></div>
+  <div class="banner warn" id="nomatchBanner">This quotation is not in our quick-lookup registry.
+  You can still proceed — enter the amount <b>exactly</b> as printed on your pro forma.
+  Our desk verifies every payment against the pro forma before sourcing starts.</div>
+  <div class="banner err" id="errorBanner"></div>
+
+  <div class="grid" style="margin-top:18px;">
+    <div class="field">
+      <label for="company">Company name <span class="req">*</span></label>
+      <input id="company" name="company" type="text" autocomplete="organization" required maxlength="120" placeholder="e.g. Demo Buyer Ltd">
+    </div>
+    <div class="field">
+      <label for="contact">Contact name <span class="req">*</span></label>
+      <input id="contact" name="contact" type="text" autocomplete="name" required maxlength="80" placeholder="Person responsible for this order">
+    </div>
+    <div class="field full">
+      <label for="email">Email address <span class="req">*</span></label>
+      <input id="email" name="email" type="email" autocomplete="email" required maxlength="160" placeholder="Your Stripe receipt is sent to this address">
+      <div class="hint">Use the same address your pro forma was sent to, if possible.</div>
+    </div>
+    <div class="field full">
+      <label for="quoteNo">Quotation / invoice number <span class="req">*</span></label>
+      <input id="quoteNo" name="quoteNo" type="text" required maxlength="42" placeholder="e.g. JPN-XXXX-2026-001" style="text-transform:uppercase;">
+      <div class="hint">Printed at the top of your pro forma. We look it up as you type it in full.</div>
+    </div>
+    <div class="field">
+      <label>Amount (exactly as on the pro forma) <span class="req">*</span></label>
+      <div class="amountrow">
+        <select id="currency" name="currency" aria-label="Currency">
+          <option value="JPY">JPY (¥)</option>
+          <option value="USD">USD (US$)</option>
+        </select>
+        <input id="amount" name="amount" type="text" inputmode="decimal" required placeholder="e.g. 1,555,000">
+      </div>
+      <div class="hint">The full pro forma total, including any agreed delivery terms. A price once presented is never raised.</div>
+    </div>
+    <div class="field">
+      <label for="purpose">Payment purpose / note <span style="color:var(--mut); font-weight:400;">(optional)</span></label>
+      <input id="purpose" name="purpose" type="text" maxlength="500" placeholder="e.g. Genuine parts order, destination port">
+    </div>
+  </div>
+
+  <label class="confirm">
+    <input type="checkbox" id="confirmMatch">
+    <span>I confirm this amount is the <b>full total</b> shown on my JPNentry pro forma for the quotation number above.</span>
+  </label>
+
+  <button class="submit" id="submitBtn" type="submit">Proceed to secure payment →</button>
+  <div class="secure">Card details are entered only on Stripe's hosted checkout page — they never pass through this site.
+  After payment you will return here for confirmation.</div>
+</form>
+
+<section class="terms">
+  <h2>Before you pay</h2>
+  <ul>
+    <li><b>One payment per quotation.</b> Pay the pro forma total in full; partial payments cannot start sourcing.</li>
+    <li><b>Check the quotation number.</b> Payment is applied to the quotation you enter — a wrong number delays your order.</li>
+    <li><b>Bank transfer instead?</b> Available on request — email the desk and we will confirm the route for your quotation.</li>
+    <li><b>Anything unclear?</b> Email <b>jpnentry.sales@gmail.com</b> before paying. Do not pay a total that differs from your pro forma.</li>
+  </ul>
+</section>
+
+<footer>
+  JPNentry is a Japan-side sourcing desk run personally by <b>Masato Nishio</b> in Sendai, Japan.
+  You deal directly with the person who sources, checks and ships your order.<br>
+  Contact: <b>jpnentry.sales@gmail.com</b>
+</footer>
+
+</div>
+<script>
+(function () {
+  var form = document.getElementById('payForm');
+  var els = {
+    company: document.getElementById('company'),
+    contact: document.getElementById('contact'),
+    email: document.getElementById('email'),
+    quoteNo: document.getElementById('quoteNo'),
+    currency: document.getElementById('currency'),
+    amount: document.getElementById('amount'),
+    purpose: document.getElementById('purpose'),
+    confirmMatch: document.getElementById('confirmMatch'),
+    submitBtn: document.getElementById('submitBtn'),
+    matchBanner: document.getElementById('matchBanner'),
+    nomatchBanner: document.getElementById('nomatchBanner'),
+    errorBanner: document.getElementById('errorBanner'),
+    cancelledBox: document.getElementById('cancelledBox'),
+  };
+  var params = new URLSearchParams(location.search);
+  if (params.get('cancelled')) els.cancelledBox.classList.add('show');
+
+  // Deep-link prefill (per-case emails link here with the quotation number).
+  ['company', 'contact', 'email', 'purpose'].forEach(function (k) {
+    if (params.get(k)) els[k].value = params.get(k);
+  });
+  if (params.get('quote')) { els.quoteNo.value = params.get('quote'); lookup(); }
+  if (params.get('currency')) els.currency.value = params.get('currency').toUpperCase();
+  if (params.get('amount') && !registryLocked) els.amount.value = params.get('amount');
+
+  var registryLocked = false;
+  var lookupTimer = null;
+  function fmt(amount, currency) {
+    var n = Number(amount);
+    if (currency === 'JPY') return '¥' + n.toLocaleString('en-US');
+    return 'US$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+  function lookup() {
+    var q = els.quoteNo.value.trim().toUpperCase();
+    els.matchBanner.classList.remove('show');
+    els.nomatchBanner.classList.remove('show');
+    registryLocked = false;
+    els.amount.readOnly = false; els.currency.disabled = false;
+    if (q.length < 5) return;
+    fetch('/api/quote/' + encodeURIComponent(q))
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        if (data && data.found) {
+          registryLocked = true;
+          els.currency.value = data.quote.currency;
+          els.amount.value = data.quote.amount;
+          els.amount.readOnly = true; els.currency.disabled = true;
+          if (data.quote.company && !els.company.value) els.company.value = data.quote.company.replace(/ \(TEST.*$/, '');
+          els.matchBanner.textContent = 'Quotation verified: ' + data.quote.quoteNo + ' — ' +
+            fmt(data.quote.amount, data.quote.currency) + '. The amount is locked to your pro forma total.';
+          els.matchBanner.classList.add('show');
+        } else {
+          els.nomatchBanner.classList.add('show');
+        }
+      })
+      .catch(function () { /* lookup is advisory; submission still validates server-side */ });
+  }
+  els.quoteNo.addEventListener('input', function () {
+    clearTimeout(lookupTimer);
+    lookupTimer = setTimeout(lookup, 450);
+  });
+  els.quoteNo.addEventListener('blur', lookup);
+
+  function showErrors(errors) {
+    els.errorBanner.innerHTML = '<ul>' + errors.map(function (e) {
+      var d = document.createElement('div'); d.textContent = e; return '<li>' + d.innerHTML + '</li>';
+    }).join('') + '</ul>';
+    els.errorBanner.classList.add('show');
+    els.errorBanner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    els.errorBanner.classList.remove('show');
+    var amountRaw = els.amount.value.replace(/[, ]/g, '');
+    var payload = {
+      company: els.company.value,
+      contact: els.contact.value,
+      email: els.email.value,
+      quoteNo: els.quoteNo.value,
+      currency: els.currency.value,
+      amount: amountRaw === '' ? '' : Number(amountRaw),
+      purpose: els.purpose.value,
+      confirmMatch: els.confirmMatch.checked,
+    };
+    els.submitBtn.disabled = true;
+    els.submitBtn.textContent = 'Preparing secure checkout…';
+    fetch('/api/create-checkout-session', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    })
+      .then(function (r) { return r.json().then(function (j) { return { status: r.status, body: j }; }); })
+      .then(function (res) {
+        if (res.status === 200 && res.body.url) { location.href = res.body.url; return; }
+        showErrors((res.body && res.body.errors) || ['Something went wrong preparing your checkout. Please try again or contact the desk.']);
+        els.submitBtn.disabled = false;
+        els.submitBtn.textContent = 'Proceed to secure payment →';
+      })
+      .catch(function () {
+        showErrors(['Network error while preparing your checkout. Please try again.']);
+        els.submitBtn.disabled = false;
+        els.submitBtn.textContent = 'Proceed to secure payment →';
+      });
+  });
+})();
+</script>
+
+<script>
+/* DEMO-LOCKED static adaptation: no Stripe key exists for this deployment and
+   no card charge is possible from this page. Quotation lookup is served from
+   the desk registry snapshot below (same data as payment-form/data/quotes.json);
+   checkout requests are refused with an explanation. */
+(function(){
+  var REGISTRY = {
+    "JPN-UM-2026-001": {quoteNo:"JPN-UM-2026-001", company:"UM Group", amount:6386500, currency:"JPY", purpose:"Genuine parts order \u2014 filters (4 references), 100% advance"},
+    "JPN-PRANAVA-2026-003": {quoteNo:"JPN-PRANAVA-2026-003", company:"Pranava General Trading LLC", amount:1555000, currency:"JPY", purpose:"Nissan genuine parts \u2014 40579-VB000 x1,000 + 40533-01J00 x1,000, FOB Yokohama, 100% advance"}
+  };
+  var origFetch = window.fetch.bind(window);
+  window.fetch = function(url, opts){
+    if (typeof url === 'string' && url.indexOf('/api/quote/') === 0) {
+      var q = decodeURIComponent(url.slice('/api/quote/'.length)).toUpperCase();
+      var hit = REGISTRY[q];
+      return Promise.resolve(new Response(JSON.stringify(hit ? {found:true, quote:hit} : {found:false}),
+        {status:200, headers:{'Content-Type':'application/json'}}));
+    }
+    if (typeof url === 'string' && url.indexOf('/api/create-checkout-session') === 0) {
+      return Promise.resolve(new Response(JSON.stringify({errors:[
+        'Card checkout is being activated and is not live on this page yet. Please contact jpnentry.sales@gmail.com \u2014 the desk will send you the live payment route for your quotation.'
+      ]}), {status:503, headers:{'Content-Type':'application/json'}}));
+    }
+    return origFetch(url, opts);
+  };
+})();
+</script>
+</body>
+</html>

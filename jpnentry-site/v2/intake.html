@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Request a quotation — JPNentry | Japan Sourcing Desk</title>
+<meta name="description" content="Send a request for quotation to JPNentry, the Japan-side sourcing desk for genuine Toyota, Nissan and Lexus parts and Japanese industrial components. First human-reviewed answer within 2 business days.">
+<style>
+  :root { --ink:#0f2a4a; --body:#1a2332; --mut:#40536b; --gold:#c8a24a; --bg:#f4f6f9; --line:#d5dde7; --ok:#166534; --okbg:#eaf7ee; --err:#991b1b; --errbg:#fdecec; --warn:#7c5a10; --warnbg:#fdf6e0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Helvetica Neue", Arial, sans-serif; color: var(--body); line-height: 1.6; background:#fff; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 20px; }
+  header { border-bottom: 3px solid var(--ink); padding: 22px 0 16px; }
+  header .name { font-size: 34px; font-weight: 800; color: var(--ink); letter-spacing: .5px; }
+  header .sub { color: var(--mut); letter-spacing: 2.5px; text-transform: uppercase; font-size: 12px; }
+  header .mail { float: right; margin-top: 12px; font-weight: 700; color: var(--ink); }
+  @media (max-width: 640px) { header .mail { float: none; display: block; } }
+  .hero { padding: 34px 0 4px; }
+  .hero h1 { font-size: 28px; line-height: 1.3; color: var(--ink); }
+  .hero p { margin-top: 12px; font-size: 16px; color: var(--mut); max-width: 680px; }
+  .trust { background: var(--ink); color: #dbe4ef; padding: 16px 20px; margin: 22px 0 6px; font-size: 14.5px; }
+  .trust b { color: #fff; }
+  form { padding: 18px 0 6px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
+  .field { display: flex; flex-direction: column; }
+  .field.full { grid-column: 1 / -1; }
+  label { font-weight: 700; color: var(--ink); font-size: 14px; margin-bottom: 5px; }
+  label .req { color: var(--gold); }
+  .hint { font-size: 12.5px; color: var(--mut); margin-top: 4px; }
+  input, select, textarea { font: inherit; font-size: 15.5px; padding: 11px 12px; border: 1px solid var(--line); border-radius: 3px; background: #fff; color: var(--body); width: 100%; }
+  textarea { resize: vertical; }
+  input:focus, select:focus, textarea:focus { outline: 2px solid var(--gold); outline-offset: 0; border-color: var(--gold); }
+  fieldset { border: 1px solid var(--line); border-top: 3px solid var(--gold); padding: 18px; margin-top: 22px; }
+  legend { font-weight: 800; color: var(--ink); font-size: 16px; padding: 0 8px; }
+  .banner { display: none; padding: 12px 16px; font-size: 14.5px; margin: 14px 0 0; border-left: 4px solid var(--gold); }
+  .banner.show { display: block; }
+  .banner.ok { background: var(--okbg); border-left-color: var(--ok); color: var(--ok); }
+  .banner.warn { background: var(--warnbg); border-left-color: var(--gold); color: var(--warn); }
+  .banner.err { background: var(--errbg); border-left-color: var(--err); color: var(--err); }
+  .banner ul { padding-left: 18px; }
+  .submit { display: inline-block; margin-top: 20px; background: var(--ink); color: #fff; border: 0; cursor: pointer; padding: 14px 30px; font-weight: 700; font-size: 16px; border-radius: 3px; }
+  .submit:hover { background: #163a66; }
+  .submit[disabled] { opacity: .55; cursor: wait; }
+  .secure { font-size: 13px; color: var(--mut); margin-top: 10px; }
+  section.terms { padding: 26px 0 6px; }
+  section.terms h2 { font-size: 19px; color: var(--ink); border-left: 4px solid var(--gold); padding-left: 9px; margin-bottom: 10px; }
+  section.terms li { font-size: 14.5px; color: #33455c; margin-left: 20px; margin-bottom: 5px; }
+  footer { border-top: 1px solid var(--line); margin-top: 34px; padding: 18px 0 30px; color: var(--mut); font-size: 13.5px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <span class="mail">jpnentry.sales@gmail.com</span>
+  <div class="name">JPNentry</div>
+  <div class="sub">Japan Sourcing Desk</div>
+</header>
+
+<div class="ny-banner" role="note" style="background:#0f2a4a;color:#f4f6f9;border-bottom:3px solid #c8a24a;padding:12px 20px;text-align:center;font-size:14.5px;line-height:1.55;">Japan-side suppliers are closed for the New Year holidays, Dec 31 – Jan 4. RFQs received now are checked first when Japan reopens on Jan 5 — and card payment stays open 24/7.</div>
+<div class="hero">
+  <h1>Request a quotation</h1>
+  <p>Tell us what you need from Japan — genuine Toyota, Nissan or Lexus parts, or Japanese
+  industrial components. The more complete your request, the faster we can quote — but you can
+  submit with whatever you have and add details later by email.</p>
+</div>
+
+<div class="trust">
+  <b>Our promise:</b> every RFQ gets <b>a first human-reviewed answer — with a quotation or an
+  honest status update — within 2 business days</b>. No automated quotes, no obligation.
+</div>
+
+<form id="rfqForm" novalidate>
+  <div class="banner err" id="errorBanner"></div>
+
+  <div class="grid" style="margin-top:18px;">
+    <div class="field">
+      <label for="company">Company name <span class="req">*</span></label>
+      <input id="company" name="company" type="text" autocomplete="organization" required maxlength="120" placeholder="e.g. Demo Buyer Ltd">
+    </div>
+    <div class="field">
+      <label for="country">Country <span class="req">*</span></label>
+      <input id="country" name="country" type="text" autocomplete="country-name" required maxlength="80" placeholder="e.g. United Arab Emirates">
+    </div>
+    <div class="field">
+      <label for="contactName">Contact name <span class="req">*</span></label>
+      <input id="contactName" name="contactName" type="text" autocomplete="name" required maxlength="80" placeholder="Person responsible for this request">
+    </div>
+    <div class="field">
+      <label for="email">Email address <span class="req">*</span></label>
+      <input id="email" name="email" type="email" autocomplete="email" required maxlength="160" placeholder="Our quotation is sent to this address">
+    </div>
+    <div class="field">
+      <label for="whatsapp">WhatsApp <span style="color:var(--mut); font-weight:400;">(optional)</span></label>
+      <input id="whatsapp" name="whatsapp" type="tel" autocomplete="tel" maxlength="60" placeholder="With country code, if you use it">
+      <div class="hint">Only used for quick questions about this RFQ.</div>
+    </div>
+    <div class="field">
+      <label for="category">Category <span class="req">*</span></label>
+      <select id="category" name="category" required>
+        <option value="">— Please choose —</option>
+        <option value="toyota_genuine">Toyota genuine parts</option>
+        <option value="nissan_genuine">Nissan genuine parts</option>
+        <option value="lexus_genuine">Lexus genuine parts</option>
+        <option value="industrial_components">Industrial components</option>
+        <option value="other">Other</option>
+      </select>
+    </div>
+  </div>
+
+  <fieldset id="partsSection" hidden>
+    <legend>Genuine parts — what do you need?</legend>
+    <div class="grid">
+      <div class="field full">
+        <label for="partNumbers">Part numbers — one per line, with quantity</label>
+        <textarea id="partNumbers" rows="6" maxlength="4000" placeholder="90915-20001 x 10&#10;04465-33471 x 4&#10;90311-38085 x 20"></textarea>
+        <div class="hint">Write the quantity at the end of each line (e.g. <b>x 10</b>). No quantity yet? Just list the part numbers — you can add quantities later.</div>
+      </div>
+      <div class="field">
+        <label for="vehicleModel">Vehicle model</label>
+        <input id="vehicleModel" type="text" maxlength="120" placeholder="e.g. Land Cruiser 300">
+      </div>
+      <div class="field">
+        <label for="vehicleYear">Year</label>
+        <input id="vehicleYear" type="text" maxlength="20" placeholder="e.g. 2022">
+      </div>
+      <div class="field">
+        <label for="vinModelCode">VIN / model code <span style="color:var(--mut); font-weight:400;">(optional)</span></label>
+        <input id="vinModelCode" type="text" maxlength="120" placeholder="Helps us confirm the exact part">
+      </div>
+      <div class="field">
+        <label for="driveSide">Left- or right-hand drive</label>
+        <select id="driveSide">
+          <option value="">— Not sure / not applicable —</option>
+          <option value="LHD">LHD (left-hand drive)</option>
+          <option value="RHD">RHD (right-hand drive)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="destinationPort">Destination port</label>
+        <input id="destinationPort" type="text" maxlength="120" placeholder="e.g. Jebel Ali">
+      </div>
+      <div class="field">
+        <label for="destinationCountry">Destination country</label>
+        <input id="destinationCountry" type="text" maxlength="80" placeholder="e.g. United Arab Emirates">
+      </div>
+      <div class="field full">
+        <label for="targetTiming">Target timing</label>
+        <input id="targetTiming" type="text" maxlength="120" placeholder="e.g. Needed by end of January, or: regular monthly order">
+      </div>
+      <div class="field full">
+        <label for="partsNotes">Notes <span style="color:var(--mut); font-weight:400;">(optional)</span></label>
+        <textarea id="partsNotes" rows="3" maxlength="2000" placeholder="Anything else that helps us quote — packaging, urgency, alternative part numbers you would accept…"></textarea>
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset id="industrialSection" hidden>
+    <legend>Industrial components — what do you need?</legend>
+    <div class="grid">
+      <div class="field">
+        <label for="indMaker">Maker / manufacturer</label>
+        <input id="indMaker" type="text" maxlength="120" placeholder="e.g. Yuasa Trading handled equipment, SMC, NSK…">
+      </div>
+      <div class="field">
+        <label for="indQuantity">Quantity</label>
+        <input id="indQuantity" type="text" maxlength="60" placeholder="e.g. 20 units">
+      </div>
+      <div class="field full">
+        <label for="indReferences">Model / specification or part reference — one per line</label>
+        <textarea id="indReferences" rows="5" maxlength="4000" placeholder="TJVG-65A&#10;or the full specification, nameplate details, or drawing number"></textarea>
+      </div>
+      <div class="field">
+        <label for="indEndUser">End user <span style="color:var(--mut); font-weight:400;">(if known)</span></label>
+        <input id="indEndUser" type="text" maxlength="200" placeholder="Some Japanese makers ask who the end user is">
+      </div>
+      <div class="field">
+        <label for="indApplication">Application</label>
+        <input id="indApplication" type="text" maxlength="500" placeholder="What the component is used for">
+      </div>
+      <div class="field full">
+        <label for="indDestination">Destination (port / country)</label>
+        <input id="indDestination" type="text" maxlength="160" placeholder="e.g. Karachi, Pakistan">
+      </div>
+      <div class="field full">
+        <label for="indNotes">Notes <span style="color:var(--mut); font-weight:400;">(optional)</span></label>
+        <textarea id="indNotes" rows="3" maxlength="2000" placeholder="Anything else — required documents, inspection certificates, delivery terms…"></textarea>
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset id="otherSection" hidden>
+    <legend>Other — what do you need?</legend>
+    <div class="grid">
+      <div class="field full">
+        <label for="otherItems">What you need — one item per line if you can</label>
+        <textarea id="otherItems" rows="5" maxlength="4000" placeholder="Describe the items, with quantities where you know them"></textarea>
+      </div>
+      <div class="field">
+        <label for="otherDestination">Destination (port / country)</label>
+        <input id="otherDestination" type="text" maxlength="160">
+      </div>
+      <div class="field">
+        <label for="otherTiming">Target timing</label>
+        <input id="otherTiming" type="text" maxlength="120">
+      </div>
+      <div class="field full">
+        <label for="otherNotes">Notes <span style="color:var(--mut); font-weight:400;">(optional)</span></label>
+        <textarea id="otherNotes" rows="3" maxlength="2000"></textarea>
+      </div>
+    </div>
+  </fieldset>
+
+  <div class="grid" style="margin-top:22px;">
+    <div class="field full">
+      <label for="photoNote">Photos / documents reference <span style="color:var(--mut); font-weight:400;">(optional)</span></label>
+      <input id="photoNote" type="text" maxlength="500" placeholder="e.g. Nameplate photos will follow by email">
+      <div class="hint">There is no file upload here. Photos of nameplates, labels or the old part help a lot —
+      you can email them to <b>jpnentry.sales@gmail.com</b> or send them by WhatsApp after submitting,
+      quoting the RFQ number you receive on the next screen.</div>
+    </div>
+  </div>
+
+  <div class="banner warn" id="missingBanner"></div>
+  <div class="banner ok" id="completeBanner">Your request already has everything we need to quote. You can submit it as it is.</div>
+
+  <button class="submit" id="submitBtn" type="submit">Send request for quotation →</button>
+  <div class="secure">Submitting never obliges you to order. You receive an RFQ number on the next screen —
+  keep it for any follow-up.</div>
+</form>
+
+<section class="terms">
+  <h2>How it works</h2>
+  <ul>
+    <li><b>Within 2 business days</b> you receive a first human-reviewed answer — a quotation, or an honest status update if a maker needs more time.</li>
+    <li><b>Missing details do not block you.</b> Submit with what you have; the confirmation screen lists what would help us quote faster, and you can reply by email.</li>
+    <li><b>A price once presented is never raised.</b> If a maker discontinues a part, we tell you before anything is ordered.</li>
+    <li><b>Prefer email?</b> You can also send your RFQ directly to <b>jpnentry.sales@gmail.com</b>.</li>
+  </ul>
+</section>
+
+<footer>
+  JPNentry is a Japan-side sourcing desk run personally by <b>Masato Nishio</b> in Sendai, Japan.
+  You deal directly with the person who sources, checks and ships your order.<br>
+  Contact: <b>jpnentry.sales@gmail.com</b>
+</footer>
+
+</div>
+<script>
+(function () {
+  var form = document.getElementById('rfqForm');
+  function el(id) { return document.getElementById(id); }
+  var els = {
+    company: el('company'), country: el('country'), contactName: el('contactName'),
+    email: el('email'), whatsapp: el('whatsapp'), category: el('category'),
+    photoNote: el('photoNote'),
+    partNumbers: el('partNumbers'), vehicleModel: el('vehicleModel'), vehicleYear: el('vehicleYear'),
+    vinModelCode: el('vinModelCode'), driveSide: el('driveSide'),
+    destinationPort: el('destinationPort'), destinationCountry: el('destinationCountry'),
+    targetTiming: el('targetTiming'), partsNotes: el('partsNotes'),
+    indMaker: el('indMaker'), indQuantity: el('indQuantity'), indReferences: el('indReferences'),
+    indEndUser: el('indEndUser'), indApplication: el('indApplication'),
+    indDestination: el('indDestination'), indNotes: el('indNotes'),
+    otherItems: el('otherItems'), otherDestination: el('otherDestination'),
+    otherTiming: el('otherTiming'), otherNotes: el('otherNotes'),
+    partsSection: el('partsSection'), industrialSection: el('industrialSection'), otherSection: el('otherSection'),
+    missingBanner: el('missingBanner'), completeBanner: el('completeBanner'),
+    errorBanner: el('errorBanner'), submitBtn: el('submitBtn'),
+  };
+  var KINDS = { toyota_genuine: 'parts', nissan_genuine: 'parts', lexus_genuine: 'parts', industrial_components: 'industrial', other: 'other' };
+
+  // Miniature of lib/rfq.js computeMissing — the server recomputes it on
+  // submit and its result is what the confirmation screen shows.
+  function parseLines(text) {
+    return text.split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean).map(function (line) {
+      var m = line.match(/^(.*?)(?:\s*[x×]\s*|\s+qty[:\s]*|\s+quantity[:\s]*|\s*,\s*|\s+[-–—]\s*)(\d+)\s*(?:pcs?|pieces?|units?|ea)?\.?$/i);
+      return { partNumber: m ? m[1].trim() : line, quantity: m ? Number(m[2]) : null };
+    });
+  }
+  function computeMissing() {
+    var kind = KINDS[els.category.value];
+    var missing = [];
+    if (kind === 'parts') {
+      var lines = parseLines(els.partNumbers.value);
+      if (!lines.length) missing.push('at least one part number');
+      else if (lines.some(function (l) { return l.quantity == null; })) missing.push("the quantity for each part number (add e.g. '× 10' at the end of the line)");
+      if (!els.vehicleModel.value.trim()) missing.push('the vehicle model');
+      if (!els.destinationPort.value.trim() && !els.destinationCountry.value.trim()) missing.push('the destination port / country');
+    } else if (kind === 'industrial') {
+      if (!els.indMaker.value.trim()) missing.push('the maker / manufacturer');
+      if (!els.indReferences.value.trim()) missing.push('the model / specification or part reference');
+      if (!els.indQuantity.value.trim()) missing.push('the quantity');
+      if (!els.indDestination.value.trim()) missing.push('the destination (port / country)');
+    } else if (kind === 'other') {
+      if (!els.otherItems.value.trim()) missing.push('a short description of what you need');
+      if (!els.otherDestination.value.trim()) missing.push('the destination (port / country)');
+    }
+    return missing;
+  }
+
+  function refresh() {
+    var kind = KINDS[els.category.value];
+    els.partsSection.hidden = kind !== 'parts';
+    els.industrialSection.hidden = kind !== 'industrial';
+    els.otherSection.hidden = kind !== 'other';
+    var missing = kind ? computeMissing() : null;
+    if (!kind) {
+      els.missingBanner.classList.remove('show');
+      els.completeBanner.classList.remove('show');
+    } else if (missing.length) {
+      els.missingBanner.innerHTML = '<b>To quote faster, add:</b><ul>' +
+        missing.map(function (m) { var d = document.createElement('div'); d.textContent = m; return '<li>' + d.innerHTML + '</li>'; }).join('') +
+        '</ul>You can still submit now and send these later by email — submitting is never blocked.';
+      els.missingBanner.classList.add('show');
+      els.completeBanner.classList.remove('show');
+    } else {
+      els.missingBanner.classList.remove('show');
+      els.completeBanner.classList.add('show');
+    }
+  }
+  form.addEventListener('input', refresh);
+  els.category.addEventListener('change', refresh);
+  refresh();
+
+  function payload() {
+    var kind = KINDS[els.category.value];
+    var p = {
+      company: els.company.value, country: els.country.value, contactName: els.contactName.value,
+      email: els.email.value, whatsapp: els.whatsapp.value, category: els.category.value,
+      photoNote: els.photoNote.value,
+    };
+    if (kind === 'parts') p.parts = {
+      partNumbers: els.partNumbers.value, vehicleModel: els.vehicleModel.value, vehicleYear: els.vehicleYear.value,
+      vinModelCode: els.vinModelCode.value, driveSide: els.driveSide.value,
+      destinationPort: els.destinationPort.value, destinationCountry: els.destinationCountry.value,
+      targetTiming: els.targetTiming.value, notes: els.partsNotes.value,
+    };
+    if (kind === 'industrial') p.industrial = {
+      maker: els.indMaker.value, references: els.indReferences.value, quantity: els.indQuantity.value,
+      endUser: els.indEndUser.value, application: els.indApplication.value,
+      destination: els.indDestination.value, notes: els.indNotes.value,
+    };
+    if (kind === 'other') p.other = {
+      items: els.otherItems.value, destination: els.otherDestination.value,
+      targetTiming: els.otherTiming.value, notes: els.otherNotes.value,
+    };
+    return p;
+  }
+
+  function showErrors(errors) {
+    els.errorBanner.innerHTML = '<ul>' + errors.map(function (e) {
+      var d = document.createElement('div'); d.textContent = e; return '<li>' + d.innerHTML + '</li>';
+    }).join('') + '</ul>';
+    els.errorBanner.classList.add('show');
+    els.errorBanner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    els.errorBanner.classList.remove('show');
+    els.submitBtn.disabled = true;
+    els.submitBtn.textContent = 'Sending…';
+    fetch('/api/submit-rfq', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload()),
+    })
+      .then(function (r) { return r.json().then(function (j) { return { status: r.status, body: j }; }); })
+      .then(function (res) {
+        if (res.status === 200 && res.body.rfqId) { location.href = '/rfq/thanks?rfq=' + encodeURIComponent(res.body.rfqId); return; }
+        showErrors((res.body && res.body.errors) || ['Something went wrong sending your request. Please try again or email jpnentry.sales@gmail.com.']);
+        els.submitBtn.disabled = false;
+        els.submitBtn.textContent = 'Send request for quotation →';
+      })
+      .catch(function () {
+        showErrors(['Network error while sending your request. Please try again.']);
+        els.submitBtn.disabled = false;
+        els.submitBtn.textContent = 'Send request for quotation →';
+      });
+  });
+})();
+</script>
+
+<script>
+/* Static-hosting shim (jpnentry.com is served as a static build): the Node
+   intake backend is not attached to this deployment yet, so submissions are
+   answered with an honest email fallback instead of failing silently. */
+(function(){
+  var origFetch = window.fetch.bind(window);
+  window.fetch = function(url, opts){
+    if (typeof url === 'string' && url.indexOf('/api/submit-rfq') === 0) {
+      return Promise.resolve(new Response(JSON.stringify({errors:[
+        'Online submission is being activated on this page. Please email your RFQ to jpnentry.sales@gmail.com \u2014 the desk answers every email, and RFQs received now are checked first when Japan reopens on Jan 5.'
+      ]}), {status: 503, headers: {'Content-Type':'application/json'}}));
+    }
+    return origFetch(url, opts);
+  };
+})();
+</script>
+</body>
+</html>
