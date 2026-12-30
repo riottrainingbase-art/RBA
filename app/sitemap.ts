@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import rtbJournal from "./ja/rtb/journal/articles.json";
 import { malayPaths } from "@/lib/malay-public-pages";
 import { getPublicJournalPosts, type ContentLocale } from "@/lib/public-content";
 import { journalLearningPaths } from "@/lib/journal-learning-paths";
@@ -51,6 +52,8 @@ export default async function sitemap():Promise<MetadataRoute.Sitemap>{
     ...journalFamilyPages.map(path=>({path,lastModified:"2026-09-28T12:31:00Z"})),
     ...publicStatusPages.map(path=>({path,lastModified:"2026-11-16T00:00:00Z"})),
     ...productPages.map(path=>({path,lastModified:"2026-09-27T00:00:00Z"})),
+    {path:"/ja/rtb/journal",lastModified:"2026-12-30T00:00:00Z"},
+    ...rtbJournal.map(article=>({path:`/ja/rtb/journal/${article.slug}`,lastModified:article.updated})),
     ...regionalPages.map(path=>({path,lastModified:path==="/ja/sendai-school"?"2026-11-09T00:00:00Z":path==="/ja/okinawa"?"2026-11-15T00:00:00Z":path==="/ja/okinawa-coach"?"2026-10-05T00:00:00Z":"2026-10-04T00:00:00Z"})),
     ...locales.map(locale=>({path:`${locale}/events/okinawa-unify-clinic-2026-12-21`,lastModified:"2026-12-03T00:00:00Z"})),
     {path:"/ja/registration",lastModified:"2026-12-05T00:00:00Z"},
