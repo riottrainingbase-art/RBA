@@ -93,3 +93,17 @@
    (source is 1536px wide, so effective resolution stays well above 250ppi). */
 .heroPhoto{margin:4px 0 0;max-width:560px;position:relative;z-index:1}
 .heroPhoto img{display:block;width:100%;height:auto}
+
+/* Final finish (RC 2026-12-30 round 3): exact house ink, serif display type,
+   gold kickers on dark, warm ivory CTA band and hairlines. */
+.page{--ink:#121110}
+.hero{background:#121110}
+.dark{background:#121110}
+.kicker{color:#8a6d3b}
+.hero .kicker,.dark .kicker{color:#B39A62}
+.hero h1{font-family:"Hiragino Mincho ProN","Hiragino Mincho Pro","YuMincho","Yu Mincho",Georgia,"Times New Roman",serif;font-weight:600;letter-spacing:.01em}
+.section h2{font-family:"Hiragino Mincho ProN","Hiragino Mincho Pro","YuMincho","Yu Mincho",Georgia,"Times New Roman",serif;font-weight:600;letter-spacing:.02em}
+.cta{background:#EFE9DC}
+.card{border-color:#ddd3bd;background:#fff}
+.eventCard{border-color:#ddd3bd}
+.budgetNote{border-color:#ddd3bd}

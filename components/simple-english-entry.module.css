@@ -27,3 +27,15 @@
 .hero h1{font-family:"Hiragino Mincho ProN","Hiragino Mincho Pro","YuMincho","Yu Mincho",Georgia,"Times New Roman",serif;font-weight:600;letter-spacing:.02em;line-height:1.25;font-size:clamp(36px,5.2vw,64px)}
 .primaryCta{display:inline-flex;min-height:48px;align-items:center;justify-content:center;padding:12px 16px;font-size:14px;line-height:1.35;font-weight:750;text-align:center;text-decoration:none;border:1px solid #E76D30;border-radius:3px;background:#E76D30;color:#fff;overflow-wrap:anywhere}
 .primaryCta:hover{background:#c85a24;border-color:#c85a24}
+
+/* Final finish (RC 2026-12-30 round 3): taller hero band, larger serif
+   display, warm hairlines, square corners, house focus colour. */
+.page a:focus-visible{outline-color:#E76D30}
+.kicker{color:#8a6d3b}
+.heroPhoto{height:clamp(380px,56vh,600px)}
+.hero h1{font-size:clamp(40px,5.6vw,72px)}
+.section h2,.help h2{font-family:"Hiragino Mincho ProN","Hiragino Mincho Pro","YuMincho","Yu Mincho",Georgia,"Times New Roman",serif;font-weight:600;letter-spacing:.02em}
+.events,.cards article,.help{border-color:#ddd3bd}
+.event{border-bottom-color:#e7dfcd}
+.state{background:#EFE9DC}
+.primary,.secondary,.primaryCta{border-radius:0}

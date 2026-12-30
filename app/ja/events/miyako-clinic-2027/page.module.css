@@ -16,8 +16,8 @@
 .card h3{font-size:20px;line-height:1.45;margin-top:10px;font-weight:900}
 .card a,.card strong{display:block;color:white;background:#141414;text-align:center;padding:14px 4px;font-weight:800;margin-top:auto;text-decoration:none}
 .card a:hover,.card a:focus-visible{background:#ff721f;color:#101114}
-.info a{text-decoration:underline;color:#183f66;display:inline-block;padding:8px 0}
-.wrap a:focus-visible{outline:3px solid #255eb4;outline-offset:4px}
+.info a{text-decoration:underline;color:#101114;display:inline-block;padding:8px 0}
+.wrap a:focus-visible{outline:3px solid #ff721f;outline-offset:4px}
 
 .card:first-child{border-color:#ff721f}.card:first-child a{background:#ff721f;color:#101114}
 .wait{background:white;padding:18px;border-left:4px solid #17191d}.wait h3{font-weight:900;font-size:20px}.wait a{display:inline-block;text-decoration:underline;font-weight:700;padding:10px 0}
