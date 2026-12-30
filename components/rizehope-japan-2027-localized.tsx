@@ -16,6 +16,12 @@ const domesticApplication = "https://form.jotform.com/263223566035050";
 const unitedInterest = "https://form.jotform.com/263243952545057";
 const overseasForm = "https://form.jotform.com/263325036938057";
 const sponsorForm = "https://form.jotform.com/263222129730046";
+const sponsorPageLabel: Record<RizehopeLocale, string> = {
+  "zh-tw": "贊助詳情（贊助金用途・權益・冠名合作夥伴¥500,000（提案））",
+  ko: "후원 상세 보기(후원금 사용처・특전・타이틀 파트너 ¥500,000(안))",
+  "zh-cn": "赞助详情（赞助金用途・权益・冠名合作伙伴¥500,000（提案））",
+  mn: "Ивээн тэтгэлгийн дэлгэрэнгүй(хөрөнгийн зарцуулалт・эрх・Нэрэмжит түнш ¥500,000(санал))",
+};
 const vendorForm = "https://form.jotform.com/263334944010046";
 const danceForm = "https://form.jotform.com/263334797237063";
 const shirtForm = "https://form.jotform.com/263334807284057";
@@ -65,13 +71,18 @@ type Copy = {
   goodsH: string; goodsTitle: string; goodsPriceLabel: string; goodsPrice: string; goodsBody: string; goodsCta: string;
   spectatorsH: string; spectatorsBody: string; lineCta: string;
   flowH: string; flowBody: string; flowSmall: string; contactCta: string;
+  conceptH: string; conceptTitle: string; conceptLead: string;
+  conceptPoints: { title: string; body: string }[];
+  unitedH: string; unitedBody: string; unitedPointsLine: string; unitedWindow: string; unitedLink: string;
+  teamsH: string; teamsLead: string; teamsConfirmedH: string; teamsAdjustingH: string;
+  teamsConfirmed: { name: string; note: string }[]; teamsAdjusting: { name: string; note: string }[]; teamsNote: string;
   metaTitle: string; metaDescription: string;
 };
 
 const zhtw: Copy = {
   date: "2月27日（六）・28日（日）", venue: "宮城縣・柴田町綜合體育館", deadline: "報名截止：2027年1月12日（二）",
   tagline1: "讓孩子與世界相遇的舞台。", tagline2: "連結籃球、培育、國際交流與地域文化的兩天。規劃邀請日本國內外U12、最多10支球隊。",
-  chooseCta: "選擇參加方式", navLabel: "大會頁面導覽", nav: ["參加・付款", "大會的享受方式", "贊助・設攤", "演出洽詢", "紀念T恤", "觀賽"],
+  chooseCta: "選擇參加方式", navLabel: "大會頁面導覽", nav: ["概念", "參加・付款", "大會的享受方式", "參賽球隊", "贊助・設攤", "演出洽詢", "紀念T恤", "觀賽"],
   closedNote: "線上新報名已結束。詳情請洽詢 RBA。",
   chooseH: "選擇參加方式", chooseNoteTitle: "每種參加類別的手續不同",
   chooseNote: "日本國內球隊須提交正式報名表，由 RBA 寄送附報名確認編號的個別通知後，繳納33,000日圓預付金；UNITED 個人參加為免費意願登記；海外球隊由免費參加洽詢開始。預付金為暫時受理，正式出場將於審查後通知。個人參加僅於資格、編成與規約確認並取得書面同意後，才會收到個別付款通知。已付款者無須再次付款。",
@@ -181,6 +192,33 @@ const zhtw: Copy = {
   flowH: "報名後的流程",
   flowBody: "日本國內球隊：正式報名 → 附報名確認編號的個別預付金通知 → 繳納33,000日圓預付金並核對 → 暫時受理・審查 → 正式核准與餘額通知 → 條件與全額付款確認後參加確定。個人：免費意願登記 → 資格・編成・規約確認 → 以書面提出條件・家長同意 → 個別預付金通知 → 付款核對・正式參加核准 → 餘額通知。海外球隊：以書面核准條件後個別通知。贊助・設攤：免費洽詢 → 書面協議 → 個別請款・付款。演出・紀念T恤：免費意願登記 → 條件確定 → 個別通知。",
   flowSmall: "參加與退款條件請確認各表單與", contactCta: "洽詢報名・付款",
+  conceptH: "概念", conceptTitle: "地域與世界，站在同一座球場。",
+  conceptLead: "RIZEHOPE JAPAN 2027 是 U12 國際交流籃球大會。日本國內 U12 球隊、以原所屬球隊身分參加的個人參加者（RBA UNITED），以及來自海外的孩子們，將站在柴田町綜合體育館的同一座球場上。我們追求的不只是勝負——與平時不同的夥伴、不同的對手、在不同的土地上打球，這些經驗本身就能讓孩子成長。",
+  conceptPoints: [
+    { title: "育成為中心", body: "RBA 的計畫是以青少年育成與國際交流為目的的非營利活動，參加費控制在實費水準。RIZEHOPE 也以相同前提舉辦。" },
+    { title: "球隊與個人，同一座球場", body: "日本國內 U12 球隊（最多 10 隊名額）與以東北小學六年級為主的 UNITED 個人參加（名額 12 名）站在同一座球場上。海外的孩子們也將加入這個圈子。" },
+    { title: "不是一次性的活動", body: "RIZEHOPE 將作為在東北舉辦的國際育成大會，逐年持續成長。以 2027 年第一屆的成果為基礎，決定第二屆以後的形貌。" },
+  ],
+  unitedH: "關於 RBA UNITED",
+  unitedBody: "RBA UNITED 是 RBA 的個人參加型計畫，參加者無需變更學校或俱樂部的所屬。沒有移籍，也沒有選拔。希望參加的選手以個人身分申請，作為僅為該大會組成的 UNITED 選手，從日本國內大會到海外的國際大會皆可出場。RIZEHOPE JAPAN 2027 正是 UNITED 將世界球隊邀請到日本的「邀請方」大會。",
+  unitedPointsLine: "無需移籍／沒有選拔／希望者皆可參加／目的是育成",
+  unitedWindow: "UNITED 的洽詢與申請窗口，由代表西尾優人統一負責。",
+  unitedLink: "查看 RBA UNITED 詳情",
+  teamsH: "參賽球隊",
+  teamsLead: "參賽球隊須經正式申請與主辦單位核准後確定。目前的確定狀況如下（截至 2026 年 12 月 30 日）。最終參賽球隊將於申請截止日 2027 年 1 月 12 日確定。",
+  teamsConfirmedH: "已確定參賽的球隊", teamsAdjustingH: "預定參加・協調中的球隊",
+  teamsConfirmed: [
+    { name: "NU.mini basketball", note: "日本國內 U12 球隊" },
+    { name: "浪岡南迷你籃球俱樂部", note: "日本國內 U12 球隊（青森・浪岡）" },
+    { name: "RBA UNITED（個人參加）", note: "由東北小學五、六年級組成的個人參加球隊（名額 12 名）。已有確定參加者，其餘名額受理至 2027 年 1 月 12 日" },
+  ],
+  teamsAdjusting: [
+    { name: "蒙古（INJ – Center for Nomadic Knowledge）", note: "球隊參加協調中" },
+    { name: "來自韓國的個人參加（RBA UNITED）", note: "參加協調中" },
+    { name: "Passion Sports（菲律賓）", note: "球隊參加協調中" },
+    { name: "鶴岡籃球廣場（山形）", note: "重新考慮參加中" },
+  ],
+  teamsNote: "「協調中」的球隊，在正式申請與核准完成前，參賽尚未確定。此外，也正向包含台灣、越南在內的海外球隊擴大邀請。確定狀況將於申請截止後更新。",
   metaTitle: "RIZEHOPE JAPAN 2027｜國際青少年籃球節・參加報名 | RBA",
   metaDescription: "2027年2月27日、28日，宮城縣柴田町。報名截止2027年1月12日。日本國內U12球隊報名與預付金、個人免費參加意願登記、海外球隊參加洽詢，以及企業贊助、設攤、啦啦隊舞蹈演出與紀念T恤的洽詢窗口。",
 };
@@ -188,7 +226,7 @@ const zhtw: Copy = {
 const ko: Copy = {
   date: "2월 27일 (토) · 28일 (일)", venue: "미야기현 · 시바타초 종합체육관", deadline: "신청 마감: 2027년 1월 12일 (화)",
   tagline1: "아이들이 세계와 만나는 무대를.", tagline2: "농구, 육성, 국제 교류, 지역 문화를 잇는 이틀. 국내외 U12, 최대 10개 팀을 계획하고 있습니다.",
-  chooseCta: "참가 방법 선택하기", navLabel: "대회 페이지 안내", nav: ["참가 · 결제", "대회를 즐기는 방법", "후원 · 출점", "출연 상담", "기념 티셔츠", "관람"],
+  chooseCta: "참가 방법 선택하기", navLabel: "대회 페이지 안내", nav: ["콘셉트", "참가 · 결제", "대회를 즐기는 방법", "출전 팀", "후원 · 출점", "출연 상담", "기념 티셔츠", "관람"],
   closedNote: "온라인 신규 접수는 종료되었습니다. 자세한 내용은 RBA에 문의해 주세요.",
   chooseH: "참가 방법 선택하기", chooseNoteTitle: "참가 구분마다 절차가 다릅니다",
   chooseNote: "국내 팀은 공식 신청 양식을 제출하고, RBA로부터 신청 확인 번호가 포함된 개별 안내를 받은 뒤 선금 33,000엔을 결제하는 방식이며, UNITED 개인은 무료 희망 등록, 해외 팀은 무료 참가 상담부터 시작합니다. 선금은 가접수이며, 정식 출전은 심사 후 안내합니다. 개인은 자격 · 편성 · 규약 확인과 서면 동의 후에만 개별 결제를 안내합니다. 이미 결제하신 분은 다시 결제할 필요가 없습니다.",
@@ -298,6 +336,33 @@ const ko: Copy = {
   flowH: "신청 후 절차",
   flowBody: "국내 팀: 공식 신청 → 신청 확인 번호 포함 개별 선금 안내 → 선금 33,000엔 결제 · 대조 → 가접수 · 심사 → 정식 승인과 잔금 안내 → 조건 · 완납 확인 후 참가 확정. 개인: 무료 희망 등록 → 자격 · 편성 · 규약 확인 → 서면 조건 제시 · 보호자 동의 → 개별 선금 안내 → 입금 대조 · 정식 참가 승인 → 잔금 안내. 해외 팀: 서면으로 조건을 승인한 뒤 개별 안내. 후원 · 출점: 무료 상담 → 서면 합의 → 개별 청구 · 결제. 출연 · 기념 티셔츠: 무료 희망 등록 → 조건 확정 → 개별 안내.",
   flowSmall: "참가 · 환불 조건은 각 양식과 ", contactCta: "신청 · 결제 문의하기",
+  conceptH: "콘셉트", conceptTitle: "지역과 세계가, 같은 코트에 서다.",
+  conceptLead: "RIZEHOPE JAPAN 2027은 U12 국제 교류 농구 대회입니다. 일본 국내 U12 팀과, 소속 팀 그대로 참가하는 개인 참가(RBA UNITED), 그리고 해외에서 맞이하는 아이들이 시바타초 종합체육관의 같은 코트에 섭니다. 목표는 승패만으로 잴 수 없는 경험입니다. 평소와 다른 동료, 다른 상대, 다른 땅에서 뛰는 경험 그 자체가 아이를 성장시킵니다.",
+  conceptPoints: [
+    { title: "육성이 중심입니다", body: "RBA의 프로그램은 청소년 육성과 국제 교류를 목적으로 한 비영리 활동으로, 참가비는 실비 수준으로 억제하고 있습니다. RIZEHOPE도 같은 전제로 운영합니다." },
+    { title: "팀과 개인이, 같은 코트에", body: "일본 국내 U12 팀(최대 10팀)과 도호쿠 초등학교 6학년을 중심으로 한 UNITED 개인 참가(정원 12명)가 같은 코트에 서는 형식입니다. 해외 아이들도 이 울타리 안으로 맞이합니다." },
+    { title: "한 번으로 끝내지 않습니다", body: "RIZEHOPE는 도호쿠에서 여는 국제 육성 대회로서 매년 키워 가는 대회입니다. 제1회인 2027년 대회의 실적을 바탕으로 제2회 이후의 모습을 정해 갑니다." },
+  ],
+  unitedH: "RBA UNITED 소개",
+  unitedBody: "RBA UNITED는 학교나 클럽 소속을 바꾸지 않고 참가할 수 있는 RBA의 개인 참가형 프로그램입니다. 이적도, 선발도 필요 없습니다. 참가를 희망하는 선수가 개인으로 신청하고, 그 대회만을 위해 편성되는 UNITED 선수로서 국내 대회부터 해외 국제 대회까지 출전합니다. RIZEHOPE JAPAN 2027은 그 UNITED가 세계의 팀을 일본으로 초대하는 '초대하는 측'의 대회입니다.",
+  unitedPointsLine: "이적 없음／선발 없음／희망자 전원 참가／목적은 육성",
+  unitedWindow: "UNITED 상담・신청 창구는 대표 니시오 마사토가 일관되게 담당합니다.",
+  unitedLink: "RBA UNITED 자세히 보기",
+  teamsH: "출전 팀",
+  teamsLead: "출전 팀은 정식 신청과 주최자 승인을 거쳐 확정됩니다. 현재 확정 상황은 다음과 같습니다(2026년 12월 30일 기준). 최종 출전 팀은 신청 마감일인 2027년 1월 12일에 확정됩니다.",
+  teamsConfirmedH: "출전이 확정된 팀", teamsAdjustingH: "참가 예정・조정 중인 팀",
+  teamsConfirmed: [
+    { name: "NU.mini basketball", note: "일본 국내 U12 팀" },
+    { name: "나미오카미나미 미니 농구 클럽", note: "일본 국내 U12 팀(아오모리・나미오카)" },
+    { name: "RBA UNITED(개인 참가)", note: "도호쿠 초등학교 5・6학년으로 편성하는 개인 참가 팀(정원 12명). 참가 확정자가 나와 있으며, 남은 자리는 2027년 1월 12일까지 접수 중입니다" },
+  ],
+  teamsAdjusting: [
+    { name: "몽골(INJ – Center for Nomadic Knowledge)", note: "팀 참가를 향해 조정 중" },
+    { name: "한국에서 온 개인 참가(RBA UNITED)", note: "참가를 향해 조정 중" },
+    { name: "Passion Sports(필리핀)", note: "팀 참가를 향해 조정 중" },
+    { name: "쓰루오카 바스케노히로바(야마가타)", note: "참가를 재검토 중" },
+  ],
+  teamsNote: "'조정 중'인 팀은 정식 신청・승인이 완료될 때까지 출전이 확정되지 않습니다. 이 외에도 대만・베트남을 포함한 해외 팀으로 초대를 넓히고 있습니다. 확정 상황은 신청 마감 후 갱신합니다.",
   metaTitle: "RIZEHOPE JAPAN 2027｜국제 유소년 농구 페스티벌 · 참가 신청 | RBA",
   metaDescription: "2027년 2월 27일 · 28일, 미야기현 시바타초. 신청 마감 2027년 1월 12일. 국내 U12 팀 신청과 선금 결제, 개인 무료 참가 희망 등록, 해외 팀 참가 상담, 기업 후원 · 출점 · 치어댄스 출연 · 기념 티셔츠 상담 창구.",
 };
@@ -305,7 +370,7 @@ const ko: Copy = {
 const zhcn: Copy = {
   date: "2月27日（周六）・28日（周日）", venue: "宫城县・柴田町综合体育馆", deadline: "报名截止：2027年1月12日（周二）",
   tagline1: "让孩子与世界相遇的舞台。", tagline2: "连接篮球、培养、国际交流与地域文化的两天。计划邀请日本国内外U12、最多10支球队。",
-  chooseCta: "选择参加方式", navLabel: "大会页面导航", nav: ["参加・付款", "大会的乐趣所在", "赞助・摆摊", "演出咨询", "纪念T恤", "观赛"],
+  chooseCta: "选择参加方式", navLabel: "大会页面导航", nav: ["概念", "参加・付款", "大会的乐趣所在", "参赛球队", "赞助・摆摊", "演出咨询", "纪念T恤", "观赛"],
   closedNote: "线上新报名已结束。详情请咨询 RBA。",
   chooseH: "选择参加方式", chooseNoteTitle: "每种参加类别的手续不同",
   chooseNote: "日本国内球队须提交正式报名表，由 RBA 发送附报名确认编号的个别通知后，缴纳33,000日元预付金；UNITED 个人参加为免费意愿登记；海外球队从免费参加咨询开始。预付金为暂时受理，正式出场将在审查后通知。个人参加仅在资格、编组与规章确认并取得书面同意后，才会收到个别付款通知。已付款者无需再次付款。",
@@ -415,6 +480,33 @@ const zhcn: Copy = {
   flowH: "报名后的流程",
   flowBody: "日本国内球队：正式报名 → 附报名确认编号的个别预付金通知 → 缴纳33,000日元预付金并核对 → 暂时受理・审查 → 正式批准与余额通知 → 条件与全额付款确认后参加确定。个人：免费意愿登记 → 资格・编组・规章确认 → 以书面形式提出条件・家长同意 → 个别预付金通知 → 付款核对・正式参加批准 → 余额通知。海外球队：以书面形式批准条件后个别通知。赞助・摆摊：免费咨询 → 书面协议 → 个别请款・付款。演出・纪念T恤：免费意愿登记 → 条件确定 → 个别通知。",
   flowSmall: "参加与退款条件请确认各表单与", contactCta: "咨询报名・付款",
+  conceptH: "概念", conceptTitle: "地域与世界，站在同一座球场。",
+  conceptLead: "RIZEHOPE JAPAN 2027 是 U12 国际交流篮球大会。日本国内 U12 球队、以原所属球队身份参加的个人参加者（RBA UNITED），以及来自海外的孩子们，将站在柴田町综合体育馆的同一座球场上。我们追求的不只是胜负——与平时不同的伙伴、不同的对手、在不同的土地上打球，这些经验本身就能让孩子成长。",
+  conceptPoints: [
+    { title: "以育成为中心", body: "RBA 的项目是以青少年育成与国际交流为目的的非营利活动，参加费控制在实费水平。RIZEHOPE 也以相同前提举办。" },
+    { title: "球队与个人，同一座球场", body: "日本国内 U12 球队（最多 10 队名额）与以东北小学六年级为主的 UNITED 个人参加（名额 12 名）站在同一座球场上。海外的孩子们也将加入这个圈子。" },
+    { title: "不是一次性的活动", body: "RIZEHOPE 将作为在东北举办的国际育成大会，逐年持续成长。以 2027 年第一届的成果为基础，决定第二届以后的形态。" },
+  ],
+  unitedH: "关于 RBA UNITED",
+  unitedBody: "RBA UNITED 是 RBA 的个人参加型项目，参加者无需变更学校或俱乐部的所属。没有转会，也没有选拔。希望参加的选手以个人身份申请，作为仅为该大会组建的 UNITED 选手，从日本国内大会到海外的国际大会均可出场。RIZEHOPE JAPAN 2027 正是 UNITED 将世界球队邀请到日本的“邀请方”大会。",
+  unitedPointsLine: "无需转会／没有选拔／希望者均可参加／目的是育成",
+  unitedWindow: "UNITED 的咨询与申请窗口，由代表西尾优人统一负责。",
+  unitedLink: "查看 RBA UNITED 详情",
+  teamsH: "参赛球队",
+  teamsLead: "参赛球队须经正式申请与主办方批准后确定。目前的确定状况如下（截至 2026 年 12 月 30 日）。最终参赛球队将于申请截止日 2027 年 1 月 12 日确定。",
+  teamsConfirmedH: "已确定参赛的球队", teamsAdjustingH: "预定参加・协调中的球队",
+  teamsConfirmed: [
+    { name: "NU.mini basketball", note: "日本国内 U12 球队" },
+    { name: "浪冈南迷你篮球俱乐部", note: "日本国内 U12 球队（青森・浪冈）" },
+    { name: "RBA UNITED（个人参加）", note: "由东北小学五、六年级组成的个人参加球队（名额 12 名）。已有确定参加者，其余名额受理至 2027 年 1 月 12 日" },
+  ],
+  teamsAdjusting: [
+    { name: "蒙古（INJ – Center for Nomadic Knowledge）", note: "球队参加协调中" },
+    { name: "来自韩国的个人参加（RBA UNITED）", note: "参加协调中" },
+    { name: "Passion Sports（菲律宾）", note: "球队参加协调中" },
+    { name: "鹤冈篮球广场（山形）", note: "重新考虑参加中" },
+  ],
+  teamsNote: "“协调中”的球队，在正式申请与批准完成前，参赛尚未确定。此外，也正向包括台湾、越南在内的海外球队扩大邀请。确定状况将于申请截止后更新。",
   metaTitle: "RIZEHOPE JAPAN 2027｜国际青少年篮球节・参加报名 | RBA",
   metaDescription: "2027年2月27日、28日，宫城县柴田町。报名截止2027年1月12日。日本国内U12球队报名与预付金、个人免费参加意愿登记、海外球队参加咨询，以及企业赞助、摆摊、啦啦队舞蹈演出与纪念T恤的咨询窗口。",
 };
@@ -422,7 +514,7 @@ const zhcn: Copy = {
 const mn: Copy = {
   date: "2-р сарын 27 (Бямба) · 28 (Ням)", venue: "Мияги муж · Шибата хотын нэгдсэн биеийн тамирын ордон", deadline: "Өргөдөл хүлээн авах эцсийн хугацаа: 2027 оны 1-р сарын 12",
   tagline1: "Хүүхдүүд дэлхийтэй уулзах тайз.", tagline2: "Сагсан бөмбөг, хөгжил, олон улсын солилцоо, бүс нутгийн соёлыг холбосон хоёр өдөр. Япон болон гадаадын U12, нийт 10 хүртэлх багийг төлөвлөж байна.",
-  chooseCta: "Оролцох аргаа сонгох", navLabel: "Тэмцээний хуудасны чиглүүлэг", nav: ["Оролцоо · төлбөр", "Тэмцээнийг үзэх арга", "Ивээн тэтгэлэг · худалдаа", "Үзүүлбэрийн зөвлөгөө", "Дурсгалын футболк", "Үзэгчид"],
+  chooseCta: "Оролцох аргаа сонгох", navLabel: "Тэмцээний хуудасны чиглүүлэг", nav: ["Үзэл баримтлал", "Оролцоо · төлбөр", "Тэмцээнийг үзэх арга", "Оролцох багууд", "Ивээн тэтгэлэг · худалдаа", "Үзүүлбэрийн зөвлөгөө", "Дурсгалын футболк", "Үзэгчид"],
   closedNote: "Онлайн шинэ бүртгэл хаагдсан. Дэлгэрэнгүйг RBA-аас асууна уу.",
   chooseH: "Оролцох аргаа сонгоно уу", chooseNoteTitle: "Оролцооны ангилал бүрд журам өөр",
   chooseNote: "Японы дотоодын багууд албан ёсны өргөдлийн маягтыг илгээж, RBA-аас өргөдлийн баталгаажуулалтын дугаартай тусдаа мэдэгдэл хүлээн авсны дараа 33,000 иений урьдчилгаа төлдөг; UNITED-ийн ганцаарчилсан оролцоо нь үнэгүй сонирхлын бүртгэл; гадаадын багууд үнэгүй оролцооны зөвлөгөөнөөс эхэлдэг. Урьдчилгаа нь түр хүлээн авалт бөгөөд албан ёсны оролцоог шалгалтын дараа мэдэгдэнэ. Ганцаарчилсан оролцогчдод зөвхөн шаардлага, бүрэлдэхүүн, дүрмийг шалгаж, бичгээр зөвшөөрөл авсны дараа тусдаа төлбөрийн мэдэгдэл илгээнэ. Аль хэдийн төлсөн бол дахин төлөх шаардлагагүй.",
@@ -532,6 +624,33 @@ const mn: Copy = {
   flowH: "Өргөдөл гаргасны дараах урсгал",
   flowBody: "Японы дотоодын баг: албан ёсны өргөдөл → өргөдлийн баталгаажуулалтын дугаартай тусдаа урьдчилгаа мэдэгдэл → 33,000 иений урьдчилгаа төлбөр, тулгалт → түр хүлээн авалт · шалгалт → албан ёсны баталгаа, үлдэгдлийн мэдэгдэл → нөхцөл, бүрэн төлбөр баталгаажсаны дараа оролцоо эцэслэн баталгаажна. Ганцаарчилсан: үнэгүй сонирхлын бүртгэл → шаардлага · бүрэлдэхүүн · дүрмийн шалгалт → нөхцөлийг бичгээр танилцуулах · эцэг эхийн зөвшөөрөл → тусдаа урьдчилгаа мэдэгдэл → төлбөрийн тулгалт · албан ёсны оролцооны баталгаа → үлдэгдлийн мэдэгдэл. Гадаадын баг: нөхцөлийг бичгээр баталсны дараа тусдаа мэдэгдэл. Ивээн тэтгэлэг · худалдаа: үнэгүй зөвлөгөө → бичгэн гэрээ → тусдаа нэхэмжлэх · төлбөр. Үзүүлбэр · дурсгалын футболк: үнэгүй сонирхлын бүртгэл → нөхцөл эцэслэн тогтоох → тусдаа мэдэгдэл.",
   flowSmall: "Оролцоо, буцаан олголтын нөхцөлийг маягт бүр болон ", contactCta: "Өргөдөл · төлбөрийн талаар асуух",
+  conceptH: "Үзэл баримтлал", conceptTitle: "Бүс нутаг ба дэлхий нэг талбайд.",
+  conceptLead: "RIZEHOPE JAPAN 2027 нь U12 олон улсын солилцооны сагсан бөмбөгийн тэмцээн юм. Японы дотоодын U12 баг, өөрийн сургууль・клубтаа харьяалагдсан хэвээрээ оролцдог хувийн оролцогчид (RBA UNITED), мөн гадаадаас ирэх хүүхдүүд Шибата хотын нэгдсэн гимназиумын нэг талбайд зогсоно. Зорилго нь зөвхөн ялалт・ялагдлаар хэмжигдэхгүй туршлага юм. Өөр хамтрагчид, өөр өрсөлдөгчид, өөр газарт тоглох туршлага өөрөө хүүхдийг өсгөдөг.",
+  conceptPoints: [
+    { title: "Хөгжил нь төвд", body: "RBA-ийн хөтөлбөр нь залуучуудын хөгжил・олон улсын солилцоог зорилготой ашгийн бус үйл ажиллагаа бөгөөд оролцооны төлбөрийг бодит зардалд барьдаг. RIZEHOPE ч мөн адил үндсэн зарчмаар явагдана." },
+    { title: "Баг ба хувь хүн нэг талбайд", body: "Японы дотоодын U12 баг (дээд тал нь 10 багийн байр) болон Тохоку бүсийн 6-р ангийн сурагчдыг төв болгосон UNITED хувийн оролцоо (12 байр) нэг талбайд зогсдог хэлбэр юм. Гадаадын хүүхдүүдийг ч мөн энэ хүрээнд угтдаг." },
+    { title: "Нэг удаагийнх биш", body: "RIZEHOPE нь Тохоку бүсэд нээгддэг олон улсын хөгжлийн тэмцээн болон жил бүр өсгөж явах тэмцээн юм. 2027 оны анхны тэмцээний үр дүнд үндэслэн хоёр дахь удаагийн хэлбэрийг шийднэ." },
+  ],
+  unitedH: "RBA UNITED-ийн тухай",
+  unitedBody: "RBA UNITED нь сургууль・клубын харьяаллаа өөрчлөхгүйгээр оролцох боломжтой RBA-ийн хувийн оролцооны хөтөлбөр юм. Шилжилт ч, шалгаруулалт ч хэрэггүй. Оролцохыг хүссэн тоглогч хувьдаа өргөдөл гаргаж, зөвхөн тэр тэмцээнд зориулан бүрдүүлсэн UNITED-ийн тоглогчийн хувиар дотоодын тэмцээнээс гадаадын олон улсын тэмцээн хүртэл оролцоно. RIZEHOPE JAPAN 2027 нь тэр UNITED дэлхийн багуудыг Японд урьдаг 'урих тал'-ын тэмцээн юм.",
+  unitedPointsLine: "Шилжилтгүй／Шалгаруулалтгүй／Хүссэн хүн бүр оролцоно／Зорилго нь хөгжил",
+  unitedWindow: "UNITED-ийн зөвлөгөө・өргөдлийн цонхыг төлөөлөгч Нишио Масато тогтмол хариуцдаг.",
+  unitedLink: "RBA UNITED-ийн дэлгэрэнгүйг үзэх",
+  teamsH: "Оролцох багууд",
+  teamsLead: "Оролцох багууд нь албан ёсны өргөдөл болон зохион байгуулагчийн зөвшөөрлөөр баталгааждаг. Одоогийн баталгаажсан байдал дараах байдалтай байна (2026 оны 12-р сарын 30-ны байдлаар). Эцсийн оролцох багууд өргөдлийн эцсийн хугацаа болох 2027 оны 1-р сарын 12-нд баталгаажна.",
+  teamsConfirmedH: "Оролцоо нь баталгаажсан багууд", teamsAdjustingH: "Оролцохоор төлөвлөсөн・тохиролцож буй багууд",
+  teamsConfirmed: [
+    { name: "NU.mini basketball", note: "Японы дотоодын U12 баг" },
+    { name: "Намиока Минами мини сагсан бөмбөгийн клуб", note: "Японы дотоодын U12 баг (Аомори, Намиока)" },
+    { name: "RBA UNITED (хувийн оролцоо)", note: "Тохоку бүсийн 5・6-р ангийн сурагчдаас бүрдэх хувийн оролцооны баг (12 байр). Баталгаажсан оролцогчид байгаа бөгөөд үлдсэн байрыг 2027 оны 1-р сарын 12 хүртэл хүлээн авч байна" },
+  ],
+  teamsAdjusting: [
+    { name: "Монгол (INJ – Center for Nomadic Knowledge)", note: "Багийн оролцоог тохиролцож байна" },
+    { name: "Солонгосоос ирэх хувийн оролцоо (RBA UNITED)", note: "Оролцоог тохиролцож байна" },
+    { name: "Passion Sports (Филиппин)", note: "Багийн оролцоог тохиролцож байна" },
+    { name: "Цүрүока Баскет-но-Хироба (Ямагата)", note: "Оролцоог дахин хэлэлцэж байна" },
+  ],
+  teamsNote: "'Тохиролцож буй' багууд нь албан ёсны өргөдөл・зөвшөөрөл дуусах хүртэл оролцоо нь баталгаажаагүй. Үүнээс гадна Тайвань・Вьетнамыг оролцуулсан гадаад багуудад урилгыг өргөтгөж байна. Баталгаажсан байдлыг өргөдлийн эцсийн хугацааны дараа шинэчилнэ.",
   metaTitle: "RIZEHOPE JAPAN 2027｜Олон улсын өсвөрийн сагсан бөмбөгийн наадам · Оролцооны өргөдөл | RBA",
   metaDescription: "2027 оны 2-р сарын 27, 28 · Мияги муж, Шибата хот. Өргөдөл хүлээн авах эцсийн хугацаа 2027 оны 1-р сарын 12. Японы дотоодын U12 багийн өргөдөл ба урьдчилгаа, ганцаарчилсан үнэгүй сонирхлын бүртгэл, гадаадын багийн оролцооны зөвлөгөө, байгууллагын ивээн тэтгэлэг, худалдаа, чир бүжгийн үзүүлбэр, дурсгалын футболкны зөвлөгөөний цонх.",
 };
@@ -542,6 +661,9 @@ const policiesHref: Record<RizehopeLocale, string> = {
 };
 const hubHref: Record<RizehopeLocale, string> = {
   "zh-tw": "/zh-tw/international", ko: "/ko/international", "zh-cn": "/zh-cn/international", mn: "/mn/international",
+};
+const unitedHref: Record<RizehopeLocale, string> = {
+  "zh-tw": "/zh-tw/united", ko: "/ko/united", "zh-cn": "/zh-cn/united", mn: "/united",
 };
 
 export function rizehopeMetadata(locale: RizehopeLocale): Metadata {
@@ -580,7 +702,7 @@ export function RizehopeJapan2027Localized({ locale }: { locale: RizehopeLocale 
   const c = copies[locale];
   const { open } = registrationStatus();
   const lang = rizehopeLang[locale];
-  const navHrefs = ["#choose", "#experience", "#partners", "#performance", "#goods", "#spectators"];
+  const navHrefs = ["#concept", "#choose", "#experience", "#teams", "#partners", "#performance", "#goods", "#spectators"];
   return (
     <div className={styles.event} lang={lang}>
       <p><a className={styles.secondary} href={hubHref[locale]}>← RBA International</a></p>
@@ -596,6 +718,16 @@ export function RizehopeJapan2027Localized({ locale }: { locale: RizehopeLocale 
       </header>
       <nav className={styles.nav} aria-label={c.navLabel}>{c.nav.map((label, i) => <a key={label} href={navHrefs[i]}>{label}</a>)}</nav>
       {!open && <p className={styles.note}>{c.closedNote}</p>}
+      <section id="concept" className={styles.section}>
+        <h2>{c.conceptH}</h2>
+        <div className={styles.panel}>
+          <h3>{c.conceptTitle}</h3>
+          <p>{c.conceptLead}</p>
+          <ul>
+            {c.conceptPoints.map(p => <li key={p.title}><strong>{p.title}</strong> — {p.body}</li>)}
+          </ul>
+        </div>
+      </section>
       <section id="choose" className={styles.section}>
         <h2>{c.chooseH}</h2>
         {(locale === "zh-tw" || locale === "ko") && <><RegistrationJourney locale={locale} programme="rizehope" /><PaymentHelp locale={locale} programme="rizehope" /></>}
@@ -615,6 +747,15 @@ export function RizehopeJapan2027Localized({ locale }: { locale: RizehopeLocale 
           {open && <><span className={styles.step}>{c.stepLabel}</span><p>{c.domesticStep}</p><a className={styles.primary} href={domesticApplication} target="_blank" rel="noopener noreferrer">{c.domesticCta}</a><p className={styles.small}>{c.refUnknown}</p></>}
           <p>{c.domesticAfter}</p>
           <details><summary>{c.refundSummary}</summary><p>{c.domesticRefund}<a href={policiesHref[locale]}>{c.policies}</a></p></details>
+        </div>
+      </section>
+      <section id="united" className={styles.section}>
+        <h2>{c.unitedH}</h2>
+        <div className={styles.panel}>
+          <p>{c.unitedBody}</p>
+          <p><strong>{c.unitedPointsLine}</strong></p>
+          <p>{c.unitedWindow}</p>
+          <a className={styles.secondary} href={unitedHref[locale]}>{c.unitedLink}</a>
         </div>
       </section>
       <section id="individual" className={styles.section}>
@@ -639,6 +780,21 @@ export function RizehopeJapan2027Localized({ locale }: { locale: RizehopeLocale 
           {open && <a className={styles.primary} href={overseasForm} target="_blank" rel="noopener noreferrer">{c.overseasCta}</a>}
           <a className={styles.secondary} href="/international/rizehope-japan-2027">{c.overseasAlt}</a>
           <p>{c.overseasNote}</p>
+        </div>
+      </section>
+      <section id="teams" className={styles.section}>
+        <h2>{c.teamsH}</h2>
+        <p>{c.teamsLead}</p>
+        <div className={styles.panel}>
+          <h3>{c.teamsConfirmedH}</h3>
+          <ul>
+            {c.teamsConfirmed.map(t => <li key={t.name}><strong>{t.name}</strong> — {t.note}</li>)}
+          </ul>
+          <h3>{c.teamsAdjustingH}</h3>
+          <ul>
+            {c.teamsAdjusting.map(t => <li key={t.name}><strong>{t.name}</strong> — {t.note}</li>)}
+          </ul>
+          <p className={styles.small}>{c.teamsNote}</p>
         </div>
       </section>
       <section id="experience" className={styles.section}>
@@ -685,6 +841,7 @@ export function RizehopeJapan2027Localized({ locale }: { locale: RizehopeLocale 
             <a className={styles.secondary} href={vendorForm} target="_blank" rel="noopener noreferrer">{c.vendorCta}</a>
             <a className={styles.secondary} href={danceForm} target="_blank" rel="noopener noreferrer">{c.danceCta}</a>
           </div>}
+          <p><a className={styles.secondary} href={`/${locale}/international/rizehope-japan-2027/sponsors`}>{sponsorPageLabel[locale]}</a></p>
         </div>
         <div className={styles.panel}>
           <h3>{c.rosterH}</h3>
