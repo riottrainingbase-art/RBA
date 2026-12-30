@@ -1,0 +1,159 @@
+/* RIZEHOPE JAPAN 2027 sponsorship — luxury by subtraction: black/ivory, serif display,
+   gold hairlines, orange on the application CTA only. Festival energy comes from
+   real photography, headline scale and rhythm, never from extra colour. */
+.page{--ink:#121110;--ivory:#f5f2ea;--gold:#b39a62;--orange:#e76d30;--muted:#5a564d;--line:#ddd5c2;color:var(--ink);background:var(--ivory)}
+.page *{box-sizing:border-box}
+.serif{font-family:"Hiragino Mincho ProN","Hiragino Mincho Pro","YuMincho","Yu Mincho","Songti TC","Songti SC","SimSun",Georgia,"Times New Roman",serif}
+.inner{max-width:1120px;margin:0 auto;padding-inline:clamp(20px,5vw,40px)}
+
+/* Hero */
+.hero{background:var(--ink);color:var(--ivory);padding:clamp(44px,7vw,84px) 0 clamp(38px,5vw,60px);position:relative;overflow:hidden}
+.heroTop{display:flex;align-items:center;gap:18px;margin-bottom:clamp(28px,4vw,44px)}
+.heroTop img{display:block;height:64px;width:auto}
+.heroOrg{font-size:12px;font-weight:800;letter-spacing:.22em;color:var(--gold);margin:0}
+.heroEvent{font-size:13px;letter-spacing:.14em;margin:4px 0 0;opacity:.85}
+.kicker{font-size:11px;font-weight:800;letter-spacing:.24em;color:var(--gold);margin:0 0 16px;text-transform:uppercase}
+.heroTitle{font-size:clamp(37px,6.4vw,78px);line-height:1.22;letter-spacing:.03em;font-weight:700;margin:0 0 20px;max-width:900px}
+.heroLead{font-size:clamp(15px,1.8vw,18px);line-height:1.95;max-width:780px;margin:0;opacity:.92}
+.metaRow{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.metaRow span{border:1px solid #4a463d;border-top:2px solid var(--gold);padding:9px 14px;font-size:13px;font-weight:700;letter-spacing:.05em}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.ctaPrimary{display:inline-flex;align-items:center;gap:8px;background:var(--orange);color:#fff;font-weight:800;text-decoration:none;padding:15px 26px;min-height:54px;font-size:15px}
+.ctaPrimary:hover{text-decoration:underline}
+.ctaGhost{display:inline-flex;align-items:center;gap:8px;background:transparent;color:var(--ivory);border:1px solid #6d675c;font-weight:700;text-decoration:none;padding:15px 24px;min-height:54px;font-size:15px}
+.ctaGhost:hover{border-color:var(--gold)}
+
+/* Photo bands */
+.photoBand{margin:0 auto;max-width:1240px;padding:clamp(26px,4vw,44px) clamp(20px,5vw,40px) 0}
+.photoBand figure{margin:0}
+.photoBand img{width:100%;height:auto;display:block}
+.photoBand figcaption{font-size:12.5px;line-height:1.7;color:var(--muted);margin-top:9px}
+.photoHero{aspect-ratio:16/8.2;object-fit:cover}
+.photoWide{aspect-ratio:16/9;object-fit:cover}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.gallery figure{margin:0}
+.gallery img{width:100%;height:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.wideFigure{margin:clamp(34px,5vw,54px) 0 0}
+.wideFigure img{width:100%;height:auto;display:block}
+
+/* Bands */
+.band{padding-block:clamp(46px,6.5vw,80px)}
+.bandWhite{background:#fff}
+.bandDark{background:var(--ink);color:var(--ivory)}
+.band h2{font-size:clamp(27px,3.8vw,44px);line-height:1.32;letter-spacing:.02em;margin:0 0 14px;font-weight:700}
+.lead{max-width:800px;font-size:15.5px;line-height:1.9;margin:0;opacity:.88}
+.small{font-size:12.5px;line-height:1.8;opacity:.75;margin:14px 0 0}
+
+/* Facts */
+.facts{display:grid;grid-template-columns:1fr;gap:0;margin-top:32px;border-top:1px solid var(--line)}
+.fact{display:grid;grid-template-columns:180px 1fr;gap:16px;padding:15px 0;border-bottom:1px solid var(--line)}
+.fact dt{font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--gold);padding-top:3px}
+.fact dd{margin:0;font-size:14.5px;line-height:1.85}
+.nonprofit{margin-top:30px;border:1px solid var(--line);border-left:3px solid var(--gold);background:#fff;padding:clamp(20px,3vw,30px)}
+.nonprofit h3{margin:0 0 10px;font-size:18px}
+.nonprofit p{margin:0;font-size:14.5px;line-height:1.9;opacity:.9}
+
+/* Festival cards */
+.festGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:32px}
+.festCard{background:#fff;border:1px solid #e3ddcd;border-top:2px solid var(--gold);padding:clamp(20px,2.6vw,30px)}
+.festCard .no{font-size:13px;color:var(--gold);letter-spacing:.15em;display:block;margin-bottom:14px}
+.festCard h3{font-size:clamp(19px,2.2vw,24px);line-height:1.4;margin:0 0 10px}
+.festCard p{font-size:14.5px;line-height:1.85;margin:0;opacity:.88}
+.split{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(22px,3.4vw,44px);margin-top:clamp(34px,5vw,54px);align-items:start}
+.split figure{margin:0}
+.split img{width:100%;height:auto;display:block}
+.split figcaption{font-size:12.5px;line-height:1.7;color:var(--muted);margin-top:9px}
+.split h3{font-size:clamp(21px,2.6vw,30px);line-height:1.4;margin:0 0 12px}
+.split p{font-size:15px;line-height:1.9;margin:0;opacity:.88}
+
+/* Use of funds (dark) */
+.fundsHead{display:flex;flex-wrap:wrap;align-items:baseline;gap:14px 26px}
+.fundsTotal{font-size:clamp(30px,4vw,46px);color:var(--gold);line-height:1.1}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:16px;font-size:12.5px;opacity:.85}
+.fundsTable{margin-top:30px;border-top:1px solid #3a372f}
+.fundRow{display:grid;grid-template-columns:170px 1fr 92px 130px;gap:18px;padding:16px 0;border-bottom:1px solid #3a372f;align-items:baseline}
+.fundRow .item{font-weight:700;font-size:15px}
+.fundRow .note{font-size:13.5px;line-height:1.8;opacity:.82}
+.fundRow .basis{font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--gold);border:1px solid #57503e;padding:4px 8px;text-align:center;white-space:nowrap}
+.fundRow .amount{font-size:17px;text-align:right;white-space:nowrap}
+.fundTotalRow{display:grid;grid-template-columns:1fr 130px;gap:18px;padding:20px 0 4px;align-items:baseline}
+.fundTotalRow .label{font-size:16px;font-weight:800;letter-spacing:.06em}
+.fundTotalRow .amount{font-size:clamp(24px,3vw,34px);color:var(--gold);text-align:right}
+.whyGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:34px}
+.whyCard{background:#1a1917;border:1px solid #33302a;border-top:2px solid var(--gold);padding:clamp(20px,2.6vw,30px)}
+.whyCard h3{font-size:18px;margin:0 0 10px}
+.whyCard p{font-size:14.5px;line-height:1.9;margin:0;opacity:.88}
+
+/* Tiers */
+.tierFeatured{background:var(--ink);color:var(--ivory);border-top:3px solid var(--gold);padding:clamp(24px,3.4vw,40px);margin-top:34px;display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(20px,3vw,40px)}
+.tierFeatured .name{font-size:clamp(22px,2.8vw,32px);margin:0 0 8px;line-height:1.35}
+.tierFeatured .price{font-size:clamp(34px,4.6vw,54px);color:var(--gold);line-height:1.1;margin:6px 0}
+.tierGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.tierCard{background:#fff;border:1px solid #e3ddcd;border-top:2px solid var(--gold);padding:clamp(20px,2.6vw,30px);display:flex;flex-direction:column}
+.tierCard .name{font-size:clamp(19px,2.2vw,24px);margin:0 0 6px;line-height:1.4}
+.tierCard .price{font-size:clamp(26px,3vw,36px);line-height:1.15;margin:4px 0 6px}
+.tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.1em;color:#8a6d2f;border:1px solid var(--gold);padding:4px 9px;margin-bottom:12px}
+.tierFeatured .tag{color:var(--gold)}
+.benefits{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:9px}
+.benefits li{font-size:14px;line-height:1.75;padding-left:18px;position:relative;opacity:.92}
+.benefits li::before{content:"";position:absolute;left:0;top:.72em;width:8px;height:1px;background:var(--gold)}
+.smallGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.smallCard{background:#fff;border:1px solid #e3ddcd;padding:clamp(18px,2.4vw,26px)}
+.smallCard h3{font-size:17px;margin:0 0 6px}
+.smallCard .price{font-size:16px;font-weight:800;margin:0 0 8px}
+.smallCard p{font-size:13.5px;line-height:1.8;margin:0;opacity:.85}
+
+/* Concept · UNITED · Teams */
+.points{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.points span{border:1px solid var(--gold);color:#8a6d2f;font-size:12.5px;font-weight:800;letter-spacing:.06em;padding:6px 12px}
+.textLink{color:#8a6d2f;font-weight:700;text-decoration:underline}
+.subH{font-size:clamp(22px,2.8vw,32px);line-height:1.35;margin:clamp(38px,5vw,56px) 0 12px;font-weight:700}
+.groupH{font-size:15px;font-weight:800;letter-spacing:.1em;color:#8a6d2f;margin:28px 0 4px}
+.teamList{list-style:none;margin:10px 0 0;padding:0;border-top:1px solid var(--line)}
+.teamList li{display:grid;grid-template-columns:300px 1fr;gap:6px 18px;padding:13px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.teamName{font-weight:700;font-size:15.5px;line-height:1.6}
+.teamNote{font-size:13.5px;line-height:1.8;opacity:.85}
+@media(max-width:680px){.teamList li{grid-template-columns:1fr}}
+
+/* Benefits detail */
+.benefitGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:32px}
+.benefit{border-top:1px solid var(--line);padding-top:16px}
+.benefit .no{font-size:13px;color:var(--gold);letter-spacing:.15em;display:block;margin-bottom:10px}
+.benefit h3{font-size:18px;margin:0 0 8px}
+.benefit p{font-size:14px;line-height:1.85;margin:0;opacity:.87}
+
+/* Steps + deadline */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:32px}
+.step{border-top:2px solid var(--gold);padding-top:16px}
+.step .no{font-size:30px;color:var(--gold);line-height:1;display:block;margin-bottom:12px}
+.step h3{font-size:17px;margin:0 0 8px}
+.step p{font-size:13.5px;line-height:1.8;margin:0;opacity:.85}
+.deadline{margin-top:38px;border:1px solid #4a463d;border-left:3px solid var(--gold);padding:clamp(20px,3vw,30px);display:flex;flex-wrap:wrap;gap:16px 34px;align-items:center;justify-content:space-between}
+.deadline .date{font-size:clamp(24px,3.4vw,38px);line-height:1.25}
+.deadline p{font-size:14px;line-height:1.85;margin:0;max-width:560px;opacity:.9}
+.notes{margin-top:26px;border-top:1px solid var(--line);padding-top:18px}
+.notes li{font-size:12.5px;line-height:1.8;opacity:.78}
+.notes ul{margin:0;padding-left:20px;display:grid;gap:5px}
+
+@media(max-width:960px){
+  .tierGrid,.smallGrid,.benefitGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tierFeatured{grid-template-columns:1fr}
+  .fundRow{grid-template-columns:130px 1fr 110px}
+  .fundRow .basis{grid-column:1}
+  .fundRow .note{grid-column:2}
+  .fundRow .amount{grid-column:3;grid-row:1}
+}
+@media(max-width:680px){
+  .facts,.festGrid,.whyGrid,.split{grid-template-columns:1fr}
+  .tierGrid,.smallGrid,.benefitGrid,.steps{grid-template-columns:1fr}
+  .fact{grid-template-columns:104px 1fr}
+  .fundRow{grid-template-columns:1fr 110px}
+  .fundRow .item{grid-column:1}
+  .fundRow .amount{grid-column:2;grid-row:1}
+  .fundRow .note{grid-column:1/-1}
+  .fundRow .basis{grid-column:1/-1;justify-self:start}
+  .photoHero{aspect-ratio:4/3}
+  .gallery{grid-template-columns:1fr}
+  .heroTop img{height:52px}
+}
