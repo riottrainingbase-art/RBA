@@ -90,6 +90,13 @@ export default function InstagramEntryPage() {
           </nav>
         </section>
 
+        <section className="mx-5 mb-6 border border-neutral-300 bg-white p-5 sm:mx-9 sm:p-7" aria-labelledby="instagram-clinic-learning-title">
+          <h2 id="instagram-clinic-learning-title" className="text-xl font-black leading-tight">RBAクリニックで大切にしていること</h2>
+          <p className="mt-2 text-sm leading-7 text-neutral-700">練習した技術を試合で使うために。選手・保護者・地域の指導者のための育成ガイドです。</p>
+          <a href={track("/ja/clinic-guide","clinic_learning_guide","rba_clinic_evergreen")} data-growth-id="instagram-clinic-learning-guide" className="mt-4 flex min-h-12 items-center justify-between gap-3 border border-neutral-900 px-4 py-3 text-sm font-black hover:bg-neutral-100 focus-visible:outline-2 focus-visible:outline-offset-2">
+            育成ガイド・主催者向け開催相談 <ArrowUpRight size={18} aria-hidden="true" />
+          </a>
+        </section>
         <div className="mx-5 mb-6 sm:mx-9"><ClinicEntryList source="instagram"/></div>
         {showMiyagi&&<section className="mx-5 mb-6 overflow-hidden border-2 border-[#151719] bg-[#ff7900] text-[#151719] sm:mx-9" aria-labelledby="miyagi-instagram-title">
           <div className="p-5 sm:p-7"><p className="text-xs font-black tracking-widest">RBA UNITED / MIYAGI 2027</p><h2 id="miyagi-instagram-title" className="mt-2 text-[28px] font-black leading-tight">合宿から、国際試合へ。</h2><p className="mt-2 text-sm font-bold">どちらか一方からでも参加できます。会員登録は不要です。</p></div>

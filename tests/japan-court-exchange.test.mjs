@@ -22,10 +22,10 @@ test("localized pages are present, use canonical metadata and link to shared pro
 });
 
 test("site discloses sports-only pricing and avoids immediate or bundled checkout", () => {
-  for (const expected of ["¥165,000", "¥330,000", "¥440,000", "50%", "https://form.jotform.com/263084520901047", "No payment is taken on this page", "not a completed case study"]) {
+  for (const expected of ["¥165,000", "¥330,000", "¥440,000", "full contract amount is paid in advance, in a single payment", "契約総額の全額を一括で前払い", "一次性全額預付合同總額", "총액 전액을 일시 선납", "https://form.jotform.com/263084520901047", "No payment is taken on this page", "not a completed case study"]) {
     assert.ok(component.includes(expected), "missing public service requirement: " + expected);
   }
-  for (const forbidden of ["buy.stripe.com", "checkout.stripe.com", "plink_", "329486613", "Ciroo Basketball Academy", "transfer passenger data", "guaranteed opponent"]) {
+  for (const forbidden of ["50%", "buy.stripe.com", "checkout.stripe.com", "plink_", "329486613", "Ciroo Basketball Academy", "transfer passenger data", "guaranteed opponent"]) {
     assert.equal(component.includes(forbidden), false, "prohibited content: " + forbidden);
   }
 });
