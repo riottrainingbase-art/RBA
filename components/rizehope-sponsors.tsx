@@ -1205,17 +1205,9 @@ export function RizehopeSponsors({ locale, open }: { locale: RizehopeSponsorLoca
           <Image className={styles.photoHero} src="/media/rizehope/arena-bench.jpg" alt={c.heroCaption} width={1206} height={908} priority />
           <figcaption>{c.heroCaption}</figcaption>
         </figure>
-        <div className={styles.gallery}>
-          <figure>
-            <Image src="/media/rizehope/team-huddle.jpg" alt={c.kidsCaption} width={1206} height={908} />
-          </figure>
-          <figure>
-            <Image src="/media/rizehope/team-lineup.jpg" alt={c.kidsCaption} width={1206} height={908} />
-          </figure>
-          <figure>
-            <Image src="/media/rizehope/player-intro.jpg" alt={c.kidsCaption} width={1206} height={904} />
-          </figure>
-        </div>
+        <figure style={{ margin: "14px 0 0" }}>
+          <Image className={styles.photoWide} src="/media/rizehope/team-huddle.jpg" alt={c.kidsCaption} width={1206} height={908} />
+        </figure>
       </div>
 
       <section className={styles.band}>
@@ -1252,7 +1244,7 @@ export function RizehopeSponsors({ locale, open }: { locale: RizehopeSponsorLoca
           <p className={styles.small}>{c.festivalNote}</p>
           <div className={styles.split}>
             <figure>
-              <Image className={styles.photoWide} src="/media/rizehope/festival-dance.jpg" alt={c.kidsCaption} width={1206} height={904} />
+              <Image className={styles.photoWide} src="/media/rizehope/spotlight-girls.jpg" alt={c.kidsCaption} width={1206} height={904} />
               <figcaption>{c.kidsCaption}</figcaption>
             </figure>
             <div>
@@ -1264,9 +1256,6 @@ export function RizehopeSponsors({ locale, open }: { locale: RizehopeSponsorLoca
               </figure>
             </div>
           </div>
-          <figure className={styles.wideFigure}>
-            <Image className={styles.photoWide} src="/media/rizehope/spotlight-girls.jpg" alt={c.kidsCaption} width={1206} height={904} />
-          </figure>
         </div>
       </section>
 

@@ -63,8 +63,8 @@ export default function SendaiSchoolPage(){
         </div>
         <p style={{fontSize:12,color:muted,lineHeight:1.85,marginTop:16}}>相談は無料です。U15の体験は1回1,500円です。ただし会場の利用許可は確認中のため、正式な体験日は許可の確認後に確定します。現在は無料相談から受け付けています。U12の体験日・費用は開催日が決まってからご案内します。入会金・月会費のお支払いページは下記の「料金とお支払い」にご用意していますが、これは入会のご案内を受けた方専用です。初回のご案内は会場・日程が確定した後にメールでお送りし、それまでは新規の月額決済をお願いしません。相談送信だけで予約・入会は成立しません。すでに相談・申込済みの方は再登録せず、正式案内をお待ちください。</p>
         <p className={styles.localSearch}>仙台市太白区｜茂庭台・長町・八木山・富沢などから通える活動をお探しのご家庭へ。希望曜日が合わない場合もまずはご相談ください。</p>
-        <figure style={{margin:"30px 0 0"}}>
-          <Image src="/media/support/clinic-players.jpg" alt="RBAのクリニックで指導を受ける選手たち" width={1536} height={1152} style={{width:"100%",height:"auto",display:"block"}}/>
+        <figure style={{margin:"30px auto 0",maxWidth:520}}>
+          <Image src="/media/okinawa-camp-2026/shooting.jpg" alt="RBAのクリニックでシュートを打つ選手" width={576} height={1024} style={{width:"100%",height:"auto",display:"block"}}/>
         </figure>
       </section>
 

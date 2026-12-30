@@ -94,8 +94,8 @@ export function UnitedSeasonProof() {
       <p className="text-xs font-black tracking-[.25em]" style={{ color: ORANGE }}>UNITED / PROOF — 国際交流の実績</p>
       <h3 id="united-proof-title" className="mt-2 text-2xl font-black sm:text-3xl">国際シーズンは、もう始まっている。</h3>
       <p className="mt-3 max-w-3xl text-sm leading-7">2027年のカレンダーは、実績の上に立っています。RBAがこれまでに実施した国際交流のうち、公表済みの記録です。</p>
-      <figure className="mt-6">
-        <img src="/media/support/clinic-players.jpg" alt="RBAの育成活動に集まった選手たち" width={1536} height={1152} loading="lazy" className="w-full" />
+      <figure className="mt-6" style={{ maxWidth: 520 }}>
+        <img src="/media/okinawa-camp-2026/practice.jpg" alt="RBAの国際交流キャンプで練習する選手たち" width={576} height={1024} loading="lazy" className="w-full" />
         <figcaption className="mt-2 text-xs leading-6 text-black/60">RBAの育成活動の写真です（過去の活動より）。</figcaption>
       </figure>
       <div className="mt-6">
