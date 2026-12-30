@@ -45,18 +45,33 @@ try{
         let pickerPassed=true;
         if(path==="/ja/saga"){
           const picker=page.locator('[data-event-picker="saga"]');
-          await picker.getByRole("button",{name:"12/29（火）",exact:true}).click();
-          await picker.locator('input[value="day2full"]').check();
-          if(!(await picker.locator('[data-selected-summary]').innerText()).includes("終日"))pickerPassed=false;
-          if(await picker.locator('a[href^="https://buy.stripe.com/"]').count())pickerPassed=false;
-          if((await picker.locator('[data-selected-application]').getAttribute("href"))!=="https://form.jotform.com/263273659493066")pickerPassed=false;
-          await picker.getByRole("button",{name:"2日間",exact:true}).click();
-          if(await picker.locator('[data-selected-application]').count())pickerPassed=false;
-          await picker.locator('input[value="bothfull"]').check();
-          if((await picker.locator('[data-selected-application]').getAttribute("href"))!=="https://form.jotform.com/263273659493066")pickerPassed=false;
-          if(await picker.locator('a[href^="https://buy.stripe.com/"]').count())pickerPassed=false;
-          await picker.getByRole("button",{name:"12/28（月）",exact:true}).click();
-          await picker.locator('[data-all-plans] summary').click();
+          // Last offer starts 2026-12-29 at 13:00 JST; registration closes one hour before.
+          // After closure, audit absence of purchase paths rather than clicking expired offers.
+          const sagaClosed=Date.now()>=Date.parse("2026-12-29T12:00:00+09:00");
+          if(sagaClosed){
+            const event=page.locator('#next');
+            const entry=event.locator('#entry');
+            const forbidden=event.locator('a[href*="263273659493066"],a[href*="stripe.com"],form[action*="/api/clinics/saga-winter-20261228/checkout"],[data-selected-application]');
+            pickerPassed=await event.count()===1
+              && await entry.count()===1
+              && await picker.count()===0
+              && (await entry.innerText()).includes("新規受付は終了しました")
+              && await forbidden.count()===0
+              && await entry.locator('a[href^="https://lin.ee/"]').count()>0;
+          }else{
+            await picker.getByRole("button",{name:"12/29（火）",exact:true}).click();
+            await picker.locator('input[value="day2full"]').check();
+            if(!(await picker.locator('[data-selected-summary]').innerText()).includes("終日"))pickerPassed=false;
+            if(await picker.locator('a[href^="https://buy.stripe.com/"]').count())pickerPassed=false;
+            if((await picker.locator('[data-selected-application]').getAttribute("href"))!=="https://form.jotform.com/263273659493066")pickerPassed=false;
+            await picker.getByRole("button",{name:"2日間",exact:true}).click();
+            if(await picker.locator('[data-selected-application]').count())pickerPassed=false;
+            await picker.locator('input[value="bothfull"]').check();
+            if((await picker.locator('[data-selected-application]').getAttribute("href"))!=="https://form.jotform.com/263273659493066")pickerPassed=false;
+            if(await picker.locator('a[href^="https://buy.stripe.com/"]').count())pickerPassed=false;
+            await picker.getByRole("button",{name:"12/28（月）",exact:true}).click();
+            await picker.locator('[data-all-plans] summary').click();
+          }
         }
         const summary=await page.evaluate(()=>{
           const width=document.documentElement.clientWidth;
