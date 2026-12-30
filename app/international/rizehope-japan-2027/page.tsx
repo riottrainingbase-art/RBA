@@ -43,6 +43,40 @@ export default function RizehopeInternational(){
       <p>Returning clubs can respond to a written offer or submit a full replacement roster through the same form. Please enter player details only when RBA invites your team to submit its roster.</p>
     </div>
     <RizehopeFestivalExperience locale="en" open={open}/>
+    <section style={{padding:"27px 0",borderTop:`1px solid ${line}`}} aria-labelledby="concept">
+      <h2 id="concept" style={{fontSize:27}}>The concept: where the region and the world share one court</h2>
+      <p style={{lineHeight:1.9,color:"#3d5065",fontSize:16,maxWidth:830}}>RIZEHOPE JAPAN 2027 is a U12 international exchange basketball tournament. Domestic U12 teams, individual players joining through RBA UNITED while keeping their own school or club team, and children welcomed from overseas all stand on the same court at Shibata Town Gymnasium. What we aim for cannot be measured by wins and losses alone: playing with unfamiliar teammates, against unfamiliar opponents, in an unfamiliar place is what grows a child.</p>
+      <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(250px,1fr))",gap:16}}>
+        <article style={{background:"#fff",padding:23,border:`1px solid ${line}`}}><h3 style={{fontSize:19,margin:"0 0 8px"}}>Development comes first</h3><p style={{fontSize:14,lineHeight:1.85,color:"#4d5e6b",margin:0}}>RBA&apos;s programmes are a non-profit effort for youth development and international exchange, with participation fees kept at actual-cost level. RIZEHOPE runs on the same basis — the stars of the event are the growth of each and every child.</p></article>
+        <article style={{background:"#fff",padding:23,border:`1px solid ${line}`}}><h3 style={{fontSize:19,margin:"0 0 8px"}}>Teams and individuals, one court</h3><p style={{fontSize:14,lineHeight:1.85,color:"#4d5e6b",margin:0}}>Domestic U12 teams (up to 10 team places) share the court with UNITED individual entries (12 places, centred on Tohoku sixth-graders). Children from overseas are welcomed into the same circle.</p></article>
+        <article style={{background:"#fff",padding:23,border:`1px solid ${line}`}}><h3 style={{fontSize:19,margin:"0 0 8px"}}>Not a one-off</h3><p style={{fontSize:14,lineHeight:1.85,color:"#4d5e6b",margin:0}}>RIZEHOPE is being grown as an annual international development tournament in Tohoku. What the first edition in 2027 achieves will shape the editions that follow.</p></article>
+      </div>
+    </section>
+    <section style={{padding:"27px 0",borderTop:`1px solid ${line}`}} aria-labelledby="united">
+      <h2 id="united" style={{fontSize:27}}>About RBA UNITED</h2>
+      <p style={{lineHeight:1.9,color:"#3d5065",fontSize:16,maxWidth:830}}>RBA UNITED is RBA&apos;s individual-entry programme: players take part without changing their school or club affiliation. There is no transfer and no selection. Players who wish to join apply individually and play — as a UNITED squad formed for that event only — in events from domestic tournaments to international competitions overseas. RIZEHOPE JAPAN 2027 is the “hosting side” of UNITED: the event where UNITED invites the world&apos;s teams to Japan.</p>
+      <p style={{fontWeight:800,letterSpacing:".04em",color:"#8a3b0e"}}>No transfer / No selection / Open to everyone who wishes to play / Purpose: development</p>
+      <p style={{lineHeight:1.85,color:"#3d5065",fontSize:15,maxWidth:830}}>Enquiries and applications for UNITED are handled consistently by RBA representative Masato Nishio.</p>
+      <a href="/united" style={{display:"inline-flex",background:navy,color:"white",padding:"13px 19px",fontWeight:800,textDecoration:"none"}}>See more about RBA UNITED</a>
+    </section>
+    <section style={{padding:"27px 0",borderTop:`1px solid ${line}`}} aria-labelledby="teams">
+      <h2 id="teams" style={{fontSize:27}}>Participating teams</h2>
+      <p style={{lineHeight:1.85,color:"#3d5065",fontSize:15,maxWidth:830}}>Teams are confirmed through formal application and organiser approval. The current status, as of 30 December 2026, is below. The final field will be set at the application deadline, 12 January 2027.</p>
+      <h3 style={{fontSize:19,margin:"18px 0 8px"}}>Confirmed teams</h3>
+      <ul style={{lineHeight:1.9,color:"#3d5065",fontSize:15,margin:0,paddingLeft:22}}>
+        <li><strong>NU.mini basketball</strong> — Domestic U12 team</li>
+        <li><strong>Namioka Minami Mini Basketball Club</strong> — Domestic U12 team (Namioka, Aomori)</li>
+        <li><strong>RBA UNITED (individual entries)</strong> — An individual-entry team of Tohoku fifth- and sixth-graders (12 places). Confirmed participants are already in place; remaining places are open until 12 January 2027</li>
+      </ul>
+      <h3 style={{fontSize:19,margin:"20px 0 8px"}}>Expected / in discussion</h3>
+      <ul style={{lineHeight:1.9,color:"#3d5065",fontSize:15,margin:0,paddingLeft:22}}>
+        <li><strong>Mongolia (INJ – Center for Nomadic Knowledge)</strong> — Team participation in discussion</li>
+        <li><strong>Individual entry from Korea (RBA UNITED)</strong> — Participation in discussion</li>
+        <li><strong>Passion Sports (Philippines)</strong> — Team participation in discussion</li>
+        <li><strong>Tsuruoka Basket no Hiroba (Yamagata)</strong> — Reconsidering participation</li>
+      </ul>
+      <p style={{fontSize:13,color:"#596b7a",lineHeight:1.8,maxWidth:830}}>Teams listed as “in discussion” are not confirmed until formal application and approval are complete. Invitations are also being extended to overseas teams including Taiwan and Vietnam. The confirmed list will be updated after the application deadline.</p>
+    </section>
     <section style={{padding:"27px 0",borderTop:`1px solid ${line}`}} aria-labelledby="stay">
       <h2 id="stay" style={{fontSize:27}}>Choose a visit that suits your club</h2>
       <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(250px,1fr))",gap:16}}>
