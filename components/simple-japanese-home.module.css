@@ -552,3 +552,57 @@
  .page .hero .intro br{display:initial}
 }
 @media(max-width:340px){.page .hero .actions{grid-template-columns:minmax(0,1fr)}}
+
+/* First-class brand alignment (RC 2026-12-30): the JA home returns to the
+   house system — ink #121110 / ivory #F5F2EA / gold hairline / orange CTA only,
+   serif display type, real-photo hero, no shadows or radius on editorial blocks. */
+.page{background:#F5F2EA;color:#121110}
+.hero{padding:0 0 clamp(38px,5vw,64px);border-bottom:1px solid #B39A62}
+.heroPhoto{position:relative;margin:0 calc(50% - 50vw) 34px;width:100vw;height:clamp(430px,64vh,660px);overflow:hidden;background:#121110}
+.heroPhoto img{width:100%;height:100%;object-fit:cover;object-position:center 36%;display:block}
+.heroOverlay{position:absolute;left:0;right:0;bottom:0;margin:0;padding:clamp(28px,5vw,56px) max(28px,calc(50vw - 590px));background:linear-gradient(to top,rgba(18,17,16,.86) 0%,rgba(18,17,16,.45) 55%,rgba(18,17,16,0) 100%);color:#F5F2EA}
+.heroOverlay .label{color:#d8c9b0;margin:0 0 14px}
+.heroOverlay h1{font-family:"Hiragino Mincho ProN","Hiragino Mincho Pro","YuMincho","Yu Mincho","Songti TC","Songti SC","SimSun",Georgia,"Times New Roman",serif;font-size:clamp(38px,5.6vw,74px);font-weight:600;line-height:1.32;letter-spacing:.06em;margin:0;color:#F5F2EA}
+.heroOverlay .manifesto{margin:18px 0 0;font-size:clamp(11px,1.3vw,14px);font-weight:700;letter-spacing:.42em;color:#B39A62}
+.brandCategory{font-size:12px;letter-spacing:.28em;color:#8a6d3b;font-weight:700;margin:0 0 6px}
+.hero .actions{margin-top:26px}
+.primary{background:#E76D30;border-color:#E76D30;color:#fff}
+.primary:hover{background:#c85a24;border-color:#c85a24}
+.secondary{background:transparent;border-color:#121110;color:#121110}
+.secondary:hover{background:#EFE9DC}
+.heroLinks{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:22px;padding-top:20px;border-top:1px solid #ddd3bd}
+.heroLinks a{font-size:13px;font-weight:700;color:#F5F2EA;text-decoration:none;border-bottom:1px solid #B39A62;padding-bottom:3px;min-height:28px}
+.heroLinks a:hover{color:#d8c391}
+.heading h2,.regional h2,.section h2,.ageHub h2,.schoolSpotlight h2{font-family:"Hiragino Mincho ProN","Hiragino Mincho Pro","YuMincho","Yu Mincho","Songti TC","Songti SC","SimSun",Georgia,"Times New Roman",serif;font-weight:600;letter-spacing:.04em;color:#121110}
+.label{color:#8a6d3b}
+.programmes article,.purposeGrid article{border-color:#ddd3bd;box-shadow:none}
+.programmes article>a{background:#121110}
+.programmes article>a:hover{background:#E76D30}
+.regional{background:#EFE9DC;border-color:#ddd3bd}
+.regionalActions a{background:#121110}
+.regionalActions a:hover{background:#E76D30}
+.ageCard{background:#121110;border-color:#121110}
+.ageCard:nth-child(2){background:#2b2721;border-color:#2b2721}
+.ageCard:nth-child(3){background:#EFE9DC;color:#121110;border-color:#ddd3bd}
+.ageCard:hover{background:#E76D30}
+.ageCard:nth-child(3):hover{background:#e5dcc6}
+.schoolSpotlight{border-color:#ddd3bd;border-left:5px solid #B39A62;background:#fff;color:#121110}
+.schoolSpotlight p:not(.label){color:#4c463c}
+.schoolFacts span{color:#8a6d3b}
+.schoolSpotlightActions a{background:#121110}
+.schoolSpotlightActions a+a{background:#fff;color:#121110;border-color:#B39A62}
+.schoolSpotlightActions a:focus-visible{outline-color:#E76D30}
+.support{background:#121110;border-radius:0}
+.support .primary{background:#E76D30;color:#fff;border-color:#E76D30}
+.support .primary:hover{background:#c85a24}
+.parentCommunity{background:#121110;border-radius:0}
+.parentCommunityBody>a{background:#E76D30;color:#fff}
+.parentCommunityBody>a:hover{background:#c85a24}
+.nextStepLinks a span:first-child{color:#8a6d3b}
+.nextStepLinks a:hover{border-color:#B39A62;background:#F5F2EA}
+.page a:focus-visible{outline-color:#E76D30}
+@media(max-width:650px){
+ .heroPhoto{height:clamp(380px,58vh,520px);margin-bottom:26px}
+ .heroOverlay h1{font-size:clamp(30px,9vw,44px)}
+ .hero .actions{display:flex;flex-wrap:wrap}
+}

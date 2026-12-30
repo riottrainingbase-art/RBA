@@ -37,6 +37,9 @@ export default async function SponsorDirectory() {
               <a href="#current-advertisers" className={styles.primary}>企業広告の掲載先を見る →</a>
               <a href="/ja/partners" className={styles.secondary}>企業として協賛を相談する →</a>
             </div>
+            <figure style={{margin:"26px 0 0"}}>
+              <Image src="/media/rizehope/team-huddle.jpg" alt="試合前に円陣を組む選手たち" width={1206} height={908} style={{width:"100%",maxWidth:463,height:"auto",display:"block"}}/>
+            </figure>
           </div>
         </section>
 

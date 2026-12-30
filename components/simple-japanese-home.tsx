@@ -21,25 +21,31 @@ export async function SimpleJapaneseHome() {
 
 
           <header className={styles.hero}>
-            <p className={styles.label}>RIOT BASKETBALL ACADEMY / JAPAN × WORLD</p>
+            <figure className={styles.heroPhoto}>
+              <img src="/media/support/clinic-players.jpg" alt="RBAクリニックで指導を受ける選手たち" width={1536} height={1152} />
+              <figcaption className={styles.heroOverlay}>
+                <p className={styles.label}>RIOT BASKETBALL ACADEMY / JAPAN × WORLD</p>
+                <h1>{rbaBrand.philosophy[0]}<br/>{rbaBrand.philosophy[1]}</h1>
+                <p className={styles.manifesto}>{rbaBrand.signature}</p>
+              </figcaption>
+            </figure>
             <p className={styles.brandCategory}>{rbaBrand.category}</p>
-            <h1>{rbaBrand.philosophy[0]}<br/>{rbaBrand.philosophy[1]}</h1><p className={styles.manifesto}>{rbaBrand.signature}</p>
             <p className={styles.intro}><strong>{rbaBrand.family.introduction}</strong><br/>{rbaBrand.family.empathy}</p>
             <p className={styles.intro}>{rbaBrand.family.value}</p>
             <nav className={styles.actions} aria-label="目的別のご案内" data-home-entry="primary">
               <a className={styles.primary} href="/ja/registration#pay-entry">申込・お支払い</a>
               <a className={styles.secondary} href="/ja/sendai-school">スクール・体験</a>
-              <a className={styles.secondary} href="/ja/coaches" data-growth-id="home-hero-coaches">指導者の学び</a>
-              <a className={styles.secondary} href="/ja/team-training" data-growth-id="home-hero-team-training">チーム指導・開催相談</a>
-              <a className={styles.secondary} href="/ja/international">海外交流</a>
-              <a className={styles.secondary} href="/ja/my-homecourt">MY HOME COURT</a>
-              <a className={styles.secondary} href="/ja/partners">協賛・連携</a>
             </nav>
-            <p className="mt-4"><a className={styles.textLink} href="/ja/clinic-request" data-growth-id="home-hero-clinic-request">クリニック開催相談（無料） →</a></p>
-            <div className="flex flex-wrap gap-x-6">
-              <a className={styles.textLink} href="#home-programmes">開催予定・参加申込 →</a>
-              <a className={styles.textLink} href="/ja/registration#payment-help">決済案内の未着・お支払いの確認 →</a>
-            </div>
+            <nav className={styles.heroLinks} aria-label="その他のご案内">
+              <a href="/ja/coaches" data-growth-id="home-hero-coaches">指導者の学び</a>
+              <a href="/ja/team-training" data-growth-id="home-hero-team-training">チーム指導・開催相談</a>
+              <a href="/ja/international">海外交流</a>
+              <a href="/ja/my-homecourt">MY HOME COURT</a>
+              <a href="/ja/partners">協賛・連携</a>
+              <a href="/ja/clinic-request" data-growth-id="home-hero-clinic-request">クリニック開催相談（無料）</a>
+              <a href="#home-programmes">開催予定・参加申込</a>
+              <a href="/ja/registration#payment-help">決済案内の未着・お支払いの確認</a>
+            </nav>
           </header>
           <SagaWinterReport locale="ja"/>
           <section className={styles.schoolSpotlight} id="rba-for-you" aria-labelledby="home-sendai-school">

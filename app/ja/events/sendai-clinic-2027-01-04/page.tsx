@@ -72,6 +72,9 @@ export default function Page(){
         <h1>止まる技術と、<br/>守備を読む判断</h1>
         <strong>世界基準で学ぶ、新年最初の2時間をどう使うか。</strong>
       </header>
+      <figure className={styles.heroPhoto}>
+        <Image src="/media/support/court-community.jpg" alt="RBAクリニックで練習する選手たち" width={1536} height={1152} />
+      </figure>
       <div className={styles.lead}>
         <b>速く走れる選手は多い。止まれる選手は、少ない。</b>
         <p>しっかり止まれるから、相手を見て選べる。ドライブで寄ってきた守備を見て、攻めるのか、パスを出すのか。止まる技術と状況判断を、学年別の練習とゲームで身につけます。</p>

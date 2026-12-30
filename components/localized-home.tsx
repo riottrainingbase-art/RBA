@@ -4,7 +4,6 @@ import { RizehopeTeamEnquiry } from "./rizehope-team-enquiry";
 import { isTaipeiClinicUpcoming, taipeiClinicCopy, taipeiClinicPath } from "./taipei-clinic-data";
 import { SendaiCommunity } from "./sendai-community";
 import { FounderProfile } from "./founder-profile";
-import { OkinawaDecemberCampCallout } from "./okinawa-december-camp-callout";
 import homeStyles from "./home-balance.module.css";
 import { RegionalSchoolCallout } from "./regional-school-callout";
 import Link from "next/link";
@@ -46,7 +45,7 @@ const copy={
   },
   "zh-tw":{
     title:["以專業與尊重培育，","讓每個孩子自由成長。"],lede:"RBA以日本仙台為基地，透過全國巡迴課程、科學化體能訓練、教練學習與國際交流，陪伴球員及家庭探索長期成長的可能。",
-    primary:"查看活動日程",secondary:"邀請RBA",proof:[["3,000+","2025年中以來累計參與人次"],["25","日本全國活動地區"],["4語言","EN・日本語・繁中・한국어"]],image:"哨聲結束後，成長仍在繼續。",
+    primary:"查看活動日程",secondary:"邀請RBA",proof:[["3,000+","2025年中以來累計參與人次"],["25","日本全國活動地區"],["5語言","EN・日本語・簡中・繁中・한국어"]],image:"哨聲結束後，成長仍在繼續。",
     clinicLabel:"國際線上教練講座 · 2026年11月25日",clinicTitle:"現代籃球中的射手培養與運用",clinicCopy:"11月25日講座已結束。錄影觀看與條件請洽RBA。",clinicDetail:"查看講座詳情",clinicApply:"錄影資訊",clinicHero:"11月25日 · TORSTEN LOIBL線上講座",clinicAchievements:[["B.PREMIER","Levanga Hokkaido 主教練"],["FIBA WABC","Level 3 Coach Instructor Status · 2026 RPL認定"],["WABC","執行委員會委員"],["3x3 世界冠軍","2019 女子U23 · Director Coach"]],
     routesLabel:"從這裡開始",routesTitle:"參加。培育。挑戰。合作。",routesCopy:"清楚區分 Development Camp 與 RBA UNITED，依目的選擇入口。",routes:[["球員與家庭","尋找目前開放的培育機會","opportunities"],["DEVELOPMENT CAMP","透過訓練、比賽與反思深化成長","camp"],["RBA UNITED","以期間限定團隊挑戰大會、遠征與交流","united"],["教練","參加Torsten Loibl線上教練講座","events/torsten-loibl-online-clinic"],["主辦單位","邀請RBA到您的城市或球隊","clinic-request"],["球隊赴日","洽詢日本訓練營及籃球交流","international/japan-experience"]],
     position:"我們的立場",positionTitle:["培育不是選拔。","也不是提早求勝。"],positionCopy:"年輕球員需要學會觀察、選擇、執行與反思。RBA以比賽為核心設計符合年齡的學習，並以負荷、恢復、睡眠、營養與長期健康作為體能訓練基礎。",readApproach:"閱讀培育理念",
@@ -56,7 +55,7 @@ const copy={
     contactLabel:"從真正的問題開始",contactTitle:["您的環境，","下一步需要什麼？"],contactCopy:"訓練營、教練學習、日本交流、體能對話與合作夥伴關係。計畫尚未完整也可以先聯絡。",contact:"聯絡RBA",whatsapp:"WhatsApp洽詢"
   },"zh-cn":{
     title:["以专业与尊重培育，","让每个孩子自由成长。"],lede:"RBA以日本仙台为基地，通过全国巡回课程、科学化体能训练、教练学习与国际交流，陪伴球员及家庭探索长期成长的可能。",
-    primary:"查看活动日程",secondary:"邀请RBA",proof:[["3,000+","2025年中以来累计参与人次"],["25","日本全国活动地区"],["4语言","EN·日本语·繁中·한국어"]],image:"哨声结束后，成长仍在继续。",
+    primary:"查看活动日程",secondary:"邀请RBA",proof:[["3,000+","2025年中以来累计参与人次"],["25","日本全国活动地区"],["5语言","EN·日本语·简中·繁中·한국어"]],image:"哨声结束后，成长仍在继续。",
     clinicLabel:"国际在线教练讲座 · 2026年11月25日",clinicTitle:"现代篮球中的射手培养与运用",clinicCopy:"11月25日讲座已结束。录像观看与条件请洽RBA。",clinicDetail:"查看讲座详情",clinicApply:"录像信息",clinicHero:"11月25日 · TORSTEN LOIBL在线讲座",clinicAchievements:[["B.PREMIER","Levanga Hokkaido 主教练"],["FIBA WABC","Level 3 Coach Instructor Status · 2026 RPL认定"],["WABC","运行委员会委员"],["3x3 世界冠军","2019 女子U23 · Director Coach"]],
     routesLabel:"从这里开始",routesTitle:"参加。培育。挑战。合作。",routesCopy:"清楚区分 Development Camp 与 RBA UNITED，依目的选择入口。",routes:[["球员与家庭","寻找目前开放的培育机会","opportunities"],["DEVELOPMENT CAMP","通过训练、比赛与反思深化成长","camp"],["RBA UNITED","以期间限定团队挑战大会、远征与交流","united"],["教练","参加Torsten Loibl在线教练讲座","events/torsten-loibl-online-clinic"],["主办单位","邀请RBA到您的城市或球队","clinic-request"],["球队赴日","咨询日本训练营及篮球交流","international/japan-experience"]],
     position:"我们的立场",positionTitle:["培育不是选拔。","也不是提早求胜。"],positionCopy:"年轻球员需要学会观察、选择、运行与反思。RBA以比赛为内核设计符合年龄的学习，并以负荷、恢复、睡眠、营养与长期健康作为体能训练基础。",readApproach:"阅读培育理念",
@@ -67,7 +66,7 @@ const copy={
   },
   ko:{
     title:["코트에서 성장하고,","아시아와 연결됩니다."],lede:"RBA는 일본 센다이를 기반으로 하는 유소년 농구 육성 기관입니다. 현대적인 선수 성장, 과학적 체력 훈련, 코치 교육과 목적 있는 국제 교류를 하나의 환경으로 연결합니다.",
-    primary:"프로그램 일정 보기",secondary:"RBA 클리닉 요청",proof:[["3,000+","2025년 중반 이후 누적 참가자"],["25","일본 전역 활동 지역"],["4개 언어","EN · 日本語 · 繁中 · 한국어"]],image:"휘슬이 멈춘 뒤에도 성장은 계속됩니다.",
+    primary:"프로그램 일정 보기",secondary:"RBA 클리닉 요청",proof:[["3,000+","2025년 중반 이후 누적 참가자"],["25","일본 전역 활동 지역"],["5개 언어","EN · 日本語 · 簡中 · 繁中 · 한국어"]],image:"휘슬이 멈춘 뒤에도 성장은 계속됩니다.",
     clinicLabel:"국제 온라인 코치 클리닉 · 2026년 11월 25일",clinicTitle:"현대 농구에서 슈터를 육성하고 활용하는 방법",clinicCopy:"11월 25일 클리닉은 종료되었습니다. 녹화 영상 이용 조건은 RBA에 문의하세요.",clinicDetail:"클리닉 상세 보기",clinicApply:"녹화 영상 안내",clinicHero:"11월 25일 · TORSTEN LOIBL 온라인 클리닉",clinicAchievements:[["B.PREMIER","Levanga Hokkaido 감독"],["FIBA WABC","Level 3 Coach Instructor Status · 2026 RPL 인정"],["WABC","집행위원회 위원"],["3x3 세계 챔피언","2019 여자 U23 · Director Coach"]],
     routesLabel:"여기에서 시작하세요",routesTitle:"참가하고. 성장하고. 도전하고. 연결합니다.",routesCopy:"Development Camp와 RBA UNITED를 구분하고 목적에 맞는 입구를 선택합니다.",routes:[["선수와 가족","현재 모집 중 성장 기회 찾기","opportunities"],["DEVELOPMENT CAMP","훈련·게임·회고를 통해 성장을 깊게 만들기","camp"],["RBA UNITED","기간 한정 팀으로 대회·원정·교류에 도전하기","united"],["코치","Torsten Loibl 온라인 클리닉에서 배우기","events/torsten-loibl-online-clinic"],["주최자와 단체","지역 또는 팀에 RBA 초대하기","clinic-request"],["일본 방문","팀 일본 방문 및 농구 교류 상담","international/japan-experience"]],
     position:"우리의 관점",positionTitle:["성장은 선발이 아닙니다.","일찍 이기는 것도 아닙니다."],positionCopy:"어린 선수에게는 보고, 선택하고, 실행하고, 돌아보는 환경이 필요합니다. RBA는 게임 중심의 연령별 학습과 부하·회복·수면·영양·장기적 건강에 기반한 S&C를 설계합니다.",readApproach:"육성 철학 읽기",
@@ -96,7 +95,6 @@ export function LocalizedHome({locale}:{locale:Locale}){
     <section className="hero-grid"><div className="hero-copy"><p className="eyebrow">RIOT BASKETBALL ACADEMY · JAPAN</p><h1><span>{c.title[0]}</span><span>{c.title[1]}</span></h1><p className="hero-lede">{c.lede}</p><PlatformQuickFinder locale={locale}/>{locale==="ja"&&<a className="hero-clinic-alert" href={localePath(locale,"events/torsten-loibl-online-clinic")}><span>開催済み</span><strong>{c.clinicHero}</strong><ArrowRight size={18}/></a>}<div className="hero-actions"><a className="button button-light" href={localePath(locale,"opportunities")}>{c.primary}<ArrowRight size={17}/></a><a className="button button-member" href={localePath(locale,"my-homecourt")}><House size={17}/>{locale==="ja"?"MY HOME COURTを見る":hc.open}<ArrowRight size={17}/></a></div><div className="hero-proof">{c.proof.map(([n,l])=><div key={n}><strong>{n}</strong><span>{l}</span></div>)}</div></div><div className="hero-image" role="img" aria-label={c.image}><div className="image-note">{c.image}</div><MoveDown className="scroll-mark" size={19}/></div></section>
     {locale==="zh-tw"&&<section className="section-pad"><p className="section-index">2027 DEVELOPMENT ROADMAP</p><h2>日本國內與國際交流年度計畫</h2><p>查看各地活動、候選日期及報名狀態。未確定的活動不代表已開放報名。</p><p><a className="button button-dark" href="/zh-tw/schedule#annual-plan-2027">年度計畫・繁體中文 <ArrowRight size={17}/></a></p><p><a className="text-link" href="/zh-tw/schedule#simplified-chinese-plan" lang="zh-Hans">简体中文年度计划 <ArrowRight size={17}/></a></p></section>}
     <SendaiCommunity locale={locale} />
-    <OkinawaDecemberCampCallout locale={locale} />
     {locale === "zh-tw" && isTaipeiClinicUpcoming() &&
       <section className="calendar-notice section-pad" aria-labelledby="home-taipei-clinic">
         <div><p className="section-index inverse">RBA × SPARTANS Academy · {taipeiClinicCopy[locale].dates}</p>
@@ -152,7 +150,7 @@ export function LocalizedHome({locale}:{locale:Locale}){
 
     <section className="rba-standards section-pad"><div className="section-head"><div><p className="section-index">{c.workLabel}</p><h2>{c.workTitle}</h2></div></div><div className="standards-grid">{c.work.map(([n,t,b])=><article key={n}><span>{n}</span><h3>{t}</h3><p>{b}</p></article>)}</div></section>
 
-    <section className="asia-desk-home section-pad"><div><p className="section-index inverse">{c.asiaLabel}</p><h2>{c.asiaTitle[0]}<br/>{c.asiaTitle[1]}</h2></div><div><p>{c.asiaCopy}</p><div className="desk-languages"><span>ENGLISH</span><span>日本語</span><span>繁體中文</span><span>한국어</span></div><a className="button button-light" href={localePath(locale,"asia")}>{c.asiaCta}<ArrowRight size={17}/></a></div></section>
+    <section className="asia-desk-home section-pad"><div><p className="section-index inverse">{c.asiaLabel}</p><h2>{c.asiaTitle[0]}<br/>{c.asiaTitle[1]}</h2></div><div><p>{c.asiaCopy}</p><div className="desk-languages"><span>ENGLISH</span><span>日本語</span><span>简体中文</span><span>繁體中文</span><span>한국어</span></div><a className="button button-light" href={localePath(locale,"asia")}>{c.asiaCta}<ArrowRight size={17}/></a></div></section>
 
     <section className="field-footprint section-pad"><div><p className="section-index inverse">{c.recordLabel}</p><h2>{c.recordTitle}</h2><p>{c.recordCopy}</p>{locale==="ja"?<><a className="text-link light-link" href="/ja/regions">全国の活動拠点を見る<ArrowRight size={16}/></a><a className="text-link light-link" href="/ja/saga">RBA佐賀を見る<ArrowRight size={16}/></a></>:null}<a className="text-link light-link" href={localePath(locale,"about")}>{c.about}<ArrowRight size={16}/></a></div><div className="footprint-numbers"><div><strong>{locale==="ja"?"3,000+":"3,000+"}</strong><span>{ui(locale,"players")}</span></div><div><strong>25</strong><span>{({en:"ACTIVITY LOCATIONS",ja:"国内25地域で活動","zh-tw":"日本全國活動地區","zh-cn":"日本全国活动地区",ko:"일본 전역 활동 지역"})[locale]}</span></div><div><strong>JP × ASIA</strong><span>{ui(locale,"nextField")}</span></div></div></section>
 

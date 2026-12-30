@@ -88,3 +88,8 @@
 .flowCta:hover{filter:brightness(1.07)}
 @media(max-width:980px){.flowList{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.flowList{grid-template-columns:1fr}.flowCta{width:100%;justify-content:center}}
+
+/* Visit hero photo: real RBA clinic photo, capped at 560 CSS px wide
+   (source is 1536px wide, so effective resolution stays well above 250ppi). */
+.heroPhoto{margin:4px 0 0;max-width:560px;position:relative;z-index:1}
+.heroPhoto img{display:block;width:100%;height:auto}

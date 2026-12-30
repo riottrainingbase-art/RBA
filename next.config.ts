@@ -20,6 +20,16 @@ const nextConfig: NextConfig = {
         destination: "/ja/my-homecourt?payment=complete",
         permanent: false,
       },
+      {
+        source: "/en",
+        destination: "/",
+        permanent: true,
+      },
+      {
+        source: "/en/:path*",
+        destination: "/:path*",
+        permanent: true,
+      },
     ];
   },
 };

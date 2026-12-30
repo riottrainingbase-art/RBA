@@ -21,3 +21,5 @@
 
 .card:first-child{border-color:#ff721f}.card:first-child a{background:#ff721f;color:#101114}
 .wait{background:white;padding:18px;border-left:4px solid #17191d}.wait h3{font-weight:900;font-size:20px}.wait a{display:inline-block;text-decoration:underline;font-weight:700;padding:10px 0}
+.heroPhoto{margin:0}
+.heroPhoto img{width:100%;height:clamp(240px,38vw,440px);object-fit:cover;object-position:center 40%;display:block}

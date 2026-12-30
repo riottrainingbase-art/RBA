@@ -63,6 +63,10 @@ export default function Page(){
         <h1>現代バスケットボールの<br/>ファンダメンタル</h1>
         <strong>技術を、ゲームで使える力へ。</strong>
       </header>
+      <figure style={{margin:"22px 0 0"}}>
+        <Image src="/images/journal/saga-winter-2026/IMG_7010.webp" alt="過去のクリニックでの集合写真" width={900} height={1200} style={{width:"100%",maxWidth:345,height:"auto",display:"block"}}/>
+        <figcaption style={{fontSize:12,marginTop:8}}>過去のクリニックの様子</figcaption>
+      </figure>
       <div className={styles.lead}>
         <b>味方がドライブした。あなたなら、どこへ動く？</b>
         <p>ゴールへ向かう味方のために、攻めるスペースを空ける。自分を守る相手がボールに寄ったら、パスが通る位置へ動く。ボールを持つ側と受ける側の両方を経験しながら、守備の動きに合わせて次のプレーを選びます。</p>
@@ -93,7 +97,7 @@ export default function Page(){
       <section className={styles.info}>
         <h2>保護者の方へ</h2>
         <p>体育館には暖房がありません。休憩中の上着、着替え、室内シューズ、飲み物をお持ちください。写真・動画の公開に関する同意は別途任意です。</p>
-        <p>今回、参加者都合の個別取消料は設定していません。主催者都合や不可抗力による開催前の全中止は全額、開始後の一部中止は未提供分を返金します。</p>
+        <p>参加者都合のキャンセルは、開催日の8日以上前は全額返金、7〜4日前は50%返金、3日前〜当日は原則として返金いたしません。主催者都合や不可抗力による開催前の全中止は全額、開始後の一部中止は未提供分を返金します。</p>
         <nav aria-label="お申し込み前に"><a href="/ja/policies">参加規約・安全</a>　<a href="/ja/cancellation">キャンセル・返金</a>　<a href="/ja/privacy">個人情報の取扱い</a>　<a href="/ja/legal">特定商取引法に基づく表記</a></nav>
         <p>お問い合わせ　<a href="mailto:riot.training.base@gmail.com">riot.training.base@gmail.com</a></p>
         <strong>育成に、品格を。可能性に、自由を。</strong><br/>MORE THAN BASKETBALL.
