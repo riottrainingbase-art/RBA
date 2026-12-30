@@ -24,6 +24,11 @@ export const registrationTranslations={
     ["仙台新春S&C籃球訓練營","1月2、3日｜RTB（仙台）。U12／U15，每場15人。此為日本國內活動，費用與報名請參閱日文頁面。"],
     ["센다이 신춘 S&C 클리닉","1월 2·3일 | RTB(센다이). U12/U15, 회차당 15명. 일본 국내 행사로, 요금과 신청은 일본어 페이지에서 확인하세요."]
   ],
+  "sendai-jan4-2027": [
+    ["Sendai basketball clinic (4 January)","4 January | Primary and junior high school players, eligibility by session; 15 places per session. Check the official Japanese page for fees and registration."],
+    ["仙台籃球訓練課程（1月4日）","1月4日｜國小及國中學生，依場次確認資格；每場15人。費用與報名請參閱日文官方頁面。"],
+    ["센다이 농구 클리닉 (1월 4일)","1월 4일｜초·중학생, 회차별 참가 자격 및 정원 15명. 요금과 신청은 일본어 공식 페이지에서 확인하세요."]
+  ],
   "sendai-2days-2027": [
     ["Sendai Winter 2DAYS clinic","30–31 January | Sendai city (venue being arranged). U12/U15, 30 players per session. Free interest registration. Registration in Japanese."],
     ["仙台冬季2DAYS籃球訓練營","1月30、31日｜仙台市內（場地安排中）。U12／U15，每場30人。免費參加意願登記。日文報名頁。"],
@@ -379,6 +384,7 @@ export const malayRegistrationTranslations={
   ],
   "miyako-jan23": ["Klinik bola keranjang Miyako, Iwate","23 Januari | Tahun 5 hingga Tingkatan 3. 25 pemain setiap sesi. Acara domestik Jepun; yuran dan pendaftaran ditunjukkan pada halaman bahasa Jepun."],
   "shinshun-sc-2027": ["Klinik S&C Tahun Baru Sendai","2–3 Januari | RTB, Sendai. U12/U15, 15 pemain setiap sesi. Acara domestik Jepun; yuran dan pendaftaran ditunjukkan pada halaman bahasa Jepun."],
+  "sendai-jan4-2027": ["Klinik bola keranjang Sendai (4 Januari)","4 Januari | Murid sekolah rendah dan menengah rendah, mengikut syarat sesi; 15 peserta setiap sesi. Semak yuran dan pendaftaran pada halaman rasmi bahasa Jepun."],
   "sendai-2days-2027": ["Klinik 2DAYS Musim Sejuk Sendai","30–31 Januari | Bandar Sendai (venue sedang disusun). U12/U15, 30 pemain setiap sesi. Pendaftaran minat percuma. Pendaftaran dalam bahasa Jepun."],
   "nago": [
     "Klinik pembangunan Nago, Okinawa",

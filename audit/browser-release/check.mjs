@@ -17,10 +17,11 @@ const routes = [
   "/ja/rtb","/ja/rtb/sendai","/ja/rtb/pricing","/ja/rtb/reserve","/ja/rtb/membership","/ja/rtb/payment","/ja/rtb/account","/ja/rtb/staff-console","/ja/rtb/privacy",
   "/backbone","/backbone/chiba","/ja/clinic-request","/ja/d-hub","/ja/d-hub/coaches","/d-hub","/ja/united","/ja/store","/ja/payments",
   "/ja/my-homecourt/fukuoka-u13-2027","/ja/events/aichi-clinic-2027",
-  "/ja/events/kagoshima-clinic-2026-11-29","/international/rizehope-japan-2027","/ja/saga","/ja/international/rizehope-japan-2027"
+  "/ja/events/kagoshima-clinic-2026-11-29","/international/rizehope-japan-2027","/ja/saga","/ja/international/rizehope-japan-2027",
+  "/ja/events/sendai-clinic-2027-01-04"
 ];
 const focusedRoutes=["/backbone","/backbone/chiba","/ja/rtb","/ja/rtb/sendai","/ja/rtb/pricing","/ja/rtb/reserve","/ja/rtb/membership","/ja/rtb/payment","/ja/rtb/account","/ja/rtb/staff-console","/ja","/ja/international","/ja/international/japan-experience","/ja/schedule","/ja/opportunities","/ja/d-hub","/ja/d-hub/coaches","/d-hub","/ja/saga","/ja/international/rizehope-japan-2027"];
-focusedRoutes.push(...newLanguageRoutes,...leagueRoutes,...malayRoutes,"/","/schedule","/payments","/services","/saga");
+focusedRoutes.push(...newLanguageRoutes,...leagueRoutes,...malayRoutes,"/","/schedule","/payments","/services","/saga","/ja/events/sendai-clinic-2027-01-04");
 const screenshotDir=process.env.RBA_VISUAL_PREVIEW_DIR;
 if(screenshotDir)await mkdir(screenshotDir,{recursive:true});
 const browser = await chromium.launch({headless:true});
@@ -40,6 +41,7 @@ try{
       const errors=[];
       page.on("pageerror", error=>errors.push(error.message.slice(0,300)));
       try{
+        const navigationStartedAt=Date.now();
         const response=await page.goto(new URL(path,base).href,{waitUntil:"domcontentloaded",timeout:45000});
         await page.evaluate(()=>document.fonts.ready);
         let pickerPassed=true;
@@ -79,7 +81,7 @@ try{
           const pathways=document.querySelector('[aria-labelledby="international-intents"]');
           const visit=document.querySelector('[aria-labelledby="japan-experience-hub"]');
           const calendar=document.querySelector('[aria-label="開催日順のイベント一覧"]');
-          const publicCalendar=location.pathname==="/ja/schedule"?{monthLinks:document.querySelectorAll('nav[aria-label="月別開催日程"] a').length,fukuoka:!!document.querySelector('#event-fukuoka-dec27-2026'),janHold:!!document.querySelector('#event-jan16-17-clinic-hold'),korea:!!document.querySelector('#event-korea-iyibs-2027'),koreaLinks:document.querySelectorAll('#event-korea-iyibs-2027 a').length,annualBoards:document.querySelectorAll('#annual-domestic-2027,#annual-global-2027').length,annualDiagrams:document.querySelectorAll('#annual-plan-2027 svg[role="img"][aria-label]').length,annualCancelled:document.querySelector('#annual-global-2027')?.textContent.includes("韓国・仁川 IYIBS 2027：RBAは不参加")??false,annualLegends:document.querySelectorAll('#annual-plan-2027 [aria-label="開催状況の凡例"]').length,annualUnsafeLinks:document.querySelectorAll('#annual-plan-2027 a[href*="stripe.com"],#annual-plan-2027 a[href*="jotform.com"],#annual-plan-2027 form').length,annualBrokenAnchors:[...document.querySelectorAll('#annual-plan-2027 a[href^="#"]')].filter(a=>!document.getElementById(a.getAttribute("href").slice(1))).length,annualShortTargets:[...document.querySelectorAll('#annual-plan-2027 a')].filter(a=>a.getBoundingClientRect().height<44).length,overseasOutlook:document.querySelectorAll('[aria-label="海外チーム受入の調整状況"] article').length,janHoldLinks:document.querySelectorAll('#event-jan16-17-clinic-hold a').length,fukuokaLinks:document.querySelectorAll('#event-fukuoka-dec27-2026 a').length,jan16:!!document.querySelector('a[aria-label^="2027-01-16 "][href="#event-jan16-17-clinic-hold"]'),jan17:!!document.querySelector('a[aria-label^="2027-01-17 "][href="#event-jan16-17-clinic-hold"]')}:null;
+          const publicCalendar=location.pathname==="/ja/schedule"?{monthLinks:document.querySelectorAll('nav[aria-label="月別開催日程"] a').length,monthTargets:[...document.querySelectorAll('nav[aria-label="月別開催日程"] a')].map(a=>a.getAttribute("href")),monthSections:[...document.querySelectorAll('section[id^="month-"]')].map(s=>"#"+s.id),fukuoka:!!document.querySelector('#event-fukuoka-dec27-2026'),janHold:!!document.querySelector('#event-jan16-17-clinic-hold'),korea:!!document.querySelector('#event-korea-iyibs-2027'),koreaLinks:document.querySelectorAll('#event-korea-iyibs-2027 a').length,annualBoards:document.querySelectorAll('#annual-domestic-2027,#annual-global-2027').length,annualDiagrams:document.querySelectorAll('#annual-plan-2027 svg[role="img"][aria-label]').length,annualCancelled:document.querySelector('#annual-global-2027')?.textContent.includes("韓国・仁川 IYIBS 2027：RBAは不参加")??false,annualLegends:document.querySelectorAll('#annual-plan-2027 [aria-label="開催状況の凡例"]').length,annualUnsafeLinks:document.querySelectorAll('#annual-plan-2027 a[href*="stripe.com"],#annual-plan-2027 a[href*="jotform.com"],#annual-plan-2027 form').length,annualBrokenAnchors:[...document.querySelectorAll('#annual-plan-2027 a[href^="#"]')].filter(a=>!document.getElementById(a.getAttribute("href").slice(1))).length,annualShortTargets:[...document.querySelectorAll('#annual-plan-2027 a')].filter(a=>a.getBoundingClientRect().height<44).length,overseasOutlook:document.querySelectorAll('[aria-label="海外チーム受入の調整状況"] article').length,janHoldLinks:document.querySelectorAll('#event-jan16-17-clinic-hold a').length,fukuokaLinks:document.querySelectorAll('#event-fukuoka-dec27-2026 a').length,jan16:!!document.querySelector('a[aria-label^="2027-01-16 "][href="#event-jan16-17-clinic-hold"]'),jan17:!!document.querySelector('a[aria-label^="2027-01-17 "][href="#event-jan16-17-clinic-hold"]')}:null;
           const englishAnnual=location.pathname==="/schedule"?{boards:document.querySelectorAll('#annual-domestic-2027,#annual-global-2027').length,diagrams:document.querySelectorAll('#annual-plan-2027 svg[role="img"][aria-label]').length,legends:document.querySelectorAll('#annual-plan-2027 [aria-label="Programme status legend"]').length,cancelled:document.querySelector('[data-cancelled-programme="korea-iyibs-2027"]')?.textContent.includes("RBA will not participate")??false,activeKorea:!!document.querySelector('#official-programmes #korea-iyibs-2027'),unsafe:document.querySelectorAll('#annual-plan-2027 a[href*="stripe.com"],#annual-plan-2027 a[href*="jotform.com"],#annual-plan-2027 form').length,brokenAnchors:[...document.querySelectorAll('#annual-plan-2027 a[href^="#"]')].filter(a=>!document.getElementById(a.getAttribute("href").slice(1))).length,shortTargets:[...document.querySelectorAll('#annual-plan-2027 a')].filter(a=>a.getBoundingClientRect().height<44).length,languageLeaks:/[\u3040-\u30ff\u3400-\u9fff]/u.test(document.querySelector('#annual-plan-2027')?.textContent??"")}:null;
           const chineseAnnual=location.pathname==="/zh-tw/schedule"?{boards:document.querySelectorAll('#zh-hant-domestic,#zh-hant-global,#zh-hans-domestic,#zh-hans-global').length,diagrams:document.querySelectorAll('#annual-plan-2027 svg[role="img"][aria-label]').length,traditional:!!document.querySelector('#annual-plan-2027 [lang="zh-Hant"]'),simplified:!!document.querySelector('#annual-plan-2027 [lang="zh-Hans"]'),cancelled:document.querySelector('#zh-hant-global')?.textContent.includes("RBA確定不參賽")&&document.querySelector('#zh-hans-global')?.textContent.includes("RBA确定不参赛"),unsafe:document.querySelectorAll('#annual-plan-2027 a[href*="stripe.com"],#annual-plan-2027 a[href*="jotform.com"],#annual-plan-2027 form').length,brokenAnchors:[...document.querySelectorAll('#annual-plan-2027 a[href^="#"]')].filter(a=>!document.getElementById(a.getAttribute("href").slice(1))).length,shortTargets:[...document.querySelectorAll('#annual-plan-2027 a')].filter(a=>a.getClientRects().length&&a.getBoundingClientRect().height<44).length}:null;
           const eventRoot=document.querySelector(location.pathname==="/ja/saga"?"#next":location.pathname==="/ja/international/rizehope-japan-2027"?"#choose":".event-registration-none");
@@ -123,12 +125,42 @@ try{
         if(errors.length)issues.push("client runtime error");
         if(path.startsWith("/ja/rtb")&&summary.eventPayments!==0)issues.push("RTB checkout exposed in anonymous offline audit");
         if(path==="/ja"&&await page.locator('nav[data-home-entry="primary"] a').first().getAttribute("href")!=="/ja/registration#pay-entry")issues.push("homepage checkout shortcut missing");
+        if(path==="/ja/events/sendai-clinic-2027-01-04"){
+          // Local render only. Do not visit Stripe or create Checkout Sessions.
+          const prefix="https://buy.stripe.com/";
+          const offers=[
+            ["10:00","bJeaEZ7ef4fi0Il1NZ7ER0o","6oUeVfcyzh248aN0JV7ER0s"],
+            ["10:00","28EcN7dCD7ru4YBdwH7ER0l","aFa8wRdCDdPS76Jboz7ER0p"],
+            ["12:30","4gM00lgOP4fi1Mp3W77ER0m","3cI8wR0PRcLO8aN2S37ER0q"],
+            ["15:00","14A3cxaqrh242Qt2S37ER0n","5kQdRbcyz3be1Mpakv7ER0r"]
+          ];
+          const expected=t=>offers.flatMap(([time,normal,early])=>
+            t<Date.parse(`2027-01-04T${time}:00+09:00`)?
+              (t<Date.parse("2027-01-01T00:00:00+09:00")?[prefix+normal,prefix+early]:[prefix+normal]):[]).sort();
+          const entry=page.locator("#entry");
+          const actual=(await entry.locator('a[href*="stripe.com"]').evaluateAll(es=>es.map(e=>e.getAttribute("href")))).sort();
+          // Accept either complete boundary state if navigation crosses the deadline.
+          const observedAt=Date.now();
+          const equal=arr=>JSON.stringify(arr)===JSON.stringify(actual);
+          if(await entry.count()!==1||(!equal(expected(navigationStartedAt))&&!equal(expected(observedAt)))){
+            issues.push("Sendai checkout URL set or JST cutoff regression");
+          }
+          if(await entry.locator("form").count())issues.push("Sendai unexpected separate checkout form");
+          if(!(await entry.innerText()).includes("各部15名"))issues.push("Sendai shared capacity disclosure missing");
+        }
         if(/^\/(?:ja\/|zh-tw\/|ko\/|ms\/)?registration$/.test(path)){
           const quick=page.locator("#pay-entry");
           if(await quick.count()!==1)issues.push("payment-first directory missing");
           const cards=await quick.locator("article[data-programme-id]").evaluateAll(es=>es.map(e=>({id:e.getAttribute("data-programme-id"),kind:e.getAttribute("data-payment-kind"),href:e.querySelector("a")?.getAttribute("href"),height:e.querySelector("a")?.getBoundingClientRect().height??0})));
           if(new Set(cards.map(c=>c.id)).size!==cards.length||cards.some(c=>!c.href?.startsWith("/ja/")||c.height<48))issues.push("payment-first route or touch-target regression");
-          if(cards.some(c=>c.kind==="integrated"&&!["nago","shizugawa","miyako-jan23"].includes(c.id)))issues.push("unapproved integrated payment route");
+          if(cards.some(c=>c.kind==="integrated"&&!["nago","shizugawa","miyako-jan23","shinshun-sc-2027","sendai-jan4-2027"].includes(c.id)))issues.push("unapproved integrated payment route");
+          if(cards.some(c=>c.id==="shinshun-sc-2027"&&(c.kind!=="integrated"||c.href!=="/ja/events/shinshun-sc-clinic-2027#entry")))issues.push("incorrect Shinshun S&C registration handoff");
+          if(cards.some(c=>c.id==="sendai-jan4-2027"&&(c.kind!=="integrated"||c.href!=="/ja/events/sendai-clinic-2027-01-04#entry")))issues.push("incorrect Sendai January 4 registration handoff");
+          if(path==="/ja/registration"){
+            const end=Date.parse("2027-01-04T15:00:00+09:00");
+            const count=cards.filter(c=>c.id==="sendai-jan4-2027").length;
+            if(count!==Number(navigationStartedAt<end)&&count!==Number(Date.now()<end))issues.push("Sendai January 4 directory visibility regression");
+          }
           if(cards.some(c=>c.id==="miyako-jan23"&&(c.kind!=="integrated"||c.href!=="/ja/events/miyako-clinic-2027#entry")))issues.push("incorrect Miyako registration handoff");
           if(cards.some(c=>c.id==="shizugawa"&&c.href!=="/ja/events/shizugawa-united-2027/payment?programme=shizugawa"))issues.push("incorrect Shizugawa payment handoff");
           if(await page.locator('#pay-entry a[href*="stripe.com"],#pay-entry form').count())issues.push("payment directory bypasses guarded official destinations");
@@ -137,7 +169,18 @@ try{
         if(/^(?:\/(?:ja|zh-tw|ko))?\/international$/.test(path)&&(summary.pathwayCount!==5||!summary.pathwaysBeforeVisit||summary.pathwaySizes.some(h=>h<48)))issues.push("international pathway order or touch target regression");
         if(path==="/ja/saga"&&(summary.h1!==1||!summary.eventRoot||!pickerPassed||summary.eventPayments!==0||summary.eventPaymentSizes.some(h=>h<44)||!summary.eventEntryBeforeHistory||!summary.eventHistoryClosed))issues.push("Saga event-first registration layout or touch target regression");
         if(path==="/ja/international/rizehope-japan-2027"&&(summary.h1!==1||!summary.eventRoot||summary.eventPayments!==0||summary.eventPaymentSizes.some(h=>h<44)||summary.eventChoiceCount!==3||summary.eventChoiceSizes.some(h=>h<44)))issues.push("RIZEHOPE audience navigation or payment touch target regression");
-        if(path==="/ja/schedule"&&(!summary.publicCalendar||summary.publicCalendar.monthLinks<5||!summary.publicCalendar.fukuoka||!summary.publicCalendar.janHold||summary.publicCalendar.janHoldLinks||summary.publicCalendar.fukuokaLinks||!summary.publicCalendar.jan16||!summary.publicCalendar.jan17||summary.publicCalendar.korea||summary.publicCalendar.koreaLinks||summary.publicCalendar.overseasOutlook!==2))issues.push("Public calendar dates, month navigation or tentative payment safety regression");
+        if(path==="/ja/schedule"){
+          const calendar=summary.publicCalendar;
+          const pastFukuoka=t=>t>=Date.parse("2026-12-28T00:00:00+09:00");
+          const fukuokaVisible=calendar&&(calendar.fukuoka===!pastFukuoka(navigationStartedAt)||calendar.fukuoka===!pastFukuoka(Date.now()));
+          const validMonths=calendar&&calendar.monthLinks===calendar.monthSections.length&&new Set(calendar.monthTargets).size===calendar.monthTargets.length&&calendar.monthTargets.every(h=>calendar.monthSections.includes(h));
+          const janHoldPast=Date.now()>=Date.parse("2027-01-18T00:00:00+09:00");
+          const januaryWindow=Date.now()<Date.parse("2027-02-01T00:00:00+09:00");
+          const februaryWindow=Date.now()<Date.parse("2027-03-01T00:00:00+09:00");
+          const aprilWindow=Date.now()<Date.parse("2027-05-01T00:00:00+09:00");
+          const requiredMonths=[...(januaryWindow?["#month-2027-01"]:[]),...(februaryWindow?["#month-2027-02"]:[]),...(Date.now()<Date.parse("2027-04-01T00:00:00+09:00")?["#month-2027-03"]:[]),...(aprilWindow?["#month-2027-04"]:[])];
+          if(!calendar||!validMonths||!requiredMonths.every(m=>calendar.monthTargets.includes(m))||!fukuokaVisible||(!janHoldPast&&(!calendar.janHold||!calendar.jan16||!calendar.jan17))||calendar.janHoldLinks||calendar.fukuokaLinks||calendar.korea||calendar.koreaLinks||(januaryWindow&&calendar.overseasOutlook!==2))issues.push("Public calendar dates, month navigation or tentative payment safety regression");
+        }
         if(path==="/ja/schedule"&&(!summary.publicCalendar||summary.publicCalendar.annualBoards!==2||summary.publicCalendar.annualDiagrams!==2||!summary.publicCalendar.annualCancelled||summary.publicCalendar.annualLegends!==2||summary.publicCalendar.annualUnsafeLinks||summary.publicCalendar.annualBrokenAnchors||summary.publicCalendar.annualShortTargets))issues.push("Annual roadmap cancellation, diagram, legend, anchor or touch-target regression");
         if(path==="/schedule"&&(!summary.englishAnnual||summary.englishAnnual.boards!==2||summary.englishAnnual.diagrams!==2||summary.englishAnnual.legends!==2||!summary.englishAnnual.cancelled||summary.englishAnnual.activeKorea||summary.englishAnnual.unsafe||summary.englishAnnual.brokenAnchors||summary.englishAnnual.shortTargets||summary.englishAnnual.languageLeaks))issues.push("English annual roadmap language, cancellation, diagram, anchor or payment-safety regression");
         if(path==="/zh-tw/schedule"&&(!summary.chineseAnnual||summary.chineseAnnual.boards!==4||summary.chineseAnnual.diagrams!==4||!summary.chineseAnnual.traditional||!summary.chineseAnnual.simplified||!summary.chineseAnnual.cancelled||summary.chineseAnnual.unsafe||summary.chineseAnnual.brokenAnchors||summary.chineseAnnual.shortTargets))issues.push("Chinese annual roadmap script, cancellation, diagram, anchor or payment-safety regression");
