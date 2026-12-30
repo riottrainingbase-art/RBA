@@ -6,10 +6,12 @@ import styles from "./performance.module.css";
 import { rtbStaff } from "./staff";
 import {rtbGroups,rtbOffers,rtbOfferPrice} from "./offers";
 import {rtbMonthlyPlans,rtbFormatYen} from "./catalog";
+import { FirstVisitGuide } from "./first-visit";
+import { sendaiDay } from "./sendai/campaign";
 
 export const metadata: Metadata = {
-  title: { absolute: "RTB BASKETBALL PERFORMANCE｜バスケットボールのためのS&C｜仙台・全国" },
-  description: "RIOT TRAINING BASEのバスケットボール専門S&C。育成年代の筋力、加速・減速、ジャンプ、競技日程に合わせた身体能力開発。仙台・全国オンライン・チーム向け相談。",
+  title: { absolute: "仙台のバスケ・ジュニア向けトレーニング｜RTB・パーソナルトレーニング" },
+  description: "仙台市若林区のRTB。小学3年生〜中学3年生のバスケ選手向け体験3,300円、無料相談・施設見学15分。筋力、スピード、ジャンプ、着地を成長に合わせて指導。競技者の個別評価・チーム指導も相談できます。",
   alternates: { canonical: "https://riotbasketballacademy.com/ja/rtb" },
   openGraph: { title: "RTB｜BUILT FOR THE GAME.", description: "身体能力の成長を、偶然にしない。", url: "https://riotbasketballacademy.com/ja/rtb", type: "website" }
 };
@@ -38,6 +40,8 @@ const evidence = [
   {title:"傷害リスクを低減する取り組み",text:"筋力、バランス、着地、減速を含む多要素の神経筋トレーニングを検討します。研究の質・対象・実施条件には差があり、特定の傷害が起きないことを保証するものではありません。",reference:"Neuromuscular warmups in basketball · systematic review (2021)",href:"https://pubmed.ncbi.nlm.nih.gov/34529179/"}
 ] as const;
 const faq = [
+  ["トレーニングが初めてでも大丈夫ですか？","はい。運動経験や目標を確認し、できる動きから段階的に進めます。迷った場合は無料相談・施設見学（約15分）からご相談ください。"],
+  ["無料相談と体験は何が違いますか？","無料相談は目的の相談と施設見学のみです。小3〜中3向けの体験は約60分3,300円（税込）で、基本動作や身体能力のトレーニングを体験します。希望登録だけで料金はかかりません。"],
   ["今のチームを辞める必要はありますか？","ありません。所属チームの活動を続けながら身体能力開発を相談できます。RBAの会員登録や大会参加も必須ではありません。"],
   ["自宅でもできますか？","利用できる設備や経験を確認し、安全に実施できる内容と提供方法を相談します。高負荷の運動には適切な設備と監督が必要です。"],
   ["女子選手も対象ですか？","男女とも対象です。筋力、着地、減速などを含む神経筋トレーニングを個別の状況に応じて検討します。傷害を完全に防ぐことや治療効果は保証しません。"],
@@ -57,24 +61,28 @@ export default function RTBPage() {
     <a className={styles.skip} href="#rtb-content">本文へ移動</a>
     <header className={styles.header}>
       <a className={styles.wordmark} href="/ja/rtb" aria-label="RIOT TRAINING BASE ホーム"><Image src="/rtb-journal/official-logo-dark.svg" alt="RIOT TRAINING BASE" width={119} height={50} unoptimized /></a>
-      <nav aria-label="RTB ナビゲーション"><a href="#concept">コンセプト</a><a href="#services">トレーニング</a><a href="#evidence">指導根拠</a><Link href="/ja/rtb/journal">コラム集</Link><a href="#trainer">トレーナー</a><Link href="/ja/rtb/pricing">料金</Link><Link href="/ja/rtb/reserve">予約・申込</Link><a href="#faq">Q&A</a><Link href="/ja">RBA ↗</Link></nav>
+      <nav aria-label="RTB ナビゲーション"><a href="#first-visit">初めての方</a><a href="#concept">コンセプト</a><a href="#services">トレーニング</a><a href="#evidence">指導根拠</a><Link href="/ja/rtb/journal">コラム集</Link><a href="#trainer">トレーナー</a><Link href="/ja/rtb/pricing">料金</Link><Link href="/ja/rtb/reserve">予約・申込</Link><a href="#faq">Q&A</a><Link href="/ja">RBA ↗</Link></nav>
       <Link className={styles.headerCta} href="/ja/rtb/reserve" data-growth-id="rtb-header-enquiry">予約・申込 ↗</Link>
     </header>
     <main id="rtb-content" className={styles.main}>
       <section className={styles.hero}>
         <div className={styles.heroCopy}>
-          <p className={styles.eyebrow}>SENDAI / JAPAN · STRENGTH &amp; CONDITIONING</p>
-          <h1>BUILT FOR<br/>THE GAME<span>.</span></h1>
-          <h2>バスケットボールのための、<br/>身体能力開発。</h2>
-          <p>より速く動く。より強く踏み込む。適切に減速する。<br className={styles.desktopBreak}/>競技の中で自分の能力を発揮するために、身体を段階的に鍛える。</p>
-          <div className={styles.actions}><Link className={styles.light} href="/ja/rtb/sendai?src=rba" data-growth-id="rtb-sendai-hero">仙台のバスケ選手向け体験 ↗</Link><Link className={styles.outline} href="/ja/rtb/reserve">その他の予約・申込 ↗</Link></div>
+          <p className={styles.eyebrow}>仙台市若林区 / RIOT TRAINING BASE</p>
+          <h1 className={styles.jpHeroTitle}>バスケのための、<br/>身体づくりを仙台で。</h1>
+          <p className={styles.heroTagline}>BUILT FOR THE GAME.</p>
+          <p>速く走る、止まる、高く跳ぶ、安定して着地する。RTBは、バスケットボールの動きを支える筋力・身体能力を鍛える専門トレーニング施設です。</p>
+          <p>小学生・中学生から競技者まで。今のチームに所属したまま利用できます。トレーニングが初めての方にも、目的に合う入口をご案内します。</p>
+          <div className={styles.entryFacts}><span><strong>{sendaiDay.amount.toLocaleString("ja-JP")}円</strong> 小3〜中3・体験約{sendaiDay.durationMinutes}分（税込）</span><span><strong>無料</strong> 相談・見学 約15分（運動なし）</span></div>
+          <div className={styles.actions}><Link className={styles.light} href="/ja/rtb/sendai?src=rba" data-growth-id="rtb-sendai-hero">小3〜中3の体験を見る ↗</Link><Link className={styles.outline} href="/ja/rtb/reserve#intro">無料相談・見学 ↗</Link><Link className={styles.outline} href="#first-visit">自分に合うサービスを選ぶ</Link></div>
+          <p className={styles.heroNote}>体験日時は調整中。参加希望登録は無料で、登録時のお支払いはありません。</p>
         </div>
         <div className={styles.heroPanel} aria-hidden="true"><span>RTB / PERFORMANCE</span><div className={styles.court}><i/><b/><em/></div><strong>STRENGTH<br/>SPEED<br/>POWER</strong><span>DEVELOPMENT IS A PROCESS.</span></div>
       </section>
+      <FirstVisitGuide />
       <section className={styles.manifesto} id="concept">
         <p className={styles.eyebrow}>OUR PURPOSE</p>
         <h2>身体能力の成長を、<br/>偶然にしない。</h2>
-        <p>競技に必要な能力を理解し、選手の現在地から計画を立てる。運動の量や疲労感ではなく、目的に合う刺激と回復を重視します。研究知見、指導者の判断、本人の目標と環境を照らし合わせ、長期的な成長を支えます。</p>
+        <p>S&C（ストレングス＆コンディショニング）とは、筋力やスピードを高め、競技に必要な身体能力を整えるためのトレーニングです。シュートやドリブルなどの技術練習とは異なり、それを支える身体に向き合います。競技に必要な能力を理解し、選手の現在地から計画を立てる。運動の量や疲労感ではなく、目的に合う刺激と回復を重視します。研究知見、指導者の判断、本人の目標と環境を照らし合わせ、長期的な成長を支えます。</p>
       </section>
       <section className={styles.section} id="services">
         <div className={styles.sectionHead}><p className={styles.eyebrow}>01 / SERVICES</p><h2>目的から選ぶ。</h2><p>仙台での指導から全国の選手・チームまで。まずは希望する指導をお聞かせください。</p></div>
