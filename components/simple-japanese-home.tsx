@@ -74,7 +74,7 @@ export async function SimpleJapaneseHome() {
           </section>
 
           <section className={styles.regional} aria-labelledby="home-rtb-heading">
-            <div><p className={styles.label}>RIOT TRAINING BASE / BASKETBALL PERFORMANCE</p><h2 id="home-rtb-heading">バスケットボールのための身体能力開発。</h2><p>筋力・加速・減速・ジャンプ。所属チームを変えずに、仙台をはじめ全国の選手・チームが、専門的なS&Cについて相談できます。RTBはRBAとは別のトレーニング事業です。</p></div><div className={styles.regionalActions}><a href="/ja/rtb" data-growth-id="home-rtb-feature">RTBの専門指導を見る →</a></div>
+            <div><p className={styles.label}>RIOT TRAINING BASE / BASKETBALL PERFORMANCE</p><h2 id="home-rtb-heading">バスケットボールのための身体能力開発。</h2><p>筋力・加速・減速・ジャンプ。所属チームを変えずに、仙台をはじめ全国の選手・チームが、専門的なS&Cについて相談できます。RTBはRBAとは別のトレーニング事業です。</p></div><div className={styles.regionalActions}><a href="/ja/rtb" data-growth-id="home-rtb-feature">RTBの専門指導を見る →</a><a href="/ja/rtb/journal" data-growth-id="home-rtb-journal">RTB PERFORMANCE JOURNAL（コラム集） →</a></div>
           </section>
 
           <section className={styles.section}>

@@ -56,8 +56,8 @@ export default function RTBPage() {
     <GrowthClickTracking />
     <a className={styles.skip} href="#rtb-content">本文へ移動</a>
     <header className={styles.header}>
-      <a className={styles.wordmark} href="/ja/rtb"><strong>RTB</strong><span>RIOT TRAINING BASE</span></a>
-      <nav aria-label="RTB ナビゲーション"><a href="#concept">コンセプト</a><a href="#services">トレーニング</a><a href="#evidence">指導根拠</a><a href="#trainer">トレーナー</a><Link href="/ja/rtb/pricing">料金</Link><Link href="/ja/rtb/reserve">予約・申込</Link><a href="#faq">Q&A</a><Link href="/ja">RBA ↗</Link></nav>
+      <a className={styles.wordmark} href="/ja/rtb" aria-label="RIOT TRAINING BASE ホーム"><Image src="/rtb-journal/official-logo-dark.svg" alt="RIOT TRAINING BASE" width={119} height={50} unoptimized /></a>
+      <nav aria-label="RTB ナビゲーション"><a href="#concept">コンセプト</a><a href="#services">トレーニング</a><a href="#evidence">指導根拠</a><Link href="/ja/rtb/journal">コラム集</Link><a href="#trainer">トレーナー</a><Link href="/ja/rtb/pricing">料金</Link><Link href="/ja/rtb/reserve">予約・申込</Link><a href="#faq">Q&A</a><Link href="/ja">RBA ↗</Link></nav>
       <Link className={styles.headerCta} href="/ja/rtb/reserve" data-growth-id="rtb-header-enquiry">予約・申込 ↗</Link>
     </header>
     <main id="rtb-content" className={styles.main}>
@@ -100,6 +100,11 @@ export default function RTBPage() {
         <div className={styles.scienceRows}>{evidence.map((item,i)=><article key={item.href}><span className={styles.index}>0{i+1}</span><div><h3>{item.title}</h3><p>{item.text}</p><a href={item.href} target="_blank" rel="noopener noreferrer">{item.reference} ↗</a></div></article>)}</div>
         <div className={styles.standard}><h3>評価と記録の原則</h3><p>目的に合う測定項目を選び、測定条件と機材を記録。小さな変化は測定誤差や発育の影響と区別し、結果は選手本人への説明と次の計画に使用します。機材や実施可能項目は事前に確認します。</p><p>医療診断、傷害の完全予防、競技成績の保証は行いません。痛みや負傷のある場合は医療機関への相談を優先します。</p></div>
       </section>
+      <section className={styles.section} id="journal" aria-labelledby="rtb-journal-heading">
+        <div className={styles.sectionHead}><p className={styles.eyebrow}>RTB PERFORMANCE JOURNAL</p><h2 id="rtb-journal-heading">トレーニングを、感覚だけで終わらせない。</h2><p>選手・保護者・指導者・一般の方に向け、研究の対象・方法・結果・限界と現場への応用を分けて解説。全12本のコラムから、今の課題に合う記事を探せます。</p></div>
+        <div className={styles.serviceGrid}>{[["training-not-fatigue","疲れたことと、強くなったことは違う。","トレーニングの目的、刺激、回復と記録。"],["youth-resistance-training","育成年代の筋力トレーニング","成長と経験を尊重し、安全に段階を進める。"],["jump-training","ジャンプ能力を育てる","競技に必要な力と動作の関係を考える。"],["sleep-and-recovery","睡眠と回復","練習と生活の両立を考える。"]].map(([slug,title,desc])=><article className={styles.service} key={slug}><h3><Link href={"/ja/rtb/journal/"+slug}>{title}</Link></h3><p>{desc}</p><Link className={styles.textLink} href={"/ja/rtb/journal/"+slug}>記事を読む ↗</Link></article>)}</div>
+        <p><Link className={styles.dark} href="/ja/rtb/journal" data-growth-id="rtb-journal-index">すべてのコラムを見る（12本） ↗</Link></p>
+      </section>
       <section className={styles.section}>
         <div className={styles.sectionHead}><p className={styles.eyebrow}>RIOT / ONE PHILOSOPHY, DIFFERENT EXPERTISE</p><h2>コートと、トレーニングをつなぐ。</h2><p>育成を共通の理念としながら、RBAとRTBは異なる専門サービスを提供します。</p></div>
         <div className={styles.serviceGrid}>
@@ -129,6 +134,6 @@ export default function RTBPage() {
       <section className={styles.section} id="faq"><div className={styles.sectionHead}><p className={styles.eyebrow}>06 / Q&A</p><h2>よくあるご質問。</h2></div><div className={styles.faq}>{faq.map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div></section>
       <section className={styles.end}><p className={styles.eyebrow}>YOUR NEXT STEP</p><h2>まず、今の課題から。</h2><p>選手・保護者、指導者、チームの方。目的や現在の環境をお聞かせください。</p><div className={styles.actions}><a className={styles.light} href={individual} data-growth-id="rtb-bottom-individual">個人・保護者の無料相談 ↗</a><a className={styles.outline} href={team} data-growth-id="rtb-bottom-team">チームの無料相談 ↗</a><a className={styles.outline} href="https://lin.ee/X0iVIlU" target="_blank" rel="noopener noreferrer" data-growth-id="rtb-line-bottom">公式LINEで相談 ↗</a></div></section>
     </main>
-    <footer className={styles.footer}><div><strong>RIOT TRAINING BASE</strong><p>仙台 / JAPAN</p></div><div><a href="mailto:riot.training.base@gmail.com">riot.training.base@gmail.com</a><Link href="/ja">RBA公式サイト</Link><Link href="/ja/rtb/pricing">料金プラン</Link><Link href="/ja/rtb/payment">お支払い・契約について</Link><Link href="/ja/rtb/privacy">RTBの個人情報の取扱い</Link></div></footer>
+    <footer className={styles.footer}><div><strong>RIOT TRAINING BASE</strong><p>仙台 / JAPAN</p></div><div><a href="mailto:riot.training.base@gmail.com">riot.training.base@gmail.com</a><Link href="/ja">RBA公式サイト</Link><Link href="/ja/rtb/journal">RTB コラム集</Link><Link href="/ja/rtb/pricing">料金プラン</Link><Link href="/ja/rtb/payment">お支払い・契約について</Link><Link href="/ja/rtb/privacy">RTBの個人情報の取扱い</Link></div></footer>
   </div>;
 }
