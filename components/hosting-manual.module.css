@@ -1,6 +1,6 @@
 /* Hosting manual section: same design grammar as the Asia hosting layer —
    black band, ivory text, gold hairline, orange CTA only. */
-.wrap{--ink:#121110;--ivory:#f5f2ea;--gold:#b39a62;--orange:#e76d30;color:var(--ivory)}
+.wrap{--ink:#121110;--ivory:#f5f2ea;--gold:#b39a62;--orange:var(--brand-orange,#ff6800);color:var(--ivory)}
 .band{background:var(--ink);padding-block:clamp(40px,6vw,76px)}
 .inner{max-width:1120px;margin:0 auto}
 .kicker{font-size:11px;font-weight:800;letter-spacing:.22em;color:var(--gold);margin:0 0 14px}
@@ -16,7 +16,7 @@
 .points h3{font-size:18px;margin:0 0 6px;line-height:1.45}
 .points p{font-size:14.5px;line-height:1.85;margin:0;opacity:.88}
 .ctaRow{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
-.ctaPrimary{display:inline-flex;align-items:center;gap:8px;background:var(--orange);color:#fff;font-weight:800;text-decoration:none;padding:15px 24px;min-height:52px}
+.ctaPrimary{display:inline-flex;align-items:center;gap:8px;background:var(--orange);color:var(--brand-ink,#121110);font-weight:800;text-decoration:none;padding:15px 24px;min-height:52px}
 .ctaGhost{display:inline-flex;align-items:center;gap:8px;background:transparent;color:var(--ivory);font-weight:800;text-decoration:none;padding:15px 24px;min-height:52px;border:1px solid currentColor}
 .note{font-size:13.5px;line-height:1.8;opacity:.8;margin-top:18px}
 .note a{color:var(--ivory);font-weight:700}

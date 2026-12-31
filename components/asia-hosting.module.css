@@ -1,5 +1,5 @@
 /* Asia hosting layer: luxury by subtraction — ivory, black, gold hairline, orange CTA only. */
-.wrap{--ink:#121110;--ivory:#f5f2ea;--gold:#b39a62;--orange:#e76d30;--muted:#5a564d;color:var(--ink)}
+.wrap{--ink:#121110;--ivory:#f5f2ea;--gold:#b39a62;--orange:var(--brand-orange,#ff6800);--muted:#5a564d;color:var(--ink)}
 .band{padding-block:clamp(40px,6vw,76px)}
 .bandIvory{background:var(--ivory)}
 .bandDark{background:var(--ink);color:var(--ivory)}
@@ -41,7 +41,7 @@
 .faq summary{font-weight:700;font-size:15.5px;cursor:pointer}
 .faq p{font-size:14.5px;line-height:1.85;margin:10px 0 2px;opacity:.88}
 .ctaRow{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
-.ctaPrimary{display:inline-flex;align-items:center;gap:8px;background:var(--orange);color:#fff;font-weight:800;text-decoration:none;padding:15px 24px;min-height:52px}
+.ctaPrimary{display:inline-flex;align-items:center;gap:8px;background:var(--orange);color:var(--brand-ink,#121110);font-weight:800;text-decoration:none;padding:15px 24px;min-height:52px}
 .ctaGhost{display:inline-flex;align-items:center;gap:8px;background:transparent;color:inherit;font-weight:800;text-decoration:none;padding:15px 24px;min-height:52px;border:1px solid currentColor}
 .tableWrap{margin-top:26px;overflow-x:auto}
 .rateTable{width:100%;border-collapse:collapse;background:#fff;border:1px solid #e3ddcd;font-size:14.5px}

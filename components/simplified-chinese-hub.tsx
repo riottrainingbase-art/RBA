@@ -16,6 +16,7 @@ const languages = [
   ["한국어", "/ko/international", "ko"],
   ["简体中文", "/zh-cn/international", "zh-Hans"],
   ["Монгол", "/mn/international", "mn"],
+  ["Bahasa Melayu", "/ms/international", "ms"],
 ] as const;
 const teamForm = "https://form.jotform.com/263084520901047";
 
@@ -43,14 +44,15 @@ export function SimplifiedChineseHub({ children, bare = false }: { children: Rea
       </nav>
       <main id="cn-main">
         {bare ? <div className={styles.layer}>{children}</div> : (<>
-        <section className={styles.hero}>
-          <div>
-            <p className={styles.kicker}>RBA INTERNATIONAL · 日本 × 亚洲</p>
+        <section className={`${styles.hero} rba-brand-split-hero`}>
+          <div className="rba-brand-hero-copy">
+            <p className="rba-brand-hero-kicker">RBA INTERNATIONAL · 日本 × 亚洲</p>
             <h1>潜能，不受国界限制。</h1>
-            <p className={styles.intro}>Riot Basketball Academy（RBA）为海外球队、学校、篮球学院与教练，规划有明确学习目的的赴日交流。本页以简体中文完整说明2027年接待时段、已公布费用、市场行情与详细条件——付款、退款、保险与监督安排，都在您承诺之前写清楚。</p>
+            <p className="rba-brand-hero-lead">Riot Basketball Academy（RBA）为海外球队、学校、篮球学院与教练，规划有明确学习目的的赴日交流。本页以简体中文完整说明2027年接待时段、已公布费用、市场行情与详细条件——付款、退款、保险与监督安排，都在您承诺之前写清楚。</p>
             <a className={styles.action} href={teamForm} target="_blank" rel="noopener noreferrer">申请球队策划（免费咨询）<span aria-hidden="true">↗</span></a>
             <a className={styles.actionGhost} href="#cn-conditions">先看详细条件与费用 ↓</a>
           </div>
+        <div className="rba-brand-hero-photo"><Image src="/rba-court-hero.png" alt="RBA篮球训练场" width={832} height={468} sizes="(max-width: 800px) 100vw, 45vw"/></div>
         </section>
         <div id="cn-conditions" className={styles.layer}>{children}</div>
         <aside className={styles.notice}>

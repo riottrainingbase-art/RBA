@@ -87,3 +87,15 @@
 /* Final finish (RC 2026-12-30 round 3): gold kicker on the ink hero, larger date display. */
 .hero .kicker{color:#B39A62}
 .date{font-size:clamp(23px,4.4vw,32px)}
+:global(.rba-brand-theme) .hero{background:var(--brand-ink);border-radius:var(--brand-radius)}
+:global(.rba-brand-theme) .hero .kicker{color:#ffab70}
+:global(.rba-brand-theme) .event h1,:global(.rba-brand-theme) .event h2{font-family:var(--brand-display);font-weight:850;letter-spacing:-.025em;line-height:1.25}
+:global(.rba-brand-theme) .primary,:global(.rba-brand-theme) .primary:visited,:global(.rba-brand-theme) .hero .primary{background:var(--brand-orange);border-color:var(--brand-orange);color:var(--brand-ink)}
+:global(.rba-brand-theme) .primary:hover{background:var(--brand-orange-hover)}
+:global(.rba-brand-theme) .secondary,:global(.rba-brand-theme) .secondary:visited{background:var(--brand-white);border-color:var(--brand-line);color:var(--brand-ink)}
+:global(.rba-brand-theme) .nav a,:global(.rba-brand-theme) .event summary,:global(.rba-brand-theme) .region>summary,:global(.rba-brand-theme) .step{color:var(--brand-link)}
+:global(.rba-brand-theme) .panel,:global(.rba-brand-theme) .group,:global(.rba-brand-theme) .region{border-color:var(--brand-line);border-radius:var(--brand-radius)}
+:global(.rba-brand-theme) .note{background:var(--brand-tint);border-left-color:var(--brand-orange)}
+:global(.rba-brand-theme) .dayChoices button[aria-pressed=true]{background:var(--brand-orange);border-color:var(--brand-orange);color:var(--brand-ink)}
+:global(.rba-brand-theme) .option[data-selected=true]{border-color:var(--brand-link);background:var(--brand-tint)}
+:global(.rba-brand-theme) .event a:focus-visible,:global(.rba-brand-theme) .event summary:focus-visible{outline-color:var(--brand-orange)}

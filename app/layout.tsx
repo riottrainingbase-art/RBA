@@ -4,6 +4,7 @@ import { headers } from "next/headers";
 import Script from "next/script";
 import "./globals.css";
 import "./platform-v9.css";
+import "./brand-system.css";
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -49,7 +50,7 @@ export default async function RootLayout({
   const language=requestLanguage==="ja"||requestLanguage==="zh-Hant-TW"||requestLanguage==="zh-CN"||requestLanguage==="mn"||requestLanguage==="ko"||requestLanguage==="ms"?requestLanguage:"en";
   return (
     <html lang={language} suppressHydrationWarning>
-      <body className="antialiased">
+      <body className="antialiased rba-brand-theme">
         <Script id="vercel-analytics-bootstrap" strategy="afterInteractive">{`window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)}`}</Script>
         <Script src="/_vercel/insights/script.js" strategy="afterInteractive" />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({

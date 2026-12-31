@@ -56,11 +56,11 @@
 .card{min-width:0;overflow-wrap:anywhere}.fee{white-space:normal}.primary,.secondary{min-height:48px}.page a:focus-visible{outline:3px solid #A64A12;outline-offset:3px}.hero a:focus-visible,.closer a:focus-visible{outline-color:#fff}
 
 /* Chinese-language presentation only. Japanese service design stays intact. */
-:global(.rba-cn-theme) .hero .kicker{color:var(--cn-orange)}
-:global(.rba-cn-theme) .heroActions a:first-child,:global(.rba-cn-theme) .primary,:global(.rba-cn-theme) .closer a{background:var(--cn-orange);border-color:var(--cn-orange);color:var(--cn-ink)}
-:global(.rba-cn-theme) .heroActions a:first-child:hover,:global(.rba-cn-theme) .primary:hover,:global(.rba-cn-theme) .closer a:hover{background:var(--cn-orange-hover)}
-:global(.rba-cn-theme) .secondary{background:var(--cn-white);border-color:var(--cn-line);color:var(--cn-ink)}
-:global(.rba-cn-theme) .card,:global(.rba-cn-theme) .steps>div{border-color:var(--cn-line)}
-:global(.rba-cn-theme) .flow{background:var(--cn-paper)}
-:global(.rba-cn-theme) .fee{background:var(--cn-tint);color:var(--cn-ink)}
-:global(.rba-cn-theme) .cardMeta,:global(.rba-cn-theme) .steps b,:global(.rba-cn-theme) .section .kicker{color:var(--cn-link)}
+:global(.rba-brand-theme) .hero .kicker{color:var(--brand-orange)}
+:global(.rba-brand-theme) .heroActions a:first-child,:global(.rba-brand-theme) .primary,:global(.rba-brand-theme) .closer a{background:var(--brand-orange);border-color:var(--brand-orange);color:var(--brand-ink)}
+:global(.rba-brand-theme) .heroActions a:first-child:hover,:global(.rba-brand-theme) .primary:hover,:global(.rba-brand-theme) .closer a:hover{background:var(--brand-orange-hover)}
+:global(.rba-brand-theme) .secondary{background:var(--brand-white);border-color:var(--brand-line);color:var(--brand-ink)}
+:global(.rba-brand-theme) .card,:global(.rba-brand-theme) .steps>div{border-color:var(--brand-line)}
+:global(.rba-brand-theme) .flow{background:var(--brand-paper)}
+:global(.rba-brand-theme) .fee{background:var(--brand-tint);color:var(--brand-ink)}
+:global(.rba-brand-theme) .cardMeta,:global(.rba-brand-theme) .steps b,:global(.rba-brand-theme) .section .kicker{color:var(--brand-link)}
