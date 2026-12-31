@@ -119,10 +119,6 @@ const relatedProgramme: Record<string, { text: Text4; href: string }> = {
     text: ["7–8 Nov · Shizugawa Development Camp", "11月7〜8日 · 志津川 Development Camp", "11月7日至8日 · 志津川培育營", "11월 7~8일 · 시즈가와 Development Camp","11月7日至8日 · 志津川培育营"],
     href: programmeById.shizugawa.applicationUrl,
   },
-  tatsuno: {
-    text: ["20–23 Nov · KOBE Development Camp", "11月20〜23日 · KOBE Development Camp", "11月20日至23日 · KOBE培育營", "11월 20~23일 · KOBE Development Camp","11月20日至23日 · KOBE培育营"],
-    href: programmeById.kobe.applicationUrl,
-  },
 };
 const GSI_ZOOM = 5;
 const TILE_SIZE = 256;
