@@ -102,7 +102,7 @@ export function CorporateSupportStrip({ locale, directoryOnly = false }: { local
       <div className={styles.content}>
         <div className={styles.heading}>
           {!directoryOnly && <span className={styles.eyebrow}>{t.kicker}</span>}
-          <strong>{directoryOnly ? "協賛・パートナー" : t.headline}</strong>
+          <strong>{directoryOnly ? (locale === "zh-cn" ? "企业赞助与合作伙伴" : "協賛・パートナー") : t.headline}</strong>
           <span className={styles.category}>{t.history}</span>
         </div>
         <div className={styles.records}>
@@ -160,7 +160,7 @@ export function CorporateSupportStrip({ locale, directoryOnly = false }: { local
           ))}
         </div>
         <div className={styles.actions}>
-          {directoryOnly ? <><a className={styles.details} href="/ja/sponsors">協賛実績一覧</a><a className={styles.details} href={partnerPath}>協賛をご検討の企業へ</a></> : isJapanese ? (
+          {directoryOnly ? <><a className={styles.details} href="/ja/sponsors">{locale === "zh-cn" ? "赞助记录（日文）" : "協賛実績一覧"}</a><a className={styles.details} href={partnerPath}>{locale === "zh-cn" ? "企业合作及赞助咨询" : "協賛をご検討の企業へ"}</a></> : isJapanese ? (
             <>
               <a className={styles.primaryCta} href="/ja/support#apply" data-growth-id="home-corporate-advertising">
                 企業広告 月額11,000円（税込）<span aria-hidden="true"> ↗</span>
