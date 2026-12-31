@@ -18,7 +18,6 @@ const languages = [
   ["Монгол", "/mn/international", "mn"],
 ] as const;
 const teamForm = "https://form.jotform.com/263084520901047";
-const wa = "https://wa.me/818032483703?text=" + encodeURIComponent("您好，我想咨询RBA赴日篮球交流项目。我的单位、年龄组别、希望日期与交流目的如下：");
 
 export function SimplifiedChineseHub({ children, bare = false }: { children: React.ReactNode; bare?: boolean }) {
   return (
@@ -31,9 +30,9 @@ export function SimplifiedChineseHub({ children, bare = false }: { children: Rea
           <span>RIOT BASKETBALL<br />ACADEMY</span>
         </Link>
         <nav aria-label="其他语言版本" className={styles.nav}>
-          <a href="/zh-tw/international">繁體中文完整网站</a>
+          <a href="/zh-cn">简体中文首页</a>
           <a href="/international">English</a>
-          <a href={wa} target="_blank" rel="noreferrer">WhatsApp 咨询</a>
+          <a href="/zh-cn/contact#wechat">微信中文咨询</a>
         </nav>
         <a className={styles.contact} href={teamForm} target="_blank" rel="noopener noreferrer">申请球队策划 ↗</a>
       </header>
@@ -56,7 +55,7 @@ export function SimplifiedChineseHub({ children, bare = false }: { children: Rea
         <div id="cn-conditions" className={styles.layer}>{children}</div>
         <aside className={styles.notice}>
           <strong>关于本页与语言</strong>
-          <p>本页是RBA国际接待中心的简体中文版。RBA官方网站的完整内容目前提供英文、日文、繁体中文与韩文版；本页的接待条件、费用与退款标准与各语言版本完全一致，不因语言而不同。咨询可使用简体中文，我们以中文书面回复。任何项目的正式条件，以双方确认的书面报价为准。</p>
+          <p>本页是RBA国际接待中心的简体中文版。RBA官方网站提供简体中文、繁体中文、日文、英文及韩文等内容；本页的接待条件、费用与退款标准以正式书面方案为准。咨询可使用简体中文，我们以中文书面回复。任何项目的正式条件，以双方确认的书面报价为准。</p>
           <a href="/zh-tw/international">前往繁体中文国际中心 →</a>
         </aside>
         </>)}
@@ -74,7 +73,7 @@ export function SimplifiedChineseHub({ children, bare = false }: { children: Rea
           <a href="/ko/international">국제 교류 (한국어)</a>
         </div>
         <div>
-          <a href={wa} target="_blank" rel="noreferrer">WhatsApp</a>
+          <a href="/zh-cn/contact#wechat">微信咨询（JPNentry）</a>
           <a href="mailto:riot.training.base@gmail.com">riot.training.base@gmail.com</a>
           <a href={teamForm} target="_blank" rel="noopener noreferrer">球队策划咨询表单</a>
         </div>
