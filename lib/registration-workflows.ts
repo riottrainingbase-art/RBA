@@ -2,6 +2,7 @@
 export type WorkflowMode="existing_integrated"|"existing_plan"|"individual"|"review"|"interest"|"membership"|"support"|"shop"|"external";
 export const workflows={
  "miyako-jan23":"existing_integrated","shinshun-sc-2027":"existing_integrated",
+ "sendai-jan4-2027":"existing_integrated",
  "sendai-2days-2027":"interest",
  taipei:"external",nago:"existing_integrated",saga:"individual",okinawa:"existing_plan",
  aichi:"existing_plan",chiba:"existing_plan","chiba-development-league-2027-01-24":"review",

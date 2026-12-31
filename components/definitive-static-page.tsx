@@ -17,6 +17,9 @@ function sanitizeFragment(html: string) {
     .replace(/<link[^>]*rel=["']stylesheet["'][^>]*>/gi, "")
     .replace(/<meta[^>]*>/gi, "")
     .replace(/<title[\s\S]*?<\/title>/gi, "")
+    // Repair only the known legacy Chinese static-page anchor join (missing slash).
+    // Keep external, payment, form, valid locale and all other routes unchanged.
+    .replace(/(<a\b[^>]*?\bhref\s*=\s*["'])\/(zh-tw|zh-cn)(?=(?:d-hub\/(?:coaches|players)|connect|contact|opportunities|partners)(?:[?#"']))/gi, "$1/$2/")
     .replace(/\s(?:src|href)=["']\/assets\//gi, (m) => m.replace('/assets/', '/rba-definitive/assets/'))
     .replace(/\s(?:src|href)=["'](?:\.\.\/)*assets\//gi, (m) => m.replace(/(?:\.\.\/)*assets\//i, '/rba-definitive/assets/'));
 }

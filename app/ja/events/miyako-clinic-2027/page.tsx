@@ -93,7 +93,7 @@ export default function Page(){
       <section className={styles.info}>
         <h2>保護者の方へ</h2>
         <p>体育館には暖房がありません。休憩中の上着、着替え、室内シューズ、飲み物をお持ちください。写真・動画の公開に関する同意は別途任意です。</p>
-        <p>今回、参加者都合の個別取消料は設定していません。主催者都合や不可抗力による開催前の全中止は全額、開始後の一部中止は未提供分を返金します。</p>
+        <p>参加者都合のキャンセル・返金は、決済画面に表示する条件と同じく、1月15日まで全額返金／1月16日〜19日は50%返金／1月20日以降は原則返金なしです。主催者都合や不可抗力による開催前の全中止は全額、開始後の一部中止は未提供分を返金します。</p>
         <nav aria-label="お申し込み前に"><a href="/ja/policies">参加規約・安全</a>　<a href="/ja/cancellation">キャンセル・返金</a>　<a href="/ja/privacy">個人情報の取扱い</a>　<a href="/ja/legal">特定商取引法に基づく表記</a></nav>
         <p>お問い合わせ　<a href="mailto:riot.training.base@gmail.com">riot.training.base@gmail.com</a></p>
         <strong>育成に、品格を。可能性に、自由を。</strong><br/>MORE THAN BASKETBALL.

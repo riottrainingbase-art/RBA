@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import {test} from "node:test";
 import {readFileSync,existsSync} from "node:fs";
-import {registrationEntries, visibleRegistrationEntries, isRegistrationEntryVisible} from "../lib/rba-registration-directory.ts";
+import {registrationEntries, visibleRegistrationEntries, isRegistrationEntryVisible, paymentQuickEntries} from "../lib/rba-registration-directory.ts";
 import {getShizugawaHostedCheckout} from "../lib/miyagi-united-payments.ts";
 const read=p=>readFileSync(new URL(p,import.meta.url),"utf8");
 test("directory contains unique canonical internal entry points, not payment URLs",()=>{
@@ -10,6 +10,20 @@ test("directory contains unique canonical internal entry points, not payment URL
  assert.equal(registrationEntries.find(e=>e.id==="rizehope").mode,"review");
  assert.equal(registrationEntries.find(e=>e.id==="shizugawa").mode,"review");
  assert.ok(!visibleRegistrationEntries(Date.parse("2026-12-30T00:00:00+09:00")).some(e=>e.id==="saga"));
+});
+test("Sendai 4 January has exactly one canonical quick-entry route and the correct JST cutoff",()=>{
+ const id="sendai-jan4-2027";
+ const at=s=>Date.parse(s);
+ assert.equal(registrationEntries.filter(e=>e.id===id).length,1);
+ const quick=paymentQuickEntries(at("2026-12-31T23:59:59+09:00")).filter(e=>e.id===id);
+ assert.equal(quick.length,1);
+ assert.equal(quick[0].kind,"integrated");
+ assert.equal(quick[0].href,"/ja/events/sendai-clinic-2027-01-04#entry");
+ assert.doesNotMatch(quick[0].detail,/円/);
+ for(const t of ["2027-01-01T00:00:00+09:00","2027-01-04T14:59:59+09:00"])assert.equal(isRegistrationEntryVisible(id,at(t)),true);
+ assert.equal(isRegistrationEntryVisible(id,at("2027-01-04T15:00:00+09:00")),false);
+ assert.equal(paymentQuickEntries(at("2027-01-04T15:00:00+09:00")).some(e=>e.id===id),false);
+ assert.match(read("../components/localized-registration.tsx"),/const japanResidentEntryIds=new Set\(\[[^\]]*"sendai-jan4-2027"/);
 });
 test("old individual checkout is blocked and the approved camp hosted link preserves price, cutoff and duplicate-payment protection",()=>{
  const api=read("../app/api/commerce/miyagi-united-checkout/route.ts");
@@ -33,7 +47,7 @@ test("public entrances point at directory and Saga listing does not offer legacy
 });
 
 test("all canonical entries resolve to source routes including the active BACKBONE page",()=>{
- assert.equal(registrationEntries.length,29);
+ assert.equal(registrationEntries.length,30);
  for(const entry of registrationEntries){const route=entry.href.split("#")[0];assert.ok(existsSync(new URL("../app"+route+"/page.tsx",import.meta.url)),entry.id);}
  const page=read("../app/ja/events/backbone-chiba-2027-round1/page.tsx");
  const canonical=read("../app/backbone/chiba/page.tsx"),entry=read("../app/backbone/chiba/chiba-street.tsx");
