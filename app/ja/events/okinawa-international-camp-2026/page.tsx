@@ -67,7 +67,7 @@ export default function Page() {
           <p className={styles.label}>RIOT BASKETBALL ACADEMY / JAPAN</p>
           <h3 id="coach-nishio">西尾 優人 <span className={styles.small}>Masato Nishio</span></h3>
           <p><strong>Riot Basketball Academy 代表・ヘッドコーチ</strong></p>
-          <p>ドイツのBVケムニッツ99での活動を経験し、現在は日本各地で育成年代の指導や指導者の学びを支えています。これまでに全国で4,000名以上の選手を指導。台湾のSPARTANSとも連携し、選手同士の交流やクリニックに取り組んでいます。</p>
+          <p>ドイツのBVケムニッツ99での活動を経験し、現在は日本各地で育成年代の指導や指導者の学びを支えています。創設以来、全国で4,000名以上の選手を指導。台湾のSPARTANSとも連携し、選手同士の交流やクリニックに取り組んでいます。</p>
           <p>大切にしているのは、状況を見て、自分で判断し、プレーすること。基本技術をゲームの中で使える力につなげ、年齢や経験に合った課題を通じて、一人ひとりの挑戦を支えます。</p>
           <p className={styles.small}><a href="/ja/about" target="_blank" rel="noopener noreferrer">経歴・育成方針を見る ↗</a></p>
         </article>
@@ -90,7 +90,7 @@ export default function Page() {
     </div><h3>RBA 1対1チャンピオンシップ</h3><p>初日の予選、2日目の順位リーグ・決勝を予定。同じくらいのレベルの選手と対戦する機会をつくり、3日目の閉会時に表彰する計画です。進行は人数・施設利用時間に合わせて調整します。</p></section>
     <section className={styles.section} id="schedule" aria-labelledby="schedule-heading">
       <p className={styles.label}>3-DAY SCHEDULE / 日本時間</p><h2 id="schedule-heading">3日間の詳細スケジュール（予定）</h2>
-      <div className={scheduleStyles.notice}><strong>12月24日も練習を実施します（施設確認済み）。</strong><p>体育館を利用できる時間に合わせて、集合・解散や食事の時間を調整しています。最終日は練習と交流ゲームを実施します。15:00まで活動、15:30解散を目安に調整しています。昼食や退室後の荷物の保管などの詳細は、決まり次第お知らせします。航空券や送迎の手配・変更は、集合・解散時間と施設の正式受入条件の確定後にお願いいたします。集合・解散時刻が確定するまで、変更できない航空券のご予約はお控えください。</p></div>
+      <div className={scheduleStyles.notice}><strong>12月24日も練習を実施しました（施設確認済み）。</strong><p>体育館を利用できる時間に合わせて、集合・解散や食事の時間を調整しました。最終日は練習と交流ゲームを実施し、15:00まで活動、15:30に解散しました。昼食や退室後の荷物の保管などの詳細は、開催時の最終案内でお知らせしました。</p></div>
       {[
         { date: "12月22日（火）", theme: "CONNECT｜出会い、基礎をつくる", note: "午前中に受付とオリエンテーションを行い、午後からコートでの活動を始める予定です。体育館の利用時間は14:00〜18:00で調整しています。", rows: [
           ["9:00〜11:00", "受付・健康確認（予定）"], ["11:00〜12:00", "オリエンテーション・仲間との顔合わせ"], ["12:00〜14:00", "昼食・休憩・練習の準備（食事の時間・手配は調整中）"], ["14:00〜15:15", "体の動かし方・ボールの扱い方・ゴール近くでのシュート練習"], ["15:15〜15:30", "休憩・給水"], ["15:30〜16:30", "1対1の練習・チャンピオンシップ予選"], ["16:30〜17:30", "チームに分かれて、少人数でのゲーム"], ["17:30〜18:00", "振り返り・片付け・通いで参加する選手のお迎え（予定）"], ["活動終了後", "宿泊参加者：夕食・入浴・交流・就寝準備（施設の生活時間に合わせて調整）"]
@@ -111,7 +111,7 @@ export default function Page() {
       <div><dt>オンライン受付期限</dt><dd>2026年12月22日9:00（日本時間）。適用条件・最終金額は申込画面でご確認ください。</dd></div>
       <div><dt>別途・要確認</dt><dd>航空券は別途手配。空港送迎の時間・条件・費用、宿泊なしプランの食事の扱いは、お支払い前にご確認ください。</dd></div>
     </dl><p>海外向け料金は米ドル建てです。日本円の定額料金ではありません。</p>
-    <div className={styles.columns}><article className={styles.card}><h3>参加窓口（受付終了）</h3><p>本キャンプの申込・決済受付は終了しました。上の料金は開催時の記録です。今後の国際交流企画については、RBAへお問い合わせください。</p><a className={styles.primary} href="/international/okinawa-camp-2026">開催報告ページ（英語）を見る →</a><p className={styles.small}>お支払い済みの方は、追加のお手続きは不要です。</p></article><article className={styles.card}><h3>参加・送迎について相談する</h3><p>初日の受付時刻と最終日の解散時刻は調整中です。到着便から会場への移動や空港への帰路は、確定した集合・解散案内をご確認のうえご相談ください。</p><a className={styles.primary} href={CAMP_JAPAN_CONTACT}>RBAへ参加・送迎を相談する ↗</a><p className={styles.email}>RBA：riot.training.base@gmail.com</p><p><a href={overseasEmail}>海外参加者の窓口：SPARTANS ↗</a></p></article></div></section>
+    <div className={styles.columns}><article className={styles.card}><h3>参加窓口（受付終了）</h3><p>本キャンプの申込・決済受付は終了しました。上の料金は開催時の記録です。今後の国際交流企画については、RBAへお問い合わせください。</p><a className={styles.primary} href="/international/okinawa-camp-2026">開催報告ページ（英語）を見る →</a><p className={styles.small}>お支払い済みの方は、追加のお手続きは不要です。</p></article><article className={styles.card}><h3>参加・送迎について相談する</h3><p>初日の受付時刻と最終日の解散時刻は、開催時の最終案内でお知らせしました。到着便から会場への移動や空港への帰路についても、その案内に沿って対応しました。今後の国際交流企画については、RBAへお問い合わせください。</p><a className={styles.primary} href={CAMP_JAPAN_CONTACT}>RBAへ参加・送迎を相談する ↗</a><p className={styles.email}>RBA：riot.training.base@gmail.com</p><p><a href={overseasEmail}>海外参加者の窓口：SPARTANS ↗</a></p></article></div></section>
     <section className={styles.section}><h2>参加前に確認しておきたいこと</h2><h3>空港送迎・前泊</h3><p>那覇空港または指定場所からの送迎を希望する方は、事前にご相談ください。会場へ直接お越しいただく方法もあります。12月21日・22日それぞれの到着人数と便の情報を確認し、バス・バンの手配と費用を調整します。送迎付き・追加料金なしとは確定していません。12月21日の前泊は、施設側の承認がある場合を除き別途手配が必要です。</p><h3>スタッフ・宿泊中の見守り</h3><p>キャンプコーチは西尾優人とElton Chen。指導責任者および宿泊期間中の現地責任者は、RBA代表の西尾優人です。期間中は団体とともに滞在し、施設との連絡・調整を担います。追加の指導・引率スタッフや宿泊中の見守り体制は調整中で、確定後にご案内します。低学年・初心者のお子さんの参加、夜間の見守り、体調・食事面の配慮については個別にご確認ください。</p><h3>持ち物と施設ルール</h3><p>体育館用シューズ、運動着、飲み物用ボトル、帽子、タオル、洗面用品、スリッパなど。施設は全館禁煙で、寝室・体育館での飲食や外部からの食品持込みには制限があります。最終的な持ち物・ルールは参加案内をご確認ください。</p><p><a href={official} target="_blank" rel="noopener noreferrer">海外参加者向け特設サイト：okinawa.camp ↗</a></p></section>
     <p className={styles.bottom}><a href="/ja/schedule">← ほかの開催予定を見る</a></p>
     <MobileCtaBar note="沖縄キャンプ｜12月22日（火）〜24日（木）" label={accepting?"申込・相談へ":"既存申込・お問い合わせ"} href={accepting?registration:"/ja/contact"} />

@@ -12,7 +12,7 @@ const INTEREST_PAGE = "/ja/my-homecourt/fukuoka-u13-2027";
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "RBA FUKUOKA GLOBAL YOUTH CUP 2027（仮称）｜福岡 U13国際交流大会｜2027年4月24日（土）・25日（日）",
-  description: "2027年4月24日（土）・25日（日）、福岡で開くU13国際交流大会（仮称）。2014年生まれを中心とした育成型の親善大会に、フィリピンのU13チームが来日を計画。会場は福岡・宗像エリアで調整中。参加・協力の意向登録は無料です。",
+  description: "2027年4月24日（土）・25日（日）、福岡で開くU13国際交流大会（仮称）。2014年生まれを中心とした育成型の親善大会に、海外のU13チームが来日を計画。会場は福岡・宗像エリアで調整中。参加・協力の意向登録は無料です。",
   alternates: {
     canonical,
     languages: {
@@ -56,7 +56,7 @@ const days = [
 const values = [
   ["育成が、中心にある", "勝敗だけを目的にしない育成型の親善大会として設計します"],
   ["全選手に、出場機会を", "参加するすべての選手がコートに立つ機会をつくります"],
-  ["国を越えた、同世代の出会い", "フィリピンのU13チームが来日を計画。言葉を越える交流を福岡で"],
+  ["国を越えた、同世代の出会い", "海外のU13チームが来日を計画。言葉を越える交流を福岡で"],
 ] as const;
 
 const faqs = [
@@ -79,7 +79,7 @@ export default function FukuokaGlobalYouthCupPage() {
             </div>
             <div>
               <p className={styles.kicker}><Link href="/ja/schedule">← 開催日程</Link></p>
-              <p className={styles.eyebrow}>RBA UNITED ／ JAPAN × PHILIPPINES ／ 2027</p>
+              <p className={styles.eyebrow}>RBA UNITED ／ INTERNATIONAL EXCHANGE ／ 2027</p>
               <h1>RBA FUKUOKA<br />GLOBAL YOUTH CUP 2027<span className={styles.kasho}>（仮称）</span></h1>
               <p className={styles.heroSub}>福岡から、世界とつながる。<br />同世代と出会い、挑戦する、育成の2日間。</p>
             </div>
@@ -129,7 +129,7 @@ export default function FukuokaGlobalYouthCupPage() {
           <p className={styles.labelLight}>INTERNATIONAL EXCHANGE</p>
           <h2 id="intl-title">海の向こうの同世代が、<br />福岡にやって来ます。</h2>
           <p>
-            本大会には、フィリピンのU13チーム（2014年生まれ）が来日し、交流に参加することを計画しています。
+            本大会には、海外のU13チーム（2014年生まれ）が来日し、交流に参加することを計画しています。
             普段は出会うことのない海外の同世代との対戦と交流は、選手たちにとって、バスケットボールの技術だけでなく、
             言葉や文化を越えて伝える力、受け止める力を育てる機会になります。
           </p>

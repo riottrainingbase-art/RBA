@@ -63,9 +63,9 @@ export default async function Page({searchParams}:{searchParams:Promise<{token?:
   <section className="bg-[#17191f] px-5 py-12 text-white"><div className="mx-auto max-w-5xl">
    <h2 className="text-3xl font-black">予定している活動</h2>
    <div className="mt-6 grid gap-3 md:grid-cols-2">
-    {[["JAN 05 / TUE","日本側RBA UNITED事前練習（午後・会場調整中）"],["JAN 06 / WED","グアムを中心とする国際交流試合・合同練習（会場調整中）"],["JAN 07 / THU","学校の始業日を考慮した交流日程（調整中）"],["JAN 08 / FRI","グアム側は1試合を希望（実施・料金未確定）"]].map(([date,body])=><div className="border border-white/30 p-5" key={date}><p className="text-[#ffae7d] font-black text-sm">{date}</p><p className="mt-2 text-sm leading-7">{body}</p></div>)}
+    {[["JAN 05 / TUE","日本側RBA UNITED事前練習（午後・会場調整中）"],["JAN 06 / WED","海外チームを中心とする国際交流試合・合同練習（会場調整中）"],["JAN 07 / THU","学校の始業日を考慮した交流日程（調整中）"],["JAN 08 / FRI","海外チームは1試合を希望（実施・料金未確定）"]].map(([date,body])=><div className="border border-white/30 p-5" key={date}><p className="text-[#ffae7d] font-black text-sm">{date}</p><p className="mt-2 text-sm leading-7">{body}</p></div>)}
    </div>
-   <p className="mt-6 text-sm leading-8 text-white/80">事前オンライン指導、映像レビュー、個別フィードバックは提供内容を検討中であり、現時点では実施確約ではありません。グアム以外の参加国・地域も交渉中です。</p>
+   <p className="mt-6 text-sm leading-8 text-white/80">事前オンライン指導、映像レビュー、個別フィードバックは提供内容を検討中であり、現時点では実施確約ではありません。その他の参加国・地域も交渉中です。</p>
   </div></section>
   <section className="mx-auto max-w-5xl px-5 py-12">
    <h2 className="text-3xl font-black">お支払いまでの流れ</h2>

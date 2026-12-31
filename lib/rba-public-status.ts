@@ -2,7 +2,7 @@
  * Public-facing, date-stamped RBA information register.
  * This is editorial information, not an operational CRM or a live booking ledger.
  * Do not expose minors' names, flight records, health data, invoices, or private negotiations.
- * Verification baseline: 2026-11-16; update the date only after reviewing facts.
+ * Verification baseline: 2026-12-31; update the date only after reviewing facts.
  */
 export type PublicRbaStatus = "開催予定" | "活動中" | "準備・協議中" | "実施済み" | "受付終了" | "方針・規約";
 export type PublicRbaItem = Readonly<{
@@ -17,7 +17,7 @@ export type PublicRbaItem = Readonly<{
   linkText?: string;
 }>;
 
-export const rbaPublicInformationReviewedAt = "2026年11月16日";
+export const rbaPublicInformationReviewedAt = "2026年12月31日";
 export const rbaPublicInformation: readonly PublicRbaItem[] = [
   {
     id: "tatsuno-2026", category: "開催・講習", status: "受付終了", when: "11月20〜23日／兵庫・たつの",
@@ -40,18 +40,18 @@ export const rbaPublicInformation: readonly PublicRbaItem[] = [
     href: "/ja/events/kagoshima-clinic-2026-11-29", linkText: "開催情報・お問い合わせ"
   },
   {
-    id: "okinawa-unify-dec21", category: "開催・講習", status: "開催予定", when: "12月21日（月）18:00〜20:30／沖縄・名護",
+    id: "okinawa-unify-dec21", category: "開催・講習", status: "実施済み", when: "12月21日（月）18:00〜20:30／沖縄・名護",
     title: "RBA × UNIFY OKINAWA｜現代バスケットボールのファンダメンタル",
-    detail: "久志体育館で150分の育成クリニック。小学4年生〜中学3年生の男女、定員30名、税込3,850円。保護者・選手情報の入力と決済を一画面で行えます。",
-    note: "保護者見学可。WABC公開教材を参考にしたRBA独自のプログラムです。2026年12月2日更新。最新の受付状況は個別ページをご確認ください。",
-    href: "/ja/events/okinawa-unify-clinic-2026-12-21", linkText: "開催詳細・申込・決済"
+    detail: "久志体育館で150分の育成クリニックを実施しました。小学4年生〜中学3年生の男女、定員30名、税込3,850円（開催時の参加費）。",
+    note: "保護者見学可。WABC公開教材を参考にしたRBA独自のプログラムです。開催時の記録です。",
+    href: "/ja/events/okinawa-unify-clinic-2026-12-21", linkText: "開催詳細（記録）"
   },
   {
-    id: "okinawa-camp-2026", category: "開催・講習", status: "開催予定", when: "12月22〜24日／沖縄・糸満",
+    id: "okinawa-camp-2026", category: "開催・講習", status: "実施済み", when: "12月22〜24日／沖縄・糸満",
     title: "沖縄国際ユースバスケットボールキャンプ",
-    detail: "7〜18歳を対象とする国際交流キャンプ。施設から利用可能との回答を受けています。沖縄県内参加者の3日間通いは税込27,500円、宿泊プランは税込39,600円。放課後・1日参加枠は別途調整中です。",
-    note: "宿泊の正式手続き、体育館の利用時刻、送迎、追加費用の有無など、調整中の事項は必ず参加前に公式ページで確認してください。",
-    href: "/ja/events/okinawa-international-camp-2026", linkText: "沖縄キャンプの最新条件"
+    detail: "7〜18歳を対象とする国際交流キャンプを実施しました。沖縄県内参加者の3日間通いは税込27,500円、宿泊プランは税込39,600円で実施しました。",
+    note: "開催時の記録です。次回企画は決まり次第ご案内します。",
+    href: "/ja/events/okinawa-international-camp-2026", linkText: "沖縄キャンプの開催報告"
   },
   {
     id: "gream-sendai", category: "クラブ・スクール", status: "活動中",
@@ -100,7 +100,7 @@ export const rbaPublicInformation: readonly PublicRbaItem[] = [
   },
   {
     id: "guam-exchange-2027", category: "国際交流・新規企画", status: "準備・協議中", when: "2027年1月5〜7日を候補として協議",
-    title: "グアムチームとの関西・神戸エリアでのU14交流",
+    title: "海外チームとの関西・神戸エリアでのU14交流",
     detail: "RBA UNITED U14を含む合同練習・交流試合などを検討しています。訪日側の渡航予定、対戦チーム、会場、参加費、運営責任の条件は協議中です。",
     note: "本ページは大会開催・申込受付・参加確約を発表するものではありません。正式募集が決まった場合に別途案内します。",
     href: "/ja/international", linkText: "国際交流事業"

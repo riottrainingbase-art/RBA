@@ -10,10 +10,9 @@ const INK = "#121110";
 
 export function UnitedHero() {
   const stops: [string, string, string][] = [
-    ["JAN", "神戸", "グアムU14 国際交流"],
-    ["FEB", "柴田", "RIZEHOPE JAPAN 2027"],
+    ["JAN", "神戸", "海外U14 国際交流"],
     ["MAR", "神崎", "国際ユースカップ"],
-    ["APR", "福岡", "フィリピンチーム来日"],
+    ["APR", "福岡", "海外チーム来日"],
     ["JUN", "ケムニッツ", "ドイツの大会へ（準備中）"],
   ];
   return (
@@ -38,7 +37,7 @@ export function UnitedHero() {
       </div>
       <div className="border-t-4 px-5 py-5 sm:px-8" style={{ borderColor: INK, background: "#fff" }}>
         <p className="text-xs font-black tracking-[.25em]" style={{ color: ORANGE }}>2027 INTERNATIONAL SEASON — 確定しているシーズン</p>
-        <ol className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        <ol className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {stops.map(([month, place, label], i) => (
             <li key={place} className="flex items-baseline gap-3">
               <span className="text-2xl font-black" style={{ color: ORANGE }}>{month}</span>
@@ -94,10 +93,6 @@ export function UnitedSeasonProof() {
       <p className="text-xs font-black tracking-[.25em]" style={{ color: ORANGE }}>UNITED / PROOF — 国際交流の実績</p>
       <h3 id="united-proof-title" className="mt-2 text-2xl font-black sm:text-3xl">国際シーズンは、もう始まっている。</h3>
       <p className="mt-3 max-w-3xl text-sm leading-7">2027年のカレンダーは、実績の上に立っています。RBAがこれまでに実施した国際交流のうち、公表済みの記録です。</p>
-      <figure className="mt-6" style={{ maxWidth: 520 }}>
-        <img src="/media/okinawa-camp-2026/practice.jpg" alt="RBAの国際交流キャンプで練習する選手たち" width={576} height={1024} loading="lazy" className="w-full" />
-        <figcaption className="mt-2 text-xs leading-6 text-black/60">RBAの育成活動の写真です（過去の活動より）。</figcaption>
-      </figure>
       <div className="mt-6">
         {rows.map(([date, place, body]) => (
           <div key={place + date} className="grid gap-1 border-t-2 py-4 sm:grid-cols-[110px_190px_1fr] sm:gap-4" style={{ borderColor: INK }}>
@@ -123,7 +118,7 @@ export function UnitedCtaBand() {
       <p className="text-xs font-black tracking-[.25em]">UNITED / JOIN — 参加する</p>
       <h3 id="united-cta-title" className="mt-3 text-3xl font-black leading-tight sm:text-4xl">次の大会は、もう決まっている。</h3>
       <p className="mt-4 max-w-3xl text-sm font-bold leading-7">
-        2027年シーズンの大会は、上のカレンダーの通り順次決まっています。確定した大会から、受付が進んでいます。参加したい大会を選び、日程と条件を確認してください。迷っている段階でも、窓口で相談できます。
+        2027年シーズンの大会は、上のカレンダーの通り確定しています。受付は大会ごとに進んでいます。参加したい大会を選び、日程と条件を確認してください。迷っている段階でも、窓口で相談できます。
       </p>
       <div className="mt-6 flex flex-wrap gap-3">
         <a href="/ja/united/apply" className="inline-flex min-h-[52px] items-center justify-center px-6 py-3 text-base font-black text-white" style={{ background: INK }}>参加したい大会を選ぶ →</a>
@@ -183,16 +178,16 @@ export function UnitedHowItPlays() {
 
 export function UnitedCalendar() {
   const rows: [string, string, string, string][] = [
-    ["1/5（火）–1/10（日）", "神戸｜グアムU14 国際交流", "グアムU14チームとの国際交流。国内選手は1日から参加できます（一般交流 1日8,800円／2日15,400円・税込）。", "/ja/events/kobe-boys-u14-exchange-2027"],
+    ["1/5（火）–1/10（日）", "神戸｜海外U14 国際交流", "海外U14チームとの国際交流。国内選手は1日から参加できます（一般交流 1日8,800円／2日15,400円・税込）。", "/ja/events/kobe-boys-u14-exchange-2027"],
     ["3/27（土）・3/28（日）", "神崎｜KANZAKI INTERNATIONAL YOUTH CUP 2027", "千葉・神崎町でHBCと開催する国際ユースカップ。U12（2014年生まれ）／U13（2013年生まれ）・チーム参加。", "/ja/events/chiba-development-camp-2027#kanzaki-cup"],
-    ["4/24（土）・4/25（日）", "福岡｜国際交流大会", "U13（2014年生まれ中心）の国際交流大会。フィリピンのチームが来日します。", "/ja/events/fukuoka-global-youth-cup-2027"],
+    ["4/24（土）・4/25（日）", "福岡｜国際交流大会", "U13（2014年生まれ中心）の国際交流大会。海外のチームが来日します。", "/ja/events/fukuoka-global-youth-cup-2027"],
     ["6/25（金）–6/27（日）", "ケムニッツ｜Noah-Berge-Cup", "ドイツ・ケムニッツのU12／U13大会。RBA UNITEDとしての出場に向けて準備中です（登録手続きは完了していません）。", "/ja/stories/chemnitz"],
   ];
   return (
     <section className="mt-10" aria-labelledby="united-calendar-title">
       <p className="text-xs font-black tracking-[.25em]" style={{ color: ORANGE }}>UNITED / 2027 INTERNATIONAL SEASON — 活動カレンダー</p>
       <h3 id="united-calendar-title" className="mt-2 text-2xl font-black sm:text-3xl">神戸から、ケムニッツまで。一つの国際シーズン。</h3>
-      <p className="mt-3 max-w-3xl text-sm leading-7">2027年のUNITEDは、点ではなく線でつながるシーズンです。1月の神戸（グアムとの交流）から、3月の神崎、4月の福岡（フィリピン来日）、6月のドイツ・ケムニッツまで。このカレンダーには、日程と開催地が決まった活動を載せています。ケムニッツは出場に向けて準備中です。調整中の企画は、下の年間スケジュールとあわせて、決まり次第ここに追加します。</p>
+      <p className="mt-3 max-w-3xl text-sm leading-7">2027年のUNITEDは、点ではなく線でつながるシーズンです。1月の神戸（海外チームとの交流）から、3月の神崎、4月の福岡（海外チーム来日）、6月のドイツ・ケムニッツまで。このカレンダーには、確定した活動だけを載せています。調整中の企画は、下の年間スケジュールとあわせて、決まり次第ここに追加します。</p>
       <div className="mt-5 bg-white">
         {rows.map(([date, title, body, href]) => (
           <a key={title} href={href} className="grid gap-2 border-t-2 px-4 py-4 transition hover:bg-[#F6F5F1] sm:grid-cols-[220px_1fr] sm:gap-4 sm:px-5" style={{ borderColor: INK }}>

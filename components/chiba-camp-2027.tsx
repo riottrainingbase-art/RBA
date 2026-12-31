@@ -176,7 +176,7 @@ export function ChibaCamp2027({ locale }: { locale: Lang }) {
               </div>
               <div className="border border-[#C9A86A]/50 p-5">
                 <p className="text-xs font-black tracking-[.15em] text-[#C9A86A]">国際ゲスト</p>
-                <p className="mt-3 text-sm font-bold leading-7">フィリピンのユースチーム<br />（選手16名・コーチ4名）</p>
+                <p className="mt-3 text-sm font-bold leading-7">海外のユースチーム<br />（選手16名・コーチ4名）</p>
               </div>
               <div className="border border-[#C9A86A]/50 p-5">
                 <p className="text-xs font-black tracking-[.15em] text-[#C9A86A]">会場</p>

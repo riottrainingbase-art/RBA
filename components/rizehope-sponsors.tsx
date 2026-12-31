@@ -273,7 +273,7 @@ const ja: Copy = {
   teamsAdjusting: [
     { name: "モンゴル（INJ – Center for Nomadic Knowledge）", note: "チーム参加に向けて調整中" },
     { name: "韓国からの個人参加（RBA UNITED）", note: "参加に向けて調整中" },
-    { name: "Passion Sports（フィリピン）", note: "チーム参加に向けて調整中" },
+    { name: "海外チーム", note: "チーム参加に向けて調整中" },
     { name: "鶴岡バスケのひろば（山形）", note: "参加を再検討中" },
   ],
   teamsNote: "「調整中」のチームは、正式な申込・承認が完了するまで出場は確定しません。このほか、台湾・ベトナムを含む海外チームへの招待も広げています。確定状況は申込締切後に更新します。",
@@ -446,7 +446,7 @@ const en: Copy = {
   teamsAdjusting: [
     { name: "Mongolia (INJ – Center for Nomadic Knowledge)", note: "Team participation in discussion" },
     { name: "Individual entry from Korea (RBA UNITED)", note: "Participation in discussion" },
-    { name: "Passion Sports (Philippines)", note: "Team participation in discussion" },
+    { name: "Overseas team", note: "Team participation in discussion" },
     { name: "Tsuruoka Basket no Hiroba (Yamagata)", note: "Reconsidering participation" },
   ],
   teamsNote: "Teams listed as “in discussion” are not confirmed until formal application and approval are complete. Invitations are also being extended to overseas teams including Taiwan and Vietnam. The confirmed list will be updated after the application deadline.",
@@ -619,7 +619,7 @@ const zhTw: Copy = {
   teamsAdjusting: [
     { name: "蒙古（INJ – Center for Nomadic Knowledge）", note: "球隊參加協調中" },
     { name: "來自韓國的個人參加（RBA UNITED）", note: "參加協調中" },
-    { name: "Passion Sports（菲律賓）", note: "球隊參加協調中" },
+    { name: "海外球隊", note: "球隊參加協調中" },
     { name: "鶴岡籃球廣場（山形）", note: "重新考慮參加中" },
   ],
   teamsNote: "「協調中」的球隊，在正式申請與核准完成前，參賽尚未確定。此外，也正向包含台灣、越南在內的海外球隊擴大邀請。確定狀況將於申請截止後更新。",
@@ -792,7 +792,7 @@ const zhCn: Copy = {
   teamsAdjusting: [
     { name: "蒙古（INJ – Center for Nomadic Knowledge）", note: "球队参加协调中" },
     { name: "来自韩国的个人参加（RBA UNITED）", note: "参加协调中" },
-    { name: "Passion Sports（菲律宾）", note: "球队参加协调中" },
+    { name: "海外球队", note: "球队参加协调中" },
     { name: "鹤冈篮球广场（山形）", note: "重新考虑参加中" },
   ],
   teamsNote: "“协调中”的球队，在正式申请与批准完成前，参赛尚未确定。此外，也正向包括台湾、越南在内的海外球队扩大邀请。确定状况将于申请截止后更新。",
@@ -965,7 +965,7 @@ const ko: Copy = {
   teamsAdjusting: [
     { name: "몽골(INJ – Center for Nomadic Knowledge)", note: "팀 참가를 향해 조정 중" },
     { name: "한국에서 온 개인 참가(RBA UNITED)", note: "참가를 향해 조정 중" },
-    { name: "Passion Sports(필리핀)", note: "팀 참가를 향해 조정 중" },
+    { name: "해외 팀", note: "팀 참가를 향해 조정 중" },
     { name: "쓰루오카 바스케노히로바(야마가타)", note: "참가를 재검토 중" },
   ],
   teamsNote: "'조정 중'인 팀은 정식 신청・승인이 완료될 때까지 출전이 확정되지 않습니다. 이 외에도 대만・베트남을 포함한 해외 팀으로 초대를 넓히고 있습니다. 확정 상황은 신청 마감 후 갱신합니다.",
@@ -1138,7 +1138,7 @@ const mn: Copy = {
   teamsAdjusting: [
     { name: "Монгол (INJ – Center for Nomadic Knowledge)", note: "Багийн оролцоог тохиролцож байна" },
     { name: "Солонгосоос ирэх хувийн оролцоо (RBA UNITED)", note: "Оролцоог тохиролцож байна" },
-    { name: "Passion Sports (Филиппин)", note: "Багийн оролцоог тохиролцож байна" },
+    { name: "Гадаад баг", note: "Багийн оролцоог тохиролцож байна" },
     { name: "Цүрүока Баскет-но-Хироба (Ямагата)", note: "Оролцоог дахин хэлэлцэж байна" },
   ],
   teamsNote: "'Тохиролцож буй' багууд нь албан ёсны өргөдөл・зөвшөөрөл дуусах хүртэл оролцоо нь баталгаажаагүй. Үүнээс гадна Тайвань・Вьетнамыг оролцуулсан гадаад багуудад урилгыг өргөтгөж байна. Баталгаажсан байдлыг өргөдлийн эцсийн хугацааны дараа шинэчилнэ.",
@@ -1205,9 +1205,17 @@ export function RizehopeSponsors({ locale, open }: { locale: RizehopeSponsorLoca
           <Image className={styles.photoHero} src="/media/rizehope/arena-bench.jpg" alt={c.heroCaption} width={1206} height={908} priority />
           <figcaption>{c.heroCaption}</figcaption>
         </figure>
-        <figure style={{ margin: "14px 0 0" }}>
-          <Image className={styles.photoWide} src="/media/rizehope/team-huddle.jpg" alt={c.kidsCaption} width={1206} height={908} />
-        </figure>
+        <div className={styles.gallery}>
+          <figure>
+            <Image src="/media/rizehope/team-huddle.jpg" alt={c.kidsCaption} width={1206} height={908} />
+          </figure>
+          <figure>
+            <Image src="/media/rizehope/team-lineup.jpg" alt={c.kidsCaption} width={1206} height={908} />
+          </figure>
+          <figure>
+            <Image src="/media/rizehope/player-intro.jpg" alt={c.kidsCaption} width={1206} height={904} />
+          </figure>
+        </div>
       </div>
 
       <section className={styles.band}>
@@ -1244,7 +1252,7 @@ export function RizehopeSponsors({ locale, open }: { locale: RizehopeSponsorLoca
           <p className={styles.small}>{c.festivalNote}</p>
           <div className={styles.split}>
             <figure>
-              <Image className={styles.photoWide} src="/media/rizehope/spotlight-girls.jpg" alt={c.kidsCaption} width={1206} height={904} />
+              <Image className={styles.photoWide} src="/media/rizehope/festival-dance.jpg" alt={c.kidsCaption} width={1206} height={904} />
               <figcaption>{c.kidsCaption}</figcaption>
             </figure>
             <div>
@@ -1256,6 +1264,9 @@ export function RizehopeSponsors({ locale, open }: { locale: RizehopeSponsorLoca
               </figure>
             </div>
           </div>
+          <figure className={styles.wideFigure}>
+            <Image className={styles.photoWide} src="/media/rizehope/spotlight-girls.jpg" alt={c.kidsCaption} width={1206} height={904} />
+          </figure>
         </div>
       </section>
 

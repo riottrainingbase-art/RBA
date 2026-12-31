@@ -58,7 +58,7 @@ export function publicProgrammeCatalogue(locale:Locale,now=new Date()):CalendarP
     applicationUrl:"/international/rizehope-japan-2027",japaneseInfoPath:undefined
   });
   localized("kobe-guam-u14-2027",{
-    title:t("Kobe × Guam Boys U14 Exchange","Kobe × Guam Boys U14 Exchange","神戸・關島男子U14國際交流","고베·괌 남자 U14 국제 교류","神戸・关岛男子U14国际交流"),
+    title:t("Kobe Boys U14 International Exchange","Kobe Boys U14 International Exchange","神戸男子U14國際交流","고베 남자 U14 국제 교류","神戸男子U14国际交流"),
     date:t("6–7 Jan 2027 (planned)","6–7 Jan 2027 (planned)","2027年1月6至7日（預定）","2027년 1월 6~7일 (예정)","2027年1月6至7日（预定）"),
     place:t("Kobe / Hanshin area (venue being arranged)","Kobe / Hanshin area (venue being arranged)","神戸・阪神地區（場地協調中）","고베·한신 지역 (장소 조정 중)","神戸・阪神地区（场地协调中）"),
     audience:t("Boys U14 teams and individuals","Boys U14 teams and individuals","男子U14球隊・個人","남자 U14 팀·개인","男子U14球队・个人"),

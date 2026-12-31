@@ -29,7 +29,7 @@ export default function KobeCheckoutPage() {
     <section className="bg-[#ff6b13] px-5 py-12"><div className="mx-auto max-w-5xl">
       <p className="text-xs font-black tracking-[.2em]">RBA UNITED / BOYS U14 / KOBE 2027</p>
       <h1 className="mt-3 text-[clamp(2.3rem,6vw,5rem)] font-black leading-[1.1]">一般交流の料金と<br/>参加・決済手順。</h1>
-      <p className="mt-5 max-w-3xl text-base font-bold leading-8">2027年1月6・7日の男子U14国際交流（神戸・関西エリア）。個人参加とチーム参加は別料金です。1月5日はグアム到着日、1月8日は追加交流の調整日であり、本料金の対象外です。</p>
+      <p className="mt-5 max-w-3xl text-base font-bold leading-8">2027年1月6・7日の男子U14国際交流（神戸・関西エリア）。個人参加とチーム参加は別料金です。1月5日は海外チームの到着日、1月8日は追加交流の調整日であり、本料金の対象外です。</p>
       <p className="mt-5 max-w-3xl border-l-4 border-black bg-white/90 p-4 text-sm leading-7 font-bold">{active ? "Stripeの決済ページに進めます。決済前に参加登録の内容・日程・参加規約を再度ご確認ください。" : "現在は申込意向の受付段階です。会場使用許可、年齢資格、競技時間と返金条件が未確定のため、カード決済は開始していません。正式受付の条件を満たしてから有効化します。"}</p>
     </div></section>
     <section className="mx-auto max-w-5xl px-5 py-12">

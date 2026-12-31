@@ -54,7 +54,7 @@ export const programmes: readonly Programme[] = [
     date:["24–25 APR 2027 (tentative)","4月24〜25日（土・日／候補）","2027.4.24–25（暫定）","2027.4.24–25 (잠정)","2027.4.24–25（暂定）"],
     datePrimary:["24–25 APR","4月24〜25日","4月24–25日","4월 24–25일","4月24–25日"],
     dateSecondary:["Tentative","開催調整中","籌備中","조율 중","筹备中"],
-    title:["Fukuoka U13 Japan–Philippines Exchange 2027","福岡U13 日比国際交流｜親善試合・合同クリニック","福岡U13 日菲國際交流 2027","후쿠오카 U13 일본·필리핀 국제교류 2027","福冈U13 日菲国际交流 2027"],
+    title:["Fukuoka U13 International Exchange 2027","福岡U13 国際交流｜親善試合・合同クリニック","福岡U13 國際交流 2027","후쿠오카 U13 국제교류 2027","福冈U13 国际交流 2027"],
     place:["Fukuoka area (venue pending)","福岡市周辺（会場調整中）","福岡市周邊（場地待定）","후쿠오카 지역 (장소 조율 중)","福冈市周边（场地待定）"],
     price:["Free interest registration; participation fee TBD","意向登録無料／参加費未定","免費意向登記／參加費待定","무료 참가 의향 등록 / 참가비 미정","免费意向登记／参加费待定"],
     audience:["2014-born U13 players, coaches, teams and adult partners","2014年生まれを中心とする選手・指導者・チーム・開催協力者","2014年出生為主的球員、教練、球隊及成人協力者","2014년생 중심 선수, 지도자, 팀 및 성인 협력자","2014年出生为主的球员、教练、球队及成人协力者"],

@@ -1,6 +1,5 @@
 import { EventPaymentHelp } from "@/components/payment-help";
 import type { Metadata } from "next";
-import Image from "next/image";
 import { SiteFrame } from "@/components/site-frame";
 import { RizehopeFestivalExperience } from "@/components/rizehope-festival-experience";
 import styles from "@/components/event-registration.module.css";
@@ -34,11 +33,6 @@ export default function RizehopeJapan2027() {
         <p className={styles.meta}>子どもたちが、世界と出会う舞台を。</p><p className={styles.meta}>バスケットボール・育成・国際交流・地域文化をつなぐ2日間。国内外U12、最大10チームを計画。</p>
         {open&&<a className={styles.primary} href="#choose">参加方法を選ぶ</a>}
       </header>
-      <div className={styles.grid} style={{marginTop:18}}>
-        <figure style={{margin:0}}><Image src="/media/rizehope/team-lineup.jpg" alt="コートに整列する選手たち" width={1206} height={908} style={{width:"100%",maxWidth:463,height:"auto",display:"block"}}/></figure>
-        <figure style={{margin:0}}><Image src="/media/rizehope/player-intro.jpg" alt="スポットライトの下での選手紹介" width={1206} height={904} style={{width:"100%",maxWidth:463,height:"auto",display:"block"}}/></figure>
-        <figure style={{margin:0}}><Image src="/media/rizehope/festival-dance.jpg" alt="子どもたちによるフェスティバルのパフォーマンス" width={1206} height={904} style={{width:"100%",maxWidth:463,height:"auto",display:"block"}}/></figure>
-      </div>
       <nav className={styles.nav} aria-label="大会ページ案内"><a href="#concept">コンセプト</a><a href="#choose">参加・決済</a><a href="#experience">大会の楽しみ方</a><a href="#teams">出場チーム</a><a href="#partners">協賛・出店</a><a href="#performance">出演相談</a><a href="#goods">記念Tシャツ</a><a href="#spectators">観戦</a></nav>
       {!open&&<p className={styles.note}>オンラインでの新規受付は終了しました。詳細はRBAへお問い合わせください。</p>}
       <section id="concept" className={styles.section}>
@@ -73,9 +67,6 @@ export default function RizehopeJapan2027() {
           {open&&<><span className={styles.step}>正式申込・前金必須</span><p>成人のチーム代表者が、1チームにつき1回、公式申込フォームを送信してください。RBAが申込内容・参加条件・枠を確認し、登録メールへ申込確認番号付きの個別前金案内をお送りします。前金33,000円は必須です。フォーム送信だけでは課金・参加枠確保・出場保証はありません。</p><a className={styles.primary} href={domesticApplication} target="_blank" rel="noopener noreferrer">国内U12チームの正式申込へ（前金33,000円）</a><p className={styles.small}>番号が不明の場合はRBAへお問い合わせください。</p></>}
           <p>決済時は申込と同じメール・正式チーム名・RBAが案内した申込確認番号を入力してください。前金だけでは出場確定しません。資格・参加枠・運営条件を審査し、正式承認後に書面で残金33,000円と支払期限をご案内します。条件・完済確認後に参加確定となります。重複決済は不要です。</p>
           <details><summary>返金・参加条件</summary><p>資格不適合・満枠・主催者都合中止・安全体制不成立・最終規約に同意できない場合・参加確定前の辞退は前金全額返金です。詳しくは申込フォームと<a href="/ja/policies">RBA参加規約</a>をご確認ください。</p></details>
-          <h4>参加者都合のキャンセル・返金</h4>
-          <div className={styles.fees}><div><span>開催初日の8日以上前</span><strong>全額返金（100%）</strong></div><div><span>開催初日の7〜4日前</span><strong>50%返金</strong></div><div><span>開催初日の3日前〜当日</span><strong>原則として返金なし</strong></div></div>
-          <p className={styles.small}>主催者都合による中止の場合は全額返金します。参加区分ごとの書面条件とRBA参加規約が優先します。</p>
         </div>
       </section>
       <section id="united" className={styles.section}>
@@ -97,9 +88,6 @@ export default function RizehopeJapan2027() {
           {open&&<><span className={styles.step}>参加希望・前金のお手続き</span><p>小学6年生の保護者は公式フォームから登録してください。小学5年生は現在のフォーム対象と異なるため、先にRBAへ参加資格をご相談ください。RBAが資格・編成・規約・定員を確認し、正式条件を書面で提示し、保護者の同意後に個別の前金決済（12,400円、申込番号に紐づく）をご案内します。</p><a className={styles.primary} href={unitedInterest} target="_blank" rel="noopener noreferrer">小学6年生の参加希望を登録する</a><p className={styles.small}>小学5年生の参加相談：<a href="mailto:riot.training.base@gmail.com">RBA公式メール</a>。希望登録時に支払いは不要です。前金のみで出場確定とはなりません。</p></>}
           <h4>大会で取り組む育成テーマ</h4><ul><li>ボールを持つ前の判断、スペーシング、仲間との連携</li><li>攻守の切替、1対1・数的優位の判断、ゲーム中のコミュニケーション</li><li>試合後の振り返りと、次のプレーに活かす課題設定</li></ul><h4>2月の事前練習について</h4><p>2月6日・7日のキャンプを、希望選手の事前練習・チームづくりに活用する計画です。会場・実施条件が確定後に別途案内します。キャンプは任意参加で、大会参加費には含まれません。</p><p>既に登録・支払済みの方は再登録・再決済不要です。RBAからの個別案内をご確認ください。前金の照合と正式承認を経て、残金と支払期限を書面でご案内します。宿泊・移動費は別途。</p>
           <details><summary>全額返金となる場合</summary><p>資格不適合・満枠・編成不可・主催者都合による中止・安全体制不成立・最終規約不同意・正式承認前の辞退は前金全額返金。</p></details>
-          <h4>参加者都合のキャンセル・返金</h4>
-          <div className={styles.fees}><div><span>開催初日の8日以上前</span><strong>全額返金（100%）</strong></div><div><span>開催初日の7〜4日前</span><strong>50%返金</strong></div><div><span>開催初日の3日前〜当日</span><strong>原則として返金なし</strong></div></div>
-          <p className={styles.small}>主催者都合による中止の場合は全額返金します。参加区分ごとの書面条件とRBA参加規約が優先します。</p>
         </div>
       </section>
       <section id="international" className={styles.section}>
@@ -120,7 +108,7 @@ export default function RizehopeJapan2027() {
           <ul>
             <li><strong>モンゴル（INJ – Center for Nomadic Knowledge）</strong> — チーム参加に向けて調整中</li>
             <li><strong>韓国からの個人参加（RBA UNITED）</strong> — 参加に向けて調整中</li>
-            <li><strong>Passion Sports（フィリピン）</strong> — チーム参加に向けて調整中</li>
+            <li><strong>海外チーム</strong> — チーム参加に向けて調整中</li>
             <li><strong>鶴岡バスケのひろば（山形）</strong> — 参加を再検討中</li>
           </ul>
           <p className={styles.small}>「調整中」のチームは、正式な申込・承認が完了するまで出場は確定しません。このほか、台湾・ベトナムを含む海外チームへの招待も広げています。確定状況は申込締切後に更新します。</p>

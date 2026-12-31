@@ -158,15 +158,15 @@ export const registrationTranslations={
   ],
   "kobe": [
     [
-      "Kobe–Guam boys’ U14 exchange",
+      "Kobe boys’ U14 international exchange",
       "6–8 January proposed (no game on 9 January) | Confirm event conditions; free expression of interest."
     ],
     [
-      "神戶・關島男子U14國際交流",
+      "神戶男子U14國際交流",
       "暫定1月6日至8日（1月9日無比賽）｜確認舉辦條件，免費登記參加意願。"
     ],
     [
-      "고베·괌 남자 U14 국제 교류",
+      "고베 남자 U14 국제 교류",
       "1월 6~8일 예정(1월 9일 경기 없음) | 개최 조건 확인 및 무료 참가 의향 등록."
     ]
   ],
@@ -177,15 +177,15 @@ export const registrationTranslations={
   ],
   "fukuoka-u13": [
     [
-      "Fukuoka U13 Japan–Philippines exchange",
+      "Fukuoka U13 international exchange",
       "24–25 April proposed | Free registration of interest in participation or collaboration."
     ],
     [
-      "福岡U13日菲國際交流",
+      "福岡U13國際交流",
       "暫定4月24、25日｜免費登記參加或合作意願。"
     ],
     [
-      "후쿠오카 U13 일본·필리핀 국제 교류",
+      "후쿠오카 U13 국제 교류",
       "4월 24~25일 예정 | 무료 참가·협력 의향 등록."
     ]
   ],
@@ -419,7 +419,7 @@ export const malayRegistrationTranslations={
     "21 Februari | Klinik pembangunan dan 3x3 domestik Jepun; yuran dan status pendaftaran ditunjukkan pada halaman rasmi bahasa Jepun."
   ],
   "kobe": [
-    "Pertukaran U14 lelaki Kobe–Guam",
+    "Pertukaran U14 lelaki antarabangsa Kobe",
     "6–8 Januari dicadangkan (tiada perlawanan pada 9 Januari) | Sahkan syarat acara; pendaftaran minat percuma."
   ],
   "kanzaki-cup": [
@@ -427,7 +427,7 @@ export const malayRegistrationTranslations={
     "27–28 Mac | Gimnasium Sekolah Menengah Kanzaki, Chiba. Piala antarabangsa U12/U13 bersama kem pembangunan Chiba (yuran kem antarabangsa USD 219 untuk dua hari / USD 129 untuk sehari). Penyertaan pasukan luar negara disahkan melalui sebut harga bertulis individu. Pendaftaran dalam bahasa Jepun."
   ],
   "fukuoka-u13": [
-    "Pertukaran U13 Jepun–Filipina, Fukuoka",
+    "Pertukaran U13 antarabangsa, Fukuoka",
     "24–25 April dicadangkan | Pendaftaran minat penyertaan atau kerjasama secara percuma."
   ],
   "nikaho": [

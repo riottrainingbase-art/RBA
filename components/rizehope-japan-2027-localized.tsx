@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { PaymentHelp, RegistrationJourney } from "@/components/payment-help";
 import styles from "@/components/event-registration.module.css";
 
@@ -11,7 +10,7 @@ import styles from "@/components/event-registration.module.css";
  * RizehopeFestivalExperience. Prices and the deposit/balance structure are
  * copied from the Japanese page unchanged.
  */
-export type RizehopeLocale = "zh-tw" | "ko" | "zh-cn" | "mn" | "en";
+export type RizehopeLocale = "zh-tw" | "ko" | "zh-cn" | "mn";
 
 const domesticApplication = "https://form.jotform.com/263223566035050";
 const unitedInterest = "https://form.jotform.com/263243952545057";
@@ -22,7 +21,6 @@ const sponsorPageLabel: Record<RizehopeLocale, string> = {
   ko: "후원 상세 보기(후원금 사용처・특전・타이틀 파트너 ¥500,000(안))",
   "zh-cn": "赞助详情（赞助金用途・权益・冠名合作伙伴¥500,000（提案））",
   mn: "Ивээн тэтгэлгийн дэлгэрэнгүй(хөрөнгийн зарцуулалт・эрх・Нэрэмжит түнш ¥500,000(санал))",
-  en: "Full sponsorship details (use of funds, benefits and the Title Partner plan ¥500,000, proposal)",
 };
 const vendorForm = "https://form.jotform.com/263334944010046";
 const danceForm = "https://form.jotform.com/263334797237063";
@@ -36,7 +34,6 @@ export const rizehopeLang: Record<RizehopeLocale, string> = {
   ko: "ko",
   "zh-cn": "zh-CN",
   mn: "mn",
-  en: "en",
 };
 
 type Copy = {
@@ -54,8 +51,6 @@ type Copy = {
   individualNote: string; indStepLabel: string; individualStep: string; individualCta: string; individualSmall: string; mailLabel: string;
   themesH: string; themes: string[]; campH: string; campBody: string; individualAfter: string;
   refund2Summary: string; individualRefund: string;
-  bandH: string; bandRows: { when: string; rate: string }[]; bandNote: string;
-  photosAlt: [string, string, string];
   overseasH: string; overseasBody: string; overseasFree: string; overseasCta: string; overseasAlt: string; overseasNote: string;
   experienceH: string; experienceIntro: string;
   expCards: { kicker: string; title: string; body: string }[]; experienceSmall: string;
@@ -123,8 +118,6 @@ const zhtw: Copy = {
   individualAfter: "已登記或已付款者無須再次登記或付款。請確認 RBA 的個別通知。經預付金核對與正式核准後，將以書面通知餘額與付款期限。住宿與交通費另計。",
   refund2Summary: "全額退款的情況",
   individualRefund: "資格不符、額滿、無法編成、主辦方因素取消、安全體制無法成立、不同意最終規約、正式核准前退出，預付金全額退還。",
-  bandH: "參加者取消時的退款", bandRows: [{ when: "活動首日8天以上前", rate: "全額退款（100%）" }, { when: "活動首日7〜4天前", rate: "退款50%" }, { when: "活動首日3天前至當日", rate: "原則上不退款" }], bandNote: "主辦方取消活動時，已付款項全額退還。個別類別的書面條件與RBA參加規約優先適用。",
-  photosAlt: ["球員在球場上列隊", "聚光燈下的球員介紹", "小球員的節慶演出"],
   overseasH: "03 海外U12球隊",
   overseasBody: "請由成年代表人告知參加條件與希望人數。競技參加費、期限與條件以書面確定後，再寄送個別付款通知。旅費為另外的契約。",
   overseasFree: "申請免費。請使用同一球隊名稱及代表人信箱申請，可索取一般費用、早鳥價與截止日期。收到 RBA 書面條件後，可回覆條件；受邀後再登記或更新名單。請勿在 RBA 邀請前提交球員資料。",
@@ -222,7 +215,7 @@ const zhtw: Copy = {
   teamsAdjusting: [
     { name: "蒙古（INJ – Center for Nomadic Knowledge）", note: "球隊參加協調中" },
     { name: "來自韓國的個人參加（RBA UNITED）", note: "參加協調中" },
-    { name: "Passion Sports（菲律賓）", note: "球隊參加協調中" },
+    { name: "海外球隊", note: "球隊參加協調中" },
     { name: "鶴岡籃球廣場（山形）", note: "重新考慮參加中" },
   ],
   teamsNote: "「協調中」的球隊，在正式申請與核准完成前，參賽尚未確定。此外，也正向包含台灣、越南在內的海外球隊擴大邀請。確定狀況將於申請截止後更新。",
@@ -269,8 +262,6 @@ const ko: Copy = {
   individualAfter: "이미 등록 · 결제하신 분은 재등록 · 재결제가 필요 없습니다. RBA의 개별 안내를 확인해 주세요. 선금 대조와 정식 승인을 거쳐, 잔금과 결제 기한을 서면으로 안내합니다. 숙박 · 이동비는 별도입니다.",
   refund2Summary: "전액 환불되는 경우",
   individualRefund: "자격 부적합 · 정원 마감 · 편성 불가 · 주최자 사정에 의한 취소 · 안전 체제 불성립 · 최종 규약 부동의 · 정식 승인 전 사퇴는 선금 전액 환불입니다.",
-  bandH: "참가자 사정에 의한 취소 · 환불", bandRows: [{ when: "행사 첫날 8일 이상 전", rate: "전액 환불 (100%)" }, { when: "행사 첫날 7~4일 전", rate: "50% 환불" }, { when: "행사 첫날 3일 전~당일", rate: "원칙적으로 환불 없음" }], bandNote: "주최자 사정으로 행사가 취소되는 경우 결제 금액은 전액 환불됩니다. 참가 구분별 서면 조건과 RBA 참가 규약이 우선 적용됩니다.",
-  photosAlt: ["코트에 선 선수들", "스포트라이트 아래 선수 소개", "어린 선수들의 페스티벌 공연"],
   overseasH: "03 해외 U12 팀",
   overseasBody: "성인 대표자가 참가 조건과 희망 인원을 알려 주세요. 경기 참가비 · 기한 · 조건을 서면으로 확정한 뒤, 개별 결제를 안내합니다. 여행비는 별도 계약입니다.",
   overseasFree: "신청은 무료입니다. 같은 클럽 이름과 성인 대표자 이메일로 신청해 주세요. 참가비를 엔화로, 얼리버드 요금과 그 기한을 요청할 수 있습니다. RBA가 서면 조건을 보낸 뒤 조건에 회신할 수 있으며, 초청받은 뒤 명단을 등록하거나 교체할 수 있습니다. RBA가 명단 제출을 초청하기 전에는 선수 정보를 입력하지 마세요.",
@@ -368,7 +359,7 @@ const ko: Copy = {
   teamsAdjusting: [
     { name: "몽골(INJ – Center for Nomadic Knowledge)", note: "팀 참가를 향해 조정 중" },
     { name: "한국에서 온 개인 참가(RBA UNITED)", note: "참가를 향해 조정 중" },
-    { name: "Passion Sports(필리핀)", note: "팀 참가를 향해 조정 중" },
+    { name: "해외 팀", note: "팀 참가를 향해 조정 중" },
     { name: "쓰루오카 바스케노히로바(야마가타)", note: "참가를 재검토 중" },
   ],
   teamsNote: "'조정 중'인 팀은 정식 신청・승인이 완료될 때까지 출전이 확정되지 않습니다. 이 외에도 대만・베트남을 포함한 해외 팀으로 초대를 넓히고 있습니다. 확정 상황은 신청 마감 후 갱신합니다.",
@@ -415,8 +406,6 @@ const zhcn: Copy = {
   individualAfter: "已登记或已付款者无需再次登记或付款。请确认 RBA 的个别通知。经预付金核对与正式批准后，将以书面形式通知余额与付款期限。住宿与交通费另计。",
   refund2Summary: "全额退款的情况",
   individualRefund: "资格不符、满员、无法编组、主办方原因取消、安全体制无法成立、不同意最终规章、正式批准前退出，预付金全额退还。",
-  bandH: "参加者取消时的退款", bandRows: [{ when: "活动首日8天以上前", rate: "全额退款（100%）" }, { when: "活动首日7〜4天前", rate: "退款50%" }, { when: "活动首日3天前至当日", rate: "原则上不退款" }], bandNote: "主办方取消活动时，已付款项全额退还。个别类别的书面条件与RBA参加规约优先适用。",
-  photosAlt: ["球员在球场上列队", "聚光灯下的球员介绍", "小球员的节庆表演"],
   overseasH: "03 海外U12球队",
   overseasBody: "请由成年代表人告知参加条件与希望人数。竞技参加费、期限与条件以书面形式确定后，再发送个别付款通知。旅费为另外的合同。",
   overseasFree: "申请免费。请使用同一球队名称及代表人邮箱申请，可索取一般费用、早鸟价与截止日期。收到 RBA 书面条件后，可回复条件；受邀后再登记或更新名单。请勿在 RBA 邀请前提交球员资料。",
@@ -514,7 +503,7 @@ const zhcn: Copy = {
   teamsAdjusting: [
     { name: "蒙古（INJ – Center for Nomadic Knowledge）", note: "球队参加协调中" },
     { name: "来自韩国的个人参加（RBA UNITED）", note: "参加协调中" },
-    { name: "Passion Sports（菲律宾）", note: "球队参加协调中" },
+    { name: "海外球队", note: "球队参加协调中" },
     { name: "鹤冈篮球广场（山形）", note: "重新考虑参加中" },
   ],
   teamsNote: "“协调中”的球队，在正式申请与批准完成前，参赛尚未确定。此外，也正向包括台湾、越南在内的海外球队扩大邀请。确定状况将于申请截止后更新。",
@@ -561,8 +550,6 @@ const mn: Copy = {
   individualAfter: "Аль хэдийн бүртгүүлсэн эсвэл төлсөн бол дахин бүртгүүлэх, төлөх шаардлагагүй. RBA-ийн тусдаа мэдэгдлийг шалгана уу. Урьдчилгааг тулган шалгаж, албан ёсоор батлагдсаны дараа үлдэгдэл болон төлбөрийн хугацааг бичгээр мэдэгдэнэ. Байр, тээврийн зардал тусдаа.",
   refund2Summary: "Бүрэн буцаан олгох тохиолдлууд",
   individualRefund: "Шаардлага хангахгүй, орон тоо дүүрсэн, бүрэлдэхүүн бүрдэхгүй, зохион байгуулагчийн шалтгаанаар цуцлагдсан, аюулгүй байдлын тогтолцоо бүрдээгүй, эцсийн дүрэмтэй санал нийлэхгүй, албан ёсоор батлагдахаас өмнө татгалзсан тохиолдолд урьдчилгааг бүрэн буцаан олгоно.",
-  bandH: "Оролцогчийн зүгээс цуцлах · буцаан олголт", bandRows: [{ when: "Эхний өдрөөс 8-аас дээш хоногийн өмнө", rate: "Бүрэн буцаан олголт (100%)" }, { when: "Эхний өдрөөс 7–4 хоногийн өмнө", rate: "50% буцаан олголт" }, { when: "Эхний өдрөөс 3 хоногийн өмнөөс өдөр хүртэл", rate: "Зарчмын хувьд буцаан олголтгүй" }], bandNote: "Зохион байгуулагчийн шалтгаанаар арга хэмжээ цуцлагдвал төлбөр бүрэн буцаан олгогдоно. Тухайн төрлийн бичгэн нөхцөл болон RBA-ийн оролцооны дүрэм давуу хэрэглэнэ.",
-  photosAlt: ["Талбайд жагссан тоглогчид", "Гэрэлтүүлгийн дорх тоглогчдын танилцуулга", "Залуу тоглогчдын наадмын үзүүлбэр"],
   overseasH: "03 Гадаадын U12 баг",
   overseasBody: "Насанд хүрсэн төлөөлөгч оролцооны нөхцөл болон хүссэн хүний тоог мэдэгдэнэ үү. Тэмцээний оролцооны төлбөр, хугацаа, нөхцөлийг бичгээр эцэслэн тогтоосны дараа тусдаа төлбөрийн мэдэгдлийг илгээнэ. Аяллын зардал нь тусдаа гэрээ.",
   overseasFree: "Өргөдөл үнэгүй. Нэг багийн нэр болон насанд хүрсэн төлөөлөгчийн и-мэйлээр өргөдөл гаргана уу. Төлбөрийг иенээр, эрт бүртгэлийн үнэ болон түүний хугацааг хүсэж болно. RBA бичгэн нөхцөл илгээсний дараа нөхцөлд хариулах боломжтой; уригдсаны дараа бүрэлдэхүүнээ бүртгүүлэх эсвэл солих боломжтой. RBA бүрэлдэхүүн илгээхийг урихаас өмнө тоглогчдын мэдээллийг бүү оруулаарай.",
@@ -660,7 +647,7 @@ const mn: Copy = {
   teamsAdjusting: [
     { name: "Монгол (INJ – Center for Nomadic Knowledge)", note: "Багийн оролцоог тохиролцож байна" },
     { name: "Солонгосоос ирэх хувийн оролцоо (RBA UNITED)", note: "Оролцоог тохиролцож байна" },
-    { name: "Passion Sports (Филиппин)", note: "Багийн оролцоог тохиролцож байна" },
+    { name: "Гадаад баг", note: "Багийн оролцоог тохиролцож байна" },
     { name: "Цүрүока Баскет-но-Хироба (Ямагата)", note: "Оролцоог дахин хэлэлцэж байна" },
   ],
   teamsNote: "'Тохиролцож буй' багууд нь албан ёсны өргөдөл・зөвшөөрөл дуусах хүртэл оролцоо нь баталгаажаагүй. Үүнээс гадна Тайвань・Вьетнамыг оролцуулсан гадаад багуудад урилгыг өргөтгөж байна. Баталгаажсан байдлыг өргөдлийн эцсийн хугацааны дараа шинэчилнэ.",
@@ -668,161 +655,15 @@ const mn: Copy = {
   metaDescription: "2027 оны 2-р сарын 27, 28 · Мияги муж, Шибата хот. Өргөдөл хүлээн авах эцсийн хугацаа 2027 оны 1-р сарын 12. Японы дотоодын U12 багийн өргөдөл ба урьдчилгаа, ганцаарчилсан үнэгүй сонирхлын бүртгэл, гадаадын багийн оролцооны зөвлөгөө, байгууллагын ивээн тэтгэлэг, худалдаа, чир бүжгийн үзүүлбэр, дурсгалын футболкны зөвлөгөөний цонх.",
 };
 
-const en: Copy = {
-  date: "Saturday 27 & Sunday 28 February", venue: "Shibata Town Gymnasium, Miyagi", deadline: "Applications close: Tuesday, 12 January 2027",
-  tagline1: "A stage where children meet the world.", tagline2: "Two days connecting basketball, development, international exchange and local culture. Up to 10 U12 teams from Japan and overseas are planned.",
-  chooseCta: "Choose how to take part", navLabel: "Event page navigation", nav: ["Concept", "Take part & pay", "Enjoying the event", "Teams", "Sponsors & vendors", "Performances", "Event T-shirt", "Spectators"],
-  closedNote: "New online applications have closed. Please contact RBA for details.",
-  chooseH: "Choose how to take part", chooseNoteTitle: "The procedure differs by category",
-  chooseNote: "Domestic teams in Japan submit the official application form, receive an individual notice with an application confirmation number from RBA, and then pay the ¥33,000 deposit. UNITED individual entry starts with a free expression of interest. Overseas teams start with a free enquiry. The deposit is a provisional acceptance; formal participation is confirmed after review. Individual entrants receive individual payment instructions only after eligibility, squad composition and the terms are confirmed and written consent is given. If you have already paid, you do not need to pay again.",
-  chooseSmall: "Please choose the one route that applies to you. Travel costs are not included in the participation fee.",
-  audienceLabel: "Ways to take part",
-  audience: [
-    { title: "Domestic teams (Japan)", sub: "U12 · team representative", action: "¥33,000 deposit ›", href: "#domestic" },
-    { title: "Individual entry", sub: "Tohoku · parents of 5th & 6th graders (5th grade: eligibility check)", action: "Free expression of interest ›", href: "#individual" },
-    { title: "Overseas teams", sub: "Overseas U12 team representative", action: "Participation enquiry ›", href: "#international" },
-  ],
-  domesticH: "01 Domestic U12 teams (Japan)", domesticTitle: "Two days as a team", totalLabel: "Total two-day participation fee (tax incl.)", domesticTotal: "¥66,000",
-  depositLabel: "Payable on application (deposit)", balanceLabel: "Balance after formal approval", fee33: "¥33,000",
-  maxTeams: "Up to 10 teams in total are planned, including domestic, overseas and UNITED teams.",
-  stepLabel: "Formal application · deposit required",
-  domesticStep: "An adult team representative submits the official application form once per team. After RBA confirms the application details, participation conditions and places, an individual deposit notice with an application confirmation number is sent to the registered email address. The ¥33,000 deposit is required. Submitting the form alone does not create a charge, reserve a place or guarantee participation.",
-  domesticCta: "Apply as a domestic U12 team (¥33,000 deposit)", refUnknown: "If you do not know your number, please contact RBA.",
-  domesticAfter: "When paying, enter the same email address as the application, the official team name and the application confirmation number given by RBA. Paying the deposit alone does not confirm participation. RBA reviews eligibility, places and operating conditions, and after formal approval notifies the ¥33,000 balance and its deadline in writing. Participation is confirmed once the conditions and full payment are confirmed. Please do not pay twice.",
-  refundSummary: "Refunds & participation conditions",
-  domesticRefund: "The deposit is refunded in full if eligibility is not met, places are full, the organiser cancels, a safe operating structure cannot be established, the final terms cannot be agreed, or you withdraw before participation is confirmed. For details, see the application form and the ",
-  policies: "RBA participation policies",
-  individualH: "02 RBA UNITED individual entry", individualTitle: "Tohoku 5th & 6th graders / 12 places",
-  individualIntro: "No need to change your team. An individual-entry programme where you form a team with different teammates than usual and take on two days of international development exchange. Fifth graders are formally accepted after the event's U12 participation rules and squad conditions are confirmed.",
-  individualTotalLabel: "Standard total participation fee (tax incl.)", individualTotal: "¥24,800",
-  indDepositLabel: "Deposit after eligibility, composition and terms are confirmed and agreed", indBalanceLabel: "Balance after formal approval", fee124: "¥12,400",
-  individualNote: "Expressing interest is free. Registration alone creates no charge and no confirmed place. The early-bird offer has ended. Agreements and payments completed before the deadline keep their original conditions; no second payment will be requested.",
-  individualStep: "Parents of sixth graders: please register via the official form. Fifth graders: the current form covers a different group, so please first consult RBA about eligibility. After RBA confirms eligibility, composition, terms and places, the formal conditions are presented in writing and, once a parent consents, individual deposit instructions (¥12,400, linked to the application number) are sent.",
-  indStepLabel: "Expression of interest & deposit procedure", individualCta: "Register interest for a sixth grader",
-  individualSmall: "Fifth-grade participation enquiries:", mailLabel: "RBA official email",
-  themesH: "Development themes for the event",
-  themes: ["Decision-making before catching the ball, spacing and linking with teammates", "Transition play, 1-on-1 and numbers-up decisions, communication during games", "Post-game review and setting tasks to use in the next play"],
-  campH: "About the February pre-event training",
-  campBody: "The 6–7 February camp is planned as pre-event training and team-building for players who wish to take part. The venue and conditions will be announced once confirmed. The camp is optional and is not included in the event participation fee.",
-  individualAfter: "If you have already registered or paid, there is no need to register or pay again. Please check RBA's individual notice. After the deposit is reconciled and formal approval is given, the balance and its deadline are notified in writing. Accommodation and travel are separate.",
-  refund2Summary: "Cases where a full refund applies",
-  individualRefund: "The deposit is refunded in full if eligibility is not met, places are full, a squad cannot be formed, the organiser cancels, a safe operating structure cannot be established, the final terms are not agreed, or you withdraw before formal approval.",
-  bandH: "Cancellation by participants & refunds", bandRows: [{ when: "8 or more days before the first day", rate: "Full refund (100%)" }, { when: "7–4 days before the first day", rate: "50% refund" }, { when: "3 days before to the day itself", rate: "No refund in principle" }], bandNote: "If the organiser cancels the event, all payments are refunded in full. The written terms for your category and the RBA participation policies take precedence.",
-  photosAlt: ["Players lined up on court", "Player introductions under the spotlight", "A festival performance by young players"],
-  overseasH: "03 Overseas U12 teams",
-  overseasBody: "An adult representative can share your participation conditions and expected numbers. The sports participation fee, deadlines and conditions are confirmed in writing first, and individual payment instructions follow. Travel is a separate contract.",
-  overseasFree: "Applying is free. Please apply with the same club name and adult representative email throughout. You can request the fee in JPY, any early-entry rate and its deadline. Once RBA sends written terms, you can respond to them; rosters can be registered or replaced after an invitation. Please do not enter player details before RBA invites your team to submit its roster.",
-  overseasCta: "Enquire as an overseas team", overseasAlt: "Japanese event page", overseasNote: "Overseas teams: please do not use the domestic teams' payment links.",
-  experienceH: "Beyond the games, time when the children are the stars.",
-  experienceIntro: "Centred on the games, a development-exchange festival that does not lean only on winning and losing is being planned. Presentation puts children's rest and safety first and is decided once operating conditions are confirmed.",
-  expCards: [
-    { kicker: "DAY 1 | 27 Feb", title: "Meet and learn", body: "All-team introductions and an entrance ceremony, development exchange games, local performances and reflection are planned." },
-    { kicker: "DAY 2 | 28 Feb", title: "Challenge and connect", body: "Development exchange games, a cheering experience and a closing ceremony honouring every team's challenge are planned." },
-    { kicker: "FESTIVAL MARKET", title: "FESTIVAL MARKET", body: "Local food and goods, sports equipment and commemorative items. Vendors and products will be announced once conditions are confirmed." },
-  ],
-  experienceSmall: "Playing time for everyone, proper rest, guardian consent, photography and music rights, and safe spectator flow are all valued. Participating teams, the programme and performance content are still being arranged.",
-  festKicker: "RIOT BASKETBALL ACADEMY / FESTIVAL EXPERIENCE", festH: "Beyond the game, the next growth.",
-  festCards: [
-    { tag: "01 / TEAMS & PROGRAM", title: "Teams and official programme", body: "Only formally accepted teams with publication permission will be listed, together with fixtures and venue details, in sequence. Now in preparation." },
-    { tag: "02 / GAME PRESENTATION", title: "Every player matters", body: "Team introductions, MC, local performances and entrance and closing ceremonies are planned, subject to venue facilities, safety, rest and performance conditions." },
-    { tag: "03 / MEDIA", title: "Official photos and participation records", body: "Equal opportunities for photos are planned for all players. Photography, restricted sales, public use and advertising are managed under separate guardian permissions. Photo sales have not started." },
-    { tag: "04 / FAN ZONE", title: "For families and local residents", body: "Local partner shops, shooting experiences and a photo spot are being explored. Details follow once usable areas, spectator conditions and the safety plan are confirmed." },
-  ],
-  communityKicker: "SHIBATA / SENNAN COMMUNITY FESTIVAL", communityH: "From basketball to a community festival.",
-  communityBody: "The aim is two days that not only the players but also families and local residents can enjoy, with opportunities to introduce Sennan food, crafts and local culture.",
-  communityCards: [
-    { title: "Food and local products", body: "Introducing and selling local sweets, processed farm products and light meals is being explored." },
-    { title: "Culture and stage", body: "Enquiries for local cheer, dance and music performances." },
-    { title: "Family experiences", body: "Shooting experiences and introductions to local work and crafts are being explored." },
-    { title: "Company & group partnerships", body: "Enquiries for cash sponsorship, in-kind and service support, vendor stalls and local promotion." },
-  ],
-  communitySmall: "This is at the planning stage. Vendor stalls, food service, outdoor use, spectating and performances are decided after facility permission, the safety plan and any necessary business permits are confirmed. Open flames are not assumed, and no shop, group, university participation or general admission is guaranteed.",
-  vendorCta: "Local shop / vendor enquiry (free)", sponsorCta: "Sponsorship & community partnership enquiry (free)", danceCta: "Cheer / dance performance enquiry (free)",
-  enquiryNote: "An enquiry alone creates no booking, payment or contract. Confirmed event details will be announced once finalised.",
-  teamPlanH: "Team budgets and extra coaching can also be discussed",
-  teamPlanBody1: "Dividing the domestic team participation fee of ¥66,000 (tax incl.) simply by the number of players gives ¥8,250 per player for 8 players, ¥6,600 for 10 and ¥5,500 for 12. This is only a guide to sharing the cost; it is not a rule on player numbers or an individual participation fee.",
-  teamPlanBody2: "Additional clinics before or after the event, practice games and team-level sports operations support can also be discussed. Depending on what you would like, these are quoted separately from the competition participation fee.",
-  teamPlanSmall: "Extra coaching is optional. Accommodation, transport and travel services are separate contracts and payments. Quotation enquiries are free and involve no booking or payment.",
-  teamPlanCta: "Discuss team travel & extra coaching (free)",
-  businessH: "Support youth basketball in Miyagi",
-  businessSponsor: "Festival-specific sponsorship proposals: Main Partner ¥300,000; Official Partner ¥150,000; Community Partner ¥100,000. Rights, tax treatment, cancellation terms and invoicing require a written agreement. Attendance numbers, media reach and overseas team participation are not guaranteed.",
-  businessVendor: "Vendor proposal: ¥5,000 for one day / ¥10,000 for two days, or 10% of eligible actual sales (not both). Venue permission and written operating terms are required. Vendors are responsible for their own sales, payments and returns.",
-  businessNote: "Corporate sponsorship, vendor partnerships and merchandise sales all require conditions to be confirmed and agreed in writing first; enquiries are free and never charged automatically.",
-  rosterH: "Roster registration and MY HOME COURT",
-  rosterBody1: "After a team is accepted, RBA will explain the roster registration process to the adult team representative. Individual guardian invitations and player-information linking are in preparation.",
-  rosterBody2: "Please base contact details on the guardians' contacts, not the players' own email addresses. Existing RBA IDs should be reused, and siblings are managed per player. Free RBA ID registration is optional and is not a condition of participation or playing opportunities.",
-  rosterLink: "MY HOME COURT information (Japanese)", rosterForm: "International roster form — invited teams only",
-  storeKicker: "RBA STORE / EVENT COLLECTION", storeH: "RBA-operated event merchandise",
-  storeBody: "RIZEHOPE is the event name. RBA plans to produce and sell commemorative T-shirts (indicative price ¥3,500). The final price, specifications and delivery dates are not yet fixed. On-site sales and photo sales will be announced once permissions and contracts are confirmed.",
-  storeCta: "Register merchandise interest (free; Japanese form)",
-  storeSmall: "Interest registration does not reserve stock, create a purchase obligation or collect payment. This item is separate from the existing RBA apparel collection.",
-  storeLink: "RBA official online store (Japanese)",
-  festFinalSmall: "General event information requires no login. Minors' names, contact details and photos are not published (except content published with separate permission).",
-  jaPageLink: "Japanese event page",
-  partnersH: "An event built with companies and the community", sponsorH: "Corporate sponsorship",
-  sponsorBody: "We are looking for partners who support children's participation opportunities and safe operations.",
-  plans: [
-    { name: "Main Partner", desc: "Operating base: officials, medical cover, interpreters", price: "¥300,000" },
-    { name: "Official Partner", desc: "Venue operations, safety equipment and more", price: "¥150,000" },
-    { name: "Community Partner", desc: "Local participation opportunities and safe exchange", price: "¥100,000" },
-  ],
-  proposal: "Proposed amount",
-  sponsorNote: "Within the contract and facility permissions, company introductions and outcome reporting are provided. Reach, sales results and overseas team participation are not guaranteed. After the tax category, contract content and cancellation terms are agreed, invoicing and payment instructions are sent individually.",
-  vendorsH: "Vendor & sales partners", vendorsBody: "We accept vendor enquiries for sports equipment, local products and more. The proposal is a choice of one of the following two.",
-  vendorFixed: "Fixed vendor fee (proposal)", vendorFixedNote: "1 day / ¥10,000 for 2 days", vendorShare: "Share of actual sales (proposal)", vendorShareNote: "Excluding tax, shipping and returns/cancellations",
-  vendorsNote: "The fixed fee and the sales share are never charged together. After the area, power supply, load-in, tax category, settlement and safety conditions are confirmed in writing, individual payment instructions are sent. Adding food stalls requires separate consultation. Sales, payments and returns are handled by the vendor.",
-  performanceH: "Cheer & dance performances", performanceTitle: "A stage for local children, too.",
-  performanceBody: "Performances of about 5–10 minutes per group are planned for the opening ceremony and breaks between games. The proposal is that performance registration and performer spectator entry are free.",
-  performanceBody2: "The performance date, numbers, sound, chaperones, music rights, photography, and performance fees and travel costs are fixed after individual discussion. Applying alone does not confirm a performance.",
-  goodsH: "Event commemorative T-shirt", goodsTitle: "RBA original commemorative T-shirt (in production planning)", goodsPriceLabel: "Indicative price / per shirt", goodsPrice: "¥3,500",
-  goodsBody: "Purchases will be announced once the design, material, size chart, final tax-inclusive price, delivery date, collection method, shipping and cancellation terms are confirmed. Registering purchase interest is free and creates no purchase obligation, stock reservation or payment.",
-  goodsCta: "Request priority notice for the commemorative T-shirt (free)",
-  spectatorsH: "Spectating & visiting",
-  spectatorsBody: "Spectator conditions, capacity, opening times and visitor guidance will be announced once the facility and safety structure are confirmed. Spectator tickets are not yet on sale.",
-  lineCta: "Get the latest updates on the RBA official LINE",
-  flowH: "The flow after applying",
-  flowBody: "Domestic teams: official application → individual deposit notice with an application confirmation number → ¥33,000 deposit payment and reconciliation → provisional acceptance and review → formal approval and balance notice → participation confirmed once conditions and full payment are confirmed. Individuals: free expression of interest → eligibility, composition and terms check → conditions presented in writing and guardian consent → individual deposit notice → payment reconciliation and formal participation approval → balance notice. Overseas teams: individual notice after conditions are approved in writing. Sponsorship & vendors: free enquiry → written agreement → individual invoicing and payment. Performances & T-shirts: free interest registration → conditions fixed → individual notice.",
-  flowSmall: "For participation and refund conditions, please check each form and the ", contactCta: "Enquire about applications & payments",
-  conceptH: "Concept", conceptTitle: "The region and the world, on the same court.",
-  conceptLead: "RIZEHOPE JAPAN 2027 is a U12 international exchange basketball tournament. Domestic U12 teams, individual entrants taking part while keeping their own team (RBA UNITED), and children welcomed from overseas stand on the same court at Shibata Town Gymnasium. What we aim for cannot be measured by wins and losses alone: playing with unfamiliar teammates, against unfamiliar opponents, in an unfamiliar place is what grows a child.",
-  conceptPoints: [
-    { title: "Development comes first", body: "RBA's programmes are a non-profit effort for youth development and international exchange, with participation fees kept at actual-cost level. RIZEHOPE runs on the same basis." },
-    { title: "Teams and individuals, one court", body: "Domestic U12 teams (up to 10 team places) share the court with UNITED individual entries (12 places, centred on Tohoku sixth-graders). Children from overseas are welcomed into the same circle." },
-    { title: "Not a one-off", body: "RIZEHOPE is being grown as an annual international development tournament in Tohoku. What the first edition in 2027 achieves will shape the editions that follow." },
-  ],
-  unitedH: "About RBA UNITED",
-  unitedBody: "RBA UNITED is RBA's individual-entry programme: players take part without changing their school or club affiliation. There is no transfer and no selection. Players who wish to join apply individually and play — as a UNITED squad formed for that event only — in events from domestic tournaments to international competitions overseas. RIZEHOPE JAPAN 2027 is the “hosting side” of UNITED: the event where UNITED invites the world's teams to Japan.",
-  unitedPointsLine: "No transfer / No selection / Open to everyone who wishes to play / Purpose: development",
-  unitedWindow: "Enquiries and applications for UNITED are handled consistently by RBA representative Masato Nishio.",
-  unitedLink: "See more about RBA UNITED",
-  teamsH: "Participating teams",
-  teamsLead: "Teams are confirmed through formal application and organiser approval. The current status, as of 30 December 2026, is below. The final field will be set at the application deadline, 12 January 2027.",
-  teamsConfirmedH: "Confirmed teams", teamsAdjustingH: "Expected / in discussion",
-  teamsConfirmed: [
-    { name: "NU.mini basketball", note: "Domestic U12 team" },
-    { name: "Namioka Minami Mini Basketball Club", note: "Domestic U12 team (Namioka, Aomori)" },
-    { name: "RBA UNITED (individual entries)", note: "An individual-entry team of Tohoku fifth- and sixth-graders (12 places). Confirmed participants are already in place; remaining places are open until 12 January 2027" },
-  ],
-  teamsAdjusting: [
-    { name: "Mongolia (INJ – Center for Nomadic Knowledge)", note: "Team participation in discussion" },
-    { name: "Individual entry from Korea (RBA UNITED)", note: "Participation in discussion" },
-    { name: "Passion Sports (Philippines)", note: "Team participation in discussion" },
-    { name: "Tsuruoka Basket no Hiroba (Yamagata)", note: "Reconsidering participation" },
-  ],
-  teamsNote: "Teams listed as “in discussion” are not confirmed until formal application and approval are complete. Invitations are also being extended to overseas teams including Taiwan and Vietnam. The confirmed list will be updated after the application deadline.",
-  metaTitle: "RIZEHOPE JAPAN 2027 | International Youth Basketball Festival · Enter | RBA",
-  metaDescription: "27–28 February 2027, Shibata Town, Miyagi. Applications close 12 January 2027. Domestic U12 team entry and deposits, free individual expressions of interest, overseas team enquiries, and sponsorship, vendor, cheer/dance performance and commemorative T-shirt enquiries.",
-};
-
-const copies: Record<RizehopeLocale, Copy> = { "zh-tw": zhtw, ko, "zh-cn": zhcn, mn, en };
+const copies: Record<RizehopeLocale, Copy> = { "zh-tw": zhtw, ko, "zh-cn": zhcn, mn };
 const policiesHref: Record<RizehopeLocale, string> = {
-  "zh-tw": "/zh-tw/policies", ko: "/ko/policies", "zh-cn": "/policies", mn: "/policies", en: "/policies",
+  "zh-tw": "/zh-tw/policies", ko: "/ko/policies", "zh-cn": "/policies", mn: "/policies",
 };
 const hubHref: Record<RizehopeLocale, string> = {
-  "zh-tw": "/zh-tw/international", ko: "/ko/international", "zh-cn": "/zh-cn/international", mn: "/mn/international", en: "/international",
+  "zh-tw": "/zh-tw/international", ko: "/ko/international", "zh-cn": "/zh-cn/international", mn: "/mn/international",
 };
 const unitedHref: Record<RizehopeLocale, string> = {
-  "zh-tw": "/zh-tw/united", ko: "/ko/united", "zh-cn": "/zh-cn/united", mn: "/united", en: "/united",
+  "zh-tw": "/zh-tw/united", ko: "/ko/united", "zh-cn": "/zh-cn/united", mn: "/united",
 };
 
 export function rizehopeMetadata(locale: RizehopeLocale): Metadata {
@@ -875,13 +716,6 @@ export function RizehopeJapan2027Localized({ locale }: { locale: RizehopeLocale 
         <p className={styles.meta}>{c.tagline2}</p>
         {open && <a className={styles.primary} href="#choose">{c.chooseCta}</a>}
       </header>
-      <div className={styles.grid} style={{ marginTop: 18 }} aria-hidden={false}>
-        {["/media/rizehope/team-lineup.jpg", "/media/rizehope/player-intro.jpg", "/media/rizehope/festival-dance.jpg"].map((src, i) => (
-          <figure key={src} style={{ margin: 0 }}>
-            <Image src={src} alt={c.photosAlt[i]} width={1206} height={i === 0 ? 908 : 904} style={{ width: "100%", maxWidth: 463, height: "auto", display: "block" }} />
-          </figure>
-        ))}
-      </div>
       <nav className={styles.nav} aria-label={c.navLabel}>{c.nav.map((label, i) => <a key={label} href={navHrefs[i]}>{label}</a>)}</nav>
       {!open && <p className={styles.note}>{c.closedNote}</p>}
       <section id="concept" className={styles.section}>
@@ -913,9 +747,6 @@ export function RizehopeJapan2027Localized({ locale }: { locale: RizehopeLocale 
           {open && <><span className={styles.step}>{c.stepLabel}</span><p>{c.domesticStep}</p><a className={styles.primary} href={domesticApplication} target="_blank" rel="noopener noreferrer">{c.domesticCta}</a><p className={styles.small}>{c.refUnknown}</p></>}
           <p>{c.domesticAfter}</p>
           <details><summary>{c.refundSummary}</summary><p>{c.domesticRefund}<a href={policiesHref[locale]}>{c.policies}</a></p></details>
-          <h4>{c.bandH}</h4>
-          <div className={styles.fees}>{c.bandRows.map(r => <div key={r.when}><span>{r.when}</span><strong>{r.rate}</strong></div>)}</div>
-          <p className={styles.small}>{c.bandNote}</p>
         </div>
       </section>
       <section id="united" className={styles.section}>
@@ -939,9 +770,6 @@ export function RizehopeJapan2027Localized({ locale }: { locale: RizehopeLocale 
           <h4>{c.campH}</h4><p>{c.campBody}</p>
           <p>{c.individualAfter}</p>
           <details><summary>{c.refund2Summary}</summary><p>{c.individualRefund}</p></details>
-          <h4>{c.bandH}</h4>
-          <div className={styles.fees}>{c.bandRows.map(r => <div key={r.when}><span>{r.when}</span><strong>{r.rate}</strong></div>)}</div>
-          <p className={styles.small}>{c.bandNote}</p>
         </div>
       </section>
       <section id="international" className={styles.section}>
@@ -1013,7 +841,7 @@ export function RizehopeJapan2027Localized({ locale }: { locale: RizehopeLocale 
             <a className={styles.secondary} href={vendorForm} target="_blank" rel="noopener noreferrer">{c.vendorCta}</a>
             <a className={styles.secondary} href={danceForm} target="_blank" rel="noopener noreferrer">{c.danceCta}</a>
           </div>}
-          <p><a className={styles.secondary} href={`${locale === "en" ? "" : `/${locale}`}/international/rizehope-japan-2027/sponsors`}>{sponsorPageLabel[locale]}</a></p>
+          <p><a className={styles.secondary} href={`/${locale}/international/rizehope-japan-2027/sponsors`}>{sponsorPageLabel[locale]}</a></p>
         </div>
         <div className={styles.panel}>
           <h3>{c.rosterH}</h3>

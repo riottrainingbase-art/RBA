@@ -110,10 +110,9 @@ const copy: Record<OverseasLocale, SectionsCopy> = {
     heroCtaAsk: "Talk to us first",
     stripLabel: "2027 INTERNATIONAL SEASON — THE CONFIRMED SEASON",
     stops: [
-      ["JAN", "Kobe", "Guam U14 international exchange"],
-      ["FEB", "Shibata", "RIZEHOPE JAPAN 2027"],
+      ["JAN", "Kobe", "Overseas U14 international exchange"],
       ["MAR", "Kanzaki", "International Youth Cup"],
-      ["APR", "Fukuoka", "A team from the Philippines visits Japan"],
+      ["APR", "Fukuoka", "An overseas team visits Japan"],
       ["JUN", "Chemnitz", "To a tournament in Germany (in preparation)"],
     ],
     philKicker: "UNITED / PHILOSOPHY",
@@ -148,11 +147,11 @@ const copy: Record<OverseasLocale, SectionsCopy> = {
     calKicker: "UNITED / 2027 INTERNATIONAL SEASON — CALENDAR",
     calTitle: "From Kobe to Chemnitz. One international season.",
     calIntro:
-      "UNITED in 2027 is a season connected as a line, not a set of points: January in Kobe (exchange with Guam), March in Kanzaki, April in Fukuoka (the Philippines visiting Japan), and June in Chemnitz, Germany. This calendar lists activities whose dates and venues are set; Chemnitz is still in preparation. Programmes still being arranged are added here, together with the schedule below, as soon as they are fixed.",
+      "UNITED in 2027 is a season connected as a line, not a set of points: January in Kobe (exchange with an overseas U14 team), March in Kanzaki, April in Fukuoka (an overseas team visiting Japan), and June in Chemnitz, Germany. Only confirmed activities appear in this calendar. Programmes still being arranged are added here, together with the schedule below, as soon as they are fixed.",
     calRows: [
-      ["Jan 5 (Tue) – Jan 10 (Sun)", "Kobe | Guam U14 International Exchange", "International exchange with the Guam U14 team. Players in Japan can join from a single day (general exchange: ¥8,800 for one day / ¥15,400 for two days, tax included)."],
+      ["Jan 5 (Tue) – Jan 10 (Sun)", "Kobe | Overseas U14 International Exchange", "International exchange with an overseas U14 team. Players in Japan can join from a single day (general exchange: ¥8,800 for one day / ¥15,400 for two days, tax included)."],
       ["Mar 27 (Sat) & Mar 28 (Sun)", "Kanzaki | KANZAKI INTERNATIONAL YOUTH CUP 2027", "An international youth cup held with HBC in Kozaki, Chiba. U12 (born 2014) / U13 (born 2013), team entry."],
-      ["Apr 24 (Sat) & Apr 25 (Sun)", "Fukuoka | International Exchange Tournament", "An international exchange tournament centred on U13 (mainly born 2014). A team from the Philippines will travel to Japan."],
+      ["Apr 24 (Sat) & Apr 25 (Sun)", "Fukuoka | International Exchange Tournament", "An international exchange tournament centred on U13 (mainly born 2014). An overseas team will travel to Japan."],
       ["Jun 25 (Fri) – Jun 27 (Sun)", "Chemnitz | Noah-Berge-Cup", "A U12/U13 tournament in Chemnitz, Germany. RBA is preparing to enter as UNITED (registration procedures are not yet completed)."],
     ],
     proofKicker: "UNITED / PROOF — INTERNATIONAL EXCHANGE RECORD",
@@ -171,7 +170,7 @@ const copy: Record<OverseasLocale, SectionsCopy> = {
     ctaKicker: "UNITED / JOIN",
     ctaTitle: "The next tournament is already fixed.",
     ctaBody:
-      "The 2027 season's tournaments are being fixed one by one, as shown in the calendar above, and entry opens for each as it is confirmed. Choose the tournament you want, and check the dates and conditions. If you are still deciding, you can talk to us at the contact window.",
+      "The 2027 season's tournaments are confirmed, as shown in the calendar above, and entry is progressing event by event. Choose the tournament you want, and check the dates and conditions. If you are still deciding, you can talk to us at the contact window.",
     ctaEvent: "Choose your event →",
     ctaAsk: "Talk to the contact window",
     statsKicker: "RBA / NUMBERS — TRACK RECORD",
@@ -236,10 +235,9 @@ const copy: Record<OverseasLocale, SectionsCopy> = {
     heroCtaAsk: "先諮詢看看",
     stripLabel: "2027 INTERNATIONAL SEASON — 已確定的賽季",
     stops: [
-      ["JAN", "神戶", "關島U14國際交流"],
-      ["FEB", "柴田", "RIZEHOPE JAPAN 2027"],
+      ["JAN", "神戶", "海外U14國際交流"],
       ["MAR", "神崎", "國際青少年盃"],
-      ["APR", "福岡", "菲律賓球隊來日"],
+      ["APR", "福岡", "海外球隊來日"],
       ["JUN", "開姆尼茨", "前進德國賽事（籌備中）"],
     ],
     philKicker: "UNITED / PHILOSOPHY — 宗旨",
@@ -274,11 +272,11 @@ const copy: Record<OverseasLocale, SectionsCopy> = {
     calKicker: "UNITED / 2027 INTERNATIONAL SEASON — 活動行事曆",
     calTitle: "從神戶到開姆尼茨，一個完整的國際賽季。",
     calIntro:
-      "2027年的 UNITED 不是零散的點，而是一條連起來的線。從1月的神戶（與關島交流）、3月的神崎、4月的福岡（菲律賓來日），到6月的德國開姆尼茨。這份行事曆刊登日期與地點已定的活動；開姆尼茨仍在籌備出場。仍在協調中的企劃，確定後會與下方年度日程一併追加到這裡。",
+      "2027年的 UNITED 不是零散的點，而是一條連起來的線。從1月的神戶（與海外球隊交流）、3月的神崎、4月的福岡（海外球隊來日），到6月的德國開姆尼茨。這份行事曆只刊登已確定的活動。仍在協調中的企劃，確定後會與下方年度日程一併追加到這裡。",
     calRows: [
-      ["1/5（二）–1/10（日）", "神戶｜關島U14國際交流", "與關島U14球隊的國際交流。日本國內球員可從1天開始參加（一般交流 1天8,800日圓／2天15,400日圓・含稅）。"],
+      ["1/5（二）–1/10（日）", "神戶｜海外U14國際交流", "與海外U14球隊的國際交流。日本國內球員可從1天開始參加（一般交流 1天8,800日圓／2天15,400日圓・含稅）。"],
       ["3/27（六）・3/28（日）", "神崎｜KANZAKI INTERNATIONAL YOUTH CUP 2027", "在千葉・神崎町與 HBC 共同舉辦的國際青少年盃。U12（2014年出生）／U13（2013年出生）・球隊參加。"],
-      ["4/24（六）・4/25（日）", "福岡｜國際交流大會", "以 U13（2014年出生為主）為中心的國際交流大會。菲律賓球隊將來到日本。"],
+      ["4/24（六）・4/25（日）", "福岡｜國際交流大會", "以 U13（2014年出生為主）為中心的國際交流大會。海外球隊將來到日本。"],
       ["6/25（五）–6/27（日）", "開姆尼茨｜Noah-Berge-Cup", "德國開姆尼茨的 U12／U13 賽事。RBA 正以 UNITED 名義籌備參賽（報名手續尚未完成）。"],
     ],
     proofKicker: "UNITED / PROOF — 國際交流實績",
@@ -296,7 +294,7 @@ const copy: Record<OverseasLocale, SectionsCopy> = {
     ctaKicker: "UNITED / JOIN — 參加",
     ctaTitle: "下一場賽事，已經確定了。",
     ctaBody:
-      "2027賽季的賽事正如上方行事曆所示陸續確定，報名依各已確定賽事進行。請選擇想參加的賽事，確認日程與條件。還在考慮的階段，也可以先向窗口諮詢。",
+      "2027賽季的賽事已如上方行事曆所示確定，報名依各賽事陸續進行。請選擇想參加的賽事，確認日程與條件。還在考慮的階段，也可以先向窗口諮詢。",
     ctaEvent: "選擇想參加的賽事 →",
     ctaAsk: "向窗口諮詢",
     statsKicker: "RBA / NUMBERS — 實績",
@@ -359,10 +357,9 @@ const copy: Record<OverseasLocale, SectionsCopy> = {
     heroCtaAsk: "先咨询看看",
     stripLabel: "2027 INTERNATIONAL SEASON — 已确定的赛季",
     stops: [
-      ["JAN", "神户", "关岛U14国际交流"],
-      ["FEB", "柴田", "RIZEHOPE JAPAN 2027"],
+      ["JAN", "神户", "海外U14国际交流"],
       ["MAR", "神崎", "国际青少年杯"],
-      ["APR", "福冈", "菲律宾球队来日"],
+      ["APR", "福冈", "海外球队来日"],
       ["JUN", "开姆尼茨", "前进德国赛事（筹备中）"],
     ],
     philKicker: "UNITED / PHILOSOPHY — 宗旨",
@@ -397,11 +394,11 @@ const copy: Record<OverseasLocale, SectionsCopy> = {
     calKicker: "UNITED / 2027 INTERNATIONAL SEASON — 活动行事历",
     calTitle: "从神户到开姆尼茨，一个完整的国际赛季。",
     calIntro:
-      "2027年的 UNITED 不是零散的点，而是一条连起来的线。从1月的神户（与关岛交流）、3月的神崎、4月的福冈（菲律宾来日），到6月的德国开姆尼茨。这份行事历刊登日期与地点已定的活动；开姆尼茨仍在筹备参赛。仍在协调中的企划，确定后会与下方年度日程一并追加到这里。",
+      "2027年的 UNITED 不是零散的点，而是一条连起来的线。从1月的神户（与海外球队交流）、3月的神崎、4月的福冈（海外球队来日），到6月的德国开姆尼茨。这份行事历只刊登已确定的活动。仍在协调中的企划，确定后会与下方年度日程一并追加到这里。",
     calRows: [
-      ["1/5（二）–1/10（日）", "神户｜关岛U14国际交流", "与关岛U14球队的国际交流。日本国内球员可从1天开始参加（一般交流 1天8,800日圆／2天15,400日圆·含税）。"],
+      ["1/5（二）–1/10（日）", "神户｜海外U14国际交流", "与海外U14球队的国际交流。日本国内球员可从1天开始参加（一般交流 1天8,800日圆／2天15,400日圆·含税）。"],
       ["3/27（六）·3/28（日）", "神崎｜KANZAKI INTERNATIONAL YOUTH CUP 2027", "在千叶·神崎町与 HBC 共同举办的国际青少年杯。U12（2014年出生）／U13（2013年出生）·球队参加。"],
-      ["4/24（六）·4/25（日）", "福冈｜国际交流大会", "以 U13（2014年出生为主）为中心的国际交流大会。菲律宾球队将来到日本。"],
+      ["4/24（六）·4/25（日）", "福冈｜国际交流大会", "以 U13（2014年出生为主）为中心的国际交流大会。海外球队将来到日本。"],
       ["6/25（五）–6/27（日）", "开姆尼茨｜Noah-Berge-Cup", "德国开姆尼茨的 U12／U13 赛事。RBA 正以 UNITED 名义筹备参赛（报名手续尚未完成）。"],
     ],
     proofKicker: "UNITED / PROOF — 国际交流实绩",
@@ -419,7 +416,7 @@ const copy: Record<OverseasLocale, SectionsCopy> = {
     ctaKicker: "UNITED / JOIN — 参加",
     ctaTitle: "下一场赛事，已经确定了。",
     ctaBody:
-      "2027赛季的赛事正如上方行事历所示陆续确定，报名依各已确定赛事进行。请选择想参加的赛事，确认日程与条件。还在考虑的阶段，也可以先向窗口咨询。",
+      "2027赛季的赛事已如上方行事历所示确定，报名依各赛事陆续进行。请选择想参加的赛事，确认日程与条件。还在考虑的阶段，也可以先向窗口咨询。",
     ctaEvent: "选择想参加的赛事 →",
     ctaAsk: "向窗口咨询",
     statsKicker: "RBA / NUMBERS — 实绩",
@@ -483,10 +480,9 @@ const copy: Record<OverseasLocale, SectionsCopy> = {
     heroCtaAsk: "먼저 상담하기",
     stripLabel: "2027 INTERNATIONAL SEASON — 확정된 시즌",
     stops: [
-      ["JAN", "고베", "괌 U14 국제 교류"],
-      ["FEB", "시바타", "RIZEHOPE JAPAN 2027"],
+      ["JAN", "고베", "해외 U14 국제 교류"],
       ["MAR", "고자키", "국제 유스컵"],
-      ["APR", "후쿠오카", "필리핀 팀 일본 방문"],
+      ["APR", "후쿠오카", "해외 팀 일본 방문"],
       ["JUN", "켐니츠", "독일 대회 출전 (준비 중)"],
     ],
     philKicker: "UNITED / PHILOSOPHY — 취지",
@@ -521,11 +517,11 @@ const copy: Record<OverseasLocale, SectionsCopy> = {
     calKicker: "UNITED / 2027 INTERNATIONAL SEASON — 활동 캘린더",
     calTitle: "고베에서 켐니츠까지. 하나의 국제 시즌.",
     calIntro:
-      "2027년의 UNITED는 점이 아니라 선으로 이어지는 시즌입니다. 1월 고베(괌과의 교류)부터 3월 고자키, 4월 후쿠오카(필리핀 팀의 일본 방문), 6월 독일 켐니츠까지. 이 캘린더에는 일정과 장소가 정해진 활동을 실었습니다. 켐니츠는 출전 준비 중입니다. 조정 중인 프로그램은 아래 연간 일정과 함께, 확정되는 대로 여기에 추가됩니다.",
+      "2027년의 UNITED는 점이 아니라 선으로 이어지는 시즌입니다. 1월 고베(해외 팀과의 교류)부터 3월 고자키, 4월 후쿠오카(해외 팀의 일본 방문), 6월 독일 켐니츠까지. 이 캘린더에는 확정된 활동만 실려 있습니다. 조정 중인 프로그램은 아래 연간 일정과 함께, 확정되는 대로 여기에 추가됩니다.",
     calRows: [
-      ["1/5(화)–1/10(일)", "고베 | 괌 U14 국제 교류", "괌 U14 팀과의 국제 교류입니다. 일본 국내 선수는 1일부터 참가할 수 있습니다(일반 교류 1일 8,800엔 / 2일 15,400엔, 세금 포함)."],
+      ["1/5(화)–1/10(일)", "고베 | 해외 U14 국제 교류", "해외 U14 팀과의 국제 교류입니다. 일본 국내 선수는 1일부터 참가할 수 있습니다(일반 교류 1일 8,800엔 / 2일 15,400엔, 세금 포함)."],
       ["3/27(토)·3/28(일)", "고자키 | KANZAKI INTERNATIONAL YOUTH CUP 2027", "지바현 고자키마치에서 HBC와 함께 여는 국제 유스컵입니다. U12(2014년생) / U13(2013년생), 팀 참가."],
-      ["4/24(토)·4/25(일)", "후쿠오카 | 국제 교류 대회", "U13(2014년생 중심)의 국제 교류 대회입니다. 필리핀 팀이 일본에 옵니다."],
+      ["4/24(토)·4/25(일)", "후쿠오카 | 국제 교류 대회", "U13(2014년생 중심)의 국제 교류 대회입니다. 해외 팀이 일본에 옵니다."],
       ["6/25(금)–6/27(일)", "켐니츠 | Noah-Berge-Cup", "독일 켐니츠의 U12/U13 대회입니다. RBA UNITED로서의 출전을 준비 중입니다(등록 절차는 아직 완료되지 않았습니다)."],
     ],
     proofKicker: "UNITED / PROOF — 국제 교류 실적",
@@ -543,7 +539,7 @@ const copy: Record<OverseasLocale, SectionsCopy> = {
     ctaKicker: "UNITED / JOIN — 참가하기",
     ctaTitle: "다음 대회는 이미 정해져 있습니다.",
     ctaBody:
-      "2027 시즌의 대회는 위 캘린더와 같이 하나씩 정해지고 있으며, 접수는 확정된 대회부터 진행되고 있습니다. 참가하고 싶은 대회를 골라 일정과 조건을 확인해 주세요. 아직 고민 중인 단계에서도 창구에서 상담할 수 있습니다.",
+      "2027 시즌의 대회는 위 캘린더와 같이 확정되어 있으며, 접수는 대회별로 진행되고 있습니다. 참가하고 싶은 대회를 골라 일정과 조건을 확인해 주세요. 아직 고민 중인 단계에서도 창구에서 상담할 수 있습니다.",
     ctaEvent: "참가할 대회 선택하기 →",
     ctaAsk: "창구에 상담하기",
     statsKicker: "RBA / NUMBERS — 실적",
@@ -624,7 +620,7 @@ export function UnitedHeroI18n({ locale }: { locale: OverseasLocale }) {
       </div>
       <div className="border-t-4 px-5 py-5 sm:px-8" style={{ borderColor: INK, background: "#fff" }}>
         <p className="text-xs font-black tracking-[.25em]" style={{ color: ORANGE }}>{c.stripLabel}</p>
-        <ol className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        <ol className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {c.stops.map(([month, place, label], i) => (
             <li key={place} className="flex items-baseline gap-3">
               <span className="text-2xl font-black" style={{ color: ORANGE }}>{month}</span>

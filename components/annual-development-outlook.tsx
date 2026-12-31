@@ -37,25 +37,25 @@ const domesticPlan:PlanRow[]=[
   {month:"3月",date:"3/27–28",title:"千葉・神崎 育成キャンプ",area:"関東",state:"公式案内確認",calendarId:"chiba-camp-2027"},
   {month:"4月",date:"4/4",title:"東京クリニック",area:"関東",state:"構想",note:"会場未確保"},
   {month:"4月",date:"4/11",title:"秋田・にかほクリニック",area:"東北",state:"構想",calendarId:"nikaho-2027"},
-  {month:"4月",date:"4月下旬",title:"福岡・日比 U13交流",area:"九州",state:"調整中",calendarId:"fukuoka-global-youth-cup-2027"},
+  {month:"4月",date:"4月下旬",title:"福岡 U13国際交流",area:"九州",state:"調整中",calendarId:"fukuoka-global-youth-cup-2027"},
   {month:"5–6月",date:"日程未定",title:"地域巡回・チーム支援",area:"東北・北海道・中部・関西",state:"構想",note:"月別テーマの企画構想。開催地・日程は未確定"},
   {month:"7–8月",date:"7/29–8/1",title:"沖縄夏季国際キャンプ",area:"沖縄",state:"優先候補",note:"国際交流計画にも掲載する同一企画"},
   {month:"9–12月",date:"日程未定",title:"秋冬の地域クリニック・育成キャンプ",area:"東北・関東・中部・関西・九州",state:"構想",note:"年間の方向性。正式募集は個別案内"},
   {month:"通年",date:"年間",title:"仙台拠点／全国巡回／オンライン育成",area:"全国",state:"継続活動"},
 ];
 const globalPlan:PlanRow[]=[
-  {month:"1月",date:"1/6–7",title:"神戸・グアム U14交流",area:"日本・グアム",state:"調整中",calendarId:"kobe-guam-u14-2027"},
+  {month:"1月",date:"1/6–7",title:"神戸 U14国際交流",area:"日本・海外",state:"調整中",calendarId:"kobe-guam-u14-2027"},
   {month:"1月",date:"1月",title:"豪州チームの関西交流",area:"日本・豪州",state:"候補"},
   {month:"1–2月",date:"1月下旬／2月上旬",title:"台湾 × 沖縄 冬季交流",area:"台湾・沖縄",state:"候補",note:"2/2–5を優先検討。代替日は択一、開催未確定"},
   {month:"2月",date:"2/11–16",title:"中国・深圳 JAPAN EXPERIENCE",area:"中国・日本",state:"調整中",note:"受入条件・担当者確認中"},
-  {month:"2月",date:"2/15–19",title:"上海 U12 日本交流",area:"中国・日本",state:"候補"},
-  {month:"2月",date:"2月上旬",title:"ペナン 個人日本研修",area:"マレーシア・日本",state:"調整中",note:"個別相談・日程未確定"},
+  {month:"2月",date:"2/15–19",title:"海外 U12 日本交流",area:"海外・日本",state:"候補"},
+  {month:"2月",date:"2月上旬",title:"海外選手の日本研修",area:"海外・日本",state:"調整中",note:"個別相談・日程未確定"},
   {month:"3月",date:"3月",title:"マレーシア育成・交流",area:"マレーシア",state:"構想",note:"個別の開催・募集は正式案内で確認"},
-  {month:"4月",date:"4月下旬",title:"福岡・日比 U13交流",area:"日本・フィリピン",state:"調整中",calendarId:"fukuoka-global-youth-cup-2027",note:"国内計画と同じ企画"},
-  {month:"5月",date:"5/13–16",title:"海南島 HAWKS INVITATIONAL",area:"中国",state:"候補",note:"RBAの出場は未確定"},
+  {month:"4月",date:"4月下旬",title:"福岡 U13国際交流",area:"日本・海外",state:"調整中",calendarId:"fukuoka-global-youth-cup-2027",note:"国内計画と同じ企画"},
+  {month:"5月",date:"5/13–16",title:"海外招待大会",area:"海外",state:"候補",note:"RBAの出場は未確定"},
   {month:"7–8月",date:"7/29–8/1",title:"沖縄夏季国際キャンプ",area:"日本・台湾",state:"優先候補",note:"国内計画と同じ企画。日程・会場未確定"},
   {month:"8月",date:"8/2–8",title:"米国・オハイオ育成研修",area:"米国",state:"見積中",note:"移動・引率・費用等を確認中"},
-  {month:"通年",date:"時期調整",title:"中国 年間提携／豪州 双方向交流／マレーシア 継続連携",area:"国際連携",state:"構想"},
+  {month:"通年",date:"時期調整",title:"海外との年間連携・双方向交流（構想）",area:"国際連携",state:"構想"},
 ];
 
 // English editorial translations keyed to the same plan rows; no independent date inventory.
@@ -110,9 +110,9 @@ const englishPlanText:Record<string,{title:string;area:string;note:string}>={
     "area": "Akita · Tohoku",
     "note": ""
   },
-  "福岡・日比 U13交流": {
-    "title": "Japan–Philippines U13 Exchange",
-    "area": "Fukuoka · Japan / Philippines",
+  "福岡 U13国際交流": {
+    "title": "Fukuoka U13 International Exchange",
+    "area": "Fukuoka · Japan",
     "note": "One programme, shown in both domestic and international plans."
   },
   "地域巡回・チーム支援": {
@@ -135,9 +135,9 @@ const englishPlanText:Record<string,{title:string;area:string;note:string}>={
     "area": "Japan · Online",
     "note": ""
   },
-  "神戸・グアム U14交流": {
-    "title": "Kobe–Guam U14 Exchange",
-    "area": "Japan / Guam",
+  "神戸 U14国際交流": {
+    "title": "Kobe U14 International Exchange",
+    "area": "Japan",
     "note": ""
   },
   "豪州チームの関西交流": {
@@ -155,14 +155,14 @@ const englishPlanText:Record<string,{title:string;area:string;note:string}>={
     "area": "China / Japan",
     "note": "Programme and staffing under discussion."
   },
-  "上海 U12 日本交流": {
-    "title": "Shanghai U12 Exchange in Japan",
-    "area": "China / Japan",
+  "海外 U12 日本交流": {
+    "title": "Overseas U12 Exchange in Japan",
+    "area": "Overseas / Japan",
     "note": ""
   },
-  "ペナン 個人日本研修": {
-    "title": "Individual player development visit from Malaysia",
-    "area": "Malaysia / Japan",
+  "海外選手の日本研修": {
+    "title": "Individual player development visit from overseas",
+    "area": "Overseas / Japan",
     "note": "Private consultations; dates subject to agreement."
   },
   "マレーシア育成・交流": {
@@ -170,9 +170,9 @@ const englishPlanText:Record<string,{title:string;area:string;note:string}>={
     "area": "Malaysia",
     "note": "Check individual announcements for dates and registration."
   },
-  "海南島 HAWKS INVITATIONAL": {
-    "title": "Hainan Hawks Invitational",
-    "area": "China",
+  "海外招待大会": {
+    "title": "Overseas Invitational Tournament",
+    "area": "Overseas",
     "note": "RBA participation has not been confirmed."
   },
   "米国・オハイオ育成研修": {
@@ -180,9 +180,9 @@ const englishPlanText:Record<string,{title:string;area:string;note:string}>={
     "area": "United States",
     "note": "Quotation, travel and supervision arrangements under review."
   },
-  "中国 年間提携／豪州 双方向交流／マレーシア 継続連携": {
+  "海外との年間連携・双方向交流（構想）": {
     "title": "Long-term development partnerships",
-    "area": "China, Australia and Malaysia",
+    "area": "International",
     "note": "Potential collaborations, not confirmed agreements."
   }
 };
@@ -304,7 +304,7 @@ export function EnglishAnnualDevelopmentOutlook(){
   </section>;
 }
 
-const chineseTitles:Record<string,[string,string]>={"岩手・宮古クリニック":["岩手・宮古籃球培育課程","岩手・宫古篮球训练营"],"千葉育成リーグ":["千葉青少年培育聯賽","千叶青少年发展联赛"],"東北育成合宿":["東北地區住宿式培育營","东北地区住宿式训练营"],"山形・新庄 ND CLINIC":["山形・新庄 ND 專屬培育課程","山形・新庄 ND 专属训练营"],"BACKBONE CHIBA ROUND 1":["BACKBONE CHIBA 第一站","BACKBONE CHIBA 第一站"],"愛知・豊田 1DAY CLINIC":["愛知・豐田一日培育課程","爱知・丰田一日训练营"],"RIZEHOPE JAPAN 2027":["RIZEHOPE JAPAN 2027","RIZEHOPE JAPAN 2027"],"千葉・神崎 育成キャンプ":["千葉・神崎培育營","千叶・神崎训练营"],"東京クリニック":["東京籃球培育課程","东京篮球训练营"],"秋田・にかほクリニック":["秋田・仁賀保培育課程","秋田・仁贺保训练营"],"福岡・日比 U13交流":["福岡・日本與菲律賓 U13 交流","福冈・日本与菲律宾 U13 交流"],"地域巡回・チーム支援":["地方巡迴培育與球隊支援","地方巡回训练与球队支持"],"沖縄夏季国際キャンプ":["沖繩夏季國際籃球營","冲绳夏季国际篮球营"],"秋冬の地域クリニック・育成キャンプ":["秋冬地方巡迴培育營","秋冬地方巡回训练营"],"仙台拠点／全国巡回／オンライン育成":["仙台基地／日本全國巡迴／線上學習","仙台基地／日本全国巡回／线上学习"],"神戸・グアム U14交流":["神戶・關島 U14 交流","神户・关岛 U14 交流"],"豪州チームの関西交流":["澳洲青少年球隊關西交流","澳大利亚青少年球队关西交流"],"台湾 × 沖縄 冬季交流":["台灣 × 沖繩冬季交流","台湾 × 冲绳冬季交流"],"中国・深圳 JAPAN EXPERIENCE":["中國深圳青少年赴日交流","中国深圳青少年赴日交流"],"上海 U12 日本交流":["上海 U12 赴日交流","上海 U12 赴日交流"],"ペナン 個人日本研修":["馬來西亞檳城球員個別赴日研習","马来西亚槟城球员个人赴日研修"],"マレーシア育成・交流":["馬來西亞籃球培育與交流","马来西亚篮球培养与交流"],"海南島 HAWKS INVITATIONAL":["海南島 HAWKS INVITATIONAL","海南岛 HAWKS INVITATIONAL"],"米国・オハイオ育成研修":["美國俄亥俄州培育研習","美国俄亥俄州篮球研修"],"中国 年間提携／豪州 双方向交流／マレーシア 継続連携":["中國年度合作／澳洲雙向交流／馬來西亞持續合作","中国年度合作／澳大利亚双向交流／马来西亚持续合作"]};
+const chineseTitles:Record<string,[string,string]>={"岩手・宮古クリニック":["岩手・宮古籃球培育課程","岩手・宫古篮球训练营"],"千葉育成リーグ":["千葉青少年培育聯賽","千叶青少年发展联赛"],"東北育成合宿":["東北地區住宿式培育營","东北地区住宿式训练营"],"山形・新庄 ND CLINIC":["山形・新庄 ND 專屬培育課程","山形・新庄 ND 专属训练营"],"BACKBONE CHIBA ROUND 1":["BACKBONE CHIBA 第一站","BACKBONE CHIBA 第一站"],"愛知・豊田 1DAY CLINIC":["愛知・豐田一日培育課程","爱知・丰田一日训练营"],"RIZEHOPE JAPAN 2027":["RIZEHOPE JAPAN 2027","RIZEHOPE JAPAN 2027"],"千葉・神崎 育成キャンプ":["千葉・神崎培育營","千叶・神崎训练营"],"東京クリニック":["東京籃球培育課程","东京篮球训练营"],"秋田・にかほクリニック":["秋田・仁賀保培育課程","秋田・仁贺保训练营"],"福岡 U13国際交流":["福岡 U13 國際交流","福冈 U13 国际交流"],"地域巡回・チーム支援":["地方巡迴培育與球隊支援","地方巡回训练与球队支持"],"沖縄夏季国際キャンプ":["沖繩夏季國際籃球營","冲绳夏季国际篮球营"],"秋冬の地域クリニック・育成キャンプ":["秋冬地方巡迴培育營","秋冬地方巡回训练营"],"仙台拠点／全国巡回／オンライン育成":["仙台基地／日本全國巡迴／線上學習","仙台基地／日本全国巡回／线上学习"],"神戸 U14国際交流":["神戶 U14 國際交流","神户 U14 国际交流"],"豪州チームの関西交流":["澳洲青少年球隊關西交流","澳大利亚青少年球队关西交流"],"台湾 × 沖縄 冬季交流":["台灣 × 沖繩冬季交流","台湾 × 冲绳冬季交流"],"中国・深圳 JAPAN EXPERIENCE":["中國深圳青少年赴日交流","中国深圳青少年赴日交流"],"海外 U12 日本交流":["海外 U12 赴日交流","海外 U12 赴日交流"],"海外選手の日本研修":["海外球員個別赴日研習","海外球员个人赴日研修"],"マレーシア育成・交流":["馬來西亞籃球培育與交流","马来西亚篮球培养与交流"],"海外招待大会":["海外邀請賽","海外邀请赛"],"米国・オハイオ育成研修":["美國俄亥俄州培育研習","美国俄亥俄州篮球研修"],"海外との年間連携・双方向交流（構想）":["海外年度合作與雙向交流構想","海外年度合作与双向交流构想"]};
 const chineseStatus:Record<string,[string,string]>={"候補":["候選方案","候选方案"],"調整中":["籌備協調中","筹备协调中"],"所属者限定":["限指定球隊成員","限指定球队成员"],"公式案内確認":["請確認官方公告","请确认官方公告"],"審査・受付":["須審核","须审核"],"構想":["規劃構想","规划构想"],"優先候補":["優先候選日期","优先候选日期"],"継続活動":["持續活動","持续活动"],"見積中":["報價確認中","报价确认中"]};
 const chineseNotes:Record<string,[string,string]>={
  "東北育成合宿":["場地與替代方案仍在確認，請先查閱最新公告。","场地与替代方案仍在确认，请先查阅最新公告。"],
@@ -312,9 +312,9 @@ const chineseNotes:Record<string,[string,string]>={
  "RIZEHOPE JAPAN 2027":["須審核資格；海外球隊須先取得個別書面報價及條件。","须审核资格；海外球队须先取得单独书面报价及条件。"],
  "台湾 × 沖縄 冬季交流":["優先評估2月2日至5日；其他日期僅為替代方案。","优先评估2月2日至5日；其他日期仅为备选方案。"],
  "沖縄夏季国際キャンプ":["與國內計畫為同一活動，場地與日期尚未確定。","与国内计划为同一活动，场地与日期尚未确定。"],
- "福岡・日比 U13交流":["與國內／國際計畫為同一活動。","与国内／国际计划为同一活动。"],
- "ペナン 個人日本研修":["個別諮詢，日期尚未確定。","个人咨询，日期尚未确定。"],
- "海南島 HAWKS INVITATIONAL":["RBA尚未確認參賽。","RBA尚未确认参赛。"],
+ "福岡 U13国際交流":["與國內／國際計畫為同一活動。","与国内／国际计划为同一活动。"],
+ "海外選手の日本研修":["個別諮詢，日期尚未確定。","个人咨询，日期尚未确定。"],
+ "海外招待大会":["RBA尚未確認參賽。","RBA尚未确认参赛。"],
  "米国・オハイオ育成研修":["報價、交通及隨隊監督安排仍在確認。","报价、交通及随队监护安排仍在确认。"]
 };
 const chineseThemes=[

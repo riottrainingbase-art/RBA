@@ -72,7 +72,7 @@ export default function RizehopeInternational(){
       <ul style={{lineHeight:1.9,color:"#3d5065",fontSize:15,margin:0,paddingLeft:22}}>
         <li><strong>Mongolia (INJ – Center for Nomadic Knowledge)</strong> — Team participation in discussion</li>
         <li><strong>Individual entry from Korea (RBA UNITED)</strong> — Participation in discussion</li>
-        <li><strong>Passion Sports (Philippines)</strong> — Team participation in discussion</li>
+        <li><strong>Overseas team</strong> — Team participation in discussion</li>
         <li><strong>Tsuruoka Basket no Hiroba (Yamagata)</strong> — Reconsidering participation</li>
       </ul>
       <p style={{fontSize:13,color:"#596b7a",lineHeight:1.8,maxWidth:830}}>Teams listed as “in discussion” are not confirmed until formal application and approval are complete. Invitations are also being extended to overseas teams including Taiwan and Vietnam. The confirmed list will be updated after the application deadline.</p>

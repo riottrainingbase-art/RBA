@@ -3,9 +3,9 @@ import Link from "next/link";
 import Image from "next/image";
 
 export const metadata: Metadata = {
-  title: "UNITEDユニフォーム SEASON 01（候補案） | RBA MY HOME COURT",
+  title: "UNITEDユニフォーム SEASON 01 | RBA MY HOME COURT",
   description:
-    "RBA UNITEDの公式ユニフォーム「SEASON 01」候補3案を公開中。リバーシブル仕様（オレンジ／ホワイト）、移籍なし・選抜なしのチームの顔として製作を進めています。個人購入は上下セット¥14,800（税込・送料込み・ネームプリント込み）。",
+    "RBA UNITEDの公式ユニフォーム「SEASON 01」デザイン3案を公開中。リバーシブル仕様（オレンジ／ホワイト）、移籍なし・選抜なしのチームの顔として製作を進めています。個人購入は上下セット¥14,800（税込・送料込み・ネームプリント込み）。",
 };
 
 const ORANGE = "#FF6712";
@@ -22,7 +22,7 @@ const concepts = [
     jp: "白バンド＋黒ルール",
     body: "UNITEDポスターの文法そのまま。胴の白バンドと黒いルールが、UNITEDの「顔」になります。王道で、どの世代にも似合う案です。",
     img: "/media/united-uniform/concept_A_rules.png",
-    alt: "候補A RULESのユニフォーム前面・背面・ショーツのモックアップ",
+    alt: "デザインA RULESのユニフォーム前面・背面・ショーツのモックアップ",
   },
   {
     id: "B",
@@ -30,7 +30,7 @@ const concepts = [
     jp: "幾何学パネル柄",
     body: "斜めの幾何学パネルを印刷で表現。スピード感とトーナメントの強さが出ます。柄はサイドと裾に寄せ、番号まわりは無地で視認性を確保しています。",
     img: "/media/united-uniform/concept_B_geo.png",
-    alt: "候補B GEOのユニフォーム前面・背面・ショーツのモックアップ",
+    alt: "デザインB GEOのユニフォーム前面・背面・ショーツのモックアップ",
   },
   {
     id: "C",
@@ -38,7 +38,7 @@ const concepts = [
     jp: "グラデーション＋トーナル柄",
     body: "縦のグラデーションと、番号の裏に潜ませたトーナルドット柄。今のトレンドのど真ん中で、写真では最も柔らかく映ります。",
     img: "/media/united-uniform/concept_C_fade.png",
-    alt: "候補C FADEのユニフォーム前面・背面・ショーツのモックアップ",
+    alt: "デザインC FADEのユニフォーム前面・背面・ショーツのモックアップ",
   },
 ] as const;
 
@@ -61,10 +61,10 @@ export default function UnitedUniformPage() {
           <h1 className="mt-4 text-4xl font-black leading-tight sm:text-6xl">UNITEDの<br />ユニフォームが、<br />できました。</h1>
           <p className="mt-5 max-w-2xl leading-8">
             所属チームはそのまま。移籍なし、選抜なし。希望者はみんなで大会に出るUNITEDに、チームの顔となるユニフォームを作ります。
-            SEASON 01の候補3案を公開します。
+            SEASON 01のデザイン案を公開します。
           </p>
           <p className="mt-4 inline-block rounded bg-white px-4 py-2 text-sm font-bold" style={{ color: INK }}>
-            候補案を公開中 ／ 個人購入 {UNIFORM_PRICE}（税込・送料込み）
+            デザイン案を公開中 ／ 個人購入 {UNIFORM_PRICE}（税込・送料込み）
           </p>
         </div>
       </section>
@@ -87,7 +87,7 @@ export default function UnitedUniformPage() {
 
         {concepts.map((c) => (
           <section key={c.id} className="rounded-lg border border-black/15 bg-white p-5 sm:p-7">
-            <p className="text-xs font-black tracking-widest" style={{ color: ORANGE }}>CANDIDATE {c.id}</p>
+            <p className="text-xs font-black tracking-widest" style={{ color: ORANGE }}>DESIGN {c.id}</p>
             <h2 className="mt-2 text-3xl font-black">{c.name}<span className="ml-3 text-base font-bold text-black/60">{c.jp}</span></h2>
             <p className="mt-3 text-sm leading-7">{c.body}</p>
             <div className="mt-5 overflow-hidden rounded-lg border border-black/10">
@@ -116,7 +116,7 @@ export default function UnitedUniformPage() {
             <li>受注生産です。ご注文の確定後、製作に約1か月いただきます</li>
             <li>サイズ：130／140／150／160／170／S／M／L／XL（ジュニア・男女共用）</li>
             <li>決済画面でサイズ・背番号・背面ネーム（ローマ字）をご入力ください</li>
-            <li>デザインは候補3案から決定した SEASON 01 の版下で製作します</li>
+            <li>デザインは3案から決定した SEASON 01 の版下で製作します</li>
           </ul>
           <a
             href={UNIFORM_SHOP_URL}
@@ -190,7 +190,7 @@ export default function UnitedUniformPage() {
         <section className="rounded-lg border border-black/15 bg-white p-5">
           <h2 className="text-xl font-black">今後の流れ</h2>
           <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm leading-7">
-            <li>候補3案からSEASON 01のデザインを決定</li>
+            <li>SEASON 01のデザインを確定し、製作へ</li>
             <li>製作先・生地で色味を確認し、試作を製作</li>
             <li>デビュー戦は2027年2月27〜28日のRIZEHOPE（柴田町）を目標に準備</li>
             <li>個人購入はオンラインショップで受け付けます（受注生産・約1か月）</li>
