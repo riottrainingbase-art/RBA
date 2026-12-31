@@ -20,32 +20,22 @@ export async function SimpleJapaneseHome() {
           <GrowthClickTracking />
 
 
-          <header className="rba-brand-split-hero">
-            <div className="rba-brand-hero-copy">
-              <p className="rba-brand-hero-kicker">RIOT BASKETBALL ACADEMY / JAPAN × WORLD</p>
-              <h1>{rbaBrand.philosophy[0]}<br/>{rbaBrand.philosophy[1]}</h1>
-              <p className="rba-brand-hero-signature">{rbaBrand.signature}</p>
-              <p className="rba-brand-hero-kicker">{rbaBrand.category}</p>
-              <p className="rba-brand-hero-lead"><strong>{rbaBrand.family.introduction}</strong><br/>{rbaBrand.family.empathy}</p>
-              <p className="rba-brand-hero-lead">{rbaBrand.family.value}</p>
-              <nav className="rba-brand-hero-actions" aria-label="目的別のご案内" data-home-entry="primary">
-                <a className="rba-brand-primary" href="/ja/registration#pay-entry">申込・お支払い</a>
-                <a className="rba-brand-secondary" href="/ja/sendai-school">スクール・体験</a>
-              </nav>
-              <nav className="rba-brand-hero-links" aria-label="その他のご案内">
-              <a href="/ja/coaches" data-growth-id="home-hero-coaches">指導者の学び</a>
-              <a href="/ja/team-training" data-growth-id="home-hero-team-training">チーム指導・開催相談</a>
-              <a href="/ja/international">海外交流</a>
-              <a href="/ja/my-homecourt">MY HOME COURT</a>
-              <a href="/ja/partners">協賛・連携</a>
-              <a href="/ja/clinic-request" data-growth-id="home-hero-clinic-request">クリニック開催相談（無料）</a>
-              <a href="#home-programmes">開催予定・参加申込</a>
-              <a href="/ja/registration#payment-help">決済案内の未着・お支払いの確認</a>
+          <header className={styles.hero}>
+            <p className={styles.label}>RIOT BASKETBALL ACADEMY / JAPAN × WORLD</p>
+            <p className={styles.brandCategory}>{rbaBrand.category}</p>
+            <h1>{rbaBrand.philosophy[0]}<br/>{rbaBrand.philosophy[1]}</h1><p className={styles.manifesto}>{rbaBrand.signature}</p>
+            <p className={styles.intro}><strong>{rbaBrand.family.introduction}</strong><br/>{rbaBrand.family.empathy}</p>
+            <p className={styles.intro}>{rbaBrand.family.value}</p>
+            <nav className={styles.actions} aria-label="目的別のご案内" data-home-entry="primary">
+              <a className={styles.primary} href="/ja/registration#pay-entry">申込・お支払い</a>
+              <a className={styles.secondary} href="/ja/sendai-school">スクール・体験</a>
+              <a className={styles.secondary} href="/ja/team-training" data-growth-id="home-hero-team-training">開催・連携の相談</a>
             </nav>
+            <p className="mt-4"><a className={styles.textLink} href="/ja/clinic-request" data-growth-id="home-hero-clinic-request">クリニック開催相談（無料） →</a></p>
+            <div className="flex flex-wrap gap-x-6">
+              <a className={styles.textLink} href="#home-programmes">開催予定・参加申込 →</a>
+              <a className={styles.textLink} href="/ja/registration#payment-help">決済案内の未着・お支払いの確認 →</a>
             </div>
-            <figure className="rba-brand-hero-photo">
-              <img src="/media/support/clinic-players.jpg" alt="RBAクリニックで指導を受ける選手たち" width={1536} height={1152} />
-            </figure>
           </header>
           {Date.now()<=Date.parse("2027-01-05T17:00:00+09:00")&&<section className="my-6 rounded-lg border-2 border-black bg-[#ff6800] p-5 text-black sm:p-7" aria-label="神戸新春クリニック">
             <p className="text-sm font-black">緊急募集｜RBA CLINIC / KOBE</p>
@@ -105,6 +95,10 @@ export async function SimpleJapaneseHome() {
             <p>仙台を拠点に、小中学生の練習会、指導者講習、海外チームとの交流試合を企画しています。</p>
             <nav className={styles.aboutLinks} aria-label="団体・開催相談">
               <a href="/ja/about">代表・西尾優人の経歴と指導方針</a>
+              <a href="/ja/coaches">指導者の学び</a>
+              <a href="/ja/international">海外交流</a>
+              <a href="/ja/my-homecourt">MY HOME COURT</a>
+              <a href="/ja/partners">協賛・連携</a>
               <a href="/ja/clinic-request" data-growth-id="home-host-clinic">地域でのクリニック開催を相談する</a>
               <a href="/ja/international/japan-experience">海外チームの来日相談</a>
               <a href="/ja/store" data-growth-id="home-performance-tee">RBA公式ウェア</a>

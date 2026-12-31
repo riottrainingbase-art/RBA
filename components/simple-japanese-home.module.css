@@ -272,7 +272,7 @@
 
 /* RBA / EDITORIAL 2026 — one visual language, clear hierarchy, no decorative noise. */
 .page{
-  --editorial-ink:#171817;
+  --editorial-ink:#0B1F3A;
   --editorial-muted:#5d625f;
   --editorial-line:#d9dbd6;
   --editorial-paper:#f7f7f4;
@@ -286,11 +286,11 @@
   padding:clamp(24px,3vw,42px) clamp(24px,5.5vw,78px);
   min-height:clamp(540px,64vw,720px);
   display:flex; flex-direction:column; justify-content:space-between;
-  border:1px solid #202220; background:#171817; color:#fff;
+  border:1px solid #0B1F3A; background:#0B1F3A; color:#F7F3EB;
 }
 .page .hero::before{
   content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
-  background:linear-gradient(108deg,rgba(23,24,23,.15) 18%,rgba(23,24,23,.95) 90%),
+  background:linear-gradient(108deg,rgba(11,31,58,.15) 18%,rgba(11,31,58,.95) 90%),
     radial-gradient(circle at 80% 45%,rgba(255,255,255,.075),transparent 40%);
 }
 .page .hero::after{
@@ -325,10 +325,10 @@
   font-size:14px;line-height:1.5;font-weight:850;grid-column:auto;
   border:1px solid #fff;transition:background .18s ease,color .18s ease;
 }
-.page .hero .primary{background:#fff;color:#171817}
+.page .hero .primary{background:#fff;color:#0B1F3A}
 .page .hero .secondary{background:transparent;color:#fff}
-.page .hero .primary:hover{background:#e1e3dd;color:#171817}
-.page .hero .secondary:hover{background:#fff;color:#171817}
+.page .hero .primary:hover{background:#e1e3dd;color:#0B1F3A}
+.page .hero .secondary:hover{background:#fff;color:#0B1F3A}
 .heroBaseline{padding-top:20px;border-top:1px solid rgba(255,255,255,.22)}
 .sectionNavigator{
   display:flex;gap:0;flex-wrap:wrap;align-items:stretch;
@@ -391,7 +391,7 @@
 .page .programmes dt{color:#777d77}
 .page .programmes article>a{
   min-height:52px;padding:13px 17px;justify-content:space-between;
-  background:#1c1e1c;color:#fff;border:1px solid #1c1e1c;
+  background:#0B1F3A;color:#fff;border:1px solid #0B1F3A;
   font-size:13px;font-weight:850;
 }
 .page .programmes article>a:hover{background:#383c38}
@@ -421,21 +421,21 @@
 .page .schoolSpotlight{
   margin:clamp(38px,5vw,70px) 0;
   padding:clamp(24px,4vw,48px);
-  background:#e9ebe6;border:0;border-left:5px solid #171817;color:#171817;
+  background:#e9ebe6;border:0;border-left:5px solid #0B1F3A;color:#0B1F3A;
   gap:clamp(20px,4vw,50px);
 }
 .page .schoolSpotlight h2{font-size:clamp(29px,3.4vw,45px);font-weight:900;line-height:1.25;letter-spacing:-.055em}
 .page .schoolSpotlight p:not(.label){color:#474c48}
 .page .schoolFacts span{color:#3b403c}
-.page .schoolSpotlightActions a{background:#171817;color:#fff;min-height:55px}
-.page .schoolSpotlightActions a + a{background:transparent;color:#171817;border:1px solid #171817}
+.page .schoolSpotlightActions a{background:#0B1F3A;color:#fff;min-height:55px}
+.page .schoolSpotlightActions a + a{background:transparent;color:#0B1F3A;border:1px solid #0B1F3A}
 .page .pathGrid{gap:1px;background:var(--editorial-line);border:1px solid var(--editorial-line)}
 .page .pathCard{background:#fff;border:0;padding:clamp(24px,2.7vw,34px);min-height:270px}
 .page .pathCard h3{font-size:clamp(23px,2.4vw,31px);line-height:1.3;font-weight:900;letter-spacing:-.04em}
 .page .pathCard p{color:#5e645e}
 .page .pathCard a{margin-top:28px;text-decoration:underline;text-underline-offset:6px}
 .page .hostCallout{
-  background:#171817;border:0;padding:clamp(32px,5vw,72px);
+  background:#0B1F3A;border:0;padding:clamp(32px,5vw,72px);
   min-height:360px;scroll-margin-top:110px;align-items:center;
 }
 .page .hostKicker{color:#c5c9c4}
@@ -443,7 +443,7 @@
 .page .hostDescription{color:#d0d4ce}
 .page .hostFormats li{border-color:#5d615e;color:#dedfda}
 .page .hostPrimary,.page .hostPrimary:visited{
-  border:1px solid #fff;background:#fff;color:#171817!important;min-height:61px;
+  border:1px solid #fff;background:#fff;color:#0B1F3A!important;min-height:61px;
 }
 .page .hostPrimary:hover{background:#e3e5e0;border-color:#e3e5e0}
 .page .hostSecondary{border-color:#989f97;color:#fff}
@@ -520,7 +520,7 @@
 .page .section>h2,.page .section .heading h2{font-size:clamp(27px,3.25vw,46px);line-height:1.25;letter-spacing:-.035em;margin:0 0 12px;font-weight:850}
 .page .section>p,.page .heading p{font-size:15px;line-height:1.75;color:#4a565c;max-width:760px;margin:0 0 10px}
 .page .aboutLinks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:20px 0 0;border:0}
-.page .aboutLinks>a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:54px;padding:14px 16px;background:#fff;border:1px solid #d9dbd6;color:#171817;font-size:14px;font-weight:750;text-decoration:none;line-height:1.5;overflow-wrap:anywhere}
+.page .aboutLinks>a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:54px;padding:14px 16px;background:#fff;border:1px solid #d9dbd6;color:#0B1F3A;font-size:14px;font-weight:750;text-decoration:none;line-height:1.5;overflow-wrap:anywhere}
 .page .aboutLinks>a::after{content:"→";flex-shrink:0;font-size:17px;color:#A64A12}
 .page .aboutLinks>a:hover{border-color:#A64A12}
 @media(max-width:950px){.page .aboutLinks{grid-template-columns:repeat(2,minmax(0,1fr))}}
