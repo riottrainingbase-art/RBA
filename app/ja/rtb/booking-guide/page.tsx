@@ -5,7 +5,14 @@ import styles from "../commerce.module.css";
 
 export const metadata: Metadata = {
   title: { absolute: "ご予約の取り方｜RIOT TRAINING BASE" },
-  alternates: { canonical: "https://riotbasketballacademy.com/ja/rtb/booking-guide" },
+  alternates: {
+    canonical: "https://riotbasketballacademy.com/ja/rtb/booking-guide",
+    languages: {
+      ja: "https://riotbasketballacademy.com/ja/rtb/booking-guide",
+      "zh-Hans": "https://riotbasketballacademy.com/zh-cn/rtb/booking-guide",
+      "zh-Hant-TW": "https://riotbasketballacademy.com/zh-tw/rtb/booking-guide",
+    },
+  },
 };
 
 const steps = [

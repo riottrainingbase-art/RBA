@@ -3,7 +3,7 @@ import { SiteFrame } from "@/components/site-frame";
 const payment="https://buy.stripe.com/14A6oJ1TVh242QtdwH7ER0Z";
 const title="神戸新春クリニック 2027｜RBA・1月5日 U12／U15";
 const description="2027年1月5日（火）14:30〜17:00、神戸市中央区内。U12・U15対象、一般参加費3,850円（税込）。申込と決済を同時に完了。RBA UNITED神戸遠征参加者は追加料金なし。";
-export const metadata:Metadata={title,description,alternates:{canonical:"https://riotbasketballacademy.com/ja/events/kobe-20270105",languages:{ja:"https://riotbasketballacademy.com/ja/events/kobe-20270105","zh-Hans":"https://riotbasketballacademy.com/zh-cn/events/kobe-20270105"}},openGraph:{title,description,url:"https://riotbasketballacademy.com/ja/events/kobe-20270105",siteName:"Riot Basketball Academy",locale:"ja_JP",type:"website"}};
+export const metadata:Metadata={title,description,alternates:{canonical:"https://riotbasketballacademy.com/ja/events/kobe-20270105",languages:{ja:"https://riotbasketballacademy.com/ja/events/kobe-20270105","zh-Hans":"https://riotbasketballacademy.com/zh-cn/events/kobe-20270105","zh-Hant-TW":"https://riotbasketballacademy.com/zh-tw/events/kobe-20270105"}},openGraph:{title,description,url:"https://riotbasketballacademy.com/ja/events/kobe-20270105",siteName:"Riot Basketball Academy",locale:"ja_JP",type:"website"}};
 export default function KobeNewYearClinic(){
 return <SiteFrame locale="ja"><div className="mx-auto max-w-5xl px-4 py-8 sm:px-8 sm:py-14" lang="ja">
 <a className="text-sm font-semibold text-[#0B1F3A] underline" href="/ja/schedule">開催日程一覧</a>

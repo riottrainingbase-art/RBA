@@ -36,7 +36,7 @@ export type Copy = {
 
 const rizehopeHref: Record<Locale, string> = { en: "/international/rizehope-japan-2027", ja: "/ja/international/rizehope-japan-2027", "zh-tw": "/zh-tw/international/rizehope-japan-2027","zh-cn": "/zh-cn/international/rizehope-japan-2027", ko: "/ko/international/rizehope-japan-2027" };
 const kozakiHref: Record<Locale, string> = { en: "/events/chiba-development-camp-2027", ja: "/ja/events/chiba-development-camp-2027", "zh-tw": "/zh-tw/camp","zh-cn": "/zh-cn/camp", ko: "/ko/camp" };
-const fukuokaHref = "/ja/events/fukuoka-global-youth-cup-2027";
+const fukuokaHref: Record<Locale, string> = { en: "/ja/events/fukuoka-global-youth-cup-2027", ja: "/ja/events/fukuoka-global-youth-cup-2027", "zh-tw": "/zh-tw/events/fukuoka-global-youth-cup-2027", "zh-cn": "/zh-cn/events/fukuoka-global-youth-cup-2027", ko: "/ja/events/fukuoka-global-youth-cup-2027" };
 
 const copy: Record<Locale, Copy> = {
   en: {
@@ -46,7 +46,7 @@ const copy: Record<Locale, Copy> = {
     windows: [
       { date: "27–28 FEB 2027 · SHIBATA, MIYAGI", title: "RIZEHOPE JAPAN 2027", body: "An international U12 exchange festival near Sendai. Overseas teams join a ten-team field; individual overseas players can also join through RBA UNITED, keeping their home club.", status: "Applications close 12 January 2027 · overseas teams by individual written quotation", href: rizehopeHref.en, cta: "Event details & overseas application" },
       { date: "27–28 MAR 2027 · KOZAKI, CHIBA", title: "Kanzaki Development Camp", body: "A two-day development camp at Kozaki Junior High School Gymnasium, run with HBC Wolves. Training and games shaped around U12/U13 development.", status: "Published international rate: USD 219 for two days / USD 129 for one day (camp only)", href: kozakiHref.en, cta: "Camp details" },
-      { date: "24–25 APR 2027 · FUKUOKA", title: "Fukuoka Global Youth Cup 2027", body: "An eight-team international U13 tournament (players born in 2014). The event was created after a Philippine team asked RBA to build a Fukuoka exchange — that is the kind of request this window answers.", status: "Venue being finalised · interest registration open · fees quoted individually in writing", href: fukuokaHref, cta: "Event details (Japanese page)" },
+      { date: "24–25 APR 2027 · FUKUOKA", title: "Fukuoka Global Youth Cup 2027", body: "An eight-team international U13 tournament (players born in 2014). The event was created after a Philippine team asked RBA to build a Fukuoka exchange — that is the kind of request this window answers.", status: "Venue being finalised · interest registration open · fees quoted individually in writing", href: fukuokaHref.en, cta: "Event details (Japanese page)" },
       { date: "29 JUL – 1 AUG 2027 · OKINAWA", title: "Okinawa Summer International Camp", body: "The summer edition of the residential international camp RBA held in Okinawa in December 2026 — joint training and games with Japanese players, in a residential setting.", status: "Priority window · venue confirmation in progress", href: teamForm, cta: "Enquire for your team" },
       { date: "YEAR-ROUND · SENDAI / CHIBA / KOBE / FUKUOKA", title: "Bespoke team exchange", body: "Your dates, your age group. Joint practices, friendly games against Japanese school and club teams at a matched level, RBA coaching clinics and coach education, built around RBA's working bases.", status: "Dates and opponents are confirmed in writing before any commitment", href: teamForm, cta: "Request a team proposal" },
     ],
@@ -149,7 +149,7 @@ const copy: Record<Locale, Copy> = {
     windows: [
       { date: "2027年2月27–28日 · 宮城・柴田町", title: "RIZEHOPE JAPAN 2027", body: "仙台近郊で開くU12の国際交流フェスティバル。全10チームの枠に海外チームも参加できます。個人の海外選手は、所属クラブを変えずにRBA UNITEDから参加できます。", status: "申込締切：2027年1月12日 · 海外チームは個別の書面見積もり", href: rizehopeHref.ja, cta: "大会詳細と海外申込" },
       { date: "2027年3月27–28日 · 千葉・神崎町", title: "神崎ディベロップメントキャンプ", body: "神崎中学校体育館で、HBC Wolvesと共同開催する2日間の育成キャンプ。U12・U13の育成課題に合わせた練習と試合を行います。", status: "海外参加費（公表価格）：2日間 USD 219 ／ 1日 USD 129（キャンプ費のみ）", href: kozakiHref.ja, cta: "キャンプ詳細" },
-      { date: "2027年4月24–25日 · 福岡", title: "Fukuoka Global Youth Cup 2027", body: "8チーム制のU13（2014年生まれ中心）国際大会。フィリピンのチームから「福岡で交流の場をつくってほしい」という相談を受けて生まれた大会です。", status: "会場は最終調整中 · 意向登録受付中 · 参加費は個別に書面見積もり", href: fukuokaHref, cta: "大会詳細" },
+      { date: "2027年4月24–25日 · 福岡", title: "Fukuoka Global Youth Cup 2027", body: "8チーム制のU13（2014年生まれ中心）国際大会。フィリピンのチームから「福岡で交流の場をつくってほしい」という相談を受けて生まれた大会です。", status: "会場は最終調整中 · 意向登録受付中 · 参加費は個別に書面見積もり", href: fukuokaHref.ja, cta: "大会詳細" },
       { date: "2027年7月29日–8月1日 · 沖縄", title: "沖縄サマー国際キャンプ", body: "2026年12月に沖縄で開催した国際キャンプの夏版。合宿形式で、日本の選手との合同練習と試合を行います。", status: "優先日程として提示 · 会場確認中", href: teamForm, cta: "チームとして相談する" },
       { date: "通年 · 仙台／神崎／神戸／福岡", title: "個別のチーム交流", body: "日程も年代も、チームに合わせて。日本の学校・クラブチームとの合同練習や交流試合、RBAのクリニック、指導者研修を、RBAの活動拠点を軸に組み立てます。", status: "日程と対戦相手は、確約前に書面で確認します", href: teamForm, cta: "チーム企画を相談する" },
     ],
@@ -240,7 +240,7 @@ const copy: Record<Locale, Copy> = {
     windows: [
       { date: "2027年2月27–28日 · 宮城縣柴田町", title: "RIZEHOPE JAPAN 2027", body: "在仙台近郊舉行的U12國際交流節。全場10支球隊，海外球隊可以參加；海外個人球員也能保留原屬球會，透過RBA UNITED參賽。", status: "報名截止：2027年1月12日 · 海外球隊以個別書面報價為準", href: rizehopeHref["zh-tw"], cta: "活動詳情與海外申請" },
       { date: "2027年3月27–28日 · 千葉縣神崎町", title: "神崎培育訓練營", body: "在神崎中學體育館與HBC Wolves共同舉辦的兩日培育營。依U12、U13的成長課題設計訓練與比賽。", status: "已公布的國際參加費：兩日 USD 219 ／ 單日 USD 129（僅訓練營費用）", href: kozakiHref["zh-tw"], cta: "訓練營詳情" },
-      { date: "2027年4月24–25日 · 福岡", title: "Fukuoka Global Youth Cup 2027", body: "8支球隊的U13（以2014年出生為中心）國際賽事。這項比賽源自一支菲律賓球隊的請求——希望RBA為他們在福岡打造交流的舞台。", status: "場地最終確認中 · 開放意向登記 · 費用以個別書面報價為準", href: fukuokaHref, cta: "活動詳情（日文頁面）" },
+      { date: "2027年4月24–25日 · 福岡", title: "Fukuoka Global Youth Cup 2027", body: "8支球隊的U13（以2014年出生為中心）國際賽事。這項比賽源自一支菲律賓球隊的請求——希望RBA為他們在福岡打造交流的舞台。", status: "場地最終確認中 · 開放意向登記 · 費用以個別書面報價為準", href: fukuokaHref["zh-tw"], cta: "活動詳情與意願登記" },
       { date: "2027年7月29日–8月1日 · 沖繩", title: "沖繩夏季國際訓練營", body: "2026年12月在沖繩舉辦的國際訓練營的夏季版。住宿型活動，與日本球員共同訓練與比賽。", status: "優先時段 · 場地確認中", href: teamForm, cta: "為您的球隊洽詢" },
       { date: "全年 · 仙台／神崎／神戶／福岡", title: "客製球隊交流", body: "日期與年齡組別由您決定。以RBA的活動基地為軸，安排與日本學校及球會球隊的共同訓練、友誼賽、RBA訓練課程與教練研習。", status: "日期與對手在任何承諾前以書面確認", href: teamForm, cta: "申請球隊企劃" },
     ],
@@ -342,7 +342,7 @@ const copy: Record<Locale, Copy> = {
     windows: [
       { date: "2027年2月27–28日 · 宫城县柴田町", title: "RIZEHOPE JAPAN 2027", body: "在仙台近郊举行的U12国际交流节。全场10支球队，海外球队可以参加；海外个人球员也能保留原属球会，通过RBA UNITED参赛。", status: "报名截止：2027年1月12日 · 海外球队以个别书面报价为准", href: rizehopeHref["zh-cn"], cta: "活动详情与海外申请" },
       { date: "2027年3月27–28日 · 千叶县神崎町", title: "神崎培育训练营", body: "在神崎中学体育馆与HBC Wolves共同举办的两日培育营。依U12、U13的成长课题设计训练与比赛。", status: "已公布的国际参加费：两日 USD 219 ／ 单日 USD 129（仅训练营费用）", href: kozakiHref["zh-cn"], cta: "训练营详情" },
-      { date: "2027年4月24–25日 · 福冈", title: "Fukuoka Global Youth Cup 2027", body: "8支球队的U13（以2014年出生为中心）国际赛事。这项比赛源自一支菲律宾球队的请求——希望RBA为他们在福冈打造交流的舞台。", status: "场地最终确认中 · 开放意向登记 · 费用以个别书面报价为准", href: fukuokaHref, cta: "活动详情（日文页面）" },
+      { date: "2027年4月24–25日 · 福冈", title: "Fukuoka Global Youth Cup 2027", body: "8支球队的U13（以2014年出生为中心）国际赛事。这项比赛源自一支菲律宾球队的请求——希望RBA为他们在福冈打造交流的舞台。", status: "场地最终确认中 · 开放意向登记 · 费用以个别书面报价为准", href: fukuokaHref["zh-cn"], cta: "活动详情与意向登记" },
       { date: "2027年7月29日–8月1日 · 冲绳", title: "冲绳夏季国际训练营", body: "2026年12月在冲绳举办的国际训练营的夏季版。住宿型活动，与日本球员共同训练与比赛。", status: "优先时段 · 场地确认中", href: teamForm, cta: "为您的球队咨询" },
       { date: "全年 · 仙台／神崎／神户／福冈", title: "客制球队交流", body: "日期与年龄组别由您决定。以RBA的活动基地为轴，安排与日本学校及球会球队的共同训练、友谊赛、RBA训练课程与教练研习。", status: "日期与对手在任何承诺前以书面确认", href: teamForm, cta: "申请球队企划" },
     ],
@@ -445,7 +445,7 @@ const copy: Record<Locale, Copy> = {
     windows: [
       { date: "2027년 2월 27–28일 · 미야기 시바타", title: "RIZEHOPE JAPAN 2027", body: "센다이 인근에서 열리는 U12 국제 교류 페스티벌. 전체 10개 팀에 해외 팀도 참가할 수 있고, 해외 개인 선수는 소속 클럽을 유지한 채 RBA UNITED로 참가할 수 있습니다.", status: "신청 마감: 2027년 1월 12일 · 해외 팀은 개별 서면 견적", href: rizehopeHref.ko, cta: "대회 상세 및 해외 신청" },
       { date: "2027년 3월 27–28일 · 지바 고자키", title: "간자키 디벨롭먼트 캠프", body: "고자키 중학교 체육관에서 HBC Wolves와 함께 여는 이틀간의 육성 캠프. U12·U13의 성장 과제에 맞춘 훈련과 경기를 진행합니다.", status: "공개된 국제 참가비: 2일 USD 219 / 1일 USD 129 (캠프 비용만)", href: kozakiHref.ko, cta: "캠프 상세" },
-      { date: "2027년 4월 24–25일 · 후쿠오카", title: "Fukuoka Global Youth Cup 2027", body: "8개 팀이 참가하는 U13(2014년생 중심) 국제 대회. 필리핀 팀이 \"후쿠오카에 교류의 장을 만들어 달라\"고 요청하면서 시작된 대회입니다.", status: "장소 최종 조정 중 · 참가 의사 등록 접수 중 · 참가비는 개별 서면 견적", href: fukuokaHref, cta: "대회 상세 (일본어 페이지)" },
+      { date: "2027년 4월 24–25일 · 후쿠오카", title: "Fukuoka Global Youth Cup 2027", body: "8개 팀이 참가하는 U13(2014년생 중심) 국제 대회. 필리핀 팀이 \"후쿠오카에 교류의 장을 만들어 달라\"고 요청하면서 시작된 대회입니다.", status: "장소 최종 조정 중 · 참가 의사 등록 접수 중 · 참가비는 개별 서면 견적", href: fukuokaHref.ko, cta: "대회 상세 (일본어 페이지)" },
       { date: "2027년 7월 29일–8월 1일 · 오키나와", title: "오키나와 여름 국제 캠프", body: "2026년 12월 오키나와에서 열린 국제 캠프의 여름 버전. 합숙 형식으로 일본 선수들과 함께 훈련하고 경기합니다.", status: "우선 일정으로 제시 · 장소 확인 중", href: teamForm, cta: "팀 상담하기" },
       { date: "연중 · 센다이 / 고자키 / 고베 / 후쿠오카", title: "맞춤 팀 교류", body: "일정도 연령도 팀에 맞춰서. 일본 학교·클럽 팀과의 합동 훈련과 교류 경기, RBA 클리닉, 코치 교육을 RBA의 활동 거점을 중심으로 설계합니다.", status: "일정과 상대 팀은 확약 전에 서면으로 확인합니다", href: teamForm, cta: "팀 기획 상담" },
     ],

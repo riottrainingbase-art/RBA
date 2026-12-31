@@ -13,7 +13,14 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "RBA FUKUOKA GLOBAL YOUTH CUP 2027（仮称）｜福岡 U13国際交流大会｜2027年4月24日（土）・25日（日）",
   description: "2027年4月24日（土）・25日（日）、福岡で開くU13国際交流大会（仮称）。2014年生まれを中心とした育成型の親善大会に、フィリピンのU13チームが来日を計画。会場は福岡・宗像エリアで調整中。参加・協力の意向登録は無料です。",
-  alternates: { canonical },
+  alternates: {
+    canonical,
+    languages: {
+      ja: "https://riotbasketballacademy.com/ja/events/fukuoka-global-youth-cup-2027",
+      "zh-Hans": "https://riotbasketballacademy.com/zh-cn/events/fukuoka-global-youth-cup-2027",
+      "zh-Hant-TW": "https://riotbasketballacademy.com/zh-tw/events/fukuoka-global-youth-cup-2027",
+    },
+  },
   openGraph: {
     title: "RBA FUKUOKA GLOBAL YOUTH CUP 2027（仮称）｜福岡から、世界とつながる",
     description: "U13・2014年生まれ中心の育成型国際交流大会。4月24日（土）・25日（日）／会場調整中。無料の参加・協力意向登録を受付中。",
