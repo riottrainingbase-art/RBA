@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Compass, MapPinned, ShieldCheck, UserRoundCog, UsersRound } from "lucide-react";
+import { ArrowRight, Compass, ListChecks, Map, MapPinned, ShieldCheck, UserRoundCog, UsersRound } from "lucide-react";
 import { SiteFrame } from "@/components/site-frame";
 import { NetworkMaps } from "@/components/network-maps";
-import { japanPoints, plannedJapanPoints } from "@/components/network-data";
+import { japanLocationProfiles, japanPoints, plannedJapanPoints } from "@/components/network-data";
+import { namedRecords } from "@/components/regions-records-data";
+import { RegionsRecords } from "@/components/regions-records";
+import regionsStyles from "@/components/regions-records.module.css";
 
 export const metadata: Metadata = {
   title: { absolute: "RBA全国活動マップ｜バスケットボール育成クリニック・キャンプ・地域拠点" },
@@ -45,9 +48,18 @@ const steps = [
 ] as const;
 
 export default function RegionsPage() {
+  const prefectures = new Set<string>();
+  for (const point of japanPoints) {
+    const profile = japanLocationProfiles[point.id];
+    if (profile) prefectures.add(profile.prefecture[1]);
+  }
+  for (const record of namedRecords) prefectures.add(record.prefecture);
+
   const stats = {
     activity: japanPoints.length,
     planned: plannedJapanPoints.length,
+    prefectures: prefectures.size,
+    named: namedRecords.length,
   };
 
   const pageJson = {
@@ -56,7 +68,7 @@ export default function RegionsPage() {
     name: "RBA全国活動マップ",
     url: "https://riotbasketballacademy.com/ja/regions",
     inLanguage: "ja",
-    dateModified: "2026-10-05",
+    dateModified: "2026-12-31",
     isPartOf: {
       "@type": "WebSite",
       name: "Riot Basketball Academy",
@@ -112,17 +124,22 @@ export default function RegionsPage() {
               どこまでが実績で、どこからが予定なのかが一目で分かるようにしています。
             </p>
           </div>
-          <div className="homecourt-preview-grid">
+          <div className={`homecourt-preview-grid ${regionsStyles.statsGrid}`}>
             <article><MapPinned /><span>ACTIVITY RECORD</span><h3>{stats.activity}</h3><p>現在、活動実績として掲載している地域・地点です。</p></article>
+            <article><Map /><span>PREFECTURES</span><h3>{stats.prefectures}</h3><p>活動実績のある都道府県です。地図の地点と、実名で掲載する活動記録から集計しています。</p></article>
+            <article><ListChecks /><span>NAMED RECORDS</span><h3>{stats.named}</h3><p>相手先やプログラムの名前とともに掲載する活動記録です。掲載の根拠を確認できた記録のみを載せています。</p></article>
             <article><Compass /><span>PLANNED</span><h3>{stats.planned}</h3><p>今後の開催予定として、活動実績とは分けて掲載している地域・地点です。</p></article>
             <article><UsersRound /><span>REGIONAL PAGE</span><h3>EXPANDING</h3><p>佐賀を最初の専用地域ページとして整備し、継続して開催している地域へ順次広げます。</p></article>
             <article><UserRoundCog /><span>REGIONAL LEAD</span><h3>READY</h3><p>地域責任者が正式に決まった地域から、確認済みの氏名と役割を掲載します。</p></article>
           </div>
+          <p className={regionsStyles.asof}>掲載数は2026年12月31日時点のものです。実施記録と公式発表に基づき集計しており、開催予定は活動実績に含めていません。</p>
         </section>
 
         <section className="section-pad"><h2>福岡・佐賀で、育成の次の一歩を。</h2><p>福岡をアジアとの育成・交流の重点地域へ。継続的な活動と、地域で協力する仲間づくりを進めます。</p><div className="homecourt-launch-actions"><Link className="button button-dark" href="/ja/fukuoka">RBA福岡・協力の相談 →</Link><Link className="button button-light" href="/ja/saga">RBA佐賀・参加と開催の相談 →</Link></div></section>
         <section className="access-promise section-pad"><p className="section-index">RBA OKINAWA / INFORMATION</p><div><h2>沖縄の活動と、会員・保護者の相談先。</h2><p>参加できる活動、参加中の活動に関する相談、コーチ募集を目的別にまとめています。</p><Link className="button button-dark" href="/ja/okinawa">沖縄の活動・相談案内を見る →</Link></div></section>
         <NetworkMaps locale="ja" japanOnly />
+
+        <RegionsRecords />
 
         <section className="journal-evidence-standard section-pad">
           <div className="section-head">

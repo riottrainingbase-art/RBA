@@ -1,0 +1,123 @@
+.serif {
+  font-family: "Hiragino Mincho ProN", "Hiragino Mincho Pro", "YuMincho", "Yu Mincho", "Noto Serif CJK JP", serif;
+  letter-spacing: .01em;
+}
+
+/* /ja/regions stats grid: six cards in a clean 3 x 2 on desktop.
+   Higher specificity than the platform base rule; own breakpoints mirror it. */
+:global(.homecourt-preview-grid).statsGrid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+@media (max-width: 1180px) {
+  :global(.homecourt-preview-grid).statsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 560px) {
+  :global(.homecourt-preview-grid).statsGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.asof {
+  margin: 18px 0 0;
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--muted);
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+
+.record {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr) auto;
+  gap: 6px 36px;
+  align-items: start;
+  padding: 26px 6px;
+  border-bottom: 1px solid var(--line);
+}
+
+.place span {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  color: var(--muted);
+}
+
+.place strong {
+  display: block;
+  margin-top: 4px;
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.main h3 {
+  margin: 0 0 6px;
+  font-size: 21px;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.main p {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.85;
+  color: var(--muted);
+}
+
+.meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 9px;
+  text-align: right;
+}
+
+.kind {
+  border: 1px solid var(--gold-structural);
+  padding: 3px 11px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  white-space: nowrap;
+  color: var(--ink);
+}
+
+.period {
+  font-size: 13px;
+  white-space: nowrap;
+  color: var(--muted);
+}
+
+.correction {
+  margin: 28px 0 0;
+  font-size: 13.5px;
+  line-height: 1.85;
+  color: var(--muted);
+}
+
+.correction a {
+  color: var(--orange-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 760px) {
+  .record {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 22px 2px;
+  }
+  .meta {
+    flex-direction: row;
+    align-items: center;
+    text-align: left;
+  }
+}
