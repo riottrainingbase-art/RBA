@@ -95,3 +95,15 @@
 .featureFigure img{display:block;width:100%;height:auto;border-top:3px solid #a78b55}
 .featureFigure figcaption{font-size:12.5px;color:#68747a;line-height:1.7;margin-top:10px}
 .featureRecord{font-size:15px;line-height:1.8;margin:18px 0 0}
+
+/* China-local brand overrides for this shared landing page. */
+:global(.rba-cn-theme) .page{--ink:var(--cn-ink);--paper:var(--cn-paper);--muted:var(--cn-muted);--line:var(--cn-line)}
+:global(.rba-cn-theme) .hero,:global(.rba-cn-theme) .dark{background:var(--cn-ink)}
+:global(.rba-cn-theme) .kicker{color:var(--cn-link)}
+:global(.rba-cn-theme) .hero .kicker,:global(.rba-cn-theme) .dark .kicker{color:#ffab70}
+:global(.rba-cn-theme) .primary,:global(.rba-cn-theme) .cta a{background:var(--cn-orange);border-color:var(--cn-orange);color:var(--cn-ink)}
+:global(.rba-cn-theme) .primary:hover,:global(.rba-cn-theme) .cta a:hover{background:var(--cn-orange-hover)}
+:global(.rba-cn-theme) .cta{background:var(--cn-paper)}
+:global(.rba-cn-theme) .eventCard{border-top-color:var(--cn-orange)}
+:global(.rba-cn-theme) .lang a[aria-current="page"]{background:var(--cn-orange);border-color:var(--cn-orange);color:var(--cn-ink)}
+:global(.rba-cn-theme) .page a:focus-visible,:global(.rba-cn-theme) .page summary:focus-visible{outline-color:var(--cn-orange)}
