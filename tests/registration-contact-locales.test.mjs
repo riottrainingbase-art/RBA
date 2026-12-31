@@ -3,10 +3,15 @@ const root=p=>readFileSync(new URL("../"+p,import.meta.url),"utf8");
 test("official payment directory and restored canonical registration page preserve all language entries",()=>{
  const p=root("components/localized-payments.tsx"),d=root("components/programme-payment-directory.tsx"),c=root("components/public-programme-catalogue.ts");
  assert.match(p,/href="\/ja\/registration"/);assert.ok(root("app/ja/registration/page.tsx"));assert.match(p,/<ProgrammePaymentDirectory locale=\{locale\}/);
- assert.match(c,/for\(const item of jp\)if\(!source.some/);
- for(const id of ["okinawa-unify-dec21","fukuoka-dec27-2026","jan16-17-clinic-hold"])assert.ok(c.includes('localized("'+id+'"'));
+ const jp=root("components/japanese-calendar-data.ts");
+ assert.match(c,/if\(locale==="ja"\)return jp/);
+ assert.match(c,/internationalBaseIds=new Set\(\["okinawa-december-camp","torsten"\]\)/);
+ assert.match(c,/jp\.filter\(item=>internationalBaseIds\.has\(item\.id\)\)/);
+ assert.doesNotMatch(c,/for\(const item of jp\)if\(!source.some/);
+ assert.deepEqual([...c.matchAll(/localized\("([^"\n]+)"/g)].map(m=>m[1]).sort(),["chiba-camp-2027","fukuoka-global-youth-cup-2027","kobe-guam-u14-2027","rizehope-2027","taipei-dec2026"].sort());
+ for(const id of ["okinawa-unify-dec21","fukuoka-dec27-2026","jan16-17-clinic-hold"]) {assert.ok(jp.includes('event("'+id+'"'));assert.ok(!c.includes('localized("'+id+'"'));}
  assert.ok(!c.includes('localized("korea-iyibs-2027"'));assert.ok(!root("components/japanese-calendar-data.ts").includes('event("korea-iyibs-2027"'));assert.match(root("lib/english-entry-policy.ts"),/"korea-iyibs-2027":\{state:"closed"/);
- assert.match(c,/isSagaWinterEarlybirdOpen\(now.getTime\(\)\)/);assert.match(c,/aichiFee\("half",now.getTime\(\)\)/);
+ assert.match(jp,/isSagaWinterEarlybirdOpen\(now.getTime\(\)\)/);assert.match(jp,/aichiFee\("half",now.getTime\(\)\)/);
  assert.doesNotMatch(d,/buy\.stripe\.com|book\.stripe\.com|square\.link/);
  assert.match(d,/language==="ja"&&locale!=="ja"/);
 });

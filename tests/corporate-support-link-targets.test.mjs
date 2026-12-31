@@ -32,10 +32,14 @@ test("each external destination is a clear, keyboard accessible action", () => {
 });
 
 test("partner labels are localized for every public homepage", () => {
-  for (const locale of ['ja:', 'en:', '"zh-tw":', 'ko:']) {
-    assert.ok(source.includes(locale), `Missing ${locale} locale`);
+  const locales = ['ja:', 'en:', '"zh-tw":', '"zh-cn":', 'ko:'];
+  for (const locale of locales) {
+    const start = source.indexOf(locale);
+    assert.ok(start >= 0, `Missing ${locale} locale`);
+    const block = source.slice(start, source.indexOf('}', start));
+    for (const field of ['websiteLabel', 'instagramLabel', 'linkGroupLabel']) assert.match(block, new RegExp(field + ':\\s*"[^"\\n]+"'), `Missing ${field} for ${locale}`);
   }
-  assert.equal((source.match(/websiteLabel:/g) ?? []).length, 4);
-  assert.equal((source.match(/instagramLabel:/g) ?? []).length, 4);
-  assert.equal((source.match(/linkGroupLabel:/g) ?? []).length, 4);
+  assert.equal((source.match(/websiteLabel:/g) ?? []).length, locales.length);
+  assert.equal((source.match(/instagramLabel:/g) ?? []).length, locales.length);
+  assert.equal((source.match(/linkGroupLabel:/g) ?? []).length, locales.length);
 });
