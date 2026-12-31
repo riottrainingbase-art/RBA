@@ -24,7 +24,7 @@ const intentPaths = {
 } as const;
 
 const intentLabels = {
- en:["Bring your team to Japan","Host RBA locally","Join as a player","Learn as a coach","Partner with RBA"],
+ en:["Bring your team to Japan","Host RBA locally","Join as a player","Learn as a coach","Partner with RBA","Learn from Japan, every week"],
  ja:["チームで日本へ遠征","地域・海外でRBAを開催","選手として参加","指導者として学ぶ","事業・企業連携"],
  "zh-tw":["球隊赴日交流","邀請RBA到當地","球員個人參加","教練培育與研習","企業與區域合作"],"zh-cn":["球队赴日交流","邀请RBA到当地","球员个人参加","教练培育与研习","企业与区域合作"],
  ko:["팀 일본 방문","현지 RBA 프로그램 개최","선수 개인 참가","코치 교육","기업 및 지역 협력"]
