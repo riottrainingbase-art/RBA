@@ -23,3 +23,17 @@
 .stepNumber{display:grid;place-items:center;flex:0 0 1.75rem;height:1.75rem;background:#121110;color:white;border-radius:50%;font-weight:750}
 @media (min-width:640px){.helpAction{width:fit-content}.card{padding:1.25rem}}
 @media (max-width:639px){.card{padding:1rem}.groupHeading{padding:.65rem .75rem}.journeyStep{align-items:center}}
+
+/* China route palette; do not change checkout and entry category semantics. */
+:global(.rba-cn-theme) .quickGroup{--entry-accent:var(--cn-ink);--entry-tint:var(--cn-paper)}
+:global(.rba-cn-theme) .quickGroup[data-route-kind="integrated"]{--entry-accent:var(--cn-link);--entry-tint:var(--cn-tint)}
+:global(.rba-cn-theme) .quickGroup[data-route-kind="individual"]{--entry-accent:var(--cn-ink);--entry-tint:var(--cn-paper)}
+:global(.rba-cn-theme) .card{border-color:var(--cn-line);border-top-color:var(--entry-accent,var(--cn-ink))}
+:global(.rba-cn-theme) .quickGroup[data-route-kind="integrated"] .action{background:var(--cn-orange);color:var(--cn-ink)}
+:global(.rba-cn-theme) .quickGroup[data-route-kind="integrated"] .action:hover{background:var(--cn-orange-hover)}
+:global(.rba-cn-theme) .otherCard[data-entry-mode="review"],:global(.rba-cn-theme) .otherCard[data-entry-mode="interest"],:global(.rba-cn-theme) .otherCard[data-entry-mode="support"]{--entry-accent:var(--cn-ink)}
+:global(.rba-cn-theme) .otherCard[data-entry-mode="shop"]{--entry-accent:var(--cn-link)}
+:global(.rba-cn-theme) .helpPanel{background:var(--cn-tint);border-color:var(--cn-line)}
+:global(.rba-cn-theme) .helpAction{background:var(--cn-ink);color:var(--cn-white)}
+:global(.rba-cn-theme) .journey{border-color:var(--cn-line)}
+:global(.rba-cn-theme) .journeyStep{background:var(--cn-paper)}
