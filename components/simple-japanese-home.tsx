@@ -41,6 +41,12 @@ export async function SimpleJapaneseHome() {
               <a className={styles.textLink} href="/ja/registration#payment-help">決済案内の未着・お支払いの確認 →</a>
             </div>
           </header>
+          {Date.now()<=Date.parse("2027-01-05T17:00:00+09:00")&&<section className="my-6 rounded-lg border-2 border-black bg-[#ff6800] p-5 text-black sm:p-7" aria-label="神戸新春クリニック">
+            <p className="text-sm font-black">緊急募集｜RBA CLINIC / KOBE</p>
+            <h2 className="mt-2 text-2xl font-black sm:text-3xl">神戸新春クリニック</h2>
+            <p className="mt-2 font-bold">1月5日（火）14:30〜17:00｜U12・U15｜神戸市中央区内｜一般参加費3,850円（税込）</p>
+            <Link className="mt-4 inline-flex min-h-12 items-center rounded-md bg-black px-5 py-3 font-bold text-white" href="/ja/events/kobe-20270105">開催概要・参加申込</Link>
+          </section>}
           <SagaWinterReport locale="ja"/>
           <section className={styles.schoolSpotlight} id="rba-for-you" aria-labelledby="home-sendai-school">
             <div className={styles.schoolSpotlightIntro}>
