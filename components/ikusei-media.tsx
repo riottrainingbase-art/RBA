@@ -35,49 +35,39 @@ const pillars = [
   },
 ] as const;
 
-const articles = [
+/*
+ * Parent guides. Full text source of truth:
+ * ~/workspace/proactivity/rba-media-domestic-2027-01-01/content/EXPLAINER_01–04_*.md
+ */
+const guides = [
   {
-    cat: "特集レポート",
-    title: "日本ユースバスケットボール育成レポート 2027（ミニ版）",
-    summary:
-      "U18登録選手の99.5%は学校の部活にいて、Bユースの路は655人。日本の育成の全体図を、データと制度から描く創刊特集。",
-    href: "/ja/media/report-2027",
-    live: true,
-  },
-  {
-    cat: "保護者への解説",
+    slug: "guide-pathways",
+    no: "解説 ①",
     title: "進路——部活・クラブ・Bユース、3つの道は何が違うのか",
-    summary: "部活・クラブ・Bユース。違いを見る物差しは、費用や練習の回数ではなく「誰が、どう教えているか」です。",
-    href: null,
-    live: false,
+    audience: "小学校高学年〜中学生の保護者へ",
+    summary:
+      "部活・クラブ・Bユース。違いを見る物差しは、費用や練習の回数ではなく「誰が、どう教えているか」です。まず数字から、3つの道の違いを整理します。",
   },
   {
-    cat: "保護者への解説",
+    slug: "guide-costs",
+    no: "解説 ②",
     title: "費用——バスケにかかるお金の全体像",
-    summary: "相場の断定はしません。入る前に確認したい5項目を、地図として書きます。",
-    href: null,
-    live: false,
+    audience: "育成年代の保護者へ",
+    summary: "相場の断定はしません。月謝の安さだけでは見えない全体像と、入る前に確認したい5項目を、地図として書きます。",
   },
   {
-    cat: "保護者への解説",
+    slug: "guide-transition",
+    no: "解説 ③",
     title: "地域移行——2026年から、部活はどう変わるのか",
-    summary: "決まっていることと、まだ決まっていないことを分けて、時系列で書きます。",
-    href: null,
-    live: false,
+    audience: "小中学生の保護者へ",
+    summary: "「部活がなくなる」という不安に、決まっていることと、まだ決まっていないことを分けて、時系列で答えます。",
   },
   {
-    cat: "保護者への解説",
+    slug: "guide-growth",
+    no: "解説 ④",
     title: "ケガと成長——成長期の体との付き合い方",
-    summary: "IOCの合意声明をもとに、成熟の差と「休む日」の意味を書きます。",
-    href: null,
-    live: false,
-  },
-  {
-    cat: "指導者インタビュー",
-    title: "第1弾（全4回）——中学校の部活顧問／Bユースコーチ／地域クラブ代表／高校の指導者",
-    summary: "立場の違う4人に、「判断と制約」を聞く。登場するのは全員、RBAの外の指導者です。",
-    href: null,
-    live: false,
+    audience: "育成年代の保護者へ",
+    summary: "IOCの合意声明をもとに、成熟の差と「休む日」の意味を書きます。今の順位は、才能の順位ではありません。",
   },
 ] as const;
 
@@ -92,33 +82,137 @@ export function MediaHome() {
             日本のバスケットボールの「育成」を専門に取材するメディアです。学校の部活動、地域クラブ、Bリーグのユースチーム、アカデミー。子どもが育つ場所はひとつではありません。その全部を横断して、データと、現場の指導者の声で記録します。
           </p>
           <p className={styles.heroMeta}>
-            運営：Riot Basketball Academy（RBA、仙台）。このメディアはRBAが運営しています。運営者の開示と編集のルールは、先に公開しています。
+            読者は、進路を考える保護者と、日々の指導に立つコーチです。運営：Riot Basketball Academy（RBA、仙台）。このメディアはRBAが運営しています。運営者の開示と編集のルールは、先に公開しています。
           </p>
         </div>
       </header>
 
       <section className={styles.section}>
         <div className={styles.wrap}>
-          <p className={styles.sectionIndex}>LATEST</p>
-          <h2 className={`${styles.sectionTitle} ${styles.serif}`}>創刊ラインナップ</h2>
+          <p className={styles.sectionIndex}>START HERE</p>
+          <h2 className={`${styles.sectionTitle} ${styles.serif}`}>まず読む——育成の全体図</h2>
           <p className={styles.sectionLead}>
-            最初に出すのは、育成の全体図を描くレポートです。保護者への解説と指導者インタビューが続きます。
+            はじめての方は、まずこの1本から。日本の育成がどういう構造で、どこへ向かっているのかを、データと制度から描いた創刊特集です。
           </p>
           <ul className={styles.list}>
-            {articles.map((a) => (
-              <li key={a.title} className={styles.item}>
-                <span className={styles.itemCat}>{a.cat}</span>
+            <li className={styles.item}>
+              <span className={styles.itemCat}>特集レポート</span>
+              <div>
+                <h3 className={`${styles.itemTitle} ${styles.serif}`}>
+                  <Link href="/ja/media/report-2027">日本ユースバスケットボール育成レポート 2027（ミニ版）</Link>
+                </h3>
+                <p className={styles.itemSummary}>
+                  U18登録選手の99.5%は学校の部活にいて、Bユースの路は655人。進路に迷う保護者にも、現場の指導者にも、全体図が要ります。数字の出典はすべて明記しました。
+                </p>
+              </div>
+              <span className={`${styles.itemState} ${styles.itemStateLive}`}>公開中</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section className={styles.section}>
+        <div className={styles.wrap}>
+          <p className={styles.sectionIndex}>FOR PARENTS</p>
+          <h2 className={`${styles.sectionTitle} ${styles.serif}`}>保護者のための解説</h2>
+          <p className={styles.sectionLead}>
+            進路、費用、地域移行、ケガと成長。家庭で判断するために必要なことを、煽らず、数字と一緒に書いた4本です。
+          </p>
+          <ul className={styles.list}>
+            {guides.map((g) => (
+              <li key={g.slug} className={styles.item}>
+                <span className={styles.itemCat}>{g.no}</span>
                 <div>
                   <h3 className={`${styles.itemTitle} ${styles.serif}`}>
-                    {a.href ? <Link href={a.href}>{a.title}</Link> : a.title}
+                    <Link href={`/ja/media/${g.slug}`}>{g.title}</Link>
                   </h3>
-                  <p className={styles.itemSummary}>{a.summary}</p>
+                  <p className={styles.itemSummary}>
+                    {g.audience}。{g.summary}
+                  </p>
                 </div>
-                <span className={`${styles.itemState} ${a.live ? styles.itemStateLive : ""}`}>
-                  {a.live ? "公開中" : "準備中"}
-                </span>
+                <span className={`${styles.itemState} ${styles.itemStateLive}`}>公開中</span>
               </li>
             ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className={styles.section}>
+        <div className={styles.wrap}>
+          <p className={styles.sectionIndex}>FOR COACHES</p>
+          <h2 className={`${styles.sectionTitle} ${styles.serif}`}>指導者の方へ</h2>
+          <p className={styles.sectionLead}>
+            現場の指導者に向けた読み物と、RBAの指導者ネットワークの案内です。
+          </p>
+          <ul className={styles.list}>
+            <li className={styles.item}>
+              <span className={styles.itemCat}>連載</span>
+              <div>
+                <h3 className={`${styles.itemTitle} ${styles.serif}`}>
+                  <Link href="/ja/media/interviews">指導者インタビュー——立場の違う4人に聞く</Link>
+                </h3>
+                <p className={styles.itemSummary}>
+                  中学校の部活顧問、Bユースのコーチ、地域クラブの代表、高校の指導者。登場するのは全員、RBAの外の指導者です。「正解」ではなく「判断と制約」を聞きます。
+                </p>
+              </div>
+              <span className={styles.itemState}>第1弾 取材準備中</span>
+            </li>
+            <li className={styles.item}>
+              <span className={styles.itemCat}>案内</span>
+              <div>
+                <h3 className={`${styles.itemTitle} ${styles.serif}`}>
+                  <Link href="/ja/d-hub">D-HUB——指導者のネットワークと講習</Link>
+                </h3>
+                <p className={styles.itemSummary}>
+                  RBAが運営する指導者ネットワーク「D-HUB」の案内ページです。講習や認定の情報は、こちらにまとめています。
+                </p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section className={styles.section}>
+        <div className={styles.wrap}>
+          <p className={styles.sectionIndex}>IN OTHER LANGUAGES</p>
+          <h2 className={`${styles.sectionTitle} ${styles.serif}`}>他の言語で読む</h2>
+          <p className={styles.sectionLead}>
+            日本の育成は、海外にも発信しています。英語では手紙形式のジャーナル、中国語では白皮書と連載を、それぞれの場所で出しています。
+          </p>
+          <ul className={styles.list}>
+            <li className={styles.item}>
+              <span className={styles.itemCat}>ENGLISH</span>
+              <div>
+                <h3 className={`${styles.itemTitle} ${styles.serif}`}>
+                  <a href="https://japanyouthhoopsinsider.substack.com">Japan Youth Hoops（Substack）</a>
+                </h3>
+                <p className={styles.itemSummary}>
+                  英語のジャーナルです。日本の育成の構造と現場を、手紙形式で海外の指導者・クラブ関係者に届けます。購読はSubstackのページから。
+                </p>
+              </div>
+            </li>
+            <li className={styles.item}>
+              <span className={styles.itemCat}>简体中文</span>
+              <div>
+                <h3 className={`${styles.itemTitle} ${styles.serif}`}>
+                  <Link href="/zh-cn/international/japan-youth-hoops">中国語版（簡体字）</Link>
+                </h3>
+                <p className={styles.itemSummary}>
+                  白皮書『日本青少年篮球发展白皮书 2027』と連載は、<Link href="/zh-cn/international/japan-youth-hoops">中国語版ページ</Link>と<Link href="/zh-cn/journal">中文ジャーナル</Link>で発信しています。
+                </p>
+              </div>
+            </li>
+            <li className={styles.item}>
+              <span className={styles.itemCat}>繁體中文</span>
+              <div>
+                <h3 className={`${styles.itemTitle} ${styles.serif}`}>
+                  <Link href="/zh-tw/international/japan-youth-hoops">中国語版（繁体字）</Link>
+                </h3>
+                <p className={styles.itemSummary}>
+                  繁体字でも同じ内容を、<Link href="/zh-tw/international/japan-youth-hoops">中国語版ページ（繁体字）</Link>と<Link href="/zh-tw/journal">中文ジャーナル（繁体字）</Link>で発信しています。
+                </p>
+              </div>
+            </li>
           </ul>
         </div>
       </section>
@@ -172,7 +266,7 @@ export function MediaReportArticle() {
             数値はすべて出典を明記しています。出典の性質（一次資料／二次集計）も区別しました。
           </p>
           <p className={styles.disclosure}>
-            開示：この記事は、RBAが運営するメディア「{MEDIA_BRAND}」の記事です。RBA自身の事業の宣伝ではなく、日本の育成全体の構造を扱います。編集方針は「このメディアについて」に公開しています。
+            開示：この記事は、RBAが運営するメディア「{MEDIA_BRAND}」の記事です。RBA自身の事業の宣伝ではなく、日本の育成全体の構造を扱います。編集方針は「<Link href="/ja/media/about">このメディアについて</Link>」に公開しています。
           </p>
         </header>
 
@@ -295,6 +389,7 @@ export function MediaReportArticle() {
           </ol>
         </div>
       </div>
+      <MediaNextNav current="report" />
     </article>
   );
 }
@@ -366,6 +461,507 @@ export function MediaAbout() {
           </div>
         </div>
       </section>
+
+      <MediaNextNav current="about" />
+    </div>
+  );
+}
+
+/* ---------- shared "read next" navigation ---------- */
+
+const nextItems = [
+  {
+    key: "hub",
+    cat: "メディア",
+    title: `${MEDIA_BRAND} トップ`,
+    summary: "記事の一覧と、このメディアが扱う範囲。",
+    href: "/ja/media",
+  },
+  {
+    key: "report",
+    cat: "特集レポート",
+    title: "日本ユースバスケットボール育成レポート 2027（ミニ版）",
+    summary: "日本の育成の全体図を、データと制度から描く創刊特集。",
+    href: "/ja/media/report-2027",
+  },
+  ...guides.map((g) => ({
+    key: g.slug,
+    cat: `保護者への${g.no}`,
+    title: g.title,
+    summary: `${g.audience}。${g.summary}`,
+    href: `/ja/media/${g.slug}`,
+  })),
+  {
+    key: "interviews",
+    cat: "指導者インタビュー",
+    title: "指導者インタビュー——立場の違う4人に聞く",
+    summary: "RBAの外の指導者に、判断と制約を聞く連載。第1弾は取材準備中。",
+    href: "/ja/media/interviews",
+  },
+  {
+    key: "about",
+    cat: "編集方針",
+    title: "このメディアについて・編集方針",
+    summary: "運営者の開示と、取材と掲載のルール。",
+    href: "/ja/media/about",
+  },
+] as const;
+
+export function MediaNextNav({ current }: { current: string }) {
+  return (
+    <section className={styles.section}>
+      <div className={styles.wrap}>
+        <p className={styles.sectionIndex}>CONTINUE</p>
+        <h2 className={`${styles.sectionTitle} ${styles.serif}`}>次に読む</h2>
+        <ul className={styles.list}>
+          {nextItems
+            .filter((n) => n.key !== current)
+            .map((n) => (
+              <li key={n.key} className={styles.item}>
+                <span className={styles.itemCat}>{n.cat}</span>
+                <div>
+                  <h3 className={`${styles.itemTitle} ${styles.serif}`}>
+                    <Link href={n.href}>{n.title}</Link>
+                  </h3>
+                  <p className={styles.itemSummary}>{n.summary}</p>
+                </div>
+              </li>
+            ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- parent guides ---------- */
+
+function GuideShell({
+  no,
+  title,
+  audience,
+  current,
+  children,
+  endnote,
+}: {
+  no: string;
+  title: string;
+  audience: string;
+  current: string;
+  children: React.ReactNode;
+  endnote: React.ReactNode;
+}) {
+  return (
+    <article>
+      <div className={styles.wrap}>
+        <header className={styles.articleHero}>
+          <p className={styles.kicker} style={{ color: "var(--orange-text)" }}>
+            保護者への解説 {no} / FOR PARENTS
+          </p>
+          <h1 className={`${styles.articleTitle} ${styles.serif}`}>{title}</h1>
+          <p className={styles.articleMeta}>
+            対象：{audience}
+            <br />
+            発行：{MEDIA_BRAND}（運営：Riot Basketball Academy）
+          </p>
+        </header>
+        <div className={styles.body}>{children}</div>
+        <div className={styles.sources}>
+          <h2 className={styles.serif}>出典</h2>
+          {endnote}
+        </div>
+      </div>
+      <MediaNextNav current={current} />
+    </article>
+  );
+}
+
+export function MediaGuidePathways() {
+  return (
+    <GuideShell
+      no="①"
+      title="進路——部活・クラブ・Bユース、3つの道は何が違うのか"
+      audience="小学校高学年〜中学生の保護者"
+      current="guide-pathways"
+      endnote={
+        <p>
+          JBA登録資料（2024年度）、B.LEAGUE発表（2025年9月）、台湾SPARTANS集計のU18内訳。詳細は「
+          <Link href="/ja/media/report-2027">日本ユースバスケットボール育成レポート 2027</Link>
+          」を参照。
+        </p>
+      }
+    >
+      <p>
+        中学校に入るとき、バスケットボールを続ける道は大きく3つあります。学校の部活動、地域のクラブチーム、そしてBリーグのユースチームです。大事なのは「どれが正解か」ではなく、それぞれ何が違うのかを知ることです。
+      </p>
+
+      <h2>まず数字から</h2>
+      <p>
+        U18の登録選手135,458人のうち、99.5%は学校のチームに所属しています。Bユースやクラブ側にいるのは655人。日本のバスケは今も、圧倒的に部活が本体です。八村塁も、学校（明成高校）の部活から育ちました。「プロになるには部活ではダメ」という言い方は、数字の上では成り立ちません。
+      </p>
+
+      <h2>3つの道の違い</h2>
+      <p>
+        <strong>学校の部活動</strong>
+      </p>
+      <ul>
+        <li>
+          <strong>教える人：</strong>学校の教師が中心。バスケ経験の有無は学校次第で、ここに一番ばらつきがあります
+        </li>
+        <li>
+          <strong>費用：</strong>基本は無料に近く、家庭の負担は小さい
+        </li>
+        <li>
+          <strong>練習：</strong>中学で週5日、高校で週6日が一般的とされる頻度。量は確保されます
+        </li>
+        <li>
+          <strong>仲間：</strong>同じ学校の生徒。学校生活と一体です
+        </li>
+        <li>
+          <strong>注意点：</strong>2026年度から、部活は地域クラブへの移行が進みます（
+          <Link href="/ja/media/guide-transition">解説③</Link>
+          で詳しく）。「3年間ずっと部活がある」前提が変わりつつあります
+        </li>
+      </ul>
+      <p>
+        <strong>地域クラブ</strong>
+      </p>
+      <ul>
+        <li>
+          <strong>教える人：</strong>専任の指導者がいるクラブもあれば、保護者やボランティアが中心のクラブもあります。見学で確認を
+        </li>
+        <li>
+          <strong>費用：</strong>月謝・遠征費などがかかります。金額はクラブごとに大きく違います
+        </li>
+        <li>
+          <strong>練習：</strong>週2〜4回が多く、部活より少ない分、1回の中身と自主練が問われます
+        </li>
+        <li>
+          <strong>仲間：</strong>学校をまたいで集まります。学校の外に友達ができる。それは子どもにとって、けっこう大きなことです
+        </li>
+        <li>
+          <strong>注意点：</strong>移籍のしやすさはクラブごとに違います。「やめたいと言い出しにくい」環境かどうか、入る前に親子で話しておく価値があります
+        </li>
+      </ul>
+      <p>
+        <strong>Bユース（Bリーグのユースチーム）</strong>
+      </p>
+      <ul>
+        <li>全国でU15が51チーム、U18が40チーム（2025年9月時点）。選抜制で、誰でも入れる道ではありません</li>
+        <li>
+          <strong>教える人：</strong>資格を持つ専門コーチ。週3回以上の練習が求められます
+        </li>
+        <li>
+          <strong>位置づけ：</strong>「選ばれた子の細い高速路」。U18でこの道にいるのは655人だけです
+        </li>
+        <li>
+          <strong>注意点：</strong>落選しても、それは「向いていない」の宣告ではありません。日本の主幹ルートは学校→大学であり、大学で伸びる選手は毎年出ます。特別指定選手（在学中にBリーグの試合に出られる制度）も32人（2016-17）から52人（2019-20）へ増えていて、大学経由の道はむしろ太くなっています
+        </li>
+      </ul>
+
+      <h2>親ができる、いちばん大事なこと</h2>
+      <p>
+        道を選ぶことより、「その道で、誰が、どう教えているか」を見ることです。練習を1回見れば、だいたい分かります。怒声で止める指導か、問いかけて考えさせる指導か。勝つための近道（小さい子を隠す、強い子だけ使う）を取るかどうか。そして、子ども本人が「明日も行きたい」と言っているか。
+      </p>
+      <p>
+        もうひとつ。道は1本に絞らなくて構いません。部活に所属しながら週末だけクラブの練習に参加する子もいれば、中学は部活、高校から本格的にクラブという子もいます。日本の制度は「所属」の線引きが年々ゆるくなっています。大事なのは、13歳の時点で将来を確定させないこと。身長も、体つきも、気持ちも、これから大きく変わります。
+      </p>
+      <p>
+        次回は「<Link href="/ja/media/guide-costs">費用</Link>」の話をします。バスケにかかるお金の全体像と、家庭で確認しておきたい項目をまとめます。
+      </p>
+    </GuideShell>
+  );
+}
+
+export function MediaGuideCosts() {
+  return (
+    <GuideShell
+      no="②"
+      title="費用——バスケにかかるお金の全体像"
+      audience="育成年代の保護者"
+      current="guide-costs"
+      endnote={
+        <p>
+          部活動地域移行の改革実施期間と2025年12月合同ガイドラインについては「
+          <Link href="/ja/media/report-2027">日本ユースバスケットボール育成レポート 2027</Link>
+          」第5章を参照。金額は出典のあるものだけを書き、各家庭の負担は所属先で大きく違うため、本稿は「相場の断定」ではなく「確認すべき項目の地図」として書いています。
+        </p>
+      }
+    >
+      <p>
+        「バスケはお金がかからないスポーツ」と言われてきました。体育館とボールがあれば始められる。でも育成年代を通してみると、費用は道によって顔がまったく違います。
+      </p>
+
+      <h2>道ごとに違う、費用の構造</h2>
+      <p>
+        <strong>学校の部活動</strong>は、日本の育成の土台が広い理由そのものです。学校の施設を使い、教師が指導し、家庭の負担は用具と遠征の実費程度に収まってきました。「お金がないからバスケができない」という事態が起きにくい構造でした。
+      </p>
+      <p>
+        <strong>地域クラブやアカデミー</strong>では、話が変わります。指導者の人件費と体育館の使用料を、参加する家庭が月謝のかたちで分け合うのが基本構造です。ここに遠征費、大会参加費、ユニフォーム代が積み上がります。金額そのものより大事なのは、<strong>最初に全体像を示してもらえるかどうか</strong>です。「月謝は安いけれど遠征のたびに追加で数万円」という形は、後から効いてきます。
+      </p>
+      <p>
+        <strong>Bユース</strong>は選抜制で、クラブ側が育成コストを負担する設計が一般的ですが、遠征や合宿の自己負担の有無はクラブごとに異なります。合格したら、まず費用の全体像を確認してください。
+      </p>
+
+      <h2>2026年から、構造が変わります</h2>
+      <p>
+        部活動の地域移行（2026–2031年度の改革実施期間）で、無料だった学校の部活が、費用を家庭が分担する地域クラブへ、少しずつ置き換わります。2025年12月に示された合同ガイドラインでも、保護者の費用分担の仕組みが明記されました。
+      </p>
+      <p>
+        先行地域ではすでに、「払える家庭と払えない家庭で、子どもの選択肢が分かれるのではないか」という心配が出ています。これは他人事ではありません。今小学生のお子さんが中学生になる頃には、多くの地域で「部活＝無料」の前提が崩れている可能性があります。
+      </p>
+
+      <h2>家庭で確認しておきたい5項目</h2>
+      <p>入る前に、できれば書面で確認したい5つです。</p>
+      <ol>
+        <li>
+          <strong>月額の固定費</strong>（月謝・会費）と、値上げのルールがあるか
+        </li>
+        <li>
+          <strong>年間の変動費</strong>（遠征・合宿・大会参加費）の目安。前年度の実績を聞くのが確実です
+        </li>
+        <li>
+          <strong>用具の指定</strong>（シューズ、ユニフォーム、チームウェアの購入が必須か）
+        </li>
+        <li>
+          <strong>やめるときの条件</strong>（退会の申し出期限、月謝の扱い、移籍への対応）
+        </li>
+        <li>
+          <strong>ケガをしたときの保険</strong>（スポーツ安全保険への加入有無と、誰が手続きするか）
+        </li>
+      </ol>
+      <p>
+        お金のことを聞くのは、失礼でも何でもありません。最初に全体像を示せる団体は、それだけで運営がまともな証拠です。逆に、総額を聞いても曖昧な答えしか返ってこない場合は、それ自体が判断材料です。
+      </p>
+
+      <h2>最後に——費用と「価値」の混同をしない</h2>
+      <p>
+        高い月謝が良い指導を保証するわけでも、無料の部活が劣るわけでもありません。日本のトップ選手の多くは、無料の部活から出ています。費用の話は「いくら払えば上手くなるか」ではなく、「この金額で、この家庭の3年間が無理なく回るか」という家計の話です。続かなければ、どんな環境も意味を持ちません。
+      </p>
+      <p>
+        次回は<Link href="/ja/media/guide-transition">地域移行</Link>そのものについて、「2026年から何がどう変わるのか」を時系列で整理します。
+      </p>
+    </GuideShell>
+  );
+}
+
+export function MediaGuideTransition() {
+  return (
+    <GuideShell
+      no="③"
+      title="地域移行——2026年から、部活はどう変わるのか"
+      audience="小中学生の保護者"
+      current="guide-transition"
+      endnote={
+        <p>
+          「<Link href="/ja/media/report-2027">日本ユースバスケットボール育成レポート 2027</Link>
+          」第5章（改革実施期間、2025年12月合同ガイドライン）。自治体ごとの最新情報は各教育委員会の発表を参照してください。
+        </p>
+      }
+    >
+      <p>
+        「部活がなくなるらしい」。そんな話を聞いて、不安になっている保護者の方は多いと思います。分かっていることを、時系列で書きます。
+      </p>
+
+      <h2>決まっていること</h2>
+      <ul>
+        <li>
+          <strong>2026年度から2031年度</strong>が、部活動を学校から地域へ移す「改革実施期間」と位置づけられました
+        </li>
+        <li>
+          移行は<strong>まず休日の活動から</strong>始まり、その後に平日へ広がります。一夜にして部活が消える、という話ではありません
+        </li>
+        <li>
+          <strong>2025年12月に示された合同ガイドライン</strong>で、受け皿になる地域クラブの組織のあり方、指導者に求める資格、そして保護者が費用を分担する仕組みが示されました
+        </li>
+      </ul>
+
+      <h2>なぜ移行するのか</h2>
+      <p>
+        理由は2つです。ひとつは、教師の働き方です。部活は、教師が授業のほかに無償で担ってきた長時間労働の上に成り立ってきました。その限界が来ています。もうひとつは少子化で、学校単独ではチームが組めない地域が増えていることです。「なくしたいから」ではなく、「このままでは続かないから」の改革です。
+      </p>
+
+      <h2>地域によって、進み方がまったく違います</h2>
+      <p>
+        移行の速度と形は、自治体ごとに決まります。先行地域（静岡県掛川市、兵庫県神戸市など）では具体的な運営が始まっています。まだ検討段階の地域も多い。「全国一斉に同じことが起きる」のではありません。<strong>お住まいの自治体の教育委員会が出している情報が、最終的な答えです。</strong>不安なときは、まず自治体の発表を確認してください。地域ごとの情報は、私たちも追って整理します。
+      </p>
+
+      <h2>変わること、変わらないこと</h2>
+      <p>
+        変わる可能性があるのは、<strong>場所</strong>（学校の体育館→地域の施設）、<strong>指導者</strong>（教師→地域の指導者）、<strong>費用</strong>（無料に近い形→家庭の分担あり）です。
+      </p>
+      <p>
+        変わらないのは、子どもがバスケをする場所そのものはなくならない、ということです。移行の目的は「部活の受け皿を地域に作ること」であって、「活動をやめること」ではありません。ただし、移行期には「受け皿のクラブがまだない」「費用の分担方法が決まっていない」という空白が、地域によっては生じます。その空白に当たる学年が、自分の子どもかどうかは、自治体の計画を見れば分かります。
+      </p>
+
+      <h2>保護者が今できること</h2>
+      <ol>
+        <li>自治体の地域移行の計画（対象校・時期・受け皿）を確認する</li>
+        <li>学校の部活が続く場合でも、休日の扱いがどうなるかを確認する</li>
+        <li>
+          地域クラブへの移行が決まったら、費用分担と指導者の体制を、早めに書面で確認する（
+          <Link href="/ja/media/guide-costs">解説②</Link>の5項目がそのまま使えます）
+        </li>
+        <li>「移行するから今のうちに民間のクラブへ」という焦りで動かない。移行先の情報が出そろってからでも、判断は遅くありません</li>
+      </ol>
+      <p>
+        この改革は、日本の育成の土台を作り替える、数十年に一度の変化です。良い変化になるかは、地域ごとの運営と、保護者が関心を持ち続けるかで決まります。現場の経過は、追い続けます。
+      </p>
+    </GuideShell>
+  );
+}
+
+export function MediaGuideGrowth() {
+  return (
+    <GuideShell
+      no="④"
+      title="ケガと成長——成長期の体との付き合い方"
+      audience="育成年代の保護者"
+      current="guide-growth"
+      endnote={
+        <p>
+          IOC Consensus Statement on Youth Athletic Development, 2015（IOC青少年アスリート育成に関する合意声明）。RBA
+          JOURNAL「育成を評価するための四つの視点」（2026-12-21公開）でも参照した一次文献に基づきます。本稿は一般的な情報提供であり、医学的な診断・治療の助言は行いません。個別の診断・治療については医師に相談してください。
+        </p>
+      }
+    >
+      <p>
+        「もっと練習させた方がいいのでしょうか」。保護者からよく聞かれる質問です。答える前に、成長期の体について分かっていることを書きます。
+      </p>
+
+      <h2>成長は、まっすぐには進みません</h2>
+      <p>
+        国際オリンピック委員会（IOC）が2015年にまとめた青少年アスリート育成の合意声明は、発育・生物学的な成熟・競技経験・心理面の発達が互いに影響し合うこと、そして長期的な育ち方は一人ひとり違うことを指摘しています。同じ13歳でも、体が大人に近い子と、まだ子どもの体の子がいます。身長の伸びる時期も違えば、その間の動きのぎこちなさが出る時期も違います。
+      </p>
+      <p>
+        だから、今の順位は「才能の順位」じゃなく、今の成熟の差を映している部分が大きい。早く体が育った子が有利なのは事実です。でもそれは、才能の順位ではありません。選抜の場面でも、成熟の差が結果に混ざることは、研究の世界では前提として扱われています。
+      </p>
+
+      <h2>「早く専門化すれば有利」とは限らない</h2>
+      <p>
+        ひとつの競技だけを、幼い頃から高頻度で続けることには、使いすぎによるケガと、燃え尽きのリスクが伴うことが、合意声明でも論じられています。逆に、複数の動きや競技を経験した子どもが、後から伸びる例は珍しくありません。
+      </p>
+      <p>
+        日本の部活の頻度（中学で週5日、高校で週6日が一般的とされる）は、世界的に見ても高い水準です。この環境の強みは「量が確保されること」ですが、同じ動作の繰り返しによる負担と、回復の時間の不足は、指導する側が意識して設計しなければならない部分です。「休む日を作ること」は、サボりではなく練習計画の一部です。
+      </p>
+
+      <h2>家庭で見ておきたいサイン</h2>
+      <p>専門的な診断は医師の仕事です。ここでは「受診を考える目安」だけを書きます。</p>
+      <ul>
+        <li>同じ場所の痛みが、数週間たっても引かない、繰り返す</li>
+        <li>痛みをかばって、走り方やシュートの形が変わってきた</li>
+        <li>朝の体調不良や食欲の落ち込みが続く</li>
+        <li>「行きたくない」が、特定の練習日だけではなく続くようになった</li>
+      </ul>
+      <p>
+        成長痛だと思っていたものが、別の問題だったということは現場でも起きます。迷ったら、整形外科（できればスポーツ診療に慣れた医師）に早めにかかるのが安全です。
+      </p>
+
+      <h2>親にできる、いちばん効くこと</h2>
+      <p>
+        特別なことではありません。睡眠と食事です。成長期の体は、練習そのものより、練習のあいだに回復し、伸びます。夜更かしの習慣は、それだけで練習の効果を削ります。
+      </p>
+      <p>
+        もうひとつ。「今の結果で子どもの将来を決めつけないこと」。13歳の体格順位は、18歳の実力順位とかなり入れ替わります。日本の育成が大事にしてきたのも、実はそこです。選ぶ時期を遅らせる。多くの子に、長く続ける場所を用意する。その地味な設計が、172cmのガードを世界レベルまで押し上げました。
+      </p>
+      <p>
+        次回は、<Link href="/ja/media/interviews">指導者へのインタビュー企画</Link>が始まります。現場の声を、そのまま届けます。
+      </p>
+    </GuideShell>
+  );
+}
+
+/* ---------- coach interview series ---------- */
+
+const interviewEpisodes = [
+  {
+    no: "第1回",
+    who: "公立中学校の部活動顧問（教師コーチ）",
+    why: "日本の育成の本体（U18登録の99.5%が学校側）でありながら、メディアに声がいちばん届いていない立場。地域移行の当事者でもあります。",
+  },
+  {
+    no: "第2回",
+    who: "Bユース ヘッドコーチ",
+    why: "655人しかいない「細い高速路」の内側にいる人。選抜する側の論理と責任は、この立場からしか聞けません。",
+  },
+  {
+    no: "第3回",
+    who: "地域クラブ代表（地域移行の受け皿側）",
+    why: "改革が成るかどうかは、この立場が続けられるかで決まります。お金と人の、いちばん生々しい話が出る回です。",
+  },
+  {
+    no: "第4回",
+    who: "高校の指導者",
+    why: "進路の最終判断の現場にいる人。特別指定・大学・その先への接続を、送り出す側の言葉で聞きます。",
+  },
+] as const;
+
+const interviewCriteria = [
+  "育成年代（U12–U18）の現場で、現在進行形で指導していること",
+  "立場の異なる4類型（学校／Bユース／地域クラブ／高校）を1人ずつそろえ、制度の違いが声の違いとして読める構成にすること",
+  "実績の大小では選ばない。「その立場でしか見えない制約と判断」を語れる人を選ぶ",
+  "掲載前に原稿の該当部分を本人に確認してもらう（編集方針のルール4）。発言の趣旨を変える修正は受けないが、事実誤認は正す",
+] as const;
+
+export function MediaInterviews() {
+  return (
+    <div>
+      <header className={styles.hero}>
+        <div className={styles.wrap}>
+          <p className={styles.kicker}>INTERVIEW SERIES</p>
+          <h1 className={`${styles.heroTitle} ${styles.serif}`}>指導者インタビュー</h1>
+          <p className={styles.heroLead}>
+            立場の違う指導者に、「正解」ではなく「判断と制約」を聞く連載です。登場するのは全員、RBAの外の指導者。第1弾は4回を隔週で公開します。締めの質問は全員共通——「育成で、いちばん変えたい大人の習慣は何ですか」。
+          </p>
+          <p className={styles.heroMeta}>
+            選定の基準は、このページで先に公開しています。掲載のルールは「
+            <Link href="/ja/media/about" style={{ color: "inherit" }}>
+              このメディアについて・編集方針
+            </Link>
+            」のとおりです。
+          </p>
+        </div>
+      </header>
+
+      <section className={styles.section}>
+        <div className={styles.wrap}>
+          <p className={styles.sectionIndex}>SERIES 01</p>
+          <h2 className={`${styles.sectionTitle} ${styles.serif}`}>第1弾の顔ぶれ</h2>
+          <p className={styles.sectionLead}>
+            第1回は中学校の部活顧問から始めます。いちばん声が届いていない立場から聞くのが、この連載の順番です。
+          </p>
+          <ul className={styles.list}>
+            {interviewEpisodes.map((e) => (
+              <li key={e.no} className={styles.item}>
+                <span className={styles.itemCat}>{e.no}</span>
+                <div>
+                  <h3 className={`${styles.itemTitle} ${styles.serif}`}>{e.who}</h3>
+                  <p className={styles.itemSummary}>{e.why}</p>
+                </div>
+                <span className={styles.itemState}>取材準備中</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className={styles.section}>
+        <div className={styles.wrap}>
+          <p className={styles.sectionIndex}>HOW WE CHOOSE</p>
+          <h2 className={`${styles.sectionTitle} ${styles.serif}`}>選ぶ基準</h2>
+          <p className={styles.sectionLead}>
+            「知り合いだけを取り上げている」と言われないために、誰を・なぜ聞くのかの基準を先に公開します（編集方針のルール5）。
+          </p>
+          <div className={styles.ruleList}>
+            {interviewCriteria.map((c, i) => (
+              <p key={c}>
+                {i + 1}. {c}
+              </p>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <MediaNextNav current="interviews" />
     </div>
   );
 }

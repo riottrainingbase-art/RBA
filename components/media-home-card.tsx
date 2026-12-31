@@ -25,6 +25,7 @@ export function MediaHomeCard() {
       <div className={styles.actions}>
         <Link className={styles.primary} href="/ja/media">「{MEDIA_BRAND}」を読む</Link>
         <Link className={styles.sub} href="/ja/media/report-2027">創刊特集：育成レポート2027</Link>
+        <Link className={styles.sub} href="/ja/media/guide-pathways">保護者向け解説：進路・費用・地域移行・ケガと成長</Link>
         <Link className={styles.sub} href="/ja/media/about">運営者と編集方針</Link>
       </div>
     </section>
