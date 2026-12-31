@@ -68,7 +68,7 @@ export function ClinicRequest({locale}:{locale:Locale}){
     <section id="clinic-roles" className="hosting-roles section-pad"><div className="section-head"><div><p className="section-index inverse">{c.rolesLabel}</p><h2>{c.rolesTitle}</h2></div></div><div className="role-grid"><article><MapPin aria-hidden="true"/><h3>{c.organiser}</h3><ul>{c.organiserItems.map(x=><li key={x}>{x}</li>)}</ul></article><article><Users aria-hidden="true"/><h3>{c.rba}</h3><ul>{c.rbaItems.map(x=><li key={x}>{x}</li>)}</ul></article></div></section>
     <section className="hosting-contact section-pad"><div><p className="section-index">{c.contactLabel}</p><h2>{c.contactTitle}</h2><p>{c.contactBody}</p></div><a className="button button-orange" href={locale==="ja"?"https://form.jotform.com/262648437888073":"#request-form"} target={locale==="ja"?"_blank":undefined} rel={locale==="ja"?"noopener noreferrer":undefined}>{c.formCta}<ArrowRight size={17}/></a></section>
     {locale === "ja" && (
-      <section className="section-pad bg-[#f5f4f0] text-[#151719]">
+      <section className="section-pad bg-[#f5f4f0] text-[#0B1F3A]">
         <div className="mx-auto max-w-6xl">
           <p className="text-xs font-black tracking-[.16em] text-neutral-600">RBA NATIONAL CLINIC NETWORK</p>
           <h2 className="mt-3 text-[clamp(29px,4vw,45px)] font-black leading-tight tracking-[-.05em]">

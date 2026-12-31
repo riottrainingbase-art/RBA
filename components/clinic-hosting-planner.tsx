@@ -59,7 +59,7 @@ export function ClinicHostingPlanner({locale}:{locale:Locale}) {
  const money=(n:number)=>new Intl.NumberFormat(locale==="zh-tw"?"zh-TW":locale==="zh-cn"?"zh-CN":locale==="ja"?"ja-JP":locale==="ko"?"ko-KR":"en",{style:"currency",currency:"JPY",maximumFractionDigits:0}).format(n);
  const results=[money(revenue),money(cost),money(revenue-cost),nums[1]>0?Math.ceil(cost/nums[1]).toLocaleString()+c.people:c.unknown];
  const url=locale==="ja"?regionalHostEnquiryUrl:contactFormUrl;
- return <section className="section-pad bg-[#f5f4f0] text-[#151719]" aria-labelledby="clinic-planner-title">
+ return <section className="section-pad bg-[#f5f4f0] text-[#0B1F3A]" aria-labelledby="clinic-planner-title">
   <div className="mx-auto max-w-6xl">
    <h2 id="clinic-planner-title" className="text-3xl font-black leading-tight tracking-tight sm:text-5xl">{c.title}</h2>
    <p className="mt-4 max-w-3xl text-base leading-8 text-neutral-700">{c.intro}</p>

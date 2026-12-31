@@ -123,7 +123,7 @@ export default function Page(){
       <section style={{padding:"64px 6vw",background:"#fff"}}>
         <h2 style={{fontSize:"clamp(30px,4vw,48px)",margin:"0 0 24px"}}>1回90分の基本構成</h2>
         <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(180px,1fr))",gap:1,background:"#d3d3cd"}}>
-          {[["15分","INDIVIDUAL FUNDAMENTALS"],["20分","DECISION SKILL"],["20分","2on2 / 3on3"],["25分","GAME APPLICATION"],["10分","REFLECTION"]].map(([t,n])=><div key={n} style={{background:"#f8f8f5",padding:24}}><strong style={{fontSize:30}}>{t}</strong><div style={{marginTop:10,fontSize:12,letterSpacing:1.5}}>{n}</div></div>)}
+          {[["15分","INDIVIDUAL FUNDAMENTALS"],["20分","DECISION SKILL"],["20分","2on2 / 3on3"],["25分","GAME APPLICATION"],["10分","REFLECTION"]].map(([t,n])=><div key={n} style={{background:"#F7F3EB",padding:24}}><strong style={{fontSize:30}}>{t}</strong><div style={{marginTop:10,fontSize:12,letterSpacing:1.5}}>{n}</div></div>)}
         </div>
         <p style={{margin:"24px 0 0",fontSize:16,lineHeight:1.8,color:"#4d4d48"}}>最後は「何が見えた？」「なぜそのプレーを選んだ？」「次は何を変える？」まで振り返ります。正解を覚えるのではなく、自分でゲームを理解する力を育てます。</p>
       </section>

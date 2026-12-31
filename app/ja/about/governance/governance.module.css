@@ -1,4 +1,4 @@
-.page{--ink:#142c41;--muted:#657783;--line:#d8dce0;--sea:#0d5f5e;background:#f8f7f4;color:var(--ink);font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif}
+.page{--ink:#0B1F3A;--muted:#475A73;--line:#DDD5C2;--sea:#0B1F3A;background:#F7F3EB;color:var(--ink);font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif}
 .hero{background:#10263e;color:#f7f3ea;padding:clamp(48px,7vw,94px) max(24px,calc((100vw - 1120px)/2));padding-top:clamp(38px,6vw,80px);padding-bottom:clamp(54px,7vw,110px)}
 .back{display:inline-block;color:#d1dce5;font-size:13px;text-decoration:none;border-bottom:1px solid #768b9a;padding-bottom:5px;margin-bottom:48px}
 .kicker,.sectionNo{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
@@ -19,7 +19,7 @@
 .principles strong{display:block;font-size:16px}
 .principles p{font-size:13px;line-height:1.8;color:#546573}
 .note,.warning{max-width:930px;padding:18px 20px;font-size:13px;line-height:1.9;margin-top:23px}
-.note{background:#eeefec;color:#526372;border-left:3px solid #6e8b83}
+.note{background:#EFE8DA;color:#526372;border-left:3px solid #6e8b83}
 .warning{background:#f4efe1;border-left:3px solid #ac8a44;color:#4a483d}
 .sectionTop{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .sectionTop h2{margin-bottom:14px}
@@ -29,13 +29,13 @@
 .disclosure{border:1px solid #cdd3d3;background:white;margin:30px 0 0}
 .disclosure summary{cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:23px 25px;font-weight:700;font-size:15px;list-style:none}
 .disclosure summary::-webkit-details-marker{display:none}
-.disclosure summary::before{content:"＋";margin-right:8px;color:#0d5f5e}
+.disclosure summary::before{content:"＋";margin-right:8px;color:#0B1F3A}
 .disclosure[open] summary::before{content:"－"}
 .disclosure summary span{margin-left:auto;color:#72818c;font-size:12px;font-weight:500}
 .disclosureBody{padding:0 25px 32px;border-top:1px solid #e2e6e6}
 .chapters{max-width:930px}
 .chapter{padding:28px 0 4px}
-.chapter h3{font-size:16px;letter-spacing:.02em;color:#0d5f5e;border-bottom:1px solid #d9e1e2;padding-bottom:14px;margin:0 0 17px}
+.chapter h3{font-size:16px;letter-spacing:.02em;color:#0B1F3A;border-bottom:1px solid #d9e1e2;padding-bottom:14px;margin:0 0 17px}
 .article{margin:0 0 23px}.article h4{font-size:14px;color:var(--ink);margin:0 0 10px;font-weight:700}
 .article p{font-size:13px;line-height:2;color:#344854;margin:7px 0;white-space:pre-line}
 .enactment{font-size:13px;line-height:1.9;padding:22px 0 0;border-top:1px solid #d9e1e2;color:#263d4d}
@@ -47,6 +47,8 @@
 .contact{display:inline-block;margin-top:24px;background:#10263e;color:white;text-decoration:none;padding:16px 24px;font-size:13px}
 .bottomNav{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:38px;font-size:13px}
 .bottomNav a{color:#15374e;text-decoration:underline;text-underline-offset:4px}
-.page a:focus-visible,.page summary:focus-visible{outline:3px solid #0d5f5e;outline-offset:4px}
+.page a:focus-visible,.page summary:focus-visible{outline:3px solid #0B1F3A;outline-offset:4px}
 @media(max-width:760px){.hero{padding:52px 22px 65px}.back{margin-bottom:32px}.body{padding:0 18px 70px}.index{grid-template-columns:1fr 1fr}.index a{font-size:11px;padding:13px 10px}.principles{grid-template-columns:1fr}.section{padding:48px 0}.sectionTop{display:block}.effectiveBadge,.draftBadge{display:inline-block;margin:5px 0 18px}.disclosure summary{padding:18px 14px;font-size:13px}.disclosureBody{padding:0 16px 25px}.heroMeta{gap:10px 20px}.checks p{padding:15px}}
 @media(prefers-reduced-motion:reduce){.index a{transition:none}}
+/* Direction A unification 2026-12-31: Mincho display headings */
+.page h1,.page h2{font-family:"Hiragino Mincho ProN","Hiragino Mincho Pro","YuMincho","Yu Mincho","Noto Serif CJK JP",serif;letter-spacing:.01em}

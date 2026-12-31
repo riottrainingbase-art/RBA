@@ -8,8 +8,8 @@ const jst=(v:string)=>new Date(v).toLocaleString("ja-JP",{timeZone:"Asia/Tokyo"}
 export default async function Page(){
  await requireCommandCenterOwner("/ja/my-homecourt/app/command-center/protocol");
  const {startedAt,completedAt,areas,sources}=await loadProtocolCoverage();
- return <main style={{maxWidth:1180,margin:"0 auto",padding:"24px 16px 64px",fontFamily:"system-ui,sans-serif",color:"#121110",background:"#F5F2EA"}}>
-  <header style={{background:"#121110",color:"#F5F2EA",padding:"28px 24px",borderTop:"5px solid #E76D30"}}>
+ return <main style={{maxWidth:1180,margin:"0 auto",padding:"24px 16px 64px",fontFamily:"system-ui,sans-serif",color:"#0B1F3A",background:"#F7F3EB"}}>
+  <header style={{background:"#0B1F3A",color:"#F7F3EB",padding:"28px 24px",borderTop:"5px solid #FF6B1A"}}>
    <p style={{letterSpacing:2,fontSize:12}}>RBA COMMAND CENTER / OWNER ONLY</p>
    <h1 style={{fontSize:30,margin:"8px 0"}}>全事業のマスタープロトコル監査</h1>
    <p>取得：{jst(startedAt)} 〜 {jst(completedAt)} JST</p>
@@ -31,7 +31,7 @@ export default async function Page(){
   <section aria-labelledby="protocol-areas" style={{marginTop:26}}>
    <h2 id="protocol-areas">領域別の状況と次の作業</h2>
    <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,340px),1fr))",gap:16}}>
-   {[...areas].sort((a,b)=>Number(b.priority==="P0")-Number(a.priority==="P0")||Number(a.coverage==="指定台帳取得")-Number(b.coverage==="指定台帳取得")).map(a=><article key={a.id} style={{border:"1px solid #aaa",padding:18,borderTop:a.priority==="P0"?"4px solid #E76D30":"4px solid #B39A62",overflowWrap:"anywhere"}}>
+   {[...areas].sort((a,b)=>Number(b.priority==="P0")-Number(a.priority==="P0")||Number(a.coverage==="指定台帳取得")-Number(b.coverage==="指定台帳取得")).map(a=><article key={a.id} style={{border:"1px solid #aaa",padding:18,borderTop:a.priority==="P0"?"4px solid #FF6B1A":"4px solid #C9A86A",overflowWrap:"anywhere"}}>
     <small>{a.business} / {a.priority}</small><h3 style={{fontSize:20,margin:"6px 0 12px"}}>{a.title}</h3>
     <p><strong>{a.coverage}</strong>{a.items.length? "（"+a.available+"/"+a.items.length+" 台帳）":""}</p>
     {a.items.length>0&&<ul style={{paddingLeft:20,fontSize:14,lineHeight:1.65}}>{a.items.map(i=><li key={i.label}>{i.label}：{i.count===null?"未確認":i.count.toLocaleString("ja-JP")+"行"}</li>)}</ul>}

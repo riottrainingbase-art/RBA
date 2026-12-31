@@ -8,10 +8,10 @@ export const metadata: Metadata = {
   alternates: { canonical: "/penang-sponsors" },
 };
 
-const ink = "#121110";
+const ink = "#0B1F3A";
 const dark = "#55504a";
 const frame = "#D8DEDE";
-const accent = "#E76D30";
+const accent = "#FF6B1A";
 
 const tiers = [
   ["SUPPORTER", "RM5,000", "Logo on programme materials and clinic venue backdrop*, logo and link on programme announcements, named in the annual impact report, 2 showcase invitations, sponsor certificate and photo set."],
@@ -29,7 +29,7 @@ const record = [
 ] as const;
 
 export default function Page() {
-  return <main style={{ background: "#F5F2EA", color: ink, padding: "clamp(26px,5vw,60px) max(20px,6vw) 80px", fontFamily: "Georgia, 'Times New Roman', serif" }}>
+  return <main style={{ background: "#F7F3EB", color: ink, padding: "clamp(26px,5vw,60px) max(20px,6vw) 80px", fontFamily: "Georgia, 'Times New Roman', serif" }}>
     <div style={{ maxWidth: 1000, margin: "auto" }}>
       <header style={{ display: "flex", alignItems: "center", gap: 14 }}>
         <Image src="/rba-logo-original.jpg" alt="Riot Basketball Academy" width={33} height={51} />

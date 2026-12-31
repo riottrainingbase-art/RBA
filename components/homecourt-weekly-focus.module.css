@@ -1,4 +1,4 @@
-.focus{border:1px solid #cbd0cd;border-left:4px solid #e86f24;padding:18px;background:#f6f6f3;display:grid;gap:8px;min-width:0}
+.focus{border:1px solid #DDD5C2;border-left:4px solid #e86f24;padding:18px;background:#f6f6f3;display:grid;gap:8px;min-width:0}
 .focus h3{font-size:20px;margin:0;line-height:1.4}
 .focus p,.focus small{margin:0;line-height:1.7}
 .focus>p:first-child{font-size:11px;font-weight:800;letter-spacing:.06em}

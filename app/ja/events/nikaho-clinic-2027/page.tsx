@@ -39,7 +39,7 @@ const themes = [
 export default function NikahoElementaryClinicPage() {
   return (
     <SiteFrame locale="ja">
-      <main className="bg-[#f6f3ec] text-[#161616]">
+      <main className="bg-[#f6f3ec] text-[#0B1F3A]">
         <header className="bg-[#ff741f] px-5 py-14 sm:py-20">
           <div className="mx-auto max-w-6xl">
             <a href="/ja/schedule" className="text-sm font-bold underline underline-offset-4">← 開催予定一覧へ</a>

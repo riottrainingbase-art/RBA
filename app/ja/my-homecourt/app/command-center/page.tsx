@@ -21,7 +21,7 @@ export default async function Page(){
  const jpy=(v:number|null)=>v===null?"未確認":money(v,"jpy");
  const displayStates=(v:Record<string,number>|null)=>v===null?"未確認":Object.entries(v).map(([k,n])=>k+": "+n).join(" ／ ")||"取得済み・該当行なし";
  return <main style={{maxWidth:1180,margin:"0 auto",padding:"24px 16px 64px",fontFamily:"system-ui,sans-serif"}}>
- <header style={{background:"#161616",color:"#fff",padding:"28px 24px",borderTop:"5px solid #b71930"}}>
+ <header style={{background:"#0B1F3A",color:"#fff",padding:"28px 24px",borderTop:"5px solid #b71930"}}>
  <p style={{letterSpacing:2,fontSize:12}}>RIOT BASKETBALL ACADEMY / OWNER ONLY</p><h1 style={{fontSize:32,margin:"10px 0"}}>RBA COMMAND CENTER</h1>
  <p>受付・決済・台帳の整合性｜統合監査・読み取り専用</p><small>取得：{jst(snapshot.startedAt)} 〜 {jst(snapshot.finishedAt)} JST</small></header>
  <p><Link href="/ja/my-homecourt/app">MY HOME COURTに戻る</Link></p>

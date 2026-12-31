@@ -1,4 +1,4 @@
-.shell{--ink:#10233f;--deep:#091729;--cream:#f7f4ec;--muted:#65738a;--line:#d8e0e6;--gold:#d5b98a;--accent:#a9d5db;background:var(--cream);color:var(--ink);font-family:inherit}
+.shell{--ink:#0B1F3A;--deep:#0B1F3A;--cream:#F7F3EB;--muted:#475A73;--line:#d8e0e6;--gold:#C9A86A;--accent:#C9A86A;background:var(--cream);color:var(--ink);font-family:inherit}
 .shell *{box-sizing:border-box}
 .wrap{width:min(1190px,calc(100% - 48px));margin:0 auto}
 .hero{background:var(--deep);color:white;position:relative;overflow:hidden;padding:clamp(74px,9vw,132px) 0 72px}
@@ -18,7 +18,7 @@
 .ghost:hover{background:#23324b}
 .linkButton{border:1px solid var(--ink);background:var(--ink);color:#fff}
 .linkButton:hover{background:#244268}
-.accentLine{height:7px;background:linear-gradient(90deg,#a8d5dd 0%,#d5b98a 52%,#f1f0e8 100%)}
+.accentLine{height:7px;background:linear-gradient(90deg,#a8d5dd 0%,#C9A86A 52%,#f1f0e8 100%)}
 .section{padding:clamp(52px,8vw,88px) 0}
 .section + .section{border-top:1px solid #deddd7}
 .sectionHeader{display:flex;align-items:flex-end;justify-content:space-between;gap:22px;margin-bottom:30px}
@@ -40,7 +40,7 @@
 .pillar span{font-size:12px;color:#4b6570;letter-spacing:.15em;font-weight:800}
 .pillar h3{font-size:23px;font-weight:900;margin:14px 0 9px}
 .pillar p{font-size:13px;line-height:1.85;color:#526073;margin:0}
-.banner{background:#10233f;color:white;padding:clamp(36px,6vw,70px) 0}
+.banner{background:#0B1F3A;color:white;padding:clamp(36px,6vw,70px) 0}
 .bannerLayout{display:grid;grid-template-columns:1fr auto;gap:25px;align-items:center}
 .banner h2{font-size:clamp(26px,3.5vw,45px);letter-spacing:-.05em;margin:0 0 12px}
 .banner p{font-size:14px;line-height:1.9;color:#d5dce6;max-width:670px;margin:0}
@@ -76,3 +76,5 @@
 .shell a:focus-visible,.shell summary:focus-visible{outline:3px solid #008fa2;outline-offset:4px}
 @media(max-width:850px){.heroInner{grid-template-columns:1fr}.heroAside{max-width:650px}.regionGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.pillars{grid-template-columns:repeat(2,minmax(0,1fr))}.pillar:nth-child(2){border-right:0}.pillar:nth-child(-n+2){border-bottom:1px solid #d5dadb}}
 @media(max-width:620px){.wrap{width:calc(100% - 36px)}.hero{padding:65px 0 50px}.heroSub{font-size:30px}.heroCopy{font-size:14px}.heroAside{padding:21px}.actions{display:grid;grid-template-columns:1fr;width:100%}.sectionHeader{display:block}.regionGrid,.optionGrid,.choiceGrid,.steps{grid-template-columns:1fr}.regionCard{min-height:0;padding:24px}.pillars{grid-template-columns:1fr}.pillar{border-right:0;border-bottom:1px solid #d5dadb}.pillar:last-child{border-bottom:0}.bannerLayout{grid-template-columns:1fr}.bannerLayout .cta{width:100%}.supportIntro{padding:34px 0}.supportIntro h1{font-size:clamp(38px,11vw,58px)}.choice{min-height:104px}.option{padding:22px}.section{padding:45px 0}}
+/* Direction A unification 2026-12-31: Mincho display headings */
+.shell h1,.shell h2{font-family:"Hiragino Mincho ProN","Hiragino Mincho Pro","YuMincho","Yu Mincho","Noto Serif CJK JP",serif;letter-spacing:.01em}

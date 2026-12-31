@@ -45,8 +45,8 @@ const steps = [
 export default function ShinjoClinicPage() {
   return (
     <SiteFrame locale="ja">
-      <main className="bg-[#f6f2ec] text-[#121110]">
-        <header className="bg-[#121110] px-5 py-14 text-[#f5f2ea] sm:py-20">
+      <main className="bg-[#f6f2ec] text-[#0B1F3A]">
+        <header className="bg-[#0B1F3A] px-5 py-14 text-[#F7F3EB] sm:py-20">
           <div className="mx-auto max-w-5xl">
             <a className="text-sm font-bold underline underline-offset-4" href="/ja/schedule">← 開催日程</a>
             <p className="mt-8 text-xs font-black tracking-[.2em] text-[#c9a86a]">RBA × NEW DIRECTIONS / SHINJO CLINIC</p>
@@ -58,7 +58,7 @@ export default function ShinjoClinicPage() {
               所属チームでの実戦に活かすことができる判断・技術を、選手の年代や習熟度に応じて指導します。
               対象はNEW DIRECTIONS所属選手（BLAZE NIGHTS／INFINITY）です。参加費は各部・選手1名につき3,850円（税込・全額前払い）。正式受付中です。
             </p>
-            <a href="#entry" className="mt-6 inline-block bg-[#e76d30] px-5 py-4 font-black text-white">参加方法・お支払い →</a>
+            <a href="#entry" className="mt-6 inline-block bg-[#FF6B1A] px-5 py-4 font-black text-white">参加方法・お支払い →</a>
           </div>
         </header>
 
@@ -102,7 +102,7 @@ export default function ShinjoClinicPage() {
               </article>
             ))}
           </div>
-          <a className="mt-6 inline-flex min-h-12 items-center bg-[#121110] px-5 py-3 font-bold text-white" href={registrationForm} target="_blank" rel="noopener noreferrer">参加希望登録フォームへ →</a>
+          <a className="mt-6 inline-flex min-h-12 items-center bg-[#0B1F3A] px-5 py-3 font-bold text-white" href={registrationForm} target="_blank" rel="noopener noreferrer">参加希望登録フォームへ →</a>
           <p className="mt-3 text-sm leading-7">選手1名ずつお申し込みください。すでに登録・お支払い済みの方は、再登録・再決済は不要です。</p>
           <p className="mt-5 text-sm">
             <a href="/ja/policies" className="underline">参加規約・取消条件</a>　<a href="/ja/cancellation" className="underline">キャンセル・返金条件</a>　<a href="/ja/contact" className="underline">お問い合わせ</a>

@@ -1,4 +1,4 @@
-.page{background:#fafaf8;color:#171a1d}
+.page{background:#fafaf8;color:#0B1F3A}
 .container{width:min(100% - 40px,1080px);margin-inline:auto}
 .hero{background:#1d2023;color:#fff;padding:clamp(40px,7vw,86px) 0}
 .back{color:#e3e3e1;display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:4px;font-size:13px;margin:0 0 28px}

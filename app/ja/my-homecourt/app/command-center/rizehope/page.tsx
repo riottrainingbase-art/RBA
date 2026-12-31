@@ -8,7 +8,7 @@ const box={border:"1px solid #aaa",padding:16,margin:"16px 0",borderRadius:8};
 const input={display:"block",width:"100%",padding:8,border:"1px solid #aaa",margin:"4px 0 12px"};
 function Check({name,children}:{name:string;children:React.ReactNode}){return <label style={{display:"block",margin:"8px 0"}}><input type="checkbox" name={name} value="yes" required/> {children}</label>;}
 function Field({name,label,max=160,type="text"}:{name:string;label:string;max?:number;type?:string}){return <label style={{display:"block"}}>{label}<input name={name} type={type} maxLength={max} required style={input}/></label>;}
-function Btn({children}:{children:React.ReactNode}){return <button type="submit" style={{padding:"12px 18px",background:"#121110",color:"white",fontWeight:700,borderRadius:6}}>{children}</button>;}
+function Btn({children}:{children:React.ReactNode}){return <button type="submit" style={{padding:"12px 18px",background:"#0B1F3A",color:"white",fontWeight:700,borderRadius:6}}>{children}</button>;}
 const reasons:Record<string,string>={diagnostic_ready:"Stripeアカウント・専用Webhook・前金価格の確認に合格しました。決済発行はしていません。",stripe_config:"本番Stripe接続が未設定です。既存の決済は変更しません。",ok:"操作を記録しました。決済の受領やメール送信を意味しません。",release_gate:"個別決済は公開前ゲートで停止中です。Webhook・本番試験の承認を確認してください。",webhook_gate:"専用Webhookが正常に稼働していません。",prior_checkout_review:"既存の決済候補があります。重複請求はしません。",existing_session_review:"既存の決済状態・期限を確認してください。再発行は保留中です。",claim_review:"台帳とStripeの照合が必要です。リンクは送信しないでください。"};
 export default async function Page({searchParams}:{searchParams:Promise<{result?:string}>}){
  const {db}=await ownerDb();
@@ -24,8 +24,8 @@ export default async function Page({searchParams}:{searchParams:Promise<{result?
  const held=ts.filter(t=>["approved_pending_deposit","deposit_paid","balance_requested","confirmed"].includes(t.status)||t.deposit_paid_at).length;
  const selected=rows.filter(p=>["selected","approved_pending_deposit","deposit_paid","balance_requested","confirmed"].includes(p.status)).length;
  const urls=await Promise.all(rows.map(readOpen));
- return <main style={{padding:"24px 16px 64px",maxWidth:960,margin:"auto",color:"#121110",background:"#f5f2ea"}}>
- <header style={{background:"#121110",color:"#fff",padding:20,borderTop:"5px solid #e76d30"}}><p>RBA COMMAND CENTER / OWNER ONLY</p><h1>RIZEHOPE JAPAN 2027｜個人受付・前金管理</h1><p>2027年2月27–28日・柴田町総合体育館</p></header>
+ return <main style={{padding:"24px 16px 64px",maxWidth:960,margin:"auto",color:"#0B1F3A",background:"#F7F3EB"}}>
+ <header style={{background:"#0B1F3A",color:"#fff",padding:20,borderTop:"5px solid #FF6B1A"}}><p>RBA COMMAND CENTER / OWNER ONLY</p><h1>RIZEHOPE JAPAN 2027｜個人受付・前金管理</h1><p>2027年2月27–28日・柴田町総合体育館</p></header>
  <p><Link href="/ja/my-homecourt/app/command-center" prefetch={false}>COMMAND CENTERへ戻る</Link></p>
  <p>個人参加費24,800円（税込）／前金12,400円／残金12,400円。前金は正式出場確定ではありません。国内チーム・海外チームの決済は変更しません。</p>
  {result?<p role="status" style={box}>{reasons[result]??(/^provider_(account|webhook|price|history|line_items|create)_(permission|limit|request|remote|unknown)$/.test(result)?"Stripe接続確認が必要です（"+result+"）。決済を再発行しないでください。":"操作未完了。原本・権限・既存受付を再確認してください。")}</p>:null}

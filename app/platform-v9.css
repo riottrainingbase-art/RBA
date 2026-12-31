@@ -10,9 +10,9 @@
 }
 .platform-quick-finder{width:min(760px,100%);display:grid;grid-template-columns:1.1fr repeat(3,minmax(108px,.8fr)) auto;align-items:end;gap:1px;margin-top:28px;background:#4a4f52;border:1px solid #4a4f52}
 .platform-quick-finder>strong{align-self:stretch;display:flex;align-items:center;gap:9px;padding:14px;background:#111416;font-size:12px;letter-spacing:.06em}
-.platform-quick-finder label{display:grid;gap:5px;padding:9px 10px;background:#171a1d}
+.platform-quick-finder label{display:grid;gap:5px;padding:9px 10px;background:#0B1F3A}
 .platform-quick-finder label span{color:#aeb7bc;font-size:9px;font-weight:900;letter-spacing:.1em}
-.platform-quick-finder select{width:100%;min-height:40px;border:0;background:#171a1d;color:#fff;font:inherit;font-size:12px;outline:none}
+.platform-quick-finder select{width:100%;min-height:40px;border:0;background:#0B1F3A;color:#fff;font:inherit;font-size:12px;outline:none}
 .platform-quick-finder button{min-height:64px;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 18px;border:0;background:#fff;color:#111;font-weight:900;cursor:pointer}
 
 .opportunity-hero{min-height:520px;display:flex;flex-direction:column;justify-content:flex-end;background:#0b0d0e;color:#fff}

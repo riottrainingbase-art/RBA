@@ -1,6 +1,6 @@
 .page{background:#f8f8f6;color:#17191b;padding-bottom:32px}
 .shell{max-width:1140px;margin:0 auto;padding:24px 28px 55px}
-.hero{display:grid;grid-template-columns:minmax(0,1.27fr) minmax(320px,.73fr);gap:0;background:#181a1d;color:white;border:1px solid #161616}
+.hero{display:grid;grid-template-columns:minmax(0,1.27fr) minmax(320px,.73fr);gap:0;background:#181a1d;color:white;border:1px solid #0B1F3A}
 .heroText{padding:clamp(28px,5vw,64px)}
 .eyebrow,.sectionKicker{font-size:11px;font-weight:900;letter-spacing:.14em;line-height:1.75;text-transform:uppercase}
 .eyebrow{color:#bbb;margin:0 0 24px}
@@ -13,7 +13,7 @@
 .register:hover{background:#ffae70}
 .register:focus-visible,.mobileButton:focus-visible{outline:4px solid #85b5ff;outline-offset:4px}
 .micro{font-size:11px;line-height:1.8;color:#b9b9b9;margin:12px 0 0}
-.info{background:#f1f1ef;color:#141414;padding:clamp(28px,4vw,52px);display:flex;flex-direction:column;border-left:1px solid #3b3b3b}
+.info{background:#f1f1ef;color:#0B1F3A;padding:clamp(28px,4vw,52px);display:flex;flex-direction:column;border-left:1px solid #3b3b3b}
 .infoLabel{font-size:12px;font-weight:900;letter-spacing:.15em;margin:0 0 20px}
 .bigDate{font-size:clamp(56px,6vw,88px);font-weight:950;letter-spacing:-.085em;line-height:1;margin:0 0 22px}
 .bigDate span{font-size:15px;letter-spacing:0;display:block;margin-top:8px}

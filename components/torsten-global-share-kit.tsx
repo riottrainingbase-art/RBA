@@ -76,7 +76,7 @@ export function TorstenGlobalShareKit() {
     <fieldset style={{ padding: 0, margin: 0, border: 0 }}>
       <legend style={{ fontWeight: 700, marginBottom: 12, color: "#111" }}>Choose a language for the recipient</legend>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
-        {messages.map((item) => <label key={item.code} style={{ cursor: "pointer", border: "1px solid #aaa", borderRadius: 24, padding: "9px 14px", background: selected === item.code ? "#121212" : "#fff", color: selected === item.code ? "#fff" : "#111", fontWeight: selected === item.code ? 700 : 400 }}>
+        {messages.map((item) => <label key={item.code} style={{ cursor: "pointer", border: "1px solid #aaa", borderRadius: 24, padding: "9px 14px", background: selected === item.code ? "#0B1F3A" : "#fff", color: selected === item.code ? "#fff" : "#111", fontWeight: selected === item.code ? 700 : 400 }}>
           <input type="radio" name="global-share-language" value={item.code} checked={selected === item.code} onChange={() => { setSelected(item.code); setFeedback(""); setManual(false); }} style={{ marginRight: 7 }} />
           {item.label}
         </label>)}

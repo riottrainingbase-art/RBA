@@ -10,7 +10,7 @@ export const metadata:Metadata={
   openGraph:{title:"指導者の学びを、地域と一緒に。｜D-HUB パートナー",description:"自治体・学校の指導者研修、ゲストコーチ登壇、スポンサー協賛の案内。",url:"https://riotbasketballacademy.com/ja/d-hub/partners",type:"website"}
 };
 
-const navy="#10233f";
+const navy="#0B1F3A";
 const basicButton={display:"inline-flex",alignItems:"center",justifyContent:"center",minHeight:52,padding:"13px 20px",background:navy,color:"#fff",fontSize:15,fontWeight:800,textDecoration:"none",borderRadius:4} as const;
 const secondary={...basicButton,background:"#fff",border:"1px solid #bbc7d3",color:navy} as const;
 
@@ -36,11 +36,11 @@ export default function Page(){
     <SiteFrame locale="ja">
       <GrowthClickTracking/>
       <main>
-        <section style={{padding:"64px 22px 54px",background:"#f7f4ec"}}>
+        <section style={{padding:"64px 22px 54px",background:"#F7F3EB"}}>
           <div style={{maxWidth:1080,margin:"0 auto"}}>
             <p style={{fontSize:12,letterSpacing:2.3,fontWeight:800,color:"#704f2d",margin:"0 0 14px"}}>D-HUB / FOR PARTNERS</p>
             <h1 style={{fontSize:"clamp(30px,4.6vw,46px)",lineHeight:1.25,letterSpacing:"-.03em",margin:"0 0 18px",color:navy}}>指導者の学びを、<br/>地域と一緒に作る。</h1>
-            <p style={{fontSize:15.5,lineHeight:2,color:"#42556d",maxWidth:840,margin:"0 0 28px"}}>
+            <p style={{fontSize:15.5,lineHeight:2,color:"#475A73",maxWidth:840,margin:"0 0 28px"}}>
               D-HUBは、全国の育成指導者が毎週学び続けるRBAの指導者ネットワークです（週次セッション年48回・12モジュール、会員教材70本以上・19領域、特別講習の開催実績あり）。
               このページでは、自治体・学校向けの指導者研修、ゲストコーチの登壇、スポンサー協賛の3つの関わり方をまとめます。
             </p>

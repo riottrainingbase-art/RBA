@@ -9,7 +9,7 @@ const routes = [
 
 export function ClinicEntryGuide() {
   return (
-    <section className="border-y border-[#dedbd5] bg-[#f6f5f2] px-5 py-9 text-[#151719] sm:px-9 sm:py-14" aria-label="クリニックの申込・開催相談の入口">
+    <section className="border-y border-[#dedbd5] bg-[#f6f5f2] px-5 py-9 text-[#0B1F3A] sm:px-9 sm:py-14" aria-label="クリニックの申込・開催相談の入口">
       <div className="mx-auto max-w-6xl">
         <p className="text-xs font-bold tracking-widest text-[#94501d]">RBA NATIONAL CLINIC TOUR</p>
         <h2 className="mt-2 text-2xl font-black leading-tight sm:text-4xl">ご希望に合わせてお選びください。</h2>

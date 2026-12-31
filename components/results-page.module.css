@@ -1,8 +1,8 @@
 /* RBA Track Record — editorial monochrome: ink on ivory, brass hairlines, serif display. */
 
 .page {
-  background: var(--paper, #f5f2ea);
-  color: var(--ink, #121110);
+  background: var(--paper, #F7F3EB);
+  color: var(--ink, #0B1F3A);
   font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", YuGothic, Arial, sans-serif;
 }
 
@@ -59,15 +59,15 @@
 .heroCaption {
   font-size: 12px;
   letter-spacing: 0.08em;
-  color: #62686c;
+  color: #475A73;
   padding: 10px 2px 0;
 }
 
 /* ---------- Numbers ---------- */
 
 .numbers {
-  border-top: 1px solid var(--gold, #b39a62);
-  border-bottom: 1px solid #d8d2c2;
+  border-top: 1px solid var(--gold, #C9A86A);
+  border-bottom: 1px solid #DDD5C2;
   margin-top: clamp(44px, 6vw, 72px);
 }
 
@@ -197,7 +197,7 @@
 }
 
 .timeline a {
-  color: var(--ink, #121110);
+  color: var(--ink, #0B1F3A);
   font-weight: 700;
   text-decoration: underline;
   text-underline-offset: 4px;
@@ -284,13 +284,13 @@
 }
 
 .catList li strong {
-  color: var(--ink, #121110);
+  color: var(--ink, #0B1F3A);
 }
 
 .catLink {
   font-size: 13.5px;
   font-weight: 700;
-  color: var(--ink, #121110);
+  color: var(--ink, #0B1F3A);
   text-decoration: underline;
   text-underline-offset: 4px;
 }
@@ -334,8 +334,8 @@
 /* ---------- Closing ---------- */
 
 .closing {
-  background: var(--ink, #121110);
-  color: #f5f2ea;
+  background: var(--ink, #0B1F3A);
+  color: #F7F3EB;
   margin-top: clamp(56px, 7vw, 88px);
   padding: clamp(52px, 6.5vw, 80px) 0;
 }
@@ -368,7 +368,7 @@
   justify-content: center;
   min-height: 52px;
   padding: 13px 22px;
-  background: var(--orange, #e76d30);
+  background: var(--orange, #FF6B1A);
   color: #fff;
   font-size: 15px;
   font-weight: 800;
@@ -383,7 +383,7 @@
   min-height: 52px;
   padding: 13px 22px;
   background: transparent;
-  color: #f5f2ea;
+  color: #F7F3EB;
   border: 1px solid #8f8a7d;
   font-size: 15px;
   font-weight: 700;

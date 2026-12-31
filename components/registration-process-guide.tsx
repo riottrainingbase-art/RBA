@@ -9,5 +9,5 @@ const guidance={
 } as const;
 export function RegistrationProcessGuide({locale}:{locale:Locale}){
  const c=guidance[locale];
- return <section className="my-6 rounded-lg border border-slate-300 p-5 sm:p-6" aria-labelledby="registration-process"><h2 id="registration-process" className="text-xl font-black">{c.title}</h2><ol className="mt-4 grid gap-3 sm:grid-cols-2">{c.steps.map(([title,detail],i)=><li key={title} className="rounded-lg border border-slate-300 p-4"><h3 className="font-bold"><span className="mr-2 text-[#A64A12]">{i+1}.</span>{title}</h3><p className="mt-2 text-sm leading-6">{detail}</p></li>)}</ol><p className="mt-4 text-sm leading-6">{c.note}</p></section>;
+ return <section className="my-6 rounded-lg border border-slate-300 p-5 sm:p-6" aria-labelledby="registration-process"><h2 id="registration-process" className="text-xl font-black">{c.title}</h2><ol className="mt-4 grid gap-3 sm:grid-cols-2">{c.steps.map(([title,detail],i)=><li key={title} className="rounded-lg border border-slate-300 p-4"><h3 className="font-bold"><span className="mr-2 text-[#A84800]">{i+1}.</span>{title}</h3><p className="mt-2 text-sm leading-6">{detail}</p></li>)}</ol><p className="mt-4 text-sm leading-6">{c.note}</p></section>;
 }

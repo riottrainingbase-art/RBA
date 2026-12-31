@@ -10,7 +10,7 @@ export const metadata:Metadata={
   openGraph:{title:"明日の練習を、10分で組む。｜D-HUB COACH LAB 仕様",description:"指導者の1週間に組み込むための、D-HUB COACH LABの使い方と仕様。",url:"https://riotbasketballacademy.com/ja/d-hub/coaches/spec",type:"website"}
 };
 
-const navy="#10233f";
+const navy="#0B1F3A";
 const basicButton={display:"inline-flex",alignItems:"center",justifyContent:"center",minHeight:52,padding:"13px 20px",background:navy,color:"#fff",fontSize:15,fontWeight:800,textDecoration:"none",borderRadius:4} as const;
 const secondary={...basicButton,background:"#fff",border:"1px solid #bbc7d3",color:navy} as const;
 
@@ -33,11 +33,11 @@ export default function Page(){
     <SiteFrame locale="ja">
       <GrowthClickTracking/>
       <main>
-        <section style={{padding:"64px 22px 54px",background:"#f7f4ec"}}>
+        <section style={{padding:"64px 22px 54px",background:"#F7F3EB"}}>
           <div style={{maxWidth:1080,margin:"0 auto"}}>
             <p style={{fontSize:12,letterSpacing:2.3,fontWeight:800,color:"#704f2d",margin:"0 0 14px"}}>D-HUB COACH LAB / SPEC</p>
             <h1 style={{fontSize:"clamp(30px,4.6vw,46px)",lineHeight:1.25,letterSpacing:"-.03em",margin:"0 0 18px",color:navy}}>明日の練習を、10分で組む。<br/>学びを、毎週のリズムに。</h1>
-            <p style={{fontSize:15.5,lineHeight:2,color:"#42556d",maxWidth:820,margin:"0 0 28px"}}>
+            <p style={{fontSize:15.5,lineHeight:2,color:"#475A73",maxWidth:820,margin:"0 0 28px"}}>
               D-HUB COACH LABは、忙しい指導者が「いつ・何を・何分で」使えばいいかまで決まっている継続学習です。
               このページでは、1週間の使い方、練習プランライブラリの仕様、ケース相談の運用ルール、料金と認定コーチへの道筋をまとめます。
               料金は月3,300円（税込・毎月自動更新）。申込だけでは課金されません。

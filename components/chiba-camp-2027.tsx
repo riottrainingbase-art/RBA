@@ -156,9 +156,9 @@ export function ChibaCamp2027({ locale }: { locale: Lang }) {
         <ChibaCamp2027Timetable locale={locale} />
 
         {ja && (
-        <section id="kanzaki-cup" aria-labelledby="kanzaki-cup-title" className="scroll-mt-20 bg-[#121110] px-5 py-14 text-[#f5f2ea] sm:py-20">
+        <section id="kanzaki-cup" aria-labelledby="kanzaki-cup-title" className="scroll-mt-20 bg-[#0B1F3A] px-5 py-14 text-[#F7F3EB] sm:py-20">
           <div className="mx-auto max-w-6xl">
-            <p className="text-xs font-black tracking-[.2em] text-[#b39a62]">SAME DAYS / 同日開催 — INTERNATIONAL YOUTH CUP</p>
+            <p className="text-xs font-black tracking-[.2em] text-[#C9A86A]">SAME DAYS / 同日開催 — INTERNATIONAL YOUTH CUP</p>
             <h2 id="kanzaki-cup-title" className="mt-4 text-[clamp(1.9rem,4.8vw,3.5rem)] font-black leading-tight tracking-[-.03em]">同日開催｜KANZAKI INTERNATIONAL YOUTH CUP 2027</h2>
             <p className="mt-5 max-w-3xl text-base leading-8">
               この育成キャンプと同じ日程（3月27日・28日）・同じ会場で、チーム参加の国際ユースカップを同日開催します。
@@ -166,32 +166,32 @@ export function ChibaCamp2027({ locale }: { locale: Lang }) {
               カップはチームで参加する大会です。2つは別のプログラムとして、それぞれの申込・参加条件で実施します。
             </p>
             <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-              <div className="border border-[#b39a62]/50 p-5">
-                <p className="text-xs font-black tracking-[.15em] text-[#b39a62]">部門</p>
+              <div className="border border-[#C9A86A]/50 p-5">
+                <p className="text-xs font-black tracking-[.15em] text-[#C9A86A]">部門</p>
                 <p className="mt-3 text-sm font-bold leading-7">U12（2014年生まれ）<br />U13（2013年生まれ）</p>
               </div>
-              <div className="border border-[#b39a62]/50 p-5">
-                <p className="text-xs font-black tracking-[.15em] text-[#b39a62]">形式</p>
+              <div className="border border-[#C9A86A]/50 p-5">
+                <p className="text-xs font-black tracking-[.15em] text-[#C9A86A]">形式</p>
                 <p className="mt-3 text-sm font-bold leading-7">各部門リーグ戦＋順位決定戦<br />各チーム4試合</p>
               </div>
-              <div className="border border-[#b39a62]/50 p-5">
-                <p className="text-xs font-black tracking-[.15em] text-[#b39a62]">国際ゲスト</p>
+              <div className="border border-[#C9A86A]/50 p-5">
+                <p className="text-xs font-black tracking-[.15em] text-[#C9A86A]">国際ゲスト</p>
                 <p className="mt-3 text-sm font-bold leading-7">フィリピンのユースチーム<br />（選手16名・コーチ4名）</p>
               </div>
-              <div className="border border-[#b39a62]/50 p-5">
-                <p className="text-xs font-black tracking-[.15em] text-[#b39a62]">会場</p>
+              <div className="border border-[#C9A86A]/50 p-5">
+                <p className="text-xs font-black tracking-[.15em] text-[#C9A86A]">会場</p>
                 <p className="mt-3 text-sm font-bold leading-7">神崎町内の体育館<br />（両日とも18:00まで）</p>
               </div>
             </div>
             <p className="mt-5 text-sm leading-7 text-[#d9d2c2]">U17ショーケースは調整中です（開催は未確定です）。試合時間とキャンプの練習時間の配分は、確定後にこのページでご案内します（キャンプの公開スケジュールは変更しません）。</p>
-            <div className="mt-8 border border-[#b39a62]/50 bg-[#1a1815] p-6 sm:p-8">
+            <div className="mt-8 border border-[#C9A86A]/50 bg-[#1a1815] p-6 sm:p-8">
               <h3 className="text-lg font-black">チーム参加費</h3>
               <p className="mt-4 text-[clamp(2rem,4vw,3rem)] font-black tracking-[-.03em] tabular-nums">¥66,000<span className="ml-2 text-sm font-bold text-[#d9d2c2]">／チーム（税込）</span></p>
               <p className="mt-3 max-w-3xl text-sm leading-7">
                 お支払いは、申込確定時に<strong>一括前金</strong>です（お支払い方法は、申込確定のご案内の際に書面でお知らせします）。
                 返金条件は、開催初日（3月27日）の8日以上前（3月19日まで）は全額返金、7〜4日前（3月20日〜23日）は50%返金、3日前（3月24日）以降は原則として返金しません。主催者都合で中止する場合は全額返金します。
               </p>
-              <a href={kanzakiCupMail} data-growth-id="kanzaki-cup-team-mail" className="mt-6 inline-flex min-h-14 items-center justify-center rounded-md bg-[#e76d30] px-6 py-3 text-center text-base font-black text-white transition hover:brightness-110">
+              <a href={kanzakiCupMail} data-growth-id="kanzaki-cup-team-mail" className="mt-6 inline-flex min-h-14 items-center justify-center rounded-md bg-[#FF6B1A] px-6 py-3 text-center text-base font-black text-white transition hover:brightness-110">
                 チーム参加の申込・お問い合わせ →
               </a>
               <p className="mt-3 text-xs leading-6 text-[#d9d2c2]">チーム名・担当者・対象部門をお知らせください。参加条件の詳細は、内容を確認のうえ書面でご案内します。キャンプ（個人参加）への申込は、このページ上部の申込フォームから別途お手続きください。</p>

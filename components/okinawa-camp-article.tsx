@@ -239,7 +239,7 @@ export function OkinawaCampArticle({ variant }: { variant: ArticleVariant }) {
               {c.voices.map((p) => (
                 <p key={p.slice(0, 24)} style={{ fontSize: 15, lineHeight: 1.9, margin: "0 0 14px", opacity: 0.88 }}>{p}</p>
               ))}
-              <div style={{ background: "#fff", border: "1px solid #e3ddcd", borderLeft: "3px solid #b39a62", padding: "clamp(20px,2.6vw,28px)", marginTop: 20 }}>
+              <div style={{ background: "#fff", border: "1px solid #DDD5C2", borderLeft: "3px solid #C9A86A", padding: "clamp(20px,2.6vw,28px)", marginTop: 20 }}>
                 <p style={{ fontSize: 18, lineHeight: 1.8, margin: "0 0 10px", fontWeight: 700 }}>{c.quote}</p>
                 <p style={{ fontSize: 13, lineHeight: 1.8, margin: 0, opacity: 0.75 }}>{c.quoteNote}</p>
               </div>

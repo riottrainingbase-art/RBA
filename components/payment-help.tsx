@@ -13,7 +13,7 @@ export function PaymentHelp({ locale = "ja", programme }: {
     <div className="my-4 text-left text-sm leading-6" data-payment-help={programme ?? "directory"}>
       <p>{copy.prompt}</p>
       <p className="font-semibold">{copy.note}</p>
-      <div className="my-3 divide-y divide-slate-300 rounded-lg border border-slate-300 bg-white px-4 text-[#121110]">
+      <div className="my-3 divide-y divide-slate-300 rounded-lg border border-slate-300 bg-white px-4 text-[#0B1F3A]">
         {copy.issues.map(([label, detail], index) => (
           <details key={label}>
             <summary className="cursor-pointer py-3 font-semibold">{label}</summary>

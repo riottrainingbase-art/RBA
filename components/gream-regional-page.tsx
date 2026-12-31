@@ -46,7 +46,7 @@ export function GreamRegionalPage({location,japanese,subtitle,introduction,stage
           <p style={{fontSize:12,letterSpacing:3,color:"#c2d0d4",fontWeight:900}}>GREAM DEVELOPMENT PHILOSOPHY</p>
           <h2 style={{fontSize:"clamp(30px,4.3vw,49px)",letterSpacing:"-.045em",margin:"12px 0 24px"}}>チームのために、個人の成長を置き去りにしない。</h2>
           <p style={{color:"#d5dfe2",fontSize:16,lineHeight:1.9,maxWidth:820,margin:"0 0 30px"}}>選手が見る、判断する、実行する。そして振り返って修正する。GREAMが育成で大切にする基本的な考え方です。各地域の実際の運営・練習内容は確認したものから公開します。</p>
-          <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,230px),1fr))",gap:12}}>{focuses.map(f=><article key={f.en} style={{border:"1px solid #58636a",padding:"26px 22px",minHeight:190}}><p style={{fontWeight:900,color:"#b4cbd6",letterSpacing:2,fontSize:12,margin:"0 0 12px"}}>{f.en}</p><h3 style={{fontSize:24,margin:"0 0 12px"}}>{f.ja}</h3><p style={{fontSize:14,color:"#d8e1e4",lineHeight:1.75,margin:0}}>{f.description}</p></article>)}</div>
+          <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,230px),1fr))",gap:12}}>{focuses.map(f=><article key={f.en} style={{border:"1px solid #475A73",padding:"26px 22px",minHeight:190}}><p style={{fontWeight:900,color:"#b4cbd6",letterSpacing:2,fontSize:12,margin:"0 0 12px"}}>{f.en}</p><h3 style={{fontSize:24,margin:"0 0 12px"}}>{f.ja}</h3><p style={{fontSize:14,color:"#d8e1e4",lineHeight:1.75,margin:0}}>{f.description}</p></article>)}</div>
         </div>
       </section>
       <section style={{padding:"70px max(20px,6vw)",maxWidth:1200,margin:"auto"}}>

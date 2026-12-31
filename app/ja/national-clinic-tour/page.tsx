@@ -102,7 +102,7 @@ const frequentlyAsked = [
 export default function NationalClinicTourPage() {
   return (
     <SiteFrame locale="ja">
-      <div className="bg-[#f6f5f2] text-[#151719]">
+      <div className="bg-[#f6f5f2] text-[#0B1F3A]">
         <section className="relative overflow-hidden bg-[#111214] text-white" aria-labelledby="tour-headline">
           <div className="absolute inset-y-0 right-0 hidden w-[49%] lg:block">
             <Image src="/rba-court-hero.png" alt="" fill priority sizes="(min-width: 1024px) 49vw, 100vw" className="object-cover opacity-40" />
@@ -120,7 +120,7 @@ export default function NationalClinicTourPage() {
               <div className="mt-9 flex flex-col gap-3 sm:flex-row">
                 <a
                   href={enquiryUrl}
-                  className="inline-flex min-h-14 items-center justify-between gap-5 bg-[#ff791f] px-6 py-4 text-[15px] font-black text-[#151719] transition-colors hover:bg-[#ff974d] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ff791f]"
+                  className="inline-flex min-h-14 items-center justify-between gap-5 bg-[#ff791f] px-6 py-4 text-[15px] font-black text-[#0B1F3A] transition-colors hover:bg-[#ff974d] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ff791f]"
                   target="_blank"
                   rel="noopener noreferrer"
                   data-cta="national-tour-hero-host-enquiry"
@@ -198,9 +198,9 @@ export default function NationalClinicTourPage() {
                 ].map(([q,a])=><details key={q} className="py-4"><summary className="cursor-pointer font-bold leading-7">{q}</summary><p className="mt-3 text-sm leading-7 text-neutral-700">{a}</p></details>)}
               </div>
             </div>
-            <div className="mt-8 grid items-center gap-5 border-t-4 border-[#ff791f] bg-[#151719] p-6 text-white sm:p-8 lg:grid-cols-[1.2fr_0.8fr]">
+            <div className="mt-8 grid items-center gap-5 border-t-4 border-[#ff791f] bg-[#0B1F3A] p-6 text-white sm:p-8 lg:grid-cols-[1.2fr_0.8fr]">
               <div><h3 className="text-xl font-black">あなたの地域でも、学ぶ機会を。</h3><p className="mt-3 text-sm leading-7 text-white/80">開催希望を無料でお聞かせください。参加の約束やお支払いは不要です。正式な日程・会場・料金をご確認いただいたうえで参加を判断できます。</p></div>
-              <a href="/ja/clinic-interest" data-cta="clinic-purpose-parent-interest" className="inline-flex min-h-14 items-center justify-between gap-4 bg-[#ff791f] px-5 py-4 text-sm font-black text-[#151719] hover:bg-[#ff974d]">開催希望を無料で登録する <ArrowRight size={19} aria-hidden="true"/></a>
+              <a href="/ja/clinic-interest" data-cta="clinic-purpose-parent-interest" className="inline-flex min-h-14 items-center justify-between gap-4 bg-[#ff791f] px-5 py-4 text-sm font-black text-[#0B1F3A] hover:bg-[#ff974d]">開催希望を無料で登録する <ArrowRight size={19} aria-hidden="true"/></a>
             </div>
           </div>
         </section>
@@ -234,12 +234,12 @@ export default function NationalClinicTourPage() {
               <div>
                 <h3 className="text-lg font-black">選手・保護者の方へ</h3>
                 <p className="mt-2 text-sm leading-7 text-neutral-700">小学生・中学生などの年代と経験に合わせ、自分で考え、試合で試す力を育む機会をつくります。所属チームを続けながら参加を検討できます。<a href="#why-clinic" className="ml-1 font-bold underline underline-offset-4">なぜクリニックをするのか</a></p>
-                <a href="/ja/clinic-interest" data-cta="chugoku-shikoku-interest" className="mt-4 inline-flex min-h-12 items-center gap-3 bg-[#ff791f] px-5 py-3 text-sm font-black text-[#151719] hover:bg-[#ff974d]">開催希望を無料で登録する <ArrowRight size={18} aria-hidden="true" /></a>
+                <a href="/ja/clinic-interest" data-cta="chugoku-shikoku-interest" className="mt-4 inline-flex min-h-12 items-center gap-3 bg-[#ff791f] px-5 py-3 text-sm font-black text-[#0B1F3A] hover:bg-[#ff974d]">開催希望を無料で登録する <ArrowRight size={18} aria-hidden="true" /></a>
               </div>
               <div>
                 <h3 className="text-lg font-black">地域の指導者・団体の方へ</h3>
                 <p className="mt-2 text-sm leading-7 text-neutral-700">チーム訪問・地域合同開催・継続指導をご相談ください。会場や費用が未定でも大丈夫です。RBAと役割・費用・運営条件を確認してから決定します。</p>
-                <a href="/ja/clinic-request" data-cta="chugoku-shikoku-host" className="mt-4 inline-flex min-h-12 items-center gap-3 border border-[#151719] px-5 py-3 text-sm font-black hover:bg-neutral-100">地域開催を相談する <ArrowUpRight size={18} aria-hidden="true" /></a>
+                <a href="/ja/clinic-request" data-cta="chugoku-shikoku-host" className="mt-4 inline-flex min-h-12 items-center gap-3 border border-[#0B1F3A] px-5 py-3 text-sm font-black hover:bg-neutral-100">地域開催を相談する <ArrowUpRight size={18} aria-hidden="true" /></a>
               </div>
             </div>
             <p className="mt-6 text-sm leading-7 text-neutral-600">地域の育成活動を支える企業・団体は <a href="/ja/partners" className="font-bold underline underline-offset-4">協賛・協力の相談</a> からお知らせください。</p>

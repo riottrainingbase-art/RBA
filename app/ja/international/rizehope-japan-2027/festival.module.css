@@ -9,7 +9,7 @@
 .heroContent .catch{font-size:clamp(23px,4vw,38px);font-weight:800;line-height:1.35;letter-spacing:-.025em}
 .heroContent .date{font-weight:800;letter-spacing:.06em;color:#f5dca5!important;font-size:clamp(14px,2.7vw,19px)}
 .heroContent .caption{font-size:11px;color:#e2e8f0!important}
-.heroCta{display:flex;min-height:52px;align-items:center;justify-content:center;background:#fff;color:#10233f!important;font-weight:800;text-decoration:none;padding:12px 20px;border-radius:7px;max-width:360px}
+.heroCta{display:flex;min-height:52px;align-items:center;justify-content:center;background:#fff;color:#0B1F3A!important;font-weight:800;text-decoration:none;padding:12px 20px;border-radius:7px;max-width:360px}
 .entryGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .entryCard{display:flex;flex-direction:column;gap:7px;min-width:0;border:1px solid #a8bbd0;border-top:3px solid #173e6e;border-radius:10px;background:#fff;text-decoration:none;color:#172b44!important;padding:16px;line-height:1.5;min-height:215px}
 .entryCard>strong{font-size:clamp(19px,2.4vw,24px);font-weight:800;line-height:1.2}

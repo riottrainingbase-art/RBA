@@ -10,7 +10,7 @@ export const metadata:Metadata={
   openGraph:{title:"続けるほど、育つ。｜RBA継続プラン・会員",description:"RBAの月額プランを対象・内容・料金で比較。体験・相談から入会までの流れも1ページで確認できます。",url:"https://riotbasketballacademy.com/ja/membership",type:"website"}
 };
 
-const navy="#10233f";
+const navy="#0B1F3A";
 const muted="#52627a";
 const basicButton={display:"inline-flex",alignItems:"center",justifyContent:"center",minHeight:52,padding:"13px 20px",background:navy,color:"#fff",fontSize:15,fontWeight:800,textDecoration:"none",borderRadius:4} as const;
 const secondary={...basicButton,background:"#fff",border:"1px solid #bbc7d3",color:navy} as const;
@@ -108,7 +108,7 @@ export default function MembershipPage(){
     <main id="main-content" lang="ja" style={{background:"#fcfbf8",color:navy}}>
       <GrowthClickTracking/>
       <section style={{maxWidth:1080,margin:"0 auto",padding:"clamp(46px,7vw,92px) 22px 45px"}}>
-        <p style={{fontSize:12,letterSpacing:2.3,fontWeight:800,color:"#76502c",margin:"0 0 18px"}}>RBA MEMBERSHIP / 継続プラン</p>
+        <p style={{fontSize:12,letterSpacing:2.3,fontWeight:800,color:"#9C7C3F",margin:"0 0 18px"}}>RBA MEMBERSHIP / 継続プラン</p>
         <h1 style={{fontSize:"clamp(34px,5.3vw,64px)",letterSpacing:"-.045em",lineHeight:1.21,margin:"0 0 22px"}}>続けるほど、育つ。</h1>
         <p style={{fontSize:"clamp(16px,1.9vw,19px)",lineHeight:1.9,maxWidth:760,color:"#344a62",margin:"0 0 28px"}}>RBAの月額プランを、対象・内容・料金で1ページにまとめました。仙台のU12・U15スクール、身体づくりのRTB、指導者のD-HUB COACH LAB、選手の継続学習D-HUB PLAYERS、学びのライブラリHOMECOURT PLUS。単発のイベントと違い、継続プランは「毎月の積み重ね」で選手と指導者を育てます。</p>
         <div style={{display:"flex",gap:12,flexWrap:"wrap"}}>
@@ -123,7 +123,7 @@ export default function MembershipPage(){
         <div style={{maxWidth:1080,margin:"0 auto"}}>
           <p style={{fontSize:12,letterSpacing:2,color:"#704f2d",fontWeight:800}}>DEVELOPMENT PATHWAY</p>
           <h2 id="membership-pathway" style={{fontSize:"clamp(26px,3.6vw,38px)",letterSpacing:"-.03em",margin:"8px 0 12px"}}>U12から、世界へ。RBAの育成の道筋。</h2>
-          <p style={{fontSize:15,color:"#42556d",lineHeight:1.9,maxWidth:800}}>世界のトップ育成組織に共通するのは、年代ごとに「次の出口」が見える道筋です。RBAでは、所属チームを変えることなく、段階ごとに力を試す場所が用意されています。</p>
+          <p style={{fontSize:15,color:"#475A73",lineHeight:1.9,maxWidth:800}}>世界のトップ育成組織に共通するのは、年代ごとに「次の出口」が見える道筋です。RBAでは、所属チームを変えることなく、段階ごとに力を試す場所が用意されています。</p>
           <div className={styles.pathway}>
             {pathway.map(s=><article key={s.stage}>
               <p className={styles.stage}>{s.stage}</p>
@@ -141,9 +141,9 @@ export default function MembershipPage(){
         <div style={{maxWidth:1080,margin:"0 auto"}}>
           <p style={{fontSize:12,letterSpacing:2,color:"#704f2d",fontWeight:800}}>ALL PLANS</p>
           <h2 id="membership-plans" style={{fontSize:"clamp(26px,3.5vw,39px)",letterSpacing:"-.035em",margin:"8px 0 12px"}}>継続プラン一覧。</h2>
-          <p style={{fontSize:15,color:"#42556d",lineHeight:1.9,maxWidth:800}}>対象と目的で選んでください。「対面で育つ」スクールとRTB、「オンラインで学び続ける」D-HUBとHOMECOURT PLUSは、組み合わせて使うこともできます。</p>
+          <p style={{fontSize:15,color:"#475A73",lineHeight:1.9,maxWidth:800}}>対象と目的で選んでください。「対面で育つ」スクールとRTB、「オンラインで学び続ける」D-HUBとHOMECOURT PLUSは、組み合わせて使うこともできます。</p>
           <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(300px,1fr))",gap:14,marginTop:24}}>
-            {plans.map(p=><article key={p.name} style={{background:"#fff",border:"1px solid #d9e0e6",padding:"clamp(22px,2.9vw,30px)",display:"flex",flexDirection:"column"}}>
+            {plans.map(p=><article key={p.name} style={{background:"#fff",border:"1px solid #DDD5C2",padding:"clamp(22px,2.9vw,30px)",display:"flex",flexDirection:"column"}}>
               <p style={{fontSize:11.5,letterSpacing:2,fontWeight:800,color:"#704f2d",margin:"0 0 6px"}}>{p.tag}</p>
               <h3 style={{fontSize:23,margin:"0 0 6px",lineHeight:1.4}}>{p.name}</h3>
               <p style={{fontSize:13,fontWeight:700,color:muted,margin:"0 0 12px"}}>対象：{p.who}</p>
@@ -194,10 +194,10 @@ export default function MembershipPage(){
           <p style={{fontSize:12,letterSpacing:2,color:"#704f2d",fontWeight:800}}>WHY CONTINUITY</p>
           <h2 id="membership-value" style={{fontSize:"clamp(26px,3.5vw,38px)",letterSpacing:"-.03em",margin:"8px 0 14px"}}>継続プランで、何が積み上がるか。</h2>
           <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(235px,1fr))",gap:14,marginTop:22}}>
-            <article style={{padding:"22px 20px",background:"#f3f5f7",borderTop:"3px solid #10233f"}}><h3 style={{fontSize:18,margin:"0 0 10px"}}>定期的な場と振り返り</h3><p style={{fontSize:14,color:"#42556d",lineHeight:1.85,margin:0}}>月3回のセッション、月次チェックイン、映像レビューなど、プランごとに「振り返る仕組み」が含まれます。単発参加との違いは、次の一歩が決まった状態で次回に臨めることです。</p></article>
-            <article style={{padding:"22px 20px",background:"#f3f5f7",borderTop:"3px solid #10233f"}}><h3 style={{fontSize:18,margin:"0 0 10px"}}>学びの蓄積</h3><p style={{fontSize:14,color:"#42556d",lineHeight:1.85,margin:0}}>D-HUBの毎週の課題と教材、HOMECOURT PLUSのライブラリは、現場で試した内容を記録し、積み上げていくための道具です。指導者も選手も、学びが途切れません。</p></article>
-            <article style={{padding:"22px 20px",background:"#f3f5f7",borderTop:"3px solid #10233f"}}><h3 style={{fontSize:18,margin:"0 0 10px"}}>記録が、次の挑戦につながる</h3><p style={{fontSize:14,color:"#42556d",lineHeight:1.85,margin:0}}>申込時と同じメールアドレスでRBA IDを作ると、参加履歴やBasketball Passportと活動がつながります。クリニックで得た経験も、次の大会・交流への記録として残ります。</p></article>
-            <article style={{padding:"22px 20px",background:"#f3f5f7",borderTop:"3px solid #10233f"}}><h3 style={{fontSize:18,margin:"0 0 10px"}}>所属は、そのまま</h3><p style={{fontSize:14,color:"#42556d",lineHeight:1.85,margin:0}}>スクールもUNITEDも、現在のチーム所属を変える必要はありません。今の環境で試合に出続けながら、足りない力を別の場所で補う。それがRBAの継続プランの前提です。</p></article>
+            <article style={{padding:"22px 20px",background:"#f3f5f7",borderTop:"3px solid #0B1F3A"}}><h3 style={{fontSize:18,margin:"0 0 10px"}}>定期的な場と振り返り</h3><p style={{fontSize:14,color:"#475A73",lineHeight:1.85,margin:0}}>月3回のセッション、月次チェックイン、映像レビューなど、プランごとに「振り返る仕組み」が含まれます。単発参加との違いは、次の一歩が決まった状態で次回に臨めることです。</p></article>
+            <article style={{padding:"22px 20px",background:"#f3f5f7",borderTop:"3px solid #0B1F3A"}}><h3 style={{fontSize:18,margin:"0 0 10px"}}>学びの蓄積</h3><p style={{fontSize:14,color:"#475A73",lineHeight:1.85,margin:0}}>D-HUBの毎週の課題と教材、HOMECOURT PLUSのライブラリは、現場で試した内容を記録し、積み上げていくための道具です。指導者も選手も、学びが途切れません。</p></article>
+            <article style={{padding:"22px 20px",background:"#f3f5f7",borderTop:"3px solid #0B1F3A"}}><h3 style={{fontSize:18,margin:"0 0 10px"}}>記録が、次の挑戦につながる</h3><p style={{fontSize:14,color:"#475A73",lineHeight:1.85,margin:0}}>申込時と同じメールアドレスでRBA IDを作ると、参加履歴やBasketball Passportと活動がつながります。クリニックで得た経験も、次の大会・交流への記録として残ります。</p></article>
+            <article style={{padding:"22px 20px",background:"#f3f5f7",borderTop:"3px solid #0B1F3A"}}><h3 style={{fontSize:18,margin:"0 0 10px"}}>所属は、そのまま</h3><p style={{fontSize:14,color:"#475A73",lineHeight:1.85,margin:0}}>スクールもUNITEDも、現在のチーム所属を変える必要はありません。今の環境で試合に出続けながら、足りない力を別の場所で補う。それがRBAの継続プランの前提です。</p></article>
           </div>
         </div>
       </section>
@@ -213,12 +213,12 @@ export default function MembershipPage(){
         </div>
       </section>
 
-      <section style={{padding:"46px 22px 50px",background:"#f5f2ea",borderTop:"1px solid #e9e6e1"}} aria-labelledby="membership-results">
+      <section style={{padding:"46px 22px 50px",background:"#F7F3EB",borderTop:"1px solid #e9e6e1"}} aria-labelledby="membership-results">
         <div style={{maxWidth:1080,margin:"0 auto",display:"flex",gap:26,flexWrap:"wrap",alignItems:"center",justifyContent:"space-between"}}>
           <div style={{maxWidth:720}}>
             <p style={{fontSize:12,letterSpacing:2,color:"#704f2d",fontWeight:800,margin:"0 0 8px"}}>TRACK RECORD</p>
             <h2 id="membership-results" style={{fontSize:"clamp(22px,3vw,30px)",letterSpacing:"-.02em",margin:"0 0 10px"}}>実績から見る、RBAという場。</h2>
-            <p style={{fontSize:14.5,color:"#42556d",lineHeight:1.9,margin:0}}>2020年の創設以来、国内各地のクリニック・キャンプ、台湾やマレーシア、ドイツとの国際交流、指導者の学びの場を積み重ねてきました。継続プランは、その現場の積み重ねの上にあります。</p>
+            <p style={{fontSize:14.5,color:"#475A73",lineHeight:1.9,margin:0}}>2020年の創設以来、国内各地のクリニック・キャンプ、台湾やマレーシア、ドイツとの国際交流、指導者の学びの場を積み重ねてきました。継続プランは、その現場の積み重ねの上にあります。</p>
           </div>
           <a href="/ja/results" style={secondary}>RBAの実績を見る →</a>
         </div>

@@ -78,7 +78,7 @@ export function RbaProfitCalculator(){
           {gateLabels.map(({key,label})=><label key={key} style={{display:"flex",gap:10,margin:"14px 0",lineHeight:1.6,fontSize:14,alignItems:"flex-start"}}>
             <input type="checkbox" checked={values.gates[key]} onChange={e=>toggle(key,e.target.checked)} style={{marginTop:5}}/><span>{label}</span>
           </label>)}
-          <div role="status" aria-live="polite" style={{borderTop:"1px solid #d8dce0",paddingTop:15,fontWeight:800}}>
+          <div role="status" aria-live="polite" style={{borderTop:"1px solid #DDD5C2",paddingTop:15,fontWeight:800}}>
             {!quote.capacityOk?"最低人数・受入定員・入金数の整合未確認":!quote.financiallyReady?"採算条件未達・販売不可":!quote.operationallyReady?"書類・運営条件未確認・販売不可":!quote.deliveryReady?"見積・販売前レビュー候補／実施時の入金要件未達":"実施前レビュー候補（書面承認・実入金照合は別途必要）"}
           </div>
         </section>

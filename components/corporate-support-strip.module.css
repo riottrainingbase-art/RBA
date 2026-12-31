@@ -185,7 +185,7 @@
 
 
 /* Sponsor recognition is factual; the visual presentation should be as quiet as the rest of RBA. */
-.strip{background:#edeeea;color:#1a1d1a;border:0;border-top:1px solid #d7dad3;border-bottom:1px solid #d7dad3}
+.strip{background:#EFE8DA;color:#1a1d1a;border:0;border-top:1px solid #d7dad3;border-bottom:1px solid #d7dad3}
 .content{
   display:grid;grid-template-columns:minmax(180px,.7fr) minmax(260px,1.2fr) minmax(240px,1fr);
   align-items:stretch;gap:clamp(20px,3vw,40px);

@@ -38,7 +38,7 @@ export default async function PaymentPage({ searchParams }: { searchParams: Prom
             <input type="checkbox" required name="terms_accepted" value="yes"/>
             <span>参加費の全額前払い、<a href="/ja/cancellation">取消・返金条件</a>、実施日・参加内容を確認し、支払うことに同意します。</span>
           </label>
-          <button type="submit" style={{padding:"16px",background:"#151515",color:"white",fontWeight:700,cursor:"pointer"}}>全額をStripeで事前決済する →</button>
+          <button type="submit" style={{padding:"16px",background:"#0B1F3A",color:"white",fontWeight:700,cursor:"pointer"}}>全額をStripeで事前決済する →</button>
         </form>
         <p style={{fontSize:13}}>決済後はカードの請求履歴とRBAからの確定メールをご確認ください。決済画面を閉じたり通信が切れた場合、再度支払わずにRBAへお問い合わせください。</p>
       </> : <section style={{border:"1px solid #aaa",padding:24,margin:"24px 0"}}>
