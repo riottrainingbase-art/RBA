@@ -10,10 +10,10 @@
    MUTED GOLD #C9A86A (hairline only, never fill or hero).
    Ratio guide: 60 navy+ivory / 30 photo+whitespace / 10 orange.
    New code must reference these tokens instead of hardcoding colours. */
-:root { --ink:#0B1F3A; --paper:#F7F3EB; --white:#fff; --orange:#FF6B1A; --orange-text:#B34F00; --gold:#C9A86A; --line:#DDD5C2; --muted:#5A6472; --silver:#B9BDC2; --concrete:#E7E1D3; --signal:#D8D2C2; }
+:root { --ink:#0B1F3A; --paper:#F7F3EB; --white:#fff; --orange:#FF6B1A; --orange-text:#A84800; --gold:#C9A86A; --gold-structural:#9C7C3F; --surface:#EFE8DA; --line:#DDD5C2; --muted:#475A73; --silver:#B9BDC2; --concrete:#E7E1D3; --signal:#D8D2C2; }
 * { box-sizing:border-box; }
 html { scroll-behavior:smooth; overflow-x:hidden; }
-body { margin:0; overflow-x:hidden; background:var(--paper); color:var(--ink); font-family:Arial, Helvetica, sans-serif; font-size:16px; line-height:1.75; text-rendering:optimizeLegibility; }
+body { margin:0; overflow-x:hidden; background:var(--paper); color:var(--ink); font-family:Arial, Helvetica, sans-serif; font-size:17px; line-height:1.8; text-rendering:optimizeLegibility; }
 /* Keep link defaults in the base layer so explicit Tailwind foreground utilities win. */
 @layer base { a { color:inherit; text-decoration:none; } }
 button, a { -webkit-tap-highlight-color:transparent; }
@@ -878,7 +878,7 @@ button, a { -webkit-tap-highlight-color:transparent; }
 @media (max-width:560px) {
   [lang="ja"] .hero-copy h1 { font-size:clamp(34px,10.2vw,44px); line-height:1.08; }
   [lang="ja"] .hero-copy { min-height:0; padding-top:54px; padding-bottom:72px; }
-  [lang="ja"] .hero-lede { font-size:16px; line-height:1.75; }
+  [lang="ja"] .hero-lede { font-size:17px; line-height:1.8; }
 }
 
 /* Shared accessibility and four-language layout refinements. */

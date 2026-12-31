@@ -558,7 +558,7 @@
    gold #C9A86A hairline only. Serif display type, generous whitespace. */
 .page{
   --editorial-ink:#0B1F3A;
-  --editorial-muted:#5A6472;
+  --editorial-muted:#475A73;
   --editorial-line:#DDD5C2;
   --editorial-paper:#F7F3EB;
   background:#F7F3EB;
@@ -589,13 +589,13 @@
 .page .hero .actions .primary:hover{
   background:#F7F3EB;border-color:#F7F3EB;color:#0B1F3A !important;
 }
-.page .section{padding:clamp(72px,9vw,120px) 0}
+.page .section{padding:clamp(96px,10vw,152px) 0}
 .page .heading{margin-bottom:clamp(32px,4vw,52px)}
 .page .journeyCard{padding:clamp(32px,3.6vw,48px)}
 .page .programmes article{padding:clamp(30px,3.2vw,42px)}
 .page .pathCard{padding:clamp(30px,3.2vw,42px)}
 .page .nextStep{padding:clamp(56px,6vw,84px) 0}
-.page .ageHub{padding:clamp(72px,9vw,120px) 0}
+.page .ageHub{padding:clamp(96px,10vw,152px) 0}
 .page .ageCard{background:#0B1F3A;border:0}
 .page .ageCard:nth-child(2){background:#16324F}
 .page .ageCard:nth-child(3){background:#EFE9DC;color:#0B1F3A}
@@ -606,7 +606,7 @@
 .page .schoolSpotlight{background:#EFE9DC;border-left-color:#0B1F3A;color:#0B1F3A}
 .page .schoolSpotlightActions a{background:#0B1F3A}
 .page .schoolSpotlightActions a + a{background:transparent;color:#0B1F3A;border-color:#0B1F3A}
-.page .aboutLinks>a::after{color:#B34F00}
+.page .aboutLinks>a::after{color:#A84800}
 .page .aboutLinks>a:hover{border-color:#C9A86A}
 .primary{background:#0B1F3A;border-color:#0B1F3A}
 .secondary{border-color:#0B1F3A;color:#0B1F3A}
@@ -615,4 +615,14 @@
 @media(max-width:700px){
   .page .section{padding:56px 0}
   .page .ageHub{padding:56px 0}
+}
+
+/* Hero simplified to three choices 2026-12-31: primary spans the row,
+   the two secondary choices sit side by side beneath it. */
+.page .hero .actions{grid-template-columns:repeat(2,minmax(0,1fr));max-width:760px}
+@media(max-width:700px){
+  .page .hero .actions{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:420px){
+  .page .hero .actions{grid-template-columns:1fr}
 }
