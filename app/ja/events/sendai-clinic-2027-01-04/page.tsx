@@ -1,4 +1,5 @@
 import { registrationRequestTime } from "@/lib/rba-registration-directory";
+import { sendaiJan4Slots as slots, sendaiJan4EarlyDeadline } from "@/lib/clinic-shared-slots";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { SiteFrame } from "@/components/site-frame";
@@ -10,60 +11,12 @@ export const metadata: Metadata = {
   description: "2027年1月4日、仙台市太白区で小学生・中学生の1日クリニック。FIBA WABC（世界バスケットボールコーチ協会）の育成基準・ガイドラインに沿って設計。各部15名、年内早割3,850円（12月31日まで）／通常4,400円、全3部通し早割11,000円／通常13,200円（税込）。会場名は申込後に個別案内。",
   alternates: { canonical: "https://riotbasketballacademy.com/ja/events/sendai-clinic-2027-01-04" }
 };
-const slots = [
-  {
-    "label": "全3部通し",
-    "price": "13,200",
-    "ebPrice": "11,000",
-    "capacity": 15,
-    "time": "10:00〜17:00",
-    "grades": "小学・中学生",
-    "start": "2027-01-04T10:00:00+09:00",
-    "focus": "止まる技術、守備を読む判断、ゲームでの実践までを一日で。FIBA WABCの育成基準に沿って、第1・2部で学んだことを第3部のゲームで試します。昼食をご用意ください。",
-    "href": "https://buy.stripe.com/bJeaEZ7ef4fi0Il1NZ7ER0o",
-    "ebHref": "https://buy.stripe.com/6oUeVfcyzh248aN0JV7ER0s"
-  },
-  {
-    "time": "10:00〜12:00",
-    "grades": "小学生",
-    "focus": "止まれる選手は、速くなれる｜WABCミニバスケットボール（U12育成）の考え方に沿い、ゲーム形式の練習の中でストップ動作とピボット、バランスと判断を身につけます。",
-    "href": "https://buy.stripe.com/28EcN7dCD7ru4YBdwH7ER0l",
-    "ebHref": "https://buy.stripe.com/aFa8wRdCDdPS76Jboz7ER0p",
-    "start": "2027-01-04T10:00:00+09:00",
-    "label": "第1部",
-    "price": "4,400",
-    "ebPrice": "3,850",
-    "capacity": 15
-  },
-  {
-    "time": "12:30〜14:30",
-    "grades": "中学生",
-    "focus": "ドライブは、守備を読んで決める｜WABC Level 1（U16のファンダメンタル）の基準に沿い、クローズアウトを読む力と、攻める・止まる・パスの選択、フィニッシュの種類を磨きます。",
-    "href": "https://buy.stripe.com/4gM00lgOP4fi1Mp3W77ER0m",
-    "ebHref": "https://buy.stripe.com/3cI8wR0PRcLO8aN2S37ER0q",
-    "start": "2027-01-04T12:30:00+09:00",
-    "label": "第2部",
-    "price": "4,400",
-    "ebPrice": "3,850",
-    "capacity": 15
-  },
-  {
-    "time": "15:00〜17:00",
-    "grades": "小学・中学生",
-    "focus": "パスを出した後が、プレーをつくる｜WABCが推奨する少人数ゲーム（3対3・4対4）で、スペーシングとカッティングを年代混合で試します。",
-    "href": "https://buy.stripe.com/14A3cxaqrh242Qt2S37ER0n",
-    "ebHref": "https://buy.stripe.com/5kQdRbcyz3be1Mpakv7ER0r",
-    "start": "2027-01-04T15:00:00+09:00",
-    "label": "第3部",
-    "price": "4,400",
-    "ebPrice": "3,850",
-    "capacity": 15
-  }
-] as const;
+// Shared payment plans; fees, eligibility and cutoff are synchronized across locales.
+
 export default function Page(){
   const now = registrationRequestTime();
   const open = slots.some(s => now < Date.parse(s.start));
-  const ebOpen = now < Date.parse("2027-01-01T00:00:00+09:00");
+  const ebOpen = now < Date.parse(sendaiJan4EarlyDeadline);
   return <SiteFrame locale="ja" languagePage="schedule">
     <article className={styles.wrap}>
       <header className={styles.hero}>
