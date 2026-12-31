@@ -33,7 +33,11 @@ test("public entrances point at directory and Saga listing does not offer legacy
 });
 
 test("all canonical entries resolve to source routes including the active BACKBONE page",()=>{
- assert.equal(registrationEntries.length,29);
+ assert.equal(registrationEntries.length,30);
+ const kobe=registrationEntries.find(e=>e.id==="kobe-newyear-20270105");
+ assert.equal(kobe.href,"/ja/events/kobe-20270105#entry");
+ assert.equal(kobe.mode,"event");
+ assert.equal(kobe.until,"2027-01-05T17:00:00+09:00");
  for(const entry of registrationEntries){const route=entry.href.split("#")[0];assert.ok(existsSync(new URL("../app"+route+"/page.tsx",import.meta.url)),entry.id);}
  const page=read("../app/ja/events/backbone-chiba-2027-round1/page.tsx");
  const canonical=read("../app/backbone/chiba/page.tsx"),entry=read("../app/backbone/chiba/chiba-street.tsx");
