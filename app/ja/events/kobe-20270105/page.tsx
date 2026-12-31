@@ -1,0 +1,17 @@
+import type { Metadata } from "next";
+import { SiteFrame } from "@/components/site-frame";
+const payment="https://buy.stripe.com/14A6oJ1TVh242QtdwH7ER0Z";
+const title="神戸新春クリニック 2027｜RBA・1月5日 U12／U15";
+const description="2027年1月5日（火）14:30〜17:00、神戸市中央区内。U12・U15対象、一般参加費3,850円（税込）。申込と決済を同時に完了。RBA UNITED神戸遠征参加者は追加料金なし。";
+export const metadata:Metadata={title,description,alternates:{canonical:"https://riotbasketballacademy.com/ja/events/kobe-20270105"},openGraph:{title,description,url:"https://riotbasketballacademy.com/ja/events/kobe-20270105",siteName:"Riot Basketball Academy",locale:"ja_JP",type:"website"}};
+export default function KobeNewYearClinic(){
+return <SiteFrame locale="ja"><div className="mx-auto max-w-5xl px-4 py-8 sm:px-8 sm:py-14" lang="ja">
+<a className="text-sm font-semibold text-[#2454D8] underline" href="/ja/schedule">開催日程一覧</a>
+<section className="mt-6 overflow-hidden rounded-xl border-2 border-black bg-[#ff6800] text-black">
+<div className="px-5 py-7 sm:px-9 sm:py-10"><p className="text-xl font-black sm:text-3xl">RBA CLINIC / KOBE</p><h1 className="mt-3 text-4xl font-black leading-tight sm:text-6xl">神戸新春クリニック</h1><p className="mt-3 text-xl font-extrabold">技術を、試合につなげる。</p><p className="mt-5 text-lg font-extrabold">緊急募集・申込受付中</p><a href="#entry" className="mt-4 inline-flex min-h-12 items-center justify-center rounded-md bg-black px-6 py-3 text-lg font-black text-white">参加申込・決済へ</a></div>
+<dl className="grid border-t-2 border-black bg-white sm:grid-cols-3"><div className="border-b border-black p-5 sm:border-b-0 sm:border-r"><dt className="font-semibold">日時</dt><dd className="text-2xl font-black">1月5日（火）</dd><dd>14:30〜17:00</dd></div><div className="border-b border-black p-5 sm:border-b-0 sm:border-r"><dt className="font-semibold">対象</dt><dd className="text-2xl font-black">U12・U15</dd></div><div className="p-5"><dt className="font-semibold">一般参加費</dt><dd className="text-3xl font-black">3,850円</dd><dd>税込</dd></div></dl>
+</section>
+<section className="mt-6 rounded-lg border border-slate-200 bg-white p-5 sm:p-7"><h2 className="text-2xl font-bold text-[#10233f]">開催概要</h2><p className="mt-3 font-semibold">開催地：神戸市中央区内の体育館</p><p>会場詳細・集合方法は申込完了後に個別案内します。</p><p className="mt-3">指導：RBA代表 西尾優人</p><div className="mt-6 grid gap-4 sm:grid-cols-3"><article className="border-l-4 border-[#ff6800] pl-3"><h3 className="font-bold">基礎技術</h3><p>ボールコントロール・パス・フィニッシュ。</p></article><article className="border-l-4 border-[#ff6800] pl-3"><h3 className="font-bold">認知・判断</h3><p>状況を読み、プレーを選択する。</p></article><article className="border-l-4 border-[#ff6800] pl-3"><h3 className="font-bold">少人数ゲーム</h3><p>学んだ技術を実戦につなげる。</p></article></div><p className="mt-5">年代・経験に応じた練習を行います。持ち物：バスケットボールシューズ、飲み物、タオル、ボール（お持ちの場合）。</p></section>
+<section id="entry" className="mt-6 scroll-mt-24 rounded-xl border-2 border-black bg-white p-5 sm:p-8"><h2 className="text-2xl font-black text-[#10233f]">参加申込・決済</h2><p className="mt-3 text-2xl font-extrabold">一般参加費 3,850円（税込）</p><p className="mt-3">保護者が参加選手氏名・保護者氏名・カテゴリー・連絡先を入力し、決済を完了すると申込完了となります。</p><p className="mt-3 font-semibold">RBA UNITED神戸遠征参加者は既存参加費に含まれているため、追加料金なし。重複決済は不要です。</p><p className="mt-3 text-sm">お申し込み前に<a className="font-medium underline" href="/ja/policies">参加規約</a>・<a className="font-medium underline" href="/ja/cancellation">キャンセル・返金条件</a>をご確認ください。</p><a className="mt-5 flex min-h-14 items-center justify-center rounded-md bg-[#ff6800] px-5 py-4 text-center text-lg font-black text-black" href={payment}>参加申込・決済する（3,850円）</a></section>
+</div></SiteFrame>;
+}
