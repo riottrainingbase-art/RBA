@@ -544,7 +544,7 @@ function GuideShell({
   endnote,
 }: {
   no: string;
-  title: string;
+  title: React.ReactNode;
   audience: string;
   current: string;
   children: React.ReactNode;
@@ -579,7 +579,13 @@ export function MediaGuidePathways() {
   return (
     <GuideShell
       no="①"
-      title="進路——部活・クラブ・Bユース、3つの道は何が違うのか"
+      title={
+        <>
+          進路——部活・クラブ・Bユース、
+          <br />
+          3つの道は何が違うのか
+        </>
+      }
       audience="小学校高学年〜中学生の保護者"
       current="guide-pathways"
       endnote={
