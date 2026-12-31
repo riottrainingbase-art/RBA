@@ -89,21 +89,15 @@
 @media(max-width:980px){.flowList{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.flowList{grid-template-columns:1fr}.flowCta{width:100%;justify-content:center}}
 
-/* Visit hero photo: real RBA clinic photo, capped at 560 CSS px wide
-   (source is 1536px wide, so effective resolution stays well above 250ppi). */
-.heroPhoto{margin:4px 0 0;max-width:560px;position:relative;z-index:1}
-.heroPhoto img{display:block;width:100%;height:auto}
-
-/* Final finish (RC 2026-12-30 round 3): exact house ink, serif display type,
-   gold kickers on dark, warm ivory CTA band and hairlines. */
-.page{--ink:#121110}
-.hero{background:#121110}
-.dark{background:#121110}
-.kicker{color:#8a6d3b}
-.hero .kicker,.dark .kicker{color:#B39A62}
-.hero h1{font-family:"Hiragino Mincho ProN","Hiragino Mincho Pro","YuMincho","Yu Mincho",Georgia,"Times New Roman",serif;font-weight:600;letter-spacing:.01em}
-.section h2{font-family:"Hiragino Mincho ProN","Hiragino Mincho Pro","YuMincho","Yu Mincho",Georgia,"Times New Roman",serif;font-weight:600;letter-spacing:.02em}
-.cta{background:#EFE9DC}
-.card{border-color:#ddd3bd;background:#fff}
-.eventCard{border-color:#ddd3bd}
-.budgetNote{border-color:#ddd3bd}
+/* Featured visit (CIROO, Feb 2027): lead photo, fact cards, photo row, record list.
+   Same editorial system: paper ground, gold hairline accent, no new palette. */
+.featureFigure{margin:0}
+.featureFigure img{display:block;width:100%;height:auto;border-top:3px solid #a78b55}
+.featureFigure figcaption{font-size:12.5px;color:#68747a;line-height:1.7;margin-top:10px}
+.featureCards{margin-top:26px}
+.featurePhotos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.featurePhotos img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.recordList{list-style:none;margin:0;padding:0}
+.recordList li{padding:11px 0;border-top:1px solid #e3e6e6;font-size:15px;line-height:1.75}
+.recordList li:first-child{border-top:0;padding-top:2px}
+@media(max-width:700px){.featurePhotos{grid-template-columns:1fr}}
