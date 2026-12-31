@@ -10,6 +10,7 @@ import { ProgrammeBrandChooser } from "./programme-brand-chooser";
 import { RbaServiceShowcase } from "./rba-service-showcase";
 import styles from "./simple-japanese-home.module.css";
 import { SagaWinterReport } from "./saga-winter-report";
+import { MediaHomeCard } from "./media-home-card";
 
 export async function SimpleJapaneseHome() {
 
@@ -89,6 +90,8 @@ export async function SimpleJapaneseHome() {
               <Link href="/ja/journal">育成記事を読む</Link>
             </nav>
           </section>
+
+          <MediaHomeCard/>
 
           <section className={styles.section} id="home-host">
             <h2>RBAについて</h2>

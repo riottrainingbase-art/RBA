@@ -1,0 +1,88 @@
+/* Direction A: Kachi Navy ground, ivory text, gold kicker, orange fill with
+   navy text. Mirrors the media section's own hero (ikusei-media). */
+.card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 300px);
+  gap: 28px;
+  align-items: center;
+  background: #0B1F3A;
+  color: #F7F3EB;
+  border: 1px solid #0B1F3A;
+  padding: 30px 32px;
+  margin: 22px 0 20px;
+}
+.label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .18em;
+  color: #C9A86A;
+  margin: 0 0 12px;
+}
+.title {
+  font-family: "Hiragino Mincho ProN", "Hiragino Mincho Pro", "YuMincho", "Yu Mincho", "Noto Serif CJK JP", serif;
+  font-size: clamp(26px, 3.4vw, 38px);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: .01em;
+  margin: 0 0 12px;
+}
+.romaji {
+  display: block;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .16em;
+  color: #B9BDC2;
+  margin-top: 10px;
+}
+.tagline {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.8;
+  margin: 0 0 10px;
+}
+.text {
+  font-size: 13.5px;
+  line-height: 1.9;
+  color: #D9DDE3;
+  margin: 0;
+  max-width: 640px;
+}
+.actions {
+  display: grid;
+  gap: 10px;
+}
+.primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  padding: 12px 14px;
+  background: #FF6B1A;
+  color: #0B1F3A;
+  text-decoration: none;
+  font-size: 13.5px;
+  font-weight: 800;
+  text-align: center;
+}
+.sub {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 10px 14px;
+  background: transparent;
+  color: #F7F3EB;
+  border: 1px solid #F7F3EB;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+}
+.primary:hover { background: #ff7f3a; }
+.sub:hover { background: rgba(247, 243, 235, .12); }
+.card a:focus-visible { outline: 3px solid #C9A86A; outline-offset: 3px; }
+@media (max-width: 760px) {
+  .card { grid-template-columns: 1fr; padding: 24px 20px; gap: 20px; }
+  .actions a { width: 100%; }
+}

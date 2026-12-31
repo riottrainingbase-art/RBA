@@ -2,6 +2,7 @@ import "./founder-profile.css";
 import Image from "next/image";
 import { ArrowUpRight, MessageCircle } from "lucide-react";
 import { Locale, localePath, SiteFrame } from "./site-frame";
+import { MEDIA_BRAND, MEDIA_TAGLINE } from "./ikusei-media";
 
 const copy = {
  en: {
@@ -71,6 +72,12 @@ export function FounderProfile({locale,full=false}:{locale:Locale;full?:boolean}
     <dl className="founder-governance-facts"><div><dt>名称</dt><dd>Riot Basketball Academy</dd></div><div><dt>拠点</dt><dd>宮城県仙台市</dd></div><div><dt>代表</dt><dd>西尾 優人</dd></div><div><dt>活動目的</dt><dd>育成年代の健全育成、指導者教育、地域・国際交流</dd></div><div><dt>会則</dt><dd>正式版 Ver.3.0（2026年7月7日施行）</dd></div></dl>
     <a className="founder-governance-link" href="/ja/about/governance">団体概要・現行会則・改訂草案を見る <ArrowUpRight size={17}/></a>
     <small>改訂草案は未施行です。法人格や公共施設での利用区分を保証するものではありません。</small>
+   </section>}
+  {full&&locale==="ja"&&<section className="founder-governance" aria-labelledby="founder-media-heading">
+    <p className="founder-eyebrow">MEDIA / 育成メディア</p>
+    <h2 id="founder-media-heading">育成メディア「{MEDIA_BRAND}」を運営しています。</h2>
+    <p>{MEDIA_TAGLINE}学校の部活、地域クラブ、Bユース、アカデミーまで、育成年代の現場を横断して記録する専門メディアです。RBAの広報としてではなく、運営者と編集方針を公開し、自らが主催する事業は「主催者発表」と明記して扱います。</p>
+    <a className="founder-governance-link" href="/ja/media">「{MEDIA_BRAND}」を読む <ArrowUpRight size={17}/></a>
    </section>}
   {full&&locale!=="ja"&&<section className="founder-governance" aria-labelledby="founder-governance-i18n-heading">
     <p className="founder-eyebrow">ORGANISATION / GOVERNANCE</p>
