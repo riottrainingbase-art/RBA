@@ -1,22 +1,5 @@
-import type { Metadata } from "next";
-import { DefinitiveStaticPage } from "@/components/definitive-static-page";
-
-export const metadata: Metadata = {
-  manifest: "/rba-definitive/manifest.json",
-  title: { absolute: "CONTACT RBA | Riot Basketball Academy" },
-  description: "RBA 的参加、Team Training、Organizer、International、Sponsor 等咨询窗口。",
-  alternates: { canonical: "https://riotbasketballacademy.com/zh-cn/contact", languages: { "en": "https://riotbasketballacademy.com/contact", "ja": "https://riotbasketballacademy.com/ja/contact", "zh-Hant-TW": "https://riotbasketballacademy.com/zh-tw/contact", "zh-Hans": "https://riotbasketballacademy.com/zh-cn/contact", "ko": "https://riotbasketballacademy.com/ko/contact", "x-default": "https://riotbasketballacademy.com/contact" } },
-  openGraph: {
-    title: "CONTACT RBA | Riot Basketball Academy",
-    description: "RBA 的参加、Team Training、Organizer、International、Sponsor 等咨询窗口。",
-    url: "https://riotbasketballacademy.com/zh-cn/contact",
-    siteName: "Riot Basketball Academy",
-    type: "website",
-    images: [{ url: "https://riotbasketballacademy.com/rba-definitive/assets/og-platform.png" }],
-  },
-  twitter: { card: "summary_large_image", title: "CONTACT RBA | Riot Basketball Academy", description: "RBA 的参加、Team Training、Organizer、International、Sponsor 等咨询窗口。", images: ["https://riotbasketballacademy.com/rba-definitive/assets/og-platform.png"] },
-};
-
-export default function Page() {
-  return <DefinitiveStaticPage page="contact" locale="zh-cn" />;
-}
+import type {Metadata} from "next";
+import {SiteFrame} from "@/components/site-frame";
+import {ChinaWechatContact} from "@/components/china-wechat-contact";
+export const metadata:Metadata={title:"联系RBA｜微信中文咨询",description:"通过微信JPNentry、官方邮箱或RBA表单咨询日本篮球训练营、球队赴日交流、教练教育和合作。",alternates:{canonical:"https://riotbasketballacademy.com/zh-cn/contact",languages:{ja:"https://riotbasketballacademy.com/ja/contact","zh-Hant-TW":"https://riotbasketballacademy.com/zh-tw/contact","zh-Hans":"https://riotbasketballacademy.com/zh-cn/contact",en:"https://riotbasketballacademy.com/contact"}},openGraph:{title:"RBA 微信中文咨询",description:"日本青少年篮球训练与交流｜代表Masato直接联系",url:"https://riotbasketballacademy.com/zh-cn/contact",locale:"zh_CN",siteName:"Riot Basketball Academy",images:[{url:"https://riotbasketballacademy.com/rba-definitive/assets/og-platform.png"}]}};
+export default function Page(){return <SiteFrame locale="zh-cn" languagePage="contact"><div className="mx-auto max-w-5xl px-4 py-9 sm:px-8"><h1 className="text-4xl font-black text-[#10233f]">联系RBA</h1><p className="mt-4 leading-7">欢迎成年家长、教练、球队、学校及机构负责人使用中文咨询。请先说明您的地点、年龄组、预计人数、希望日期和目标；无需直接提供未成年人身份证件。</p><ChinaWechatContact/><section><h2 className="text-2xl font-black">选择咨询事项</h2><div className="mt-4 grid gap-3 sm:grid-cols-2">{[["报名、付款与活动问题","https://form.jotform.com/262590542634055"],["海外球队赴日方案","https://form.jotform.com/263084520901047"],["地区训练营主办","/zh-cn/clinic-request"],["企业赞助与长期合作","/zh-cn/partners"]].map(([title,href])=><a key={href} className="rounded-lg border border-slate-200 p-5 font-bold underline" href={href}>{title} →</a>)}</div><p className="mt-4 text-sm leading-6">外部表单在不同地区的可访问性可能有所不同。无法打开时请使用上方微信或电子邮件。免费咨询不构成正式预订、合同或付款义务。</p></section><section className="mt-7 rounded-lg bg-slate-50 p-5"><h2 className="text-xl font-black">报名与支付安全</h2><p className="mt-3">已完成付款的参加者无需重复付款。请使用活动官方报名页面及指定的安全付款方式，不要将信用卡信息或支付密码发送给他人。</p><a href="/zh-cn/registration" className="mt-3 inline-block font-bold underline">官方报名与付款入口 →</a></section></div></SiteFrame>}
