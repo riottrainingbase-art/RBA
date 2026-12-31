@@ -89,15 +89,9 @@
 @media(max-width:980px){.flowList{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.flowList{grid-template-columns:1fr}.flowCta{width:100%;justify-content:center}}
 
-/* Featured visit (CIROO, Feb 2027): lead photo, fact cards, photo row, record list.
+/* Featured visit (CIROO, Feb 2027): heading, short intro, lead photo, one-line record.
    Same editorial system: paper ground, gold hairline accent, no new palette. */
 .featureFigure{margin:0}
 .featureFigure img{display:block;width:100%;height:auto;border-top:3px solid #a78b55}
 .featureFigure figcaption{font-size:12.5px;color:#68747a;line-height:1.7;margin-top:10px}
-.featureCards{margin-top:26px}
-.featurePhotos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
-.featurePhotos img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
-.recordList{list-style:none;margin:0;padding:0}
-.recordList li{padding:11px 0;border-top:1px solid #e3e6e6;font-size:15px;line-height:1.75}
-.recordList li:first-child{border-top:0;padding-top:2px}
-@media(max-width:700px){.featurePhotos{grid-template-columns:1fr}}
+.featureRecord{font-size:15px;line-height:1.8;margin:18px 0 0}
