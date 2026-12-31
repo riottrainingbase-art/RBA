@@ -1,0 +1,213 @@
+/* RBA public website — one brand system in every supported language.
+   Photos, official logos and status/payment semantics are retained. */
+body.rba-brand-theme{
+  --brand-orange:#ff6800;
+  --brand-orange-hover:#e75c00;
+  --brand-ink:#121110;
+  --brand-paper:#F5F2EA;
+  --brand-white:#fff;
+  --brand-muted:#57534e;
+  --brand-line:#d6d0c7;
+  --brand-tint:#fff3e8;
+  --brand-link:#9c3900;
+  --brand-radius:12px;
+  --brand-button-radius:6px;
+  --brand-display:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+  --orange:var(--brand-orange);
+  --ink:var(--brand-ink);
+  --paper:var(--brand-paper);
+  --line:var(--brand-line);
+  --muted:var(--brand-muted);
+  background:var(--brand-paper);
+  color:var(--brand-ink);
+}
+.rba-brand-theme :lang(ja){--brand-display:"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,system-ui,sans-serif}
+.rba-brand-theme :is(:lang(zh-Hans),:lang(zh-CN)){--brand-display:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif}
+.rba-brand-theme :is(:lang(zh-Hant),:lang(zh-TW)){--brand-display:"PingFang TC","Microsoft JhengHei","Noto Sans CJK TC",system-ui,sans-serif}
+.rba-brand-theme :lang(ko){--brand-display:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans CJK KR",system-ui,sans-serif}
+/* Shared SiteFrame across public language pages. */
+body.rba-brand-theme .site-shell{
+  --rba-accent:var(--brand-orange);
+  --rba-action:var(--brand-link);
+  --rba-action-hover:#7d3000;
+  --rba-black:var(--brand-ink);
+  --rba-white:var(--brand-paper);
+  --rba-line:var(--brand-line);
+  --rba-steel:var(--brand-muted);
+  background:var(--brand-paper);
+  color:var(--brand-ink);
+  font-family:var(--brand-display);
+}
+body.rba-brand-theme .site-shell .site-header{
+  background:var(--brand-paper);
+  border-bottom:2px solid var(--brand-orange);
+  color:var(--brand-ink);
+}
+body.rba-brand-theme .site-shell .site-footer{
+  background:var(--brand-ink);border-top:3px solid var(--brand-orange);color:var(--brand-paper);
+}
+body.rba-brand-theme .site-shell .site-update-strip{
+  background:var(--brand-paper);border-color:var(--brand-line);color:var(--brand-ink);
+}
+body.rba-brand-theme .site-shell .site-header .header-member,
+body.rba-brand-theme .site-shell .site-header .language-links a[aria-current="true"],
+body.rba-brand-theme .site-shell .mobile-site-menu .mobile-menu-primary,
+body.rba-brand-theme .site-shell .mobile-menu-languages a[aria-current="true"],
+body.rba-brand-theme .site-shell .button-orange,
+body.rba-brand-theme .site-shell .button-rba-primary{
+  background:var(--brand-orange);color:var(--brand-ink);border-color:var(--brand-orange);
+}
+body.rba-brand-theme .site-shell .button-dark,
+body.rba-brand-theme .site-shell .programme-link,
+body.rba-brand-theme .site-shell .header-whatsapp,
+body.rba-brand-theme .site-shell .whatsapp-dock{
+  background:var(--brand-ink);color:var(--brand-white);border-color:var(--brand-ink);
+}
+body.rba-brand-theme .site-shell .button-light,
+body.rba-brand-theme .site-shell .button-member{
+  background:var(--brand-white);color:var(--brand-ink);border-color:var(--brand-line);
+}
+body.rba-brand-theme .site-shell :is(.button,.programme-link,.header-member,.header-whatsapp){border-radius:var(--brand-button-radius)}
+body.rba-brand-theme .site-shell :is(.button-orange,.button-rba-primary,.header-member,.mobile-menu-primary):hover{
+  background:var(--brand-orange-hover);color:var(--brand-ink);border-color:var(--brand-orange-hover);
+}
+/* Editorial headings are strong, not cramped. The site's special marks remain intact. */
+.rba-brand-theme .site-shell :is(.inner-hero,.journal-cms-hero,.opportunity-hero,.international-hero,.platform-hero,.impact-hero,.closing-cta,.section-head,.statement) :is(h1,h2){
+  font-family:var(--brand-display);font-weight:850;letter-spacing:-.025em;line-height:1.22;overflow-wrap:anywhere;
+}
+.rba-brand-theme .site-shell :is(.inner-hero,.journal-cms-hero){background:var(--brand-paper);color:var(--brand-ink)}
+.rba-brand-theme .site-shell .inner-hero{min-height:0;padding-block:clamp(38px,6vw,80px)}
+.rba-brand-theme .site-shell .inner-hero h1{margin-top:16px;font-size:clamp(32px,5vw,64px)}
+.rba-brand-theme .site-shell .inner-hero>p:last-child{color:var(--brand-muted);line-height:1.8;margin-top:16px}
+.rba-brand-theme .site-shell .journal-cms-hero h1{font-size:clamp(36px,5.5vw,72px)}
+.rba-brand-theme .site-shell :is(.access-promise,.closing-cta,.homecourt-product-preview){background:var(--brand-paper)}
+.rba-brand-theme .site-shell :is(.hero-grid,.opportunity-hero,.international-hero,.torsten-feature,.asia-desk-home,.field-footprint){
+  background-color:var(--brand-ink);color:var(--brand-white);
+}
+.rba-brand-theme .site-shell :is(.hero-grid,.opportunity-hero,.international-hero,.torsten-feature,.asia-desk-home,.field-footprint) :is(.section-index,.eyebrow,.kicker){
+  color:#ffab70;
+}
+.rba-brand-theme .site-shell :is(.standards-grid,.locale-route-grid){background:var(--brand-line);border-color:var(--brand-line)}
+.rba-brand-theme .site-shell .locale-route-grid>a:hover{background:var(--brand-ink);color:var(--brand-white)}
+.rba-brand-theme .site-shell .locale-route-grid>a:hover span{color:#ffab70}
+.rba-brand-theme .site-shell .next-page,
+.rba-brand-theme .site-shell .mobile-cta-button{background:var(--brand-orange);color:var(--brand-ink)}
+/* One home hero pattern: action-led ink panel, clear native-language type,
+   original editorial photograph. Layout follows content, not translation length. */
+.rba-brand-theme .rba-brand-split-hero{
+  display:grid;grid-template-columns:minmax(0,1.17fr) minmax(0,.83fr);
+  background:var(--brand-ink);color:var(--brand-white);
+  border-radius:var(--brand-radius);overflow:hidden;isolation:isolate;
+  margin:clamp(24px,4vw,48px) 0;min-width:0;min-height:0;
+  padding:0;gap:0;align-items:stretch;
+}
+.rba-brand-theme .rba-brand-hero-copy{
+  min-width:0;display:flex;flex-direction:column;justify-content:center;
+  padding:clamp(24px,3.5vw,46px);gap:14px;
+  color:var(--brand-white);font-family:var(--brand-display);
+}
+.rba-brand-theme .rba-brand-hero-copy h1{
+  font-family:var(--brand-display);font-size:clamp(31px,4vw,56px);font-weight:850;
+  letter-spacing:-.028em;line-height:1.24;margin:0;color:var(--brand-white);
+  word-break:normal;overflow-wrap:anywhere;text-wrap:balance;
+}
+.rba-brand-theme .rba-brand-hero-copy :is(.rba-brand-hero-kicker,.eyebrow){
+  font-size:12px;font-weight:850;letter-spacing:.11em;color:#ffab70;line-height:1.55;margin:0;
+}
+.rba-brand-theme .rba-brand-hero-copy :is(.rba-brand-hero-lead,.hero-lede){
+  color:var(--brand-paper);font-size:clamp(15px,1.55vw,18px);line-height:1.8;margin:0;
+}
+.rba-brand-theme .rba-brand-hero-signature{font-size:12px;font-weight:800;color:#ffab70;letter-spacing:.09em;margin:0;line-height:1.55}
+.rba-brand-theme .rba-brand-hero-copy .rba-brand-hero-actions{
+  display:flex;flex-wrap:wrap;align-items:stretch;gap:10px;margin:6px 0 0;
+}
+.rba-brand-theme .rba-brand-hero-copy .rba-brand-hero-links{
+  display:flex;flex-wrap:wrap;gap:8px 16px;border-top:1px solid #ffffff3d;margin-top:6px;padding-top:10px;
+}
+.rba-brand-theme .rba-brand-hero-copy .rba-brand-hero-links a{
+  color:var(--brand-paper);font-size:13px;font-weight:700;line-height:1.55;min-height:40px;
+  display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:4px;
+}
+.rba-brand-theme :is(.rba-brand-primary,.rba-brand-secondary){
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:48px;box-sizing:border-box;padding:11px 17px;border-radius:var(--brand-button-radius);
+  font-size:14px;font-weight:800;line-height:1.4;text-align:center;text-decoration:none;
+  overflow-wrap:anywhere;border:1px solid transparent;
+}
+.rba-brand-theme .rba-brand-primary{background:var(--brand-orange);border-color:var(--brand-orange);color:var(--brand-ink)}
+.rba-brand-theme .rba-brand-primary:hover{background:var(--brand-orange-hover);border-color:var(--brand-orange-hover);color:var(--brand-ink)}
+.rba-brand-theme .rba-brand-secondary{background:transparent;border-color:#fff;color:#fff}
+.rba-brand-theme .rba-brand-secondary:hover{background:#ffffff18;color:#fff}
+.rba-brand-theme .rba-brand-hero-photo{
+  position:relative;min-height:320px;min-width:0;margin:0;overflow:hidden;
+  background:var(--brand-ink);height:auto;
+}
+.rba-brand-theme .rba-brand-hero-photo>img{
+  position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:center;
+}
+.rba-brand-theme .site-shell .hero-grid.rba-brand-split-hero{
+  max-width:1180px;width:calc(100% - 32px);margin-inline:auto;
+  grid-template-columns:minmax(0,1.17fr) minmax(0,.83fr);
+}
+.rba-brand-theme .site-shell .hero-grid.rba-brand-split-hero:after{content:none}
+.rba-brand-theme .site-shell .hero-grid .hero-copy.rba-brand-hero-copy{min-height:0;border:0;gap:14px}
+.rba-brand-theme .site-shell .hero-grid .hero-image.rba-brand-hero-photo{
+  clip-path:none;margin:0;filter:none;background-blend-mode:normal;
+  background:linear-gradient(90deg,#12111033,transparent 40%),url('/rba-court-hero.png') center/cover no-repeat;
+}
+.rba-brand-theme .site-shell .hero-grid .hero-actions{
+  margin:0;display:flex;flex-wrap:wrap;flex-direction:row;align-items:stretch;gap:10px;
+}
+.rba-brand-theme .site-shell .hero-grid .hero-actions .button{width:auto;max-width:100%;font-size:14px}
+.rba-brand-theme .site-shell .hero-grid .hero-actions .button-light{
+  background:var(--brand-orange);border-color:var(--brand-orange);color:var(--brand-ink);
+}
+.rba-brand-theme .site-shell .hero-grid .hero-actions .button-member{
+  background:transparent;border-color:var(--brand-white);color:var(--brand-white);
+}
+.rba-brand-theme .site-shell .hero-grid .hero-proof{
+  transform:none;margin:8px 0 0;grid-template-columns:repeat(3,minmax(0,1fr));background:#fff3;
+}
+.rba-brand-theme .site-shell .hero-grid .hero-proof div{min-width:0;padding:12px 8px;display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+.rba-brand-theme .site-shell .hero-grid .hero-proof strong{font-size:clamp(16px,2vw,24px);overflow-wrap:anywhere}
+.rba-brand-theme .site-shell .hero-grid .hero-proof span{font-size:11px;color:#e0d9d1;line-height:1.5}
+/* Retire only specific legacy decorative palettes; not all coloured utilities. */
+.rba-brand-theme .site-shell :is([class~="bg-[#122942]"],[class~="bg-[#142c47]"],[class~="bg-[#142b47]"],[class~="bg-[#0e2035]"],[class~="bg-[#10233f]"],[class~="bg-[#121110]"]){background-color:var(--brand-ink)}
+.rba-brand-theme .site-shell :is([class~="text-[#10233f]"],[class~="text-[#142c47]"]){color:var(--brand-ink)}
+.rba-brand-theme .site-shell [class~="text-[#173e66]"]{color:var(--brand-link)}
+.rba-brand-theme .site-shell [class~="text-[#ffd09c]"]{color:#ffab70}
+.rba-brand-theme .site-shell :is([class~="border-slate-200"],[class~="border-slate-300"]){border-color:var(--brand-line)}
+.rba-brand-theme .site-shell [class~="bg-slate-50"]{background-color:var(--brand-paper)}
+.rba-brand-theme .site-shell :is([class~="text-slate-600"],[class~="text-slate-700"]){color:var(--brand-muted)}
+.rba-brand-theme .site-shell [class~="bg-[#ff6800]"]{background-color:var(--brand-orange)}
+.rba-brand-theme .site-shell :is(a,button)[class~="bg-[#ff6800]"]{color:var(--brand-ink)}
+.rba-brand-theme .site-shell :is(a,button)[class~="bg-[#ff6800]"]:hover{background:var(--brand-orange-hover)}
+.rba-brand-theme .founder-profile{
+  --founder-paper:var(--brand-paper);--founder-ink:var(--brand-ink);--founder-gold:var(--brand-link);
+}
+.rba-brand-theme :is(.founder-contact,.founder-governance-link){background:var(--brand-ink);color:var(--brand-white)}
+.rba-brand-theme .founder-contact:hover{background:#34312e}
+.rba-brand-theme .site-shell :is(a,button,summary,select):focus-visible,
+.rba-brand-theme .rba-brand-split-hero :is(a,button):focus-visible{
+  outline:3px solid var(--brand-orange);outline-offset:3px;
+}
+@media(max-width:800px){
+  .rba-brand-theme .rba-brand-split-hero,
+  .rba-brand-theme .site-shell .hero-grid.rba-brand-split-hero{grid-template-columns:minmax(0,1fr)}
+  .rba-brand-theme .rba-brand-hero-photo{min-height:220px;aspect-ratio:16/10}
+  .rba-brand-theme .rba-brand-hero-copy{padding:22px;gap:12px}
+  .rba-brand-theme .rba-brand-hero-copy h1{font-size:clamp(29px,8vw,42px);line-height:1.3}
+  .rba-brand-theme .rba-brand-hero-copy .rba-brand-hero-actions{gap:8px}
+  .rba-brand-theme .rba-brand-hero-copy .rba-brand-hero-actions a{flex:1 1 140px}
+  .rba-brand-theme .site-shell .hero-grid .hero-proof{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:360px){.rba-brand-theme .rba-brand-hero-copy{padding:18px}.rba-brand-theme .rba-brand-hero-copy .rba-brand-hero-actions a{flex-basis:100%}}
+@media(prefers-reduced-motion:reduce){.rba-brand-theme .site-shell :is(a,button){transition:none}}
+
+/* Locale-specific finder: use the same touch targets and contrast as the primary actions. */
+.rba-brand-theme .hero-grid .platform-quick-finder {
+  width:100%;max-width:100%;min-width:0;border-color:#ffffff3d;border-radius:var(--brand-button-radius)
+}
+.rba-brand-theme .hero-grid .platform-quick-finder :is(button,select){min-height:44px;max-width:100%;border-radius:var(--brand-button-radius)}
+.rba-brand-theme .hero-grid .platform-quick-finder button{background:var(--brand-orange);border-color:var(--brand-orange);color:var(--brand-ink)}
+.rba-brand-theme .hero-grid .platform-quick-finder button:hover{background:var(--brand-orange-hover)}

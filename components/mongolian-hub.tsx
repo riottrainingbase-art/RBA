@@ -18,6 +18,7 @@ const languages = [
   ["한국어", "/ko/international", "ko"],
   ["简体中文", "/zh-cn/international", "zh-Hans"],
   ["Монгол", "/mn/international", "mn"],
+  ["Bahasa Melayu", "/ms/international", "ms"],
 ] as const;
 const teamForm = "https://form.jotform.com/263084520901047";
 const wa = "https://wa.me/818032483703?text=" + encodeURIComponent("Сайн байна уу, RBA-ийн Япон дахь сагсан бөмбөгийн солилцооны талаар асуух зүйл байна. Байгууллага, насны ангилал, хүссэн огноо, зорилгоо бичье:");
@@ -46,14 +47,15 @@ export function MongolianHub({ children, bare = false }: { children: React.React
       </nav>
       <main id="mn-main">
         {bare ? <div className={styles.layer}>{children}</div> : (<>
-        <section className={styles.hero}>
-          <div>
-            <p className={styles.kicker}>RBA INTERNATIONAL · Япон × Ази</p>
+        <section className={`${styles.hero} rba-brand-split-hero`}>
+          <div className="rba-brand-hero-copy">
+            <p className="rba-brand-hero-kicker">RBA INTERNATIONAL · Япон × Ази</p>
             <h1>Боломжид хил хязгаар байхгүй.</h1>
-            <p className={styles.intro}>Riot Basketball Academy (RBA) нь гадаадын багууд, сургуулиуд, сагсан бөмбөгийн академиуд болон дасгалжуулагчдад зориулан тодорхой суралцах зорилготой Япон дахь солилцоог зохион байгуулдаг. Энэ хуудсанд 2027 оны хүлээн авах хугацаа, нийтлэгдсэн төлбөр, зах зээлийн лавлагаа болон дэлгэрэнгүй нөхцөл — төлбөр, буцаан олголт, даатгал, харгалзалтын зохицуулалт — ийг монгол хэлээр бүрэн тайлбарласан бөгөөд бүгдийг таны амлалт өгөхөөс өмнө бичсэн.</p>
+            <p className="rba-brand-hero-lead">Riot Basketball Academy (RBA) нь гадаадын багууд, сургуулиуд, сагсан бөмбөгийн академиуд болон дасгалжуулагчдад зориулан тодорхой суралцах зорилготой Япон дахь солилцоог зохион байгуулдаг. Энэ хуудсанд 2027 оны хүлээн авах хугацаа, нийтлэгдсэн төлбөр, зах зээлийн лавлагаа болон дэлгэрэнгүй нөхцөл — төлбөр, буцаан олголт, даатгал, харгалзалтын зохицуулалт — ийг монгол хэлээр бүрэн тайлбарласан бөгөөд бүгдийг таны амлалт өгөхөөс өмнө бичсэн.</p>
             <a className={styles.action} href={teamForm} target="_blank" rel="noopener noreferrer">Багийн санал хүсэх (үнэгүй зөвлөгөө)<span aria-hidden="true">↗</span></a>
             <a className={styles.actionGhost} href="#mn-conditions">Эхлээд дэлгэрэнгүй нөхцөл, төлбөрийг харах ↓</a>
           </div>
+        <div className="rba-brand-hero-photo"><Image src="/rba-court-hero.png" alt="Сагсан бөмбөгийн заал" width={832} height={468} sizes="(max-width: 800px) 100vw, 45vw"/></div>
         </section>
         <div id="mn-conditions" className={styles.layer}>{children}</div>
         <aside className={styles.notice}>

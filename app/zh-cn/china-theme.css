@@ -1,69 +1,11 @@
-/* RBA China — same orange/black/white identity as the Kobe campaign.
-   Scope through the route layout, not document language (which changes on hydration). */
+/* China-only contact palette. All shared design tokens live in app/brand-system.css. */
 .rba-cn-theme {
-  display: contents;
-  --cn-orange: #ff6800;
-  --cn-orange-hover: #e75c00;
-  --cn-ink: #121110;
-  --cn-paper: #F5F2EA;
-  --cn-white: #fff;
-  --cn-muted: #57534e;
-  --cn-line: #d6d0c7;
-  --cn-tint: #fff3e8;
-  --cn-link: #9c3900;
-  --orange: var(--cn-orange);
-  --ink: var(--cn-ink);
-  --paper: var(--cn-paper);
-  --line: var(--cn-line);
-  --muted: var(--cn-muted);
+  display:contents;
+  --cn-orange:var(--brand-orange);--cn-orange-hover:var(--brand-orange-hover);
+  --cn-ink:var(--brand-ink);--cn-paper:var(--brand-paper);--cn-white:var(--brand-white);
+  --cn-muted:var(--brand-muted);--cn-line:var(--brand-line);--cn-tint:var(--brand-tint);
+  --cn-link:var(--brand-link);
 }
-.rba-cn-theme .site-shell {
-  --rba-accent:var(--cn-orange);
-  --rba-action:var(--cn-link);
-  --rba-action-hover:#7d3000;
-  --rba-line:var(--cn-line);
-  background:var(--cn-paper);
-  color:var(--cn-ink);
-}
-.rba-cn-theme .site-header {
-  background:var(--cn-white);
-  border-bottom:3px solid var(--cn-orange);
-}
-.rba-cn-theme .site-footer {background:var(--cn-ink);border-color:var(--cn-orange)}
-.rba-cn-theme .site-update-strip {background:var(--cn-paper);border-color:var(--cn-line)}
-.rba-cn-theme .site-header .header-member,
-.rba-cn-theme .site-header .language-links a[aria-current="true"],
-.rba-cn-theme .mobile-site-menu .mobile-menu-primary,
-.rba-cn-theme .mobile-menu-languages a[aria-current="true"],
-.rba-cn-theme .button-orange,
-.rba-cn-theme .button-rba-primary {
-  background:var(--cn-orange);color:var(--cn-ink);border-color:var(--cn-orange);
-}
-.rba-cn-theme .site-header .header-whatsapp,
-.rba-cn-theme .whatsapp-dock,
-.rba-cn-theme .button-dark,
-.rba-cn-theme .programme-link {
-  background:var(--cn-ink);color:var(--cn-white);border-color:var(--cn-ink);
-}
-.rba-cn-theme .site-header .header-member:hover,
-.rba-cn-theme .mobile-site-menu .mobile-menu-primary:hover,
-.rba-cn-theme .button-orange:hover,
-.rba-cn-theme .button-rba-primary:hover {
-  background:var(--cn-orange-hover);color:var(--cn-ink);border-color:var(--cn-orange-hover);
-}
-/* Explicit legacy utility colours only; keep payment/availability statuses meaningful. */
-.rba-cn-theme :is([class~="bg-[#122942]"],[class~="bg-[#142c47]"],[class~="bg-[#142b47]"],[class~="bg-[#0e2035]"],[class~="bg-[#10233f]"],[class~="bg-[#121110]"]) {
-  background-color:var(--cn-ink);
-}
-.rba-cn-theme :is([class~="text-[#10233f]"],[class~="text-[#142c47]"],[class~="text-[#102d22]"]) {color:var(--cn-ink)}
-.rba-cn-theme [class~="text-[#173e66]"] {color:var(--cn-link)}
-.rba-cn-theme [class~="text-[#ffd09c]"] {color:#ffab70}
-.rba-cn-theme :is([class~="border-slate-200"],[class~="border-slate-300"]) {border-color:var(--cn-line)}
-.rba-cn-theme [class~="bg-slate-50"] {background-color:var(--cn-paper)}
-.rba-cn-theme :is([class~="text-slate-600"],[class~="text-slate-700"]) {color:var(--cn-muted)}
-.rba-cn-theme [class~="bg-[#ff6800]"] {background-color:var(--cn-orange)}
-.rba-cn-theme :is(a,button)[class~="bg-[#ff6800]"] {color:var(--cn-ink)}
-.rba-cn-theme :is(a,button)[class~="bg-[#ff6800]"]:hover {background:var(--cn-orange-hover)}
 /* China service and WeChat CTAs: neutral secondary actions, vivid orange primary.
    QR image is not styled or recoloured. */
 .rba-cn-theme [class~="bg-[#f0faf4]"] {
@@ -75,12 +17,5 @@
 .rba-cn-theme header [class~="bg-[#047847]"] {background:transparent;color:var(--cn-white);box-shadow:inset 0 0 0 1px var(--cn-white)}
 .rba-cn-theme #wechat button[class~="bg-[#047847]"] {background:var(--cn-orange);color:var(--cn-ink)}
 .rba-cn-theme #wechat button[class~="bg-[#047847]"]:hover {background:var(--cn-orange-hover)}
-.rba-cn-theme :is(.founder-profile) {
-  --founder-paper:var(--cn-paper);--founder-ink:var(--cn-ink);--founder-gold:var(--cn-link);
-}
-.rba-cn-theme :is(.founder-contact,.founder-governance-link) {background:var(--cn-ink);color:var(--cn-white)}
-.rba-cn-theme .founder-contact:hover {background:#34312e}
-.rba-cn-theme .access-promise {background:var(--cn-paper)}
-.rba-cn-theme :is(a,button,summary,select):focus-visible {
-  outline:3px solid var(--cn-orange);outline-offset:3px;
-}
+
+.rba-cn-theme [class~="text-[#102d22]"] {color:var(--brand-ink)}
