@@ -54,3 +54,13 @@
 @media(max-width:750px){.advancedCallout{padding:21px;flex-direction:column;align-items:stretch}.advancedCallout>a{align-self:stretch;text-align:center}}
 
 .card{min-width:0;overflow-wrap:anywhere}.fee{white-space:normal}.primary,.secondary{min-height:48px}.page a:focus-visible{outline:3px solid #A64A12;outline-offset:3px}.hero a:focus-visible,.closer a:focus-visible{outline-color:#fff}
+
+/* Chinese-language presentation only. Japanese service design stays intact. */
+:global(.rba-cn-theme) .hero .kicker{color:var(--cn-orange)}
+:global(.rba-cn-theme) .heroActions a:first-child,:global(.rba-cn-theme) .primary,:global(.rba-cn-theme) .closer a{background:var(--cn-orange);border-color:var(--cn-orange);color:var(--cn-ink)}
+:global(.rba-cn-theme) .heroActions a:first-child:hover,:global(.rba-cn-theme) .primary:hover,:global(.rba-cn-theme) .closer a:hover{background:var(--cn-orange-hover)}
+:global(.rba-cn-theme) .secondary{background:var(--cn-white);border-color:var(--cn-line);color:var(--cn-ink)}
+:global(.rba-cn-theme) .card,:global(.rba-cn-theme) .steps>div{border-color:var(--cn-line)}
+:global(.rba-cn-theme) .flow{background:var(--cn-paper)}
+:global(.rba-cn-theme) .fee{background:var(--cn-tint);color:var(--cn-ink)}
+:global(.rba-cn-theme) .cardMeta,:global(.rba-cn-theme) .steps b,:global(.rba-cn-theme) .section .kicker{color:var(--cn-link)}
