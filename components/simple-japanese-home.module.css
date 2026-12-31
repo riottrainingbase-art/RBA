@@ -553,78 +553,66 @@
 }
 @media(max-width:340px){.page .hero .actions{grid-template-columns:minmax(0,1fr)}}
 
-/* First-class brand alignment (RC 2026-12-30): the JA home returns to the
-   house system — ink #121110 / ivory #F5F2EA / gold hairline / orange CTA only,
-   serif display type, real-photo hero, no shadows or radius on editorial blocks. */
-.page{background:#F5F2EA;color:#121110}
-.hero{padding:0 0 clamp(38px,5vw,64px);border-bottom:1px solid #B39A62}
-.heroPhoto{position:relative;margin:0 calc(50% - 50vw) 34px;width:100vw;height:clamp(430px,64vh,660px);overflow:hidden;background:#121110}
-.heroPhoto img{width:100%;height:100%;object-fit:cover;object-position:center 36%;display:block}
-.heroOverlay{position:absolute;left:0;right:0;bottom:0;margin:0;padding:clamp(28px,5vw,56px) max(28px,calc(50vw - 590px));background:linear-gradient(to top,rgba(18,17,16,.86) 0%,rgba(18,17,16,.45) 55%,rgba(18,17,16,0) 100%);color:#F5F2EA}
-.heroOverlay .label{color:#d8c9b0;margin:0 0 14px}
-.heroOverlay h1{font-family:"Hiragino Mincho ProN","Hiragino Mincho Pro","YuMincho","Yu Mincho","Songti TC","Songti SC","SimSun",Georgia,"Times New Roman",serif;font-size:clamp(38px,5.6vw,74px);font-weight:600;line-height:1.32;letter-spacing:.06em;margin:0;color:#F5F2EA}
-.heroOverlay .manifesto{margin:18px 0 0;font-size:clamp(11px,1.3vw,14px);font-weight:700;letter-spacing:.42em;color:#B39A62}
-.brandCategory{font-size:12px;letter-spacing:.28em;color:#8a6d3b;font-weight:700;margin:0 0 6px}
-.hero .actions{margin-top:26px}
-.primary{background:#E76D30;border-color:#E76D30;color:#fff}
-.primary:hover{background:#c85a24;border-color:#c85a24}
-.secondary{background:transparent;border-color:#121110;color:#121110}
-.secondary:hover{background:#EFE9DC}
-.heroLinks{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:22px;padding-top:20px;border-top:1px solid #ddd3bd}
-.heroLinks a{font-size:13px;font-weight:700;color:#F5F2EA;text-decoration:none;border-bottom:1px solid #B39A62;padding-bottom:3px;min-height:28px}
-.heroLinks a:hover{color:#d8c391}
-.heading h2,.regional h2,.section h2,.ageHub h2,.schoolSpotlight h2{font-family:"Hiragino Mincho ProN","Hiragino Mincho Pro","YuMincho","Yu Mincho","Songti TC","Songti SC","SimSun",Georgia,"Times New Roman",serif;font-weight:600;letter-spacing:.04em;color:#121110}
-.label{color:#8a6d3b}
-.programmes article,.purposeGrid article{border-color:#ddd3bd;box-shadow:none}
-.programmes article>a{background:#121110}
-.programmes article>a:hover{background:#E76D30}
-.regional{background:#EFE9DC;border-color:#ddd3bd}
-.regionalActions a{background:#121110}
-.regionalActions a:hover{background:#E76D30}
-.ageCard{background:#121110;border-color:#121110}
-.ageCard:nth-child(2){background:#2b2721;border-color:#2b2721}
-.ageCard:nth-child(3){background:#EFE9DC;color:#121110;border-color:#ddd3bd}
-.ageCard:hover{background:#E76D30}
-.ageCard:nth-child(3):hover{background:#e5dcc6}
-.schoolSpotlight{border-color:#ddd3bd;border-left:5px solid #B39A62;background:#fff;color:#121110}
-.schoolSpotlight p:not(.label){color:#4c463c}
-.schoolFacts span{color:#8a6d3b}
-.schoolSpotlightActions a{background:#121110}
-.schoolSpotlightActions a+a{background:#fff;color:#121110;border-color:#B39A62}
-.schoolSpotlightActions a:focus-visible{outline-color:#E76D30}
-.support{background:#121110;border-radius:0}
-.support .primary{background:#E76D30;color:#fff;border-color:#E76D30}
-.support .primary:hover{background:#c85a24}
-.parentCommunity{background:#121110;border-radius:0}
-.parentCommunityBody>a{background:#E76D30;color:#fff}
-.parentCommunityBody>a:hover{background:#c85a24}
-.nextStepLinks a span:first-child{color:#8a6d3b}
-.nextStepLinks a:hover{border-color:#B39A62;background:#F5F2EA}
-.page a:focus-visible{outline-color:#E76D30}
-@media(max-width:650px){
- .heroPhoto{height:clamp(380px,58vh,520px);margin-bottom:26px}
- .heroOverlay h1{font-size:clamp(30px,9vw,44px)}
- .hero .actions{display:flex;flex-wrap:wrap}
+/* Direction A unification 2026-12-31 — one worldview across all pages:
+   navy #0B1F3A / ivory #F7F3EB / riot orange #FF6B1A (navy text) /
+   gold #C9A86A hairline only. Serif display type, generous whitespace. */
+.page{
+  --editorial-ink:#0B1F3A;
+  --editorial-muted:#5A6472;
+  --editorial-line:#DDD5C2;
+  --editorial-paper:#F7F3EB;
+  background:#F7F3EB;
+  color:#0B1F3A;
 }
-
-/* Final finish (RC 2026-12-30 round 3): photo flush to the top of the hero
-   panel, taller hero, larger display type, stronger section rhythm. */
-.page .hero{padding-top:0}
-.heroPhoto{height:clamp(470px,68vh,700px)}
-.heroOverlay h1{font-size:clamp(42px,6vw,84px)}
-.page .section>h2,.page .section .heading h2{font-size:clamp(30px,3.6vw,52px)}
-@media(max-width:650px){
- .heroPhoto{height:clamp(400px,60vh,540px)}
- .heroOverlay h1{font-size:clamp(32px,9.4vw,46px)}
+.page .hero{
+  background-color:#0B1F3A;
+  border-color:#0B1F3A;
+  color:#F7F3EB;
 }
-:global(.rba-brand-theme) .page{background:var(--brand-paper);color:var(--brand-ink)}
-:global(.rba-brand-theme) .page :is(.heading h2,.regional h2,.section h2,.ageHub h2,.schoolSpotlight h2){font-family:var(--brand-display);font-weight:850;letter-spacing:-.02em;line-height:1.28}
-:global(.rba-brand-theme) .page .primary,:global(.rba-brand-theme) .support .primary,:global(.rba-brand-theme) .parentCommunityBody>a{background:var(--brand-orange);border-color:var(--brand-orange);color:var(--brand-ink)}
-:global(.rba-brand-theme) .page .primary:hover,:global(.rba-brand-theme) .support .primary:hover,:global(.rba-brand-theme) .parentCommunityBody>a:hover{background:var(--brand-orange-hover);color:var(--brand-ink)}
-:global(.rba-brand-theme) .programmes article,:global(.rba-brand-theme) .purposeGrid article,:global(.rba-brand-theme) .schoolSpotlight{border-color:var(--brand-line);border-radius:var(--brand-radius)}
-:global(.rba-brand-theme) .schoolSpotlight{border-left-color:var(--brand-orange)}
-:global(.rba-brand-theme) .regional{background:var(--brand-tint);border-color:var(--brand-line);border-radius:var(--brand-radius)}
-:global(.rba-brand-theme) .programmes article>a,:global(.rba-brand-theme) .regionalActions a,:global(.rba-brand-theme) .schoolSpotlightActions a{border-radius:var(--brand-button-radius)}
-:global(.rba-brand-theme) .programmes article>a:hover,:global(.rba-brand-theme) .regionalActions a:hover{background:var(--brand-orange);color:var(--brand-ink)}
-:global(.rba-brand-theme) .ageCard:hover{background:var(--brand-orange);color:var(--brand-ink)}
-:global(.rba-brand-theme) .page a:focus-visible{outline-color:var(--brand-orange)}
+.page .hero h1,
+.page .heading h2,
+.page .journeyCard strong,
+.page .programmes h3,
+.page .ageHub h2,
+.page .pathCard h3,
+.page .hostCallout h2,
+.page .nextStepIntro h2,
+.page .schoolSpotlight h2,
+.page .regional h2{
+  font-family:"Hiragino Mincho ProN","Hiragino Mincho Pro","YuMincho","Yu Mincho","Noto Serif CJK JP",serif;
+  letter-spacing:.01em;
+}
+.page .hero .manifesto{color:#C9A86A}
+.page .hero .actions .primary{
+  background:#FF6B1A;border-color:#FF6B1A;color:#0B1F3A !important;
+}
+.page .hero .actions .primary:hover{
+  background:#F7F3EB;border-color:#F7F3EB;color:#0B1F3A !important;
+}
+.page .section{padding:clamp(72px,9vw,120px) 0}
+.page .heading{margin-bottom:clamp(32px,4vw,52px)}
+.page .journeyCard{padding:clamp(32px,3.6vw,48px)}
+.page .programmes article{padding:clamp(30px,3.2vw,42px)}
+.page .pathCard{padding:clamp(30px,3.2vw,42px)}
+.page .nextStep{padding:clamp(56px,6vw,84px) 0}
+.page .ageHub{padding:clamp(72px,9vw,120px) 0}
+.page .ageCard{background:#0B1F3A;border:0}
+.page .ageCard:nth-child(2){background:#16324F}
+.page .ageCard:nth-child(3){background:#EFE9DC;color:#0B1F3A}
+.page .ageCard:hover{background:#16324F}
+.page .ageCard:nth-child(3):hover{background:#E7DFCE}
+.page .hostCallout{background:#0B1F3A}
+.page .support{background:#0B1F3A}
+.page .schoolSpotlight{background:#EFE9DC;border-left-color:#0B1F3A;color:#0B1F3A}
+.page .schoolSpotlightActions a{background:#0B1F3A}
+.page .schoolSpotlightActions a + a{background:transparent;color:#0B1F3A;border-color:#0B1F3A}
+.page .aboutLinks>a::after{color:#B34F00}
+.page .aboutLinks>a:hover{border-color:#C9A86A}
+.primary{background:#0B1F3A;border-color:#0B1F3A}
+.secondary{border-color:#0B1F3A;color:#0B1F3A}
+.programmes article>a{background:#0B1F3A;border-color:#0B1F3A}
+.regionalActions a{background:#0B1F3A}
+@media(max-width:700px){
+  .page .section{padding:56px 0}
+  .page .ageHub{padding:56px 0}
+}
