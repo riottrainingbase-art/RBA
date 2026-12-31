@@ -33,6 +33,7 @@ export const japanLocationProfiles:Record<string,JapanLocationProfile>={
   yuzawa:{region:"tohoku",prefecture:["Akita","秋田県","秋田縣","아키타현","秋田县"],municipality:["Yuzawa","湯沢市","湯澤市","유자와시","汤泽市"],coordinateLevel:"city"},
   sendai:{region:"tohoku",prefecture:["Miyagi","宮城県","宮城縣","미야기현","宫城县"],municipality:["Sendai","仙台市","仙台市","센다이시","仙台市"],coordinateLevel:"city"},
   shizugawa:{region:"tohoku",prefecture:["Miyagi","宮城県","宮城縣","미야기현","宫城县"],municipality:["Shizugawa / Minamisanriku","南三陸町・志津川","南三陸町・志津川","미나미산리쿠・시즈가와","南三陆町·志津川"],coordinateLevel:"area"},
+  miyako:{region:"tohoku",prefecture:["Iwate","岩手県","岩手縣","이와테현","岩手县"],municipality:["Miyako","宮古市","宮古市","미야코시","宫古市"],coordinateLevel:"city"},
   "yamagata-planned":{region:"tohoku",prefecture:["Yamagata","山形県","山形縣","야마가타현","山形县"],municipality:["Yamagata","山形市周辺","山形市周邊","야마가타시 일대","山形市周边"],coordinateLevel:"area"},
   niigata:{region:"koshinetsu-hokuriku",prefecture:["Niigata","新潟県","新潟縣","니가타현","新潟县"],coordinateLevel:"prefecture"},
   ibaraki:{region:"kanto",prefecture:["Ibaraki","茨城県","茨城縣","이바라키현","茨城县"],coordinateLevel:"prefecture"},
@@ -47,9 +48,10 @@ export const japanLocationProfiles:Record<string,JapanLocationProfile>={
   ise:{region:"tokai",prefecture:["Mie","三重県","三重縣","미에현","三重县"],municipality:["Ise","伊勢市","伊勢市","이세시","伊势市"],coordinateLevel:"city"},
   osaka:{region:"kansai",prefecture:["Osaka","大阪府","大阪府","오사카부","大阪府"],municipality:["Osaka","大阪市周辺","大阪市周邊","오사카시 일대","大阪市周边"],coordinateLevel:"area"},
   kobe:{region:"kansai",prefecture:["Hyogo","兵庫県","兵庫縣","효고현","兵库县"],municipality:["Kobe","神戸市","神戶市","고베시","神户市"],coordinateLevel:"city"},
-  "tatsuno-planned":{region:"kansai",prefecture:["Hyogo","兵庫県","兵庫縣","효고현","兵库县"],municipality:["Tatsuno","たつの市","龍野市","다쓰노시","龙野市"],coordinateLevel:"city"},
+  tatsuno:{region:"kansai",prefecture:["Hyogo","兵庫県","兵庫縣","효고현","兵库县"],municipality:["Tatsuno","たつの市","龍野市","다쓰노시","龙野市"],coordinateLevel:"city"},
   saga:{region:"kyushu",prefecture:["Saga","佐賀県","佐賀縣","사가현","佐贺县"],municipality:["Saga","佐賀市周辺","佐賀市周邊","사가시 일대","佐贺市周边"],coordinateLevel:"area",page:{ja:"/ja/saga"}},
   okawa:{region:"kyushu",prefecture:["Fukuoka","福岡県","福岡縣","후쿠오카현","福冈县"],municipality:["Okawa","大川市","大川市","오카와시","大川市"],coordinateLevel:"city",page:{ja:"/ja/fukuoka"}},
+  kagoshima:{region:"kyushu",prefecture:["Kagoshima","鹿児島県","鹿兒島縣","가고시마현","鹿儿岛县"],municipality:["Kagoshima","鹿児島市","鹿兒島市","가고시마시","鹿儿岛市"],coordinateLevel:"city"},
   okinawa:{region:"okinawa",prefecture:["Okinawa","沖縄県","沖繩縣","오키나와현","冲绳县"],municipality:["Okinawa City","沖縄市","沖繩市","오키나와시","冲绳市"],coordinateLevel:"city"},
   tomigusuku:{region:"okinawa",prefecture:["Okinawa","沖縄県","沖繩縣","오키나와현","冲绳县"],municipality:["Tomigusuku","豊見城市","豐見城市","도미구스쿠시","丰见城市"],coordinateLevel:"city"},
   itoman:{region:"okinawa",prefecture:["Okinawa","沖縄県","沖繩縣","오키나와현","冲绳县"],municipality:["Itoman","糸満市","糸滿市","이토만시","糸满市"],coordinateLevel:"city"},
@@ -68,6 +70,7 @@ export const japanPoints:MapPoint[]=[
  record("yuzawa",140.49,39.16,["Yuzawa · Akita","秋田・湯沢","秋田・湯澤","아키타・유자와","秋田·汤泽"],["clinic"],["RBA Basketball Clinic.","湯沢でRBAクリニックを開催。","湯澤RBA訓練營。","유자와 RBA 클리닉.","汤泽RBA训练营。"]),
  record("sendai",140.87,38.27,["Sendai · Miyagi","宮城・仙台","宮城・仙台","미야기・센다이","宫城·仙台"],["clinic","camp","school"],["RBA base; clinics, camps and U12 school.","RBAの拠点。クリニック、キャンプ、U12スクールを実施。","RBA基地；訓練營、培育營與U12課程。","RBA 거점; 클리닉, 캠프, U12 스쿨.","RBA基地；训练营、培育营与U12课程。"]),
  record("shizugawa",141.44,38.68,["Shizugawa · Miyagi","宮城・志津川","宮城・志津川","미야기・시즈가와","宫城·志津川"],["camp"],["SHIZUGAWA DEVELOPMENT CAMP 2026.","SHIZUGAWA DEVELOPMENT CAMP 2026。","SHIZUGAWA DEVELOPMENT CAMP 2026。","SHIZUGAWA DEVELOPMENT CAMP 2026.","SHIZUGAWA DEVELOPMENT CAMP 2026。"]),
+ record("miyako",141.95,39.64,["Miyako · Iwate","岩手・宮古","岩手・宮古","이와테・미야코","岩手·宫古"],["clinic"],["Miyako 1DAY CLINIC held on 31 October 2026.","2026年10月31日に宮古 1DAY CLINICを開催。","2026年10月31日舉辦宮古一日訓練營。","2026년 10월 31일 미야코 1DAY CLINIC 개최.","2026年10月31日举办宫古一日训练营。"]),
  record("niigata",139.02,37.90,["Niigata","新潟","新潟","니가타","新潟"],["clinic"],["RBA Niigata Clinic.","新潟でRBAクリニックを開催。","新潟RBA訓練營。","니가타 RBA 클리닉.","新潟RBA训练营。"]),
  record("ibaraki",140.45,36.34,["Ibaraki","茨城","茨城","이바라키","茨城"],["clinic","3x3"],["BACKBONE pre-event and clinic.","BACKBONEプレイベント、クリニックを開催。","BACKBONE預備活動與訓練營。","BACKBONE 프리 이벤트 및 클리닉.","BACKBONE预备活动与训练营。"]),
  record("tochigi",139.88,36.57,["Tochigi","栃木","栃木","도치기","栃木"],["clinic"],["RBA skill-up clinic.","スキルアップクリニックを開催。","RBA技能提升訓練營。","RBA 스킬업 클리닉.","RBA技能提升训练营。"]),
@@ -81,8 +84,10 @@ export const japanPoints:MapPoint[]=[
  record("ise",136.73,34.49,["Ise · Mie","三重・伊勢","三重・伊勢","미에・이세","三重·伊势"],["clinic","3x3"],["BACKBONE 3x3 × RBA Ise Clinic.","BACKBONE 3x3とRBA伊勢クリニックを開催。","BACKBONE 3x3 × RBA伊勢訓練營。","BACKBONE 3x3 × RBA 이세 클리닉.","BACKBONE 3x3 × RBA伊势训练营。"]),
  record("osaka",135.50,34.69,["Osaka","大阪","大阪","오사카","大阪"],["clinic"],["RBA Osaka Clinic.","大阪でRBAクリニックを開催。","大阪RBA訓練營。","오사카 RBA 클리닉.","大阪RBA训练营。"]),
  record("kobe",135.20,34.69,["Kobe · Hyogo","兵庫・神戸","兵庫・神戶","효고・고베","兵库·神户"],["clinic","3x3"],["U15 clinic and BACKBONE Kobe.","U15クリニック、BACKBONE神戸を開催。","U15訓練營與BACKBONE神戶。","U15 클리닉 및 BACKBONE 고베.","U15训练营与BACKBONE神户。"]),
+ record("tatsuno",134.55,34.86,["Tatsuno · Hyogo","兵庫・たつの","兵庫・龍野","효고・다쓰노","兵库·龙野"],["camp"],["Tatsuno Development Camp held in November 2026.","2026年11月にたつの育成キャンプを開催。","2026年11月舉辦龍野培育營。","2026년 11월 다쓰노 육성 캠프를 개최.","2026年11月举办龙野培育营。"]),
  record("saga",130.30,33.25,["Saga","佐賀","佐賀","사가","佐贺"],["clinic","camp"],["2DAYS CAMP and clinics.","2DAYS CAMP、クリニックを継続開催。","兩日培育營與訓練營。","2DAYS CAMP 및 클리닉.","两日培育营与训练营。"]),
  record("okawa",130.38,33.21,["Okawa · Fukuoka","福岡・大川","福岡・大川","후쿠오카・오카와","福冈·大川"],["camp"],["Saga × Okawa 2DAYS DEVELOPMENT CAMP.","佐賀 × 大川 2DAYS DEVELOPMENT CAMPを開催。","佐賀・大川兩日培育營。","사가・오카와 2DAYS DEVELOPMENT CAMP.","佐贺·大川两日培育营。"]),
+ record("kagoshima",130.56,31.59,["Kagoshima","鹿児島","鹿兒島","가고시마","鹿儿岛"],["clinic"],["BASTET × RBA clinic held on 29 November 2026.","2026年11月29日にBASTET × RBAクリニックを開催。","2026年11月29日舉辦BASTET × RBA訓練營。","2026년 11월 29일 BASTET × RBA 클리닉 개최.","2026年11月29日举办BASTET × RBA训练营。"]),
  record("okinawa",127.81,26.33,["Okinawa City","沖縄市","沖繩市","오키나와시","冲绳市"],["clinic"],["RBA Basketball Clinic.","沖縄市でRBAクリニックを開催。","沖繩市RBA訓練營。","오키나와시 RBA 클리닉.","冲绳市RBA训练营。"]),
  record("tomigusuku",127.67,26.16,["Tomigusuku · Okinawa","沖縄・豊見城","沖繩・豐見城","오키나와・도미구스쿠","冲绳·丰见城"],["clinic"],["RBA Tomigusuku Clinic.","豊見城でRBAクリニックを開催。","沖繩豐見城訓練營。","도미구스쿠 RBA 클리닉.","冲绳丰见城训练营。"]),
  record("itoman",127.67,26.12,["Itoman · Okinawa","沖縄・糸満","沖繩・糸滿","오키나와・이토만","冲绳·糸满"],["3x3"],["BACKBONE 3x3 Chapter Round 1.","BACKBONE 3x3 CHAPTER Round1を開催。","BACKBONE 3x3 CHAPTER Round1。","BACKBONE 3x3 CHAPTER Round1.","BACKBONE 3x3 CHAPTER Round1。"]),
@@ -90,8 +95,7 @@ export const japanPoints:MapPoint[]=[
  record("nanjo",127.77,26.16,["Nanjo · Okinawa","沖縄・南城","沖繩・南城","오키나와・난조","冲绳·南城"],["camp"],["On-ball defence specialised camp.","オンボールディフェンス特化キャンプを開催。","持球防守專項培育營。","온볼 디펜스 특화 캠프.","持球防守专项培育营。"]),
 ];
 export const plannedJapanPoints:MapPoint[]=[
- {id:"yamagata-planned",lon:140.34,lat:38.25,name:["Yamagata · planned","山形・開催予定","山形・預定活動","야마가타・개최 예정","山形·预定活动"],status:"planned",activities:["clinic"],detail:["1Day Clinic planned for 24 October 2026; not included in the 25-location record.","2026年10月24日に1Day Clinicを予定。活動実績25地点には含めていません。","預定2026年10月24日一日訓練營；不計入25個活動地點。","2026년 10월 24일 1Day Clinic 예정. 25개 활동 실적에는 미포함.","预定2026年10月24日一日训练营；不计入25个活动地点。"]},
- {id:"tatsuno-planned",lon:134.55,lat:34.86,name:["Tatsuno · Hyogo · planned","兵庫・たつの・開催予定","兵庫・龍野・預定活動","효고・다쓰노・개최 예정","兵库·龙野·预定活动"],status:"planned",activities:["camp"],detail:["Development Camp planned for 20–23 November 2026; not included in the 25-location record.","2026年11月20〜23日にDevelopment Campを予定。活動実績25地点には含めていません。","預定2026年11月20日至23日舉辦培育營；不計入25個活動地點。","2026년 11월 20~23일 Development Camp 예정. 25개 활동 실적에는 미포함.","预定2026年11月20日至23日举办培育营；不计入25个活动地点。"]}
+ {id:"yamagata-planned",lon:140.34,lat:38.25,name:["Yamagata · planned","山形・開催予定","山形・預定活動","야마가타・개최 예정","山形·预定活动"],status:"planned",activities:["clinic"],detail:["1Day Clinic planned for 24 October 2026; not included in the 25-location record.","2026年10月24日に1Day Clinicを予定。活動実績25地点には含めていません。","預定2026年10月24日一日訓練營；不計入25個活動地點。","2026년 10월 24일 1Day Clinic 예정. 25개 활동 실적에는 미포함.","预定2026年10月24日一日训练营；不计入25个活动地点。"]}
 ];
 export const worldPoints:MapPoint[]=[
  {id:"taiwan",lon:121.56,lat:25.08,name:["Taipei · Taiwan","台湾・台北","台灣・台北","대만・타이베이","台湾·台北"],status:"partner",detail:["SPARTANS · verified youth basketball collaboration.","SPARTANSと育成年代で連携しています。","SPARTANS；已確認的青少年籃球合作。","SPARTANS. 확인된 유소년 농구 협력.","SPARTANS；已确认的青少年篮球合作。"]},
