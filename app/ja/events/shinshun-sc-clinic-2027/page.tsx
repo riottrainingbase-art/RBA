@@ -1,4 +1,5 @@
 import { registrationRequestTime } from "@/lib/rba-registration-directory";
+import { shinshunSlots as slots } from "@/lib/clinic-shared-slots";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { SiteFrame } from "@/components/site-frame";
@@ -23,26 +24,8 @@ export const metadata: Metadata = {
   },
 };
 
-const slots = [
-  {
-    label: "第1部 U12",
-    time: "10:00〜12:30（150分）",
-    grades: "小学4〜6年生（男女）",
-    focus: "着地と減速の基礎、軽いフリーウエイトでの型づくり。フォームの基準を満たすまで負荷は上げません。",
-    price: "3,850",
-    href: "https://buy.stripe.com/3cI3cx1TVaDGcr38cn7EQ40",
-    close: "2027-01-03T10:00:00+09:00",
-  },
-  {
-    label: "第2部 U15",
-    time: "14:00〜16:30（150分）",
-    grades: "中学1〜3年生（男女）",
-    focus: "フリーウエイトの型とフォームゲートの進行。1/3は、ゲートを通過した選手から負荷と片脚の課題へ進みます。",
-    price: "3,850",
-    href: "https://buy.stripe.com/3cI5kFeGHfY0cr33W77EQ41",
-    close: "2027-01-03T14:00:00+09:00",
-  },
-] as const;
+// Shared payment plans; fees, eligibility and cutoff are synchronized across locales.
+
 
 const pillars = [
   ["着地と減速を身につける", "止まる技術が、速さの土台になる"],

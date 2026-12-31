@@ -1,4 +1,5 @@
 import { registrationRequestTime } from "@/lib/rba-registration-directory";
+import { miyakoSlots as slots } from "@/lib/clinic-shared-slots";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { SiteFrame } from "@/components/site-frame";
@@ -10,48 +11,8 @@ export const metadata: Metadata = {
   description: "2027年1月23日、田老公民館で小5〜中3がスペーシングと状況判断を学び、年代別3対3で実践。各部25名、単発3,850円、全通し11,550円（税込）。",
   alternates: { canonical: "https://riotbasketballacademy.com/ja/events/miyako-clinic-2027" }
 };
-const slots = [
-  {
-    "label": "全通し",
-    "price": "11,550",
-    "capacity": 20,
-    "time": "10:00〜17:00",
-    "grades": "小学5年生〜中学3年生",
-    "start": "2027-01-23T10:00:00+09:00",
-    "focus": "スペーシング、ドライブとパスの判断、年代別3対3までを一日で体験。第1・2部は学年をまたいで練習します。昼食をご用意ください。",
-    "href": "https://book.stripe.com/3cIfZj8ij9zC0IleAL7EQ3p"
-  },
-  {
-    "time": "10:00〜12:00",
-    "grades": "小学5・6年生",
-    "focus": "スペーシング｜味方のドライブを妨げず、パスを受けられる場所へ動こう。",
-    "href": "https://book.stripe.com/4gM3cx0PReTWbmZ64f7EQ3o",
-    "start": "2027-01-23T10:00:00+09:00",
-    "label": "第1部",
-    "price": "3,850",
-    "capacity": 5
-  },
-  {
-    "time": "12:30〜14:30",
-    "grades": "中学1〜3年生",
-    "focus": "ドライブとパス｜ゴールへの道が空けば攻める。守備が寄ったら、誰が空いたかを見つけよう。",
-    "href": "https://book.stripe.com/9B66oJeGHcLO8aN9gr7EQ3q",
-    "start": "2027-01-23T12:30:00+09:00",
-    "label": "第2部",
-    "price": "3,850",
-    "capacity": 5
-  },
-  {
-    "time": "15:00〜17:00",
-    "grades": "小学5年生〜中学3年生",
-    "focus": "年代別3対3｜パスを出した後、どこへ動けばもう一度チャンスをつくれるか、ゲームで試そう。",
-    "href": "https://book.stripe.com/4gM7sN7ef13676J2S37EQ3r",
-    "start": "2027-01-23T15:00:00+09:00",
-    "label": "第3部",
-    "price": "3,850",
-    "capacity": 5
-  }
-] as const;
+// Shared payment plans; fees, eligibility and cutoff are synchronized across locales.
+
 export default function Page(){
   const now = registrationRequestTime();
   const open = slots.some(s => now < Date.parse(s.start));

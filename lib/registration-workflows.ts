@@ -2,6 +2,7 @@
 export type WorkflowMode="existing_integrated"|"existing_plan"|"individual"|"review"|"interest"|"membership"|"support"|"shop"|"external";
 export const workflows={
  "kobe-newyear-20270105":"existing_integrated",
+ "sendai-clinic-20270104":"existing_integrated",
  "miyako-jan23":"existing_integrated","shinshun-sc-2027":"existing_integrated",
  "sendai-2days-2027":"interest",
  taipei:"external",nago:"existing_integrated",saga:"individual",okinawa:"existing_plan",
