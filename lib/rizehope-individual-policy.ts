@@ -14,3 +14,9 @@ export function priceGate(p:Player){
 export function validOpen(s:Stripe.Checkout.Session,p:Player){
  return s.livemode&&s.mode==="payment"&&s.status==="open"&&s.payment_status==="unpaid"&&s.currency==="jpy"&&s.amount_total===DEPOSIT&&s.client_reference_id===p.id&&s.customer_email?.toLowerCase()===p.guardian_email.toLowerCase()&&s.metadata?.event===EVENT&&s.metadata.plan===PLAN&&s.metadata.stage==="deposit"&&s.metadata.registration_ref===p.id&&s.metadata.ledger_version===p.terms_version&&!s.payment_link&&!!s.url&&s.url.startsWith("https://checkout.stripe.com/");
 }
+
+// Explicit invalid dedicated credentials fail closed rather than falling back silently.
+export function selectRizehopeLiveKey(dedicated:string|undefined,legacy:string|undefined){
+ const key=dedicated??legacy;
+ return key&&/^(?:rk|sk)_live_\S+$/.test(key)?key:null;
+}
