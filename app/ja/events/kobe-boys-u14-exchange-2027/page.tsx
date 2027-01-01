@@ -8,15 +8,15 @@ const overseas = "https://form.jotform.com/263187713938065?utm_source=rba_site&u
 
 export const metadata: Metadata = {
   title: "神戸国際男子U14交流 2027｜スケジュール公開・1/5クリニック申込受付中｜RBA",
-  description: "2027年1月5日（火）神戸市立中央体育館で新春クリニック（14:30〜17:00、U12・U15、一般参加費3,850円・申込受付中）。1月6日（水）〜8日（金）はRBA UNITEDが報徳学園を中心に、オーストラリア・フィリピン・グアムの育成チームと交流します。日程の詳細を公開しました。",
+  description: "2027年1月5日（火）神戸市内の会場で新春クリニック（14:30〜17:00、U12・U15、一般参加費3,850円・申込受付中）。1月6日（水）〜8日（金）はRBA UNITEDが報徳学園を中心に、オーストラリア・フィリピン・グアムの育成チームと交流します。日程の詳細を公開しました。",
   alternates: { canonical: "/ja/events/kobe-boys-u14-exchange-2027", languages: { "ja-JP": "/ja/events/kobe-boys-u14-exchange-2027", "en": "/events/kobe-boys-u14-exchange-2027" } },
-  openGraph: { title: "神戸で、世界と同じコートへ。男子U14 国際交流 2027｜RBA", description: "1/5 神戸新春クリニック（神戸市立中央体育館）｜1/6〜8 RBA UNITED国際交流（報徳学園ほか）。スケジュール公開中。", url: "/ja/events/kobe-boys-u14-exchange-2027", images: ["/rba-logo-original.jpg"] },
+  openGraph: { title: "神戸で、世界と同じコートへ。男子U14 国際交流 2027｜RBA", description: "1/5 神戸新春クリニック（神戸市内の会場）｜1/6〜8 RBA UNITED国際交流（報徳学園ほか）。スケジュール公開中。", url: "/ja/events/kobe-boys-u14-exchange-2027", images: ["/rba-logo-original.jpg"] },
 };
 
 const clinicHref = "https://buy.stripe.com/14A6oJ1TVh242QtdwH7ER0Z";
 
 const schedule = [
-  ["JAN 05 / TUE", "神戸新春クリニック／海外チーム来日", "14:30〜17:00、神戸市立中央体育館で育成クリニックを開催します（U12・U15、一般参加費3,850円・申込受付中）。テーマは「技術を、試合につなげる」。海外チームは関西空港に到着し、移動・休息を優先します。同日の交流試合は実施しません。"],
+  ["JAN 05 / TUE", "神戸新春クリニック／海外チーム来日", "14:30〜17:00、神戸市内の会場で育成クリニックを開催します（U12・U15、一般参加費3,850円・申込受付中）。会場は申込完了後にご案内します。テーマは「技術を、試合につなげる」。海外チームは関西空港に到着し、移動・休息を優先します。同日の交流試合は実施しません。"],
   ["JAN 06 / WED", "合同練習・交流／夜は報徳学園で交流試合", "午後は神戸市内の会場で合同練習と交流を行います。夜は報徳学園で交流試合（19:15開始）を実施します。"],
   ["JAN 07 / THU", "交流試合（午後）／夜は報徳学園で交流試合を予定", "午後は神戸市内の会場で交流試合を実施します。夜は報徳学園で交流試合を予定しています（詳細は調整中です）。"],
   ["JAN 08 / FRI", "報徳学園で交流試合を予定", "日中は休息をはさみ、夜は報徳学園で交流試合を予定しています（詳細は調整中です）。"],
@@ -25,10 +25,10 @@ const schedule = [
 ];
 
 const faqs = [
-  ["会場は決まっていますか？", "1月5日のクリニックは神戸市立中央体育館、1月6日〜8日の交流試合は報徳学園を中心に実施します。一部の交流試合の詳細は調整中で、決まり次第このページでお知らせします。"],
+  ["会場は決まっていますか？", "1月5日のクリニックの会場は、申込完了後にご案内します。1月6日〜8日の交流試合は報徳学園を中心に実施します。一部の交流試合の詳細は調整中で、決まり次第このページでお知らせします。"],
   ["グアムチームの来日は確定していますか？", "確定しています。グアムの育成チームは1月5日に関西国際空港へ到着し、1月10日に出発します。競技日は1月6日〜8日です。"],
   ["対象は男子だけですか？", "今回の募集対象は男子U14チーム・男子U14の個人選手のみです。正確な生年月日による年齢基準は各国関係者との合意後に最終募集要項で明示します。"],
-  ["RBA UNITED JAPANのヘッドコーチと1月5日の予定は？", "RBA代表・西尾優人が男子U14チームのヘッドコーチを務めます。1月5日は事前練習ではなく、神戸市立中央体育館でU12・U15対象の神戸新春クリニック（14:30〜17:00）を開催します。一般参加費3,850円（税込）で申込受付中です。"],
+  ["RBA UNITED JAPANのヘッドコーチと1月5日の予定は？", "RBA代表・西尾優人が男子U14チームのヘッドコーチを務めます。1月5日は事前練習ではなく、神戸市内の会場でU12・U15対象の神戸新春クリニック（14:30〜17:00）を開催します。一般参加費3,850円（税込）で申込受付中です。"],
   ["1月7日は学校が始まりますが？", "神戸市立小中学校の3学期始業日に当たるため、学校に支障のない参加時間を優先して調整します。1月6日の単日参加希望も受け付けます。"],
   ["先行受付で支払いは発生しますか？", "発生しません。これは参加意向を確認する無料フォームです。場所・日程・最終参加費・中止返金条件を確定し、改めて参加意思を確認するまで請求しません。"],
   ["国内チームと個人を両方申し込む必要は？", "ありません。チーム単位の申込には選手10〜15名を含みます。選手個人へ同じ参加日分の料金を重複請求しない設計です。"],
@@ -46,13 +46,13 @@ export default function KobeBoysU14InterestPage() {
       <h1 className="mt-6 text-4xl font-black sm:text-6xl">神戸・男子U14国際交流</h1>
       <p className="mt-4 text-xl font-bold">1月5日（火）は神戸新春クリニック、1月6日（水）〜8日（金）はRBA UNITEDが報徳学園を中心に、オーストラリア・フィリピン・グアムの育成チームと交流します。</p>
       <dl className="mt-5 space-y-3 border-l-4 border-black bg-white p-5">
-        <div><dt className="font-bold">1月5日（火）神戸新春クリニック</dt><dd>14:30〜17:00、神戸市立中央体育館。U12・U15対象、一般参加費3,850円（税込）で申込受付中です。RBA UNITED神戸参加者は追加料金なしで参加できます。</dd></div>
+        <div><dt className="font-bold">1月5日（火）神戸新春クリニック</dt><dd>14:30〜17:00、神戸市内の会場で開催します（会場は申込完了後にご案内）。U12・U15対象、一般参加費3,850円（税込）で申込受付中です。RBA UNITED神戸参加者は追加料金なしで参加できます。</dd></div>
         <div><dt className="font-bold">1月6日（水）〜8日（金）RBA UNITED国際交流</dt><dd>報徳学園を中心に交流試合・合同練習を実施します。日ごとの予定は下のスケジュールをご覧ください。</dd></div>
         <div><dt className="font-bold">一般交流の個人参加費（税込・予定）</dt><dd>1日8,800円、6・7日の両日15,400円。交通・宿泊・食事は含みません。</dd></div>
       </dl>
       <p className="mt-5">一般交流・選抜育成への参加希望は無料で受け付けています。1月5日のクリニックは下のボタンから直接お申し込みいただけます。</p>
       <div className="mt-6 grid gap-4 md:grid-cols-2">
-        <div className="border-2 border-black bg-white p-5"><h2 className="font-black">決まっていること</h2><ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-7"><li>海外チームは1月5日に関西空港へ到着し、1月10日に出発します。競技日は1月6日〜8日です。</li><li>1月5日のクリニックは神戸市立中央体育館（14:30〜17:00）で開催が決まっています。</li><li>1月6日夜の交流試合は報徳学園で実施します（19:15開始）。</li><li>RBA UNITED JAPAN男子U14のヘッドコーチは、RBA代表・西尾優人が務めます。</li></ul></div>
+        <div className="border-2 border-black bg-white p-5"><h2 className="font-black">決まっていること</h2><ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-7"><li>海外チームは1月5日に関西空港へ到着し、1月10日に出発します。競技日は1月6日〜8日です。</li><li>1月5日のクリニックは神戸市内の会場（14:30〜17:00）で開催が決まっています。会場は申込完了後にご案内します。</li><li>1月6日夜の交流試合は報徳学園で実施します（19:15開始）。</li><li>RBA UNITED JAPAN男子U14のヘッドコーチは、RBA代表・西尾優人が務めます。</li></ul></div>
         <div className="border-2 border-black bg-white p-5"><h2 className="font-black">これから決まること</h2><ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-7"><li>1月7日夜・1月8日の交流試合の詳細（対戦相手・最終時刻）</li><li>1月6日午後の合同練習の集合・解散の案内</li><li>一般交流の最終参加費と年齢基準</li></ul><p className="mt-3 text-sm leading-7">決まり次第、このページでお知らせします。</p></div>
       </div>
       <a className="mt-4 inline-flex min-h-14 items-center bg-black px-6 py-4 font-bold text-white" href={domestic}>一般交流の参加希望を登録する（無料） ↗</a>
@@ -63,9 +63,9 @@ export default function KobeBoysU14InterestPage() {
     <section className="mx-auto max-w-6xl px-5 py-14 sm:px-8"><p className="text-xs font-black tracking-[.25em] text-[#9b3907]">WHY WE MEET</p><h2 className="mt-3 text-3xl font-black leading-tight sm:text-5xl">勝つためだけに、<br/>集まるわけじゃない。</h2><p className="mt-5 max-w-4xl text-base leading-9">普段と異なる守り方。初めて会う仲間。言葉が通じなくても伝わる判断。1対1、スペーシング、相手を見て選ぶプレーを、試合と合同練習で試します。勝敗だけでなく、交流と学びを中心に設計します。</p>
     <div className="mt-9 grid gap-4 md:grid-cols-3">{[["01","国際交流試合","海外・国内男子U14チームが試合の中で互いを知る。"],["02","合同練習","単なる試合消化にせず、違う考え方や技術を持ち寄る。"],["03","文化と指導者交流","選手・指導者がバスケットボールを越えてつながる。"]].map(([n,title,body])=><article key={n} className="border border-black/20 bg-white p-6"><p className="text-2xl font-black text-[#9b3907]">{n}</p><h3 className="mt-4 text-xl font-black">{title}</h3><p className="mt-3 text-sm leading-7">{body}</p></article>)}</div></section>
     <section className="bg-black px-5 py-14 text-white sm:px-8"><div className="mx-auto max-w-6xl"><p className="text-xs font-bold tracking-[.24em] text-[#ff9a59]">PROGRAMME / SCHEDULE</p><h2 className="mt-3 text-3xl font-black sm:text-5xl">1月5日〜10日、<br/>神戸の6日間。</h2><div className="mt-8 grid gap-3 md:grid-cols-2">{schedule.map(([day,title,note])=><article key={day} className="border border-white/30 p-6"><p className="text-sm font-black text-[#ff9a59]">{day}</p><h3 className="mt-3 text-xl font-black">{title}</h3><p className="mt-4 text-sm leading-7 text-[#e6e6e6]">{note}</p></article>)}</div><p className="mt-6 text-xs leading-7 text-neutral-300">到着日（1月5日）の午前に試合は設定しません。1月7日夜・1月8日の交流試合は詳細を調整中で、決まり次第このページでお知らせします。</p></div></section>
-    <section className="mx-auto max-w-6xl px-5 py-14 sm:px-8"><p className="text-xs font-black tracking-[.25em] text-[#9b3907]">JAN 05 CLINIC / NOW OPEN</p><h2 className="mt-3 text-3xl font-black sm:text-5xl">神戸新春クリニック、<br/>申込受付中。</h2><p className="mt-5 max-w-4xl leading-8">1月5日（火）14:30〜17:00、神戸市立中央体育館。テーマは「技術を、試合につなげる」。基礎技術、認知と判断、少人数ゲームを通じて、状況を読む力を実戦につなげます。指導はRBA代表・西尾優人が担当します。</p><div className="mt-8 grid gap-4 md:grid-cols-2">
+    <section className="mx-auto max-w-6xl px-5 py-14 sm:px-8"><p className="text-xs font-black tracking-[.25em] text-[#9b3907]">JAN 05 CLINIC / NOW OPEN</p><h2 className="mt-3 text-3xl font-black sm:text-5xl">神戸新春クリニック、<br/>申込受付中。</h2><p className="mt-5 max-w-4xl leading-8">1月5日（火）14:30〜17:00、神戸市内の会場で開催します。テーマは「技術を、試合につなげる」。基礎技術、認知と判断、少人数ゲームを通じて、状況を読む力を実戦につなげます。指導はRBA代表・西尾優人が担当します。</p><div className="mt-8 grid gap-4 md:grid-cols-2">
       <article className="border-2 border-black bg-white p-6"><h3 className="text-2xl font-black">一般参加 / U12・U15</h3><p className="mt-4 text-3xl font-black">¥3,850 <span className="text-sm font-medium">税込・1名</span></p><p className="mt-5 text-sm leading-7">年齢・経験に応じた練習を行います。お申し込みとお支払いはStripeの決済ページで完了します。RBA UNITED神戸参加者は追加料金なしで参加できます。</p><a href={clinicHref} className="mt-6 inline-flex min-h-14 items-center bg-[#ff6709] px-5 py-3 font-black text-black">クリニックに申し込む（Stripe） →</a></article>
-      <article className="border border-black/30 bg-white p-6"><h3 className="text-2xl font-black">当日の案内</h3><ul className="mt-5 list-disc space-y-2 pl-5 text-sm leading-7"><li>会場：神戸市立中央体育館（神戸市中央区）</li><li>室内シューズ、飲み物、着替えをお持ちください</li><li>キャンセル・返金条件は決済ページとRBAの取消返金方針をご確認ください</li></ul></article>
+      <article className="border border-black/30 bg-white p-6"><h3 className="text-2xl font-black">当日の案内</h3><ul className="mt-5 list-disc space-y-2 pl-5 text-sm leading-7"><li>会場：申込完了後にご案内します</li><li>室内シューズ、飲み物、着替えをお持ちください</li><li>キャンセル・返金条件は決済ページとRBAの取消返金方針をご確認ください</li></ul></article>
     </div></section>
     <section className="mx-auto max-w-6xl px-5 py-14 sm:px-8"><p className="text-xs font-black tracking-[.25em] text-[#9b3907]">DOMESTIC / FEES UNDER REVIEW</p><h2 className="mt-3 text-3xl font-black sm:text-5xl">一般交流を、まずご案内。</h2><p className="mt-4 max-w-4xl leading-8">以下は現在の予算上の予定価格です（税込）。正式参加が可能となった場合、参加費は正式申込時に一括でお支払いいただく形でご案内します。競技の実施日・時間、使用会場、最低開催条件が確定した後に最終案内します。</p><div className="mt-8 grid gap-4 md:grid-cols-2">
       <article className="border-2 border-black bg-white p-6"><h3 className="text-2xl font-black">個人参加 / BOYS U14</h3><p className="mt-4 text-3xl font-black">¥8,800 <span className="text-sm font-medium">1日・予定</span></p><p className="mt-2 text-3xl font-black">¥15,400 <span className="text-sm font-medium">1/6＋1/7・予定</span></p><p className="mt-5 text-sm leading-7">選抜への応募・合格は不要です。一般交流として人数・年齢資格・希望日を確認して編成します。通常の試合・合同練習が中心です。高額な育成コースへの加入は不要で、出場時間や参加枠は確約しません。</p></article>
