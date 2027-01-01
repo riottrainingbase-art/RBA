@@ -125,6 +125,18 @@ export function MediaHome() {
               <span className={`${styles.itemState} ${styles.itemStateLive}`}>公開中</span>
             </li>
             <li className={styles.item}>
+              <span className={styles.itemCat}>データ記事</span>
+              <div>
+                <h3 className={`${styles.itemTitle} ${styles.serif}`}>
+                  <Link href="/ja/media/position-02">現在地②——大学バスケは「通過点」になったのか</Link>
+                </h3>
+                <p className={styles.itemSummary}>
+                  連載「現在地」の第2回は、梯子の真ん中の階層です。登録651チームと1万2千人、特別指定選手とB.LEAGUEドラフト。制度は通過点に動き始めたのに、その「量」は測れない。その両方を書きます。
+                </p>
+              </div>
+              <span className={`${styles.itemState} ${styles.itemStateLive}`}>公開中</span>
+            </li>
+            <li className={styles.item}>
               <span className={styles.itemCat}>特集</span>
               <div>
                 <h3 className={`${styles.itemTitle} ${styles.serif}`}>
@@ -132,6 +144,114 @@ export function MediaHome() {
                 </h3>
                 <p className={styles.itemSummary}>
                   海外の指導者や保護者から、いちばん多く届く質問です。土壌の数字と、到達点の数字を並べて答えます。
+                </p>
+              </div>
+              <span className={`${styles.itemState} ${styles.itemStateLive}`}>公開中</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section className={styles.section}>
+        <div className={styles.wrap}>
+          <p className={styles.sectionIndex}>COMPETITIONS</p>
+          <h2 className={`${styles.sectionTitle} ${styles.serif}`}>大会インデックス——公式ルートの地図</h2>
+          <p className={styles.sectionLead}>
+            バスケットボールLIVEが配信する大会を背骨に、U12→U15→U18→プロ・代表という日本の育成の公式ルートを、1枚の地図にしました。速報ではなく、大会と大会のあいだの「接続」を記録するインデックスです。
+          </p>
+          <ul className={styles.list}>
+            <li className={styles.item}>
+              <span className={styles.itemCat}>大会カバレッジ</span>
+              <div>
+                <h3 className={`${styles.itemTitle} ${styles.serif}`}>
+                  <Link href="/ja/media/competitions">大会インデックス（年間カレンダー）</Link>
+                </h3>
+                <p className={styles.itemSummary}>
+                  全大会を月別・カテゴリー別に一覧。各大会の「進路のどこにあるか」と配信範囲、育つ現場のカバレッジ区分を示します。3x3は「配信なし」の空白として明示して載せています。
+                </p>
+              </div>
+              <span className={`${styles.itemState} ${styles.itemStateLive}`}>公開中</span>
+            </li>
+            <li className={styles.item}>
+              <span className={styles.itemCat}>旗艦カバレッジ</span>
+              <div>
+                <h3 className={`${styles.itemTitle} ${styles.serif}`}>
+                  <Link href="/ja/media/competitions/jr-winter-cup">京王 Jr.ウインターカップ2026-27——3つの路が、同じコートに立つ週</Link>
+                </h3>
+                <p className={styles.itemSummary}>
+                  2027年1月4〜8日。部活・地域クラブ・Bユースが同じ土俵に立つ、U15日本一決定戦の予告編です。同じ週に神戸で行うRBA自身の国際交流との対比も、開示したうえで書きます。
+                </p>
+              </div>
+              <span className={`${styles.itemState} ${styles.itemStateLive}`}>公開中</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section className={styles.section}>
+        <div className={styles.wrap}>
+          <p className={styles.sectionIndex}>LEVELS</p>
+          <h2 className={`${styles.sectionTitle} ${styles.serif}`}>年代別レベル——梯子の全体図</h2>
+          <p className={styles.sectionLead}>
+            U12（ミニ）、U15（中学・クラブ）、U18（高校・Bユース）、大学、出口（B.LEAGUE・代表・海外）。全レベルに、日本の構造と数字と、世界の物差しを並べました。どの段が太く、どの段が細いのか。世界と比べて、どこにいるのか。
+          </p>
+          <ul className={styles.list}>
+            <li className={styles.item}>
+              <span className={styles.itemCat}>全レベル索引</span>
+              <div>
+                <h3 className={`${styles.itemTitle} ${styles.serif}`}>
+                  <Link href="/ja/media/levels">年代別レベル——梯子の全体図</Link>
+                </h3>
+                <p className={styles.itemSummary}>
+                  5つの段の現在地を1枚に。ユース世界ランキングは男子29位・女子6位。大学は、日本で一番「見えない」年代です。
+                </p>
+              </div>
+              <span className={`${styles.itemState} ${styles.itemStateLive}`}>公開中</span>
+            </li>
+            <li className={styles.item}>
+              <span className={styles.itemCat}>大学</span>
+              <div>
+                <h3 className={`${styles.itemTitle} ${styles.serif}`}>
+                  <Link href="/ja/media/levels/university">U18の先、大学という年代</Link>
+                </h3>
+                <p className={styles.itemSummary}>
+                  インカレはバスケットボールLIVEの対象外。特待と推薦、特別指定選手。世界のNCAAと比べると、日本の大学の数字はほとんど公表されていません。
+                </p>
+              </div>
+              <span className={`${styles.itemState} ${styles.itemStateLive}`}>公開中</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section className={styles.section}>
+        <div className={styles.wrap}>
+          <p className={styles.sectionIndex}>WORLD DESK</p>
+          <h2 className={`${styles.sectionTitle} ${styles.serif}`}>世界の育成事情</h2>
+          <p className={styles.sectionLead}>
+            日本を測るには、世界の物差しが先に要ります。土台、路、学校とクラブのバランス、家庭の負担、出口。同じ項目で、国ごとに育成の姿を記録する連載です。
+          </p>
+          <ul className={styles.list}>
+            <li className={styles.item}>
+              <span className={styles.itemCat}>第1回</span>
+              <div>
+                <h3 className={`${styles.itemTitle} ${styles.serif}`}>
+                  <Link href="/ja/media/world-taiwan">台湾——学校リーグがアリーナを埋める国</Link>
+                </h3>
+                <p className={styles.itemSummary}>
+                  日本にいちばん構造が近い国。體育班が専任コーチと訓練の上限を法規に書き、学校リーグのコーチにライセンスを求める。学校の中で専門化する完成形です。
+                </p>
+              </div>
+              <span className={`${styles.itemState} ${styles.itemStateLive}`}>公開中</span>
+            </li>
+            <li className={styles.item}>
+              <span className={styles.itemCat}>第2回</span>
+              <div>
+                <h3 className={`${styles.itemTitle} ${styles.serif}`}>
+                  <Link href="/ja/media/world-germany">ドイツ——学校ではなく、クラブが育てる国</Link>
+                </h3>
+                <p className={styles.itemSummary}>
+                  土台は、ボランティアで回る2,123のクラブ。入口の広さはクラブの数が、指導の質は資格制度が担保する。日本と割り振りが逆の国です。
                 </p>
               </div>
               <span className={`${styles.itemState} ${styles.itemStateLive}`}>公開中</span>
@@ -224,11 +344,12 @@ export function MediaHome() {
               <span className={styles.itemCat}>简体中文</span>
               <div>
                 <h3 className={`${styles.itemTitle} ${styles.serif}`}>
-                  <Link href="/zh-cn/international/japan-youth-hoops">中国語版（簡体字）</Link>
+                  <Link href="/zh-cn/media">成长现场（簡体中文版）</Link>
                 </h3>
                 <p className={styles.itemSummary}>
-                  白皮書『日本青少年篮球发展白皮书 2027』と連載は、<Link href="/zh-cn/international/japan-youth-hoops">中国語版ページ</Link>と<Link href="/zh-cn/journal">中文ジャーナル</Link>で発信しています。
-                  <a href="/downloads/japan-youth-basketball-whitepaper-2027-cn.pdf">白皮書（PDF・简体中文）をダウンロード</a>
+                  このメディアの簡体中文版です。「現在地」連載、世界の育成事情、大会インデックス、年代別レベル、指導者インタビューを、日本語版と同格で出しています。データの底本である
+                  <a href="/downloads/japan-youth-basketball-whitepaper-2027-cn.pdf">白皮書『日本青少年篮球发展白皮书 2027』（PDF）</a>
+                  もこちらから読めます。
                 </p>
               </div>
             </li>
@@ -236,10 +357,10 @@ export function MediaHome() {
               <span className={styles.itemCat}>繁體中文</span>
               <div>
                 <h3 className={`${styles.itemTitle} ${styles.serif}`}>
-                  <Link href="/zh-tw/international/japan-youth-hoops">中国語版（繁体字）</Link>
+                  <Link href="/zh-tw/media">成長現場（繁體中文版）</Link>
                 </h3>
                 <p className={styles.itemSummary}>
-                  繁体字でも同じ内容を、<Link href="/zh-tw/international/japan-youth-hoops">中国語版ページ（繁体字）</Link>と<Link href="/zh-tw/journal">中文ジャーナル（繁体字）</Link>で発信しています。
+                  繁體中文版の玄関です。世界の育成事情・台湾編は、台湾の読者向けに台湾の語彙で書き直した繁體中文版を掲載しています。その他の連載は簡体中文版と相互に案内しています。
                 </p>
               </div>
             </li>
@@ -528,11 +649,32 @@ const nextItems = [
     href: "/ja/media/position-01",
   },
   {
+    key: "position-02",
+    cat: "データ記事",
+    title: "現在地②——大学バスケは「通過点」になったのか",
+    summary: "651チームと1万2千人。特別指定とドラフトで動き始めた「出口」の制度と、測れない量の話。",
+    href: "/ja/media/position-02",
+  },
+  {
     key: "nba-question",
     cat: "特集",
     title: "日本からNBA選手は生まれるのか——土壌と現在地のあいだ",
     summary: "海外からいちばん多く届く質問に、土壌と到達点の数字で答える。",
     href: "/ja/media/nba-question",
+  },
+  {
+    key: "world-taiwan",
+    cat: "世界の育成事情",
+    title: "世界の育成事情① 台湾——学校リーグがアリーナを埋める国",
+    summary: "日本にいちばん構造が近い国。體育班、コーチのライセンス、進学への直結——学校の中で専門化する完成形。",
+    href: "/ja/media/world-taiwan",
+  },
+  {
+    key: "world-germany",
+    cat: "世界の育成事情",
+    title: "世界の育成事情② ドイツ——学校ではなく、クラブが育てる国",
+    summary: "会員28万8千人、クラブ2,123。クラブが育てる国は、入口の広さと指導の質をどう担保しているのか。",
+    href: "/ja/media/world-germany",
   },
   ...guides.map((g) => ({
     key: g.slug,
@@ -541,6 +683,20 @@ const nextItems = [
     summary: `${g.audience}。${g.summary}`,
     href: `/ja/media/${g.slug}`,
   })),
+  {
+    key: "competitions",
+    cat: "大会インデックス",
+    title: "大会インデックス——日本の育成の公式ルート地図",
+    summary: "バスケットボールLIVEの配信大会を背骨に、U12→U15→U18→プロ・代表の接続を描く。",
+    href: "/ja/media/competitions",
+  },
+  {
+    key: "levels",
+    cat: "年代別レベル",
+    title: "年代別レベル——梯子の全体図",
+    summary: "U12から出口まで、全レベルに日本の数字と世界の相対位置を並べた索引。",
+    href: "/ja/media/levels",
+  },
   {
     key: "interviews",
     cat: "指導者インタビュー",
@@ -931,21 +1087,25 @@ export function MediaGuideGrowth() {
 const interviewEpisodes = [
   {
     no: "第1回",
+    slug: "01-junior-high-advisor",
     who: "公立中学校の部活動顧問（教師コーチ）",
     why: "日本の育成の本体（U18登録の99.5%が学校側）でありながら、メディアに声がいちばん届いていない立場。地域移行の当事者でもあります。",
   },
   {
     no: "第2回",
+    slug: "02-b-youth-head-coach",
     who: "Bユース ヘッドコーチ",
     why: "655人しかいない「細い高速路」の内側にいる人。選抜する側の論理と責任は、この立場からしか聞けません。",
   },
   {
     no: "第3回",
+    slug: "03-regional-club",
     who: "地域クラブ代表（地域移行の受け皿側）",
     why: "改革が成るかどうかは、この立場が続けられるかで決まります。お金と人の、いちばん生々しい話が出る回です。",
   },
   {
     no: "第4回",
+    slug: "04-high-school-coach",
     who: "高校の指導者",
     why: "進路の最終判断の現場にいる人。特別指定・大学・その先への接続を、送り出す側の言葉で聞きます。",
   },
@@ -990,7 +1150,9 @@ export function MediaInterviews() {
               <li key={e.no} className={styles.item}>
                 <span className={styles.itemCat}>{e.no}</span>
                 <div>
-                  <h3 className={`${styles.itemTitle} ${styles.serif}`}>{e.who}</h3>
+                  <h3 className={`${styles.itemTitle} ${styles.serif}`}>
+                    <Link href={`/ja/media/interviews/${e.slug}`}>{e.who}</Link>
+                  </h3>
                   <p className={styles.itemSummary}>{e.why}</p>
                 </div>
                 <span className={styles.itemState}>取材準備中</span>
@@ -1214,6 +1376,621 @@ export function MediaNbaArticle() {
         </div>
       </div>
       <MediaNextNav current="nba-question" />
+    </article>
+  );
+}
+
+/*
+ * World desk profile #1 — Taiwan, Japanese edition.
+ * Full text source of truth:
+ * ~/workspace/proactivity/rba-media-domestic-2027-01-01/content/WORLD_01_TAIWAN.md
+ * Simplified Chinese edition: /zh-cn/media/world-taiwan (ikusei-media-cn.tsx).
+ * Traditional Chinese edition: /zh-tw/media/world-taiwan (ikusei-media-tw.tsx).
+ */
+export function MediaWorldTaiwan() {
+  return (
+    <article>
+      <div className={styles.wrap}>
+        <header className={styles.articleHero}>
+          <p className={styles.kicker} style={{ color: "var(--orange-text)" }}>
+            世界の育成事情 / WORLD 01 — TAIWAN
+          </p>
+          <h1 className={`${styles.articleTitle} ${styles.serif}`}>
+            世界の育成事情① 台湾——学校リーグがアリーナを埋める国
+          </h1>
+          <p className={styles.articleMeta}>
+            発行：{MEDIA_BRAND}（運営：Riot Basketball Academy）／ 2027年1月
+            <br />
+            数値はすべて出典を明記しています。出典の性質（一次資料／二次集計）も区別しました。
+            <br />
+            連載「世界の育成事情」：同じ項目で、国ごとの育成の姿を記録します。
+          </p>
+          <p className={styles.disclosure}>
+            開示：この記事は、RBAが運営するメディア「{MEDIA_BRAND}」の記事です。編集方針は「<Link href="/ja/media/about">このメディアについて</Link>」に公開しています。
+          </p>
+        </header>
+
+        <div className={styles.body}>
+          <p>台湾の高校バスケの決勝は、アリーナで開かれます。</p>
+          <p>
+            HBL（高級中等學校籃球聯賽＝高校バスケットボールリーグ）の決勝は、台北アリーナ（台北小巨蛋）が会場です。2024-25シーズンからは、決勝が有料チケット制になりました（教育部発表）。2019年の決勝ではアリーナが満員になり、当時の総統が女子決勝を観戦しています（Taipei Timesの報道による単一出典の数字です）。
+          </p>
+          <p>
+            学校の部活の決勝が、1万人規模の会場を埋める。日本と似た学校中心の国で、学校スポーツの届き方がここまで違う。台湾は、日本の物差しとして最初に測るべき国です。
+          </p>
+
+          <h2>土台の数字は、連盟ではなく学校リーグが持っている</h2>
+          <p>
+            最初に正直に書きます。台湾のバスケットボール協会（CTBA）が公表する「登録選手総数」は、確認できませんでした。協会の規程上の任務には選手の登録制度が含まれますが、総数の一次公表は見つからなかった。
+          </p>
+          <p>代わりに裾野を示すのは、学校リーグの参加数です。</p>
+          <p>
+            小学生の全国リーグ（EBL）では、2023年度に県市予選から441チームが参加し、全国決勝には105チーム・選手1,764人が進みました（教育部體育署ニュースリリース）。中学生のJHBLは、2023年度に甲級・乙級あわせて470校が参加しています（教育部體育署主催の会議資料による）。高校のHBL乙級（2部相当）は、2024年度に全国349チームが参加しました（高中體總の記者会見を報じた報道による単一出典です）。
+          </p>
+          <p>
+            土台の測り方が、日本と違います。日本はJBAの登録統計が「58万人」という1つの数字を持っている。台湾は、学年ごとの学校リーグの参加数が、それぞれ別々に積み上がっている。どちらが正しい測り方かではなく、「誰が数えているか」が構造を映します。台湾で育成を数えているのは、連盟ではなく教育行政です。
+          </p>
+
+          <h2>路は1本、学校の中をまっすぐ上がる</h2>
+          <p>
+            台湾の育成の路は、学校リーグのピラミッドです。小学校のEBL、中学校のJHBL、高校のHBL、大学のUBA。下から上まで、学年＝カテゴリーでつながっています（台湾の学校制度は6-3-3-4制。教育部統計）。
+          </p>
+          <p>
+            運営の担い手が、日本と違います。HBLとJHBLは教育部が主催し、高級中等學校體育總會（高中體總）が運営します（各リーグの競賽規程）。UBAは大專院校體育總會、EBLは少年籃球發展協會。つまり学校リーグは、バスケ協会ではなく、教育行政と学校体育の団体が回している。CTBAの仕事は、代表チームと、選手登録・指導者資格の制度側です。
+          </p>
+          <p>
+            ピラミッドの頂点は狭く設計されています。HBL甲級（1部）は男子16チーム、女子12チームが上限で、超えれば予選を行います（HBL競賽規程）。JHBL甲級も同じ上限です。頂点の狭さ自体は日本と似ていますが、台湾ではその狭さが規程の数字で見えます。
+          </p>
+          <p>
+            選手の集中を防ぐ仕組みもあります。JHBL・HBLでは選手は在籍校の学籍が必須で、転校生は転校先で1年以上の学籍が必要とされてきました（監察院の調査報告）。強豪校への選手の吸い上げを、学籍のルールで抑える設計です。
+          </p>
+
+          <h2>学校の中に「スポーツクラス」がある</h2>
+          <p>台湾の育成でいちばん日本と違うのは、體育班（スポーツクラス）です。</p>
+          <p>
+            小・中・高校は、法規に基づいて、学校の中にスポーツ専門のクラスを置けます（教育部「高級中等以下學校體育班設立辦法」）。設置は小学5年生から。1クラス15人以上、各校に専任の運動コーチを最低1人置くこと。訓練は1日3時間が原則として上限で、学校代表としての大会出場は年間30日まで。2021年度時点で、體育班は全国705校・1,986クラス・38,097人です（教育年報。全競技の合計で、バスケだけの内訳は公表されていません）。
+          </p>
+          <p>
+            日本の部活は「放課後に、教師が顧問として見る」形が基本です。台湾の體育班は、学校の中にいながら、専任コーチと訓練時間の上限を法規で決めている。学校型でありながら、指導の専門性と過剰な訓練への歯止めを、制度の側が先に引いている。
+          </p>
+          <p>
+            リーグの成績は、進学にも直結します。HBL・JHBLの最上位グループで8位以内に入ると、大学進学のスポーツ優遇制度（升學甄試）の申請資格が得られます（監察院の調査報告が関係法規を引用）。学校スポーツで結果を出すことが、そのまま進路の材料になる。この接続の明快さが、HBLの熱を支える土台の1つです。
+          </p>
+          <p>
+            指導者の資格も、学校リーグに及んでいます。2024年度から、JHBL・HBLのコーチとアシスタントには、CTBAのC級コーチライセンス（有効期限内）の保持が参加登録の要件になりました（教育部の公文を転載した学校公文書）。学校の先生が「顧問だから見る」のではなく、資格を持つ者が見る。日本で地域移行と並んで議論されている論点が、台湾では学校リーグの内側で先に制度化されています。
+          </p>
+
+          <h2>クラブは、ピラミッドの外にある</h2>
+          <p>
+            民間のクラブやアカデミーは存在します。たとえばEMPOWER（引爆）は、8〜15歳を対象に週単位でチーム練習と試合を回すクラブ体系を、台湾の7県市で展開しています（事業者自身の公表）。プロクラブ傘下の育成例もあります。台中の夢想家青年隊は、プロチームと市政府の協力で2020年に創設され、基金会が運営しています（台中市政府発表）。
+          </p>
+          <p>
+            ただし、学校リーグへの参加資格は学校チームに限られます。民間のクラブは、公式の育成ピラミッドの外側の補完層です。日本の地域クラブが部活の受け皿として制度の中に入ろうとしているのとは、位置づけが逆です。
+          </p>
+          <p>
+            プロリーグ側にも、リーグ一律のユースアカデミー制度は、一次資料では確認できませんでした。台湾のプロは複数リーグが併存し、育成は球団や基金会ごとの取り組みに分かれています。
+          </p>
+
+          <h2>家庭の負担は、公表統計がない</h2>
+          <p>
+            学校チームについて「家庭がいくら負担するか」の公式統計は、確認できませんでした。規程で分かるのは、HBL・JHBL甲級の予選段階は参加校の自己負担で、補助はない、という点までです（HBL競賽規程）。本戦の運営費は、教育行政から運営団体への一部補助とスポンサーでまかなわれます（監察院の調査報告）。
+          </p>
+          <p>
+            民間の価格は、事業者の公表値で実例が見えます。EMPOWERのクラブ（8〜15歳）は月額NT$3,400〜5,000を公表しています（事業者公式サイト。1事業者の価格であり、台湾の平均ではありません）。学校の路が公的に支えられ、その外側に民間の有料市場がある。負担の二層構造は日本と似ていますが、学校側の負担額そのものは、台湾でも公の数字になっていません。
+          </p>
+
+          <h2>出口——大学リーグから、日本のBリーグへ</h2>
+          <p>
+            台湾の育成からNBAに届いた選手は、確認できませんでした。林書豪（ジェレミー・リン）は台湾系アメリカ人ですが、育ったのは米国の学校と大学です。台湾の学校システムの産物としては数えません。
+          </p>
+          <p>
+            実際の出口は、アジアのトップリーグです。ガードの劉錚は台湾のSBLから中国のCBAに進み、上海でプレーしています（FIBA選手プロフィール）。陳盈駿もCBAで複数シーズンを主力として過ごしました（国際成績データベースによる二次資料。本人は米国の大学を経由しています）。
+          </p>
+          <p>
+            そして2024年、政治大学をUBA4連覇に導いた游艾喆が、滋賀レイクスと契約してBリーグに入りました（FIBA公式ロスター／中央通訊社）。台湾の大学リーグの頂点から、日本のプロへ。学校→大学→プロという台湾の路が、日本の路と直接つながった実例です。
+          </p>
+
+          <h2>日本との違い／持ち帰れるもの</h2>
+          <p>
+            台湾は、日本にいちばん構造が近い国です。学校が育成の中心で、民間の市場がその外側にある。その台湾と日本で違うのは、主に2点です。
+          </p>
+          <p>
+            1つは、<strong>学校の中での専門化の進め方</strong>。台湾は體育班という形で、専任コーチの配置と訓練時間の上限を法規に書き、リーグのコーチには連盟ライセンスを求めた。日本の部活改革が「誰が教えるのか」「どれだけやるのか」を現場の判断に残してきた部分を、台湾は制度で先に決めています。
+          </p>
+          <p>
+            もう1つは、<strong>学校スポーツの見せ方と進路への接続</strong>。HBL決勝のアリーナ開催と有料化、リーグ成績と進学優遇の直結。学校スポーツを「教育の一環」として守るだけでなく、社会に見える形にし、進路の通貨として通用させる設計が、熱の正体です。
+          </p>
+          <p>
+            持ち帰れるのは、この2つの設計です。地域移行で受け皿を学校の外に作る日本にとって、台湾は「学校の中に残す場合の完成形」の物差しになります。外に出すか、中で専門化するか。台湾編は、その比較の片側を固定する記事です。
+          </p>
+
+          <table>
+            <thead>
+              <tr>
+                <th>項目</th>
+                <th>台湾</th>
+                <th>日本</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>育成の主役</td>
+                <td>学校リーグ（EBL→JHBL→HBL→UBA）</td>
+                <td>学校の部活動</td>
+              </tr>
+              <tr>
+                <td>運営の担い手</td>
+                <td>教育行政＋学校体育団体（連盟は代表・資格制度）</td>
+                <td>学校＋学校体育団体、登録はJBA</td>
+              </tr>
+              <tr>
+                <td>土台の数字</td>
+                <td>連盟の登録総数は未公表。JHBL 470校（2023年度）等、リーグ参加数で測る</td>
+                <td>JBA登録 約58万人（2024年度）</td>
+              </tr>
+              <tr>
+                <td>学校内の専門化</td>
+                <td>體育班：専任コーチ配置・訓練1日3時間上限を法規で規定</td>
+                <td>顧問は教員が中心。専門コーチの配置は学校による</td>
+              </tr>
+              <tr>
+                <td>指導者資格</td>
+                <td>学校リーグのコーチにCTBA C級以上が要件（2024年度〜）</td>
+                <td>部活顧問に資格要件はない</td>
+              </tr>
+              <tr>
+                <td>上の年代の頂点</td>
+                <td>HBL甲級 男子16／女子12チーム</td>
+                <td>インターハイ／ウインターカップは全国大会方式</td>
+              </tr>
+              <tr>
+                <td>出口の実例</td>
+                <td>UBA→Bリーグ（游艾喆）、SBL→CBA（劉錚）</td>
+                <td>学校→大学→Bリーグが主幹ルート</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div className={styles.sources}>
+          <h2 className={styles.serif}>出典</h2>
+          <ol>
+            <li>
+              HBL決勝の会場（台北アリーナ）・テレビ／配信中継・有料チケット化（2024-25）：教育部ニュースリリース
+              https://www.edu.tw/News_Content.aspx?n=9E7AC85F1954DDA8&s=37C3B3C3FCA53AA2 ／有料化の詳細は民視新聞網の報道
+            </li>
+            <li>
+              2019年決勝の満員・総統観戦：Taipei Times（2019年3月18日）。観客数「約15,000人」は単一出典
+              https://www.taipeitimes.com/News/sport/archives/2019/03/18/2003711708
+            </li>
+            <li>
+              EBL参加規模（予選441チーム、決勝105チーム・1,764人、2023年度）：教育部體育署ニュースリリース（2024年5月1日）
+              https://www.edu.tw/News_Content.aspx?n=9E7AC85F1954DDA8&sms=169B8E91BB75571F&s=25D6C906706D8C72
+            </li>
+            <li>
+              JHBL参加校数470校（2023年度）：教育部體育署主催「中等學校籃球聯賽轉學生學籍規定座談會」会議紀錄（2024年1月29日）
+              https://www.ldsh.ilc.edu.tw/var/file/15/1015/attach/54/pta_117469_1667458_17378.pdf
+            </li>
+            <li>
+              HBL乙級349チーム（2024年度）：高中體總の記者会見を報じたNOWnews（単一出典）
+              https://www.nownews.com/news/6680675
+            </li>
+            <li>
+              HBLの主催・学校単位・甲級の上限（男子16／女子12）：中華民國高級中等學校體育總會『112學年度高級中等學校籃球聯賽競賽規程』
+              https://www.ctssf.org.tw/files/message/1526/112%E5%AD%B8%E5%B9%B4%E5%BA%A6%E9%AB%98%E7%B4%B2%E7%9A%84%E4%B8%AD%E7%AD%89%E5%AD%B8%E6%A0%A1%E7%B1%83%E7%90%83%E8%81%AF%E8%B3%BD%E7%AB%B6%E8%B3%BD%E8%A6%8F%E7%A8%8B-%E5%A2%9E%E8%A8%82%E9%98%B2%E8%B3%B2%E6%A2%9D%E6%AC%BE%E6%A0%B8%E5%AE%9A%E7%89%88.pdf
+            </li>
+            <li>
+              JHBLの主催・運営委託、転校生の学籍要件、リーグ成績と進学優遇（升學甄試）の接続：監察院「調査報告」
+              https://cybsbox.cy.gov.tw/CYBSBoxSSL/edoc/download/71204
+            </li>
+            <li>
+              UBAの主催・構成：中華民國大專院校體育總會『111學年度籃球運動聯賽競賽規程』
+              https://www.ctusf.org.tw/upload/news/20220913094924_1.pdf
+            </li>
+            <li>
+              體育班の設置要件（小学5年〜、専任コーチ、訓練1日3時間上限、出場年30日まで）：教育部『高級中等以下學校體育班設立辦法』
+              https://edu.law.moe.gov.tw/LawContentHistory.aspx?hid=134105&id=GL001107
+            </li>
+            <li>
+              體育班の規模（705校・1,986クラス・38,097人、2021年度・全競技）：中華民國教育年報111（教育部體育署『110學年度學校體育統計年報』引用）
+              https://teric.naer.edu.tw/wSite/PDFReader?xmlId&fileName=1720599004152&format=pdf
+            </li>
+            <li>
+              学校リーグのコーチへのCTBA C級ライセンス要件（2024年度〜）：教育部の公文を転載した学校公文書（鼓山高中）
+              https://www.kusjh.kh.edu.tw/news_s/14688
+            </li>
+            <li>
+              EMPOWERのクラブ体系と公表価格（月額NT$3,400〜5,000）：EMPOWER公式サイト
+              https://www.empower.com.tw/club-team/spark/
+            </li>
+            <li>
+              夢想家青年隊（2020年創設、市政府＋プロチーム＋基金会）：台中市政府ニュース
+              https://www.taichung.gov.tw/8868/8872/9962/1541262/
+            </li>
+            <li>
+              CTBAの任務（登録・資格・代表）：中華民國籃球協會章程
+              https://ctba.meetagile.com/files/message/1518/%E4%B8%AD%E8%8F%AF%E6%B0%91%E5%9C%8B%E7%B1%83%E7%90%83%E5%8D%94%E6%9C%83%E7%AB%A0%E7%A8%8B1061220%E4%BF%AE%E8%A8%82%20(1).pdf
+            </li>
+            <li>
+              劉錚の経歴・所属：FIBA選手プロフィール
+              https://www.fiba.basketball/en/player/210539/Cheng-Liu
+            </li>
+            <li>
+              游艾喆の滋賀レイクス契約（2024年）：FIBA公式ロスター／中央通訊社（Taiwan News転載）
+              https://www.taiwannews247.com/first-time-a-taiwanese-graduate-joins-japans-pro-hoops-basketball-league-this-is-an-original-article-from-cna-focus-taiwan/
+            </li>
+            <li>日本側の数字：JBA登録 約58万人（2024年度・JBA公式資料）——現在地①（<Link href="/ja/media/position-01">DATA_POSITION_01</Link>）の出典表に同じ</li>
+          </ol>
+          <h2 className={styles.serif}>確認できなかったこと（本文に入れていない）</h2>
+          <ul>
+            <li>CTBAの登録選手・登録チームの総数（一次公表なし）</li>
+            <li>学校チームにおける家庭の負担額の公式統計（なし。規程上の「予選は参加校の自己負担」まで）</li>
+            <li>體育班のうちバスケットボール専攻の校数・人数（公表は全競技合計のみ）</li>
+            <li>HBL決勝の公式入場者数（主催発表なし。報道の数字は単一出典として本文に明記）</li>
+          </ul>
+        </div>
+      </div>
+      <MediaNextNav current="world-taiwan" />
+    </article>
+  );
+}
+
+/*
+ * World desk profile #2 — Germany, Japanese edition.
+ * Full text source of truth:
+ * ~/workspace/proactivity/rba-media-domestic-2027-01-01/content/WORLD_02_GERMANY.md
+ * Simplified Chinese edition: /zh-cn/media/world-germany (ikusei-media-cn.tsx).
+ */
+export function MediaWorldGermany() {
+  return (
+    <article>
+      <div className={styles.wrap}>
+        <header className={styles.articleHero}>
+          <p className={styles.kicker} style={{ color: "var(--orange-text)" }}>
+            世界の育成事情 / WORLD 02 — GERMANY
+          </p>
+          <h1 className={`${styles.articleTitle} ${styles.serif}`}>
+            世界の育成事情② ドイツ——学校ではなく、クラブが育てる国
+          </h1>
+          <p className={styles.articleMeta}>
+            発行：{MEDIA_BRAND}（運営：Riot Basketball Academy）／ 2027年1月
+            <br />
+            数値はすべて出典を明記しています。出典の性質（一次資料／二次集計）も区別しました。
+            <br />
+            連載「世界の育成事情」：同じ項目で、国ごとの育成の姿を記録します。
+          </p>
+          <p className={styles.disclosure}>
+            開示：この記事は、RBAが運営するメディア「{MEDIA_BRAND}」の記事です。編集方針は「<Link href="/ja/media/about">このメディアについて</Link>」に公開しています。
+          </p>
+        </header>
+
+        <div className={styles.body}>
+          <p>ドイツの子は、放課後に学校の体育館へは行かない。近所のスポーツクラブに行く。</p>
+          <p>
+            バスケを始める。続けていく。上を目指す。その全部が、地域のクラブ（フェアアイン）の中で起きます。学校のチームという受け皿は、育成の主役ではありません。日本の部活とは、構造が正反対です。
+          </p>
+
+          <h2>土台は、28万8千人。その6割が18歳以下</h2>
+          <p>
+            ドイツバスケットボール連盟（DBB）の会員は288,444人（2025年1月1日時点、ドイツオリンピックスポーツ連盟＝DOSBの会員調査『Bestandserhebung 2025』）。クラブ・部門の数は2,123です。
+          </p>
+          <p>
+            年齢別の内訳を同じ調査から積み上げると、18歳以下は169,590人。全会員の約59%を、育成年代が占めます（DOSBの年齢区分表からの合算。連盟が小計として公表している数字ではありません）。
+          </p>
+          <p>
+            28万8千人という規模は、ドイツの全スポーツ連盟の中で16番目です（同調査の連盟別ランキング）。サッカーの800万人には遠く及ばない。ドイツでもバスケは最大の競技ではない。それでも2023年、この国の代表はワールドカップで優勝しました。土台の大きさと到達点は、単純には比例しない。その実例がドイツです。
+          </p>
+
+          <h2>育てるのは、ボランティアのクラブ</h2>
+          <p>
+            ドイツのスポーツクラブは、ボランティアで回っています。DOSBによれば、クラブスポーツ全体で約200万人が役職を持つボランティアとして関わり、コーチの80%はボランティアです（全競技の数字。バスケだけの内訳は公表されていません）。
+          </p>
+          <p>
+            指導の資格は連盟が握っています。DBBの指導者ライセンスはC・B・Aの3段階で、Cは州連盟、BとAはDBB自身が交付します（DBB『指導者・研修規程』）。ライセンスには有効期間があり、更新には研修の受講が要ります。ボランティアの熱意に任せきりにせず、資格の階段で質を担保する。この組み合わせが、クラブ型の土台です。
+          </p>
+          <p>
+            学校のバスケが無いわけではありません。「ユーゲント・トレイニアート（Jugend trainiert für Olympia）」という学校対抗の全国大会があり、バスケも実施競技です（主催はドイツ学校スポーツ財団ほか）。ただしこれは大会です。年間を通して子どもを預かり、練習を積ませる仕組みは、学校には置かれていない。日本の部活にあたる「学校が育てる日常」は、ドイツにはありません。
+          </p>
+
+          <h2>年代の区切りは、日本と驚くほど似ている</h2>
+          <p>低年齢の扱いを見ると、別の顔が見えます。</p>
+          <p>
+            DBBのミニバスケットボール規則（2024年版）では、U8からU12が「ミニ」の範囲です。リングの高さはU10・U12で2.60m（大人用は3.05m）、ボールはU10・U12で5号。試合形式はU10・U12で4対4。そして全員に最低限の出場時間が義務づけられ、守備はマンツーマンが原則です。
+          </p>
+          <p>
+            低年齢では全員を出し、守備のごまかしを規則で外す。日本が2015年にマンツーマンを義務化したときの発想と、驚くほど近い。ただし担い手が違います。日本では学校の教師が、ドイツではクラブの資格持ちコーチが、その規則を現場で運用する。
+          </p>
+          <p>
+            年代が上がると、路はリーグの形になります。U16のJBBLは56チーム、U19のNBBLは40チーム（いずれも2025-26シーズン、リーグ公式発表）。女子のU18リーグ、WNBLは24チームです（DBB）。3つのリーグはDBBと男子プロリーグの共同事業として運営され、ドイツ選手権の決勝大会（TOP4）を一緒に開きます。
+          </p>
+
+          <h2>プロのクラブには、育成が義務づけられている</h2>
+          <p>
+            男子トップリーグ（easyCredit BBL）のライセンス規程（2026-27シーズン版）は、「適切な育成の実施」をライセンスの要件に挙げています。BBL自身は2019年の公表で、加盟クラブにはNBBL（U19）とJBBL（U16）のチーム保有、専任の育成コーチの配置、小学校での活動などが求められると説明しました（2019年時点のリーグ公表。現在の規程は要件の原則を確認済みで、細部の最新版は未確認です）。
+          </p>
+          <p>
+            実例として大きいのが、ベルリンのALBAです。クラブ自身の公表では、育成プログラム「ALBA JUGEND」に参加する子どもは10,000人、提携校は160校、クラブのリーグ参加チームは89チーム（クラブ自己申告の数字です）。ALBAは学校にコーチを派遣してバスケを広げる活動もしています。ただしその受け皿は、あくまでクラブのチームです。学校は入口で、育てる場所はクラブ。この役割分担が徹底しています。
+          </p>
+
+          <h2>家庭の負担は、公表値がない</h2>
+          <p>正直に書きます。ドイツの育成で「家庭がいくら払うか」の全国的な公表値は、DBBにもDOSBにも存在しません。</p>
+          <p>
+            確認できるのは個別のクラブの料金表だけです。一例として、ベルリンのあるクラブ（BERLIN BASKETS e.V.）は、20歳以下の月会費を17ユーロと公表しています（2025年の料金規程）。これは1クラブの料金であって、ドイツの平均ではありません。クラブ型の国では、負担の実像はクラブごとに違いすぎて、国の数字にならない。日本のフォロワー調査で埋めようとしている「現場の数字」の空白は、形を変えてドイツにもあります。
+          </p>
+
+          <h2>出口——2部のクラブから、世界の頂点まで</h2>
+          <p>
+            到達点は、数字が証明しています。2023年のワールドカップで、ドイツは決勝でセルビアを83対77で破り、初優勝しました。決勝で28得点を挙げたデニス・シュルーダーが大会MVPです（FIBA）。
+          </p>
+          <p>
+            その前の世代の象徴、ダーク・ノヴィツキーは、ドイツ2部のクラブからNBAに進みました。ドラフト9位指名は1998年、NBAのMVPは2007年、優勝は2011年（FIBAの回顧記事）。トップリーグのクラブではなく、地方のクラブの体育館から、世界最高の選手が出た。クラブ型の路は、細い場所からでも頂点までつながっています。
+          </p>
+
+          <h2>日本との違い／持ち帰れるもの</h2>
+          <p>
+            違いは1点に集約されます。<strong>日本は学校が育て、ドイツはクラブが育てる。</strong>
+          </p>
+          <p>
+            日本では、入口の広さ（部活は基本無料で、誰でも入れる）は学校が担保し、指導の質は教師個人に委ねられてきました。ドイツでは、入口はクラブの数（2,123）が担保し、指導の質は資格制度が担保する。どちらも「広さ」と「質」を別々の仕組みで支えていますが、割り振りが逆です。
+          </p>
+          <p>
+            地域移行で日本が直面している問いは、ドイツでは最初から問いの形が違いました。「学校の先生が担ってきたものを、誰が担うのか」ではなく、「クラブが担う前提で、質をどう揃えるか」。ドイツの答えは、資格の階段と、プロクラブへの育成義務でした。
+          </p>
+          <p>
+            持ち帰れるのは、この2つの道具です。地域クラブに受け皿を移すなら、指導者の資格をどう設計し、上のカテゴリーのクラブに何を義務づけるか。ドイツの数字は、その設計が28万人規模で実際に回っていることを示しています。
+          </p>
+
+          <table>
+            <thead>
+              <tr>
+                <th>項目</th>
+                <th>ドイツ</th>
+                <th>日本</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>育成の主役</td>
+                <td>地域クラブ（フェアアイン）</td>
+                <td>学校の部活動</td>
+              </tr>
+              <tr>
+                <td>登録・会員</td>
+                <td>DBB会員 288,444人（DOSB 2025年調査）</td>
+                <td>JBA登録 約58万人（2024年度）</td>
+              </tr>
+              <tr>
+                <td>指導者</td>
+                <td>DBBライセンス C／B／A、更新制</td>
+                <td>学校は教員が顧問。資格は路によって異なる</td>
+              </tr>
+              <tr>
+                <td>低年齢の規則</td>
+                <td>ミニ規則（U8–U12）：低いリング、全員出場、マンツーマン</td>
+                <td>ミニバス規則＋2015年マンツーマン義務化</td>
+              </tr>
+              <tr>
+                <td>上の年代のリーグ</td>
+                <td>JBBL（U16）56／NBBL（U19）40／WNBL（女子U18）24</td>
+                <td>BユースはU15 51／U18 40チーム（B.LEAGUE 2025年9月発表）</td>
+              </tr>
+              <tr>
+                <td>プロ側の育成義務</td>
+                <td>BBLライセンスの要件に育成を含む</td>
+                <td>Bリーグの育成はクラブ側の取り組みが中心</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div className={styles.sources}>
+          <h2 className={styles.serif}>出典</h2>
+          <ol>
+            <li>
+              DBB会員数 288,444人（2025年1月1日時点）・クラブ/部門数 2,123・連盟別ランキング16位：ドイツオリンピックスポーツ連盟（DOSB）『Bestandserhebung 2025』
+              https://cdn.dosb.de/user_upload/www.dosb.de/uber_uns/Bestandserhebung/Bestandserhebung_2025.pdf
+            </li>
+            <li>18歳以下 169,590人：同調査の年齢区分表（6歳以下／7–14歳／15–18歳）からの編集部合算。連盟公表の小計ではない</li>
+            <li>
+              ボランティア数（約200万人）・コーチの80%がボランティア：DOSB「Volunteer work and community involvement」（全競技の数字）
+              https://www.dosb.de/en/topics/people-and-sports-clubs/volunteer-work-and-community-involvement
+            </li>
+            <li>
+              指導者ライセンス C／B／A の段階と交付主体：DBB『Lehr- und Trainerordnung（指導者・研修規程）』
+              https://www.basketball-bund.de/wp-content/uploads/sites/2/2022/07/DBB-Lehr-und-Trainerordnung.pdf
+            </li>
+            <li>
+              学校大会「Jugend trainiert für Olympia」（バスケは実施競技）：ドイツ学校スポーツ財団『Ausschreibung 2025/26』
+              https://www.jugendtrainiert.com/fileadmin/Content/Ausschreibung/2025_26/Ausschreibung_2025-26.pdf
+            </li>
+            <li>
+              ミニバスケットボール規則（U8–U12、2024年版）：DBB規則（ヘッセン州連盟掲載版）
+              https://www.hbv-basketball.de/wp-content/uploads/2024/01/Spielregeln-Minibasketball-U8-U12-2024.pdf
+            </li>
+            <li>
+              JBBL 56チーム／NBBL 40チーム（2025-26）・両リーグとWNBLの共同決勝大会（TOP4）：NBBL公式サイト
+              https://www.nbbl-basketball.de/
+            </li>
+            <li>
+              WNBL 24チーム：DBB公式サイト（2025-26シーズン中間報告）
+              https://www.basketball-bund.de/wettbewerbe/wnbl/wnbl-news/zwischenfazit-und-ausblick-auf-restprogramm/
+            </li>
+            <li>
+              BBLライセンス規程（2026-27）における育成要件：easyCredit BBL『Lizenzstatut 2026/2027』§2・§8
+              https://cms.easycredit-bbl.de/wp-content/uploads/2026/01/easyCredit-BBL-Lizenzstatut-2026_2027.pdf
+            </li>
+            <li>
+              BBL加盟クラブの育成要件の具体（NBBL/JBBL保有、専任コーチ等）：easyCredit BBL 公表記事（2019年7月）
+              https://www.easycredit-bbl.de/de/n/news/2019/juli/ausbildungspraemien-2019
+            </li>
+            <li>
+              ALBA JUGEND の規模（参加10,000人・提携160校・89チーム）：ALBA BERLIN クラブ公式（自己申告）
+              https://www.albaberlin.de/news/details/das-delow-ding
+            </li>
+            <li>
+              月会費17ユーロの例：BERLIN BASKETS e.V. 料金規程（2025年）。1クラブの料金であり全国値ではない
+              https://www.berlin-baskets.de/wp-content/uploads/2025/07/Gebuehrenordnung_BERLINBASKETS_neu.pdf
+            </li>
+            <li>
+              2023年ワールドカップ優勝（決勝 セルビア戦83–77、シュルーダーがMVP）：FIBA
+              https://www.fiba.basketball/en/news/basketballworldcup-2023-news-dennis-schroder-carries-germany-to-first-ever-world-cup-title
+            </li>
+            <li>
+              ノヴィツキーの経歴（ドイツ2部からNBA、1998年ドラフト9位、2007年MVP、2011年優勝）：FIBA 回顧記事
+              https://www.fiba.basketball/en/news/news-nowitzki-savors-rise-of-germany-national-team-growth-of-fiba-ball
+            </li>
+            <li>日本側の数字：JBA登録 約58万人（2024年度・JBA公式資料）、B.LEAGUE U15 51／U18 40チーム（B.LEAGUE発表、2025年9月）——現在地①（<Link href="/ja/media/position-01">DATA_POSITION_01</Link>）の出典表に同じ</li>
+          </ol>
+        </div>
+      </div>
+      <MediaNextNav current="world-germany" />
+    </article>
+  );
+}
+
+/*
+ * Data article series 「現在地」 #2 — the university level.
+ * Full text source of truth:
+ * ~/workspace/proactivity/rba-media-domestic-2027-01-01/content/UNIVERSITY_01.md
+ * Research base: UNIVERSITY_DESK.md (same folder). Numbers are limited to
+ * what the desk note verified, with sources and their nature stated.
+ * Simplified Chinese edition: /zh-cn/media/position-02 (ikusei-media-cn.tsx).
+ */
+export function MediaPosition02Article() {
+  return (
+    <article>
+      <div className={styles.wrap}>
+        <header className={styles.articleHero}>
+          <p className={styles.kicker} style={{ color: "var(--orange-text)" }}>
+            データ記事 / POSITION 02
+          </p>
+          <h1 className={`${styles.articleTitle} ${styles.serif}`}>
+            現在地②——大学バスケは「通過点」になったのか
+          </h1>
+          <p className={styles.articleMeta}>
+            発行：{MEDIA_BRAND}（運営：Riot Basketball Academy）／ 2027年1月
+            <br />
+            数値はすべて出典を明記しています。出典の性質（一次資料／二次集計）も区別しました。
+          </p>
+          <p className={styles.disclosure}>
+            開示：この記事は、RBAが運営するメディア「{MEDIA_BRAND}」の記事です。編集方針は「<Link href="/ja/media/about">このメディアについて</Link>」に公開しています。
+          </p>
+        </header>
+
+        <div className={styles.body}>
+          <p>
+            <Link href="/ja/media/position-01">第1回</Link>では、土台の数字を並べました。登録選手約58万人、その大半は育成年代で、上の方は細い。今回は、その「上の方」の真ん中にある階層、大学バスケを見ます。
+          </p>
+          <p>
+            高校を卒業した選手は、どこへ行くのか。大学は今、日本のバスケの梯子のどこに位置しているのか。通過点なのか、終点なのか。それを、制度と数字で確かめます。
+          </p>
+
+          <h2>大学バスケの姿——651チームと、1万2千人</h2>
+          <p>
+            日本の大学バスケを統括するのは、全日本大学バスケットボール連盟（JUBF）です。登録チームは男子361、女子290（2025年、JUBF発表）。全国を9地区に分け、地区ごとの学生連盟がリーグ戦を運営しています。関東のリーグ戦は2025年で第101回、関西は第100回。学校の部活の延長ではなく、百年単位の歴史を持つ学生競技の世界です。
+          </p>
+          <p>
+            JBAの登録で「大学」の区分にいる選手は12,315人（2024年度、JBA公式資料）。約58万人の登録全体から見れば、およそ2%です。U18の登録が13万人を超えることと並べると、高校から大学へ競技登録を続ける選手は、単純比較で1割に満たない計算になります（年度も集計の方法も違う数字の単純比較です。同一の集団を追跡した統計は、公表されていません）。
+          </p>
+          <p>
+            頂点の大会はインカレです。男女各40校が地区予選を勝ち抜いて集まり、グループステージと決勝トーナメントで大学日本一を決める（2025年大会）。登録651チームのうち、インカレの舞台に立つのは男女80チーム。大学バスケの日常は地区リーグにあり、頂点はその先の細い部分にあります。この形は、下の階層で見た「広い土台と細い高速路」と同じです。
+          </p>
+
+          <h2>変わったのは「出口」の制度</h2>
+          <p>
+            長く、日本の大学バスケは「目的地」でした。4年間プレーして、卒業して、教員になるか、一般企業に就職するか。プロは、その先にある例外的な進路でした。
+          </p>
+          <p>その前提が、制度の側から動き始めています。</p>
+          <p>
+            一つは特別指定選手です。在学のまま、所属する大学に登録を残して、Bリーグの公式戦に出られる。利用者は2016-17シーズンの32人から、2019-20シーズンの52人へ増えました（FIBA公表資料）。大学にいながら、プロの試合を経験できる。これはもう「卒業してからプロ」ではありません。
+          </p>
+          <p>
+            もう一つは、2026年に始まったB.LEAGUEドラフトです。第1回は2026年1月29日に開かれ、第2回は2027年1月28日の予定。B.PREMIERへの新人入団は原則としてドラフト経由になり、大学生は在学のまま志望届を出して指名の対象になります（B.LEAGUE公式規程）。指名されれば、交渉権はクラブに帰属する。大学4年生の進路は、「卒業後に自由に交渉するもの」から「在学中に決まるもの」へ変わりました。
+          </p>
+          <p>
+            女子の側にも接続の制度はあります。Wリーグにはドラフトはなく、チームからの打診で入団が決まりますが、卒業見込みの学生が内定先に卒業前から登録できるアーリーエントリーが2016-17シーズンからあります。男子の特別指定と違い、学校側の登録を外してから使う制度で、「在学中にプロを経験する」設計は男子の方が先行しています。
+          </p>
+          <p>
+            制度だけ見れば、大学は「通過点」になりつつある。ただし、数字の裏づけには限界があります。特別指定選手の利用者数は、2019-20シーズンの52人を最後に、シーズン総数の公式な集計が公表されていません。Bリーグは個別の加入発表は出しますが、束ねた数字は出していない。接続が太くなっているのかどうかを、公表データだけでは追いきれないのです。
+          </p>
+
+          <h2>「見られる量」にも、細さはある</h2>
+          <p>もう一つ、記録しておくべき変化があります。インカレの配信です。</p>
+          <p>
+            インカレは2024年大会までバスケットLIVEで扱われていました。2025年大会から移っています。男子はJ SPORTSオンデマンドが全48試合を独占配信し、女子はUNIVAS公式YouTubeのメンバーシップ限定で、2回戦以降の16試合が配信されました（大会配信案内）。2026年大会では、男子は同じく全48試合が配信された一方、女子は準決勝・3位決定戦・決勝の4試合のみで、グループステージと準々決勝には配信がありませんでした（連盟の配信案内に基づく報道による）。
+          </p>
+          <p>
+            高校のウインターカップは、男女全118試合が配信されます。大学の頂点の大会で、女子の序盤戦の映像が存在しない。この非対称は、競技力の話ではありません。次の階層を目指す中高生が「大学バスケの日常」を目にする機会そのものの話です。
+          </p>
+          <p>
+            地区リーグの姿も一様ではありません。関東の男子1部はJ SPORTSオンデマンドで全試合が見られます。関西の男子1部は、連盟の公式YouTubeで全試合が無料配信されています。同じ大学バスケでも、地区によって「見られるかどうか」の設計が違う。全国を束ねる配信の形は、まだありません。
+          </p>
+
+          <h2>世界の物差し——NCAAは、通過点として設計されている</h2>
+          <p>
+            大学バスケの世界の中心は、アメリカのNCAAです。ディビジョンIの男子は356チーム・5,769人、女子は354チーム・5,153人（2024-25、NCAAの参加統計）。アメリカの高校バスケ選手からディビジョンIに届くのは約1.1%で、その先にNBAドラフトがあります。NCAAの大学は、奨学金で選手を集め、毎年ドラフトで入れ替わることを前提にした、徹底して「通過点」の設計です。68チームが一発勝負でぶつかるマーチマッドネスは、その通過点を国民的な興行に変える装置でもあります。
+          </p>
+          <p>
+            日本の大学は、その逆の設計で育ってきました。学位と、卒業後の進路が前提にある。だからこそ、部活の4年間は「競技者としての最後の時間」にもなり得たし、教員や一般企業への就職という、競技の外の出口が太かった。
+          </p>
+          <p>
+            その日本の大学から、世界の通過点に直接入った例はあります。八村塁は明成高校からゴンザガ大学へ進み、2019年のNBAドラフトで9位指名を受けました。富永啓生は2年制のジュニアカレッジ（レンジャー・カレッジ）を経てネブラスカ大学へ編入し、卒業後はGリーグを経てBリーグに戻っています（ネブラスカ大学公式プロフィール）。2026-27シーズンの開幕時点では、NCAAディビジョンIに日本人選手が男子6人・女子4人の計10人いるという集計があります（Denjuの集計による単一出典の数字です）。
+          </p>
+          <p>
+            10人です。日本の大学登録1万2千人と並べると、海外の大学へ渡る道は、まだ「制度」ではなく「個人の到達」の集まりだと言えます。
+          </p>
+
+          <h2>測れていない数字がある</h2>
+          <p>正直に書きます。大学バスケには、公表されていない数字が下の階層以上に多い。</p>
+          <p>
+            スポーツ推薦や特待生の制度は、大学ごとに設計がまったく違い、人数も金額も、全国を束ねた統計は存在しません。どれだけの選手が、どれだけの支援を受けて大学で競技を続けているのかは、外からは分からない。地区リーグの観客数や配信の視聴数も公表されていません。大学ごとの卒業後の進路——プロ、教員、一般就職の割合——を束ねたデータもありません。
+          </p>
+          <p>
+            つまり大学バスケは、制度の変化は追えるのに、その変化の「量」が追えない階層です。特別指定も、ドラフトも、始まったことは事実です。でも、それが梯子の太さをどれだけ変えたのかは、今の公表データでは測れません。
+          </p>
+          <p>
+            大学は通過点になったのか。答えは、制度の上では「なり始めている」、数字の上では「まだ確かめようがない」です。その両方を書くことが、この階層の現在地だと思います。
+          </p>
+          <p>
+            次回は、この梯子を外から見たときの話——海外の大学・クラブが日本の育成をどう見ているかを取り上げます。
+          </p>
+        </div>
+
+        <div className={styles.sources}>
+          <h2 className={styles.serif}>出典</h2>
+          <ol>
+            <li>
+              JUBF登録チーム数（男子361／女子290、2025年）：楽天グループと全日本大学バスケットボール連盟の共同発表資料
+              https://corp.rakuten.co.jp/news/update/2025/0121_01.html
+            </li>
+            <li>
+              JBA登録選手数（「大学」区分12,315人＝男子8,055／女子4,260、2024年度・2025年3月1日時点）：日本バスケットボール協会 公式資料
+              https://www.japanbasketball.jp/wp-content/uploads/athlete_2024.pdf
+            </li>
+            <li>第77回インカレ大会概要（男女各40校・グループステージ＋決勝トーナメント）：JBA／全日本大学バスケットボール連盟発表（2025年）</li>
+            <li>特別指定選手数の推移（32人→52人、2016-17→2019-20）：FIBA公表資料</li>
+            <li>
+              B.LEAGUEドラフト（第1回2026年1月29日・大学生の志望届・指名と交渉権）：B.LEAGUE公式「特定新人選手選択会議（ドラフト）規程」
+              https://www.bleague.jp/files/user/about/pdf/r-50.pdf ／ 公式ドラフト案内 https://www.bleague.jp/draft2026/about/
+            </li>
+            <li>Wリーグ アーリーエントリー（2016-17シーズン導入）：Wリーグ登録規程に基づく公開情報</li>
+            <li>インカレ配信の移管（2025年：男子J SPORTSオンデマンド全48試合、女子UNIVAS公式YouTubeメンバーシップ16試合／2026年：女子は準決勝以降4試合のみ）：J SPORTS公式サイトの大学バスケ案内、および大会配信案内に基づく報道</li>
+            <li>関東大学リーグ戦の配信（男子1部全試合、J SPORTSオンデマンド）：J SPORTS公式の年間配信予定</li>
+            <li>関西学生リーグ戦の配信（男子1部全試合を連盟公式YouTubeで無料配信）：関西学生バスケットボール連盟／FASTBREAKSの配信案内</li>
+            <li>NCAA参加統計（2024-25：ディビジョンI男子356チーム・5,769人、女子354チーム・5,153人、高校→ディビジョンI約1.1%）：NCAA Sports Sponsorship and Participation Rates Report およびNCAA公表資料に基づく集計</li>
+            <li>
+              富永啓生の経歴（レンジャー・カレッジ→ネブラスカ大学）：ネブラスカ大学公式プロフィール
+              https://huskers.com/sports/mens-basketball/roster/player/keisei-tominaga
+            </li>
+            <li>
+              NCAAディビジョンIの日本人選手数（2026-27開幕時点：男子6人・女子4人）：Denjuの集計（単一出典）
+              https://denju.io/news/ncaa-season-opens-with-six-japanese-mens-players-and-four-womens-players-6d387782-18ad-4caa-9f63-b2567d7e1cd1
+            </li>
+            <li>八村塁の経歴（明成高校・ゴンザガ大学・2019年ドラフト9位）：RBA『日本青少年篮球发展白皮书 2027』第1章で確認（現在地① 出典6と同一）</li>
+          </ol>
+        </div>
+      </div>
+      <MediaNextNav current="position-02" />
     </article>
   );
 }
