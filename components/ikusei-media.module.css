@@ -28,6 +28,13 @@
   margin: 0 0 26px;
   font-weight: 600;
 }
+.heroTagline {
+  font-size: clamp(19px, 2.6vw, 24px);
+  letter-spacing: .06em;
+  line-height: 1.6;
+  color: var(--paper);
+  margin: 0 0 30px;
+}
 .heroLead {
   max-width: 720px;
   font-size: 17px;

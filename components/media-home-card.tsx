@@ -3,8 +3,9 @@ import { MEDIA_BRAND, MEDIA_BRAND_ROMAJI, MEDIA_TAGLINE } from "./ikusei-media";
 import styles from "./media-home-card.module.css";
 
 /*
- * Homepage entry to the development media (「育成の現場」, provisional name —
- * the single rename point is MEDIA_BRAND in components/ikusei-media.tsx).
+ * Homepage entry to the development media (「育つ現場」, formally decided
+ * 2027-01-01 — the single rename point is MEDIA_BRAND in
+ * components/ikusei-media.tsx).
  * Navy card mirrors the media's own hero; placed in the "learn / read" zone
  * of the JA homepage, away from the payment paths.
  */

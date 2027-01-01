@@ -2,15 +2,19 @@ import Link from "next/link";
 import styles from "./ikusei-media.module.css";
 
 /*
- * PROVISIONAL BRAND NAME — 「育成の現場」 is the recommended candidate only.
- * The final brand name is the user's decision (see BRAND.md / DECISIONS.md in
+ * BRAND NAME — 「育つ現場」 (SODATSU GENBA), formally decided by the user on
+ * 2027-01-01 (see BRAND.md / DECISIONS.md in
  * ~/workspace/proactivity/rba-media-domestic-2027-01-01/).
+ * Tagline: 「勝敗の前に、育ちを見よう。」
+ * The former provisional name 「育成の現場」 is kept as a subtitle / SEO anchor
+ * in the hub page metadata (app/ja/media/page.tsx).
  * To rename the media, change MEDIA_BRAND / MEDIA_BRAND_ROMAJI here and the
  * page metadata titles — nothing else in this file hard-codes the name.
  */
-export const MEDIA_BRAND = "育成の現場";
-export const MEDIA_BRAND_ROMAJI = "IKUSEI GENBA";
-export const MEDIA_TAGLINE = "バスケットボールの育成を、データと現場の声で追う。";
+export const MEDIA_BRAND = "育つ現場";
+export const MEDIA_BRAND_ROMAJI = "SODATSU GENBA";
+export const MEDIA_TAGLINE = "勝敗の前に、育ちを見よう。";
+export const MEDIA_DESCRIBE = "バスケットボールの育成を、データと現場の声で追う。";
 
 const pillars = [
   {
@@ -78,6 +82,7 @@ export function MediaHome() {
         <div className={styles.wrap}>
           <p className={styles.kicker}>{MEDIA_BRAND_ROMAJI} — YOUTH BASKETBALL DEVELOPMENT MEDIA</p>
           <h1 className={`${styles.heroTitle} ${styles.serif}`}>{MEDIA_BRAND}</h1>
+          <p className={`${styles.heroTagline} ${styles.serif}`}>{MEDIA_TAGLINE}</p>
           <p className={styles.heroLead}>
             日本のバスケットボールの「育成」を専門に取材するメディアです。学校の部活動、地域クラブ、Bリーグのユースチーム、アカデミー。子どもが育つ場所はひとつではありません。その全部を横断して、データと、現場の指導者の声で記録します。
           </p>
@@ -199,6 +204,7 @@ export function MediaHome() {
                 </h3>
                 <p className={styles.itemSummary}>
                   白皮書『日本青少年篮球发展白皮书 2027』と連載は、<Link href="/zh-cn/international/japan-youth-hoops">中国語版ページ</Link>と<Link href="/zh-cn/journal">中文ジャーナル</Link>で発信しています。
+                  <a href="/downloads/japan-youth-basketball-whitepaper-2027-cn.pdf">白皮書（PDF・简体中文）をダウンロード</a>
                 </p>
               </div>
             </li>
@@ -221,7 +227,7 @@ export function MediaHome() {
         <div className={styles.wrap}>
           <p className={styles.sectionIndex}>WHAT WE COVER</p>
           <h2 className={`${styles.sectionTitle} ${styles.serif}`}>4つの柱</h2>
-          <p className={styles.sectionLead}>{MEDIA_TAGLINE}扱う範囲は、この4つに絞ります。</p>
+          <p className={styles.sectionLead}>{MEDIA_DESCRIBE}扱う範囲は、この4つに絞ります。</p>
           <div className={styles.pillars}>
             {pillars.map((p) => (
               <div key={p.num} className={styles.pillar}>
@@ -415,6 +421,12 @@ export function MediaAbout() {
             <p>このメディアは、Riot Basketball Academy（RBA、仙台）が運営しています。隠しません。</p>
             <p>
               RBAは育成年代の指導と国際交流を行うアカデミーであり、このメディアの発行人である西尾優人は、RBAの指導者です。つまり私たちは「外から眺める報道」ではなく、「現場にいる当事者による記録」です。強み（現場に入れること）と弱み（自分たちの宣伝に見えること）は、分かっています。だからルールを先に公開し、それに沿って運営します。
+            </p>
+            <p>
+              {MEDIA_BRAND}が目指すのは、日本を代表する育成世代のメディアパートナーになることです。大会やクラブ、学校といった現場の担い手と並び、育成の記録と、進路を考えるための材料を積み上げていく。その役割を引き受ける立場から書きます。
+            </p>
+            <p>
+              編集の軸は、日本の育成を世界のバスケットボールとつないで見ること、そして日本の現在地を、データに基づいて正直に示すことです。持ち上げるための記事は書きません。現在地が分からなければ、次に何をすべきかも決められないからです。
             </p>
           </div>
 
