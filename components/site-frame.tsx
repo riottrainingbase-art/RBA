@@ -4,7 +4,7 @@ import { DevelopmentJourneyLink } from "./development-journey-link";
 import { DocumentLanguage } from "./document-language";
 import { ui } from "./ui-copy";
 import Image from "next/image";
-import { ArrowRight, ArrowUpRight, House, MessageCircle } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ChevronDown, House, MessageCircle } from "lucide-react";
 import { PublicUpdateBanner } from "./public-update-banner";
 import brandStyles from "./site-brand.module.css";
 import navigationStyles from "./site-navigation.module.css";
@@ -26,6 +26,20 @@ const labels = {
 const languageLabels:Record<Locale,string>={en:"EN",ja:"日本語","zh-tw":"繁中","zh-cn":"简中",ko:"한국어"};
 const governanceLabels:Record<Locale,string>={en:"Organisation & governance",ja:"団体概要・会則","zh-tw":"團體概要・規章","zh-cn":"团体概要·规章",ko:"단체 개요・규약"};
 const safetyLabels:Record<Locale,string>={en:"Terms & safeguarding",ja:"参加規約・安全・キャンセル","zh-tw":"參加規範・安全・取消","zh-cn":"参加规范·安全·取消",ko:"참가 규정・안전・취소"};
+const paymentsHelpLabels:Record<Locale,string>={en:"Payment and receipt help",ja:"決済・領収書のご案内","zh-tw":"付款及收據指南","zh-cn":"付款及收据指南",ko:"결제 및 영수증 안내"};
+
+// Grouped site index: a short list of top-level groups, each with its pages
+// nested underneath. The mobile menu collapses each group; the footer shows
+// the same groups with their pages indented. No page is added or removed —
+// the flat 20+ item list is only reorganised.
+type NavLeaf = readonly [string, string];
+type NavGroup = {
+  label: string;
+  href?: string;
+  items: readonly NavLeaf[];
+  tail?: { label: string; items: readonly NavLeaf[] };
+};
+
 const purposeLabels:Record<Locale,string>={
   en:"RBA operates for youth development, not the distribution of profits. Participation fees support safe, sustainable activities. The current Japanese bylaws prohibit distributing surpluses to members.",
   ja:"RBAは育成年代の健全育成・交流を目的として運営します。参加費は活動と安全管理の財源とし、剰余金を構成員に分配しないことを会則で定めています。",
@@ -55,45 +69,83 @@ function languageSwitchLabel(lang:Locale,page?:LanguagePage){
 
 export function SiteFrame({ children, locale="en", languagePage }: { children:React.ReactNode; locale?:Locale; languagePage?:LanguagePage; compact?:boolean }) {
   const c=labels[locale];
-  const nav: readonly (readonly [string,string])[] = locale==="ja" ? [
-    ["スクール・体験","/ja/sendai-school"],
-    ["U12","/ja/u12"],
-    ["U15","/ja/u15"],
-    ["GREAM","/ja/gream"],
-    ["クリニック","/ja/opportunities"],
-    ["RTB・身体能力開発","/ja/rtb"],
-    ["指導者の学び","/ja/journal"],
-    ["育つ現場（メディア）","/ja/media"],
-    ["サービス・料金","/ja/services"],
-    ["海外交流","/ja/international"],
-    ["パートナー","/ja/partners"],
-  ] : locale==="zh-cn" ? [
-    ["篮球学校／体验","/zh-cn/sendai-school"],["U12","/zh-cn/u12"],["U15","/zh-cn/u15"],["GREAM","/zh-cn/gream"],["活动日程","/zh-cn/schedule"],["RTB体能训练","/zh-cn/rtb"],["教练教育","/zh-cn/d-hub/coaches"],["RBA JOURNAL","/zh-cn/journal"],["服务与费用","/zh-cn/services"],["赴日篮球交流","/zh-cn/international"],["合作伙伴","/zh-cn/partners"]
-  ] : locale==="zh-tw" ? [
-    ["籃球學校／體驗","/zh-tw/sendai-school"],["U12","/zh-tw/u12"],["U15","/zh-tw/u15"],["GREAM","/zh-tw/gream"],["活動日程","/zh-tw/schedule"],["RTB體能訓練","/zh-tw/rtb"],["教練教育","/zh-tw/d-hub/coaches"],["RBA JOURNAL","/zh-tw/journal"],["服務與費用","/zh-tw/services"],["赴日籃球交流","/zh-tw/international"],["合作夥伴","/zh-tw/partners"]
-  ] : [
-    [({en:"Activities","zh-tw":"尋找活動","zh-cn":"寻找活动",ko:"활동 찾기",ja:"活動を探す"})[locale],localePath(locale,"opportunities")],
-    [({en:"Learning","zh-tw":"培育學習","zh-cn":"培育学习",ko:"육성 배우기",ja:"育成を学ぶ"})[locale],localePath(locale,"journal")],
-    [({en:"Host / partner","zh-tw":"主辦・合作","zh-cn":"主办·合作",ko:"개최·협력",ja:"開催・連携"})[locale],localePath(locale,"organizer")],
-    [({en:"International","zh-tw":"國際交流","zh-cn":"国际交流",ko:"국제 교류",ja:"海外交流"})[locale],localePath(locale,"international")],
-    [({en:"Services & fees","zh-tw":"服務與費用","zh-cn":"服务与费用",ko:"서비스·요금",ja:"サービス・料金"})[locale],localePath(locale,"services")],
-    [c.about,localePath(locale,"about")],
-  ];
-  // Display only four first-level routes in the desktop header. The full index remains in the menu and footer.
-  const primaryNav: readonly (readonly [string,string])[] = locale==="ja"
-    ? [["申込・決済","/ja/registration"],["スクール・体験","/ja/sendai-school"],["指導者の学び","/ja/coaches"],["海外交流","/ja/international"]]
-    : locale==="zh-cn"?[["报名与付款","/zh-cn/registration"],["活动日程","/zh-cn/schedule"],["服务与费用","/zh-cn/services"],["赴日篮球交流","/zh-cn/international"]]: locale==="zh-tw"?[["報名與付款","/zh-tw/registration"],["活動日程","/zh-tw/schedule"],["服務與費用","/zh-tw/services"],["赴日籃球交流","/zh-tw/international"]]: locale==="en"?[["Events","/schedule"],["Register & pay","/registration"],["Services & fees","/services"],["International","/international"]]:[[c.payments,localePath(locale,"registration")],...nav.slice(0,3)];
   const whatsappHref=`https://wa.me/818032483703?text=${encodeURIComponent(c.message)}`;
   const governanceHref=localePath(locale,"about/governance");
   const authReady=process.env.RBA_AUTH_EMAIL_READY==="true";
   // Always enter through the member app when auth is live. Existing sessions open immediately; signed-out users are redirected to login and returned to the app afterwards.
   const memberHref=authReady?`${locale==="en"?"":`/${locale}`}/my-homecourt/app`:localePath(locale,"my-homecourt");
+  const navGroups: readonly NavGroup[] = locale==="ja" ? [
+    { label:"スクール・体験", href:"/ja/sendai-school", items:[
+      ["U12","/ja/u12"],["U15","/ja/u15"],["GREAM","/ja/gream"],["クリニック","/ja/opportunities"],["RTB・身体能力開発","/ja/rtb"],["開催日程","/ja/schedule"],
+    ]},
+    { label:"育つ現場（メディア）", href:"/ja/media", items:[] },
+    { label:"指導者の学び・D-HUB", href:"/ja/d-hub", items:[
+      ["指導者の学び","/ja/journal"],["D-HUBパートナー","/ja/d-hub/partners"],
+    ]},
+    { label:"海外交流", href:"/ja/international", items:[] },
+    { label:"料金・申込", items:[
+      ["サービス・料金","/ja/services"],["申込・決済","/ja/registration"],["継続プラン・会員","/ja/membership"],["決済・領収書のご案内","/ja/payments"],
+    ]},
+    { label:"RBAについて", href:"/ja/about", items:[
+      ["実績","/ja/results"],["最新情報・運営状況","/ja/updates"],["パートナー","/ja/partners"],["RBAを応援する","/ja/support"],["MY HOME COURT",memberHref],[governanceLabels[locale],governanceHref],[safetyLabels[locale],localePath(locale,"policies")],
+    ], tail:{ label:"地域", items:[["RBA福岡","/ja/fukuoka"],["RBA佐賀","/ja/saga"],["RBA沖縄・会員相談","/ja/okinawa"]] } },
+    { label:"お問い合わせ", href:"/ja/contact", items:[] },
+  ] : locale==="zh-cn" ? [
+    { label:"篮球学校／体验", href:"/zh-cn/sendai-school", items:[
+      ["U12","/zh-cn/u12"],["U15","/zh-cn/u15"],["GREAM","/zh-cn/gream"],["RTB体能训练","/zh-cn/rtb"],["活动日程","/zh-cn/schedule"],
+    ]},
+    { label:"教练教育", href:"/zh-cn/d-hub/coaches", items:[
+      ["RBA JOURNAL","/zh-cn/journal"],
+    ]},
+    { label:"赴日篮球交流", href:"/zh-cn/international", items:[] },
+    { label:"服务与费用", href:"/zh-cn/services", items:[
+      [c.payments,localePath(locale,"registration")],[paymentsHelpLabels[locale],localePath(locale,"payments")],
+    ]},
+    { label:"关于RBA", href:"/zh-cn/about", items:[
+      ["合作伙伴","/zh-cn/partners"],["MY HOME COURT",memberHref],[governanceLabels[locale],governanceHref],[safetyLabels[locale],localePath(locale,"policies")],
+    ]},
+    { label:"联系我们", href:"/zh-cn/contact", items:[] },
+  ] : locale==="zh-tw" ? [
+    { label:"籃球學校／體驗", href:"/zh-tw/sendai-school", items:[
+      ["U12","/zh-tw/u12"],["U15","/zh-tw/u15"],["GREAM","/zh-tw/gream"],["RTB體能訓練","/zh-tw/rtb"],["活動日程","/zh-tw/schedule"],
+    ]},
+    { label:"教練教育", href:"/zh-tw/d-hub/coaches", items:[
+      ["RBA JOURNAL","/zh-tw/journal"],
+    ]},
+    { label:"赴日籃球交流", href:"/zh-tw/international", items:[] },
+    { label:"服務與費用", href:"/zh-tw/services", items:[
+      [c.payments,localePath(locale,"registration")],[paymentsHelpLabels[locale],localePath(locale,"payments")],
+    ]},
+    { label:"關於RBA", href:"/zh-tw/about", items:[
+      ["合作夥伴","/zh-tw/partners"],["MY HOME COURT",memberHref],[governanceLabels[locale],governanceHref],[safetyLabels[locale],localePath(locale,"policies")],
+    ]},
+    { label:"聯絡我們", href:"/zh-tw/contact", items:[] },
+  ] : [
+    { label:({en:"Activities","zh-tw":"尋找活動","zh-cn":"寻找活动",ko:"활동 찾기",ja:"活動を探す"})[locale], href:localePath(locale,"opportunities"), items:[
+      [c.schedule,localePath(locale,"schedule")],
+    ]},
+    { label:({en:"Learning","zh-tw":"培育學習","zh-cn":"培育学习",ko:"육성 배우기",ja:"育成を学ぶ"})[locale], href:localePath(locale,"journal"), items:[] },
+    { label:({en:"International","zh-tw":"國際交流","zh-cn":"国际交流",ko:"국제 교류",ja:"海外交流"})[locale], href:localePath(locale,"international"), items:[
+      [({en:"Host / partner","zh-tw":"主辦・合作","zh-cn":"主办·合作",ko:"개최·협력",ja:"開催・連携"})[locale],localePath(locale,"organizer")],
+    ]},
+    { label:({en:"Services & fees","zh-tw":"服務與費用","zh-cn":"服务与费用",ko:"서비스·요금",ja:"サービス・料金"})[locale], href:localePath(locale,"services"), items:[
+      [paymentsHelpLabels[locale],localePath(locale,"payments")],
+    ]},
+    { label:c.about, href:localePath(locale,"about"), items:[
+      ["MY HOME COURT",memberHref],[governanceLabels[locale],governanceHref],[safetyLabels[locale],localePath(locale,"policies")],
+    ]},
+    { label:c.contact, href:localePath(locale,"contact"), items:[] },
+  ];
+  // Display only four first-level routes in the desktop header. The full grouped index remains in the menu and footer.
+  const primaryNav: readonly (readonly [string,string])[] = locale==="ja"
+    ? [["申込・決済","/ja/registration"],["スクール・体験","/ja/sendai-school"],["指導者の学び","/ja/coaches"],["海外交流","/ja/international"]]
+    : locale==="zh-cn"?[["报名与付款","/zh-cn/registration"],["活动日程","/zh-cn/schedule"],["服务与费用","/zh-cn/services"],["赴日篮球交流","/zh-cn/international"]]: locale==="zh-tw"?[["報名與付款","/zh-tw/registration"],["活動日程","/zh-tw/schedule"],["服務與費用","/zh-tw/services"],["赴日籃球交流","/zh-tw/international"]]: locale==="en"?[["Events","/schedule"],["Register & pay","/registration"],["Services & fees","/services"],["International","/international"]]:[[c.payments,localePath(locale,"registration")],["활동 찾기",localePath(locale,"opportunities")],["육성 배우기",localePath(locale,"journal")],["개최·협력",localePath(locale,"organizer")]];
   return <div className={`site-shell locale-${locale} ${brandStyles.theme}`} lang={locale==="zh-tw"?"zh-Hant-TW":locale==="zh-cn"?"zh-Hans-CN":locale}><DocumentLanguage language={locale==="zh-tw"?"zh-Hant-TW":locale==="zh-cn"?"zh-Hans-CN":locale}/>
     <a className="skip-link" href="#main-content">{({en:"Skip to content",ja:"本文へ移動","zh-tw":"跳至內容","zh-cn":"跳至内容",ko:"본문으로 이동"})[locale]}</a>
     <header className={`site-header ${navigationStyles.header}`}>
       <a href={localePath(locale)} className="brand-lockup" aria-label={ui(locale,"home")}><Image className="brand-logo" src="/rba-logo-original.jpg" alt="Riot Basketball Academy RBA logo" width={203} height={312} priority/><span>RIOT BASKETBALL<br/>ACADEMY</span></a>
       <nav aria-label={ui(locale,"nav")}>{primaryNav.map(([label,href])=><a key={href} href={href}>{label}</a>)}</nav>
-      <details className="mobile-site-menu"><summary>{({en:"MENU",ja:"メニュー","zh-tw":"選單","zh-cn":"菜单",ko:"메뉴"})[locale]}</summary><div><a className="mobile-menu-primary" href={localePath(locale,"registration")}>{c.payments}<ArrowRight size={16}/></a><a className="mobile-menu-member" href={memberHref}><House size={16} aria-hidden="true"/>{({en:"MY HOMECOURT / RBA ID",ja:"MY HOMECOURT・RBA ID","zh-tw":"MY HOMECOURT / RBA ID","zh-cn":"MY HOMECOURT / RBA ID",ko:"MY HOMECOURT / RBA ID"})[locale]}<ArrowRight size={16} aria-hidden="true"/></a>{nav.map(([label,href])=><a key={href} href={href}>{label}</a>)}<a href={localePath(locale,"schedule")}>{c.schedule}</a><a href={localePath(locale,"payments")}>{({en:"Payment and receipt help",ja:"決済・領収書のご案内","zh-tw":"付款及收據指南","zh-cn":"付款及收据指南",ko:"결제 및 영수증 안내"})[locale]}</a><a href={governanceHref}>{governanceLabels[locale]}</a><a href={localePath(locale,"policies")}>{safetyLabels[locale]}</a>{locale==="ja"&&<a href="/ja/updates">最新情報・開催状況</a>}<a href={localePath(locale,"contact")}>{c.contact}</a>{locale==="zh-cn"&&<a href="/zh-cn/contact#wechat">微信中文咨询</a>}<div className="mobile-menu-languages" role="group" aria-label="Language / 言語">{(Object.keys(languageLabels) as Locale[]).map(lang=><a key={lang} href={localePath(lang,languagePage)} aria-current={lang===locale?"true":undefined} hrefLang={lang==="zh-tw"?"zh-Hant-TW":lang==="zh-cn"?"zh-Hans":lang} title={languageSwitchLabel(lang,languagePage)} aria-label={languageSwitchLabel(lang,languagePage)}>{languageLabels[lang]}{localizedEquivalent(lang,languagePage)!==languagePage&&<span aria-hidden="true"> ↗</span>}</a>)}<a href={malayPathFor(languagePage)} hrefLang="ms" lang="ms" aria-label="Bahasa Melayu · Panduan berkaitan">BM ↗</a></div></div></details>
+      <details className="mobile-site-menu"><summary>{({en:"MENU",ja:"メニュー","zh-tw":"選單","zh-cn":"菜单",ko:"메뉴"})[locale]}</summary><div><a className="mobile-menu-primary" href={localePath(locale,"registration")}>{c.payments}<ArrowRight size={16}/></a><a className="mobile-menu-member" href={memberHref}><House size={16} aria-hidden="true"/>{({en:"MY HOMECOURT / RBA ID",ja:"MY HOMECOURT・RBA ID","zh-tw":"MY HOMECOURT / RBA ID","zh-cn":"MY HOMECOURT / RBA ID",ko:"MY HOMECOURT / RBA ID"})[locale]}<ArrowRight size={16} aria-hidden="true"/></a>{navGroups.map(group=>group.items.length===0?<a key={group.href} href={group.href}>{group.label}</a>:<details className="mobile-menu-group" key={group.label}><summary>{group.href?<a href={group.href}>{group.label}</a>:<span>{group.label}</span>}<ChevronDown size={17} aria-hidden="true"/></summary><div className="mobile-menu-sub">{group.items.map(([label,href])=><a key={href+label} href={href}>{label}</a>)}{group.tail&&<><p className="mobile-menu-subhead">{group.tail.label}</p>{group.tail.items.map(([label,href])=><a key={href+label} href={href}>{label}</a>)}</>}</div></details>)}{locale==="zh-cn"&&<a href="/zh-cn/contact#wechat">微信中文咨询</a>}<div className="mobile-menu-languages" role="group" aria-label="Language / 言語">{(Object.keys(languageLabels) as Locale[]).map(lang=><a key={lang} href={localePath(lang,languagePage)} aria-current={lang===locale?"true":undefined} hrefLang={lang==="zh-tw"?"zh-Hant-TW":lang==="zh-cn"?"zh-Hans":lang} title={languageSwitchLabel(lang,languagePage)} aria-label={languageSwitchLabel(lang,languagePage)}>{languageLabels[lang]}{localizedEquivalent(lang,languagePage)!==languagePage&&<span aria-hidden="true"> ↗</span>}</a>)}<a href={malayPathFor(languagePage)} hrefLang="ms" lang="ms" aria-label="Bahasa Melayu · Panduan berkaitan">BM ↗</a></div></div></details>
       <div className="header-actions">
         <a href={memberHref} className="header-member"><House size={17}/><span>{({en:"RBA ID",ja:"RBA ID","zh-tw":"RBA ID","zh-cn":"RBA ID","ko":"RBA ID"})[locale]}</span><ArrowRight size={14}/></a>
         <a href={locale==="zh-cn"?"/zh-cn/contact#wechat":whatsappHref} className="header-whatsapp" target={locale==="zh-cn"?undefined:"_blank"} rel={locale==="zh-cn"?undefined:"noreferrer"}><MessageCircle size={16}/><span>{locale==="zh-cn"?"微信咨询":"WhatsApp"}</span></a>
@@ -106,7 +158,7 @@ export function SiteFrame({ children, locale="en", languagePage }: { children:Re
     <main id="main-content">{children}<DevelopmentJourneyLink/></main>
     <footer className="site-footer">
       <div className="footer-brand"><Image className="footer-logo" src="/rba-logo-original.jpg" alt="Riot Basketball Academy RBA logo" width={203} height={312}/><p>{c.statement}</p></div>
-      <div><p className="footer-label">{c.explore}</p>{nav.map(([label,href])=><a key={href} href={href}>{label}</a>)}<a href={memberHref}>MY HOME COURT</a><a href={localePath(locale,"payments")}>{c.payments}</a><a href={localePath(locale,"contact")}>{c.contact}</a>{locale==="en" && <a href="/results">Track record</a>}{locale==="ja" && <><a href="/ja/about">RBAについて</a><a href="/ja/membership">継続プラン・会員</a><a href="/ja/d-hub/partners">D-HUBパートナー（自治体・学校・協賛）</a><a href="/ja/results">実績</a><a href="/ja/updates">最新情報・運営状況</a><a href="/ja/support">RBAを応援する</a></>}{locale==="ja" && <><a href="/ja/fukuoka">RBA福岡</a><a href="/ja/saga">RBA佐賀</a><a href="/ja/okinawa">RBA沖縄・会員相談</a></>}</div>
+      <div><p className="footer-label">{c.explore}</p>{navGroups.map(group=>group.items.length===0?<a key={group.href} href={group.href}>{group.label}</a>:<div className="footer-nav-group" key={group.label}>{group.href?<a className="footer-group-head" href={group.href}>{group.label}</a>:<p className="footer-group-head">{group.label}</p>}{group.items.map(([label,href])=><a key={href+label} href={href}>{label}</a>)}{group.tail&&<><p className="footer-group-subhead">{group.tail.label}</p>{group.tail.items.map(([label,href])=><a key={href+label} href={href}>{label}</a>)}</>}</div>)}{locale==="en" && <a href="/results">Track record</a>}</div>
       <div><p className="footer-label">{c.follow}</p><a href={localePath(locale,"social")}>{({en:"All channels",ja:"公式SNS・発信","zh-tw":"所有官方平台","zh-cn":"所有官方平台",ko:"공식 채널 모음"})[locale]}</a>{locale==="ja"&&<a href="/ja/links">SNS用公式リンク集</a>}<a href={locale==="zh-cn"?"/zh-cn/contact#wechat":whatsappHref} target={locale==="zh-cn"?undefined:"_blank"} rel={locale==="zh-cn"?undefined:"noreferrer"}>{locale==="zh-cn"?"微信 JPNentry":"WhatsApp"}</a>{locale==="ja"?<a href="https://note.com/rba_official" target="_blank" rel="noopener noreferrer">RBA公式note ↗</a>:null}</div>
       <div className="footer-legal"><p>{ui(locale,"city")}</p><p>{ui(locale,"representative")}</p><p>© 2026 Riot Basketball Academy</p><p className="footer-purpose">{purposeLabels[locale]}</p><p>{c.safeguard}</p><a href={governanceHref}>{governanceLabels[locale]}</a><a href="mailto:riot.training.base@gmail.com">riot.training.base@gmail.com</a><a href={localePath(locale,"policies")}>{({en:"Privacy · Terms · Safety · Cancellation",ja:"プライバシー・参加規約・安全・キャンセル","zh-tw":"隱私・條款・安全・取消政策","zh-cn":"隐私·条款·安全·取消政策",ko:"개인정보・약관・안전・취소 정책"})[locale]}</a></div>
     </footer>

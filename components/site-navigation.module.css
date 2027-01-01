@@ -52,6 +52,36 @@
     color:#fff;background:#16324F;padding:10px 16px;margin-bottom:12px;
   }
   .header :global(.mobile-menu-member svg:last-child){margin-left:auto}
+  .header :global(.mobile-menu-group){border-bottom:1px solid #3c403c}
+  .header :global(.mobile-menu-group summary){
+    display:flex;align-items:center;justify-content:space-between;gap:14px;
+    min-height:57px;padding:12px 8px;cursor:pointer;list-style:none;
+    font-size:15px;line-height:1.4;letter-spacing:.005em;font-weight:750;color:#fff;
+  }
+  /* The generic `.mobile-site-menu summary` rules in globals.css / platform-v9.css
+     target the outer menu button; keep them off the nested group summaries. */
+  .header :global(.mobile-site-menu .mobile-menu-group summary){
+    border:0;background:transparent;justify-content:space-between;
+  }
+  .header :global(.mobile-site-menu .mobile-menu-group summary::before){content:none;display:none}
+  .header :global(.mobile-menu-group summary::-webkit-details-marker){display:none}
+  .header :global(.mobile-menu-group summary > a){
+    color:#fff;text-decoration:none;
+    min-height:0;padding:0;border-bottom:0;display:inline;background:transparent;
+  }
+  .header :global(.mobile-menu-group summary > svg){flex:none;color:#C9A86A;transition:transform .2s ease}
+  .header :global(.mobile-menu-group[open ] summary > svg){transform:rotate(180deg)}
+  .header :global(.mobile-menu-sub){padding:0 0 14px}
+  .header :global(.mobile-menu-sub a){
+    display:flex;align-items:center;min-height:48px;
+    padding:9px 8px 9px 26px;font-size:14px;font-weight:650;color:#EFE8DA;
+    border-bottom:1px solid #ffffff1a;
+  }
+  .header :global(.mobile-menu-sub a:last-child){border-bottom:0}
+  .header :global(.mobile-menu-subhead){
+    margin:14px 0 2px;padding:0 8px 0 26px;
+    font-size:10px;font-weight:800;letter-spacing:.18em;color:#C9A86A;
+  }
   .header :global(.mobile-menu-languages){
     display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;
     border-top:1px solid #4b504b;padding:19px 0 0;margin-top:18px;

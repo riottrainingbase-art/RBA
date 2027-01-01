@@ -66,6 +66,10 @@
   color:#c7ccc7;
 }
 .theme :global(.footer-label){color:#8f9890;letter-spacing:.18em;font-size:11px}
+.theme :global(.footer-nav-group){display:flex;flex-direction:column;gap:8px;margin-top:16px}
+.theme :global(.footer-group-head){margin:0;font-size:13px;font-weight:850;color:#fff}
+.theme :global(.footer-nav-group > a:not(.footer-group-head)){padding-left:14px}
+.theme :global(.footer-group-subhead){margin:8px 0 0;padding-left:14px;font-size:10px;font-weight:800;letter-spacing:.18em;color:#C9A86A}
 .theme :global(.button-dark),.theme :global(.button-orange),.theme :global(.programme-link){
   color:#fff;background:#0B1F3A;border-color:#0B1F3A;
 }
