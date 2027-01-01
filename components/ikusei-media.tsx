@@ -80,7 +80,10 @@ export function MediaHome() {
     <div>
       <header className={styles.hero}>
         <div className={styles.wrap}>
-          <p className={styles.kicker}>{MEDIA_BRAND_ROMAJI} — YOUTH BASKETBALL DEVELOPMENT MEDIA</p>
+          <div className={styles.mastTop}>
+            <p className={styles.mastName}>{MEDIA_BRAND_ROMAJI}</p>
+            <p className={styles.mastKind}>YOUTH BASKETBALL DEVELOPMENT MEDIA</p>
+          </div>
           <h1 className={`${styles.heroTitle} ${styles.serif}`}>{MEDIA_BRAND}</h1>
           <p className={`${styles.heroTagline} ${styles.serif}`}>{MEDIA_TAGLINE}</p>
           <p className={styles.heroLead}>
@@ -92,6 +95,36 @@ export function MediaHome() {
         </div>
       </header>
 
+      <section className={styles.dataDesk} aria-label="数字で見る育成の現在地">
+        <div className={styles.wrap}>
+          <p className={styles.dataHead}>
+            <span className={styles.dataHeadEn}>DATA DESK</span>
+            <span className={`${styles.dataHeadJa} ${styles.serif}`}>数字で見る、育成の現在地</span>
+          </p>
+          <div className={styles.dataGrid}>
+            <div className={styles.dataCell}>
+              <p className={`${styles.dataNum} ${styles.serif}`}>約58万人</p>
+              <p className={styles.dataLabel}>JBA登録選手（2024年度）</p>
+            </div>
+            <div className={styles.dataCell}>
+              <p className={`${styles.dataNum} ${styles.serif}`}>135,458人</p>
+              <p className={styles.dataLabel}>U18登録選手</p>
+            </div>
+            <div className={styles.dataCell}>
+              <p className={`${styles.dataNum} ${styles.serif}`}>655人</p>
+              <p className={styles.dataLabel}>U18のうちBユース・クラブ側</p>
+            </div>
+            <div className={styles.dataCell}>
+              <p className={`${styles.dataNum} ${styles.dataNumSm} ${styles.serif}`}>29位・6位</p>
+              <p className={styles.dataLabel}>FIBAユース世界ランキング（男子・女子）</p>
+            </div>
+          </div>
+          <p className={styles.dataNote}>
+            出典：JBA公式資料／台湾SPARTANSの集計／FIBA。各数値の出典と性質（一次資料／二次集計）は、関連記事の出典欄に明記しています。
+          </p>
+        </div>
+      </section>
+
       <section className={styles.section}>
         <div className={styles.wrap}>
           <p className={styles.sectionIndex}>START HERE</p>
@@ -100,7 +133,7 @@ export function MediaHome() {
             はじめての方は、まずこの1本から。日本の育成がどういう構造で、どこへ向かっているのかを、データと制度から描いた創刊特集です。
           </p>
           <ul className={styles.list}>
-            <li className={styles.item}>
+            <li className={`${styles.item} ${styles.featureItem}`}>
               <span className={styles.itemCat}>特集レポート</span>
               <div>
                 <h3 className={`${styles.itemTitle} ${styles.serif}`}>
@@ -152,7 +185,7 @@ export function MediaHome() {
         </div>
       </section>
 
-      <section className={styles.section}>
+      <section className={`${styles.section} ${styles.sectionAlt}`}>
         <div className={styles.wrap}>
           <p className={styles.sectionIndex}>COMPETITIONS</p>
           <h2 className={`${styles.sectionTitle} ${styles.serif}`}>大会インデックス——公式ルートの地図</h2>
@@ -286,7 +319,7 @@ export function MediaHome() {
         </div>
       </section>
 
-      <section className={styles.section}>
+      <section className={`${styles.section} ${styles.sectionAlt}`}>
         <div className={styles.wrap}>
           <p className={styles.sectionIndex}>FOR COACHES</p>
           <h2 className={`${styles.sectionTitle} ${styles.serif}`}>指導者の方へ</h2>
@@ -318,6 +351,60 @@ export function MediaHome() {
               </div>
             </li>
           </ul>
+        </div>
+      </section>
+
+      <section className={styles.section}>
+        <div className={styles.wrap}>
+          <p className={styles.sectionIndex}>MEDIA × NETWORK</p>
+          <h2 className={`${styles.sectionTitle} ${styles.serif}`}>読むメディアと、学ぶネットワーク</h2>
+          <p className={styles.sectionLead}>
+            {MEDIA_BRAND}とD-HUBは、役割の違う2つの入口です。読む場所と、参加する場所。その違いを、ここに整理します。
+          </p>
+          <div className={styles.duo}>
+            <div className={styles.duoCard}>
+              <p className={styles.duoRole}>読むメディア — MEDIA</p>
+              <h3 className={`${styles.duoName} ${styles.serif}`}>{MEDIA_BRAND}</h3>
+              <p className={styles.duoRomaji}>{MEDIA_BRAND_ROMAJI}</p>
+              <p className={styles.duoText}>
+                現場の記録・データ・インタビューを読む場所です。日本の育成の現在地を、数字と現場の声で伝えます。
+              </p>
+              <div className={styles.duoMeta}>
+                <p className={styles.duoMetaRow}>
+                  <span className={styles.duoMetaKey}>対象</span>
+                  <span>保護者・選手・指導者——どなたでも</span>
+                </p>
+                <p className={styles.duoMetaRow}>
+                  <span className={styles.duoMetaKey}>行為</span>
+                  <span>読む</span>
+                </p>
+              </div>
+              <p className={styles.duoFoot}>
+                <Link className={styles.textLink} href="/ja/media/about">このメディアについて →</Link>
+              </p>
+            </div>
+            <div className={styles.duoCard}>
+              <p className={styles.duoRole}>学ぶネットワーク — NETWORK</p>
+              <h3 className={`${styles.duoName} ${styles.serif}`}>D-HUB</h3>
+              <p className={styles.duoRomaji}>COACH NETWORK</p>
+              <p className={styles.duoText}>
+                指導者が登録し、研修とつながりの中で学び合う、指導者のための仕組みです。読むだけでなく、参加して学ぶ場所です。
+              </p>
+              <div className={styles.duoMeta}>
+                <p className={styles.duoMetaRow}>
+                  <span className={styles.duoMetaKey}>対象</span>
+                  <span>指導者</span>
+                </p>
+                <p className={styles.duoMetaRow}>
+                  <span className={styles.duoMetaKey}>行為</span>
+                  <span>参加・登録</span>
+                </p>
+              </div>
+              <p className={styles.duoFoot}>
+                <Link className={styles.textLink} href="/ja/d-hub">D-HUBを見る →</Link>
+              </p>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -572,6 +659,10 @@ export function MediaAbout() {
             </p>
             <p>
               編集の軸は、日本の育成を世界のバスケットボールとつないで見ること、そして日本の現在地を、データに基づいて正直に示すことです。持ち上げるための記事は書きません。現在地が分からなければ、次に何をすべきかも決められないからです。
+            </p>
+            <p>
+              なお、RBAにはもうひとつ、指導者が登録し、研修とつながりの中で学び合うネットワーク「D-HUB」があります。{MEDIA_BRAND}は読むためのメディア、D-HUBは参加するための仕組み——役割の違う、2つの入口です。指導者の方は、あわせてご覧ください。
+              <Link className={styles.textLink} href="/ja/d-hub">D-HUBを見る →</Link>
             </p>
           </div>
 
@@ -1230,6 +1321,25 @@ export function MediaPositionArticle() {
           <p>
             Bリーグのユースチームは、U15が51チーム、U18が40チーム（B.LEAGUE発表、2025年9月）。専門のコーチがつき、週3回以上の練習が求められる環境は、全国にこれだけしかありません。13万人と655人。日本の育成は「広い土台と、細い高速路」の二重構造だと言ってきましたが、並べて測ると、細さの方は想像以上です。
           </p>
+          <div className={styles.statGrid} role="group" aria-label="この記事の主要な数字">
+            <div className={styles.statCell}>
+              <p className={`${styles.statNum} ${styles.serif}`}>約58万人</p>
+              <p className={styles.statLabel}>JBA登録選手（2024年度）</p>
+            </div>
+            <div className={styles.statCell}>
+              <p className={`${styles.statNum} ${styles.serif}`}>135,458人</p>
+              <p className={styles.statLabel}>U18登録選手</p>
+            </div>
+            <div className={styles.statCell}>
+              <p className={`${styles.statNum} ${styles.serif}`}>99.5%</p>
+              <p className={styles.statLabel}>U18の学校チーム所属</p>
+            </div>
+            <div className={styles.statCell}>
+              <p className={`${styles.statNum} ${styles.serif}`}>655人</p>
+              <p className={styles.statLabel}>Bユース・クラブ側</p>
+            </div>
+          </div>
+          <p className={styles.statNote}>出典は記事末尾の出典欄に明記しています。</p>
           <p>
             学校とクラブをつなぐ仕組みもあります。特別指定選手——在学中にBリーグの試合に出られる制度——の利用者は、2016-17シーズンの32人から2019-20シーズンの52人へ増えました（FIBA公表資料）。接続は太くなっている。ただ、52人です。58万人の先に52人。この勾配が、日本の現在地です。
           </p>
@@ -1244,6 +1354,7 @@ export function MediaPositionArticle() {
           <p>
             身長は事実です。でも判決ではない。192cmという平均は、日本が「大きな選手を集める競争」では勝てないことを示すと同時に、「小さい選手をどう育てるか」の設計で世界と戦ってきた証拠でもあります。どちらか片方だけを言うのは、正直ではありません。
           </p>
+          <p className={`${styles.pullQuote} ${styles.serif}`}>身長は事実です。でも判決ではない。</p>
 
           <h2>測れていない数字がある</h2>
           <p>
