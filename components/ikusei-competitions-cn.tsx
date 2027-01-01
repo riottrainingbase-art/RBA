@@ -97,6 +97,7 @@ function CompetitionRowCn({ c }: { c: Competition }) {
  * index. Mapping follows LEVEL_MAP.md in the media pack. */
 const LEVEL_BY_SLUG_CN: Record<string, { href: string; label: string }> = {
   "national-mini": { href: "/zh-cn/media/levels/u12", label: "分年龄层级：U12（迷你篮球）——入口最宽的年龄段" },
+  "national-mini-qualifiers-streaming": { href: "/zh-cn/media/levels/u12", label: "分年龄层级：U12（迷你篮球）——入口最宽的年龄段" },
   "jr-winter-cup": { href: "/zh-cn/media/levels/u15", label: "分年龄层级：U15（中学·俱乐部）——三条路径第一次并行" },
   "zenchu": { href: "/zh-cn/media/levels/u15", label: "分年龄层级：U15（中学·俱乐部）——三条路径第一次并行" },
   "bl-u15-championship": { href: "/zh-cn/media/levels/u15", label: "分年龄层级：U15（中学·俱乐部）——三条路径第一次并行" },

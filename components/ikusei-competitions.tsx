@@ -44,6 +44,7 @@ export function competitionBySlug(slug: string): Competition | undefined {
  * index. Mapping follows LEVEL_MAP.md in the media pack. */
 const LEVEL_BY_SLUG: Record<string, { href: string; label: string }> = {
   "national-mini": { href: "/ja/media/levels/u12", label: "年代別レベル：U12（ミニ）——入口がいちばん広い年代" },
+  "national-mini-qualifiers-streaming": { href: "/ja/media/levels/u12", label: "年代別レベル：U12（ミニ）——入口がいちばん広い年代" },
   "jr-winter-cup": { href: "/ja/media/levels/u15", label: "年代別レベル：U15（中学・クラブ）——三つの路が初めて並ぶ年代" },
   "zenchu": { href: "/ja/media/levels/u15", label: "年代別レベル：U15（中学・クラブ）——三つの路が初めて並ぶ年代" },
   "bl-u15-championship": { href: "/ja/media/levels/u15", label: "年代別レベル：U15（中学・クラブ）——三つの路が初めて並ぶ年代" },
