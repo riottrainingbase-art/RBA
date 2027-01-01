@@ -286,18 +286,46 @@
   flex: none;
 }
 
-/* lead story on the hub */
+/* lead story on the hub — photo-led cover (2027-01 photo upgrade) */
 .featureItem {
   display: block;
   position: relative;
   background: var(--white);
   border: 1px solid var(--line);
   border-top: 3px solid var(--ink);
-  padding: 42px 44px 44px;
+  padding: 0;
   margin: 6px 0 14px;
+  overflow: hidden;
 }
 .featureItem:hover {
   box-shadow: inset 3px 0 0 var(--gold-structural);
+}
+.featureFigure {
+  margin: 0;
+  position: relative;
+  aspect-ratio: 16 / 8.4;
+  overflow: hidden;
+  background: var(--ink);
+}
+.featureFigure img {
+  object-fit: cover;
+}
+.featureCaption {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  max-width: 100%;
+  background: rgba(11, 31, 58, .85);
+  color: var(--paper);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  line-height: 1.7;
+  padding: 8px 16px;
+}
+.featureBody {
+  position: relative;
+  padding: 38px 44px 42px;
 }
 .featureItem .itemCat {
   display: block;
@@ -317,8 +345,105 @@
 }
 .featureItem .itemState {
   position: absolute;
-  top: 42px;
+  top: 38px;
   right: 44px;
+}
+
+/* row thumbnail on the hub (only where a real photo exists for the piece) */
+.item.hasThumb {
+  grid-template-columns: 150px 184px minmax(0, 1fr) auto;
+}
+.itemThumb {
+  position: relative;
+  width: 184px;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--surface);
+}
+.itemThumb img {
+  object-fit: cover;
+}
+
+/* ---------- article photos ---------- */
+.heroFigure {
+  margin: 6px 0 54px;
+}
+.heroImgWrap {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--surface);
+}
+.heroImgWrap img {
+  object-fit: cover;
+}
+.photoCaption {
+  font-size: 11.5px;
+  line-height: 1.85;
+  letter-spacing: .04em;
+  color: var(--muted);
+  margin: 10px 0 0;
+}
+.bodyFigure {
+  margin: 44px 0;
+  max-width: 720px;
+}
+.bodyFigure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ---------- scene report (photo-led format) ---------- */
+.bodyWide {
+  max-width: 900px;
+}
+.reportFacts {
+  border: 1px solid var(--line);
+  background: var(--white);
+  padding: 24px 28px;
+  margin: 0 0 54px;
+  display: grid;
+  gap: 9px;
+}
+.reportFactRow {
+  display: flex;
+  gap: 18px;
+  font-size: 13.5px;
+  line-height: 1.8;
+  color: #22344D;
+  margin: 0;
+}
+.reportFactKey {
+  flex: none;
+  width: 52px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  color: var(--ink);
+  font-size: 11.5px;
+  padding-top: 3px;
+}
+.sceneFigure {
+  margin: 46px 0;
+}
+.sceneFigure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.sceneFigureCenter {
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.sceneGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+  margin: 46px 0;
+}
+.sceneGrid .sceneFigure {
+  margin: 0;
 }
 
 /* ---------- media x network (Sodatsu Genba vs D-HUB) ---------- */
@@ -718,11 +843,38 @@
     padding-left: 18px;
   }
   .featureItem {
-    padding: 30px 24px 32px;
+    padding: 0;
+  }
+  .featureFigure {
+    aspect-ratio: 4 / 3;
+  }
+  .featureBody {
+    padding: 28px 24px 32px;
   }
   .featureItem .itemState {
     position: static;
     margin-top: 18px;
+  }
+  .item.hasThumb {
+    grid-template-columns: 1fr;
+  }
+  .itemThumb {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    margin-bottom: 6px;
+  }
+  .heroFigure {
+    margin-bottom: 40px;
+  }
+  .sceneGrid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .sceneFigureCenter {
+    max-width: 100%;
+  }
+  .reportFacts {
+    padding: 20px 20px;
   }
   .section {
     padding: 64px 0 60px;

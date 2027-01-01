@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import styles from "./ikusei-media.module.css";
 
 /*
@@ -134,19 +135,39 @@ export function MediaHome() {
           </p>
           <ul className={styles.list}>
             <li className={`${styles.item} ${styles.featureItem}`}>
-              <span className={styles.itemCat}>特集レポート</span>
-              <div>
-                <h3 className={`${styles.itemTitle} ${styles.serif}`}>
-                  <Link href="/ja/media/report-2027">日本ユースバスケットボール育成レポート 2027（ミニ版）</Link>
-                </h3>
-                <p className={styles.itemSummary}>
-                  U18登録選手の99.5%は学校の部活にいて、Bユースの路は655人。進路に迷う保護者にも、現場の指導者にも、全体図が要ります。数字の出典はすべて明記しました。
-                </p>
+              <figure className={styles.featureFigure}>
+                <Image
+                  src="/media/shizugawa-2026/team.webp"
+                  alt="志津川育成CAMPの集合写真（2026年11月、宮城）"
+                  fill
+                  sizes="(max-width: 720px) 100vw, 1080px"
+                  priority
+                />
+                <figcaption className={styles.featureCaption}>現場の記録——志津川育成CAMP（2026年11月・宮城）</figcaption>
+              </figure>
+              <div className={styles.featureBody}>
+                <span className={styles.itemCat}>特集レポート</span>
+                <div>
+                  <h3 className={`${styles.itemTitle} ${styles.serif}`}>
+                    <Link href="/ja/media/report-2027">日本ユースバスケットボール育成レポート 2027（ミニ版）</Link>
+                  </h3>
+                  <p className={styles.itemSummary}>
+                    U18登録選手の99.5%は学校の部活にいて、Bユースの路は655人。進路に迷う保護者にも、現場の指導者にも、全体図が要ります。数字の出典はすべて明記しました。
+                  </p>
+                </div>
+                <span className={`${styles.itemState} ${styles.itemStateLive}`}>公開中</span>
               </div>
-              <span className={`${styles.itemState} ${styles.itemStateLive}`}>公開中</span>
             </li>
-            <li className={styles.item}>
+            <li className={`${styles.item} ${styles.hasThumb}`}>
               <span className={styles.itemCat}>データ記事</span>
+              <div className={styles.itemThumb}>
+                <Image
+                  src="/media/shizugawa-2026/court.webp"
+                  alt="学校の体育館で行われる育成年代の試合（2026年11月、宮城・志津川）"
+                  fill
+                  sizes="(max-width: 720px) 100vw, 184px"
+                />
+              </div>
               <div>
                 <h3 className={`${styles.itemTitle} ${styles.serif}`}>
                   <Link href="/ja/media/position-01">現在地①——日本の育成を、世界の物差しで測る</Link>
@@ -165,6 +186,54 @@ export function MediaHome() {
                 </h3>
                 <p className={styles.itemSummary}>
                   連載「現在地」の第2回は、梯子の真ん中の階層です。登録651チームと1万2千人、特別指定選手とB.LEAGUEドラフト。制度は通過点に動き始めたのに、その「量」は測れない。その両方を書きます。
+                </p>
+              </div>
+              <span className={`${styles.itemState} ${styles.itemStateLive}`}>公開中</span>
+            </li>
+            <li className={styles.item}>
+              <span className={styles.itemCat}>データ記事</span>
+              <div>
+                <h3 className={`${styles.itemTitle} ${styles.serif}`}>
+                  <Link href="/ja/media/position-03">現在地③——U12の土台は、数えられていない</Link>
+                </h3>
+                <p className={styles.itemSummary}>
+                  47都道府県の協会サイトを全部調べました。U12の登録数を公表しているのは5県だけ、地域移行への言及は0県。数えられていない土台の話です。
+                </p>
+              </div>
+              <span className={`${styles.itemState} ${styles.itemStateLive}`}>公開中</span>
+            </li>
+            <li className={styles.item}>
+              <span className={styles.itemCat}>データ記事</span>
+              <div>
+                <h3 className={`${styles.itemTitle} ${styles.serif}`}>
+                  <Link href="/ja/media/position-04">現在地④——試合は増えた。県予選は、映らない</Link>
+                </h3>
+                <p className={styles.itemSummary}>
+                  U12リーグは約30県に広がりました。本大会は全144試合が配信されるのに、県予選の配信告知はゼロ。映しているのは地元でした。
+                </p>
+              </div>
+              <span className={`${styles.itemState} ${styles.itemStateLive}`}>公開中</span>
+            </li>
+            <li className={styles.item}>
+              <span className={styles.itemCat}>県別ミニバス事情</span>
+              <div>
+                <h3 className={`${styles.itemTitle} ${styles.serif}`}>
+                  <Link href="/ja/media/prefecture-01">静岡県——登録数を、毎年出す県</Link>
+                </h3>
+                <p className={styles.itemSummary}>
+                  213チーム・4,390人。前年度の数字まで総会資料に出す県は、47県の中で際立っています。新連載「県別ミニバス事情」の第1回です。
+                </p>
+              </div>
+              <span className={`${styles.itemState} ${styles.itemStateLive}`}>公開中</span>
+            </li>
+            <li className={styles.item}>
+              <span className={styles.itemCat}>県別ミニバス事情</span>
+              <div>
+                <h3 className={`${styles.itemTitle} ${styles.serif}`}>
+                  <Link href="/ja/media/prefecture-02">新潟県——「1年で90チーム減った」という数字</Link>
+                </h3>
+                <p className={styles.itemSummary}>
+                  256チームから166チームへ。ただし両方とも4月上旬時点の数字です。留保の読み方まで含めて書きました。
                 </p>
               </div>
               <span className={`${styles.itemState} ${styles.itemStateLive}`}>公開中</span>
@@ -213,6 +282,27 @@ export function MediaHome() {
                 </h3>
                 <p className={styles.itemSummary}>
                   2027年1月4〜8日。部活・地域クラブ・Bユースが同じ土俵に立つ、U15日本一決定戦の予告編です。同じ週に神戸で行うRBA自身の国際交流との対比も、開示したうえで書きます。
+                </p>
+              </div>
+              <span className={`${styles.itemState} ${styles.itemStateLive}`}>公開中</span>
+            </li>
+            <li className={`${styles.item} ${styles.hasThumb}`}>
+              <span className={styles.itemCat}>現場レポート</span>
+              <div className={styles.itemThumb}>
+                <Image
+                  src="/media/saga-2026/group-1.jpg"
+                  alt="佐賀WINTER CLINICの集合写真（2026年12月、佐賀）"
+                  fill
+                  sizes="(max-width: 720px) 100vw, 184px"
+                  style={{ objectPosition: "50% 30%" }}
+                />
+              </div>
+              <div>
+                <h3 className={`${styles.itemTitle} ${styles.serif}`}>
+                  <Link href="/ja/media/saga-winter-clinic-2026">佐賀WINTER CLINIC——2日間、5つの部の記録</Link>
+                </h3>
+                <p className={styles.itemSummary}>
+                  2026年12月28・29日、佐賀。県をまたいで集まった選手たちと、5つの部、361° Japanの表彰。当日の集合写真で、現場をそのまま記録します。
                 </p>
               </div>
               <span className={`${styles.itemState} ${styles.itemStateLive}`}>公開中</span>
@@ -508,6 +598,21 @@ export function MediaReportArticle() {
           </p>
         </header>
 
+        <figure className={styles.heroFigure}>
+          <div className={styles.heroImgWrap}>
+            <Image
+              src="/media/shizugawa-2026/team.webp"
+              alt="志津川育成CAMPの集合写真（2026年11月、宮城）"
+              fill
+              sizes="(max-width: 720px) 100vw, 1080px"
+              priority
+            />
+          </div>
+          <figcaption className={styles.photoCaption}>
+            志津川育成CAMP（2026年11月、宮城）の集合写真。58万人の土台は、こうした地域の体育館に集まる選手たちでできています。撮影：RBA
+          </figcaption>
+        </figure>
+
         <div className={styles.body}>
           <h2>はじめに——なぜ「育成」だけを追うメディアを作るのか</h2>
           <p>
@@ -632,6 +737,143 @@ export function MediaReportArticle() {
   );
 }
 
+/*
+ * Scene report format #1 — photo-led record of a real RBA event.
+ * Saga WINTER CLINIC, 2026-12-28/29. Facts verified against the on-site
+ * records in ~/workspace/proactivity/saga-day2-pack-2026-12-28/ (report
+ * draft + IG post draft): 5 sessions over 2 days, 48 players, participants
+ * from Saga/Oita/Fukuoka/Nagasaki/Hiroshima, 361° Japan award boards.
+ * The session-to-photo mapping was NOT confirmed on site, so captions
+ * describe only what each photo shows. The Day-1 venue name is not public
+ * and is not named here.
+ */
+export function MediaSagaReport() {
+  return (
+    <article>
+      <div className={styles.wrap}>
+        <header className={styles.articleHero}>
+          <p className={styles.kicker} style={{ color: "var(--orange-text)" }}>
+            現場レポート / SCENE REPORT — SAGA
+          </p>
+          <h1 className={`${styles.articleTitle} ${styles.serif}`}>
+            佐賀WINTER CLINIC——2日間、5つの部の記録
+          </h1>
+          <p className={styles.articleMeta}>
+            2026年12月28日・29日／佐賀県内の体育館（2会場）
+            <br />
+            主催：Riot Basketball Academy／表彰サポート：361° Japan
+          </p>
+          <p className={styles.disclosure}>
+            開示：これは、RBA自身が主催したクリニックの記録です。宣伝ではなく、当日の現場をそのまま残すための「現場レポート」として書きます。編集方針は「<Link href="/ja/media/about">このメディアについて</Link>」に公開しています。
+          </p>
+        </header>
+
+        <div className={`${styles.body} ${styles.bodyWide}`}>
+          <p>
+            年末の佐賀で、2日間のクリニックを開いた。集まってくれたのは、佐賀の選手だけではない。大分、福岡、長崎、広島。県をまたいで、体育館に来てくれた。
+          </p>
+          <p>
+            構成は、1日目が3つの部、2日目が2つの部。合わせて5つの部に、48人の選手が参加した。各部の終わりには、361° Japanの優秀賞を渡した。
+          </p>
+
+          <div className={styles.reportFacts} role="group" aria-label="開催記録">
+            <p className={styles.reportFactRow}>
+              <span className={styles.reportFactKey}>日程</span>
+              <span>2026年12月28日（月）・29日（火）</span>
+            </p>
+            <p className={styles.reportFactRow}>
+              <span className={styles.reportFactKey}>会場</span>
+              <span>佐賀県内の体育館（2会場）</span>
+            </p>
+            <p className={styles.reportFactRow}>
+              <span className={styles.reportFactKey}>参加</span>
+              <span>選手48人（佐賀・大分・福岡・長崎・広島から）</span>
+            </p>
+            <p className={styles.reportFactRow}>
+              <span className={styles.reportFactKey}>構成</span>
+              <span>全5部（1日目3部／2日目2部）</span>
+            </p>
+            <p className={styles.reportFactRow}>
+              <span className={styles.reportFactKey}>表彰</span>
+              <span>361°優秀賞（各部）</span>
+            </p>
+            <p className={styles.reportFactRow}>
+              <span className={styles.reportFactKey}>主催</span>
+              <span>Riot Basketball Academy</span>
+            </p>
+          </div>
+
+          <figure className={`${styles.sceneFigure} ${styles.sceneFigureCenter}`}>
+            <Image
+              src="/media/saga-2026/group-2.jpg"
+              alt="佐賀WINTER CLINICの集合写真（2026年12月29日、佐賀）"
+              width={1108}
+              height={1477}
+              sizes="(max-width: 720px) 100vw, 600px"
+              priority
+            />
+            <figcaption className={styles.photoCaption}>
+              集合写真。手前のボードは、361°の優秀賞のもの。この2日間、各部の終わりに、この形で写真を撮った。
+            </figcaption>
+          </figure>
+
+          <p>
+            学年も、所属チームも、ばらばらです。それでも、同じ体育館で同じボールを追えば、名前を覚えるのに時間はかからない。クリニックの現場はいつも、そういう場所です。
+          </p>
+
+          <div className={styles.sceneGrid}>
+            <figure className={styles.sceneFigure}>
+              <Image
+                src="/media/saga-2026/group-1.jpg"
+                alt="佐賀WINTER CLINICの集合写真（2026年12月、佐賀）"
+                width={1108}
+                height={1477}
+                sizes="(max-width: 720px) 100vw, 440px"
+              />
+              <figcaption className={styles.photoCaption}>各部の終わりの集合写真から。</figcaption>
+            </figure>
+            <figure className={styles.sceneFigure}>
+              <Image
+                src="/media/saga-2026/group-3.jpg"
+                alt="佐賀WINTER CLINICの集合写真（2026年12月、佐賀）"
+                width={1108}
+                height={1477}
+                sizes="(max-width: 720px) 100vw, 440px"
+              />
+              <figcaption className={styles.photoCaption}>表彰のボードと一緒に。渡す側より、持つ側の手が少し誇らしそうでした。</figcaption>
+            </figure>
+          </div>
+
+          <p>
+            1日目は、夜の部まで3つの部を通しで行いました。窓の外が真っ暗になっても、最後まで声は出ていました。
+          </p>
+
+          <figure className={`${styles.sceneFigure} ${styles.sceneFigureCenter}`}>
+            <Image
+              src="/media/saga-2026/group-4.jpg"
+              alt="佐賀WINTER CLINIC、夜の体育館での集合写真（2026年12月、佐賀）"
+              width={1108}
+              height={1477}
+              sizes="(max-width: 720px) 100vw, 600px"
+            />
+            <figcaption className={styles.photoCaption}>
+              夜の体育館で。窓の外はもう真っ暗でした。
+            </figcaption>
+          </figure>
+
+          <p>
+            参加してくれた選手、送り出してくれた保護者の皆さま、共催の地元の皆さま、表彰を支えてくれた361° Japanの皆さま、ありがとうございました。現場の記録は、ここに残します。
+          </p>
+          <p className={styles.photoCaption}>
+            写真はいずれも2026年12月28・29日、佐賀の会場で撮影した当日の集合写真です（撮影：RBA）。
+          </p>
+        </div>
+      </div>
+      <MediaNextNav current="saga-2026" />
+    </article>
+  );
+}
+
 export function MediaAbout() {
   return (
     <div>
@@ -747,6 +989,20 @@ const nextItems = [
     href: "/ja/media/position-02",
   },
   {
+    key: "position-03",
+    cat: "データ記事",
+    title: "現在地③——U12の土台は、数えられていない",
+    summary: "47都道府県を全部調べました。U12の登録数を公表しているのは5県だけ、地域移行への言及は0県。",
+    href: "/ja/media/position-03",
+  },
+  {
+    key: "position-04",
+    cat: "データ記事",
+    title: "現在地④——試合は増えた。県予選は、映らない",
+    summary: "U12リーグは約30県に広がったのに、県予選の配信告知はゼロ。映しているのは地元でした。",
+    href: "/ja/media/position-04",
+  },
+  {
     key: "nba-question",
     cat: "特集",
     title: "日本からNBA選手は生まれるのか——土壌と現在地のあいだ",
@@ -780,6 +1036,13 @@ const nextItems = [
     title: "大会インデックス——日本の育成の公式ルート地図",
     summary: "バスケットボールLIVEの配信大会を背骨に、U12→U15→U18→プロ・代表の接続を描く。",
     href: "/ja/media/competitions",
+  },
+  {
+    key: "saga-2026",
+    cat: "現場レポート",
+    title: "佐賀WINTER CLINIC——2日間、5つの部の記録",
+    summary: "2026年12月28・29日、佐賀。県をまたいで集まった選手たちと、361° Japanの表彰を、当日の集合写真で記録する。",
+    href: "/ja/media/saga-winter-clinic-2026",
   },
   {
     key: "levels",
@@ -1340,6 +1603,18 @@ export function MediaPositionArticle() {
             </div>
           </div>
           <p className={styles.statNote}>出典は記事末尾の出典欄に明記しています。</p>
+          <figure className={styles.bodyFigure}>
+            <Image
+              src="/media/shizugawa-2026/court.webp"
+              alt="学校の体育館で行われる育成年代の試合（2026年11月、宮城・志津川）"
+              width={720}
+              height={502}
+              sizes="(max-width: 720px) 100vw, 720px"
+            />
+            <figcaption className={styles.photoCaption}>
+              学校の体育館が、育成の主戦場です。志津川育成CAMPの試合から（2026年11月、宮城）。撮影：RBA
+            </figcaption>
+          </figure>
           <p>
             学校とクラブをつなぐ仕組みもあります。特別指定選手——在学中にBリーグの試合に出られる制度——の利用者は、2016-17シーズンの32人から2019-20シーズンの52人へ増えました（FIBA公表資料）。接続は太くなっている。ただ、52人です。58万人の先に52人。この勾配が、日本の現在地です。
           </p>
