@@ -356,6 +356,18 @@ export function MediaHome() {
           </p>
           <ul className={styles.list}>
             <li className={styles.item}>
+              <span className={styles.itemCat}>デスク</span>
+              <div>
+                <h3 className={`${styles.itemTitle} ${styles.serif}`}>
+                  <Link href="/ja/media/world">世界・アジアデスク——日本の育成を、世界の側から見る</Link>
+                </h3>
+                <p className={styles.itemSummary}>
+                  世界ランキングの中の日本の位置と、アジアの現場をまとめた窓口です。まず現在地を数字で置き、国ごとの構造と、RBAが実際に立っているアジアの現場を並べます。
+                </p>
+              </div>
+              <span className={`${styles.itemState} ${styles.itemStateLive}`}>公開中</span>
+            </li>
+            <li className={styles.item}>
               <span className={styles.itemCat}>第1回</span>
               <div>
                 <h3 className={`${styles.itemTitle} ${styles.serif}`}>
@@ -375,6 +387,42 @@ export function MediaHome() {
                 </h3>
                 <p className={styles.itemSummary}>
                   土台は、ボランティアで回る2,123のクラブ。入口の広さはクラブの数が、指導の質は資格制度が担保する。日本と割り振りが逆の国です。
+                </p>
+              </div>
+              <span className={`${styles.itemState} ${styles.itemStateLive}`}>公開中</span>
+            </li>
+            <li className={styles.item}>
+              <span className={styles.itemCat}>第3回</span>
+              <div>
+                <h3 className={`${styles.itemTitle} ${styles.serif}`}>
+                  <Link href="/ja/media/world-korea">韓国——学校型のまま、地域移行を先に経験した隣国</Link>
+                </h3>
+                <p className={styles.itemSummary}>
+                  日本と構造の近い隣国は、部活の地域移行にあたる動きを先に経験しました。2022年のU18アジアカップ決勝で日本を破った国の育成を、同じ項目で測ります。
+                </p>
+              </div>
+              <span className={`${styles.itemState} ${styles.itemStateLive}`}>公開中</span>
+            </li>
+            <li className={styles.item}>
+              <span className={styles.itemCat}>現場編</span>
+              <div>
+                <h3 className={`${styles.itemTitle} ${styles.serif}`}>
+                  <Link href="/ja/media/world-malaysia">マレーシア——ペナンの体育館で続く、指導の往復</Link>
+                </h3>
+                <p className={styles.itemSummary}>
+                  ペナンとクアラルンプールで続けてきたクリニックと、州代表女子チームとの合同キャンプ。数字の前に、RBAが立ってきた現場の記録です。
+                </p>
+              </div>
+              <span className={`${styles.itemState} ${styles.itemStateLive}`}>公開中</span>
+            </li>
+            <li className={styles.item}>
+              <span className={styles.itemCat}>第4回</span>
+              <div>
+                <h3 className={`${styles.itemTitle} ${styles.serif}`}>
+                  <Link href="/ja/media/world-china">中国——体育学校とアカデミーが並走する、巨大な育成圏</Link>
+                </h3>
+                <p className={styles.itemSummary}>
+                  アジアカップで常に日本の前に立つ国。2027年2月には深圳のユースチームが来日します。巨大な育成圏の姿と、日本との接続を書きます。
                 </p>
               </div>
               <span className={`${styles.itemState} ${styles.itemStateLive}`}>公開中</span>
@@ -538,6 +586,17 @@ export function MediaHome() {
                 </h3>
                 <p className={styles.itemSummary}>
                   繁體中文版の玄関です。世界の育成事情・台湾編は、台湾の読者向けに台湾の語彙で書き直した繁體中文版を掲載しています。その他の連載は簡体中文版と相互に案内しています。
+                </p>
+              </div>
+            </li>
+            <li className={styles.item}>
+              <span className={styles.itemCat}>한국어</span>
+              <div>
+                <h3 className={`${styles.itemTitle} ${styles.serif}`}>
+                  <Link href="/ko/media">성장 현장（韓国語版）</Link>
+                </h3>
+                <p className={styles.itemSummary}>
+                  韓国語版の玄関です。現在地①、世界・アジアデスク、佐賀の現場レポートを韓国語で掲載しています。韓国の保護者と指導者に、日本の育成を直接届けるための版です。
                 </p>
               </div>
             </li>
@@ -1022,6 +1081,41 @@ const nextItems = [
     title: "世界の育成事情② ドイツ——学校ではなく、クラブが育てる国",
     summary: "会員28万8千人、クラブ2,123。クラブが育てる国は、入口の広さと指導の質をどう担保しているのか。",
     href: "/ja/media/world-germany",
+  },
+  {
+    key: "world",
+    cat: "世界・アジアデスク",
+    title: "世界・アジアデスク——日本の育成を、世界の側から見る",
+    summary: "世界ランキングの中の日本の位置と、アジアの現場をまとめた窓口。数字の現在地と、国ごとの構造を並べる。",
+    href: "/ja/media/world",
+  },
+  {
+    key: "world-position",
+    cat: "世界デスク",
+    title: "世界の中の日本の現在地——ランキングと、アジアの順位表で読む",
+    summary: "ユース世界ランキングは男子29位・女子6位。アジアカップの順位表と並べると、男女で現在地が違うことが見えてくる。",
+    href: "/ja/media/world-position",
+  },
+  {
+    key: "world-korea",
+    cat: "世界の育成事情",
+    title: "世界の育成事情③ 韓国——学校型のまま、地域移行を先に経験した隣国",
+    summary: "日本と構造の近い隣国。2022年のU18アジアカップ決勝の相手であり、日本の地域移行の先行事例として読める国。",
+    href: "/ja/media/world-korea",
+  },
+  {
+    key: "world-malaysia",
+    cat: "世界の育成事情・現場編",
+    title: "マレーシア——ペナンの体育館で続く、指導の往復",
+    summary: "ペナンとクアラルンプールで続けてきたクリニックと、州代表女子との合同キャンプ。RBAが立ってきた現場の記録。",
+    href: "/ja/media/world-malaysia",
+  },
+  {
+    key: "world-china",
+    cat: "世界の育成事情",
+    title: "世界の育成事情④ 中国——体育学校とアカデミーが並走する、巨大な育成圏",
+    summary: "アジアカップで常に日本の前に立つ国。2027年2月の深圳チーム来日と、中国語の白皮書という既存の接続から読む。",
+    href: "/ja/media/world-china",
   },
   ...guides.map((g) => ({
     key: g.slug,

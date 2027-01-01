@@ -102,6 +102,69 @@ const nextItemsCn = [
     summary: "28.8万名会员、2,123个俱乐部。由俱乐部培养人的国家，如何担保入口的宽度与教学的质量。",
     href: "/zh-cn/media/world-germany",
   },
+  {
+    key: "position-03",
+    cat: "数据专栏",
+    title: "当前位置③——U12的地基，还没有被数清",
+    summary: "47个都道府县全部查过。公布U12注册数的只有5个县，提到向社区转移的是0个县。",
+    href: "/zh-cn/media/position-03",
+  },
+  {
+    key: "position-04",
+    cat: "数据专栏",
+    title: "当前位置④——比赛变多了，县预选赛却没有直播",
+    summary: "U12联赛已扩展到约30个县，县预选赛的直播预告却是零。在转播的，是地方自己。",
+    href: "/zh-cn/media/position-04",
+  },
+  {
+    key: "prefecture-01",
+    cat: "各县迷你篮球事情",
+    title: "静冈县——每年都公布注册数的县",
+    summary: "213支球队、4,390人。连上一年的数字都摆在同一张表上的县，在47个县中格外显眼。",
+    href: "/zh-cn/media/prefecture-01",
+  },
+  {
+    key: "prefecture-02",
+    cat: "各县迷你篮球事情",
+    title: "新潟县——“一年减少90支球队”这个数字",
+    summary: "从256支到166支。只是，两边都是4月上旬的数字。连这层保留的读法，一起写了下来。",
+    href: "/zh-cn/media/prefecture-02",
+  },
+  {
+    key: "world",
+    cat: "世界·亚洲",
+    title: "世界与亚洲——从世界的一侧看日本的青训",
+    summary: "把日本在世界排名中的位置与亚洲的现场并排放置的窗口。先用数字标出位置，再逐国读结构。",
+    href: "/zh-cn/media/world",
+  },
+  {
+    key: "world-position",
+    cat: "世界·亚洲",
+    title: "世界中的日本——青年世界排名与亚洲的成绩单",
+    summary: "青年世界排名男子第29位、女子第6位。与亚洲杯的成绩单并排看，男女的位置完全不同。",
+    href: "/zh-cn/media/world-position",
+  },
+  {
+    key: "world-korea",
+    cat: "世界青训图景",
+    title: "世界青训图景③ 韩国——学校型未变，先一步经历了向社区转移的邻国",
+    summary: "与日本结构最接近的邻国。2022年U18亚洲杯决赛的对手，也是日本向社区转移讨论的先行样本。",
+    href: "/zh-cn/media/world-korea",
+  },
+  {
+    key: "world-malaysia",
+    cat: "世界青训图景·现场篇",
+    title: "马来西亚——在槟城的体育馆里持续的教学往返",
+    summary: "在槟城与吉隆坡持续多年的训练营，以及与州代表女队的联合集训。数字之前，是RBA真正站过的现场记录。",
+    href: "/zh-cn/media/world-malaysia",
+  },
+  {
+    key: "world-china",
+    cat: "世界青训图景",
+    title: "世界青训图景④ 中国——体校与学院并行的巨大青训圈",
+    summary: "在亚洲杯上始终站在日本前面的国家。2027年2月，深圳的青少年球队将来日交流。",
+    href: "/zh-cn/media/world-china",
+  },
 ] as const;
 
 export function MediaNextNavCn({ current }: { current: string }) {
@@ -214,6 +277,54 @@ export function MediaHomeCn() {
               <span className={`${styles.itemState} ${styles.itemStateLive}`}>已发布</span>
             </li>
             <li className={styles.item}>
+              <span className={styles.itemCat}>数据专栏</span>
+              <div>
+                <h3 className={`${styles.itemTitle} ${styles.serif}`}>
+                  <Link href="/zh-cn/media/position-03">当前位置③——U12的地基，还没有被数清</Link>
+                </h3>
+                <p className={styles.itemSummary}>
+                  47个都道府县的协会网站全部查过。公布U12注册数的只有5个县，提到向社区转移的是0个县。写的是还没有被数清的地基。
+                </p>
+              </div>
+              <span className={`${styles.itemState} ${styles.itemStateLive}`}>已发布</span>
+            </li>
+            <li className={styles.item}>
+              <span className={styles.itemCat}>数据专栏</span>
+              <div>
+                <h3 className={`${styles.itemTitle} ${styles.serif}`}>
+                  <Link href="/zh-cn/media/position-04">当前位置④——比赛变多了，县预选赛却没有直播</Link>
+                </h3>
+                <p className={styles.itemSummary}>
+                  U12联赛已扩展到约30个县。全国大会144场比赛全部直播，县预选赛的直播预告却是零。在转播的，是地方自己。
+                </p>
+              </div>
+              <span className={`${styles.itemState} ${styles.itemStateLive}`}>已发布</span>
+            </li>
+            <li className={styles.item}>
+              <span className={styles.itemCat}>各县迷你篮球事情</span>
+              <div>
+                <h3 className={`${styles.itemTitle} ${styles.serif}`}>
+                  <Link href="/zh-cn/media/prefecture-01">静冈县——每年都公布注册数的县</Link>
+                </h3>
+                <p className={styles.itemSummary}>
+                  213支球队、4,390人。连上一年的数字都摆在同一张表上的县，在47个县中格外显眼。新连载「各县迷你篮球事情」的第1回。
+                </p>
+              </div>
+              <span className={`${styles.itemState} ${styles.itemStateLive}`}>已发布</span>
+            </li>
+            <li className={styles.item}>
+              <span className={styles.itemCat}>各县迷你篮球事情</span>
+              <div>
+                <h3 className={`${styles.itemTitle} ${styles.serif}`}>
+                  <Link href="/zh-cn/media/prefecture-02">新潟县——“一年减少90支球队”这个数字</Link>
+                </h3>
+                <p className={styles.itemSummary}>
+                  从256支到166支。只是，两边都是4月上旬的数字。连这层保留该怎么读，一起写了下来。
+                </p>
+              </div>
+              <span className={`${styles.itemState} ${styles.itemStateLive}`}>已发布</span>
+            </li>
+            <li className={styles.item}>
               <span className={styles.itemCat}>特辑</span>
               <div>
                 <h3 className={`${styles.itemTitle} ${styles.serif}`}>
@@ -249,6 +360,18 @@ export function MediaHomeCn() {
           </p>
           <ul className={styles.list}>
             <li className={styles.item}>
+              <span className={styles.itemCat}>窗口</span>
+              <div>
+                <h3 className={`${styles.itemTitle} ${styles.serif}`}>
+                  <Link href="/zh-cn/media/world">世界与亚洲——从世界的一侧看日本的青训</Link>
+                </h3>
+                <p className={styles.itemSummary}>
+                  把日本在世界排名中的位置与亚洲的现场汇总在一处的窗口。先用数字标出位置，再并排放置各国的结构与RBA真正站过的亚洲现场。
+                </p>
+              </div>
+              <span className={`${styles.itemState} ${styles.itemStateLive}`}>已发布</span>
+            </li>
+            <li className={styles.item}>
               <span className={styles.itemCat}>第1回</span>
               <div>
                 <h3 className={`${styles.itemTitle} ${styles.serif}`}>
@@ -268,6 +391,42 @@ export function MediaHomeCn() {
                 </h3>
                 <p className={styles.itemSummary}>
                   地基是2,123个由志愿者撑起的俱乐部。入口的宽度由俱乐部的数量担保，质量由资格制度担保——与日本正好相反的分工。
+                </p>
+              </div>
+              <span className={`${styles.itemState} ${styles.itemStateLive}`}>已发布</span>
+            </li>
+            <li className={styles.item}>
+              <span className={styles.itemCat}>第3回</span>
+              <div>
+                <h3 className={`${styles.itemTitle} ${styles.serif}`}>
+                  <Link href="/zh-cn/media/world-korea">韩国——学校型未变，先一步经历了向社区转移的邻国</Link>
+                </h3>
+                <p className={styles.itemSummary}>
+                  与日本结构最接近的邻国，先一步经历了相当于社团活动向社区转移的动向。用同一套项目，衡量2022年U18亚洲杯决赛击败日本的那个国家的青训。
+                </p>
+              </div>
+              <span className={`${styles.itemState} ${styles.itemStateLive}`}>已发布</span>
+            </li>
+            <li className={styles.item}>
+              <span className={styles.itemCat}>现场篇</span>
+              <div>
+                <h3 className={`${styles.itemTitle} ${styles.serif}`}>
+                  <Link href="/zh-cn/media/world-malaysia">马来西亚——在槟城的体育馆里持续的教学往返</Link>
+                </h3>
+                <p className={styles.itemSummary}>
+                  在槟城与吉隆坡持续多年的训练营，以及与州代表女队的联合集训。数字之前，是RBA真正站过的现场记录。
+                </p>
+              </div>
+              <span className={`${styles.itemState} ${styles.itemStateLive}`}>已发布</span>
+            </li>
+            <li className={styles.item}>
+              <span className={styles.itemCat}>第4回</span>
+              <div>
+                <h3 className={`${styles.itemTitle} ${styles.serif}`}>
+                  <Link href="/zh-cn/media/world-china">中国——体校与学院并行的巨大青训圈</Link>
+                </h3>
+                <p className={styles.itemSummary}>
+                  在亚洲杯上始终站在日本前面的国家。2027年2月，深圳的青少年球队将来日交流。写这个巨大青训圈的样子，以及它与日本的连接。
                 </p>
               </div>
               <span className={`${styles.itemState} ${styles.itemStateLive}`}>已发布</span>
@@ -386,6 +545,45 @@ export function MediaHomeCn() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className={styles.section}>
+        <div className={styles.wrap}>
+          <p className={styles.sectionIndex}>IN OTHER LANGUAGES</p>
+          <h2 className={`${styles.sectionTitle} ${styles.serif}`}>用其他语言读</h2>
+          <p className={styles.sectionLead}>
+            本媒体以日文为母本，同时发行简体中文、繁体中文与韩文版。世界·亚洲栏目的各篇，在日文版与韩文版中也有对应页面。
+          </p>
+          <ul className={styles.list}>
+            <li className={styles.item}>
+              <span className={styles.itemCat}>日本語</span>
+              <div>
+                <h3 className={`${styles.itemTitle} ${styles.serif}`}>
+                  <Link href="/ja/media">育つ現場（日文版）</Link>
+                </h3>
+                <p className={styles.itemSummary}>本媒体的母本。全部文章先在日文版发布。</p>
+              </div>
+            </li>
+            <li className={styles.item}>
+              <span className={styles.itemCat}>繁體中文</span>
+              <div>
+                <h3 className={`${styles.itemTitle} ${styles.serif}`}>
+                  <Link href="/zh-tw/media">成長現場（繁体中文版）</Link>
+                </h3>
+                <p className={styles.itemSummary}>繁体中文版的入口。世界青训图景·台湾篇有面向台湾读者的繁体版。</p>
+              </div>
+            </li>
+            <li className={styles.item}>
+              <span className={styles.itemCat}>한국어</span>
+              <div>
+                <h3 className={`${styles.itemTitle} ${styles.serif}`}>
+                  <Link href="/ko/media">성장 현장（韩文版）</Link>
+                </h3>
+                <p className={styles.itemSummary}>韩文版的入口。当前位置①、世界·亚洲与佐贺现场报道有韩文版。</p>
+              </div>
+            </li>
+          </ul>
         </div>
       </section>
 
