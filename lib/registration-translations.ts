@@ -1,5 +1,10 @@
 // Translations keyed to canonical registration directory IDs. Prices, links, modes and cutoffs remain in rba-registration-directory.ts.
 export const registrationTranslations={
+  "kobe-newyear-20270105": [
+    ["Kobe New Year basketball clinic","5 January, 14:30–17:00 JST | U12/U15. This Japan-resident clinic is listed on the Japanese page; check the fee and registration conditions there. UNITED Kobe participants do not pay again."],
+    ["神戶新春籃球訓練課程","1月5日14:30–17:00（日本時間）｜U12／U15。此為日本國內活動，費用與報名條件請參閱日文頁面。已參加UNITED神戶遠征者無須重複付款。"],
+    ["고베 신춘 농구 클리닉","1월 5일 14:30~17:00 (일본 시간) | U12/U15. 일본 국내 행사이며 요금과 신청 조건은 일본어 페이지에서 확인하세요. UNITED 고베 원정 참가자는 중복 결제하지 마세요."]
+  ],
   "taipei": [
     [
       "Taipei development clinic",
@@ -373,6 +378,7 @@ export const registrationTranslations={
 } as const;
 
 export const malayRegistrationTranslations={
+  "kobe-newyear-20270105": ["Klinik bola keranjang Tahun Baru Kobe","5 Januari, 14:30–17:00 JST | U12/U15. Acara domestik Jepun; semak yuran dan syarat pendaftaran pada halaman bahasa Jepun. Peserta UNITED Kobe tidak perlu membayar sekali lagi."],
   "taipei": [
     "Klinik pembangunan Taipei",
     "11–13 Disember | Sahkan pendaftaran rasmi dengan penganjur tempatan SPARTANS."

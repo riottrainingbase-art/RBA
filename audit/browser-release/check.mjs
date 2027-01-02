@@ -43,7 +43,13 @@ try{
         const response=await page.goto(new URL(path,base).href,{waitUntil:"domcontentloaded",timeout:45000});
         await page.evaluate(()=>document.fonts.ready);
         let pickerPassed=true;
-        if(path==="/ja/saga"){
+        if(path==="/ja/saga"&&Date.now()>=Date.parse("2026-12-29T12:00:00+09:00")){
+          // The final approved session starts at 13:00 JST; its existing gate closes one hour earlier.
+          const entry=page.locator('#entry');
+          if(await entry.count()!==1)pickerPassed=false;
+          else if(!(await entry.innerText()).includes("新規受付は終了しました"))pickerPassed=false;
+          if(await page.locator('[data-event-picker="saga"], [data-selected-application], a[href="https://form.jotform.com/263273659493066"], form[action="/api/clinics/saga-winter-20261228/checkout"], a[href^="/api/clinics/saga-winter-20261228/checkout"]').count())pickerPassed=false;
+        }else if(path==="/ja/saga"){
           const picker=page.locator('[data-event-picker="saga"]');
           await picker.getByRole("button",{name:"12/29（火）",exact:true}).click();
           await picker.locator('input[value="day2full"]').check();

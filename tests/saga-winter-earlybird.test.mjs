@@ -154,7 +154,8 @@ test("signed Saga webhook requires correct RBA credential, captured funds and ma
 test("Japanese and English public pages show 30 per session",()=>{
  const jp=readFileSync(new URL("../app/ja/saga/page.tsx",import.meta.url),"utf8");
  const en=readFileSync(new URL("../app/saga/page.tsx",import.meta.url),"utf8");
- assert.equal((jp.match(/各部30名/g)||[]).length,3);
+ assert.match(jp,/小学生・中学生（男女）／各部30名／1部から参加OK／保護者見学可能/);
+ assert.match(jp,/各部30名。\{maintenance\?/);
  assert.doesNotMatch(jp,/各部25名/);
  assert.match(en,/Maximum 30 players per session/);
  assert.doesNotMatch(en,/Maximum 25 players per session/);

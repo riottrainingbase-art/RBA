@@ -8,6 +8,7 @@ export const registrationEntries:readonly RegistrationEntry[]=[
  {id:"taipei",title:"台北育成クリニック",detail:"12月11〜13日｜現地主催SPARTANSへ正式受付を確認",mode:"event",href:"/ja/events/taipei-development-clinic-2026",until:"2026-12-13T16:00:00+08:00"},
  {id:"miyako-jan23",title:"岩手・宮古クリニック",detail:"1月23日｜小5〜中3・各部25名・単発3,850円／全通し11,550円（税込）",mode:"event",href:"/ja/events/miyako-clinic-2027#entry",until:"2027-01-23T15:00:00+09:00"},
  {id:"shinshun-sc-2027",title:"仙台・新春S&Cクリニック",detail:"1月2・3日｜RTB（仙台）・U12／U15・各部15名・1部3,850円／両日7,700円（税込）",mode:"event",href:"/ja/events/shinshun-sc-clinic-2027#entry",until:"2027-01-03T14:00:00+09:00"},
+ {id:"kobe-newyear-20270105",title:"神戸新春クリニック",detail:"1月5日 14:30〜17:00｜神戸市中央区内・U12／U15・3,850円（税込）",mode:"event",href:"/ja/events/kobe-20270105#entry",until:"2027-01-05T17:00:00+09:00"},
  {id:"sendai-2days-2027",title:"仙台・冬の2DAYSクリニック",detail:"1月30・31日｜仙台市内（会場調整中）・U12／U15・各回30名・無料参加希望登録",mode:"interest",href:"/ja/events/sendai-2days-clinic-2027",until:"2027-01-30T00:00:00+09:00"},
  {id:"nago",title:"沖縄・名護 育成クリニック",detail:"12月21日 18:00〜20:30｜小4〜中3・選手1名3,850円（税込）",mode:"event",href:"/ja/events/okinawa-unify-clinic-2026-12-21#entry",until:"2026-12-21T18:00:00+09:00"},
  {id:"saga",title:"佐賀 WINTER CLINIC",detail:"12月28・29日｜10プランから選択",mode:"event",href:"/ja/saga#entry",until:"2026-12-29T16:00:00+09:00"},
@@ -45,6 +46,7 @@ export function isRegistrationEntryVisible(id:string,now=Date.now()){return visi
 export const paymentQuickKinds=["integrated","plan","individual"] as const;
 export type PaymentQuickKind=typeof paymentQuickKinds[number];
 const quickPaymentRoutes:readonly {id:string;kind:PaymentQuickKind;href?:string}[]=[
+ {id:"kobe-newyear-20270105",kind:"integrated"},
  {id:"nago",kind:"integrated"},
  {id:"miyako-jan23",kind:"integrated"},
  {id:"shinshun-sc-2027",kind:"integrated"},
