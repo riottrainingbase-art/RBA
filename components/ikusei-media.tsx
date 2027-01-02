@@ -191,54 +191,6 @@ export function MediaHome() {
               <span className={`${styles.itemState} ${styles.itemStateLive}`}>公開中</span>
             </li>
             <li className={styles.item}>
-              <span className={styles.itemCat}>データ記事</span>
-              <div>
-                <h3 className={`${styles.itemTitle} ${styles.serif}`}>
-                  <Link href="/ja/media/position-03">現在地③——U12の土台は、数えられていない</Link>
-                </h3>
-                <p className={styles.itemSummary}>
-                  47都道府県の協会サイトを全部調べました。U12の登録数を公表しているのは5県だけ、地域移行への言及は0県。数えられていない土台の話です。
-                </p>
-              </div>
-              <span className={`${styles.itemState} ${styles.itemStateLive}`}>公開中</span>
-            </li>
-            <li className={styles.item}>
-              <span className={styles.itemCat}>データ記事</span>
-              <div>
-                <h3 className={`${styles.itemTitle} ${styles.serif}`}>
-                  <Link href="/ja/media/position-04">現在地④——試合は増えた。県予選は、映らない</Link>
-                </h3>
-                <p className={styles.itemSummary}>
-                  U12リーグは約30県に広がりました。本大会は全144試合が配信されるのに、県予選の配信告知はゼロ。映しているのは地元でした。
-                </p>
-              </div>
-              <span className={`${styles.itemState} ${styles.itemStateLive}`}>公開中</span>
-            </li>
-            <li className={styles.item}>
-              <span className={styles.itemCat}>県別ミニバス事情</span>
-              <div>
-                <h3 className={`${styles.itemTitle} ${styles.serif}`}>
-                  <Link href="/ja/media/prefecture-01">静岡県——登録数を、毎年出す県</Link>
-                </h3>
-                <p className={styles.itemSummary}>
-                  213チーム・4,390人。前年度の数字まで総会資料に出す県は、47県の中で際立っています。新連載「県別ミニバス事情」の第1回です。
-                </p>
-              </div>
-              <span className={`${styles.itemState} ${styles.itemStateLive}`}>公開中</span>
-            </li>
-            <li className={styles.item}>
-              <span className={styles.itemCat}>県別ミニバス事情</span>
-              <div>
-                <h3 className={`${styles.itemTitle} ${styles.serif}`}>
-                  <Link href="/ja/media/prefecture-02">新潟県——「1年で90チーム減った」という数字</Link>
-                </h3>
-                <p className={styles.itemSummary}>
-                  256チームから166チームへ。ただし両方とも4月上旬時点の数字です。留保の読み方まで含めて書きました。
-                </p>
-              </div>
-              <span className={`${styles.itemState} ${styles.itemStateLive}`}>公開中</span>
-            </li>
-            <li className={styles.item}>
               <span className={styles.itemCat}>特集</span>
               <div>
                 <h3 className={`${styles.itemTitle} ${styles.serif}`}>
@@ -933,6 +885,98 @@ export function MediaSagaReport() {
   );
 }
 
+/*
+ * Scene report format #2 — photo-led record of an RBA base session.
+ * RTB New Year S&C clinic, 2027-01-02 (U12 morning session), at Riot
+ * Training Base, Sendai. The photo is the on-site record of the day;
+ * the caption describes only what it shows. No participant is named.
+ * Article text: ~/workspace/proactivity/rtb-newyear-article-2027-01-02/ARTICLE.md
+ */
+export function MediaRtbNewyearReport() {
+  return (
+    <article>
+      <div className={styles.wrap}>
+        <header className={styles.articleHero}>
+          <p className={styles.kicker} style={{ color: "var(--orange-text)" }}>
+            現場レポート / SCENE REPORT — SENDAI RTB
+          </p>
+          <h1 className={`${styles.articleTitle} ${styles.serif}`}>
+            年始は、体から始める——RTB新春S&amp;C、U12の午前の記録
+          </h1>
+          <p className={styles.articleMeta}>
+            2027年1月2日（土）／Riot Training Base（仙台市若林区大和町）
+            <br />
+            主催：Riot Basketball Academy
+          </p>
+          <p className={styles.disclosure}>
+            開示：これは、RBA自身が運営する施設でのセッションの記録です。宣伝ではなく、当日の現場をそのまま残すための「現場レポート」として書きます。編集方針は「<Link href="/ja/media/about">このメディアについて</Link>」に公開しています。
+          </p>
+        </header>
+
+        <div className={`${styles.body} ${styles.bodyWide}`}>
+          <p>
+            正月2日。仙台のRTBに、U12の選手が集まった。私たちの新年は、ボールではなく体づくりから始まる。
+          </p>
+
+          <figure className={`${styles.sceneFigure} ${styles.sceneFigureCenter}`}>
+            <Image
+              src="/media/rtb-2027/newyear-sc-1.jpg"
+              alt="RTBのトレーニングルームで、バーの下でインバーテッドロウを行う選手と、フォームを見る選手たち（2027年1月2日、仙台）"
+              width={1206}
+              height={904}
+              sizes="(max-width: 720px) 100vw, 720px"
+              priority
+            />
+            <figcaption className={styles.photoCaption}>
+              インバーテッドロウ。バーの下に体を滑り込ませ、一直線のまま引き寄せる。両脇の選手は、組になった相手のフォームを見ている。
+            </figcaption>
+          </figure>
+
+          <p>
+            写真の種目はインバーテッドロウ。ラックに低くセットしたバーの下に体を滑り込ませ、体を一直線に保ったまま、バーへ胸を引き寄せる。自重で背中と体幹に効かせるトレーニングです。両脇では、組になった選手がフォームを見ている。
+          </p>
+          <p>
+            育成年代の体づくりで、最初にやることは重さを増やすことではない。自分の体重を、正しい形で扱えるようになること。成長期は、骨が伸びる速さに筋肉や腱が追いつかない時期がある。扱う重量より先に、姿勢と関節の位置を体に覚えさせる。順番を間違えると、伸びる時期の体を壊す。
+          </p>
+          <p>
+            見ている側も、ただ待っているわけではない。次は自分の番だ。体のラインがまっすぐ保てているか。引き寄せる位置は合っているか。人のフォームを見ることは、そのまま自分の確認になる。RTBのS&amp;Cでは、選手同士が互いの形を見る。この「見る目」は、コートで味方の動きを見る目と地続きです。
+          </p>
+          <p>
+            バスケットの技術は、体が土台になる。走る、止まる、ぶつかる、跳ぶ。その全部を支える体がなければ、技術は積み上がらない。新年最初のセッションを体づくりに使うのは、その順番を年の初めに確認するためです。
+          </p>
+
+          <div className={styles.reportFacts} role="group" aria-label="開催記録">
+            <p className={styles.reportFactRow}>
+              <span className={styles.reportFactKey}>日程</span>
+              <span>2027年1月2日（土）・3日（日）</span>
+            </p>
+            <p className={styles.reportFactRow}>
+              <span className={styles.reportFactKey}>会場</span>
+              <span>Riot Training Base（仙台市若林区大和町）</span>
+            </p>
+            <p className={styles.reportFactRow}>
+              <span className={styles.reportFactKey}>構成</span>
+              <span>U12の部（10:00–12:30）／U15の部（14:00–16:30）</span>
+            </p>
+            <p className={styles.reportFactRow}>
+              <span className={styles.reportFactKey}>主催</span>
+              <span>Riot Basketball Academy</span>
+            </p>
+          </div>
+
+          <p>
+            新春S&amp;Cクリニックは、1月3日も続く。U15の部は午後から。正月の静かな午前、バーの下で自分の体と向き合う選手がいる。それが、私たちの2027年の始まりです。
+          </p>
+          <p className={styles.photoCaption}>
+            写真は2027年1月2日、RTBで撮影した当日のセッションの様子です（撮影：RBA）。
+          </p>
+        </div>
+      </div>
+      <MediaNextNav current="rtb-newyear-2027" />
+    </article>
+  );
+}
+
 export function MediaAbout() {
   return (
     <div>
@@ -1048,20 +1092,6 @@ const nextItems = [
     href: "/ja/media/position-02",
   },
   {
-    key: "position-03",
-    cat: "データ記事",
-    title: "現在地③——U12の土台は、数えられていない",
-    summary: "47都道府県を全部調べました。U12の登録数を公表しているのは5県だけ、地域移行への言及は0県。",
-    href: "/ja/media/position-03",
-  },
-  {
-    key: "position-04",
-    cat: "データ記事",
-    title: "現在地④——試合は増えた。県予選は、映らない",
-    summary: "U12リーグは約30県に広がったのに、県予選の配信告知はゼロ。映しているのは地元でした。",
-    href: "/ja/media/position-04",
-  },
-  {
     key: "nba-question",
     cat: "特集",
     title: "日本からNBA選手は生まれるのか——土壌と現在地のあいだ",
@@ -1137,6 +1167,13 @@ const nextItems = [
     title: "佐賀WINTER CLINIC——2日間、5つの部の記録",
     summary: "2026年12月28・29日、佐賀。県をまたいで集まった選手たちと、361° Japanの表彰を、当日の集合写真で記録する。",
     href: "/ja/media/saga-winter-clinic-2026",
+  },
+  {
+    key: "rtb-newyear-2027",
+    cat: "現場レポート",
+    title: "年始は、体から始める——RTB新春S&C、U12の午前の記録",
+    summary: "2027年1月2日、仙台・RTB。ボールではなく体づくりから始まる新年。バーの下で自分の体重と向き合う選手と、互いのフォームを見る目を、当日の写真で記録する。",
+    href: "/ja/media/rtb-newyear-sc-2027",
   },
   {
     key: "levels",
