@@ -98,14 +98,39 @@
 /* Direction A unification 2026-12-31: Mincho display headings */
 .page h1,.page h2{font-family:"Hiragino Mincho ProN","Hiragino Mincho Pro","YuMincho","Yu Mincho","Noto Serif CJK JP",serif;letter-spacing:.01em}
 
-/* Published basketball-services rates: priced product cards, includes/excludes.
-   Same editorial system: paper ground, white cards, gold hairline accent. */
-.priceGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
-.priceCard{border:1px solid #d7dbdb;border-top:3px solid #a78b55;background:#fff;padding:clamp(20px,3vw,32px)}
-.priceCard p{font-size:14.5px;line-height:1.8;color:#565e63;margin:0}
-.priceCard .priceYen{font-family:Georgia,"Times New Roman",serif;font-size:clamp(38px,4.5vw,54px);line-height:1.05;color:#0B1F3A;margin:16px 0 12px}
-.priceLists{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:26px}
-.priceLists h3{font-size:19px;margin:0 0 10px;line-height:1.35}
-.priceNote{font-size:14px;line-height:1.8;color:#576166;max-width:920px;margin:18px 0 0}
-.priceCta{margin:26px 0 0}
-@media(max-width:700px){.priceGrid,.priceLists{grid-template-columns:1fr}}
+/* Basketball services — the programme sheet. No published prices.
+   Luxury by subtraction: an ivory sheet on the paper ground, navy frame with a
+   gold inner hairline, Mincho display type, one real record photograph.
+   Direction A throughout; nothing here imitates a price list. */
+.sheetSection{background:var(--paper)}
+.sheet{background:#F7F3EB;border:1px solid #0B1F3A;outline:1px solid #C9A86A;outline-offset:-10px;max-width:1160px;margin:0 auto;padding:clamp(36px,5.5vw,72px) clamp(24px,5vw,76px)}
+.sheet .kicker{color:#8a6d2f}
+.sheetFigure{margin:0 0 clamp(34px,5vw,56px)}
+.sheetFigure img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-top:3px solid #a78b55}
+.sheetFigure figcaption{font-size:12.5px;color:#68747a;line-height:1.7;margin-top:12px;letter-spacing:.04em}
+.sheetHead{max-width:880px}
+.sheetHead p{color:#475A73;line-height:1.95;font-size:15.5px;margin:0}
+.sheetHead p.sheetStanding{font-family:"Hiragino Mincho ProN","Hiragino Mincho Pro","YuMincho","Yu Mincho","Noto Serif CJK JP",serif;font-size:clamp(17px,2vw,20px);line-height:1.85;color:#0B1F3A;margin-top:24px}
+.scopeList{margin-top:clamp(38px,5vw,58px);border-top:1px solid #ddd5c0}
+.scopeItem{display:grid;grid-template-columns:120px 1fr;gap:clamp(18px,3.5vw,48px);padding:clamp(24px,3vw,32px) 0;border-bottom:1px solid #ddd5c0;align-items:baseline}
+.scopeNo{font-family:Georgia,"Times New Roman",serif;font-size:clamp(36px,4vw,50px);line-height:1;color:#a78b55}
+.scopeItem h3{font-size:12.5px;letter-spacing:.18em;margin:0 0 10px;color:#0B1F3A}
+.scopeItem p{margin:0;font-size:15px;line-height:1.9;color:#3d4a55;max-width:780px}
+.specGrid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4.5vw,64px);margin-top:clamp(38px,5vw,54px)}
+.specHead{font-size:12px;letter-spacing:.2em;color:#0B1F3A;margin:0 0 8px;padding-bottom:12px;border-bottom:2px solid #0B1F3A}
+.specList{list-style:none;margin:0;padding:0}
+.specList li{font-size:14.5px;line-height:1.8;color:#3d4a55;padding:11px 0 11px 24px;position:relative;border-bottom:1px solid #e6dfc9}
+.specList li:before{content:"";position:absolute;left:0;top:22px;width:11px;height:1.5px;background:#a78b55}
+.specListMuted li{color:#6d767d}
+.specListMuted li:before{background:#c2bcab}
+.sheetCompanion{margin-top:clamp(34px,4.5vw,48px);padding-top:clamp(24px,3vw,30px);border-top:1px solid #ddd5c0;display:grid;grid-template-columns:230px 1fr;gap:clamp(16px,3vw,44px);align-items:baseline}
+.sheetCompanion h3{font-size:15px;margin:0;line-height:1.6}
+.sheetCompanion p{margin:0;font-size:14.5px;line-height:1.9;color:#3d4a55;max-width:780px}
+.quoteBand{margin-top:clamp(38px,5vw,56px);background:#0B1F3A;color:#F7F3EB;padding:clamp(34px,4.5vw,54px)}
+.quoteKicker{font-size:11.5px;letter-spacing:.22em;color:#C9A86A;font-weight:800}
+.quoteText{font-family:"Hiragino Mincho ProN","Hiragino Mincho Pro","YuMincho","Yu Mincho","Noto Serif CJK JP",serif;font-size:clamp(19px,2.3vw,25px);line-height:1.75;margin:16px 0 0;max-width:900px}
+.quoteTravel{font-size:13.5px;line-height:1.85;color:#c9d1d4;margin:18px 0 0;max-width:900px}
+.sheetTerms{margin:26px 0 0;font-size:12.5px;line-height:1.9;color:#68747a;max-width:1000px}
+.sheetTerms span{display:inline-block;font-weight:800;letter-spacing:.16em;color:#0B1F3A;margin-right:12px;font-size:11.5px}
+.priceCta{margin:30px 0 0}
+@media(max-width:700px){.sheet{outline-offset:-6px;padding:30px 20px}.scopeItem{grid-template-columns:62px 1fr}.specGrid{grid-template-columns:1fr}.sheetCompanion{grid-template-columns:1fr}}
