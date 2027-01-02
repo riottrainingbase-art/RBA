@@ -97,3 +97,15 @@
 .featureRecord{font-size:15px;line-height:1.8;margin:18px 0 0}
 /* Direction A unification 2026-12-31: Mincho display headings */
 .page h1,.page h2{font-family:"Hiragino Mincho ProN","Hiragino Mincho Pro","YuMincho","Yu Mincho","Noto Serif CJK JP",serif;letter-spacing:.01em}
+
+/* Published basketball-services rates: priced product cards, includes/excludes.
+   Same editorial system: paper ground, white cards, gold hairline accent. */
+.priceGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.priceCard{border:1px solid #d7dbdb;border-top:3px solid #a78b55;background:#fff;padding:clamp(20px,3vw,32px)}
+.priceCard p{font-size:14.5px;line-height:1.8;color:#565e63;margin:0}
+.priceCard .priceYen{font-family:Georgia,"Times New Roman",serif;font-size:clamp(38px,4.5vw,54px);line-height:1.05;color:#0B1F3A;margin:16px 0 12px}
+.priceLists{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:26px}
+.priceLists h3{font-size:19px;margin:0 0 10px;line-height:1.35}
+.priceNote{font-size:14px;line-height:1.8;color:#576166;max-width:920px;margin:18px 0 0}
+.priceCta{margin:26px 0 0}
+@media(max-width:700px){.priceGrid,.priceLists{grid-template-columns:1fr}}
