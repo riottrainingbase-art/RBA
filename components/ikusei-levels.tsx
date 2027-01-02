@@ -346,7 +346,7 @@ export const LEVELS: readonly Level[] = [
     positionLine: "FIBAランキングは男子22位・女子9位。一方、NBAの開幕ロスターにいる日本人は1人。",
     lead: [
       "梯子の最後の段です。B.LEAGUE、Wリーグ、代表（AKATSUKI JAPAN）、そして海外。58万人の土台の先に、出口はいくつあり、どれだけ太いのか。",
-      "世界の物差しを当てると、出口には2つの顔があります。代表チームの到達点は高い。FIBAシニア世界ランキングで男子22位（アジア・オセアニア域内2位）、女子9位。一方で、世界のトップリーグに個人で届いた人数は、まだ1人単位で数える段階です。",
+      "世界の物差しを当てると、出口には2つの顔があります。代表チームの到達点は高い。FIBAシニア世界ランキングで男子22位（アジア・オセアニア域内2位）、女子9位。世界のトップリーグに個人で届いた人数は、まだ1人単位で数える段階です。",
     ],
     structure: [
       ["h", "プロの入口は3つ"],
@@ -498,7 +498,7 @@ export function LevelsHome() {
                 <h3 className={`${styles.itemTitle} ${styles.serif}`}>
                   <Link href="/ja/media/position-01">現在地①——日本の育成を、世界の物差しで測る</Link>
                 </h3>
-                <p className={styles.itemSummary}>58万人の土台と655人の細さ。この索引の出発点になった連載の第1回です。</p>
+                <p className={styles.itemSummary}>58万人の土台と655人の細さ。この索引のもとになった連載の第1回です。</p>
               </div>
             </li>
             <li className={styles.item}>

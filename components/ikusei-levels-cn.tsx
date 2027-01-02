@@ -525,7 +525,7 @@ export function LevelsHomeCn() {
                 <h3 className={`${styles.itemTitle} ${styles.serif}`}>
                   <Link href="/zh-cn/media/position-01">当前位置①——用世界的尺度，衡量日本的青训</Link>
                 </h3>
-                <p className={styles.itemSummary}>58万人的地基与655人的细。这个索引的出发点——连载的第一篇。</p>
+                <p className={styles.itemSummary}>58万人的地基与655人的细。这个索引的开端——连载的第一篇。</p>
               </div>
             </li>
             <li className={styles.item}>
