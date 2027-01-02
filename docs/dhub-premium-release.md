@@ -9,7 +9,8 @@
 - 照合依頼：`/ja/d-hub/access-request?program=premium`（英語版は `/d-hub/access-request?program=premium`）。`dhub_access_requests` に `program_type = coach_lab_premium` で記録される（実装済み）。
 - 台帳：Squareの決済事実を `dhub_memberships` に `program_type = coach_lab_premium`、`amount_jpy = 5980` で記録する（COACH LAB／PLAYERSと同じ台帳運用）。
 - 承認：管理画面 `/ja/d-hub/admin` の照合承認は program_type で照合するため、PREMIUMもそのまま処理できる（表示ラベル対応済み）。
-- 販売ゲート：`lib/dhub-premium.ts`。`DHUB_PREMIUM_ENABLED=true`、`DHUB_PREMIUM_SQUARE_READY=true`、正しい `DHUB_PREMIUM_FORM_URL`（https の form.jotform.com）が揃わない限り開放しない。
+- 販売ゲート：`lib/dhub-premium.ts`。`DHUB_PREMIUM_ENABLED=true`、`DHUB_PREMIUM_SQUARE_READY=true`、正しい `DHUB_PREMIUM_FORM_URL`（https の form.typeform.com または form.jotform.com）が揃わない限り開放しない。
+- 申込フォーム（2027-01-02 作成済み）：Typeform「D-HUB COACH LAB PREMIUM 申込フォーム」ID `iCugPAA2`、公開URL https://form.typeform.com/to/iCugPAA2（16項目・Google Form版仕様どおり。送信後画面に Square 決済リンク https://square.link/u/WjT8xtXA を表示。Typeform現プランでは終了画面のリダイレクト機能が使えないため、URLは本文表示）。Jotform（フォーム上限）・Google Forms（アカウント容量超過）が使えなかったための代替。ページ側CTAはこのURLへ差し替え済み。環境変数を設定する場合は `DHUB_PREMIUM_FORM_URL=https://form.typeform.com/to/iCugPAA2`。
 
 ## 前提作業（コード外）
 

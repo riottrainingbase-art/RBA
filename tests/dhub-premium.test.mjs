@@ -17,6 +17,7 @@ test("D-HUB PREMIUM gate derives its price from the SSOT and fails closed", () =
   assert.match(lib, /DHUB_PREMIUM_PROGRAM_TYPE = "coach_lab_premium"/);
   assert.match(lib, /DHUB_PREMIUM_ENABLED !== "true"/);
   assert.match(lib, /DHUB_PREMIUM_SQUARE_READY !== "true"/);
+  assert.match(lib, /url\.hostname === "form\.typeform\.com"/);
   assert.match(lib, /url\.hostname === "form\.jotform\.com"/);
 });
 

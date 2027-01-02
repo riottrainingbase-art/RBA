@@ -20,7 +20,10 @@ export function dhubPremiumApplicationUrl(env: NodeJS.ProcessEnv = process.env):
   if (env.DHUB_PREMIUM_ENABLED !== "true" || env.DHUB_PREMIUM_SQUARE_READY !== "true") return null;
   try {
     const url = new URL(env.DHUB_PREMIUM_FORM_URL || "");
-    return url.protocol === "https:" && url.hostname === "form.jotform.com" ? url.toString() : null;
+    // The PREMIUM application form is hosted on Typeform (form ID iCugPAA2,
+    // created 2027-01-02) because Jotform/Google Forms were unavailable;
+    // the legacy Jotform host stays accepted for the existing D-HUB forms.
+    return url.protocol === "https:" && (url.hostname === "form.typeform.com" || url.hostname === "form.jotform.com") ? url.toString() : null;
   } catch {
     return null;
   }
